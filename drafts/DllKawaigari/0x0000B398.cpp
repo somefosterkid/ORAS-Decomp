@@ -231,7 +231,8 @@ extern "C" s32 sub_DllKawaigari_0000B398(u8 *data, s32 width, s32 height, s32 mo
     point[30].y = (s32)shape.m_xy[47];
     point[31].y = (s32)shape.m_xy[49];
     point[32].y = (s32)shape.m_xy[51];
-    point[33].y = (s32)shape.m_xy[53];
+    double * h0 = shape.m_xy;
+    point[33].y = (s32)h0[53];
     point[34].y = (s32)shape.m_xy[55];
     point[35].y = (s32)shape.m_xy[141];
     point[36].y = (s32)shape.m_xy[57];

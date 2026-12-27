@@ -125,5 +125,6 @@ extern "C" s32 sub_DllField_00076E58(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, f32
             }
         }
     }
-    return var_r4;
+    s32 h0 = var_r4;
+    return h0;
 }

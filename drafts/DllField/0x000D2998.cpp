@@ -129,7 +129,6 @@ typedef long long longlong;
 typedef unsigned long long undefined8;
 extern int data_000D2BDC;
 extern "C" void sub_DllField_000D2998(u8 *arg0) {
-    
     Unk_Rec12_DllField_000735FC rec_4;
     Unk_Rec12_DllField_000735FC recA;
     Unk_Rec12_DllField_000735FC recB;
@@ -145,7 +144,8 @@ extern "C" void sub_DllField_000D2998(u8 *arg0) {
     sub_DllField_00073FD0(&recA, arg0, 0, 0);
     sub_DllField_00073FD0(&recB, arg0, 0, 0xE2);
     var_r5 = 1;
-    if ((u32) M2C_FIELD(arg0, u16 *, 0x2CC) > 1U) {
+    s32 h0 = M2C_FIELD(arg0, u16 *, 0x2CC);
+    if ((u32) h0 > 1U) {
         do {
             temp_r0 = sub_DllField_000003D0(M2C_FIELD(arg0, s32 *, 0x98), data_DllField_000F9DB0[var_r5]);
             sub_DllField_000058A8(M2C_FIELD(arg0, s32 *, 0x1C8), var_r5, temp_r0, 0, 0);
@@ -163,11 +163,12 @@ extern "C" void sub_DllField_000D2998(u8 *arg0) {
             rec_4.m_8 = 0.0f;
             sub_DllField_000735FC(sub_DllField_00001300(M2C_FIELD(arg0, s32 *, 0x98), data_DllField_000F9DB0[var_r5]), &rec_4.m_0);
             sub_DllField_0007412C(arg0, 0, data_DllField_000F9DB0[var_r5], 1);
-            if (((rec_4.m_0 == M2C_FIELD(arg0, f32 *, 0x2D4)) && (rec_4.m_4 == M2C_FIELD(arg0, f32 *, 0x2D8))) || ((rec_4.m_0 == M2C_FIELD(arg0, f32 *, 0x2E0)) && (rec_4.m_4 == M2C_FIELD(arg0, f32 *, 0x2E4))) || ((rec_4.m_0 == M2C_FIELD(arg0, f32 *, 0x2EC)) && (rec_4.m_4 == M2C_FIELD(arg0, f32 *, 0x2F0)))) {
+            if (((rec_4.m_0 == M2C_FIELD(arg0, f32 *, 0x2D4)) && (rec_4.m_4 == M2C_FIELD(arg0, f32 *, 0x2D8))) || ((rec_4.m_0 == M2C_FIELD(arg0, f32 *, 0x2E0)) && (rec_4.m_4 == M2C_FIELD(arg0, f32 *, 0x2E4))) || ((rec_4.m_0 == M2C_FIELD(arg0, f32 *, 0x2EC)) && (M2C_FIELD(arg0, f32 *, 0x2F0) == rec_4.m_4))) {
                 M2C_FIELD(arg0, u16 *, 0x2CE) = (u16) (M2C_FIELD(arg0, u16 *, 0x2CE) + 1);
             } else {
                 if (rec_4.m_4 > recB.m_4) {
-                    var_r6 = 0xE2;
+                    s32 h1 = 0xE2;
+                    var_r6 = h1;
                 } else if (rec_4.m_4 < recA.m_4) {
                     var_r6 = 0x37;
                 } else {

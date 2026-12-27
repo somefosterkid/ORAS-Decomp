@@ -91,11 +91,18 @@ static __forceinline u32 ByteSwap32(s32 v) {
 
 extern "C" void sub_main_00326FB8(u8 *arg0, u8 *arg1) {
     M2C_FIELD(arg1, s32 *, 0x3C) = M2C_FIELD(arg0, s32 *, 0xE0);
+    u8 * h0 = arg1;
     if (M2C_FIELD(arg0, s32 *, 0xE0) != 0) {
         sub_main_003380D8((Unk_sub_main_003380D8_Arg0 *)arg1, M2C_FIELD(arg0, f32 *, 0xE4), M2C_FIELD(arg0, f32 *, 0xE8));
-        M2C_FIELD(arg1, s32 *, 0x54) = M2C_FIELD(arg0, s32 *, 0xEC);
-        M2C_FIELD(arg1, s32 *, 0x50) = M2C_FIELD(arg0, s32 *, 0xF0);
-        M2C_FIELD(arg1, s32 *, 0x4C) = M2C_FIELD(arg0, s32 *, 0x48);
+        s32 h3 = M2C_FIELD(arg0, s32 *, 0xEC);
+        u8 * h6 = arg1;
+        M2C_FIELD(h6, s32 *, 0x54) = h3;
+        s32 h1 = M2C_FIELD(arg0, s32 *, 0xF0);
+        u8 * h4 = arg1;
+        M2C_FIELD(h4, s32 *, 0x50) = h1;
+        u32 h5 = M2C_FIELD(arg0, s32 *, 0x48);
+        h6 = h0;
+        M2C_FIELD(h6, s32 *, 0x4C) = h5;
     }
     {
         s32 f4 = M2C_FIELD(arg0, s32 *, 0xF4);
@@ -104,7 +111,7 @@ extern "C" void sub_main_00326FB8(u8 *arg0, u8 *arg1) {
         }
     }
     s32 var_r0 = 0;
-    u8 d8;
+    s16 d8;
     u32 dc;
     switch (M2C_FIELD(arg0, u8 *, 0xFD)) {
     case 1:
@@ -118,7 +125,7 @@ extern "C" void sub_main_00326FB8(u8 *arg0, u8 *arg1) {
     default:
         {
             u32 m3 = (u32)M2C_FIELD(arg0, u8 *, 0xFC) % 3U;
-            if ((u8)m3 != 1 && m3 != 2) {
+            if ((u8)m3 != 1 && (u8)m3 != 2) {
             } else if ((u8)m3 == 1) {
                 var_r0 = 1;
             } else {
@@ -128,7 +135,8 @@ extern "C" void sub_main_00326FB8(u8 *arg0, u8 *arg1) {
     }
     {
         u32 fc = M2C_FIELD(arg0, u8 *, 0xFC);
-        if (fc % 3U == 1) {
+        u8 h2 = (s16)(fc % 3U);
+        if (h2 == 1) {
             var_r0 |= 0x10;
         } else if (fc % 3U == 2) {
             var_r0 |= 0x20;

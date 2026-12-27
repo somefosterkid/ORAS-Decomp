@@ -137,7 +137,7 @@ extern "C" void sub_main_003D34CC(Unk_sub_003D3C3C_Owner *obj, Unk_sub_003D34CC_
     out->m_8 = obj->m_60->m_1c;
     Unk_sub_003D3C3C_Actor *actor = sub_main_0019C360(obj);
     out->m_c = actor->m_24;
-    out->m_d = sub_main_004EA060(out->m_8->m_0->m_3418);
+    out->m_d = (s8)sub_main_004EA060(out->m_8->m_0->m_3418);
     Unk_sub_003D34CC_Out * out_in = out;
     sub_main_0019BF60(obj);
     {

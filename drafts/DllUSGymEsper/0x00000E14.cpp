@@ -83,7 +83,7 @@ template <class T, class U> static inline T M2C_bitcast(U x) { return sizeof(T) 
 #define M2C_TAS_B(a) (0)
 
 
-extern "C" u8 *sub_DllUSGymEsper_00000190(void);
+extern "C" u8 *sub_DllUSGymEsper_00000190(s32);
 extern "C" s32 sub_DllUSGymEsper_00000198(void* p, void* obj, u32 a);
 extern "C" s32 sub_DllUSGymEsper_000001A0(void* p, void* obj, u32 a);
 extern "C" s32 sub_DllUSGymEsper_000002B0(s32, int, s32, int, s32);
@@ -107,38 +107,39 @@ static inline void TwinHeld(s32 *sp10, int kHeld)
 }
 
 extern "C" void sub_DllUSGymEsper_00000E14(u8 *arg0) {
-    u8 * fld_1;
+    
     s32 sp10[4];
     u16 sp20[4];
-    s32 temp_r4_2;
-    void *temp_r7;
-    void *temp_r8;
-    s32 var_r4_3;
-    u16 temp_r0_4;
-    u16 temp_r4;
-    u16 temp_r5_2;
-    u16 temp_r7_2;
-    u32 var_r4;
-    u32 var_r4_2;
-    s32 var_r8;
-    u8 **temp_r0_5;
-    u8 **temp_r0_6;
-    u8 **temp_r0_8;
-    u8 **temp_r5;
-    u8 *temp_r0;
-    u8 *temp_r0_10;
-    u8 *temp_r0_3;
-    u8 *temp_r0_9;
-    s32 *temp_r5_3;
-    void * ahead = M2C_FIELD(sub_DllUSGymEsper_00000190(), void **, 0x34);
-    fld_1 = M2C_FIELD(arg0, u8 **, 8);
-    temp_r0 = fld_1;
-    temp_r7 = ahead;
-    sub_DllUSGymEsper_000002B0(M2C_FIELD(arg0, s32 *, 0xC), 0, M2C_FIELD(temp_r0, s32 *, 0x2C), -1, M2C_FIELD(temp_r0, s32 *, 0x24));
-    var_r4 = 0;
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    void * ahead = M2C_FIELD(sub_DllUSGymEsper_00000190(*(u32 *)((u8 *)arg0 + 0x8)), void **, 0x34);
+    u8 * fld_1 = M2C_FIELD(arg0, u8 **, 8);
+    u8 * temp_r0 = fld_1;
+    void * temp_r7 = ahead;
+    { s32 ld0 = M2C_FIELD(temp_r0, s32 *, 0x24); sub_DllUSGymEsper_000002B0(M2C_FIELD(arg0, s32 *, 0xC), 0, M2C_FIELD(temp_r0, s32 *, 0x2C), -1, ld0);
+     }u32 var_r4 = 0;
     do {
-        u8 *temp_r0_2;
-        temp_r0_2 = M2C_FIELD(arg0, u8 **, 8);
+        
+        u8 * temp_r0_2 = M2C_FIELD(arg0, u8 **, 8);
         sub_DllUSGymEsper_000002B8(M2C_FIELD(arg0, s32 *, 0xC), M2C_FIELD((temp_r0_2 + 0x24), s32 *, 8), M2C_FIELD(temp_r0_2, s32 *, 0x24), M2C_FIELD((&data_DllUSGymEsper_00002030 + var_r4), s32 *, 0), arg0 + (var_r4 * 0x1C) + 0x20);
         var_r4 += 1;
     } while (var_r4 < 0xDU);
@@ -146,13 +147,13 @@ extern "C" void sub_DllUSGymEsper_00000E14(u8 *arg0) {
     sp10[3] = 0;
     sp10[0] = 0xB;
     sp10[1] = 0;
-    temp_r0_3 = M2C_FIELD(arg0, u8 **, 8);
+    u8 * temp_r0_3 = M2C_FIELD(arg0, u8 **, 8);
     u8 * arg1_4 = (arg0 + 0x14);
     sub_DllUSGymEsper_000002C0(M2C_FIELD(arg0, s32 *, 0xC), M2C_FIELD((temp_r0_3 + 0x24), s32 *, 8), M2C_FIELD(temp_r0_3, s32 *, 0x24), 2, arg1_4, 0, &sp10[0]);
-    temp_r5 = M2C_FIELD(arg0, u8 ***, 0x14);
+    u8 ** temp_r5 = M2C_FIELD(arg0, u8 ***, 0x14);
     sub_DllUSGymEsper_00000198(temp_r7, temp_r5, 0);
     sub_DllUSGymEsper_000001A0(temp_r7, temp_r5, 0);
-    var_r4_2 = 0;
+    u32 var_r4_2 = 0;
     do {
         u8 * v_8 = M2C_FIELD(arg0, u8 **, 8);
         M2C_FIELD(*temp_r5, s32 (**)(u8 **, s32, u8 *, s32, u32, s32, s32), 0x108)(temp_r5, M2C_FIELD(v_8, s32 *, 0x2C), arg0 + (var_r4_2 * 0x1C) + 0x20, 0, var_r4_2, -1, 0);
@@ -160,37 +161,37 @@ extern "C" void sub_DllUSGymEsper_00000E14(u8 *arg0) {
         M2C_FIELD(*temp_r5, s32 (**)(u8 **, u32, f32), 0xD4)(temp_r5, var_r4_2, 0.0f);
         var_r4_2 += 1;
     } while (var_r4_2 < 0xBU);
-    temp_r8 = (void *) (*M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, u8 **, 8), u8 **, 0x60), s32 **, 0x1C) + 0x13140);
-    temp_r4 = *sub_DllUSGymEsper_000002C8(temp_r8, 0x413C);
-    temp_r5_2 = *sub_DllUSGymEsper_000002C8(temp_r8, 0x413D);
-    temp_r7_2 = *sub_DllUSGymEsper_000002C8(temp_r8, 0x413E);
-    temp_r0_4 = *sub_DllUSGymEsper_000002C8(temp_r8, 0x413F);
+    void * temp_r8 = (void *) (*M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, u8 **, 8), u8 **, 0x60), s32 **, 0x1C) + 0x13140);
+    u16 temp_r4 = *sub_DllUSGymEsper_000002C8(temp_r8, 0x413C);
+    u16 temp_r5_2 = *sub_DllUSGymEsper_000002C8(temp_r8, 0x413D);
+    u16 temp_r7_2 = *sub_DllUSGymEsper_000002C8(temp_r8, 0x413E);
+    u16 temp_r0_4 = *sub_DllUSGymEsper_000002C8(temp_r8, 0x413F);
     sp20[0] = temp_r4;
     sp20[2] = temp_r7_2;
     sp20[1] = temp_r5_2;
-    var_r8 = 0;
+    s32 var_r8 = 0;
     sp20[3] = temp_r0_4;
     do {
         s32 var_r8_in = var_r8;
         if ((&sp20[0])[var_r8_in] != 0) {
-            var_r4_3 = 0;
+            s32 var_r4_3 = 0;
             u8 var_r8_in_in1 = var_r8_in;
             do {
-                temp_r5_3 = &data_DllUSGymEsper_00002074 + (var_r8_in_in1 * 6) + (var_r4_3 * 2);
+                s32 * temp_r5_3 = &data_DllUSGymEsper_00002074 + (var_r8_in_in1 * 6) + (var_r4_3 * 2);
                 if (!(((s32) M2C_FIELD(temp_r5_3, s32 *, 0)) >= 0)) {
                 } else {
                     if (M2C_FIELD(temp_r5_3, f32 *, 4) > 0.0f) {
-                        temp_r0_5 = M2C_FIELD(arg0, u8 ***, 0x14);
+                        u8 ** temp_r0_5 = M2C_FIELD(arg0, u8 ***, 0x14);
                         M2C_FIELD(*temp_r0_5, s32 (**)(u8 **), 0xE8)(temp_r0_5);
                     }
-                    temp_r0_6 = M2C_FIELD(arg0, u8 ***, 0x14);
+                    u8 ** temp_r0_6 = M2C_FIELD(arg0, u8 ***, 0x14);
                     M2C_FIELD(*temp_r0_6, s32 (**)(u8 **, s32), 0xCC)(temp_r0_6, M2C_FIELD(temp_r5_3, s32 *, 0));
                 }
                 var_r4_3 += 1;
             } while (var_r4_3 < 3);
-            temp_r4_2 = M2C_FIELD((&data_DllUSGymEsper_00002064 + var_r8_in_in1), s32 *, 0);
+            s32 temp_r4_2 = M2C_FIELD((&data_DllUSGymEsper_00002064 + var_r8_in_in1), s32 *, 0);
             M2C_FIELD(*M2C_FIELD(arg0, u8 ***, 0x14), s32 (**)(u8 **, s32), 0xE8)(M2C_FIELD(arg0, u8 ***, 0x14), temp_r4_2);
-            temp_r0_8 = M2C_FIELD(arg0, u8 ***, 0x14);
+            u8 ** temp_r0_8 = M2C_FIELD(arg0, u8 ***, 0x14);
             M2C_FIELD(*temp_r0_8, s32 (**)(u8 **, s32), 0xCC)(temp_r0_8, temp_r4_2);
         }
         var_r8 += 1;
@@ -201,17 +202,18 @@ extern "C" void sub_DllUSGymEsper_00000E14(u8 *arg0) {
     sp10[3] = 0;
     sp10[0] = 1;
     sp10[1] = 0;
-    temp_r0_9 = M2C_FIELD(arg0, u8 **, 8);
-    sub_DllUSGymEsper_000002C0(M2C_FIELD(arg0, s32 *, 0xC), M2C_FIELD((temp_r0_9 + 0x24), s32 *, 8), M2C_FIELD(temp_r0_9, s32 *, 0x24), 0, arg0 + 0x18, 0, &sp10[0]);
+    u8 * temp_r0_9 = M2C_FIELD(arg0, u8 **, 8);
+    u8 * h0 = temp_r0_9 + 0x24;
+    sub_DllUSGymEsper_000002C0(M2C_FIELD(arg0, s32 *, 0xC), M2C_FIELD((h0), s32 *, 8), M2C_FIELD(temp_r0_9, s32 *, 0x24), 0, arg0 + 0x18, 0, &sp10[0]);
     M2C_FIELD(arg0, s8 *, 0x191) = 0;
     sp10[2] = 4;
     sp10[3] = 0;
     sp10[0] = 1;
     sp10[1] = 0;
-    temp_r0_10 = M2C_FIELD(arg0, u8 **, 8);
+    u8 * temp_r0_10 = M2C_FIELD(arg0, u8 **, 8);
     sub_DllUSGymEsper_000002C0(M2C_FIELD(arg0, s32 *, 0xC), M2C_FIELD((temp_r0_10 + 0x24), s32 *, 8), M2C_FIELD(temp_r0_10, s32 *, 0x24), 1, arg0 + 0x1C, 0, &sp10[0]);
     {
-        s32 *at_1 = &M2C_FIELD(arg0, s32 *, 0x10);
+        s32 * at_1 = &M2C_FIELD(arg0, s32 *, 0x10);
         *at_1 = 4;
     }
 }

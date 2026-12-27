@@ -119,12 +119,15 @@ extern "C" s32 sub_DllField_0005971C(void) {
     M2C_FIELD(temp_r0_2, s32 *, 0xC) = 0;
     temp_r7 = M2C_FIELD(temp_r5, s32 *, 0x18);
     var_r5 = sub_DllField_000001F8(0x60, sub_DllField_00000C18(temp_r7));
+    s32 var_r5_r;
     if (var_r5 != 0) {
-        var_r5 = sub_DllField_00002F78(var_r5, sub_DllField_00000C18(temp_r7));
+        var_r5_r = sub_DllField_00002F78(var_r5, sub_DllField_00000C18(temp_r7));
+    } else {
+        var_r5_r = 0;
     }
-    sub_DllField_00000C28(temp_r7, var_r5);
-    sub_DllField_00002AB0(var_r5, 0x20, temp_r0_2, &sub_DllField_0009726C, 0);
-    sub_DllField_00002AC0(var_r5, 4);
+    sub_DllField_00000C28(temp_r7, var_r5_r);
+    sub_DllField_00002AB0(var_r5_r, 0x20, temp_r0_2, &sub_DllField_0009726C, 0);
+    sub_DllField_00002AC0(var_r5_r, 4);
     sub_DllField_00002940(temp_r6);
     return 0;
 }

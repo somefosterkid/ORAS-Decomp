@@ -87,7 +87,8 @@ extern "C" void sub_main_00179300(u8 *arg0, u32 arg1) {
     u8 *g_4;
     u8 *head = M2C_FIELD(arg0, u8 **, 0x30);
     u8 *node = M2C_FIELD(head, u8 **, 4);
-    u8 *lo = head;
+    u8 * h3 = head;
+    u8 *lo = h3;
     if (node != 0) {
         do {
             if (M2C_FIELD(node, u32 *, 0x10) >= arg1) {
@@ -98,27 +99,31 @@ extern "C" void sub_main_00179300(u8 *arg0, u32 arg1) {
             }
         } while (node != 0);
     }
-    if (lo == head || M2C_FIELD(lo, u32 *, 0x10) > arg1) {
-        lo = head;
+    if (lo == h3 || M2C_FIELD(lo, u32 *, 0x10) > arg1) {
+        lo = h3;
     }
+    u32 h1 = arg1;
     sp0 = lo;
     u8 *val_2 = arg0 + 0x20;
-    sub_main_0018328C(&sp4, val_2, &sp0, head, sp0);
+    sub_main_0018328C(&sp4, val_2, &sp0, h3, sp0);
     u8 *hi2 = M2C_FIELD(arg0, u8 **, 0x4C);
     u8 *arg0_in = arg0;
     u8 *hi2_in = hi2;
     node = M2C_FIELD(hi2_in, u8 **, 4);
-    u8 *lo2 = hi2;
+    hi2_in = hi2;
+    u32 h4 = h1;
     if (node != 0) {
         do {
-            if (M2C_FIELD(node, u32 *, 0x10) >= arg1) {
-                lo2 = node;
-                node = M2C_FIELD(node, u8 **, 8);
+            if (M2C_FIELD(node, u32 *, 0x10) >= h4) {
+                hi2_in = node;
+                u8 * h5 = M2C_FIELD(node, u8 **, 8);
+                node = h5;
             } else {
                 node = M2C_FIELD(node, u8 **, 0xC);
             }
         } while (node != 0);
     }
+    u8 * h2 = hi2_in;
     {
         u8 *hi = M2C_FIELD(arg0_in, u8 **, 0x4C);
         {
@@ -129,13 +134,14 @@ extern "C" void sub_main_00179300(u8 *arg0, u32 arg1) {
                     u32 rhs = M2C_FIELD(node, u32 *, 0x10);
                     if (arg1 < rhs) {
                         hi = node;
-                        node = M2C_FIELD(node, u8 **, 8);
+                        u8 * h0 = M2C_FIELD(node, u8 **, 8);
+                        node = h0;
                     } else {
                         node = M2C_FIELD(node, u8 **, 0xC);
                     }
                 } while (node != 0);
             }
-            sp4 = lo2;
+            sp4 = h2;
             sp10 = hi;
         }
     }

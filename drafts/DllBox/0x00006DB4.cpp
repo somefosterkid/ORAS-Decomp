@@ -156,7 +156,7 @@ extern "C" s32 sub_DllBox_00006DB4(u8 *arg0, s32 arg1) {
     temp_r4 = M2C_FIELD(arg0, u8 **, 0x50);
     temp_r5 = temp_r4 + 0x400;
     temp_r0 = M2C_FIELD(temp_r4, u32 *, 0x558);
-    switch (temp_r0) {
+    switch ((u8)temp_r0) {
     case 0:
         goto sw0_0;
     case 1:
@@ -206,13 +206,15 @@ block_19:
             }
             sub_DllBox_0000EA90(M2C_FIELD(temp_r4, u8 **, 0), temp_r4 + 8, M2C_FIELD(temp_r4, u8 *, 0x532), M2C_FIELD(temp_r4, u8 *, 0x533), 0);
             if (!(temp_r0_3 == 0)) {
+                s32 h3 = 5;
                 M2C_FIELD(temp_r5, s32 *, 0x158) = (s32) (M2C_FIELD(temp_r4, u32 *, 0x558) + 1);
+                u8 * h1 = M2C_FIELD(arg0, u8 **, 0x50);
                 M2C_FIELD(arg0, s32 *, 0x40) = 0x57;
-                M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x50), s32 *, 0x554) = 8;
-                return 5;
+                M2C_FIELD(h1, s32 *, 0x554) = 8;
+                return h3;
             }
         }
-        M2C_FIELD(temp_r4, u32 *, 0x558) = 5U;
+        M2C_FIELD(temp_r4, u32 *, 0x558) = 0U;
         goto block_50;
 sw0_2:
         temp_r2 = M2C_FIELD(temp_r4, u8 *, 0x531);
@@ -234,13 +236,14 @@ sw0_2:
                 var_r5 = temp_r0_4;
             }
             temp_r3 = temp_r0_4 + 1;
+            s16 h0 = (s16)temp_r3;
+            var_ip = 0;
             var_r7 = 0;
             var_r2 = 0;
-            var_ip = 0;
             var_r1 = (s8) var_r8;
-            if (!(temp_r3 <= 0)) {
+            if (!(h0 <= 0)) {
                 do {
-                    if (!(var_r1 != var_r5)) {
+                    if (!(var_r5 != var_r1)) {
                         var_r7 = var_r2;
                         goto block_38;
                     }
@@ -263,7 +266,8 @@ block_38:
                     var_r2_2 += 1;
                     var_r1_2 -= 1;
                     if (!((s32) var_r1_2 >= 0)) {
-                        var_r1_2 = (s8) temp_r0_4;
+                        s32 h2 = (s8) temp_r0_4;
+                        var_r1_2 = h2;
                     }
                 } while ((s32) var_r2_2 < temp_r3);
             }

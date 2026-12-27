@@ -83,7 +83,7 @@ static inline u32 M2C_rev16(u32 x) { return ((x >> 8) & 0x00FF00FFU) | ((x << 8)
 
 
 
-extern "C" s32 sub_DllContest_0000BF20(s32 arg0, s32 arg1) {
+extern "C" u8 sub_DllContest_0000BF20(s32 arg0, s32 arg1) {
     s32 temp_r0;
     s32 temp_r0_2;
     s32 temp_r0_3;
@@ -92,6 +92,7 @@ extern "C" s32 sub_DllContest_0000BF20(s32 arg0, s32 arg1) {
     s32 temp_r2;
     s32 var_r0;
     if (arg1 != 0x154) {
+        s32 h1 = arg1;
         if (arg1 <= 0x154) {
             if (arg1 == 0x5B) {
                 return 1;
@@ -104,12 +105,13 @@ extern "C" s32 sub_DllContest_0000BF20(s32 arg0, s32 arg1) {
                 return 1;
             }
         } else {
+            s32 h4 = 0x22A;
             temp_r0_2 = arg1 - 0x22A;
-            if (arg1 == 0x22A) {
+            if (arg1 == h4) {
                 return 1;
             }
-            if (arg1 <= 0x22A) {
-                temp_r0_3 = (arg1 - 0x100) - 0xD3;
+            if (h1 <= 0x22A) {
+                temp_r0_3 = (h1 - 0x100) - 0xD3;
                 if (temp_r0_3 == 0 || temp_r0_3 == 0x28 || temp_r0_3 == 0x56) {
                     return 1;
                 }
@@ -117,6 +119,8 @@ extern "C" s32 sub_DllContest_0000BF20(s32 arg0, s32 arg1) {
                 return 1;
             }
         }
+        s32 h2 = arg1;
+        s32 h5 = arg1;
         if (arg1 != 0xC6) {
             if (arg1 <= 0xC6) {
                 if (arg1 == 0x2A) {
@@ -130,7 +134,8 @@ extern "C" s32 sub_DllContest_0000BF20(s32 arg0, s32 arg1) {
                     return 2;
                 }
             } else {
-                temp_r0_4 = arg1 - 0x14D;
+                s32 h3 = 0x14D;
+                temp_r0_4 = arg1 - h3;
                 if (arg1 == 0x14D) {
                     return 2;
                 }
@@ -151,19 +156,20 @@ extern "C" s32 sub_DllContest_0000BF20(s32 arg0, s32 arg1) {
                 return 1;
             }
             if (arg1 <= 0x1CA) {
-                if (arg1 == 0x18 || arg1 == 0x29 || arg1 == 0x9B) {
+                if (h2 == 0x18 || h2 == 0x29 || h2 == 0x9B) {
                     return 1;
                 }
             } else if (temp_r2 == 0x48 || temp_r2 == 0x56) {
                 return 1;
             }
+            s32 h0 = 2;
             if (arg1 == 0xA7) {
-                return 2;
+                return h0;
             }
             if (arg1 == 0xF8) {
                 return 1;
             }
-            if (arg1 == 0xFB) {
+            if (h5 == 0xFB) {
                 var_r0 = 3;
                 return var_r0;
             }

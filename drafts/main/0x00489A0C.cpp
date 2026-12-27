@@ -95,7 +95,9 @@ extern "C" void sub_main_00489A0C(u8 *arg0, s32 arg1, s32 arg2) {
     s32 var_r4;
     s32 arg1_in1 = arg1;
     if (arg2 != -1) {
-        var_r3 = *(s32 *)(M2C_FIELD(arg0, s32 *, 0x190) + ((arg2 * 0x24) + 0x20)) - arg1;
+        s32 h0 = 0x20;
+        s32 h1 = M2C_FIELD(arg0, s32 *, 0x190);
+        var_r3 = *(s32 *)(h1 + ((arg2 * 0x24) + h0)) - arg1;
         if (var_r3 > 0xFF) {
             var_r3 = 0xFF;
         } else if (var_r3 < 0) {

@@ -76,6 +76,7 @@ extern "C" s32 sub_DllKawaigari_00009BC8(KgWork *work, u8 *data, int width, int 
         int y = topY - lidL.y + ((eyeInL.y + eyeInR.y + lidL.y + lidR.y) >> 2);
         {
             KgMtx33 toImage;
+            s32 h0 = 1;
             int x = topX - lidL.x + ((eyeInR.x + eyeInL.x + lidL.x + lidR.x) >> 2);
             KgPoint16 p0(0, 0);
             KgPoint16 p1(0, 0);
@@ -106,17 +107,17 @@ extern "C" s32 sub_DllKawaigari_00009BC8(KgWork *work, u8 *data, int width, int 
             face_c5->m_points[73].x = toImage16(toImage.m[0], points[1]);
             face_c5->m_points[73].y = toImage16(toImage.m[1], points[1]);
             face_c5->m_points[64].x = toImage16(toImage.m[0], points[3]);
-            face_c5->m_points[64].y = toImage16(toImage.m[1], points[3]);
+            face_c5->m_points[64].y = toImage16(toImage.m[h0], points[3]);
             face_c5->m_points[70].x = toImage16(toImage.m[0], points[2]);
-            face_c5->m_points[70].y = toImage16(toImage.m[1], points[2]);
+            face_c5->m_points[70].y = toImage16(toImage.m[h0], points[2]);
             face_c5->m_points[65].x = toImage16(toImage.m[0], points[4]);
-            face_c5->m_points[65].y = toImage16(toImage.m[1], points[4]);
+            face_c5->m_points[65].y = toImage16(toImage.m[h0], points[4]);
             face_c5->m_points[69].x = toImage16(toImage.m[0], points[5]);
-            face_c5->m_points[69].y = toImage16(toImage.m[1], points[5]);
+            face_c5->m_points[69].y = toImage16(toImage.m[h0], points[5]);
             face_c5->m_points[75].x = toImage16(toImage.m[0], points[6]);
-            face_c5->m_points[75].y = toImage16(toImage.m[1], points[6]);
+            face_c5->m_points[75].y = toImage16(toImage.m[h0], points[6]);
             face_c5->m_points[71].x = toImage16(toImage.m[0], points[7]);
-            face_c5->m_points[71].y = toImage16(toImage.m[1], points[7]);
+            face_c5->m_points[71].y = toImage16(toImage.m[h0], points[7]);
         }
     }
     return 0;

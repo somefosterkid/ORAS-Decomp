@@ -69,7 +69,12 @@ extern "C" undefined1 sub_DllSecretBaseQR_000009A4(Unk_DllSecretBaseQR_vtable_00
                 sub_DllSecretBaseQR_000001C0(uVar11,((u8 *)param_1) + 0x20);
                 sub_DllSecretBaseQR_000001C8(*(undefined4 *)(*(int *)(((u8 *)param_1) + 0x40) + 500),((u8 *)param_1) + 0x24);
                 iVar4 = sub_DllSecretBaseQR_000001D0();
-                { int *at_0 = (int *)(*(int *)(((u8 *)param_1) + 0x40) + 0x1f8); *at_0 = **(int **)(iVar4 + 0x1c) + 0x2e29c; }
+                Unk_DllSecretBaseQR_vtable_000054D8 * h0 = param_1;
+                {
+                    int *at_0 = (int *)(*(int *)(((u8 *)h0) + 0x40) + 0x1f8);
+                    u32 h5 = iVar4 + 0x1c;
+                    *at_0 = **(int **)(h5) + 0x2e29c;
+                }
             }
             param_1->m_48 = 1;
             break;
@@ -90,11 +95,12 @@ extern "C" undefined1 sub_DllSecretBaseQR_000009A4(Unk_DllSecretBaseQR_vtable_00
             break;
         }
     case 2:
+        undefined4 h3 = param_2;
         {
             if (*(int *)(((u8 *)param_1) + 0x40) == 0) {
                 param_1->m_48 = 3;
             } else {
-                sub_DllSecretBaseQR_00002AF4(*(u32 *)((u8 *)((u8 *)param_1) + 0x40), param_2);
+                sub_DllSecretBaseQR_00002AF4(*(u32 *)((u8 *)((u8 *)param_1) + 0x40), h3, iVar4);
                 iVar4 = ((int)data_DllSecretBaseQR_000050B8);
                 bVar1 = param_1->m_59;
                 param_1->m_1ac = param_2;
@@ -103,7 +109,8 @@ extern "C" undefined1 sub_DllSecretBaseQR_000009A4(Unk_DllSecretBaseQR_vtable_00
                 if ((piVar5[1] & 1U) == 0) {
                     pcVar9 = (code *)*piVar5;
                 } else {
-                    pcVar9 = *(code **)(*piVar10 + *piVar5);
+                    s16 h1 = (s16)*piVar10;
+                    pcVar9 = *(code **)(*piVar5 + h1);
                 }
                 uVar7 = (*pcVar9)(piVar10);
                 param_1->m_59 = (unsigned char)uVar7;
@@ -111,7 +118,10 @@ extern "C" undefined1 sub_DllSecretBaseQR_000009A4(Unk_DllSecretBaseQR_vtable_00
                     iVar4 = *(int *)(((u8 *)param_1) + 0x40);
                     if (*(int *)(iVar4 + 0x8c) != 0) {
                         _ZdlPv(sub_DllSecretBaseQR_000001F8(*(int *)(iVar4 + 0x8c)));
-                        { undefined4 *at_1 = (undefined4 *)(iVar4 + 0x8c); *at_1 = 0; }
+                        {
+                            undefined4 *at_1 = (undefined4 *)(iVar4 + 0x8c);
+                            *at_1 = 0;
+                        }
                     }
                     sub_DllSecretBaseQR_00000200(iVar4,1);
                     uVar7 = (uint)param_1->m_59;
@@ -120,6 +130,7 @@ extern "C" undefined1 sub_DllSecretBaseQR_000009A4(Unk_DllSecretBaseQR_vtable_00
                         uVar2 = param_1->m_bb;
                         if (*(int *)(iVar4 + 0x8c) == 0) {
                             uVar11 = 1;
+                            s32 h4 = 0;
                             switch (uVar2) {
                             case 0:
                             case 1:
@@ -127,11 +138,17 @@ extern "C" undefined1 sub_DllSecretBaseQR_000009A4(Unk_DllSecretBaseQR_vtable_00
                             case 4:
                             case 5:
                             case 10:
-                                uVar11 = 0;
+                                uVar11 = (s16)h4;
                             }
                             sub_DllSecretBaseQR_00002420(iVar4,0,1,uVar11);
-                            { undefined1 *at_2 = (undefined1 *)(iVar4 + 0x9c); *at_2 = uVar2; }
-                            { undefined1 *at_3 = (undefined1 *)(iVar4 + 0x91); *at_3 = 1; }
+                            {
+                                undefined1 *at_2 = (undefined1 *)(iVar4 + 0x9c);
+                                *at_2 = uVar2;
+                            }
+                            {
+                                undefined1 *at_3 = (undefined1 *)(iVar4 + 0x91);
+                                *at_3 = 1;
+                            }
                             *(undefined1 *)(iVar4 + 0x90) = 1;
                             sub_DllSecretBaseQR_00000200(iVar4,0);
                         }
@@ -140,11 +157,13 @@ extern "C" undefined1 sub_DllSecretBaseQR_000009A4(Unk_DllSecretBaseQR_vtable_00
                     } else if (!(param_1->m_e4 == '\0')) {
                         param_1->m_e4 = 0;
                     } else {
+                        u8 * h2 = (u8 *)param_1;
                         sub_DllSecretBaseQR_00002564 (*(undefined4 *)(((u8 *)param_1) + 0x40),(int)*(signed char *)(data_DllSecretBaseQR_0000502C + uVar7));
-                        sub_DllSecretBaseQR_0000237C (*(undefined4 *)(((u8 *)param_1) + 0x40), (int)*(signed char *)(data_DllSecretBaseQR_000050A0 + (uint)param_1->m_59), *(undefined4 *)(((u8 *)param_1) + (uint)param_1->m_59 * 4 + 0x5c));
+                        sub_DllSecretBaseQR_0000237C (*(undefined4 *)(((u8 *)param_1) + 0x40), (int)*(signed char *)(data_DllSecretBaseQR_000050A0 + (uint)param_1->m_59), *(undefined4 *)((h2) + (uint)param_1->m_59 * 4 + 0x5c));
                     }
                 }
-                if (param_1->m_58 != '\0') {
+                s32 h6 = param_1->m_58;
+                if (h6 != '\0') {
                     param_1->m_48 = 3;
                 }
                 param_1->m_c0 = 0xff;
@@ -183,7 +202,10 @@ extern "C" undefined1 sub_DllSecretBaseQR_000009A4(Unk_DllSecretBaseQR_vtable_00
                 }
                 if (*(int **)(((u8 *)param_1) + 0x40) != (int *)0x0) {
                     (**(code **)(**(int **)(((u8 *)param_1) + 0x40) + 0x18))(*(int **)(((u8 *)param_1) + 0x40));
-                    { undefined4 *at_5 = (undefined4 *)(((u8 *)param_1) + 0x40); *at_5 = 0; }
+                    {
+                        undefined4 *at_5 = (undefined4 *)(((u8 *)param_1) + 0x40);
+                        *at_5 = 0;
+                    }
                 }
             }
             iVar4 = sub_DllSecretBaseQR_000001F0();

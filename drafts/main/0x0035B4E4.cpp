@@ -17,49 +17,53 @@ static __forceinline void ShowSlot(Unk_main_ScrollList *self, u32 i, bool visibl
 }
 
 extern "C" void sub_main_0035B4E4(Unk_main_ScrollList *self, s32 dir, f32 offset) {
-    f32 top = self->m_20 - self->m_28 * (f32)self->m_2c;
-    f32 upper = top + self->m_28 * 0.5f;
-    f32 lower = top - self->m_28 * (f32)(self->m_2c + self->m_c) - self->m_28 * 0.5f;
+    Unk_main_ScrollList * h1 = self;
+    f32 h0 = h1->m_28 * 0.5f;
+    f32 h3 = h1->m_28 * 0.5f;
+    f32 top = h1->m_20 - h1->m_28 * (f32)h1->m_2c;
+    f32 upper = top + h3;
+    f32 h2 = top;
+    f32 lower = h2 - h1->m_28 * (f32)(h1->m_2c + h1->m_c) - h0;
     s32 wrapped = 0;
-    for (u32 i = 0; i < self->m_c; i++) {
-        if (self->m_94 != i) {
+    for (u32 i = 0; i < h1->m_c; i++) {
+        if (h1->m_94 != i) {
             Vec3 pos;
-            sub_main_004C64BC(&pos, self, self->m_8[i].m_0);
+            sub_main_004C64BC(&pos, h1, h1->m_8[i].m_0);
             pos.y += offset;
             if (dir < 0) {
                 if (pos.y <= lower) {
-                    pos.y += self->m_28 * (f32)self->m_c;
-                    s32 index = (s32)((self->m_98 - 1.0f) + (f32)self->m_2c);
+                    pos.y += h1->m_28 * (f32)h1->m_c;
+                    s32 index = (s32)((h1->m_98 - 1.0f) + (f32)h1->m_2c);
                     if (index < 0) {
-                        ShowSlot(self, i, false);
+                        ShowSlot(h1, i, false);
                     } else {
-                        ShowSlot(self, i, true);
-                        self->m_44->vf2(self->m_48, self->m_8, i, index);
+                        ShowSlot(h1, i, true);
+                        h1->m_44->vf2(h1->m_48, h1->m_8, i, index);
                     }
                     wrapped = 1;
                 }
             } else if (upper < pos.y) {
-                pos.y -= self->m_28 * (f32)self->m_c;
-                s32 index = (s32)((f32)(self->m_c + self->m_2c) + self->m_98);
-                if (self->m_10 <= (u32)index) {
-                    ShowSlot(self, i, false);
+                pos.y -= h1->m_28 * (f32)h1->m_c;
+                s32 index = (s32)((f32)(h1->m_c + h1->m_2c) + h1->m_98);
+                if (h1->m_10 <= (u32)index) {
+                    ShowSlot(h1, i, false);
                 } else {
-                    ShowSlot(self, i, true);
-                    self->m_44->vf2(self->m_48, self->m_8, i, index);
+                    ShowSlot(h1, i, true);
+                    h1->m_44->vf2(h1->m_48, h1->m_8, i, index);
                 }
                 wrapped = 1;
             }
-            Unk_main_ScrollPane *pane = sub_main_004C9138(self->m_4, self->m_8[i].m_0);
+            Unk_main_ScrollPane *pane = sub_main_004C9138(h1->m_4, h1->m_8[i].m_0);
             if (pane) {
                 pane->SetTranslate(pos);
             }
         }
     }
     Vec3 cursor;
-    sub_main_004C64BC(&cursor, self, self->m_8[self->m_bc].m_0);
+    sub_main_004C64BC(&cursor, h1, h1->m_8[h1->m_bc].m_0);
     cursor.y += offset;
-    sub_main_00358AF0(self, self->m_8[self->m_bc].m_0, &cursor);
-    if (wrapped && self->m_38 != -1) {
-        sub_main_0044FC88(self->m_38, 0, -1, 0);
+    sub_main_00358AF0(h1, h1->m_8[h1->m_bc].m_0, &cursor);
+    if (wrapped && h1->m_38 != -1) {
+        sub_main_0044FC88(h1->m_38, 0, -1, 0);
     }
 }

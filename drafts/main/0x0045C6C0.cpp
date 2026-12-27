@@ -16,19 +16,21 @@ extern "C" void sub_0014EA9C(int, int, int);
 extern "C" void sub_main_003016E0(void *dst, u32 size);
 void sub_removed(int, int, int);
 
+static inline void Part_sub_main_0045C6C0(Unk_MoveModelSave *self, u32 index, const Unk_main_MoveModel_0045C6C0 *model, Unk_MoveModelSaveEntry *entry) {
+    if (entry->m_0 & 1) {
+        sub_removed(0, 0, 0);
+        Unk_MoveModelSaveEntry *arg1_0 = entry;
+        sub_main_003016E0(&self->entries[index], sizeof(Unk_MoveModelSaveEntry));
+    }
+    entry->m_0 = model->m_4;
+}
 extern "C" void sub_main_0045C6C0(Unk_MoveModelSave *self, u32 index, const Unk_main_MoveModel_0045C6C0 *model) {
     if (index >= 0x20) {
         sub_0014EA9C(0, 0, 0);
         return;
     }
     Unk_MoveModelSaveEntry *entry = &self->entries[index];
-    if (entry->m_0 & 1) {
-        
-        sub_removed(0, 0, 0);
-        Unk_MoveModelSaveEntry *arg1_0 = entry;
-        sub_main_003016E0(&self->entries[index], sizeof(Unk_MoveModelSaveEntry));
-    }
-    entry->m_0 = model->m_4;
+    Part_sub_main_0045C6C0(self, index, model, entry);
     entry->m_4 = model->m_c;
     entry->m_6 = model->m_e;
     entry->m_8 = model->m_10;

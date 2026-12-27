@@ -108,15 +108,15 @@ static __forceinline F5 Step1(u8 *arg0, u8 *arg2, u8 *temp_r1) {
     return spC;
 }
 extern "C" u8 *sub_main_00342950(u8 *arg0, s32 arg1, u8 *arg2, s32 arg3, u64 arg4, s32 arg6) {
+    u8 * h0_1 = arg0;
     u8 * arg2_self = arg2;
     F5 spC;
     u8 *temp_r0;
     u8 *temp_r1;
     u8 *var_r0;
     M2C_FIELD(arg0, s32 *, 0x2C) = arg3;
-    M2C_FIELD(arg0, s32 **, 0) = &data_005DCEC4;
-    u8 *src2 = arg2_self;
-    M2C_FIELD(arg0, u8 **, 4) = src2;
+    M2C_FIELD(h0_1, s32 **, 0) = &data_005DCEC4;
+    M2C_FIELD(arg0, u8 **, 4) = arg2_self;
     M2C_FIELD(arg0, f32 *, 0x30) = M2C_FIELD(&arg4, f32 *, 0);
     M2C_FIELD((arg0 + 0x30), f32 *, 4) = M2C_FIELD(&arg4, f32 *, 4);
     M2C_FIELD(arg0, s32 *, 0xC) = 0;

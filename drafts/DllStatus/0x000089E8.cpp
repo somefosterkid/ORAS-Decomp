@@ -150,8 +150,8 @@ static void sub_DllStatus_000089E8_body(u8 *arg0, s32 k0) {
     sp78[11] = 0;
     sp78[12] = 1;
     sp78[0] = 8;
-    sp78[13] = 0;
     sp78[15] = 0;
+    sp78[13] = 0;
     sp78[14] = 4;
     s32 k0_in = k0;
     sub_DllStatus_00000700(M2C_FIELD(arg0_in, u8 ***, 0x58), temp_r6, &sp78[0], 0);

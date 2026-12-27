@@ -14,7 +14,7 @@ extern code * data_0000072C;
 extern "C" void sub_DllBattle_000D0F48(u8 *param_1, u8 *param_2, undefined4 param_3)
 {
   u8 * param_1_l = param_1;
-  undefined4 param_3_l = param_3;
+  s32 param_3_l = param_3;
   uint uVar2 = param_2[0x19];
   u8 *base1 = param_1_l + 0x428;
   if (0x18 <= uVar2) {

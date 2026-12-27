@@ -22,14 +22,17 @@ extern "C" void sub_DllBag_0000C178(...);
 extern "C" void sub_DllBag_0000CA88(u8 *);
 void sub_DllBag_00000320(s32 a0);
 s32 sub_DllBag_00000268(s32 a0, s32 a1, s32 a2, s32 a3);
+static inline undefined4 Finish(u8 *arg0, u32 code, undefined4 next) {
+    *(u32 *)(*(u8 **)(arg0 + 0x58) + 0x77c) = code;
+    return next;
+}
 static undefined4 sub_DllBag_0000FAD8_body(u8 *param_1, s32 k0) {
     u8 *param_1_s = param_1;
     int iVar1;
     undefined4 uVar2;
     int *piVar3;
     int *piVar4;
-    undefined2 uStack_20;
-    short sStack_1e;
+    u16 uStack_20[2];
     piVar4 = (int *)(param_1 + 8);
     piVar3 = *(int **)(param_1 + 0x58);
     iVar1 = sub_DllBag_000004F8(piVar3[10]);
@@ -55,15 +58,14 @@ static undefined4 sub_DllBag_0000FAD8_body(u8 *param_1, s32 k0) {
             sub_DllBag_0000CA88(param_1);
             sub_DllBag_0000C0A0(param_1);
         } else {
-            uStack_20 = *(u16 *)(piVar3 + 0x13);
-            sStack_1e = *(ushort *)((int)piVar3 + 0x4e) - *(u16 *)(piVar3 + 0x14);
-            sub_DllBag_0000C178(*piVar3,piVar3[4],&uStack_20,param_1 + 0x5c, *(short *)(param_1 + 0x30) != 0,1);
+            uStack_20[0] = *(u16 *)(piVar3 + 0x13);
+            uStack_20[1] = *(ushort *)((int)piVar3 + 0x4e) - piVar3[0x14];
+            sub_DllBag_0000C178(*piVar3,piVar3[4],uStack_20,param_1 + 0x5c, *(u16 *)((u8 *)piVar4 + 0x30) != 0,1);
         }
         sub_DllBag_000001E8(*(undefined4 *)(*piVar3 + 8),2,3,0);
         sub_DllBag_00000268(((int)0x60024),0,0xffffffff,0);
         *(undefined4 *)(param_1_s + 0x44) = 0x19;
-        *(undefined4 *)(*(int *)(param_1_s + 0x58) + 0x77c) = 0x60000;
-        return 3;
+        return Finish(param_1_s, 0x60000, 3);
     }
     if (iVar1 == 1) {
         iVar1 = *(int *)(param_1_s + 0x58);

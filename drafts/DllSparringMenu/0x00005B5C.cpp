@@ -8,14 +8,13 @@ extern "C" void sub_DllSparringMenu_00005B5C(Unk_SM5B98_Listener *listener, s32 
     self.m_8c = 0;
     if (value == 1) {
         value2 = 2;
-    } else {
-        if (value != 0x10) {
-            if (value == 0x11) {
-                self.m_88 = 4;
-            }
-            return;
-        }
+    } else if (value == 0x10) {
         value2 = 3;
+    } else {
+        if (value == 0x11) {
+            self.m_88 = 4;
+        }
+        return;
     }
     self.m_88 = value2;
 }

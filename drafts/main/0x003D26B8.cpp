@@ -50,18 +50,21 @@ extern "C" s32 sub_main_003D26B8(Unk_sub_main_003D26B8_Self *self, Unk_sub_main_
         }
         sub_main_00369098(ctx)->m_28 = self;
         sub_main_0016A720(ctx->m_1c->m_0->m_1c8d4, 0x9B);
+        u16 h2 = (u16)sub_main_00153310(FindPlayer(self->m_18));
         const s32 &k = 0;
         const s32 &k_2 = 0;
-        sub_main_00478B60(0x235, sub_main_00153310(FindPlayer(self->m_18)), k, k_2);
+        sub_main_00478B60(0x235, h2, k, k_2);
         self->m_24 = 0;
         self->m_20++;
         break;
     case 3:
+        Unk_sub_main_003D26B8_Self * h0 = self;
         if (self->m_24 != 0) {
             s32 type;
+            s32 h1 = sub_main_0019C3C0(self->m_24)->m_2c;
             s32 value;
-            sub_main_0019C3C8(sub_main_0019C3C0(self->m_24)->m_2c, &type, &value);
-            Unk_sub_main_003D26B8_Player *const &player = self->m_18;
+            sub_main_0019C3C8(h1, &type, &value);
+            Unk_sub_main_003D26B8_Player *const &player = h0->m_18;
             switch (type) {
             case 0:
                 {
@@ -108,7 +111,8 @@ extern "C" s32 sub_main_003D26B8(Unk_sub_main_003D26B8_Self *self, Unk_sub_main_
                 sub_main_0044ED28(delay, 1.0f);
             }
             Unk_sub_main_003D26B8_World *world = ctx->m_1c;
-            u32 id = LookupPlayer(world->m_14);
+            Unk_sub_main_003D26B8_Player * h3 = world->m_14;
+            u32 id = LookupPlayer(h3);
             sub_main_0012CC5C(ctx, id, sub_main_004D2D84(id, world->m_0->m_129a0));
             self->m_20++;
             break;

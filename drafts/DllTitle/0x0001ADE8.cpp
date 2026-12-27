@@ -35,8 +35,7 @@ static __forceinline void CopyBytes(const u8 *end, const u8 *const &from, u8 *to
 static __forceinline bool Write(RingBuffer<u8> *ring, const u8 *from, const u8 *end)
 {
     if (from != end) {
-        RingBuffer<u8> * ring_in = ring;
-        u32 size = ring_in->m_size + ((u32) (end - from));
+        u32 size = ring->m_size + ((u32) (end - from));
         if (size <= ring->m_capacity) {
             u32 tail = ring->m_head + ring->m_size;
             if (tail >= ring->m_capacity) {
@@ -188,15 +187,13 @@ extern "C" u32 sub_DllTitle_0001ADE8(Unk_DllTitle_this_000108B8 *self, const u8 
             }
             Reset(self);
             return 0x43;
-        }
-        if (!Write(&buffer->m_4, data + *pos, data + *pos + size)) {
+        } else if (!Write(&buffer->m_4, data + *pos, data + *pos + size)) {
             return 0x44;
         }
         buffer->m_44.m_ptr->m_size += size;
         buffer->m_44.m_ptr->m_total += size;
         *pos += size;
-        u32 hasTime_in = hasTime;
-        if (!hasTime_in) {
+        if (!hasTime) {
         } else {
             if (((u32) (buffer->m_44.m_ptr->m_total & 3))) {
                 u8 pad[4];

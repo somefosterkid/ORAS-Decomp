@@ -69,8 +69,8 @@ extern "C" void sub_DllBattle_000A7064(Unk_DllBattle_ArgReader *self, Unk_DllBat
         }
     }
     {
-        Vec3 pos;
         Vec3 offset;
+        Vec3 pos;
         Vec3 rot;
         Vec3 scale;
         Vec3 *to_at = &to;

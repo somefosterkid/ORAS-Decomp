@@ -1,8 +1,9 @@
-//@flags: fpreg
+//@flags: O2
 //! 0x004CD758 sub_main_004CD758
 #include "types.h"
 #include <math.h>
 #include "main/sub_main_004CD758.h"
+#include "main/Unk_main_Obj_004EDA90.h"
 /*
  * This header contains macros emitted by m2c in "valid syntax" mode,
  * which can be enabled by passing `--valid-syntax` on the command line.
@@ -79,7 +80,7 @@ typedef s64 M2C_UNK64;
 #define M2C_CMP_STR(a, b) (0)
 #define M2C_TAS_B(a) (0)
 
-static __forceinline bool IsNear(const f32 &a, const f32 &b, const f32 &eps) {
+static __forceinline bool IsNear(f32 a, f32 b, f32 eps) {
     return fabsf(a - b) <= eps;
 }
 

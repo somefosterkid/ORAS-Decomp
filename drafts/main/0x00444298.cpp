@@ -287,7 +287,7 @@ block_34:
 loop_36:
                 var_r5_2 = -1;
                 temp_r4_2 = temp_r8 + (var_sl * 0x298);
-                if (!(M2C_FIELD(temp_r4_2, s32 *, 0x414) == 0xFF)) {
+                if (!(M2C_FIELD(temp_r4_2, s32 *, 0x414) == 0)) {
                     var_r5_2 = 0xA;
                     goto block_111;
                 }

@@ -87,21 +87,19 @@ static inline u32 M2C_rev16(u32 x) { return ((x >> 8) & 0x00FF00FFU) | ((x << 8)
 static inline s32 ihget_ub_main_00350150_0_c(u8 * p) { return M2C_FIELD(p, s32 *, 4); }
 //! 0x00350150 sub_main_00350150
 extern "C" u8 *sub_main_00350150(u8 *arg0, s32 arg1) {
-    
     int k17 = 1;
-    
     u8 *temp_r3;
-  
-    s8 temp_r0;
-  u8 * arg0_l = arg0;
-
+    s32 h1 = (arg1 * 0x1C) + 4;
+    u32 temp_r0;
+    u8 * arg0_l = arg0;
     int k17_t86 = k17;
-
     *(s32 *)(ihget_ub_main_00350150_0_c(arg0_l) + (arg1 * 0x1C)) = k17_t86;
-    *(s32 *)(ihget_ub_main_00350150_0_c(arg0_l) + ((arg1 * 0x1C) + 4)) = 0;
+    s32 h0 = ihget_ub_main_00350150_0_c(arg0_l) + (h1);
+    *(s32 *)(h0) = 0;
     temp_r0 = ihget_ub_main_00350150_0_c(arg0_l);
+    u8 * h2 = (u8 *) ((u16)temp_r0 + ((arg1 * 0x1C) + 0xC));
     temp_r3 = *(u8 * *)(temp_r0 + ((arg1 * 0x1C) + 8));
     u8 * temp_r3_l = temp_r3;
-    CopyBlockTo<u32, 3>((u32 *) &M2C_FIELD(((u8 *) (temp_r0 + ((arg1 * 0x1C) + 0xC))), s32 *, 0), (const u32 *) &M2C_FIELD(temp_r3_l, s32 *, 0));
+    CopyBlockTo<u32, 3>((u32 *) &M2C_FIELD((h2), s32 *, 0), (const u32 *) &M2C_FIELD(temp_r3_l, s32 *, 0));
     return temp_r3;
 }

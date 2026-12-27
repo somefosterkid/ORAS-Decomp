@@ -102,7 +102,7 @@ extern "C" s32 sub_DllSangoZukan_0002A3B8(s32 unused0, u32 arg1, u32 arg2) {
         M2C_FIELD(&data_DllSangoZukan_00000000, u16 *, 4) = 0x7DU;
         M2C_FIELD(&data_DllSangoZukan_00000000, u16 *, 6) = 0x24U;
         M2C_FIELD(&data_DllSangoZukan_00000000, u16 *, 8) = 0x10U;
-        M2C_FIELD(&data_DllSangoZukan_00000000, u16 *, 0xA) = 0x24U;
+        { u16 *at_4 = &M2C_FIELD(&data_DllSangoZukan_00000000, u16 *, 0xA); *at_4 = 0x24U; }
         M2C_FIELD(&data_DllSangoZukan_00000000, u16 *, 0xC) = 0x80U;
         M2C_FIELD(&data_DllSangoZukan_00000000, u16 *, 0xE) = 0x36U;
         {

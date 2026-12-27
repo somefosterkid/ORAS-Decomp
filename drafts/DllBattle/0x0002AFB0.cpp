@@ -18,13 +18,14 @@ static __forceinline void SetSlot(Unk_DllBattle_ItemSlot *slot, u16 item, u32 li
 }
 extern "C" void sub_DllBattle_0002AFB0(void *self, Unk_DllBattle_ItemSlots *slots, u16 item, u32 limit, bool current) {
     if (current) {
-        SetSlot(&slots->m_current, item, limit);
+        u16 h0 = (u16)limit;
+        SetSlot(&slots->m_current, item, h0);
         if (slots->m_changed != 0) {
             Unk_DllBattle_ItemSlot * arg1_0 = &slots->m_base;
             sub_DllBattle_00063FA0(arg1_0, slots);
         }
     } else {
-        u8 arg2_2 = limit;
+        s32 arg2_2 = limit;
         SetSlot(&slots->m_base, item, arg2_2);
         slots->m_changed = 0;
     }

@@ -22,33 +22,49 @@ static __forceinline void SetSlot(Unk_DllBattle_0008F474_Item* item, Unk_DllBatt
 
 extern "C" void sub_DllBattle_0008F474(Unk_DllBattle_ArgReader* r, Unk_DllBattle_0008F474_Obj* obj, Unk_DllBattle_ArgCtx* ctx)
 {
-  Unk_DllBattle_ArgReader* r_l = r;
-    s32 len = Length(ctx->m_4);
-    u32 index = ctx->m_c;
+    Unk_DllBattle_0008F474_Item** old;
+    u32 ver;
+    u32 id;
+    u32 kind;
+    u32 index;
+    s32 len;
+    Unk_DllBattle_0008F474_Obj* obj_l;
+    obj_l = obj;
+    len = Length(ctx->m_4);
+    index = ctx->m_c;
     u32 ids[5];
     u32 multi;
     u32 alt;
-    sub_003C4E88(r_l, &ids[0], 1);
-    sub_003C4E88(r_l, &ids[1], 1);
-    sub_003C4E88(r_l, &ids[2], 1);
-    sub_003C4E88(r_l, &ids[3], 1);
-    sub_003C4E88(r_l, &ids[4], 1);
-    sub_003C4E88(r_l, &multi, 1);
-    sub_003C4E88(r_l, &alt, 1);
-    u32 kind = obj->vf96();
-    if (kind == 0xFF)
+    sub_003C4E88(r, &ids[0], 1);
+    sub_003C4E88(r, &ids[1], 1);
+    sub_003C4E88(r, &ids[2], 1);
+    sub_003C4E88(r, &ids[3], 1);
+    sub_003C4E88(r, &ids[4], 1);
+    sub_003C4E88(r, &multi, 1);
+    sub_003C4E88(r, &alt, 1);
+    kind = obj_l->vf96();
+    if (kind == 0xFF) {
         sub_DllBattle_000003A8(0, 0, 0);
-    u32 id = ids[kind];
-    u32 ver = obj->m_6e8;
-    if (ver - 1 >= 0x19)
+    }
+    id = ids[kind];
+    ver = obj_l->m_6e8;
+    if (ver - 1 >= 0x19) {
         ver = 4;
-    if (id - 0x52 <= 0x18)
+    }
+    if (id - 0x52 > 0x18) {
+        if (id - 0x6B > 0x18) {
+            if (id - 0x52 <= 0x18) {
+                id = ver + 0x51;
+            }
+        } else {
+            id = ver + 0x6A;
+        }
+    } else if (id - 0x52 <= 0x18) {
         id = ver + 0x51;
-    else if (id - 0x6B <= 0x18)
-        id = ver + 0x6A;
-    Unk_DllBattle_0008F474_Item** old = obj->m_300[index];
+    }
+    old = obj_l->m_300[index];
     if (old != 0) {
-        s32 oldCount = obj->m_2d8[index];
+        s32 oldCount = obj_l->m_2d8[index];
         for (s32 i = 0; i < oldCount; i++) {
             if (old[i] != 0) {
                 sub_DllBattle_000003A8(0, 0, 0);
@@ -58,31 +74,42 @@ extern "C" void sub_DllBattle_0008F474(Unk_DllBattle_ArgReader* r, Unk_DllBattle
         sub_DllBattle_000012D8(old);
     }
     if (index < 10) {
-        void* heap = obj->m_1c;
+        void* heap = obj_l->m_1c;
         s32 n;
-        if (multi == 0)
+        if (multi != 0) {
+            n = sub_DllBattle_0005BA64(obj_l, 0);
+        } else {
             n = 1;
-        else
-            n = sub_DllBattle_0005BA64(obj, 0);
-        obj->m_300[index] = static_cast<Unk_DllBattle_0008F474_Item**>(sub_DllBattle_00001C70(n * sizeof(Unk_DllBattle_0008F474_Item*), heap));
-        obj->m_2d8[index] = n;
+        }
+        obj_l->m_300[index] = static_cast<Unk_DllBattle_0008F474_Item**>(sub_DllBattle_00001C70(n * sizeof(Unk_DllBattle_0008F474_Item*), heap));
+        obj_l->m_2d8[index] = n;
         Unk_DllBattle_0008F474_Desc desc;
         desc.m_4 = data_DllBattle_000E3700;
-        Unk_DllBattle_0008F474_Ctx* c = obj->m_2d4;
-        desc.m_0 = obj->m_d4;
+        Unk_DllBattle_0008F474_Ctx* c = obj_l->m_2d4;
+        desc.m_0 = obj_l->m_d4;
         desc.m_4.m_0 = id;
-        desc.m_4.m_8 = sub_DllBattle_0005D248(obj->m_1a0, 0x1F, id, 0);
-        for (s32 i = 0; i < n; i++) {
-            bool flag = alt != 0;
-            void* mem = sub_DllBattle_000001E8(sizeof(Unk_DllBattle_0008F474_Item), c->m_0->m_1c);
-            Unk_DllBattle_0008F474_Item* item = 0;
-            if (mem != 0)
-                item = sub_DllBattle_0005EC48(mem, &desc, c->m_0, flag);
-            sub_DllBattle_00001860(&c->m_4, &c->m_8, &item->m_b0);
-            if (len != 0)
-                item->m_b0.m_c = len;
-            SetSlot(item, &obj->m_300[index][i]);
-            obj->m_300[index][i] = item;
+        u32 h2 = sub_DllBattle_0005D248(obj_l->m_1a0, 0x1F, id, 0);
+        desc.m_4.m_8 = h2;
+        s32 i = 0;
+        if (i < n) {
+            for (;;) {
+                bool flag = alt != 0;
+                void* mem = sub_DllBattle_000001E8(sizeof(Unk_DllBattle_0008F474_Item), c->m_0->m_1c);
+                Unk_DllBattle_0008F474_Item* item = 0;
+                if (mem != 0) {
+                    item = sub_DllBattle_0005EC48(mem, &desc, c->m_0, flag);
+                }
+                sub_DllBattle_00001860(&c->m_4, &c->m_8, &item->m_b0);
+                if (len != 0) {
+                    item->m_b0.m_c = len;
+                }
+                SetSlot(item, &obj_l->m_300[index][i]);
+                obj_l->m_300[index][i] = item;
+                i++;
+                if (i >= n) {
+                    break;
+                }
+            }
         }
     } else {
         sub_DllBattle_000003A8(0, 0, 0);

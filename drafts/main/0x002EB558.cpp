@@ -1,22 +1,22 @@
+//@flags: fpreg
 //! 0x002EB558 sub_main_002EB558
 #include "types.h"
-#include "main/Unk_VertexLight_002EB558.h"
+#include <new>
 #include "main/Unk_002EB558_2.h"
+#include "main/Unk_SceneNodeAttach.h"
 
-static __forceinline Unk_ResVertexLight_002EB558 *CastRes(Unk_Block0D0 *const &res) {
-    if (res && (0x40000222 & ~res->m_0) == 0) {
-        return static_cast<Unk_ResVertexLight_002EB558 *>(res);
+extern "C" Unk_main_vtable_005DB4C8 *sub_main_002EB558(Unk_Obj17CBase *parent, Unk_Block0D0 *block, u32 arg, Unk_Heap *heap) {
+  Unk_Heap *heap_c = heap;
+  Unk_Obj17CBase * parent_l = parent;
+  Unk_Block0D0 * block_l = block;
+  u32 arg_l = arg;
+  Unk_Heap * heap_l = heap_c;
+    Unk_Ref<Unk_ResVertexLight_002EB558> res = Unk_AsResVertexLight(block_l);
+    void *mem = heap_l->Alloc(sizeof(Unk_main_vtable_005DB4C8), 4);
+    Unk_main_vtable_005DB4C8 *light = new (mem) Unk_main_vtable_005DB4C8(heap_l, res.m_p, arg_l);
+    light->CloneSource(heap_l);
+    if (parent_l) {
+        AttachChildNode(parent_l, light);
     }
-    return 0;
-}
-
-extern "C" void sub_main_002EB558(Unk_SceneNode_002EB558 *parent, Unk_Block0D0 *res, u32 arg, Unk_Heap *heap) {
-    Unk_ResVertexLight_002EB558 *src = CastRes(res);
-    Unk_VertexLight_002EB558 *light = new (heap->Alloc(sizeof(Unk_VertexLight_002EB558), 4)) Unk_VertexLight_002EB558(heap, src, arg);
-    light->CloneSource(heap);
-    Unk_SceneNode_002EB558 *node = reinterpret_cast<Unk_SceneNode_002EB558 *>(light);
-    if (parent) {
-        parent->AttachChild(node);
-    }
-    return;
+    return light;
 }

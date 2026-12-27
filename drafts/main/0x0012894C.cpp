@@ -1,4 +1,4 @@
-//@flags: fpreg
+//@flags: O2
 //! 0x0012894C sub_main_0012894C
 #include "types.h"
 #include "InlineCopy.h"
@@ -88,19 +88,31 @@ extern "C" void sub_main_001288DC(u8 *arc, s32 a1, u32 size, void *buf, s32 *sta
 extern "C" void *sub_main_0012BB30(u8 **heap, s32 size, s32 align, s32 flag);
 
 static __forceinline void *Step1(u8 **temp_r6, s32 sp4) { s32 align; void *temp_r0_2; align = 0 - M2C_FIELD ( * temp_r6 , s32 ( * * ) ( u8 * * ) , 0x1C ) ( temp_r6 ) ; u8 * * temp_r6_in = temp_r6 ; temp_r0_2 = sub_main_0012BB30 ( temp_r6_in , sp4 , align , 1 ) ; return temp_r0_2; }
+static inline s32 HeaderSize(u8 *arc) {
+    u8 **question = sub_main_00128DB4(arc, M2C_FIELD(arc, u8 ***, 4));
+    u8 **question_s = question;
+    s32 pos = M2C_FIELD(*question, s32 (**)(u8 **), 0x20)(question);
+    if (question != 0) {
+        M2C_FIELD(*question, void (**)(u8 **), 4)(question_s);
+    }
+    s32 size = 0;
+    sub_main_001288DC(arc, pos, 4, &size, 0);
+    return size;
+}
+static inline s32 Sign(u8 *arc) {
+    s32 sign = M2C_FIELD(arc, s32 *, 0x4C) >> 0x1F;
+    sign++;
+    return sign;
+}
 extern "C" void sub_main_0012894C(u8 *arg0, u32 arg1, u8 *arg2) {
     s32 sign;
     s32 align;
-    s32 temp_r7;
     u8 *elem;
-    u8 **temp_r0;
     u8 **temp_r6;
     u8 **temp_r0_3;
     void *temp_r0_2;
     {
-        s32 sp4;
-        sign = M2C_FIELD(arg0, s32 *, 0x4C) >> 0x1F;
-        sign++;
+        sign = Sign(arg0);
         if (sign != 0) {
             u8 * v_3C = M2C_FIELD(arg0, u8 * *, 0x3C);
             u32 val = (u32)M2C_FIELD(arg0, u16 *, 0x34);
@@ -115,19 +127,9 @@ extern "C" void sub_main_0012894C(u8 *arg0, u32 arg1, u8 *arg2) {
             CopyBlockTo<s32, 3>(&M2C_FIELD(arg2, s32 *, 0), &M2C_FIELD(elem, s32 *, 0));
             return;
         }
-        {
-            u8 ** rc = sub_main_00128DB4(arg0, M2C_FIELD(arg0, u8 ***, 4));
-            temp_r0 = rc;
-        }
-        temp_r7 = M2C_FIELD(*temp_r0, s32 (**)(u8 **), 0x20)(temp_r0);
-        if (temp_r0 != 0) {
-            M2C_FIELD(*temp_r0, void (**)(u8 **), 4)(temp_r0);
-        }
-        sp4 = 0;
-        sub_main_001288DC(arg0, temp_r7, 4, &sp4, 0);
-        temp_r6 = M2C_FIELD(arg0, u8 ***, 4);
-        temp_r0_2 = Step1(temp_r6, sp4);
-        sub_main_001288DC(arg0, 0, sp4, temp_r0_2, 0);
+        s32 size = HeaderSize(arg0);
+        temp_r0_2 = Step1(M2C_FIELD(arg0, u8 ***, 4), size);
+        sub_main_001288DC(arg0, 0, size, temp_r0_2, 0);
         temp_r0_3 = sub_main_00128DB4(arg0, M2C_FIELD(arg0, u8 ***, 4));
         M2C_FIELD(*temp_r0_3, void (**)(u8 **, void *), 8)(temp_r0_3, temp_r0_2);
         if (M2C_FIELD(*temp_r0_3, u32 (**)(u8 **), 0xC)(temp_r0_3) <= arg1) {

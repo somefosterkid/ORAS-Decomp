@@ -53,7 +53,8 @@ extern "C" s32 sub_DllBattle_0002E604(void *work, Unk_DllBattle_0002E604_Setup *
                 cmd->m_6 = (u8)sub_DllBattle_0007969C(setup_in->m_4, setup_in->m_8, pos);
                 cmd->m_7 = 0xA;
                 cmd->m_b = 1;
-                msg = found.m_2 ? 0x10A : 0xFA;
+                u8 h0 = found.m_2;
+                msg = h0 ? 0x10A : 0xFA;
                 cmd->m_c.Setup(msg);
                 cmd->m_c.Add(key_in);
                 cmd->m_c.Add((u8)item);

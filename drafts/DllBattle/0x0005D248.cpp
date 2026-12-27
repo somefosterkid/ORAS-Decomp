@@ -83,10 +83,13 @@ template <class T, class U> static inline T M2C_bitcast(U x) { return sizeof(T) 
 
 
 
+static inline bool Part_sub_DllBattle_0005D248(s32 arg1, s32 arg2, s32 temp_r6, u8 *temp_r4) {
+    return (temp_r6 == arg1) && (M2C_FIELD(temp_r4, s32 *, 4) == arg2);
+}
 //! DllBattle:0x0005D248 sub_DllBattle_0005D248
 extern "C" s32 sub_DllBattle_0005D248(u8 *arg0, s32 arg1, s32 arg2, s32 *arg3) {
-    u8*a_94;
     u8 *arg0_s_8;
+    u8*a_94;
     u8 *arg0_s = arg0;
     s32 temp_r6;
     u8 *temp_r4;
@@ -100,7 +103,7 @@ extern "C" s32 sub_DllBattle_0005D248(u8 *arg0, s32 arg1, s32 arg2, s32 *arg3) {
         temp_r4 = var_ip - 0x1C;
         a_94 = var_ip;
         var_ip = M2C_FIELD(a_94, u8 **, 0);
-        if ((temp_r6 == arg1) && (M2C_FIELD(temp_r4, s32 *, 4) == arg2)) {
+        if (Part_sub_DllBattle_0005D248(arg1, arg2, temp_r6, temp_r4)) {
             if (arg3 != 0) {
                 *arg3 = M2C_FIELD(temp_r4, s32 *, 0xC);
             }

@@ -41,10 +41,9 @@ __softfp Unk_DllBattle_vtable_000E5A9C::Unk_DllBattle_vtable_000E5A9C(Unk_main_H
     m_f0 = new (heap2) Unk_main_Sheet0034CE9C(heap2, device, 3, 0x1b);
     for (u32 i = 0; i < 3; i++) {
         Unk_main_Heap *h = m_c;
-        
         const Unk_DllBattle_CategoryRow &r = data_DllBattle_000DAA98[i];
         const s32 &k = 0;
-        sub_DllBattle_00001720(m_f0, h, i, m_e8, r.m_4, r.m_c, r.m_d, r.m_e, r.m_f, r.m_10, k);
+        sub_DllBattle_00001720(m_f0, h, i, m_e8, r.m_4, (s8)r.m_c, r.m_d, r.m_e, r.m_f, r.m_10, k);
         if (!m_20 || !m_20->vf13()) {
             sub_DllBattle_000016D8(m_f0, i, r.m_14);
         }

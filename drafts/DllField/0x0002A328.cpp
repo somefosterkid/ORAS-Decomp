@@ -47,7 +47,7 @@ extern "C" void sub_DllField_0002A328(Unk_DllField_Heading *heading, Unk_DllFiel
     distance = heading->m_00.m_24;
     pose->m_30 = distance;
     Vec3 position = Difference(pose->m_0C, Scaled(pose->m_18, distance));
-    pose->m_00.x = position.x;
     pose->m_00.y = position.y;
+    pose->m_00.x = position.x;
     pose->m_00.z = position.z;
 }

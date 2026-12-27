@@ -111,7 +111,8 @@ extern "C" void sub_main_0038BE34(u8 *arg0, u8 *arg1) {
     u8 *temp_r1_3;
     u8 *temp_r2_3;
     u8 *var_r0;
-    temp_r0 = M2C_FIELD(arg0, s32 **, 0x48);
+    u8 * h0 = arg0;
+    temp_r0 = M2C_FIELD(h0, s32 **, 0x48);
     if (temp_r0 != 0) {
         temp_r1 = M2C_FIELD(arg0, u8 **, 0x4C);
         if (temp_r1 != 0) {
@@ -127,7 +128,7 @@ extern "C" void sub_main_0038BE34(u8 *arg0, u8 *arg1) {
                     const f32 kept1 = 1.0f;
                     if (temp_r0_2 != 0) {
                         temp_r2 = M2C_FIELD(M2C_FIELD(arg1, u8 **, 0), s32 *, 0x178);
-                        if (sub_main_0013EFB8(temp_r2, M2C_FIELD(temp_r0_2, s32 *, 8)) != 0) {
+                        if (sub_main_0013EFB8(temp_r2, (s8)M2C_FIELD(temp_r0_2, s32 *, 8)) != 0) {
                             sp20[0] = 0.5f;
                             sp20[1] = 0.5f;
                             sp20[2] = 0.0f;
@@ -140,9 +141,11 @@ extern "C" void sub_main_0038BE34(u8 *arg0, u8 *arg1) {
                     temp_r0_3 = M2C_FIELD(arg1, u8 **, 0xC);
                     if (temp_r0_3 != 0) {
                         temp_r2_2 = M2C_FIELD(M2C_FIELD(arg1, u8 **, 0), s32 *, 0x178);
+                        f32 kept2 = 0.5f;
+                        f32 h1 = kept2;
                         if (sub_main_0013EFB8(temp_r2_2, M2C_FIELD(temp_r0_3, s32 *, 8)) != 0) {
-                            sp20[0] = 0.5f;
-                            sp20[1] = 0.5f;
+                            sp20[0] = kept2;
+                            sp20[1] = h1;
                             sp20[2] = 0.0f;
                             float const &c0 = kept1;
                             sp20[3] = c0;

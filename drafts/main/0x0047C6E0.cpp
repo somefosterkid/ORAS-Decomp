@@ -92,6 +92,7 @@ extern "C" void sub_main_0047C6E0(s32 arg0, s32 arg1) {
     s32 var_r4;
     s32 var_r7;
     s32 var_sl;
+    s16 h2;
     var_sl = 0;
     sp4 = arg0;
     do {
@@ -102,20 +103,29 @@ extern "C" void sub_main_0047C6E0(s32 arg0, s32 arg1) {
             s32 var_r0 = 0x40;
             var_r4 = 8;
             s32 var_r6 = 0;
-            sp0 = var_sl;
+            s32 h0 = var_sl;
+            u32 h5 = (u32) var_sb;
+            sp0 = h0;
             do {
-                temp_r5 = var_r4 * var_r4;
-                s32 temp_r1 = temp_r5 * (var_r0 / var_r4);
+                temp_r5 = (s16)(var_r4 * var_r4);
+                h2 = (s16)var_r0;
+                s8 h6 = (s8)h2;
+                s8 h1 = (u8)h6 / var_r4;
                 spC = var_r7 % var_r4;
                 temp_r2 = sp0 / var_r4;
                 sp0 = sp0 % var_r4;
-                s32 temp_r1_2 = (temp_r5 * (var_r7 / var_r4)) + (temp_r1 * temp_r2);
                 var_r0 = var_r4;
+                u32 h3 = var_r7 / var_r4;
+                s8 temp_r1 = (u8)(temp_r5 * (h1));
+                u32 h8 = temp_r5 * (h3);
+                u32 h4 = temp_r1 * temp_r2;
+                s8 temp_r1_2 = (s8)((h8) + (h4));
                 var_r7 = spC;
                 var_r6 += temp_r1_2;
-                var_r4 = (s32) (var_r4 + ((u32) var_r0 >> 0x1F)) >> 1;
+                s32 h7 = 0x1F;
+                var_r4 = (s32) (var_r4 + ((u32) var_r0 >> h7)) >> 1;
             } while (var_r4 >= 1);
-            if (((u32) var_sb < 0x28U) && ((u32) var_sl < 0x28U)) {
+            if ((h5 < 0x28U) && ((u32) h0 < 0x28U)) {
                 {
                     u16 *at_0 = &M2C_FIELD((arg1 + (var_r6 * 2)), u16 *, 0);
                     *at_0 = M2C_FIELD((sp4 + ((var_sb + (sp8 * 8)) * 2)), u16 *, 0);

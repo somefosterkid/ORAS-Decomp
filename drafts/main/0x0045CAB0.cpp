@@ -1,5 +1,6 @@
 //! 0x0045CAB0 sub_main_0045CAB0
 #include "types.h"
+#include "InlineCopy.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
@@ -117,8 +118,8 @@ extern "C" void sub_main_0045CAB0(s32 arg0, s32 arg1, s32 arg2) {
         var_r6 = (u8 *)(sub_main_0010018C(temp_r0, &sub_main_00120E20, 0xC, 0x1E));
     }
     sub_00145334(var_r6, (const void *)(arg0 + 0x2BC), 0x168);
-    s32 i = 0;
     s32 j = 0;
+    s32 i = 0;
     for (i = 0; i < 0x1E; i += 2) {
         M2C_FIELD((h3 + (j * 0xC)), s32 *, 0x2BC) = 0xFF;
         j += 1;
@@ -135,12 +136,7 @@ extern "C" void sub_main_0045CAB0(s32 arg0, s32 arg1, s32 arg2) {
         u8 * dst = (u8 *)(arg0 + (i * 0xC));
         u8 * h0 = dst;
         u8 * src = var_r6 + (M2C_FIELD((arg1_c32 + i), u8 *, 0) * 0xC);
-        {
-            s32 *at = &M2C_FIELD(dst, s32 *, 0x2C4);
-            *at = (s32) M2C_FIELD(src, s32 *, 8);
-        }
-        u8 * h2 = h0;
-        *(s64 *)((u8 *)(h2) + 0x2BC) = *(s64 *)((u8 *)(src) + 0x0);
+        CopyBlockTo<u32, 3>((u32 *)(dst + 0x2BC), (const u32 *)src);
     }
     _ZdaPv(var_r6);
     return;

@@ -80,7 +80,7 @@ typedef s64 M2C_UNK64;
 #define M2C_TAS_B(a) (0)
 
 
-extern "C" s32 sub_00126174(int, int, int);
+extern "C" s32 sub_00126174(int, int, u32);
 extern "C" s32 sub_00145334(...);
 extern "C" s32 sub_main_0011C2CC(...);
 
@@ -113,34 +113,41 @@ static __forceinline u8 * Step1(u8 *arg0, u32 temp_r6) {
     return temp_r0;
 }
 extern "C" s32 sub_main_0044E17C(u8 *arg0, s32 arg1) {
-    s32 temp_r5_2;
-    s32 temp_r5_2_c;
-    u32 temp_r6;
+    s32 h2;
+    u32 h3 = M2C_FIELD(arg0, u32 *, 0x10);
     u8 *temp_r0;
     u8 *temp_r5;
-    if ((u32) M2C_FIELD(arg0, u32 *, 0x10) >= 4U) {
-        sub_00126174(0, 0, 0);
+    if ((u32) h3 >= 4U) {
+        h2 = 0;
+        sub_00126174(h2, 0, 0);
         if ((u32) M2C_FIELD(arg0, u32 *, 0x10) >= 4U) {
             return 0;
         }
     }
+    s32 h0 = 0;
     temp_r5 = (u8 *) (M2C_FIELD(arg0, s32 *, 0xC) + (M2C_FIELD(arg0, u32 *, 0x10) * 0x9C));
-    if (M2C_FIELD(temp_r5, u8 *, 0) != 0) {
-        sub_main_0011C2CC(M2C_FIELD(arg0, s32 *, 8) + 0xC, M2C_FIELD(temp_r5, s32 *, 0xC));
+    u8 * h4 = temp_r5;
+    if (M2C_FIELD(temp_r5, u8 *, h0) != h0) {
+        s32 h6 = M2C_FIELD(arg0, s32 *, 8) + 0xC;
+        u8 * arg2_1 = h4;
+        sub_main_0011C2CC(h6, M2C_FIELD(arg2_1, s32 *, 0xC));
     }
-    if (arg1 != 0) {
+    if (arg1 != h0) {
+        int * h1 = (int *)(arg0 + 0x10);
+        s32 h7 = *h1 * 0x9c + 0x14 + *(int *)(arg0 + 0xc);
         u8* a_1 = arg0;
-        sub_00145334((Unk_DllField_vtable_00107604 *) (*(int *)(arg0 + 0x10) * 0x9c + 0x14 + *(int *)(arg0 + 0xc)),arg1, 0x88);
+        sub_00145334((Unk_DllField_vtable_00107604 *) (h7),arg1, 0x88);
     }
-    temp_r5_2 = M2C_FIELD(temp_r5, s32 *, 0xC);
-    temp_r5_2_c = temp_r5_2;
-    temp_r6 = M2C_FIELD(arg0, u32 *, 0x10) + 1;
+    s32 h5 = M2C_FIELD(temp_r5, s32 *, 0xC);
+    s32 temp_r5_2 = h5;
+    s32 temp_r5_2_c = temp_r5_2;
+    u32 temp_r6 = M2C_FIELD(arg0, u32 *, 0x10) + 1;
     temp_r0 = Step1(arg0, temp_r6);
     {
-        s8 *at_0 = &M2C_FIELD(temp_r0, s8 *, 0);
-        *at_0 = 0;
+        s8 *at_0 = &M2C_FIELD(temp_r0, s8 *, h0);
+        *at_0 = h0;
     }
-    M2C_FIELD(temp_r0, s32 *, 4) = 0;
+    M2C_FIELD(temp_r0, s32 *, 4) = h0;
     M2C_FIELD((temp_r0 + 4), s32 *, 4) = temp_r5_2_c;
     M2C_FIELD(temp_r0, s32 *, 0xC) = temp_r5_2_c;
     s32 const &c0 = 1;

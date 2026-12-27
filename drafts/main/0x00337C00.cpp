@@ -7,7 +7,7 @@ typedef u8 undefined; typedef u8 undefined1; typedef u16 undefined2; typedef u32
 typedef u8 byte; typedef u16 ushort; typedef u32 uint; typedef u32 ulong; typedef signed char sbyte;
 typedef int code(...);   // a function Ghidra could not type: called with whatever the call passes
 typedef unsigned long long ulonglong; typedef long long longlong; typedef unsigned long long undefined8;
-extern "C" uint sub_main_00337500(int *param_1,u32 param_2,undefined4 param_3);
+extern "C" uint sub_main_00337500(int *param_1, s8 param_2, undefined4 param_3);
 typedef long long s64;
 typedef unsigned long long u64;
 typedef s32 M2C_UNK;
@@ -57,22 +57,25 @@ typedef s64 M2C_UNK64;
 #define M2C_STORE_VBR(a)
 #define M2C_CMP_STR(a, b) (0)
 #define M2C_TAS_B(a) (0)
-extern "C" uint sub_main_00337C00(int * param_1, undefined4 param_3, undefined4 param_2) {
-    undefined4 param_3_c = param_3;
-    int *param_1_c = param_1;
-int iVar5 = 0;
-    int iStack_20;
+extern "C" uint sub_main_00337C00(int * param_1, undefined4 param_3, s8 param_2) {
     uint uVar6 = 0;
+    undefined4 param_3_c = param_3;
+    int iVar5 = 0;
+    int *param_1_c = param_1;
+    int iStack_20;
     s32 var_r4 = 0;
     if (0 < *(int *)(*param_1_c + 0x18)) {
         do {
-              int *piVar7 = (int *)(*param_1_c + 0x1c);
-              int iVar4 = (*piVar7 != 0) ? (int)piVar7 + *piVar7 : 0;
+            int *piVar7 = (int *)(*param_1_c + 0x1c);
+            u32 h2 = *piVar7;
+            int iVar4 = (*piVar7 != 0) ? (s16)((int)piVar7 + h2) : 0;
             iStack_20 = 0;
             undefined4 param_2_in = param_2;
             if (iVar4 != 0) {
                 int * piVar1 = (int *)(iVar4 + iVar5 * 0x10 + 0x28);
-                iVar4 = *piVar1;
+                int * h1 = piVar1;
+                int h0 = *h1;
+                iVar4 = h0;
                 iStack_20 = (iVar4 == 0) ? iStack_20 : (int)piVar1 + iVar4;
             }
             int* a_72 = &iStack_20;

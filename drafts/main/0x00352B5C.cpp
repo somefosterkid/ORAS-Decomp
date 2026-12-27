@@ -66,27 +66,29 @@ extern "C" void sub_main_00352B5C(Unk_main_GridCursor *self) {
     void *pad;
     s16 row;
     s16 last;
-    s16 local;
     s16 newRow;
     s32 newCol;
     s16 *target;
+    pad = self->m_120;
+    void * h7 = self->m_120;
     Unk_main_GridCursorNode *node;
     s32 index;
-    pad = self->m_120;
     self->m_124 = 0;
-    pad = self->m_120;
+    pad = h7;
     if (!pad) {
         self->m_100 = 0;
         self->m_104 = 0;
         return;
     }
-    if (sub_main_004C8604(pad, 0xC, 0)) {
-        self->m_100 += self->m_ac != 1 ? 1 : 2;
+    bool h0 = sub_main_004C8604(pad, 0xC, 0);
+    if (h0) {
+        self->m_100 += self->m_ac != 1 ? 24 : 2;
         if (self->m_100 > 6) {
             self->m_104++;
             self->m_100 = 0;
             if (self->m_104 >= 4) {
-                self->m_104 = 3;
+                s32 h1 = 3;
+                self->m_104 = (s16)h1;
             }
         }
     }
@@ -109,55 +111,60 @@ extern "C" void sub_main_00352B5C(Unk_main_GridCursor *self) {
             } else {
                 ScrollCursor(self, 0, 1);
             }
-        } else if ((s16)DivStub(sub_main_004C6060(self), self->m_90) < (s16)DivStub((s16)(self->m_8c - 1), self->m_90)) {
+        } else if ((s16)DivStub(sub_main_004C6060(self), self->m_90) < (s16)DivStub(self->m_8c - 0, self->m_90)) {
             if (sub_main_004C5F58(self) == self->m_c8) {
                 sub_main_0044FC88(0x60004, 0, -1, 0);
                 last = self->m_8c - 1;
                 if (self->m_c8 % self->m_9e != 0 || self->m_ce != 0 || self->m_108 != 0) {
-                    sub_00126174(0, 0, 0);
+                    s32 h2 = 0;
+                    sub_00126174(0, h2, 0);
                 }
                 Unk_main_GridCursor * arg1_1 = self;
-                local = last - DivStub(self->m_c8, arg1_1->m_9e) * self->m_90;
+                s16 local = last - DivStub(self->m_c8, arg1_1->m_9e) * self->m_90;
                 newRow = local / self->m_90;
                 newCol = local % self->m_90;
                 SetCursor(self, newCol, newRow);
             } else {
                 sub_main_0044FC88(0x60004, 0, -1, 0);
+                u32 h5 = self->m_104;
+                s16 * h8 = &self->m_ec;
                 if (self->m_b0) {
                     sub_main_003471BC(self->m_b0, 0);
                 }
-                target = &self->m_ec;
+                target = h8;
                 Unk_main_GridCursor * arg2_1 = self;
                 *target = self->m_8c - DivStub(self->m_c8, arg2_1->m_9e) * self->m_90 - 1;
-                Part1(self->m_d4, self->m_c8, self->m_9e, self->m_104, self);
+                Part1(self->m_d4, self->m_c8, self->m_9e, h5, self);
             }
         }
     } else if (sub_main_004C863C(pad, 1, 0)) {
-        s16 col = self->m_ee % self->m_90 - 1;
-        row = self->m_ee / self->m_90;
-        if (sub_main_004C5FDC(self, col, row)) {
-            if (IsInGrid(self, col, row)) {
-                MoveCursor(self, col, row);
+        s16 col_2 = self->m_ee % self->m_90 - 1;
+        u32 h6 = self->m_ee / self->m_90;
+        row = h6;
+        if (sub_main_004C5FDC(self, col_2, row)) {
+            if (IsInGrid(self, col_2, row)) {
+                MoveCursor(self, col_2, row);
             } else {
                 ScrollCursor(self, -1, 0);
             }
         }
     } else if (sub_main_004C863C(pad, 2, 0)) {
-        s16 col = self->m_ee % self->m_90 + 1;
+        s16 col_3 = self->m_ee % self->m_90 + 1;
         row = self->m_ee / self->m_90;
-        if (sub_main_004C5FDC(self, col, row)) {
-            if (IsInGrid(self, col, row)) {
-                MoveCursor(self, col, row);
+        if (sub_main_004C5FDC(self, col_3, row)) {
+            if (IsInGrid(self, col_3, row)) {
+                MoveCursor(self, col_3, row);
             } else {
                 ScrollCursor(self, 1, 0);
             }
         }
     } else if (sub_main_004C86EC(pad, 0x10, 0)) {
-        for (node = self->m_110.m_next; nw::ut::LinkIter<Unk_main_GridCursorNode>(&self->m_110) != nw::ut::LinkIter<Unk_main_GridCursorNode>(node); node = node->m_next) {
+        for (node = self->m_110.m_next; nw::ut::LinkIter<Unk_main_GridCursorNode>(node) != nw::ut::LinkIter<Unk_main_GridCursorNode>(&self->m_110); node = node->m_next) {
             Unk_main_GridCursorItem &item = static_cast<Unk_main_GridCursorItem &>(*node);
-            index = item.m_4;
+            s32 h3 = item.m_4;
+            index = h3;
             if (index == sub_main_004C6060(self) && item.m_14 && item.m_16) {
-                self->m_b4->vf2(item.m_10, item.m_4);
+                self->m_b4->vf2(item.m_10, h3);
                 SendItem(self->m_10, item);
                 SetState(self, data_0057B454.m_24);
                 return;

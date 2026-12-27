@@ -70,8 +70,8 @@ static __forceinline bool Busy(Self *self) {
                 now = self_c->m_44->vf0();
                 Part *cur = sub_DllField_00003C90(sub_DllField_00000878(field, now));
                 Key at;
-                at.m_0 = cur->m_4;
                 at.m_8.x = cur->m_8.x;
+                at.m_0 = cur->m_4;
                 at.m_8.y = cur->m_8.y;
                 if (!sub_DllField_00000768(sub_DllField_000005C8(field), at)) {
                     Unit *unit = sub_DllField_00000878(field, at);
@@ -132,15 +132,18 @@ extern "C" s32 sub_DllField_000BF180(Self *self) {
     {
         Param *param = self->m_28;
         memset(param, 0, sizeof(Param));
-        param->f.m_4 = self->m_2c;
-        param->f.m_8 = self->m_58;
-        param->f.m_c = self->m_5c;
-        param->f.m_10 = 3;
-        param->f.m_28 = 0xBF;
-        param->f.m_0 = self->m_54;
-        param->f.m_2c = 0;
-        param->f.m_2d = 0;
-        self->m_20 = sub_DllField_00003C78(self->m_1c, param);
+        Param * h0 = param;
+        h0->f.m_4 = self->m_2c;
+        Param * h1 = h0;
+        h1->f.m_8 = self->m_58;
+        h1->f.m_c = self->m_5c;
+        h1->f.m_10 = 3;
+        h1->f.m_28 = 0xBF;
+        Param * h2 = h1;
+        h2->f.m_0 = self->m_54;
+        h2->f.m_2c = 0;
+        h2->f.m_2d = 0;
+        self->m_20 = sub_DllField_00003C78(self->m_1c, h2);
     }
     self->m_20->vf2(self->m_1c);
     return 2;

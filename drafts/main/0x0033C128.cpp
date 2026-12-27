@@ -16,7 +16,10 @@ extern "C" s32 sub_main_0047D270(Unk_47CF00_Set *self, Unk_47CF00_Heap *heap, vo
 extern "C" void sub_main_0047D5DC(Unk_47CF00_Set *self, s32 idx);
 extern "C" u8 sub_main_004E71B8(Unk_004E722C *player);
 
-static __forceinline Unk_main_vtable_005D66D0 *GetTexture(Unk_main_vtable_005DCC68 *self) { return sub_main_00362D1C(static_cast<Unk_main_vtable_005DCC80_Head *>(self->m_4)->m_target5C, self->m_30 & ~0xC0000000, self->m_28); }
+static __forceinline Unk_main_vtable_005D66D0 *GetTexture(Unk_main_vtable_005DCC68 *self) {
+    Unk_main_vtable_005DCC80_Target * arg1_0 = static_cast<Unk_main_vtable_005DCC80_Head *>(self->m_4)->m_target5C;
+    return sub_main_00362D1C(arg1_0, self->m_30 & ~0xC0000000, self->m_28);
+}
 // app::ui::UIPlayerIcon: shows a player's picture (0xf0: the own picture data if the player has some)
 extern "C" s32 sub_main_0033C128(Unk_main_vtable_005DCC68 *self, u8 id, Unk_004E722C *player, s32 useImage, s32 setTexture)
 {
@@ -48,11 +51,10 @@ extern "C" s32 sub_main_0033C128(Unk_main_vtable_005DCC68 *self, u8 id, Unk_004E
         const Unk_004E722C_Part *key = player->sub_004E722C();
         u8 *data = sub_main_00441FF0(sub_main_0014E380()->m_1c->m_1a8, key, 0);
         if (!(data != 0)) {
-          self->m_18 = *player->sub_004E722C();
-          self->m_10 = setTexture != 0 ? texture : 0;
-          self->m_2c = sub_main_0047D36C(self->m_14, self->m_8, self->m_c, texture, &self->m_18, self->m_8->v34());
-        }
-        else {
+            self->m_18 = *player->sub_004E722C();
+            self->m_10 = setTexture != 0 ? texture : 0;
+            self->m_2c = sub_main_0047D36C(self->m_14, self->m_8, self->m_c, texture, &self->m_18, self->m_8->v34());
+        } else {
             sub_main_00300CDC(texture, data, 0x2000);
             self->m_2c = -1;
             return 1;

@@ -207,9 +207,9 @@ block_24:
             if (M2C_FIELD(arg0, u8 *, 0x49) == 0) {
                 goto block_34;
             }
-            temp_z = sub_main_0034BFB4(arg0);
+            { bool hit = sub_main_0034BFB4(arg0) != 0;
             M2C_FIELD(arg0, u8 *, 0x49) = 0U;
-            if (temp_z != 0) {
+            if (hit) {
                 sub_main_0034CB64(arg0);
                 M2C_FIELD(arg0, s8 *, 0x4A) = 1;
                 if (M2C_FIELD(arg0, s32 (****)(s32, s32), 0x30) == 0) {
@@ -217,7 +217,7 @@ block_24:
                     return 1;
                 }
                 goto block_11;
-            } else {
+            } }
 if (sub_main_0034CB64(arg0) == 0) {
                 return 0;
             }
@@ -225,7 +225,6 @@ if (sub_main_0034CB64(arg0) == 0) {
                 M2C_FIELD(arg0, u8 *, 0x47) = 2U;
             } else {
                 goto block_47;
-            }
             }
 block_32:
             sub_main_0034CA84(arg0);

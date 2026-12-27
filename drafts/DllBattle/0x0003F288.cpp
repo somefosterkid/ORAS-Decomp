@@ -100,12 +100,13 @@ extern "C" void sub_DllBattle_0003F288(u8 *arg0, s32 arg1) {
         M2C_FIELD(temp_r6, s32 *, 0x1B8) = 0;
     }
     {
-        s32 *at = &M2C_FIELD(sp0, s32 *, 0x8);
+        s32 *at = &M2C_FIELD(sp0, s32 *, 0x4);
         *at = arg1 + 0x98;
     }
     {
+        s32 h2_0 = 0;
         int const &c0 = 0x10;
-        sp0[0] = c0;
+        sp0[h2_0] = c0;
     }
     M2C_FIELD(sp0, s32 *, 0x4) = 0x88;
     sp0[12] = 0;
@@ -114,7 +115,8 @@ extern "C" void sub_DllBattle_0003F288(u8 *arg0, s32 arg1) {
     const s32 &c = 0x80;
     M2C_FIELD(sp0, s32 *, 0x1C) = c;
     M2C_FIELD(sp0, s32 *, 0x18) = 0;
-    M2C_FIELD(sp0, u8 * *, 0x20) = (u8 *) (temp_r6 + 0x1B8);
+    u8 * h1 = temp_r6;
+    M2C_FIELD(sp0, u8 * *, 0x20) = (u8 *) (h1 + 0x1B8);
     M2C_FIELD(sp0, s32 *, 0x24) = 0;
     M2C_FIELD(sp0, s32 *, 0x18) = M2C_FIELD(temp_r6, s32 *, 0x60);
     M2C_FIELD(sp0, u8 ** *, 0x10) = M2C_FIELD(arg0, u8 ***, 0x28);

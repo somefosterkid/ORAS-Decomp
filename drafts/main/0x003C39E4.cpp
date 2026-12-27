@@ -102,10 +102,11 @@ extern "C" void sub_main_003C39E4(Unk_main_flow_003AD7E4_A0 *self, Unk_main_flow
     for (s32 i = 0; i < count; i++, node++) {
         const Unk_main_flow_003A84CC_A0 *parent = node->m_b4;
         const Unk_main_flow_003A84CC_A0 * parent_self = parent;
-    Mtx34 *m = &node->m_30;
+        Mtx34 *m = &node->m_30;
         if (parent_self != 0) {
             Step1(node, self_c, parent, m);
-            RotateZYX(m, node->m_94.x, node->m_94.y, node->m_94.z);
+            f32 h1 = node->m_94.z;
+            RotateZYX(m, node->m_94.x, node->m_94.y, h1);
         }
         const Unk_Interest003C31B0 *link = node->m_118;
         if (link != 0) {
@@ -138,7 +139,8 @@ extern "C" void sub_main_003C39E4(Unk_main_flow_003AD7E4_A0 *self, Unk_main_flow
                 break;
             case 4:
                 RotateX(m, link->m_pos.m_0);
-                RotateY(m, link->m_pos.m_4);
+                const Unk_Interest003C31B0 * h2 = link;
+                RotateY(m, h2->m_pos.m_4);
                 break;
             case 5:
                 RotateZ(m, link->m_pos.m_8);
@@ -153,7 +155,8 @@ extern "C" void sub_main_003C39E4(Unk_main_flow_003AD7E4_A0 *self, Unk_main_flow
             }
         }
         if (node->m_c7) {
-            ScaleColumns(m, node->m_a0.x, node->m_a0.y, node->m_a0.z);
+            f32 h0 = node->m_a0.x;
+            ScaleColumns(m, h0, node->m_a0.y, node->m_a0.z);
         }
     }
 }

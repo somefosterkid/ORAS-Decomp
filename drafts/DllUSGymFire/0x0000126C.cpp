@@ -140,7 +140,6 @@ extern "C" void sub_DllUSGymFire_0000126C(u8 *arg0) {
     u8 **temp_r0_21;
     u8 **temp_r0_21_c;
     u8 **temp_r0_22;
-    u8 **temp_r0_8;
     u8 **temp_r0_9;
     u8 *temp_r0;
     u8 *temp_r0_c;
@@ -263,7 +262,7 @@ extern "C" void sub_DllUSGymFire_0000126C(u8 *arg0) {
         sub_DllUSGymFire_000002E8(M2C_FIELD(temp_r4, u8 ***, 0x3C), temp_r4 + 0x4C);
         sub_DllUSGymFire_000002F0(temp_sl_c, M2C_FIELD(temp_r4, u8 ***, 0x3C), 0);
         sub_DllUSGymFire_000002F8(temp_sl_c, M2C_FIELD(temp_r4, u8 ***, 0x3C), 0);
-        temp_r0_8 = M2C_FIELD(temp_r4, u8 ***, 0x3C);
+        u8 ** temp_r0_8 = M2C_FIELD(temp_r4, u8 ***, 0x3C);
         M2C_FIELD(*temp_r0_8, s32 (**)(u8 **, s32), 0x48)(temp_r0_8, 1);
         temp_r0_9 = M2C_FIELD(temp_r4, u8 ***, 0x3C);
         M2C_FIELD(*temp_r0_9, s32 (**)(u8 **, s32, f32), 0xD4)(temp_r0_9, 0, 0.0f);

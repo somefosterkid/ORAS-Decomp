@@ -116,6 +116,7 @@ extern s32 data_00581BEC;
 extern s32 data_0061796C;
 
 extern "C" void sub_main_001EA8F8(u8 *arg0, void *arg1, s32 arg2, s32 arg3) {
+    u8 * h4 = arg0;
     s32 twinVec[3];
     s32 temp_fp;
     s32 temp_r6;
@@ -126,7 +127,7 @@ extern "C" void sub_main_001EA8F8(u8 *arg0, void *arg1, s32 arg2, s32 arg3) {
     s8 var_r0;
     u32 temp_r0;
     s32 fileCount = 0xF;
-    temp_r0 = sub_main_0036D8D0(M2C_FIELD(arg0, s32 *, 0), arg1, arg2, arg3);
+    temp_r0 = sub_main_0036D8D0(M2C_FIELD(h4, s32 *, 0), arg1, arg2, arg3);
     switch (temp_r0) {
     case 2:
         goto sw0_2;
@@ -169,11 +170,14 @@ block_16:
     var_r0 = 4;
     goto block_14;
 sw0_0:
+    s32 * h0 = &twinVec[1];
     u8 * arg5_0 = arg0;
     u8 * arg6_0 = arg5_0;
-    sub_main_0036CBD0(M2C_FIELD(arg6_0, s32 *, 0), &twinVec[1], &twinVec[0]);
+    s32 * h5 = &twinVec[0];
+    u8 h3 = (u8)(0x104 | (0x104 >> 8));
+    sub_main_0036CBD0(M2C_FIELD(arg6_0, s32 *, 0), h0, h5);
     if (!(twinVec[1] != fileCount)) {
-        if (twinVec[0] != 0x331) {
+        if (twinVec[0] != 0x5d) {
             goto block_20;
         }
     } else {
@@ -188,13 +192,14 @@ block_20:
         var_r0_2 = sub_main_0036F4CC(var_r0_2);
     }
     twinVec[2] = var_r0_2;
-    temp_fp = 0x104 | (0x104 >> 8);
+    temp_fp = h3;
     {
         u8 * arg4_0 = arg0 + 0x10;
         s32 * arg4_3 = &data_00581BEC;
         sub_main_002E7078(arg4_0, temp_fp, 0x104, arg4_3, data_0061796C, L"");
         s32 sp20_in = twinVec[2];
-        var_sl = sub_main_0036F370(sp20_in, arg0 + 0x10);
+        s32 h1 = sub_main_0036F370(sp20_in, arg0 + 0x10);
+        var_sl = h1;
     }
     if (var_sl == 0) {
         s32 spC;
@@ -212,7 +217,7 @@ block_28:
         }
 loop_30:
         {
-            s32 *entry = &data_00581B58 + (var_r7 * 3);
+            s32 *entry = ((s32 *)data_00581B58) + (var_r7 * 3);
             var_r4 = 0;
             if (!(spC <= 0)) {
 loop_31:
@@ -225,7 +230,7 @@ loop_31:
             }
         }
         var_r7 += 1;
-        if (!(var_r4 != spC)) {
+        if (!(spC != var_r4)) {
             var_sl = 4;
         }
         if (var_r7 < 5) {
@@ -243,7 +248,8 @@ block_36:
         var_r0 = 0;
         goto block_14;
     }
-    if (var_sl != 9) {
+    s32 h2 = var_sl;
+    if (h2 != 9) {
         goto block_15;
     }
 sw0_3:

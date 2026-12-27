@@ -60,28 +60,7 @@ static __forceinline void Load(Unk_main_Obj00121458 *self, s32 owner)
 }
 
 static __forceinline void Part1(Unk_main_Obj00121458 *obj1) { obj1 -> m_C = 0x1a ; obj1 -> m_35 = sub_main_00128768 ( ) ; }
-extern "C" s32 sub_main_00121458(void *a0, s32 a1)
-{
-    void * a0_l = a0;
-    s32 a1_l = a1;
-    Unk_main_Obj00121458 *self = static_cast<Unk_main_Obj00121458 *>(a0_l);
-    sub_main_003016E0(&self->m_8, 0x170);
-    self->m_38 = 0;
-    self->m_3C = 0;
-    self->m_40 = 0;
-    self->m_44 = 0;
-    self->m_154 = 0;
-    self->m_158 = 0;
-    self->m_15C = 0;
-    self->m_160 = 0;
-    self->m_164 = 0;
-    self->m_168 = 0;
-    self->m_16C = 0;
-    self->m_178 = 0;
-    self->m_8 = 0;
-    self->m_E = 0;
-    self->m_F = 0;
-    Unk_Tick00121458 now = sub_main_001781B8(0x55D);
+static inline s32 Part_sub_main_00121458(s32 a1_l, Unk_main_Obj00121458 *self, Unk_Tick00121458 now) {
     SetTick(self->m_20, now);
     SetTick(self->m_18, now);
     self->m_28 = sub_main_00165CAC();
@@ -124,4 +103,30 @@ extern "C" s32 sub_main_00121458(void *a0, s32 a1)
     self->m_48.m_raw = self->m_48.m_all.m_type;
     Unk_main_Obj00121458 *arg0_in = self;
     return sub_main_0012DC58(arg0_in, a1_l);
+}
+extern "C" s32 sub_main_00121458(void *a0, s32 a1)
+{
+    void *a0_c = a0;
+    s32 a1_c = a1;
+    void * a0_l = a0_c;
+    s32 a1_l = a1_c;
+    Unk_main_Obj00121458 *self = static_cast<Unk_main_Obj00121458 *>(a0_l);
+    sub_main_003016E0(&self->m_8, 0x170);
+    self->m_38 = 0;
+    self->m_3C = 0;
+    self->m_40 = 0;
+    self->m_44 = 0;
+    self->m_154 = 0;
+    self->m_158 = 0;
+    self->m_15C = 0;
+    self->m_160 = 0;
+    self->m_164 = 0;
+    self->m_168 = 0;
+    self->m_16C = 0;
+    self->m_178 = 0;
+    self->m_8 = 0;
+    self->m_E = 0;
+    self->m_F = 0;
+    Unk_Tick00121458 now = sub_main_001781B8(0x55D);
+    return Part_sub_main_00121458(a1_l, self, now);
 }

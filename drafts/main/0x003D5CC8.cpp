@@ -56,7 +56,8 @@ static __forceinline Unk_State_003D5CC8 * Step1(Unk_Record_003D5CC8 &data, Unk_S
     return st1_in;
 }
 static __forceinline void Part1(Unk_Ctx_003D5CC8 *obj1, Unk_Held_003D5CC8 *held_1, Unk_RecordHead_003D5CC8 *obj2, s32 arg2_1) { Unk_Pair_003D5CC8 pair = obj1 -> m_1c -> Get2c ( ) ; sub_main_003FEF94 ( held_1 , pair , obj2-> m_2 , arg2_1 , sub_main_0012BCA4 ( 0x16 ) -> vf13 ( ) ) ; }
-extern "C" void sub_main_003D5CC8(Unk_Event_003D5CC8 *self, Unk_Record_003D5CC8 *arg1, s32 arg2) {
+extern "C" void sub_main_003D5CC8(Unk_Event_003D5CC8 *self, Unk_Record_003D5CC8 *arg1, bool arg2) {
+    s32 h1;
     Unk_Record_003D5CC8 data;
     Unk_Ctx_003D5CC8 *ctx = self->m_1c;
     Unk_Src_003D5CC8 *src = ctx->m_1c;
@@ -64,6 +65,7 @@ extern "C" void sub_main_003D5CC8(Unk_Event_003D5CC8 *self, Unk_Record_003D5CC8 
     sub_0045E85C(&ctx->m_0->m_part1BEB4);
     sub_main_00402508(self->m_1c->m_18c);
     *ctx->m_17c = true;
+    Unk_Ctx_003D5CC8 * h0 = self->m_1c;
     switch ((u8)arg1->m_head.m_0) {
     case 2:
         data = *arg1;
@@ -71,9 +73,10 @@ extern "C" void sub_main_003D5CC8(Unk_Event_003D5CC8 *self, Unk_Record_003D5CC8 
     case 0:
         sub_00126174(0, 0, 0);
     default:
-        s32 arg4_5 = arg1->m_head.m_8 >> 8;
-        if (!sub_main_004D9138(src, &data, arg1->m_head.m_4, arg1->m_head.m_8 & 0xF, (u8)arg1->m_head.m_8 >> 4, arg4_5)) {
-            sub_00126174(0, 0, 0);
+        s32 h3 = sub_main_004D9138(src, &data, arg1->m_head.m_4, arg1->m_head.m_8 & 0xF, (u8)arg1->m_head.m_8 >> 4, arg1->m_head.m_8 >> 8);
+        if (!h3) {
+            h1 = 0;
+            sub_00126174(0, h1, 0);
             sub_main_004040E4(&data, arg1->m_head.m_2, sub_main_0012BCA4(0x16));
         }
         break;
@@ -87,7 +90,9 @@ extern "C" void sub_main_003D5CC8(Unk_Event_003D5CC8 *self, Unk_Record_003D5CC8 
         sub_main_003CAEBC(ctx);
     }
     sub_main_003F7578(self->m_1c->m_20);
-    sub_main_003F7938(self->m_1c->m_20, self->m_1c->m_1c->m_10, self->m_1c->m_1c->m_4, self->m_1c->m_1c->m_10);
+    Unk_Ctx_003D5CC8 * h5 = self->m_1c;
+    Unk_Src_003D5CC8 * h4 = self->m_1c->m_1c;
+    sub_main_003F7938(h0->m_20, h4->m_10, self->m_1c->m_1c->m_4, h5->m_1c->m_10);
     Unk_State_003D5CC8 *st1 = &ctx->m_120;
     st1->m_4 = data.m_head.m_2;
     st1->m_6 = sub_0040404C((u8)data.m_head.m_6);
@@ -127,15 +132,16 @@ extern "C" void sub_main_003D5CC8(Unk_Event_003D5CC8 *self, Unk_Record_003D5CC8 
     Unk_Print_003D5CC8(data.m_head.m_2, self->m_1c);
     sub_003C8B34(st1_in);
     Unk_FSPart *ev = &self->m_1c->m_0->m_part13140;
-    Unk_FSPart * arg3_0 = ev;
+    Unk_FSPart * h2 = ev;
+    Unk_FSPart * arg3_0 = h2;
     u16 *work = sub_0011FBB8(arg3_0, 0x4056);
     *work = 0;
     {
         Unk_Work_003D5CC8 obj(0, 1);
         sub_main_003D99FC(&obj, data.m_head.m_2);
         Unk_State_003D5CC8 *state = &self->m_1c->m_120;
-        if (sub_main_004D87B0(&obj) && sub_0012FE90(ev, 0xAC4)) {
-            if (!sub_0012FE90(ev, 0xAC5)) {
+        if (sub_main_004D87B0(&obj) && sub_0012FE90(h2, 0xAC4)) {
+            if (!sub_0012FE90(h2, 0xAC5)) {
                 if (!sub_004E45EC(held) && !sub_main_003FF828(held) && !sub_main_004D8A80(&obj, (u8)state->m_6)) {
                     *work = 1;
                 }

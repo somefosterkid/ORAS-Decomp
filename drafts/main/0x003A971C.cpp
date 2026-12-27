@@ -88,6 +88,9 @@ extern "C" void sub_main_004CFFF4(u8 *m, Vec3 *out, Vec3 *v);
 
 static __forceinline void SetSinCos(Unk_SinCosPair *p, f32 angle) { sub_main_00164584(&p->s, &p->c, angle); }
 extern "C" void sub_main_003A971C(u8 *arg0, f32 arg_s0) {
+    u8 * h1;
+    u8 * h4 = arg0;
+    u8 * h3 = arg0;
     f32 a;
     f32 b;
     f32 c;
@@ -98,9 +101,10 @@ extern "C" void sub_main_003A971C(u8 *arg0, f32 arg_s0) {
     Vec3 temp;
     sub_main_0015EB50(arg0, sub_main_0017A4A8());
     if (arg_s0 != 1.0f) {
+        f32 h5 = M2C_FIELD(arg0, f32 *, 0x20);
         a = M2C_FIELD(arg0, f32 *, 0);
-        b = M2C_FIELD(arg0, f32 *, 0x10);
-        c = M2C_FIELD(arg0, f32 *, 0x20);
+        b = M2C_FIELD(h3, f32 *, 0x10);
+        c = h5;
         a *= arg_s0;
         b *= arg_s0;
         c *= arg_s0;
@@ -108,21 +112,21 @@ extern "C" void sub_main_003A971C(u8 *arg0, f32 arg_s0) {
         M2C_FIELD(arg0, f32 *, 0x10) = b;
         M2C_FIELD(arg0, f32 *, 0x20) = c;
         a = M2C_FIELD(arg0, f32 *, 4);
-        b = M2C_FIELD(arg0, f32 *, 0x14);
         c = M2C_FIELD(arg0, f32 *, 0x24);
-        a *= arg_s0;
+        b = M2C_FIELD(arg0, f32 *, 0x14);
         b *= arg_s0;
+        a *= arg_s0;
         c *= arg_s0;
         M2C_FIELD(arg0, f32 *, 4) = a;
         M2C_FIELD(arg0, f32 *, 0x14) = b;
         M2C_FIELD(arg0, f32 *, 0x24) = c;
-        a = M2C_FIELD(arg0, f32 *, 8);
         b = M2C_FIELD(arg0, f32 *, 0x18);
         c = M2C_FIELD(arg0, f32 *, 0x28);
+        a = M2C_FIELD(arg0, f32 *, 8);
         b *= arg_s0;
         a *= arg_s0;
         c *= arg_s0;
-        M2C_FIELD(arg0, f32 *, 8) = a;
+        M2C_FIELD(h4, f32 *, 8) = a;
         M2C_FIELD(arg0, f32 *, 0x18) = b;
         M2C_FIELD(arg0, f32 *, 0x28) = c;
     }
@@ -131,24 +135,29 @@ extern "C" void sub_main_003A971C(u8 *arg0, f32 arg_s0) {
         Unk_SinCosPair pair0;
         f32 k = 40.7436638f;
         SetSinCos(&pair0, -(k * M2C_FIELD(arg0, f32 *, 0x58)));
-        sub_main_003A8BC0(arg0, pair0);
-        sub_main_00164584(&pair1.s, &pair1.c, -(k * M2C_FIELD(arg0, f32 *, 0x5c)));
-        sub_main_003A8C24(arg0, pair1.s, pair1.c);
-        sub_main_00164584(&pair2.s, &pair2.c, -(k * M2C_FIELD(arg0, f32 *, 0x60)));
+        u8 * h2 = arg0;
+        sub_main_003A8BC0(h2, pair0);
+        f32 h6 = k;
+        sub_main_00164584(&pair1.s, &pair1.c, -(h6 * M2C_FIELD(h2, f32 *, 0x5c)));
+        sub_main_003A8C24(h2, pair1.s, pair1.c);
+        sub_main_00164584(&pair2.s, &pair2.c, -(k * M2C_FIELD(h2, f32 *, 0x60)));
     }
     sub_main_003A8C88(arg0, pair2);
+    u8 * h7 = arg0;
+    h1 = h7;
     {
-        Vec3 *src = (Vec3 *)(arg0 + 0x40);
+        Vec3 *src = (Vec3 *)(h1 + 0x40);
         x = -src->x;
         y = -src->y;
         z = -src->z;
-        temp.x = x;
+        f32 h0 = x;
+        temp.x = h0;
         temp.y = y;
         temp.z = z;
     }
-    sub_main_004CFFF4(arg0, &temp, &temp);
-    u8 *part = arg0 + 0xC;
+    sub_main_004CFFF4(h1, &temp, &temp);
+    u8 *part = h1 + 0xC;
     M2C_FIELD(part, f32 *, 0x0) = (f32) (M2C_FIELD(part, f32 *, 0x0) + temp.x);
-    M2C_FIELD(arg0, f32 *, 0x1c) = (f32) (M2C_FIELD(arg0, f32 *, 0x1c) + temp.y);
-    M2C_FIELD(arg0 + 0x2c, f32 *, 0) = (f32) (M2C_FIELD(arg0 + 0x2c, f32 *, 0) + temp.z);
+    M2C_FIELD(h1, f32 *, 0x1c) = (f32) (M2C_FIELD(h1, f32 *, 0x1c) + temp.y);
+    M2C_FIELD(h1 + 0x2c, f32 *, 0) = (f32) (M2C_FIELD(h1 + 0x2c, f32 *, 0) + temp.z);
 }

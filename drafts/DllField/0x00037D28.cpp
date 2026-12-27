@@ -83,7 +83,7 @@ template <class T, class U> static inline T M2C_bitcast(U x) { return sizeof(T) 
 #define M2C_TAS_B(a) (0)
 
 
-extern "C" s32 sub_DllField_00000330(u32 a, u32 b, u32 c);
+extern "C" s32 sub_DllField_00000330(u32 a, u8 b, u16 c);
 extern "C" s32 sub_DllField_00000AE8(u8 *);
 extern "C" s32 sub_DllField_00001E08(s32, int);
 extern "C" s32 sub_DllField_00001E38(...);
@@ -94,29 +94,34 @@ extern "C" s32 sub_DllField_00001E40(s32, s32 *, s32);
 
 
 extern "C" void sub_DllField_00037D28(u8 *arg0) {
+    u8 * h6 = arg0;
     if (M2C_FIELD(arg0, s32 *, 0x12C) != 0) {
         s32 best = 0;
         s32 index = -1;
         for (s32 i = 0; i < 5; i++) {
-            u8 *p = arg0 + (i * 0xF4);
-            if (sub_DllField_00000AE8(p + 0x15C) != 0 && M2C_FIELD(p, s32 *, 0x1DC) > best) {
+            if (sub_DllField_00000AE8(arg0 + (i * 0xF4) + 0x15C) != 0 && M2C_FIELD(arg0 + (i * 0xF4), s32 *, 0x1DC) > best) {
                 index = i;
-                best = M2C_FIELD(p, s32 *, 0x1DC);
+                best = M2C_FIELD(arg0 + (i * 0xF4), s32 *, 0x1DC);
             }
         }
+        u8 * h5 = h6;
         if (index != -1) {
+            s32 h2;
+            h2 = 0;
             s32 twinVec[6];
             s32 *twinVec_at = twinVec + 3;
-            sub_DllField_00001E38(twinVec_at, arg0 + (index * 0xF4) + 0x15C, 1);
+            u8 * h4 = h5 + (index * 0xF4);
+            sub_DllField_00001E38(twinVec_at, h4 + 0x15C, 1);
             s32 temp_r2 = twinVec[1];
-            (twinVec + 3)[0] = twinVec[0];
+            (twinVec + 3)[h2] = twinVec[0];
             twinVec[1] = temp_r2;
             (twinVec + 3)[2] = twinVec[5];
-            sub_DllField_00001E40(M2C_FIELD(arg0, s32 *, 0x12C), twinVec_at, temp_r2);
-            sub_DllField_00001E08(M2C_FIELD(arg0, s32 *, 0x12C), 1);
+            s32 h3 = M2C_FIELD(h5, s32 *, 0x12C);
+            sub_DllField_00001E40(h3, twinVec_at, temp_r2);
+            sub_DllField_00001E08(M2C_FIELD(h5, s32 *, 0x12C), 1);
         } else {
-            s32 kept = 0;
-sub_DllField_00000330(kept, kept, kept);
+            s32 h0 = (s16)0;
+            sub_DllField_00000330((s8)h0, 0, 0);
         }
     }
 }

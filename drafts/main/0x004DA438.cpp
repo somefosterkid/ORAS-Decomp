@@ -35,8 +35,8 @@ static __forceinline f32 Dot(const Vec3 &a, const Vec3 &b) {
 }
 
 static __forceinline void Sub(Vec3 &out, const Vec3 &a, const Vec3 &b) {
-    out.x = a.x - b.x;
     out.y = a.y - b.y;
+    out.x = a.x - b.x;
     out.z = a.z - b.z;
 }
 

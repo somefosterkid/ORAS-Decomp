@@ -8,7 +8,7 @@ typedef u8 byte; typedef u16 ushort; typedef u32 uint; typedef u32 ulong; typede
 typedef int code(...);   // a function Ghidra could not type: called with whatever the call passes
 typedef unsigned long long ulonglong; typedef long long longlong; typedef unsigned long long undefined8;
 
-template <class P> static inline int ihvc_0xc(P p) { return (**(code **)(*p + 0xc))(p); }
+template <class P> static inline int ihvc_0xc(P p) { return (**(code **) ( * ( u8 * * ) p + 0xc))(p); }
 extern "C" int * sub_main_00540BC8(int *param_1)
 {
   uint uVar1;

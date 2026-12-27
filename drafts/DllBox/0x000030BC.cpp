@@ -97,7 +97,8 @@ extern "C" s32 sub_DllBox_000030BC(Unk_DllBoxMenu *self, u32 box, u32 pos) {
             if (pos == 30) {
                 return 5;
             }
-            result = pos + 10;
+            u32 h3 = pos;
+            result = h3 + 10;
         }
     } else if (mode == 1) {
         if (pos < 30) {
@@ -122,10 +123,10 @@ extern "C" s32 sub_DllBox_000030BC(Unk_DllBoxMenu *self, u32 box, u32 pos) {
     u32 h = view->m_4ff;
     u32 origPos = base + pos;
     u32 encBox = EncodeBox(box, origPos);
-    u8 cols = GridCols(encBox);
+    u32 cols = GridCols(encBox);
     u8 rows = GridRows(encBox);
     u32 curOrig = curPos + curBase;
-    u8 curCols = GridCols(EncodeBox(curBox, curOrig));
+    u32 curCols = GridCols(EncodeBox(curBox, curOrig));
     if (cursor->m_1d == 2) {
         u8 dstY = pos / cols;
         u8 dstX = pos % cols;
@@ -136,7 +137,7 @@ extern "C" s32 sub_DllBox_000030BC(Unk_DllBoxMenu *self, u32 box, u32 pos) {
                 if (dstY + y < rows && dstX + x < cols) {
                     continue;
                 }
-                sub_DllBox_000132B4(&view->m_504, view->m_520, curBox, (srcY + y) * curCols + srcX + (x + curBase));
+                sub_DllBox_000132B4(&view->m_504, view->m_520, curBox, curCols * (srcY + y) + srcX + (x + curBase));
                 if (!sub_DllBox_00000180(view->m_520)) {
                     return 7;
                 }
@@ -177,7 +178,9 @@ extern "C" s32 sub_DllBox_000030BC(Unk_DllBoxMenu *self, u32 box, u32 pos) {
             return 2;
         }
         sub_DllBox_000132B4(&view->m_504, view->m_520, box, origPos);
-        if (!sub_DllBox_00000180(view->m_520)) {
+        Unk_DllBoxSink * h0 = view->m_520;
+        s32 h2 = sub_DllBox_00000180(h0);
+        if (!h2) {
             if (sub_DllBox_00000188(view->m_520, 2)) {
                 return 3;
             }
@@ -201,7 +204,7 @@ extern "C" s32 sub_DllBox_000030BC(Unk_DllBoxMenu *self, u32 box, u32 pos) {
     if (curBase == 30 && base == 0) {
         if (cursor->m_1d == 2) {
             u32 start = curPos + curBase;
-            if (start > 0x1E) {
+            if (start >= 0x1f) {
                 u32 index = start - 30;
                 Unk_DllBoxDispatch *disp = &view->m_504;
                 u32 mask = 0;
@@ -231,7 +234,8 @@ extern "C" s32 sub_DllBox_000030BC(Unk_DllBoxMenu *self, u32 box, u32 pos) {
     if (cursor->m_1d != 2 && base == 30 && curBase == 0) {
         sub_DllBox_000132B4(&view->m_504, view->m_520, curBox, curBase + curPos);
         if (sub_DllBox_00000188(view->m_520, 2)) {
-            if (!sub_DllBox_00012CCC(&view->m_504, 1 << pos)) {
+            u32 h1 = (s8)pos;
+            if (!sub_DllBox_00012CCC(&view->m_504, 1 << h1)) {
                 return 4;
             }
         }

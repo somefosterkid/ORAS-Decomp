@@ -74,6 +74,51 @@ static __forceinline void Rewind(Unk_DllField_vtable_0010806C *self, f32 value)
     }
 }
 
+static __forceinline void Step1(Unk_DllField_vtable_0010806C * &self, Vec3 &pos, Vec3 &rot, Mtx &mtx) {
+    Unk_main_vtable_005DED60 * h7 = self->m_1b0;
+    if (self->m_1b4) {
+        if (self->m_1b0 != 0) {
+            h7->m_150 = pos;
+            Unk_main_vtable_005DED60 * h2 = h7;
+            h2->m_15c = rot;
+            void * h4 = self->m_1a8;
+            if (h4 != 0) {
+                data_005F5020->m_8 = self->m_1a8;
+                sub_DllField_00001ED8(h7, 1.0f);
+                if (h7->m_4.m_18 <= h7->m_4.m_10 && self->m_1b5) {
+                    h7->vf6(h7->m_4a);
+                }
+            }
+        }
+    } else if (self->m_1cc) {
+        Vec3 &sp = self->m_150;
+        sp = pos;
+        self->m_15c = rot;
+        if (self->m_1a8 != 0) {
+            data_005F5020->m_8 = self->m_1a8;
+            if (!self->m_1cd) {
+                if (self->m_4.m_10 > 100000000.0f) {
+                    Rewind(self, 1000.0f);
+                }
+                f32 h5 = 1.0f;
+                sub_DllField_00001ED8(self, h5);
+            } else {
+                sub_DllField_00001ED8(self, 1.0f);
+                f32 h3 = self->m_4.m_10;
+                f32 h1 = self->m_4.m_18;
+                if (h3 >= h1) {
+                    self->vf6(self->m_4a);
+                }
+            }
+        }
+    } else {
+        sub_DllField_000017A0(&self->m_1d0, &pos);
+        Vec3 x = mtx.r[0].v;
+        Vec3 y = mtx.r[1].v;
+        Vec3 z = mtx.r[2].v;
+        sub_DllField_00001F70(&self->m_1d0, x, y, z);
+    }
+}
 extern "C" void sub_DllField_0003BC08(Unk_DllField_vtable_0010806C *self)
 {
     if (self->m_1c0 == 0) {
@@ -98,11 +143,11 @@ extern "C" void sub_DllField_0003BC08(Unk_DllField_vtable_0010806C *self)
         CopyVec(pos, t);
         GetAngles(rot, reinterpret_cast<const Mtx *>(&self->m_4d0.m_joint->m_30));
         CopyMtx(&mtx, *reinterpret_cast<const Mtx *>(&self->m_4d0.m_joint->m_30));
-        if (self->m_4d0.m_rot.x != data_00672DA0.x || self->m_4d0.m_rot.y != data_00672DA0.y || self->m_4d0.m_rot.z != data_00672DA0.z) {
+        f32 h6 = self->m_4d0.m_rot.x;
+        if (self->m_4d0.m_rot.x != data_00672DA0.x || data_00672DA0.y != self->m_4d0.m_rot.y || data_00672DA0.z != self->m_4d0.m_rot.z) {
             Mtx turn;
-            sub_DllField_00083BD4(&turn, true, RAD_TO_FIDX(self->m_4d0.m_rot.x), RAD_TO_FIDX(self->m_4d0.m_rot.y), RAD_TO_FIDX(self->m_4d0.m_rot.z));
-            Mtx *m = &mtx;
-            sub_DllField_00001EE0(m, m, &turn);
+            sub_DllField_00083BD4(&turn, true, RAD_TO_FIDX(h6), RAD_TO_FIDX(self->m_4d0.m_rot.y), RAD_TO_FIDX(self->m_4d0.m_rot.z));
+            sub_DllField_00001EE0(&mtx, &mtx, &turn);
             Mtx result;
             CopyRows(result, mtx);
             GetPos2(pos, &result);
@@ -113,44 +158,53 @@ extern "C" void sub_DllField_0003BC08(Unk_DllField_vtable_0010806C *self)
         const Vec3 *r = GetRot(self->m_4c8);
         rot.x = r->x;
         rot.y = r->y;
-        rot.z = r->z;
+        f32 h0 = r->z;
+        rot.z = h0;
         sub_DllField_00083BD4(&mtx, true, RAD_TO_FIDX(rot.x), RAD_TO_FIDX(rot.y), RAD_TO_FIDX(rot.z));
     }
-    if (self->m_1b4) {
-        if (self->m_1b0 != 0) {
-            self->m_1b0->m_150 = pos;
-            self->m_1b0->m_15c = rot;
+    {
+        Unk_main_vtable_005DED60 * h7 = self->m_1b0;
+        if (self->m_1b4) {
+            if (self->m_1b0 != 0) {
+                h7->m_150 = pos;
+                Unk_main_vtable_005DED60 * h2 = h7;
+                h2->m_15c = rot;
+                void * h4 = self->m_1a8;
+                if (h4 != 0) {
+                    data_005F5020->m_8 = self->m_1a8;
+                    sub_DllField_00001ED8(self->m_1b0, 1.0f);
+                    if ((self->m_1b0)->m_4.m_18 <= (self->m_1b0)->m_4.m_10 && self->m_1b5) {
+                        h7->vf6(h7->m_4a);
+                    }
+                }
+            }
+        } else if (self->m_1cc) {
+            Vec3 &sp = self->m_150;
+            sp = pos;
+            self->m_15c = rot;
             if (self->m_1a8 != 0) {
                 data_005F5020->m_8 = self->m_1a8;
-                sub_DllField_00001ED8(self->m_1b0, 1.0f);
-                if (self->m_1b0->m_4.m_18 <= self->m_1b0->m_4.m_10 && self->m_1b5) {
-                    self->m_1b0->vf6(self->m_1b0->m_4a);
+                if (!self->m_1cd) {
+                    if (self->m_4.m_10 > 100000000.0f) {
+                        Rewind(self, 1000.0f);
+                    }
+                    f32 h5 = 1.0f;
+                    sub_DllField_00001ED8(self, h5);
+                } else {
+                    sub_DllField_00001ED8(self, 1.0f);
+                    f32 h3 = self->m_4.m_10;
+                    f32 h1 = self->m_4.m_18;
+                    if (h3 >= h1) {
+                        self->vf6(self->m_4a);
+                    }
                 }
             }
+        } else {
+            sub_DllField_000017A0(&self->m_1d0, &pos);
+            Vec3 x = mtx.r[0].v;
+            Vec3 y = mtx.r[1].v;
+            Vec3 z = mtx.r[2].v;
+            sub_DllField_00001F70(&self->m_1d0, x, y, z);
         }
-    } else if (self->m_1cc) {
-        Vec3 &sp = self->m_150;
-        sp = pos;
-        self->m_15c = rot;
-        if (self->m_1a8 != 0) {
-            data_005F5020->m_8 = self->m_1a8;
-            if (!self->m_1cd) {
-                if (self->m_4.m_10 > 100000000.0f) {
-                    Rewind(self, 1000.0f);
-                }
-                sub_DllField_00001ED8(self, 1.0f);
-            } else {
-                sub_DllField_00001ED8(self, 1.0f);
-                if (self->m_4.m_18 <= self->m_4.m_10) {
-                    self->vf6(self->m_4a);
-                }
-            }
-        }
-    } else {
-        sub_DllField_000017A0(&self->m_1d0, &pos);
-        Vec3 x = mtx.r[0].v;
-        Vec3 y = mtx.r[1].v;
-        Vec3 z = mtx.r[2].v;
-        sub_DllField_00001F70(&self->m_1d0, x, y, z);
     }
 }

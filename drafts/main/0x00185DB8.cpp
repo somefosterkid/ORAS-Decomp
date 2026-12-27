@@ -5,6 +5,7 @@
 typedef long long s64;
 typedef unsigned long long u64;
 typedef double f64;
+#include "Unk_main_vtable_005DA5B4.h"
 /*
  * This header contains macros emitted by m2c in "valid syntax" mode,
  * which can be enabled by passing `--valid-syntax` on the command line.
@@ -49,8 +50,6 @@ template <class T, class U> static inline T M2C_bitcast(U x) { return sizeof(T) 
 #define M2C_PREFETCH(addr) (0)
 #define M2C_PREFETCH_STORE(addr) (0)
 
-static inline u32 M2C_ror(u32 x, u32 s) { return (x >> (s & 31)) | (x << ((32 - s) & 31)); }
-static inline u32 M2C_rev16(u32 x) { return ((x >> 8) & 0x00FF00FFU) | ((x << 8) & 0xFF00FF00U); }
 #define GLUE_F64(a, b) (0.0)
 #define MULT_HI(a, b) ((s32) (((s64) (s32) (a) * (s32) (b)) >> 32))
 #define MULTU_HI(a, b) ((u32) (((u64) (u32) (a) * (u32) (b)) >> 32))
@@ -85,21 +84,27 @@ static inline u32 M2C_rev16(u32 x) { return ((x >> 8) & 0x00FF00FFU) | ((x << 8)
 #define M2C_TAS_B(a) (0)
 
 
-extern "C" s32 sub_main_00188980(u8 *, u32);
+extern "C" s32 sub_main_00188980(...);
 
-extern s32 data_005DA5B4;
+extern u8 data_005DA5B4;
 
-extern "C" void sub_main_00185DB8(u8 *arg0, s32 arg1, u32 arg2) {
-    u32 var_r1;
-    u8 *temp_r0;
-    int kHeld0 = 0;
-    s32 *count = &M2C_FIELD(arg0, s32 *, 4);
-    (*count) = kHeld0;
-    (*count) = 1;
-    M2C_FIELD(arg0, s8 *, 8) = kHeld0;
-    M2C_FIELD(arg0, s32 **, 0) = &data_005DA5B4;
-    temp_r0 = (u8 *) (sub_main_00188980(arg0 + 0xC, arg2) - 0xC);
-    for (var_r1 = kHeld0; var_r1 < arg2; var_r1++) {
-        M2C_FIELD((M2C_FIELD(temp_r0, s32 *, 0xC) + var_r1), u8 *, 0) = M2C_FIELD((arg1 + var_r1), u8 *, 0);
-    }
+extern "C" Unk_main_vtable_005DA5B4 *sub_main_00185DB8(Unk_main_vtable_005DA5B4 *self, u8 *arg1, s32 arg2) {
+    
+    
+    
+    
+
+    int const &c0 = 0; self->field_4 = c0;
+    self->field_8 = 0;
+    self->field_4 = 1;
+    M2C_FIELD(self, u8 **, 0) = &data_005DA5B4;
+    Unk_main_vtable_005DA5B4 * temp_r0 = (Unk_main_vtable_005DA5B4 *) (sub_main_00188980(&self->field_C, arg2) - 0xC);
+    u32 var_r1 = 0;
+    while ((u32) arg2 > var_r1) {
+            u8 temp_r3 = M2C_FIELD((arg1 + var_r1), u8 *, 0);
+            u32 temp_r2 = var_r1;
+            var_r1 += 1;
+            M2C_FIELD(((u8 *)temp_r0->field_C + temp_r2), u8 *, 0) = temp_r3;
+        }
+    return temp_r0;
 }

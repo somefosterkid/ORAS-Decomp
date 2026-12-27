@@ -89,6 +89,7 @@ extern "C" u32 sub_DllBattle_000A73AC(s32);
 
 
 static void sub_DllBattle_000D2868_body(u8 *arg0, u8 *arg1, s32 arg2, s32 arg3, s32 k0) {
+    s32 arg3_s = arg3;
     s8 var_r0;
     s8 var_r0_2;
     s32 var_r8;
@@ -184,7 +185,7 @@ block_23:
     }
 block_25:
 sw0_0:
-    s32 r0v = sub_DllBattle_000004A8(arg3, 0xB);
+    s32 r0v = sub_DllBattle_000004A8(arg3_s, 0xB);
     if (r0v == 0) {
         var_r8 = r0v;
     }
@@ -234,5 +235,8 @@ block_56:
 }
 
 extern "C" void sub_DllBattle_000D2868(u8 *arg0, u8 *arg1, s32 arg2, s32 arg3) {
-    sub_DllBattle_000D2868_body(arg0, arg1, arg2, arg3, 0);
+  u8 * arg0_l = arg0;
+  s32 arg2_l = arg2;
+    s32 h0 = arg3;
+    sub_DllBattle_000D2868_body(arg0_l, arg1, arg2_l, h0, 0);
 }

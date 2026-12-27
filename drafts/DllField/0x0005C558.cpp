@@ -156,7 +156,6 @@ extern "C" s32 sub_DllField_0005C558(s32 arg0, u8 *arg1) {
     u8 *temp_r0_8;
     u8 *temp_r7;
     u8 *temp_sb_2;
-    u8 *temp_sl;
     u8 *temp_sl_c;
     u8 *temp_sl_2;
     u8 *temp_sl_3;
@@ -205,8 +204,7 @@ block_13:
     }
     u8 var_r6_c = var_r6;
     temp_sb = sub_DllField_00000C10(data_005F46D0, 0);
-    temp_sl = sub_DllField_00001048(temp_sb);
-    temp_sl_c = temp_sl;
+    temp_sl_c = sub_DllField_00001048(temp_sb);
     {
         Unk_DllFieldEventPlayer_vtable_00004300* made = new ((Unk_main_Heap*)(sub_DllField_00000C18(temp_r4))) Unk_DllFieldEventPlayer_vtable_00004300((void*)(sub_DllField_00000C18(temp_r4)));
         if (made) {
@@ -246,7 +244,7 @@ block_24:
     sub_DllField_00000C38(var_r5_in, temp_r7, var_r6, 0);
     goto block_13;
 block_25:
-    temp_sb_4 = sub_DllField_00000C10(data_005F46D0, 0);
+    temp_sb_4 = sub_DllField_00000C10(data_005F46D0, 0, temp_r7);
     temp_sl_3 = sub_DllField_00001048(temp_sb_4);
     {
         Unk_DllFieldEventPlayer_vtable_00004340* made = new ((Unk_main_Heap*)(sub_DllField_00000C18(temp_r4))) Unk_DllFieldEventPlayer_vtable_00004340((void*)(sub_DllField_00000C18(temp_r4)));
@@ -258,9 +256,13 @@ block_25:
     }
     temp_r0_8 = (__typeof__(temp_r0_8))var_r4_3;
 block_28:
-    { s32 *at_2 = &M2C_FIELD(var_r4_3, s32 *, 0x14); *at_2 = temp_sb_4; }
+    {
+        s32 *at_2 = &M2C_FIELD(var_r4_3, s32 *, 0x14);
+        *at_2 = temp_sb_4;
+    }
     sub_DllField_00000C28(temp_r4, var_r4_3);
     sub_DllField_00002940(temp_sl_3);
-    sub_DllField_00000D30(var_r4_3, temp_r7, var_r6);
+    u8 *temp_r7_s = temp_r7;
+    sub_DllField_00000D30(var_r4_3, temp_r7_s, var_r6);
     goto block_13;
 }

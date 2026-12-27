@@ -101,7 +101,7 @@ extern "C" s32 sub_DllBattle_0000BA00(BtlClientProc *self, s32 *seq) {
             sub_DllBattle_00076568(self->m_c8, 1);
             *seq = 2;
         }
-        break;
+        return 0;
     case 2:
         if (sub_DllBattle_000764EC(self->m_c8)) {
             sub_DllBattle_0003F5A8(self->m_c8, ItemOf(self->m_0, OtherSide(self->m_0)), 1, 1);
@@ -122,18 +122,17 @@ extern "C" s32 sub_DllBattle_0000BA00(BtlClientProc *self, s32 *seq) {
         break;
     case 4:
         if (!BtlClientProc::IsHeld()) {
-            u32 r_ = TargetSide(self->m_0);
-            u32 side = r_;
+            u32 r__2 = TargetSide(self->m_0);
             val_2 = 0;
-            f_DllBattle_0002B170(r_, 1, val_2, 0);
+            f_DllBattle_0002B170(r__2, 1, val_2, 0);
             f_DllBattle_0002B170(0x2AB);
             *seq = 5;
         }
         break;
     case 5:
         if (!BtlClientProc::IsHeld()) {
-            u32 side = TargetSide(self->m_0);
-            sub_DllBattle_0003F5A8(self->m_c8, ItemOf(self->m_0, side), 1, 1);
+            u32 side_3 = TargetSide(self->m_0);
+            sub_DllBattle_0003F5A8(self->m_c8, ItemOf(self->m_0, side_3), 1, 1);
             *seq = 6;
         }
         break;

@@ -77,7 +77,7 @@ typedef s64 M2C_UNK64;
 #define M2C_CMP_STR(a, b) (0)
 #define M2C_TAS_B(a) (0)
 
-extern "C" s32 sub_DllBattle_000003A8(u32 a, u32 b, u32 c);
+extern "C" s32 sub_DllBattle_000003A8(u32 a, s8 b, u32 c);
 extern "C" s32 sub_DllBattle_0007A934(void *a0, s32 a1);
 extern "C" s32 sub_DllBattle_0007A85C(u8 *p);
 extern "C" void sub_DllBattle_000718D0(void);
@@ -144,28 +144,33 @@ static __forceinline s32 Step1(u8 *arg3, s8 *arg4, u8 *arg2_c, u8 *arg1_in, u8 *
     s32 val = 8;
     M2C_FIELD(part_2, u8 *, 0x0) = (u8)(M2C_FIELD(part_2, u8 *, 0x0) | val);
     u32 st_in = st;
-    sub_DllBattle_00071F78(M2C_FIELD(arg0_in, u8 **, 0xC), 0x1B, M2C_FIELD(arg1_in_2, u8 *, 0x19), 3);
+    s32 kept = 3;
+    sub_DllBattle_00071F78(M2C_FIELD(arg0_in, u8 **, 0xC), 0x1B, M2C_FIELD(arg1_in_2, u8 *, 0x19), kept);
     M2C_FIELD(arg2_c, u8 *, 0x169) = (u8)(M2C_FIELD(arg2_c, u8 *, 0x169) | 8);
     u8 *part = arg0_in + 0xC;
     u8 * arg2_in_2 = arg2_c;
-    sub_DllBattle_00071F78(M2C_FIELD(part, u8 **, 0x0), 0x1B, M2C_FIELD(arg2_in_2, u8 *, 0x19), 3);
+    sub_DllBattle_00071F78(M2C_FIELD(part, u8 **, 0x0), 0x1B, M2C_FIELD(arg2_in_2, u8 *, 0x19), kept);
     Piece1(t, M2C_FIELD(arg0_in, u8 **, 0xC), M2C_FIELD(arg1_in_2, u8 *, 0x19));
     M2C_FIELD(arg1_in_2, u8 *, 0x171) = t;
     u32 e = (((u32)M2C_FIELD(arg1_in_2, u8 *, 0x19)) << 3) & 0x1F8U;
     sub_DllBattle_00068120(arg0_in, arg2_c, arg1_in_2, 0x21, e | 3U, st_in, st_in, st_in);
     return 1;
 }
+static inline void Part_sub_DllBattle_0001FBD4(u8 *arg0_in, u8 *ent) {
+    sub_DllBattle_000718D0();
+    sub_DllBattle_0007180C(2, M2C_FIELD(ent, u8 *, 0x19));
+    sub_DllBattle_0006D9E0(0x36, 0x1000, 0x19A, 0x20000);
+    sub_DllBattle_000716F0(arg0_in, 0x84);
+}
 extern "C" s32 sub_DllBattle_0001FBD4(u8 *arg0, u8 *arg1, u8 *arg2, u8 *arg3, s8 *arg4)
 {
+    s32 h1 = 0;
     u8 *arg2_c = arg2;
     u8 * arg2_c_self = arg2_c;
-    u8 * arg1_in = arg1;
+    u8 * arg1_in = arg0;
     *arg4 = 0;
     u8 * arg2_in = arg2_c_self;
-    if (sub_DllBattle_0007A934(arg2_in, 0xD) == 0) {
-        return 0;
-    }
-    if (M2C_FIELD(arg2_c_self, u16 *, 0x208) != 0) {
+    if (sub_DllBattle_0007A934(arg2_in, 0xD) == 0 || M2C_FIELD(arg2_c_self, u16 *, 0x208) != 0) {
         return 0;
     }
     if (sub_DllBattle_0007A85C(arg2_c_self) != 0x12) {
@@ -174,7 +179,7 @@ extern "C" s32 sub_DllBattle_0001FBD4(u8 *arg0, u8 *arg1, u8 *arg2, u8 *arg3, s8
     u8 idx = M2C_FIELD(arg2_c_self, u8 *, 0x19);
     u8 *tbl = M2C_FIELD(arg0, u8 **, 0x8);
     if ((u32)idx >= 0x18U) {
-        sub_DllBattle_000003A8(0, 0, 0);
+        sub_DllBattle_000003A8(0, h1, 0);
     }
     u8 *slot = tbl + idx * 4;
     if (M2C_FIELD(slot, u8 **, 0x84) == 0) {
@@ -182,10 +187,7 @@ extern "C" s32 sub_DllBattle_0001FBD4(u8 *arg0, u8 *arg1, u8 *arg2, u8 *arg3, s8
     }
     u8 * arg0_in = arg2;
     u8 *ent = M2C_FIELD(slot, u8 **, 0x84);
-    sub_DllBattle_000718D0();
-    sub_DllBattle_0007180C(2, M2C_FIELD(ent, u8 *, 0x19));
-    sub_DllBattle_0006D9E0(0x36, 0x1000, 0x19A, 0x20000);
-    sub_DllBattle_000716F0(arg0_in, 0x84);
+    Part_sub_DllBattle_0001FBD4(arg0_in, ent);
     s32 scale = sub_DllBattle_00071668(0x36);
     sub_DllBattle_000715CC();
     u32 prod = (u32)M2C_FIELD(ent, u16 *, 0x150) * (u32)scale;
@@ -193,17 +195,18 @@ extern "C" s32 sub_DllBattle_0001FBD4(u8 *arg0, u8 *arg1, u8 *arg2, u8 *arg3, s8
     if ((prod & 0xFFFU) > 0x800U) {
         q += 1;
     }
+    s32 h2 = 0xFFFF0000;
     if (q != 0 && q >= 0x7D0U) {
         s32 val = 0x4CC;
         u8 val_2 = M2C_FIELD(arg2_c_self, u8 *, 0x19);
-        s32 val_4 = (s32)0xFFFF0000;
+        s32 val_4 = (s32)h2;
         sub_DllBattle_0007132C(M2C_FIELD(arg0_in, u8 **, 0xC), 0x6A, val, val_2, val_4);
         s32 ret_3 = 0;
         *arg4 = 1;
         return ret_3;
     }
     u8 *state = ((u8 *) (arg0_in + 0x4000)) + 0x37C;
-    if ((M2C_FIELD(arg2_c_self, u8 *, 0x166) & 0x80) != 0) {
+    if ((M2C_FIELD(arg2_c_self, s8 *, 0x166) & 0x80) != 0) {
         u8 val_3 = M2C_FIELD(arg2_c_self, u8 *, 0x19);
         sub_DllBattle_0007132C(M2C_FIELD(arg0_in, u8 **, 0xC), 0x6A, 0x20B, val_3, (s32)0xFFFF0000);
         u32 fp = sub_DllBattle_00070FD0(state);

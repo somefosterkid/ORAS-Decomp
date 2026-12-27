@@ -49,8 +49,6 @@ template <class T, class U> static inline T M2C_bitcast(U x) { return sizeof(T) 
 #define M2C_PREFETCH(addr) (0)
 #define M2C_PREFETCH_STORE(addr) (0)
 
-static inline u32 M2C_ror(u32 x, u32 s) { return (x >> (s & 31)) | (x << ((32 - s) & 31)); }
-static inline u32 M2C_rev16(u32 x) { return ((x >> 8) & 0x00FF00FFU) | ((x << 8) & 0xFF00FF00U); }
 #define GLUE_F64(a, b) (0.0)
 #define MULT_HI(a, b) ((s32) (((s64) (s32) (a) * (s32) (b)) >> 32))
 #define MULTU_HI(a, b) ((u32) (((u64) (u32) (a) * (u32) (b)) >> 32))
@@ -103,8 +101,10 @@ extern "C" s32 sub_main_003B6754(void* a, Unk_PostmanPokeObj* o);
 
 
 
-extern "C" void *sub_main_00465E58(s32 arg0, s32 arg1) {
+extern "C" void *sub_main_00465E58(s16 arg0, s32 arg1) {
+    u8 h3;
     void *sp0;
+    s32 r_;
     s32 (***var_r5)(s32, s32);
     s32 (***var_r6)(void *, s32);
     s32 temp_r0;
@@ -117,54 +117,61 @@ extern "C" void *sub_main_00465E58(s32 arg0, s32 arg1) {
     u8 **temp_r0_4;
     var_r0 = _Z12sub_001235A8jPv(0x1C);
     if (var_r0 != 0) {
-        var_r0 = sub_main_001129FC(var_r0, arg1);
+        { s32 rc = sub_main_001129FC(var_r0, arg1); var_r0 = rc; }
     }
     sp0 = (void *) (var_r0);
-    s32 r_ = sub_main_003B662C(var_r0);
+    r_ = sub_main_003B662C(var_r0);
     temp_r0 = sub_main_0013FA78(0x10, arg1, 1, r_);
+    s32 h2 = arg1;
     if (temp_r0 == 0) {
         var_r6 = 0;
     } else {
-        var_r6 = (s32 (***)(void *, s32)) (_ZN24Unk_main_vtable_005DE8D4C1EPv(temp_r0, arg1));
+        s32 h4 = temp_r0;
+        var_r6 = (s32 (***)(void *, s32)) (_ZN24Unk_main_vtable_005DE8D4C1EPv(h4, h2));
     }
     var_sb = 0;
     var_r4 = 0;
-    do {
+    while (var_r4 < 6U) {
         const u32 &jt = var_r4;
         if (jt >= 6U) {
             sub_00126174(0, 0, 0);
         }
-        (**var_r6)(var_r6, arg0 + (var_r4 * 0xE8) + 4);
+        (**var_r6)(var_r6, ((u16)arg0) + (var_r4 * 0xE8) + 4);
         if (_Z12sub_004D3078P24Unk_main_vtable_005DE8D4(var_r6) == 0) {
             var_sb += 1;
         }
         var_r4 += 1;
-    } while (var_r4 < 6U);
+    }
     if (var_r6 != 0) {
         M2C_FIELD(*var_r6, s32 (**)(s32 (***)(s32, s32)), 8)((s32 (***)(s32, s32))(var_r6));
     }
     var_r4_2 = 0;
     while (var_r4_2 < var_sb) {
         void * sp0_in_2 = sp0;
-        temp_r0_2 = _Z12sub_001235A8jPv(0x10, arg1);
+        temp_r0_2 = _Z12sub_001235A8jPv(0x10, h2, var_sb);
+        s32 h7 = h2;
         if (temp_r0_2 == 0) {
             var_r5 = 0;
         } else {
-            var_r5 = _ZN24Unk_main_vtable_005DE8D4C1EPv(temp_r0_2, arg1);
+            var_r5 = _ZN24Unk_main_vtable_005DE8D4C1EPv(temp_r0_2, h7);
         }
         void * sp0_in = sp0_in_2;
-        if (var_r4_2 >= 6U) {
+        s32 ** h5 = (s32 **)(var_r5);
+        h3 = (u16)var_r4_2;
+        if (h3 >= 6U) {
             sub_00126174(0, 0, 0);
         }
-        M2C_FIELD(*var_r5, s32 (**)(s32 **, s32), 0)((s32 **)(var_r5), arg0 + (var_r4_2 * 0xE8) + 4);
-        temp_r0_3 = sub_main_0013FA78(0x10, arg1, 1);
-        if (temp_r0_3 == 0) {
+        M2C_FIELD(*var_r5, s32 (**)(s32 **, s32), 0)(h5, arg0 + (var_r4_2 * 0xE8) + 4);
+        if ((temp_r0_3 = sub_main_0013FA78(0x10, h7, 1)) == 0) {
             sub_main_003B6754(sp0_in, 0);
         } else {
-            temp_r0_4 = sub_main_003B27CC(temp_r0_3, arg1, var_r5);
-            sub_main_003B6754(sp0_in, (Unk_PostmanPokeObj *)temp_r0_4);
-            if (temp_r0_4 != 0) {
-                M2C_FIELD(*temp_r0_4, s32 (**)(u8 **), 8)(temp_r0_4);
+            s32 h0 = h7;
+            { u8 ** rc = sub_main_003B27CC(temp_r0_3, h0, var_r5); temp_r0_4 = rc; }
+            u8 ** h1 = temp_r0_4;
+    u8 **h1_s = h1;
+            sub_main_003B6754(sp0_in, (Unk_PostmanPokeObj *)h1);
+            if (h1 != 0) {
+                M2C_FIELD(*h1_s, s32 (**)(u8 **), 8)(h1_s);
             }
         }
         if (var_r5 != 0) {

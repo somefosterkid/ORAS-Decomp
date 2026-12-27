@@ -1,36 +1,32 @@
-//@flags: fpreg
+//@flags: fpregNoai
 //! 0x001F0848 sub_main_001F0848
 #include "types.h"
-#include "Unk_main_vtable_005D66D0.h"
-#include "InlineAtomic.h"
-#include "Unk_main_vtable_005DAC48.h"
-
-// Ghidra's names for its types (an autoport draft: the types and offsets are its guesses)
-typedef u8 undefined; typedef u8 undefined1; typedef u16 undefined2; typedef u32 undefined3; typedef u32 undefined4;
-typedef u8 byte; typedef u16 ushort; typedef u32 uint; typedef u32 ulong; typedef signed char sbyte;
-typedef int code(...);   // a function Ghidra could not type: called with whatever the call passes
-typedef unsigned long long ulonglong; typedef long long longlong; typedef unsigned long long undefined8;
-extern "C" int sub_main_00133948(byte *, int);
-extern "C" int sub_main_0017F058(int, Unk_main_vtable_005DAC48 *, Unk_main_vtable_005D66D0 *);
-static __forceinline void Call1(Unk_Mutex_0017E9BC * const &a0) { sub_main_0017E9BC(a0); }
-static __forceinline void Piece1(byte *const &a0, Unk_main_vtable_005DAC48 *param_2, Unk_main_vtable_005D66D0 *param_3, Unk_main_vtable_005DAC48 *param_4, s32 val1) { if ( a0 [ 0x22 ] == 2 ) { byte * a0_in = a0 ; byte * a0_in_in1 = a0_in ; ( * * ( code * * ) ( * ( int * ) a0_in + 0x34 ) ) ( a0_in_in1 , * ( code * * ) ( * ( int * ) a0_in_in1 + 0x34 ) , * ( undefined4 * ) ( a0_in_in1 + 0x60 ) , * ( undefined4 * ) ( a0_in_in1 + 100 ) ) ; { byte * sb0 = a0_in_in1 + 0x7C ; * ( Unk_main_vtable_005DAC48 * * ) ( sb0 + 0x0 ) = param_2 ; * ( Unk_main_vtable_005D66D0 * * ) ( sb0 + 0x4 ) = param_3 ; * ( Unk_main_vtable_005DAC48 * * ) ( sb0 + 0x8 ) = param_4 ; } sub_main_00133948 ( a0_in_in1 , 3 ) ; byte * a0_c = a0_in_in1 ; if ( AtomicDec ( ( s32 * ) ( a0_c + 4 ) ) == 0 && a0_c [ 8 ] == 0 ) { a0_c [ 8 ] = val1 ; ( * * ( code * * ) ( * ( int * ) a0_c + 4 ) ) ( ( int * ) a0_c ) ; } } }
-extern "C" void sub_main_001F0848(undefined4 param_1,Unk_main_vtable_005DAC48 *param_2, Unk_main_vtable_005D66D0 *param_3,Unk_main_vtable_005DAC48 *param_4, undefined4 *param_5)
-{
-    int iVar1;
-    byte *a0;
-    int iVar2;
-    s8 uVar3;
-    uint *puVar4;
-    bool bVar5;
-    iVar1 = sub_main_0017F058(param_1,param_2,param_3);
-    iVar2 = 0;
-    if (iVar1 != 0) {
-        iVar2 = *(int *)(iVar1 + 0xc);
+#include "main/Unk_NexLockSet.h"
+extern "C" void sub_main_00133948(Unk_NexRefObject *object, s32 reason);
+static inline Unk_NexMutexSet *GetSet() {
+    Unk_NexMutexOwner *owner = sub_main_0017F058();
+    Unk_NexMutexSet *set = 0;
+    if (owner != 0) {
+        set = owner->m_c;
     }
-    Call1((Unk_Mutex_0017E9BC *)(iVar2 + 0x58));
-    a0 = (byte *)*param_5;
-    Piece1(a0, param_2, param_3, param_4, 1);
-    sub_main_0017EA10((Unk_Mutex_0017E9BC *)(s8)(iVar2 + 0x58));
-    return;
+    return set;
+}
+static inline s32 Add(s32 *p, s32 v) { s32 n; do { n = (s32)__ldrex(p) + v; } while (__strex(n, p) != 0); return n; }
+static inline s32 Dec(s32 *p) { s32 d = -1; return Add(p, d); }
+static inline bool First(u8 *flag) { if (*flag == 0) { *flag = 1; return true; } return false; }
+static inline void Release(Unk_NexRefObject *o) {
+    s32 left = Dec(&o->m_4);
+    if (left == 0) { if (First(&o->m_8)) { o->Destroy(); } }
+}
+static inline void SetResult(Unk_NexCallResult *d, const Unk_NexCallResult &r) { *d = r; }
+static inline void Done(Unk_NexCall *c, Unk_NexCallResult r) {
+    c->OnTime(c->m_60);
+    SetResult(&c->m_7c, r);
+    sub_main_00133948(c, 3);
+    Release(c);
 }
 
+extern "C" void sub_main_001F0848(s32 a0, Unk_NexCallResult result, Unk_NexCall **call) {
+    Unk_NexMutexLock lock(GetSet()->m_58);
+    if ((*call)->m_22 == 2) { Done(*call, result); }
+}

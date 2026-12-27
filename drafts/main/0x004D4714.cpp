@@ -98,23 +98,29 @@ extern s32 *data_0062F8A0;
 
 extern "C" s32 sub_main_004D4714(Unk_main_vtable_005DEC34 *self, u8 *arg1) {
     if (!(data_0062F89C & 1)) {
-      if (sub_main_003031FE(&data_0062F89C) == 0) goto block_3;
-      data_0062F8A0 = &data_005DEA14;
-      sub_00126174(&data_0062F89C, &data_005DEA14);
+        if (sub_main_003031FE(&data_0062F89C) == 0) {
+            goto block_3;
+        }
+        data_0062F8A0 = &data_005DEA14;
+        sub_00126174(&data_0062F89C);
     }
 block_3:
-    if (&data_0062F8A0 != (s32 **)arg1) goto block_5;
+    if (&data_0062F8A0 != (s32 **)arg1) {
+        goto block_5;
+    }
 block_4:
     return 1;
 block_5:
     if (!(data_0062F894 & 1)) {
-      if (sub_main_003031FE(&data_0062F894) == 0) goto block_8;
-      data_0062F898 = &data_005DEA08;
-      sub_00126174(&data_0062F894, &data_005DEA08);
+        if (sub_main_003031FE(&data_0062F894) == 0) {
+            goto block_8;
+        }
+        data_0062F898 = &data_005DEA08;
+        sub_00126174(&data_0062F894);
     }
 block_8:
     if (!(&data_0062F898 == (s32 **)arg1)) {
-      return 0;
+        return 0;
     }
     goto block_4;
 }

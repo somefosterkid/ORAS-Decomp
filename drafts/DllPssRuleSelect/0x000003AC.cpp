@@ -30,14 +30,16 @@ static __forceinline s32 Open(Unk_DllPssRuleSelect_000003AC_View *view, void *st
 }
 extern "C" s32 sub_DllPssRuleSelect_000003AC(Unk_DllPssRuleSelect_000003AC_Self *self) {
     void *str;
-    Unk_DllPssRuleSelect_000003AC_Self *self_in = self;
+    
     s32 kept = 0;
-    Unk_DllPssRuleSelect_000003AC_Text text(self_in->m_c);
-    sub_DllPssRuleSelect_00000188(&text, self_in->m_28, self_in->m_20->m_24);
-    void *table = self_in->m_20->m_14;
-    u32 found = sub_DllPssRuleSelect_00000190(table, self_in->m_c);
-    if (found != 0) {
-        str = sub_DllPssRuleSelect_00000198(table, self_in->m_c);
+    s32 kept_2 = 0;
+Unk_DllPssRuleSelect_000003AC_Text text(self->m_c);
+    sub_DllPssRuleSelect_00000188(&text, self->m_28, self->m_20->m_24);
+    void *table = self->m_20->m_14;
+    u32 found = sub_DllPssRuleSelect_00000190(table, self->m_c);
+    if (found == 0) {
+    } else {
+        str = sub_DllPssRuleSelect_00000198(table, self->m_c);
         u32 result = sub_DllPssRuleSelect_000001A0(&text, str, 0, 0);
         if (str) {
             sub_DllPssRuleSelect_000001B0(sub_DllPssRuleSelect_000001A8(str));
@@ -46,21 +48,21 @@ extern "C" s32 sub_DllPssRuleSelect_000003AC(Unk_DllPssRuleSelect_000003AC_Self 
             return 1;
         }
     }
-    if ((sub_DllPssRuleSelect_000001A0(&text, self_in->m_20->m_18, 0, 0) & ~0x200) == 0) {
+    if ((sub_DllPssRuleSelect_000001A0(&text, self->m_20->m_18, kept_2, 0) & ~0x200) == 0) {
         return 1;
     }
     if (found != 0) {
-        str = sub_DllPssRuleSelect_00000198(table, self_in->m_c);
-        Open(self_in->m_4, str);
-        Put(self_in->m_4, self_in->m_20->m_18, kept);
+        str = sub_DllPssRuleSelect_00000198(table, self->m_c);
+        Open(self->m_4, str);
+        Put(self->m_4, self->m_20->m_18, (s16)kept);
         void *str_in = str;
-        Put(self_in->m_4, str_in, 1);
+        Put(self->m_4, str_in, 1);
         if (str) {
             sub_DllPssRuleSelect_000001B0(sub_DllPssRuleSelect_000001A8(str));
         }
     } else {
-        Open(self_in->m_4, self_in->m_20->m_18);
-        Put(self_in->m_4, self_in->m_20->m_18, 0);
+        Open(self->m_4, self->m_20->m_18);
+        Put(self->m_4, self->m_20->m_18, 0);
     }
     return 0;
 }

@@ -9,7 +9,14 @@ typedef unsigned long long ulonglong; typedef long long longlong; typedef unsign
 extern "C" undefined4 sub_DllBattle_00062210(...);
 extern "C" uint sub_DllBattle_00076BF0(...);
 //! DllBattle:0x0007E5F0 sub_DllBattle_0007E5F0
-extern "C" uint sub_DllBattle_0007E5F0(u8 *param_1,undefined4 *param_2)
+static __forceinline u8 Step1(byte bVar1, uint uVar4, u8 uVar5, bool &bVar10) {
+    bVar10 = (bVar1 & 1) != 0;
+    if (bVar10) {
+        uVar5 = (uint)((*(byte *)(uVar4 + 0x121) & 0xf) != 0);
+    }
+    return uVar5;
+}
+extern "C" u16 sub_DllBattle_0007E5F0(u8 *param_1,undefined4 *param_2)
 {
     byte bVar1;
     uint uVar2;
@@ -23,18 +30,16 @@ extern "C" uint sub_DllBattle_0007E5F0(u8 *param_1,undefined4 *param_2)
     uint uVar9;
     bool bVar10;
     bool bVar11;
-    
     uVar3 = sub_DllBattle_00062210(param_1,*param_2);
     uVar3_c = uVar3;
-    uVar4 = sub_DllBattle_00076BF0(*(undefined4 *)(param_1 + 8),uVar3_c);
-    bVar1 = *(byte *)(uVar4 + 0x152);
+    u8 * h2 = param_1 + 8;
+    uVar4 = sub_DllBattle_00076BF0(*(undefined4 *)(h2),uVar3_c);
+    byte h0 = *(byte *)(uVar4 + 0x152);
+    bVar1 = h0;
     uVar8 = (uint)bVar1;
     uVar5 = 0;
     if (uVar8 != 0) {
-        bVar10 = (bVar1 & 1) != 0;
-        if (bVar10) {
-            uVar5 = (uint)((*(byte *)(uVar4 + 0x121) & 0xf) != 0);
-        }
+        uVar5 = Step1(bVar1, uVar4, uVar5, bVar10);
         uVar9 = 0;
         uVar2 = (uint)bVar10;
         {
@@ -49,7 +54,8 @@ extern "C" uint sub_DllBattle_0007E5F0(u8 *param_1,undefined4 *param_2)
                         uVar9 = (u8)(uVar9 + 1);
                     }
                     uVar2 = uVar2 + 2;
-                    uVar6 = uVar6 - 1;
+                    u32 h1 = uVar6 - 1;
+                    uVar6 = h1;
                     if (!(uVar6 != 0)) {
                         break;
                     }
@@ -61,7 +67,9 @@ extern "C" uint sub_DllBattle_0007E5F0(u8 *param_1,undefined4 *param_2)
     }
     bVar10 = uVar5 == uVar8;
     bVar11 = uVar5 >= uVar8;
-    if (bVar11) {
+    bool bVar11_s = bVar11;
+    bool h3 = uVar5 >= uVar8 && uVar8 > 1;
+    if (bVar11_s) {
         bVar10 = uVar8 == 1;
     }
     if ((!bVar11 || uVar8 == 0) || bVar10) {
@@ -70,7 +78,7 @@ extern "C" uint sub_DllBattle_0007E5F0(u8 *param_1,undefined4 *param_2)
     if ((bVar11 && uVar8 != 0) && !bVar10) {
         uVar4 = 1;
     }
-    uVar4 = (uVar5 >= uVar8 && uVar8 > 1);
+    uVar4 = (h3);
     return uVar4;
 }
 

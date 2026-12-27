@@ -29,8 +29,8 @@ static __forceinline void SetSide(Unk_DllField_vtable_00107218 *self, const bool
 static __forceinline void Clear(Unk_DllField_vtable_00107218 *self)
 {
     self->unk_B8[0] = 0;
-    self->unk_B8[1] = 0;
     self->unk_B8[2] = 0;
+    self->unk_B8[1] = 0;
     self->unk_B8[3] = 0;
 }
 static __forceinline void StartMove(Unk_DllField_vtable_00107218 *self)

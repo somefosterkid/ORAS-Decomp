@@ -163,6 +163,7 @@ static __forceinline void MoveGauges(Unk_ContestAppealUi *ui, u8 mask, s32 total
 }
 
 extern "C" void sub_DllContest_00001F64(Unk_DllContestVtable_00015090 *self) {
+    Unk_ContestAppealMain *owner;
     Unk_ContestIds4 ids;
     Unk_ContestAppealMain *main = GetMain(self);
     Unk_ContestAppealTurn *turn = main->m_24;
@@ -176,18 +177,20 @@ extern "C" void sub_DllContest_00001F64(Unk_DllContestVtable_00015090 *self) {
         {
             s32 idx[5] = {0, viewer->m_ce9[2], viewer->m_ce9[3], viewer->m_ce9[4], viewer->m_ce9[1]};
             for (u32 n = 1; n < 5; n++) {
-                Unk_ContestAppealRec *rec = &recs[idx[n]];
+                u32 h1 = idx[n];
+                Unk_ContestAppealRec *rec = &recs[h1];
                 {
                     u8 mask = data_DllContest_00014000.m_slot[n - 1];
                     s32 total = rec->m_4 + rec->m_0;
                     f32 time = 30.0f;
-                    ui->m_264 |= mask;
+                    u8 h2 = mask;
+                    ui->m_264 |= h2;
                     ids = data_DllContest_00014800.m_2C4;
                     for (u32 i = 0; i < 4; i++) {
                         sub_DllContest_00000320(ui->m_18, ids.v[i]);
                         sub_DllContest_00000328(ui->m_18, ids.v[i]);
                         sub_DllContest_00000330(ui->m_18, ids.v[i], 0.0f);
-                        if (data_DllContest_00014000.m_slot[i] & mask) {
+                        if (data_DllContest_00014000.m_slot[i] & h2) {
                             if (total <= 0) {
                                 ui->m_290[i] = 0.0f;
                                 ui->m_2a0[i] = (ui->m_290[i] - ui->m_40[i].m_value) / time;
@@ -209,7 +212,7 @@ extern "C" void sub_DllContest_00001F64(Unk_DllContestVtable_00015090 *self) {
                         }
                     }
                     ui->m_28c = 0;
-                    ui->m_288 = ((s32)time);
+                    ui->m_288 = ((u32)time);
                     SetPair(ui->m_2e0, data_DllContest_00014000.m_all.a, data_DllContest_00014000.m_all.b);
                 }
             }
@@ -229,8 +232,9 @@ extern "C" void sub_DllContest_00001F64(Unk_DllContestVtable_00015090 *self) {
                 s32 sum = rec->m_4 + rec->m_0;
                 rec->m_0 = 0;
                 rec->m_4 = sum;
-rec->m_4 = rec->m_4 + rec->m_0 > 0 ? rec->m_4 + rec->m_0 : 0;
-rec->m_0 = 0;
+                s32 h0 = rec->m_4 + rec->m_0 > 0;
+                rec->m_4 = h0 ? (u16)rec->m_4 + rec->m_0 : 0;
+                rec->m_0 = 0;
             }
             if (GetMain(self)->m_40->m_4 == 1) {
                 sub_DllContest_00000238(msg->m_C, 0x88, msg->m_18);
@@ -263,7 +267,7 @@ rec->m_0 = 0;
             self->m_c = 3;
         } else {
             GetMain(self)->m_40->m_a0 = 0;
-            Unk_ContestAppealMain *owner = GetMain(self);
+            owner = GetMain(self);
             Unk_DllContestVtable_000150F0 *next = new (owner->m_14) Unk_DllContestVtable_000150F0;
             owner->m_10 = next;
             next->m_4 = owner;

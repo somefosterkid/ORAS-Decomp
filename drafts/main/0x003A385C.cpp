@@ -83,7 +83,7 @@ extern "C" void sub_main_003A385C(int param_1,u8 *param_2,int param_3,int param_
       do {
         if (0 < param_4) {
           puVar3 = (undefined1 *)(param_1_c + param_4 * iVar4 * 4);
-          puVar2 = (undefined1 *)(param_2_c + param_4 * iVar4 * 4 + 2);
+          puVar2 = (param_2_c + param_4 * iVar4 * 4 + 2);
           iVar5 = param_4;
           do {
             iVar5 = iVar5 + -1;

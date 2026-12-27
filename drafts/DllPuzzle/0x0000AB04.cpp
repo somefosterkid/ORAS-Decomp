@@ -64,7 +64,8 @@ extern "C" void sub_DllPuzzle_0000AB04(Unk_DllPuzzle_vtable_0000F530 *self) {
     case 4:
         sub_DllPuzzle_00005354(self, 1);
         DrawBack(self->m_c8);
-        DrawMain(self->m_c8);
+        Unk_DllPuzzle_vtable_0000F530 * h0_1 = self;
+        DrawMain(h0_1->m_c8);
         Unk_DllPuzzle_vtable_0000F530 * r_ = sub_DllPuzzle_00005354(self, 0);
         DrawSub(self->m_cc);
         sub_DllPuzzle_000051D0(r_);
@@ -87,7 +88,8 @@ extern "C" void sub_DllPuzzle_0000AB04(Unk_DllPuzzle_vtable_0000F530 *self) {
         DrawMain(self->m_c8);
         sub_DllPuzzle_00005354(self, 0);
         DrawSub(self->m_cc);
-        sub_DllPuzzle_0000513C(self->m_d4);
+        Unk_DllPuzzle_vtable_0000F530 * h0_0 = self;
+        sub_DllPuzzle_0000513C(h0_0->m_d4);
         sub_DllPuzzle_000051D0(self);
         DrawTop(self->m_d4);
         Finish(self);
@@ -99,9 +101,9 @@ extern "C" void sub_DllPuzzle_0000AB04(Unk_DllPuzzle_vtable_0000F530 *self) {
         sub_DllPuzzle_00005354(self, 0);
         {
             PuzzlePartCC *p = self->m_cc;
-    if (p->m_cc) {
-        DrawAnim(p->m_4->m_30, sub_DllPuzzle_000002C8(p->m_4->m_14), p->m_4->m_34, p->m_4->m_3c, 2);
-    }
+            if (p->m_cc) {
+                DrawAnim(p->m_4->m_30, sub_DllPuzzle_000002C8(p->m_4->m_14), p->m_4->m_34, p->m_4->m_3c, 2);
+            }
         }
         sub_DllPuzzle_0000513C(self->m_d4);
         sub_DllPuzzle_000051D0(self);

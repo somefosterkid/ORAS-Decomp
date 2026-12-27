@@ -183,13 +183,15 @@ extern "C" void sub_main_00491CE4(Unk_main_vtable_005DECDC *self, s32 arg1, Unk_
     u8 *temp_r0_3;
     u8 *temp_r0_4;
     u8 *temp_r0_5;
-  Unk_main_vtable_005DECDC * self_l = self;
-    temp_r7 = sub_main_004C896C((Unk_Rec64Table *) sub_main_004C8860((Unk_sub_004C8860_Arg0 *) self_l), arg1);
+    s32 h3 = arg1;
+    temp_r7 = sub_main_004C896C((Unk_Rec64Table *) sub_main_004C8860((Unk_sub_004C8860_Arg0 *) self), h3);
     __aeabi_vec_ctor_nocookie_nodtor(&sp60, &sub_main_0017C060, 0x30, 4);
-    sub_main_0013EFB0((Unk_sub_0013EFB0_Arg0 *) self_l, arg1);
+    Unk_sub_0013EFB0_Arg0 * h2 = (Unk_sub_0013EFB0_Arg0 *) self;
+    sub_main_0013EFB0(h2, arg1);
     sub_main_00175A58(arg2);
     s32 temp_r7_in_2 = temp_r7;
     if (!(data_0062F87C & 1) && (sub_main_003031FE(&data_0062F87C) != 0)) {
+        f32 h0 = 0.0f;
         data_006AD57C.m_0 = 1.0f;
         data_006AD57C.m_4 = 0.0f;
         data_006AD57C.m_8 = 0.0f;
@@ -202,9 +204,9 @@ extern "C" void sub_main_00491CE4(Unk_main_vtable_005DECDC *self, s32 arg1, Unk_
         data_006AD57C.m_24 = 0.0f;
         data_006AD57C.m_28 = 1.0f;
         data_006AD57C.m_2c = 0.0f;
-        data_006AD57C.m_30 = 0.0f;
-        data_006AD57C.m_34 = 0.0f;
-        data_006AD57C.m_38 = 0.0f;
+        data_006AD57C.m_30 = h0;
+        data_006AD57C.m_34 = h0;
+        data_006AD57C.m_38 = h0;
         data_006AD57C.m_3c = 1.0f;
     }
     s32 temp_r7_in = temp_r7_in_2;
@@ -212,12 +214,13 @@ extern "C" void sub_main_00491CE4(Unk_main_vtable_005DECDC *self, s32 arg1, Unk_
     sub_main_003A35D0(&sp8);
     sub_main_003A3944(&sp8);
     sub_main_003A3690(&sp8);
+    f32 h1 = 0.0f;
     sp60 = -1.0f;
     sp64 = 1.0f;
     sp68 = 0.0f;
     sp90 = 1.0f;
     sp94 = 1.0f;
-    sp98 = 0.0f;
+    sp98 = h1;
     spC0 = -1.0f;
     spC4 = -1.0f;
     spC8 = 0.0f;

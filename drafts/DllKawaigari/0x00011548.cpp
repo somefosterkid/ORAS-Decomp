@@ -98,21 +98,22 @@ extern "C" s32 sub_DllKawaigari_00011548(s32 arg0, u8 *arg1, u8 *arg2, s16 *arg3
     Unk_Rec16_DllKawaigari_000133AC rec_18;
     u16 sp50[4];
     s32 twinVec[4];
-    u16 sp68;
+    u8 sp68;
     u16 sp6A;
     u16 sp6C;
+    s16 temp_r3;
     Unk_Rec16_DllKawaigari_000133AC rec_70;
-    s16 temp_ip;
     s16 temp_r0;
+    s16 temp_ip;
+    s16 temp_sb;
     s16 temp_r1;
     s16 temp_r2;
-    s16 temp_r3;
-    s16 temp_sb;
     s32 temp_r0_2;
     s32 temp_r1_2;
     s32 temp_sb_2;
     s32 temp_sl;
     s32 var_r4;
+    s32 h0 = 0x20;
     var_r4 = 0;
     twinVec[3] = -1;
     twinVec[2] = -1;
@@ -140,8 +141,10 @@ block_5:
 block_8:
     goto block_32;
 block_9:
-    if (!((s32) temp_r0 > 0x280)) {
-        if ((s32) temp_r1 > 0x280) {
+    s32 h5 = (s32) temp_r0;
+    s16 h6 = temp_r1;
+    if (!(h5 > 0x280)) {
+        if ((s32) h6 > 0x280) {
             goto block_12;
         }
         goto block_13;
@@ -152,7 +155,8 @@ block_13:
     if (arg2 == 0) {
         goto block_32;
     }
-    temp_sb = M2C_FIELD(arg2, s16 *, 0);
+    s32 h9 = M2C_FIELD(arg2, s16 *, 0);
+    temp_sb = h9;
     if (!((s32) temp_sb < 0)) {
         temp_r2 = M2C_FIELD(arg1, s16 *, 2);
         if ((s32) temp_r2 < 0) {
@@ -163,7 +167,8 @@ block_13:
 block_17:
     goto block_31;
 block_18:
-    temp_r3 = M2C_FIELD(arg2, s16 *, 4);
+    s32 h4 = M2C_FIELD(arg2, s16 *, 4);
+    temp_r3 = h4;
     if (!((s32) temp_r3 < 0)) {
         temp_ip = M2C_FIELD(arg2, s16 *, 6);
         if ((s32) temp_ip < 0) {
@@ -196,7 +201,8 @@ block_30:
     temp_r0_2 = temp_ip - temp_r2;
     temp_sl = (temp_r0_2 * temp_r0_2) + (temp_r1_2 * temp_r1_2);
     temp_sb_2 = sub_DllKawaigari_00021620(temp_sl) & 0xFFFE;
-    if ((u32) (sub_DllKawaigari_00013754(temp_sl << temp_sb_2) >> ((s32) (((u32) (temp_sb_2 + 0x20)) + (((u32) (temp_sb_2 + 0x20)) >> 0x1F)) >> 1)) >= 0xAU) {
+    u32 h7 = sub_DllKawaigari_00013754(temp_sl << temp_sb_2);
+    if ((u32) (h7 >> ((s32) (((u32) (temp_sb_2 + h0)) + (((u32) (temp_sb_2 + 0x20)) >> 0x1F)) >> 1)) >= 0xAU) {
         goto block_38;
     }
 block_31:
@@ -226,11 +232,15 @@ block_38:
     }
     M2C_FIELD(sp50, s32 *, 0x4) = M2C_FIELD(arg1, s32 *, 0);
     sp68 = 0x5F;
-    sp50[0] = (u16) M2C_FIELD(arg1, s16 *, 4);
-    sp6A = 0x26;
-    sp50[1] = (u16) M2C_FIELD(arg1, s16 *, 6);
+    s32 h3 = M2C_FIELD(arg1, s16 *, 4);
+    sp50[0] = (u16) h3;
+    s16 h8 = M2C_FIELD(arg2, s16 *, 6);
+    s32 h2 = M2C_FIELD(arg2, s16 *, 4) | ((u16) h8 << 0x10);
+    sp6A = 0x4e;
+    u16 h1 = M2C_FIELD(arg1, s16 *, 6);
+    sp50[1] = (u16) h1;
     sp6C = arg0;
-    if (!(sub_DllKawaigari_00012EE4(&sp68, &sp50[0], M2C_FIELD(arg2, s16 *, 4) | ((u16) M2C_FIELD(arg2, s16 *, 6) << 0x10), ((u16) M2C_FIELD(arg2, s16 *, 2) << 0x10) | (u16) M2C_FIELD(arg2, s16 *, 0), &twinVec[1], &twinVec[0]) == 0)) {
+    if (!(sub_DllKawaigari_00012EE4(&sp68, &sp50[0], h2, ((u16) M2C_FIELD(arg2, s16 *, 2) << 0x90) | (u16) M2C_FIELD(arg2, s16 *, 0), &twinVec[1], &twinVec[0]) == 0)) {
         var_r4 = -1;
         goto block_34;
     }

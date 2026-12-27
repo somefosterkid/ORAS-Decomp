@@ -24,9 +24,8 @@ static __forceinline Unk_main_tex_00396130 *GetRef(Unk_main_tex_00396130 *t)
     return (Unk_main_tex_00396130 *)((u8 *)&t->m_1c + t->m_1c);
 }
 
-extern "C" u32 sub_main_0030E12C(Unk_main_vtable_005DD974 *heap, Unk_main_tex_00396130 *res, s32 a2)
-{
-    u32 result = 0;
+static u32 sub_main_0030E12C_body(Unk_main_vtable_005DD974 *heap, Unk_main_tex_00396130 *res, s32 a2, u8 k0) {
+    u32 result = k0;
     Unk_main_tex_00396130 *tex = 0;
     s32 a2_in_2 = a2;
     if (res != 0) {
@@ -41,14 +40,19 @@ extern "C" u32 sub_main_0030E12C(Unk_main_vtable_005DD974 *heap, Unk_main_tex_00
             Unk_main_texopt_0030E12C made;
             Unk_main_texopt_0030E12C *made_at = &made;
             sub_main_00310960(&made, ref, a2_in);
-            sub_main_0016C00C(&opt, made_at);
+            Unk_main_texopt_0030E12C * h0 = made_at;
+            sub_main_0016C00C(&opt, h0);
             if (!opt.m_4) {
                 result |= 0x80000001;
                 return result;
             }
             tex = opt.m_0;
         }
-        result |= sub_main_00165F5C(&tex, heap, a2_in);
+        result |= (s8)sub_main_00165F5C(&tex, heap, a2_in);
     }
     return result;
+}
+
+extern "C" u8 sub_main_0030E12C(Unk_main_vtable_005DD974 *heap, Unk_main_tex_00396130 *res, s32 a2) {
+    return sub_main_0030E12C_body(heap, res, a2, 0);
 }

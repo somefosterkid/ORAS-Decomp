@@ -83,8 +83,8 @@ extern "C" void sub_DllTrialHouseResult_00001168(Board *self, s32 mode, Unk_DllT
                 slot_in->m_4 = stamp;
                 slot_in->m_0 = entry;
                 slot_in->m_10 = 1;
-                slot_in->m_11 = 0;
                 count++;
+                slot_in->m_11 = 0;
             }
         }
     }

@@ -173,7 +173,7 @@ extern "C" s32 sub_DllBox_0000F5E0(Unk_DllBoxBrowse *self, u16 px, u16 py) {
         u32 count = sub_DllBox_00012F30(&work->m_504, work->m_520, tray, pos, w, h);
         u32 count_in = count;
         s32 why = 0;
-        if (dst == -1 || (dst == tray && pos < 0x1E)) {
+        if ((s8)dst == -1 || (dst == tray && pos < 0x1E)) {
             return Revert(work, c, origTray, origSlot);
         }
         if (dst != 0xFF) {

@@ -83,50 +83,59 @@ typedef s64 M2C_UNK64;
 
 
 extern char data_DllField_000FD670[];
-extern "C" s32 sub_DllField_00092888(s32 arg3, u8 *arg0, s32 arg1, u8 *arg2) {
+extern "C" s32 sub_DllField_00092888(u8 * arg0, s32 arg1, u8 * arg2, s32 arg3) {
+    u8 * h7 = arg0;
+    u8 * h2 = arg2;
     s32 temp_r0;
     u16 temp_r0_2;
     u8 *temp_ip;
     u8 *temp_ip_2;
     u8 *var_r0;
-    u8 * arg0_l = arg0;
-    u8 *arg2_s8 = arg2 + 0x8;
-    temp_ip = arg0_l + 0x3000;
+    arg0 = h7;
+    u8 *arg2_s8 = h2 + 0x8;
+    u8 * h1 = arg0;
+    temp_ip = h1 + 0x3000;
     temp_ip_2 = temp_ip + 0x920;
     if (M2C_FIELD(temp_ip, s32 *, 0x920) == 0) {
         return 0;
     }
     u8 *var_r3 = M2C_FIELD(temp_ip_2, u8 **, 4);
     u8 *temp_ip_2_4 = temp_ip_2 + 0x4;
-    if (var_r3 == (temp_ip_2_4)) {
+    if ((temp_ip_2_4) == var_r3) {
         return 0;
     }
 loop_3:
     ;
     temp_r0 = M2C_FIELD(var_r3, s32 *, -0x10);
+    s32 h0 = arg1;
     if ((nw::ut::IsFlagBitOn<u32>(temp_r0, 0x40000, 0x12)) && (nw::ut::IsFlagBitOn<u32>(temp_r0, 0x80000, 0x13))) {
         temp_r0_2 = M2C_FIELD(var_r3, u16 *, -0x24);
         if ((u32) temp_r0_2 < 0xAU) {
-            if (M2C_FIELD(arg0_l, s8 *, 0x38EA) != 0) {
-                var_r0 = (u8 *) ((temp_r0_2 * 0x14) + data_DllField_000FD670);
-            } else {
-                var_r0 = (u8 *) ((((M2C_FIELD((arg0_l + 0x3800), u8 *, 0x11C)) * 5) << 5) + (data_DllField_000FD670 - 0x5A0) + (temp_r0_2 * 0x10));
-            }
-            if (M2C_FIELD(var_r0, s32 *, 4) == arg1) {
-                if (arg2 != 0) {
-                    M2C_FIELD(arg2, s32 *, 4) = (s32) M2C_FIELD(var_r3, s32 *, -0x3C);
-                    M2C_FIELD(arg2, s32 *, 0) = (s32) M2C_FIELD(var_r3, s32 *, -0x40);
-                    M2C_FIELD(arg2_s8, s32 *, 0x0) = (s32) M2C_FIELD(var_r3, s32 *, -0x38);
-                    u8 *arg2_8 = arg2 + 0x8;
-                    M2C_FIELD((arg2_8), s32 *, 4) = (s32) M2C_FIELD(var_r3, s32 *, -0x34);
+            bool h9 = M2C_FIELD(arg0, s8 *, 0x38EA) != 0;
+            var_r0 = h9 ? (u8 *) ((temp_r0_2 * 0x14) + data_DllField_000FD670) : (u8 *) ((((M2C_FIELD((arg0 + 0x3800), u8 *, 0x11C)) * 5) << 5) + (data_DllField_000FD670 - 0x5A0) + (temp_r0_2 * 0x10));
+            if (M2C_FIELD(var_r0, s32 *, 4) == h0) {
+                if (h2 != 0) {
+                    s32 h5 = (s32) M2C_FIELD(var_r3, s32 *, -0x3C);
+                    s32 h6 = h5;
+                    M2C_FIELD(h2, s32 *, 4) = h6;
+                    u8 *arg2_8 = h2 + 0x8;
+                    s32 h4 = M2C_FIELD(var_r3, s32 *, -0x38);
+                    temp_r0 = (s32) M2C_FIELD(var_r3, s32 *, -0x34);
+                    s32 h3 = M2C_FIELD(var_r3, s32 *, -0x40);
+                    M2C_FIELD(h2, s32 *, 0) = (s32) h3;
+                    M2C_FIELD(arg2_s8, s32 *, 0x0) = (s32) h4;
+                    arg2_s8 = arg2_8;
+                    M2C_FIELD((arg2_s8), s32 *, 4) = temp_r0;
                 }
                 return 1;
             }
         }
     }
     var_r3 = M2C_FIELD(var_r3, u8 **, 0);
-    u8 *temp_ip_2_4_2 = temp_ip_2 + 0x4;
-    if (var_r3 == (temp_ip_2_4_2)) {
+    u8 * h8 = temp_ip_2;
+    temp_ip_2 = h8 + 0x4;
+    temp_ip = temp_ip_2;
+    if (var_r3 == (temp_ip)) {
         return 0;
     }
     goto loop_3;

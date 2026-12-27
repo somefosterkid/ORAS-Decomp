@@ -9,7 +9,7 @@ typedef u8 byte; typedef u16 ushort; typedef u32 uint; typedef u32 ulong; typede
 typedef int code(...);   // a function Ghidra could not type: called with whatever the call passes
 typedef unsigned long long ulonglong; typedef long long longlong; typedef unsigned long long undefined8;
 extern "C" int sub_DllBattle_00000578(int, undefined4 *, int);
-extern "C" bool sub_DllBattle_00063DCC(void *);
+extern "C" s8 sub_DllBattle_00063DCC(void *);
 extern "C" uint sub_DllBattle_0007A934(Unk_main_vtable_005DF560 *, int);
 typedef long long s64;
 typedef unsigned long long u64;
@@ -78,20 +78,26 @@ extern "C" void sub_DllBattle_00086D54(undefined4 param_1,u8 *param_2,u8 *param_
     uVar4 = 0;
     do {
         iVar5 = *(int *)(*(int *)(param_2 + 400) + (uVar4 & 0xff) * 4 + 0x8e4);
+        int h5 = iVar6;
+        int h1 = h5;
         if (iVar5 != 0) {
             uVar2 = sub_DllBattle_0007A934(*(Unk_main_vtable_005DF560 **)(iVar5 + 0xc),0xd);
             uVar2_c = uVar2;
             int iVar5_in = iVar5;
             sub_DllBattle_0007A934(*(Unk_main_vtable_005DF560 **)(iVar5_in + 0xc),0xe);
             iVar3 = (**(code **)(**(int **)(iVar5_in + 4) + 0xdc))(*(int **)(iVar5_in + 4));
-            if ((iVar3 == 0) && (*(uint *)(iVar5_in + 0x40) != uVar2_c)) {
+            bool h4 = (iVar3 == 0) && (*(uint *)(iVar5_in + 0x40) != uVar2_c);
+            uint h0 = uVar2_c;
+            if (h4) {
                 bVar1 = sub_DllBattle_00063DCC(*(void **)(iVar5_in + 0xc));
                 if ((!bVar1) || (*(int *)(iVar5_in + 0x3c) != 0)) {
-                    *(undefined1 *)(iVar5_in + 0x35) = 0;
+                    u32 h2 = iVar5_in + 0x35;
+                    u32 h3 = h2;
+                    *(undefined1 *)(h3) = 0;
                 }
                 *(undefined1 *)(iVar5_in + 0x50) = 1;
-                *(uint *)(iVar5_in + 0x40) = uVar2_c;
-                *(int *)(iVar5_in + 0x48) = iVar6;
+                *(uint *)(iVar5_in + 0x40) = h0;
+                *(int *)(iVar5_in + 0x48) = h1;
                 *(undefined4 *)(iVar5_in + 0x4c) = 5;
             }
         }

@@ -12,33 +12,41 @@ extern "C" int sub_main_0011CA2C(...);
 extern "C" int sub_main_0036F060(...);
 #include "RemovedCall.h"
 extern "C" s32 sub_main_00128E4C(...);
-extern "C" void sub_main_001EFE74(undefined4 param_1,undefined4 param_2,u8 *param_3,undefined4 param_4, uint *param_5,uint *param_6) {
-    undefined2 uVar1;
+extern "C" void sub_main_001EFE74(bool param_1,undefined4 param_2,u8 *param_3,undefined4 param_4, uint *param_5,uint *param_6) {
+    param_1 = param_1;
+    u16 uVar1;
     int iVar2;
-    int iVar3;
-    u8 *param_3_c = param_3;
+    param_3 = param_3;
     undefined1 twinVec[240];
+    u8 * h0 = param_3 + 0xf0;
     ushort auStack_38 [8];
     Unk_Rec8_00128E4C rec_28;
-    sub_main_0011CA2C(twinVec,param_1,0xb9,1);
-    iVar2 = sub_main_0011CA10(twinVec,param_3_c + 0xd2);
-    if (iVar2) {
-        if (sub_main_00128E4C(twinVec,param_3_c + 0xd2,rec_28.m_0) == 0) {
-            sub_removed(0, 0, 0);
-        }
+    undefined4 h1 = param_1;
+    s16 h2 = (u16)h1;
+    sub_main_0011CA2C(twinVec,h2,0xb9,1);
+    int h6 = sub_main_0011CA10(twinVec,h0);
+    iVar2 = h6;
+    if (!iVar2 || sub_main_00128E4C(twinVec,h0,rec_28.m_0) != 0) {
+    } else {
+        sub_removed(0, 0, 0);
     }
     iVar2 = 0;
     do {
         uVar1 = rec_28.m_4[iVar2];
-        sub_main_0011CA2C((twinVec + 120),param_1,0xb8,1);
-        iVar3 = sub_main_0011CA10((twinVec + 120),uVar1);
-        if (!(iVar3 != 0 && sub_main_00128E4C((twinVec + 120),uVar1,auStack_38) != 0)) {
-            sub_removed(0, 0, 0);
+        undefined4 h8 = h1;
+        sub_main_0011CA2C((twinVec + 120),h8,0xb8,1);
+        int iVar3 = sub_main_0011CA10((twinVec + 120),uVar1);
+        int h7 = iVar3;
+        if (!(h7 != 0 && sub_main_00128E4C((twinVec + 120),uVar1,auStack_38) != 0)) {
+            s32 h3;
+            h3 = 0;
+            sub_removed((u8)0, h3, 0);
         }
         sub_main_0036F060((twinVec + 120));
+        uint h5 = (uint)auStack_38[0];
         if (iVar2 == 0) {
             iVar2 = 1;
-            *param_5 = (uint)auStack_38[0];
+            *param_5 = h5;
         } else {
             iVar2 = iVar2 + 1;
             *param_6 = (uint)auStack_38[0];

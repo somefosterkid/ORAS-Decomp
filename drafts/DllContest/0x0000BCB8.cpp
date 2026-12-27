@@ -108,16 +108,16 @@ static __forceinline bool Ask3(s32 temp_r5) {
 }
 
 extern "C" s32 sub_DllContest_0000BCB8(s32 rc_q0, s32 arg1, s32 arg2) {
-  s32 arg2_l = arg2;
-  s32 arg1_l = arg1;
-    s32 arg1_c = arg1_l;
+    s32 arg1_l = arg1;
     s32 temp_r0;
     s32 temp_r0_2;
     s32 temp_r0_3;
+    s32 arg2_l = arg2;
     s32 temp_r5;
     s32 temp_r6;
     s32 var_r4;
     var_r4 = 0;
+    s32 arg1_c = arg1_l;
     temp_r5 = sub_DllContest_00000500(arg2_l);
     temp_r6 = sub_DllContest_00000508(arg2_l);
     temp_r0 = arg1_c - 0x102;
@@ -162,7 +162,7 @@ extern "C" s32 sub_DllContest_0000BCB8(s32 rc_q0, s32 arg1, s32 arg2) {
             if (!(arg1_c != 0x90)) {
                 var_r4 = 4;
                 {
-                    return var_r4;
+                    return (s8)var_r4;
                 }
             }
             goto block_88;
@@ -188,13 +188,13 @@ extern "C" s32 sub_DllContest_0000BCB8(s32 rc_q0, s32 arg1, s32 arg2) {
             }
             goto block_66;
         }
-        if (arg1_c == 0xF0) {
-            goto block_81;
+        if (arg1_c != 0xF0) {
+            if (arg1_c != 0xF1) {
+                goto block_88;
+            }
+            goto block_68;
         }
-        if (arg1_c != 0xF1) {
-            goto block_88;
-        }
-        goto block_68;
+        goto block_81;
     }
     if (temp_r0 == 0xF4) {
         goto block_67;
@@ -266,7 +266,7 @@ block_53:
         case 0x2D0:
             if (!(temp_r6 != 1)) {
                 break;
-            default:
+            default: ;
             }
             var_r4 = 1;
             {
@@ -301,7 +301,9 @@ block_67:
                 return var_r4;
             }
 block_68:
-            if (!(((temp_r5 - 0x100) - 0xA5) != 0)) {
+            s32 h1 = 0x15F;
+            s32 h0 = !(((temp_r5 - 0x100) - 0xA5) != 0);
+            if (h0) {
                 if (temp_r6 != 0) {
                     goto block_71;
                 }
@@ -310,7 +312,7 @@ block_68:
                     return var_r4;
                 }
             }
-            if (temp_r5 != 0x15F) {
+            if (temp_r5 != h1) {
                 goto block_88;
             }
             if (!(temp_r6 == 1)) {

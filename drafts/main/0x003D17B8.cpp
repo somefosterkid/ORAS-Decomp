@@ -25,7 +25,7 @@ static __forceinline Unk_3D17B8_Event *Init(void *mem, Unk_3FBA_Mgr *mgr)
 {
     Unk_3D17B8_Event *event = (Unk_3D17B8_Event *)sub_main_001094C4(mem, sub_main_0012BC9C(mgr));
     event->m_vtbl = data_0050DFA8;
-    event->m_4C = 1;
+    event->m_4C = 0x14;
     event->m_E8 = 0x14;
     event->m_18 = 0;
     event->m_1C = 0;
@@ -48,7 +48,10 @@ static __forceinline s32 Say(Unk_3D17B8_Arg *arg, u32 msg)
 }
 
 extern "C" s32 sub_main_003D17B8(Unk_3D17B8_Arg *arg) {
-    if (!(arg->m_14 & 0x20)) {
+    Unk_3D17B8_Arg *arg_s3 = arg;
+    Unk_3D17B8_Arg *arg_s2 = arg;
+    Unk_3D17B8_Arg *arg_s = arg_s2;
+    if (!(arg_s2->m_14 & 0x20)) {
         return Say(arg, 0x2a5d);
     }
     Unk_3D17B8_Actor *actor = sub_main_0019C360(arg->m_4);
@@ -56,7 +59,7 @@ extern "C" s32 sub_main_003D17B8(Unk_3D17B8_Arg *arg) {
         return Say(arg, 0x27ba);
     }
     if (sub_main_0019C370(actor, sub_main_0019C368(actor))) {
-        Unk_3FBA_Mgr *mgr = arg->m_8;
+        Unk_3FBA_Mgr *mgr = arg_s3->m_8;
         u32 id = sub_main_0036F518(data_005F46E8, 0);
         Unk_3FBA_Mgr * r_ = (Unk_3FBA_Mgr *)sub_main_001235A8(sizeof(Unk_3D17B8_Event), sub_main_0012BC9C(mgr));
         void *mem = r_;
@@ -64,7 +67,7 @@ extern "C" s32 sub_main_003D17B8(Unk_3D17B8_Arg *arg) {
         event->m_14 = id;
         sub_main_00108D40(r_, (Unk_3FBA_Event *)event);
         Unk_3D17B8_Event *event_c = event;
-        s32 cmd = arg->m_0;
+        s32 cmd = arg_s->m_0;
         if (cmd == 0x1bd) {
             return sub_main_0019C388(event_c, 0);
         } else if (cmd == 0x1be) {
@@ -75,7 +78,7 @@ extern "C" s32 sub_main_003D17B8(Unk_3D17B8_Arg *arg) {
             sub_main_0019C388(event_c, 0);
         }
     } else if (sub_main_0019C378(actor, sub_main_0019C368(actor), 0)) {
-        Say(arg, 0x27b9);
+        Say(arg_s, 0x27b9);
     }
     return sub_main_0014EA9C(0, 0, 0);
 }

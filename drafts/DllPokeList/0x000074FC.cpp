@@ -77,10 +77,11 @@ static __forceinline void SetFunc(Unk_PokeList74FC *self, Unk_PokeList74FC_Func 
 extern "C" s32 sub_DllPokeList_000074FC(Unk_PokeList74FC *self, u32 cmd, Unk_PokeList74FC_Func *out, u8 *next) {
     u32 work = self->m_8;
     Unk_PokeList74FC_State *state = self->m_1c;
-    u8 *bag = sub_DllPokeList_0000051C()->m_1c->m_0->m_2d4;
+    u8 *bag;
+    bag = sub_DllPokeList_0000051C()->m_1c->m_0->m_2d4;
     Unk_PokeList74FC_State * state_in = state;
     s32 item = sub_DllPokeList_0000028C(GetPoke(state_in));
-    switch (cmd) {
+    switch ((u8)cmd) {
     case 0:
         *next = 4;
         return 1;
@@ -107,25 +108,27 @@ extern "C" s32 sub_DllPokeList_000074FC(Unk_PokeList74FC *self, u32 cmd, Unk_Pok
         {
             u8 index = cmd - 6;
             Unk_main_vtable_005DE8D4 *poke = GetPoke(state);
-            s16 move = GetFieldMove(poke, index);
+            s8 move = GetFieldMove(poke, index);
             if (move != 0xD0 && move != 0x87 && CanUse(self->m_1c, move)) {
                 self->m_4c = move;
                 SetOut(out, data_DllPokeList_00011280);
                 return 0;
             }
-            state->m_4e = move;
+            state->m_4e = (u8)move;
+            Unk_PokeList74FC * h0 = self;
             if (move == 0x13) {
                 *next = 0xB;
                 break;
             } else {
-                if (move != 0x87 && move != 0xD0) {
+                if (move != 0x87 && (u8)move != 0xD0) {
                     *next = 5;
                     break;
                 }
-                self->m_4c = move;
+                h0->m_4c = (u8)move;
             }
             u32 hp = sub_DllPokeList_000002AC(poke);
-            if (hp > sub_DllPokeList_00000664(poke) / 5) {
+            u32 h1 = sub_DllPokeList_00000664(poke) / 5;
+            if (hp > h1) {
                 self->m_50 = sub_DllPokeList_00000664(poke) / 5;
                 {
                     Unk_PokeList74FC_Func *out = out;

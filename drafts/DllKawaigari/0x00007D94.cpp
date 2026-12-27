@@ -170,12 +170,12 @@ static __forceinline void ConstrainShape(const Unk_DllKawaigari_ShapeLevel *mode
 
 extern "C" s32 sub_DllKawaigari_00007D94(const Unk_DllKawaigari_GreyImage *img, const Unk_DllKawaigari_ShapeLevel *model,
                                          Unk_DllKawaigari_Contour *contour, Unk_DllKawaigari_ShapeWork *work) {
-    s32 good;
     s32 count = contour->m_count;
     Unk_DllKawaigari_Contour *current = &work->m_current;
     s32 count_in = count;
     s32 k = current->m_count * 2 - 1;
     Unk_DllKawaigari_Contour *found = &work->m_found;
+    s32 good;
     const s16 *src = model->m_mean;
     s16 *dst = &current->m_pts->x;
     found->m_count = count_in;

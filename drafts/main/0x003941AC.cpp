@@ -15,7 +15,7 @@ Unk_CameraFrustumUpdater *sub_00309570(nw::os::IAllocator *allocator);
 Unk_CameraFrustumUpdater *sub_00305EC8(nw::os::IAllocator *allocator);
 Unk_CameraBuilder *sub_00315A9C(Unk_CameraBuilder *builder);
 Unk_main_vtable_005DBCA8 *sub_003156BC(Unk_CameraBuilder *builder, nw::os::IAllocator *allocator);
-void sub_00315AD4(Unk_CameraBuilder *builder);
+s32 sub_00315AD4(Unk_CameraBuilder *builder);
 }
 
 static inline Unk_CameraViewUpdater *CreateAim(nw::os::IAllocator *allocator, const Vec3 &target, f32 twist) {

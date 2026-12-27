@@ -89,22 +89,29 @@ extern "C" f32 sub_main_0016C250(f32);
 
 extern "C" void sub_main_004B7764(s32 unused, u8 *arg1, u8 *arg2, f32 arg_s0) {
     if ((M2C_BITWISE(s32, arg_s0) + 0x40800000) != 0) {
-        f32 a = M2C_FIELD(arg2, f32 *, 0x34);
-        f32 b = M2C_FIELD(arg2, f32 *, 0x30);
-        f32 c = M2C_FIELD(arg2, f32 *, 0x38);
+        f32 vl1 = M2C_FIELD(arg2, f32 *, 0x30);
+        f32 vl0 = M2C_FIELD(arg2, f32 *, 0x34);
+        f32 vl2 = M2C_FIELD(arg2, f32 *, 0x38);
+        f32 a = vl0;
+        f32 b = vl1;
+        f32 c = vl2;
         f32 r1 = sub_main_0016C250(b);
         f32 r2 = sub_main_0016C250(a);
-        f32 r3 = sub_main_0016C250(c);
+        f32 h2 = c;
+        f32 r3 = sub_main_0016C250(h2);
         f32 z = r3 * arg_s0;
-        f32 x = r1 * arg_s0;
+        f32 h0 = arg_s0;
+        u32 h1 = 8U;
+        f32 x = h0 * r1;
         u8 *p = arg1 + 0x30;
-        f32 y = r2 * arg_s0;
-        if (nw::ut::CheckFlag<u32>(M2C_FIELD(arg1, s32 *, 0x3C), 8U)) {
+        f32 y = r2 * h0;
+        s32 h3 = 0;
+        if (nw::ut::CheckFlag<u32>(M2C_FIELD(arg1, s32 *, 0x3C), h1)) {
             M2C_FIELD(p, f32 *, 8) = z;
             M2C_FIELD(p, f32 *, 0) = x;
             M2C_FIELD(p, f32 *, 4) = y;
         } else {
-            M2C_FIELD(p, f32 *, 0) = (f32) (M2C_FIELD(p, f32 *, 0) + x);
+            M2C_FIELD(p, f32 *, h3) = (f32) (M2C_FIELD(p, f32 *, 0) + x);
             M2C_FIELD(p, f32 *, 4) = (f32) (M2C_FIELD(p, f32 *, 4) + y);
             M2C_FIELD(p, f32 *, 8) = (f32) (M2C_FIELD(p, f32 *, 8) + z);
         }

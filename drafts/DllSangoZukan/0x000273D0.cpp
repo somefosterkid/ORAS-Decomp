@@ -100,11 +100,12 @@ extern "C" s32 sub_DllSangoZukan_000273D0(Unk_DllSangoZukan_vtable_00031070 *arg
     M2C_FIELD(temp_r0, u8 *, 0xB7) = (u8) (M2C_FIELD(temp_r0, u8 *, 0xB7) & 0xFE);
     (*(s32 *)&arg0_in->m_34) = neg;
     temp_r2 = M2C_FIELD(((u8 *)arg0_in), u8 **, 0x38);
+    u32 * h0 = &arg0_in->m_64;
     M2C_FIELD(temp_r2, u8 *, 0xB7) = (u8) (M2C_FIELD(temp_r2, u8 *, 0xB7) & 0xFE);
     (*(s32 *)&arg0_in->m_4c) = neg;
     temp_r0_2 = M2C_FIELD(((u8 *)arg0_in), u8 **, 0x50);
     M2C_FIELD(temp_r0_2, u8 *, 0xB7) = (u8) (M2C_FIELD(temp_r0_2, u8 *, 0xB7) & 0xFE);
-    (*(s32 *)&arg0_in->m_64) = neg;
+    (*(s32 *)h0) = neg;
     var_r1 = 0;
     do {
         temp_r0_3 = ((u8 *)arg0_in) + (var_r1 << 5);

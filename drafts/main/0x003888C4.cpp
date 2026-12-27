@@ -1,5 +1,6 @@
 //@flags: fpreg
 //! 0x003888C4 sub_main_003888C4
+#include "Vec3Op.h"
 #include "types.h"
 #include "main/Unk_main_Build_003904B8.h"
 #include "Unk_main_vtable_005DBC74.h"
@@ -60,14 +61,15 @@ extern "C" void sub_main_003888C4(Unk_main_vtable_005E0F20 *self, Unk_GfxAllocat
     nw::gfx::SceneObject *created;
     self->m_28 = 1;
     {
-        const Vec3Init zero(0.0f, 0.0f, 0.0f);
-        self->m_74 = zero;
+        const Vec3Op zero(0.0f, 0.0f, 0.0f);
+        self->m_74 = Vec3Init(zero.x, zero.y, zero.z);
     }
     Unk_main_vtable_005E0F20::Description desc;
     if (description) {
         desc = *description;
     }
-    if (resource) {
+    if (!resource) {
+    } else {
         const void *model = 0;
         nw::gfx::ResDicData *dic = resource->m_20->m_Data->m_Dics[0].m_Dic.Ref().m_Data;
         model = Step1(index, model, dic);
@@ -87,14 +89,13 @@ extern "C" void sub_main_003888C4(Unk_main_vtable_005E0F20 *self, Unk_GfxAllocat
             option = data_005A4910[desc.m_BufferOption];
         }
         builder.m_BufferOption = option;
-        builder.m_SharedSkeleton = skeleton;
         builder.m_SharedMaterial = material;
+        builder.m_SharedSkeleton = skeleton;
         builder.m_C = desc.m_1C;
         builder.m_1 = desc.m_1C != 0;
         builder.m_1C = shared;
         {
-            const s32 &k = 0;
-            created = sub_main_002F6678(&builder, k, model, deviceAllocator);
+            created = sub_main_002F6678(&builder, 0, model, deviceAllocator);
             if (!created) {
                 Unk_Halt_003904B8();
             }

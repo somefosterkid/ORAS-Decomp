@@ -132,6 +132,7 @@ static __forceinline s32 Piece1(u8 *self_in, s32 b, u8 *obj) {
 }
 
 static __forceinline void Step1(u8 *obj, s32 arg2, s32 arg3, s32 a, s32 *slot, u8 *self) {
+    s32 *slot_s = slot;
     if (!(arg3 != 0 && a != 0)) {
         s32 kept = 2;
         {
@@ -139,7 +140,7 @@ static __forceinline void Step1(u8 *obj, s32 arg2, s32 arg3, s32 a, s32 *slot, u
             sub_main_0033DF94(self, obj, arg2, 2, slot, 1, (s32 *)data_0058BA9C, 2, 0x46, 1, arg5_10, 8);
         }
     } else {
-        sub_main_0033DF28(self, obj, arg2, 2, slot, 1, (s32 *)data_0058BA9C, 2, arg3, a, 1, 0);
+        sub_main_0033DF28(self, obj, arg2, 2, slot_s, 1, (s32 *)data_0058BA9C, 2, arg3, a, 1, 0);
     }
 }
 static __forceinline Unk_main_00345B98_Layout * Step2(u8 *self) {
@@ -157,8 +158,10 @@ static __forceinline Unk_main_00345B98_Layout * Step2(u8 *self) {
     return layout_s;
 }
 extern "C" u8 *sub_main_0033EC68(u8 *arg0, u8 *obj, s32 arg2, s32 arg3, Unk_U32Pair arg4) {
-    s32 a = arg4.a;
-    s32 b = arg4.b;
+  Unk_U32Pair arg4_l = arg4;
+  s32 arg3_l = arg3;
+    s32 a = arg4_l.a;
+    s32 b = arg4_l.b;
     s32 *slot = (s32 *)((u8 *)data_0058BA9C - 0x14);
     s32 ld0 = M2C_FIELD(obj, s32 *, 0x10); u8 *self = sub_main_0033E184(arg0, obj, ld0, M2C_FIELD(obj, s32 *, 0x10));
     s32 kept_2 = 0;
@@ -166,7 +169,7 @@ extern "C" u8 *sub_main_0033EC68(u8 *arg0, u8 *obj, s32 arg2, s32 arg3, Unk_U32P
     M2C_FIELD(self, u8 **, 0x74) = data_005DCD38 + 0x44;
     M2C_FIELD(self, u8 **, 0x80) = obj;
     s32 r_ = Piece1(self, b, obj);
-    Step1(obj, r_, arg3, a, slot, self);
+    Step1(obj, r_, arg3_l, a, slot, self);
     Unk_main_00345B98_Layout *layout = Step2(self);
     layout = sub_main_004C4DE0((Unk_main_00345B98_Screen *)self, 1);
     sub_main_0033BA28(self, obj, layout, &data_0058BA6C, 1);

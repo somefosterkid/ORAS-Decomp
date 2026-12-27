@@ -73,7 +73,8 @@ extern "C" void sub_main_0040D55C(Unk_main_0040D55C *self)
             return;
         }
     } else {
-        switch (sub_main_0040CC90(self->m_1C)) {
+        u32 h0_1 = sub_main_0040CC90(self->m_1C);
+        switch (h0_1) {
         case 0:
             if (sub_main_004E62F8(&self->m_08, 0, -1) >= 0) {
                 self->m_20 = 0;
@@ -86,8 +87,10 @@ extern "C" void sub_main_0040D55C(Unk_main_0040D55C *self)
                 const u8 *src = self->m_1C->m_10;
                 Unk_Info_0040D55C info;
                 sub_main_00411BAC(&info);
-                if (sub_main_00411AA4(&info, self->m_04, src, 0) != 0) {
-                    s32 index = sub_main_004E5AD0(self, src);
+                const u8 * h0_0 = src;
+                const u8 * h1 = h0_0;
+                if (sub_main_00411AA4(&info, self->m_04, h0_0, 0) != 0) {
+                    s32 index = sub_main_004E5AD0(self, h1);
                     const s32 &len = 5;
                     Unk_Entry_0040D55C *entry;
                     bool update = false;
@@ -95,10 +98,11 @@ extern "C" void sub_main_0040D55C(Unk_main_0040D55C *self)
                         if ((entry = &self->m_08.m_04[index])->m_state == 2) {
                             u16 name[5];
                             u16 *name_at = name;
-                            UpperName(name_at, entry->m_08, 4);
+                            s32 h2 = 4;
+                            UpperName(name_at, entry->m_08, h2);
                             if (CheckName(name_at) == 1) {
                                 u16 out[6];
-                                sub_main_004E6BD8(src, out, len);
+                                sub_main_004E6BD8(h0_0, out, len);
                                 sub_main_00411624(entry->m_08, 4, out);
                                 update = true;
                             }
@@ -111,19 +115,21 @@ extern "C" void sub_main_0040D55C(Unk_main_0040D55C *self)
                             u16 nameB[10];
                             u16 nameC[6];
                             const s32 &n = 9;
-                            sub_main_004E6B10(src, nameA, n);
+                            sub_main_004E6B10(h0_0, nameA, n);
                             sub_main_00411624(entry->m_14, 8, nameA);
-                            sub_main_004E693C(src, nameB, n);
+                            sub_main_004E693C(h0_0, nameB, n);
                             sub_main_00411624(entry->m_0C, 8, nameB);
-                            sub_main_004E6BD8(src, nameC, len);
+                            sub_main_004E6BD8(h0_0, nameC, len);
                             sub_main_00411624(entry->m_08, 4, nameC);
                             entry->m_state = 2;
-                            int const &c0 = 1; entry->m_flag = c0;
+                            int const &c0 = 1;
+                            entry->m_flag = c0;
                             update = true;
                         }
                     }
+                    const bool h0 = (const bool) true;
                     if (update) {
-                        SetDone(self, entry, info, ((const bool) true));
+                        SetDone(self, entry, info, (h0));
                     }
                 }
                 sub_00126174(&info);

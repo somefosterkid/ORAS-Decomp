@@ -93,6 +93,7 @@ extern s32 data_DllField_000F3430;
 extern s32 data_DllField_000F3454;
 
 extern "C" void sub_DllField_000A3E70(u8 *arg0, s32 arg1, u32 arg2, s32 arg3) {
+    s32 arg4_1;
     u32 arg2_c = arg2;
     s16 sp0[14];
     s32 *var_r3;
@@ -113,7 +114,10 @@ extern "C" void sub_DllField_000A3E70(u8 *arg0, s32 arg1, u32 arg2, s32 arg3) {
     }
     f32 kept1 = 1.0f;
     var_s1 = kept1;
-    { s32 arg4_2 = 0; temp_r0 = M2C_FIELD(((u8 *)&data_DllField_000F13AC + var_r2), u8 *, arg4_2); }
+    {
+        s32 arg4_2 = 0;
+        temp_r0 = M2C_FIELD(((u8 *)&data_DllField_000F13AC + var_r2), u8 *, arg4_2);
+    }
     switch (temp_r0) {
         /* irregular */
     case 3:
@@ -131,6 +135,7 @@ extern "C" void sub_DllField_000A3E70(u8 *arg0, s32 arg1, u32 arg2, s32 arg3) {
             var_r3 = &data_DllField_000F3454;
             var_r1 = 5;
         }
+        u8 h0 = temp_r0;
         if (temp_ip == temp_r0) {
             temp_r0_2 = M2C_FIELD(arg0, u8 *, 0xFE) + 1;
             if (temp_r0_2 < var_r1) {
@@ -141,7 +146,7 @@ extern "C" void sub_DllField_000A3E70(u8 *arg0, s32 arg1, u32 arg2, s32 arg3) {
                 M2C_FIELD(arg0, u8 *, 0xFE) = 0U;
             }
             M2C_FIELD(arg0, s8 *, 0xFC) = temp_r6;
-            M2C_FIELD(arg0, u8 *, 0xFD) = temp_r0;
+            M2C_FIELD(arg0, u8 *, 0xFD) = h0;
         }
         var_s1 = M2C_FIELD(((u8 *)var_r3 + (M2C_FIELD(arg0, u8 *, 0xFE) * 4)), f32 *, 0);
         break;
@@ -160,7 +165,12 @@ extern "C" void sub_DllField_000A3E70(u8 *arg0, s32 arg1, u32 arg2, s32 arg3) {
         M2C_FIELD(sp0, s32 *, 0x18) = 0;
         M2C_FIELD(sp0, f32 *, 0x4) = var_s1;
         if (var_r0 >= 2) {
-            { s32 arg4_0 = 0; s32 arg4_1 = 0; s32 arg4_2 = 0; sub_DllField_00000330(arg4_0, arg4_1, arg4_2); }
+            {
+                arg4_1 = 0;
+                s32 arg4_2 = 0;
+                s32 arg4_0 = 0;
+                sub_DllField_00000330(arg4_0, arg4_1, arg4_2);
+            }
             var_r0 = 1;
         }
         temp_r0_3 = M2C_FIELD(((u8 *)&data_DllField_000F2B10 + (temp_r6 * 0x48) + (arg2_c * 8) + (var_r0 * 4)), s32 *, 0);

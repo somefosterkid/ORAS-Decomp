@@ -146,16 +146,11 @@ extern s32 data_DllWazaOboe_000071B4;
 extern s32 data_DllWazaOboe_000072A4;
 extern s32 data_DllWazaOboe_00009FC4;
 
-//! DllWazaOboe:0x00002FF0 sub_DllWazaOboe_00002FF0
-extern "C" void sub_DllWazaOboe_00002FF0(Unk_DllWazaOboe_this_00002FF0 *arg0) {
-    Unk_DllWazaOboe_this_00002FF0 * arg0_l = arg0;
-    u8 *arg0_s = ((u8 *)arg0_l);
+static inline void Part_sub_DllWazaOboe_00002FF0(Unk_DllWazaOboe_this_00002FF0 *arg0_l, u8 *arg0_s, s32 temp_r0, s32 temp_r5, s32 r_) {
     s32 rec_0[10];
-    s32 temp_r0;
     s32 temp_r0_2;
     s32 temp_r0_4;
     s32 temp_r0_4_c;
-    s32 temp_r5;
     s32 temp_r5_2;
     s32 temp_r5_3;
     s32 temp_r5_4;
@@ -180,9 +175,6 @@ extern "C" void sub_DllWazaOboe_00002FF0(Unk_DllWazaOboe_this_00002FF0 *arg0) {
     u32 var_r2;
     u32 loop_i;
     u8 var_r6;
-    temp_r5 = M2C_FIELD(&data_DllWazaOboe_00009FC4, s32 *, 0x14);
-    s32 r_ = sub_DllWazaOboe_00000180(((u8 *)arg0_l) + 0x1C, 0);
-    temp_r0 = r_;
     sub_DllWazaOboe_00000188(temp_r5, r_);
     sub_DllWazaOboe_00000190(((u8 *)arg0_l) + 0x1C, (*(s32 *)&arg0_l->m_24), 0xB3, temp_r0);
     temp_r0_2 = sub_DllWazaOboe_00000198(M2C_FIELD(&data_DllWazaOboe_00009FC4, s32 *, 0x14));
@@ -246,10 +238,9 @@ extern "C" void sub_DllWazaOboe_00002FF0(Unk_DllWazaOboe_this_00002FF0 *arg0) {
         if (sub_DllWazaOboe_00000218(temp_r5_4) != 0) {
             var_r3_3 = 1;
         } else {
-            goto block_23;
+            var_r3_3 = 0;
         }
     } else {
-block_23:
         var_r3_3 = 0;
     }
     sub_DllWazaOboe_000001A0(arg0_s + 0x1C, M2C_FIELD(arg0_s, s32 *, 0x24), 0x10C, var_r3_3);
@@ -305,4 +296,16 @@ block_23:
     sub_DllWazaOboe_000001A8(arg0_s + 0x1C, M2C_FIELD(arg0_s, s32 *, 0x28), 0x164, temp_r5_5);
     rec_0[0] = 0x25;
     sub_DllWazaOboe_000001A8(arg0_s + 0x1C, M2C_FIELD(arg0_s, s32 *, 0x28), 0x16D, temp_r5_5);
+}
+//! DllWazaOboe:0x00002FF0 sub_DllWazaOboe_00002FF0
+extern "C" void sub_DllWazaOboe_00002FF0(Unk_DllWazaOboe_this_00002FF0 *arg0) {
+    Unk_DllWazaOboe_this_00002FF0 * arg0_l = arg0;
+    u8 *arg0_s = ((u8 *)arg0_l);
+    s32 rec_0[10];
+    s32 temp_r0;
+    s32 temp_r5;
+    { s32 rc = M2C_FIELD(&data_DllWazaOboe_00009FC4, s32 *, 0x14); temp_r5 = rc; }
+    s32 r_ = sub_DllWazaOboe_00000180(((u8 *)arg0_l) + 0x1C, 0);
+    temp_r0 = r_;
+    Part_sub_DllWazaOboe_00002FF0(arg0_l, arg0_s, temp_r0, temp_r5, r_);
 }

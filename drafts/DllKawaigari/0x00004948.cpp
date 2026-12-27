@@ -8,13 +8,13 @@ typedef u8 byte; typedef u16 ushort; typedef u32 uint; typedef u32 ulong; typede
 typedef int code(...);   // a function Ghidra could not type: called with whatever the call passes
 typedef unsigned long long ulonglong; typedef long long longlong; typedef unsigned long long undefined8;
 
-extern "C" undefined4 sub_DllKawaigari_00004948(int *param_1,int *param_2,int param_3)
-{
+extern "C" undefined4 sub_DllKawaigari_00004948(int * param_2, int * param_1, int param_3) {
+    int h0 = *param_1;
     uint uVar2;
+    undefined1 *puVar11;
     uint uVar8;
     undefined1 *puVar3;
     undefined1 *puVar4;
-    undefined1 *puVar11;
     undefined1 *puVar12;
     byte *pbVar7;
     byte *pbVar13;
@@ -22,6 +22,7 @@ extern "C" undefined4 sub_DllKawaigari_00004948(int *param_1,int *param_2,int pa
     int iVar6;
     int iVar9;
     int iVar10;
+    s32 h6 = 1;
     int cols;
     puVar11 = (undefined1 *)*param_1;
     if (puVar11 != (undefined1 *)0x0) {
@@ -30,14 +31,17 @@ extern "C" undefined4 sub_DllKawaigari_00004948(int *param_1,int *param_2,int pa
     if (!(puVar11 != (undefined1 *)0x0 && param_3 != 0)) {
         return 0xffffffff;
     }
+    int h7 = param_2[1];
     uVar2 = param_1[1];
-    if (!((param_2[1] == (int)uVar2) && (uVar8 = param_1[2], param_2[2] == (int)uVar8))) {
+    if (!((h7 == (int)uVar2) && (uVar8 = param_1[2], param_2[2] == (int)uVar8))) {
         return 0xffffffc8;
     }
-    puVar3 = puVar11 + (uVar8 - 1) * uVar2;
+    s32 h5 = uVar2 * (uVar8 - h6);
+    puVar3 = puVar11 + h5;
     if (0 < (int)uVar2) {
+        undefined1 * h2 = puVar11 - 1;
         puVar4 = puVar3 - 1;
-        puVar12 = puVar11 - 1;
+        puVar12 = h2;
         if ((uVar2 & 1) != 0) {
             puVar4 = puVar4 + 1;
             *puVar4 = 0;
@@ -53,9 +57,11 @@ extern "C" undefined4 sub_DllKawaigari_00004948(int *param_1,int *param_2,int pa
             *puVar12 = 0;
         }
     }
-    puVar11 = (undefined1 *)(*param_1 + (uVar2 - 1));
+    int * h3 = param_1;
+    s32 h4 = uVar2 - 1;
+    puVar11 = (undefined1 *)(*h3 + (h4));
     if (0 < (int)uVar8) {
-        puVar3 = (undefined1 *)(*param_1 - uVar2);
+        puVar3 = (undefined1 *)(h0 - uVar2);
         puVar11 = puVar11 - uVar2;
         if ((uVar8 & 1) != 0) {
             puVar3 = puVar3 + uVar2;
@@ -72,17 +78,18 @@ extern "C" undefined4 sub_DllKawaigari_00004948(int *param_1,int *param_2,int pa
             *puVar11 = 0;
         }
     }
-    iVar5 = 0;
     iVar10 = 0;
+    iVar5 = 0;
     if (0 < ((int)(uVar8 - 2))) {
         cols = (int)(uVar2 - 2);
         do {
-            puVar11 = (undefined1 *)(*param_1 + iVar5 + uVar2 + 1);
+            puVar11 = (undefined1 *)(*h3 + iVar5 + uVar2 + 1);
             pbVar13 = (byte *)(*param_2 + iVar5 + uVar2 + 1);
             if (0 < cols) {
-                pbVar7 = pbVar13 + uVar2;
+                byte * h1 = pbVar13 - uVar2;
                 iVar9 = cols;
-                pbVar13 = pbVar13 - uVar2;
+                pbVar7 = pbVar13 + uVar2;
+                pbVar13 = h1;
                 do {
                     iVar6 = (int)((uint)*pbVar13++ - (uint)*pbVar7++);
                     if (iVar6 < 0) {

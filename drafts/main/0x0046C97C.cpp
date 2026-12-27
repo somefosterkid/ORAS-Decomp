@@ -115,9 +115,9 @@ typedef unsigned long long undefined8;
 extern "C" void sub_main_0046C97C(u8 *arg0) {
     f32 v[4];
     s32 *var_r6;
-    f32 temp_s0;
     s32 temp_r0_3;
     s32 var_r2;
+    f32 temp_s0;
     s32 var_r4;
     u8 *temp_r0_2;
     u8 *temp_r4;
@@ -176,15 +176,16 @@ block_23:
                 if ((temp_r0_3 != 0) && ((M2C_FIELD(temp_r5, s32 *, 0x364) == -1) || (M2C_FIELD(q, u8 *, 0x42) != 1) || (sub_main_00488564(temp_r0_3, 0, 2), memcpy(v, (f32 *)(temp_r5 + 0x2C4), 12), v[3] = M2C_FIELD(temp_r5, f32 *, 0x2D0), sub_main_00489784(M2C_FIELD(temp_r5, s32 *, 0x1D4), v, M2C_FIELD(temp_r5, f32 *, 0x2D4)), (M2C_FIELD(temp_r5, s32 *, 0x1D4) != 0)))) {
                     temp_s0 = M2C_FIELD(temp_r5, f32 *, 0x2D8);
                     f32 ahead = M2C_FIELD(temp_r5, f32 *, 0x2DC);
+                    s32 h0 = M2C_FIELD(temp_r5, s32 *, 0x1D4);
                     v[1] = v[0];
                     v[1] = temp_s0;
                     v[2] = temp_s0;
                     v[3] = ahead;
                     f32 *v_at = v;
-                    sub_main_004894E8(M2C_FIELD(temp_r5, s32 *, 0x1D4), v_at, v[1], temp_s0, temp_s0, v[3]);
+                    sub_main_004894E8(h0, v_at, v[1], temp_s0, temp_s0, v[3]);
                 }
             }
             M2C_FIELD(temp_r5, u8 *, 0x338) = 0;
-        } while (nw::ut::LinkIter<u8>((u8 *)var_r6) != nw::ut::LinkIter<u8>((arg0 + 0x40)));
+        } while (nw::ut::LinkIter<u8>((arg0 + 0x40)) != nw::ut::LinkIter<u8>((u8 *)var_r6));
     }
 }

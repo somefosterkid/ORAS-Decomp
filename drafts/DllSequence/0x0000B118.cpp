@@ -82,9 +82,14 @@ typedef s64 M2C_UNK64;
 
 extern "C" s32 sub_DllSequence_000001A0(s32, u8 *, int);
 
+static inline void Part_sub_DllSequence_0000B118(u8 *arg0, const f32 &vs11, f32 vs12, f32 vs13) {
+    M2C_FIELD(arg0, f32 *, 0x44) = vs11;
+    M2C_FIELD(arg0, f32 *, 0x48) = vs12;
+    M2C_FIELD(arg0, f32 *, 0x4C) = vs13;
+}
+//! DllSequence:0x0000B118 sub_DllSequence_0000B118
 extern "C" void sub_DllSequence_0000B118(u8 *arg0, s32 arg1) {
     f32 temp_s2_c;
-    f32 temp_s5;
     f32 temp_s6;
     sub_DllSequence_000001A0(arg1, arg0 + 0x2C, 1);
     sub_DllSequence_000001A0(arg1, arg0 + 0x38, 1);
@@ -94,17 +99,22 @@ extern "C" void sub_DllSequence_0000B118(u8 *arg0, s32 arg1) {
     f32 *at1 = &M2C_FIELD(arg0, f32 *, 0x38);
     f32 vl3 = *at1;
     f32 vl4 = M2C_FIELD(arg0, f32 *, 0x3C);
-    temp_s5 = vl0 * 0.017453292f;
     f32 k = 0.017453292f;
-    temp_s2_c = ((f32) (vl1 * k));
     temp_s6 = vl2 * 0.017453292f;
-    f32 vs5 = temp_s5;
-    f32 vs9 = (f32) (vl4 * 0.017453292f);
-    f32 vs8 = (f32) (vl3 * 0.017453292f);
-    f32 vs10 = (f32) (M2C_FIELD((arg0 + 0x3C), f32 *, 4) * 0.017453292f);
-    f32 vs11 = temp_s5;
-    f32 vs12 = temp_s2_c;
-    f32 vs13 = temp_s6;
+    temp_s2_c = ((f32) (vl1 * k));
+    f32 vs5 = ((f32) (vl0 * 0.017453292f));
+    f32 vl4_t33 = vl4;
+    f32 vs9 = (f32) (vl4_t33 * 0.017453292f);
+    f32 vs11;
+    f32 held1;
+    f32 held1_c;
+    f32 vs8;
+    f32 vs10;
+    vs8 = (f32) (vl3 * 0.017453292f);
+    held1 = M2C_FIELD((arg0 + 0x3C), f32 *, 4);
+    held1_c = held1;
+    vs10 = (f32) (held1_c * 0.017453292f);
+    vs11 = ((f32) (vl0 * 0.017453292f));
     {
         f32 *rt_1 = &M2C_FIELD(arg0, f32 *, 0x2c);
         rt_1[0] = vs5;
@@ -117,7 +127,5 @@ extern "C" void sub_DllSequence_0000B118(u8 *arg0, s32 arg1) {
         rt_1[0] = vs9;
         rt_1[1] = vs10;
     }
-    M2C_FIELD(arg0, f32 *, 0x44) = vs11;
-    M2C_FIELD(arg0, f32 *, 0x48) = vs12;
-    M2C_FIELD(arg0, f32 *, 0x4C) = vs13;
+    Part_sub_DllSequence_0000B118(arg0, vs11, temp_s2_c, temp_s6);
 }

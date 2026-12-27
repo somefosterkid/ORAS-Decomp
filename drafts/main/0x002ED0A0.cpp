@@ -80,6 +80,7 @@ extern "C" nw::gfx::ResMember sub_main_002ED0A0(const nw::gfx::ResMember *resour
                 case 0x10000000:
                 case 0x20000000:
                     size18 = 0x10;
+                    break;
                 }
             }
             break;
@@ -168,23 +169,22 @@ extern "C" nw::gfx::ResMember sub_main_002ED0A0(const nw::gfx::ResMember *resour
         }
         nw::gfx::ResMember source = *resource;
         nw::gfx::ResMember h4 = source;
-        if (h4.m_Data->m_TypeInfo != 0x4000000) {
-            return result;
-        }
-        nw::gfx::ResMember target = result;
-        if (nameSize > 0) {
-            sub_main_00183FA0(cursor, h4.m_Data->m_Name.Handle().m_Data, nameSize);
-            Point(target.m_Data->m_Name, cursor);
-            cursor += Align(nameSize);
-        }
-        if (size14 > 0) {
-            sub_main_00183FA0(cursor, h4.m_Data->m_14.Handle().m_Data, size14);
-            Point(target.m_Data->m_14, cursor);
-            cursor += Align(size14);
-        }
-        if (size18 > 0) {
-            sub_main_00183FA0(cursor, h4.m_Data->m_18.Handle().m_Data, size18);
-            Point(target.m_Data->m_18, cursor);
+        if (h4.m_Data->m_TypeInfo == 0x4000000) {
+            nw::gfx::ResMember target = result;
+            if (nameSize > 0) {
+                sub_main_00183FA0(cursor, h4.m_Data->m_Name.Handle().m_Data, nameSize);
+                Point(target.m_Data->m_Name, cursor);
+                cursor += Align(nameSize);
+            }
+            if (size14 > 0) {
+                sub_main_00183FA0(cursor, h4.m_Data->m_14.Handle().m_Data, size14);
+                Point(target.m_Data->m_14, cursor);
+                cursor += Align(size14);
+            }
+            if (size18 > 0) {
+                sub_main_00183FA0(cursor, h4.m_Data->m_18.Handle().m_Data, size18);
+                Point(target.m_Data->m_18, cursor);
+            }
         }
         return result;
     } else {

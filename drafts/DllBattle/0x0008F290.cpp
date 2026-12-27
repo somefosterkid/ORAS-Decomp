@@ -105,7 +105,7 @@ extern "C" void sub_DllBattle_0008F290(void *arg0, u8 *arg1, u8 *arg2) {
     s32 twinVec[12];
     u8 *sp3C;
     M2C_UNK32 sp2C;
-    s32 sp28;
+    u8 sp28;
     s32 sp40[4];
     s32 temp_r0_2;
     s32 temp_r0_3;
@@ -120,15 +120,16 @@ extern "C" void sub_DllBattle_0008F290(void *arg0, u8 *arg1, u8 *arg2) {
     s32 ahead = M2C_FIELD(temp_r2, s32 *, 4);
     temp_r4 = M2C_FIELD(temp_r2, s32 *, 8);
     twinVec[0] = 0;
+    s32 h0 = ahead - M2C_FIELD(arg2, s32 *, 4);
     twinVec[1] = 0;
-    temp_r5 = ahead - M2C_FIELD(arg2, s32 *, 4);
+    temp_r5 = h0;
     twinVec[2] = 0;
     twinVec[3] = 0;
     twinVec[4] = 0;
     twinVec[5] = 0;
     twinVec[6] = 0;
     twinVec[7] = 0;
-    twinVec[8] = 0;
+    twinVec[48] = 0;
     sub_DllBattle_00001C90(arg0, &twinVec[0], 0x20, 1);
     void *arg0_in1 = arg0;
     sub_DllBattle_00000578(arg0_in1, &sp28, 1);

@@ -82,6 +82,15 @@ typedef s64 M2C_UNK64;
 
 
 
+static __forceinline s32 Step1(s32 arg2_s, s32 var_ip, s32 &var_r0, s32 &var_r5, u8 *temp_r3) {
+    s32 temp_lr_3;
+    if (!((s32) (var_ip - var_r0) <= 2)) {
+                var_r0 = var_ip - 2;
+            }
+            temp_lr_3 = M2C_FIELD(temp_r3, s32 *, 4);
+            var_r5 = *(s32 *)(arg2_s + (var_r0 * 4));
+    return temp_lr_3;
+}
 extern "C" s32 sub_DllKawaigari_000244E8(s32 arg0, s32 arg1, s32 arg2, s32 *arg7) {
     int kHeld0;
     s32 arg2_s = arg2;
@@ -98,22 +107,22 @@ extern "C" s32 sub_DllKawaigari_000244E8(s32 arg0, s32 arg1, s32 arg2, s32 *arg7
     s32 var_r6;
     s32 var_r7;
     s32 var_sb;
-    s32 var_sl;
     u8 *temp_r3;
     var_r0 = arg0;
     if (var_r0 > arg1) {
         return -1;
+    } else {
+        var_ip = var_r0 + 1;
+        kHeld0 = 0;
+        var_r7 = var_r0;
     }
-    var_ip = var_r0 + 1;
-    kHeld0 = 0;
-    var_r7 = var_r0;
     temp_fp = arg1 + 1;
     var_r6 = *(s32 *)(arg2 + (var_r0 * 4));
     var_r1 = var_r7;
     var_r4 = var_r6;
     var_r5 = var_r4;
     var_sb = kHeld0 - (var_r4 >> 2);
-    var_sl = var_sb;
+    s32 var_sl = var_sb;
     if (!(temp_fp <= var_ip)) {
         do {
             temp_r8 = *(s32 *)(arg2_s + (var_ip * 4));
@@ -137,11 +146,7 @@ extern "C" s32 sub_DllKawaigari_000244E8(s32 arg0, s32 arg1, s32 arg2, s32 *arg7
                 var_r0 = var_ip;
             }
             temp_r3 = (u8 *) (arg2_s + (var_ip * 4));
-            if (!((s32) (var_ip - var_r0) <= 2)) {
-                var_r0 = var_ip - 2;
-            }
-            temp_lr_3 = M2C_FIELD(temp_r3, s32 *, 4);
-            var_r5 = *(s32 *)(arg2_s + (var_r0 * 4));
+            temp_lr_3 = Step1(arg2_s, var_ip, var_r0, var_r5, temp_r3);
             if (!(temp_r8 <= temp_lr_3) && !((s32) (var_r6 - 5) <= (s32) ((s32) (M2C_FIELD(temp_r3, s32 *, 8) + temp_lr_3) >> 1))) {
                 var_r6 = temp_lr_3;
                 var_r4 = var_r6;

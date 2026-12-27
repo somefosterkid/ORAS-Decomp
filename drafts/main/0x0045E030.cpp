@@ -25,7 +25,7 @@ typedef s64 M2C_UNK64;
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 
 /* Bitwise (reinterpret) cast */
-template <class T, class U> static inline T M2C_bitcast(U x) { return sizeof(T) == sizeof(U) ? *(T *)&x : (T)x; }
+template <class T, class U> static inline u32 M2C_bitcast ( U x) { return sizeof(T) == sizeof(U) ? *(T *)&x : (T)x; }
 #define M2C_BITWISE(type, expr) (M2C_bitcast<type>(expr))
 
 /* Unaligned reads */

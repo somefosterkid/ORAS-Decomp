@@ -19,32 +19,39 @@ extern code * data_0000047C;
 //! DllBattle:0x0002A904 sub_DllBattle_0002A904
 extern "C" void sub_DllBattle_0002A904(undefined4 *param_1)
 {
+    undefined4 * h4 = param_1;
     undefined1 uVar1;
     undefined2 uVar2;
     int iVar3;
     uint uVar4;
     uint uVar5;
     bool bVar6;
-    *(undefined2 *)((int)param_1 + 0x166) = 0;
+    *(undefined2 *)((int)param_1 + 0x166) = 6;
     *(undefined1 *)(param_1 + 0x5a) = 0;
     if ((*(byte *)((int)param_1 + 0x1b) & 0x20) != 0) {
         undefined4* a_9 = param_1;
-        sub_DllBattle_0007A234(a_9,*param_1,0,1);
+        undefined4 * h1 = param_1;
+        sub_DllBattle_0007A234(a_9,*h1,0,1);
         sub_DllBattle_00063FC8(param_1);
-        { byte *at_2 = (byte *)((int)param_1 + 0x1b); *at_2 = *(byte *)((int)param_1 + 0x1b) & ~0x20; }
+        {
+            byte *at_2 = (byte *)((int)param_1 + 0x1b);
+            *at_2 = *(byte *)((int)param_1 + 0x1b) & ~0x20;
+        }
     }
-    uVar5 = 0;
     sub_DllBattle_00063FC8(param_1);
+    uVar5 = 0;
     do {
+        u32 h5 = (int)param_1 + uVar5 * 0xe;
         uVar4 = uVar5 + 1;
-        *(byte *)((int)param_1 + uVar5 * 0xe + 0x121) = *(byte *)((int)param_1 + uVar5 * 0xe + 0x121) & ~0xf;
-        *(byte *)((int)param_1 + uVar5 * 0xe + 0x11b) = *(byte *)((int)param_1 + uVar5 * 0xe + 0x11b) & ~0xf;
+        *(byte *)((int)param_1 + uVar5 * 0xe + 0x121) = *(byte *)(h5 + 0x121) & ~0xf;
+        s32 h0 = 0xe;
+        *(byte *)((int)param_1 + uVar5 * 0xe + 0x11b) = *(byte *)((int)param_1 + uVar5 * h0 + 0x11b) & ~0xf;
         uVar5 = uVar4;
     } while (uVar4 < 4);
     *(undefined2 *)((int)param_1 + 0x162) = 0;
     *(undefined2 *)(param_1 + 0x58) = 0;
     *(undefined1 *)((int)param_1 + 0x157) = 0x12;
-    *(undefined2 *)(param_1 + 0x57) = 0;
+    *(undefined2 *)(h4 + 0x57) = 0;
     sub_DllBattle_000D3AEC((Unk_000D3AEC *)((int)param_1 + 0x16d));
     if (*(char *)(param_1 + 0x83) != '\x1f') {
         *(undefined1 *)(param_1 + 0x83) = 0x1f;
@@ -78,21 +85,24 @@ extern "C" void sub_DllBattle_0002A904(undefined4 *param_1)
             uint uVar4_t85 = uVar4;
             bVar6 = uVar4_t85 == 0x17f;
             if (bVar6) {
-                uVar4 = (uint)*(byte *)((int)param_1 + 0x153);
+                s32 h3 = (uint)*(byte *)((int)param_1 + 0x153);
+                uVar4 = h3;
             }
+            undefined4 * h2 = param_1;
             if (!bVar6 || uVar4 != 1) {
                 *(byte *)((int)param_1 + 0x153) = *(byte *)((int)param_1 + 0x1b) & 0x1f;
                 *(undefined2 *)((int)param_1 + 0x14e) = *(undefined2 *)((int)param_1 + 0x16);
                 /* WARNING: Could not recover jumptable at 0x00000478. Too many branches */
                 /* WARNING: Treating indirect jump as call */
-                sub_DllBattle_00000478(*param_1);
+                sub_DllBattle_00000478(*h2);
                 return;
             }
         }
     }
+    int h6 = (int)param_1;
     uVar1 = sub_DllBattle_000009B8(*param_1);
-    *(undefined1 *)((int)param_1 + 0x153) = uVar1;
+    *(undefined1 *)(h6 + 0x153) = uVar1;
     uVar2 = sub_DllBattle_000009C0(*param_1);
-    *(undefined2 *)((int)param_1 + 0x14e) = uVar2;
+    *(undefined2 *)(h6 + 0x14e) = uVar2;
     return;
 }

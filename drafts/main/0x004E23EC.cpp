@@ -125,29 +125,34 @@ extern "C" void sub_main_004E23EC(MoveModelBase *self, const Vec3 *moveDir, Vec3
     f32 limit = 0.8f;
     {
         u32 code = self->unk_148 >> 24;
+        f32 h4 = 1.0f;
         if (code == 0x6D || code == 0x6E) {
-            limit = rate = 1.0f;
+            limit = rate = h4;
         }
     }
+    MoveModelBase * h2 = self;
     f32 len = Length(self->vec_864);
+    Vec3 * h1 = outStep;
     if (len > 0.78749996f) {
         Vec3 dir;
         CopyByMember(dir, self->vec_28);
         Vec3 *dir_at = &dir;
-        sub_004DDDF4(self, dir_at, outStep, outDir, len * 0.75f, 0.2f, rate, limit, outZero, 0, 0, 0);
+        sub_004DDDF4(h2, dir_at, h1, outDir, len * 0.75f, 0.2f, rate, limit, outZero, 0, 0, 0);
     } else {
+        f32 h0 = 0.0f;
         outStep->x = 0.0f;
-        outStep->y = 0.0f;
-        outStep->z = 0.0f;
-        if (outDir) {
-            outDir->x = 0.0f;
-            outDir->y = 0.0f;
-            outDir->z = 0.0f;
+        outStep->y = h0;
+        outStep->z = h0;
+        Vec3 * h3 = outDir;
+        if (h3) {
+            h3->x = h0;
+            h3->y = h0;
+            h3->z = h0;
         }
         if (outZero) {
-            outZero->x = 0.0f;
-            outZero->y = 0.0f;
-            outZero->z = 0.0f;
+            outZero->x = h0;
+            outZero->y = h0;
+            outZero->z = h0;
         }
     }
 }

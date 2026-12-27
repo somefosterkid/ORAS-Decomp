@@ -125,7 +125,7 @@ static __forceinline Unk_main_vtable_005DF38C_003D6390 *CreateEvent(Unk_3FBA_Mgr
 }
 
 static __forceinline void Part1(u16 c_1, Unk_3D6390_Flags_003D6390 &val_1, Unk_3D6390_Sys_003D6390 *sys_1) { s32 v = sub_main_003E9C78 ( ( u8 ) c_1 ) ; val_1 . Set52 ( sub_main_0019C428 ( & sub_main_0019C360 ( sys_1 ) -> m_740 , v ) ) ; }
-extern "C" Unk_main_vtable_005DF38C_003D6390 *sub_main_003D6390(Unk_3D6390_Ctx_003D6390 *ctx, Unk_3D6390_Src_003D6390 *src, u8 *arg, s32 post) {
+extern "C" Unk_main_vtable_005DF38C_003D6390 *sub_main_003D6390(Unk_3D6390_Ctx_003D6390 *ctx, Unk_3D6390_Src_003D6390 *src, u8 *arg, u8 post) {
     Unk_3D6390_Refs_003D6390 &refs = ctx->m_18;
     Unk_3FBA_Mgr *mgr = refs.m_0;
     Unk_3D6390_Battle_003D6390 *battle = refs.m_4;
@@ -133,7 +133,7 @@ extern "C" Unk_main_vtable_005DF38C_003D6390 *sub_main_003D6390(Unk_3D6390_Ctx_0
     u32 param = sys->m_10C->m_7C;
     Unk_main_vtable_005DF38C_003D6390 *event;
     Unk_3D6390_Ctx_003D6390 * ctx_c = ctx;
-    if (post) {
+    if ((u8)post) {
         event = CreateEvent(mgr);
         sub_main_00108D40(refs.m_0, event);
     } else {
@@ -141,34 +141,36 @@ extern "C" Unk_main_vtable_005DF38C_003D6390 *sub_main_003D6390(Unk_3D6390_Ctx_0
     }
     Unk_3D6390_Sub_003D6390 *sub = &event->m_20;
     sub_main_003D612C(sub, ctx_c);
+    u16 b = 0;
     event->m_1C = 1;
     sub->m_40 = 1;
     sub->m_45 = 1;
-    u16 a = 0;
     sub->m_48 = src;
-    u16 b = 0;
+    u16 a = 0;
+    Unk_3D6390_Sys_003D6390 * h2 = sys;
     {
         u16 c = 0;
         if (arg) {
             sub_main_003CDA78(src, arg, &a, &c, &b, param);
         }
-        if (sub_main_003CE208(src)) {
+        Unk_3D6390_Src_003D6390 * h0 = src;
+        if (sub_main_003CE208(h0)) {
             sub->m_4.data.m_0 = battle->m_B0.m_0;
             sub->m_4.data.m_20 = battle->m_B0.m_20;
         } else {
-            sub_main_003CE26C(src, &sub->m_4, a, c, b);
+            sub_main_003CE26C(h0, &sub->m_4, a, c, b);
         }
         sub->m_3C = src->m_5;
-        if (sub_main_0019C420(sub_main_0019C360(sys)) == 0) {
+        if (sub_main_0019C420(sub_main_0019C360(h2)) == 0) {
             if (sub->m_3C != 6) {
                 s32 val = 1;
                 battle->m_120.Set50(val);
-                Part1(c, battle->m_120, sys);
+                Part1(c, battle->m_120, h2);
             }
         }
     }
     u32 item = sub_main_003CE21C(src);
-    Unk_3D6390_Obj *obj = sub_main_0019C360(sys)->m_C;
+    Unk_3D6390_Obj *obj = sub_main_0019C360(h2)->m_C;
     if (obj) {
         sub_main_003F4BA8(obj, sub_main_003F1918(item));
     }
@@ -178,16 +180,19 @@ extern "C" Unk_main_vtable_005DF38C_003D6390 *sub_main_003D6390(Unk_3D6390_Ctx_0
         Unk_3D6390_Name_003D6390 *other = battle->m_28;
         sub_main_003D99FC(&name, sub->m_4.id.m_2);
         s32 id = sub_main_004D8B68(&name);
-        if (id == sub_main_004D8B68(other) && sub->m_58 == 3) {
+        u32 h1 = sub_main_004D8B68(other);
+        if (id == h1 && sub->m_58 == 3) {
             sub->m_58 = 4;
         }
         sub_main_003D9F08(&name);
     }
+    u32 h4 = param;
     {
         Unk_3D6390_Buffer_003D6390 buffer;
         Unk_3D6390_Model_003D6390 model;
+        src = src;
         sub_main_003CE064(src, &buffer);
-        sub_main_0019C430(&model, param, sys->m_10C, &buffer);
+        sub_main_0019C430(&model, h4, h2->m_10C, &buffer);
         sub_main_0019C2D8(&model, &sub->m_4C);
     }
     return event;

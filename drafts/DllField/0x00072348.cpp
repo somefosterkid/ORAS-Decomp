@@ -125,7 +125,8 @@ extern "C" void sub_DllField_00072348(u8 *arg0, s8 arg1) {
         if (kind == 2) {
             M2C_FIELD(arg0, u8 *, 0x206) = one;
         } else if (kind == 3) {
-            var_r5 = (var_r5 >> 0x10) << 0x10;
+            s32 h0 = 0x10;
+            var_r5 = (var_r5 >> h0) << h0;
         }
         M2C_FIELD(arg0, u32 *, 0x1E0) = M2C_FIELD(M2C_FIELD(arg0, u8 **, 4), u32 *, 4);
         M2C_FIELD(arg0, u32 *, 0x1E4) = M2C_FIELD(arg0, u32 *, 0x1D8);

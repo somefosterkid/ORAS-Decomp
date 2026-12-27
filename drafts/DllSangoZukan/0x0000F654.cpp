@@ -28,7 +28,8 @@ extern "C" void sub_DllSangoZukan_0000F654(Unk_DllSangoZukan_F654Self *self)
             u8 n = i;
             if (self->m_e0 != n) {
                 u8 kind;
-                if (n == 0 && flag != 0) {
+                s32 h0 = flag;
+                if (n == 0 && h0 != 0) {
                     kind = 1;
                 } else {
                     kind = data_DllSangoZukan_000312EC[n];

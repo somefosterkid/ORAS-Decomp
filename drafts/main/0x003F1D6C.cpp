@@ -190,62 +190,61 @@ extern "C" bool sub_main_003F1D6C(u8 *obj, u8 *other, void *arg2, void *arg3, f3
         sub_main_0019C3F0(&shapeA, val_2, 1);
         u8 * val = other + 0x68;
         sub_main_0019C2D0(&shapeB, val, 1);
-        if (HasAll(M2C_FIELD(other, u32 *, 8), 0x1000)) {
-            return false;
-        }
-        u8 * h3 = other;
-        s32 diff = (s32)AbsF(angle - M2C_FIELD(h3, f32 *, 0x118));
-        s32 h2 = diff;
-        s32 h0 = h2;
-        if (h0 < 0x24) {
-            u8 * h1 = other;
-            if (Probe(obj, h1, arg3, &shapeA, &hit)) {
-                return true;
-            }
-            bool near = true;
-            if (sub_main_004DE710(obj) && sub_main_0019C2E0(arg2) == 0) {
-                Unk_Shape38_003F1D6C shapeD;
-                Unk_Shape38_003F1D6C shapeE;
-                s32 x0, z0, x1, z1;
-                __align(8) Unk_Pos_003F1D6C pos;
-                sub_main_0019C2E8(&shapeD, M2C_FIELD(ctx, u32 *, 0x7C), ctx);
-                sub_main_0019C2E8(&shapeE, M2C_FIELD(ctx, u32 *, 0x7C), ctx);
-                void * arg1_0 = &shapeE;
-                sub_main_0019C3F0(arg1_0, obj + 0xBC, 1);
-                sub_main_0019C2F0(arg2, &shapeD);
-                sub_main_0019C2F8(&shapeD, (&x0), &z0);
-                Unk_Shape38_003F1D6C *shapeA_at = &shapeA;
-                sub_main_0019C2F8(shapeA_at, &x1, &z1);
-                sub_main_0019C2F8(&shapeE, &pos.x, &pos.z);
-                Vec3 toOther;
-                Vec3 fromSelf;
-                toOther.Set((f32)(x1 - x0), 0.0f, (f32)(z1 - z0));
-                fromSelf.Set((f32)(z0 - pos.z), 0.0f, (f32)(x0 - pos.x));
-                u32 dir = sub_main_003D41BC(&toOther);
-                if (TurnCount(dir, sub_main_003D41BC(&fromSelf)) >= 2) {
-                    near = false;
+        if (!(HasAll(M2C_FIELD(other, u32 *, 8), 0x1000))) {
+            u8 * h3 = other;
+            s32 diff = (s32)AbsF(angle - M2C_FIELD(h3, f32 *, 0x118));
+            s32 h2 = diff;
+            s32 h0 = h2;
+            if (h0 < 0x24) {
+                if (Probe(obj, other, arg3, &shapeA, &hit)) {
+                    return true;
+                }
+                bool near = true;
+                if (sub_main_004DE710(obj) && sub_main_0019C2E0(arg2) == 0) {
+                    Unk_Shape38_003F1D6C shapeD;
+                    Unk_Shape38_003F1D6C shapeE;
+                    s32 x0, z0, x1, z1;
+                    __align(8) Unk_Pos_003F1D6C pos;
+                    sub_main_0019C2E8(&shapeD, M2C_FIELD(ctx, u32 *, 0x7C), ctx);
+                    sub_main_0019C2E8(&shapeE, M2C_FIELD(ctx, u32 *, 0x7C), ctx);
+                    void * arg1_0 = &shapeE;
+                    sub_main_0019C3F0(arg1_0, obj + 0xBC, 1);
+                    sub_main_0019C2F0(arg2, &shapeD);
+                    sub_main_0019C2F8(&shapeD, (&x0), &z0);
+                    Unk_Shape38_003F1D6C *shapeA_at = &shapeA;
+                    sub_main_0019C2F8(shapeA_at, &x1, &z1);
+                    sub_main_0019C2F8(&shapeE, &pos.x, &pos.z);
+                    Vec3 toOther;
+                    Vec3 fromSelf;
+                    toOther.Set((f32)(x1 - x0), 0.0f, (f32)(z1 - z0));
+                    fromSelf.Set((f32)(z0 - pos.z), 0.0f, (f32)(x0 - pos.x));
+                    u32 dir = sub_main_003D41BC(&toOther);
+                    if (TurnCount(dir, sub_main_003D41BC(&fromSelf)) >= 2) {
+                        near = false;
+                    }
+                }
+                if ((!sub_main_004DE710(obj) || (sub_main_004DE710(obj) && !near)) && HasAll(M2C_FIELD(other, u32 *, 8), 0x20000000)) {
+                    sub_main_004DC9F8(other, GetIndex(other), &shapeB, &hit);
+                    if (sub_main_004DDA44(obj, arg3, &hit, 259.2f) != 0) {
+                        return true;
+                    }
                 }
             }
-            if ((!sub_main_004DE710(obj) || (sub_main_004DE710(obj) && !near)) && HasAll(M2C_FIELD(other, u32 *, 8), 0x20000000)) {
-                sub_main_004DC9F8(other, GetIndex(other), &shapeB, &hit);
-                if (sub_main_004DDA44(obj, arg3, &hit, 259.2f) != 0) {
+            if (arg4 != 0 && sub_main_003EAA9C(other + 0xBC, other + 0x90, data_005A4310, data_005A4310) == 0) {
+                void * arg5_0 = &shapeC;
+                sub_main_0019C3F0(arg5_0, other + 0x90, 1);
+                if (diff < 0x24 && Probe(obj, other, arg3, &shapeC, &hit)) {
+                    return true;
+                }
+            }
+            if (HasAll(M2C_FIELD(other, u32 *, 4), 0x800000) && diff < 0x24) {
+                u32 index = GetIndex(other);
+                if (sub_main_0019C3F8(&shapeA, OffsetX(index), OffsetZ(index)) != 0 && Probe(ctx, other, arg3, &shapeA, &hit)) {
                     return true;
                 }
             }
         }
-        if (arg4 != 0 && sub_main_003EAA9C(other + 0xBC, other + 0x90, data_005A4310, data_005A4310) == 0) {
-            void * arg5_0 = &shapeC;
-            sub_main_0019C3F0(arg5_0, other + 0x90, 1);
-            if (diff < 0x24 && Probe(obj, other, arg3, &shapeC, &hit)) {
-                return true;
-            }
-        }
-        if (HasAll(M2C_FIELD(other, u32 *, 4), 0x800000) && diff < 0x24) {
-            u32 index = GetIndex(other);
-            if (sub_main_0019C3F8(&shapeA, OffsetX(index), OffsetZ(index)) != 0 && Probe(ctx, other, arg3, &shapeA, &hit)) {
-                return true;
-            }
-        }
+        return false;
     }
     return false;
 }

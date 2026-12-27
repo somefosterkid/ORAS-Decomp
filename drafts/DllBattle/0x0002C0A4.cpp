@@ -116,20 +116,21 @@ extern "C" void sub_DllBattle_0002C0A4(u8 **arg0, s8 arg1) {
         u8 **r0 = M2C_FIELD(arg0, u8 ***, 0xB8);
         r6 = M2C_FIELD(r0, s32 *, 0x13C);
         sl = M2C_FIELD(r0, s32 *, 0x140);
-        s32 ahead = M2C_FIELD(r0, s32 *, 0x6C);
+        s32 ahead = M2C_FIELD(r0, s32 *, 0x48);
         sp1C = M2C_FIELD(r0, s32 *, 0x1C);
         sp10 = M2C_FIELD(r0, s32 *, 0x68);
+        r5 = M2C_FIELD(r0, s32 *, 0x138);
         sp14 = ahead;
         {
             s32 rc = M2C_FIELD(r0, s32 *, 0x20);
             fp = rc;
         }
-        r5 = M2C_FIELD(r0, s32 *, 0x138);
     }
     sp20[0] = 2;
     sp20[1] = 0;
     sub_DllBattle_00000A68(r5);
-    if ((obj = sub_DllBattle_000001E8(0x210, fp)) != 0) {
+    s32 h0 = (obj = sub_DllBattle_000001E8(0x210, fp)) != 0;
+    if (h0) {
         obj = sub_DllBattle_000D0C28(obj);
     }
     M2C_FIELD(arg0, u8 ***, 0x170) = obj;
@@ -154,12 +155,16 @@ extern "C" void sub_DllBattle_0002C0A4(u8 **arg0, s8 arg1) {
     if (M2C_FIELD(M2C_FIELD(arg0, u8 ***, 0xB8), s32 *, 0x148) != 0) {
         t = sub_DllBattle_000001E8(0x160, sp1C);
         if (t != 0) {
-            t = sub_DllBattle_00063B34(t, M2C_FIELD(arg0, u8 ***, 0xB8), M2C_FIELD(arg0, s32 *, 0xBC));
+            u8 ** h4 = arg0;
+            u8 ** h2 = M2C_FIELD(h4, u8 ***, 0xB8);
+            t = sub_DllBattle_00063B34(t, h2, M2C_FIELD(arg0, s32 *, 0xBC));
         }
-        M2C_FIELD(arg0, u8 ***, 0x1EC) = t;
+        u8 ** h3 = t;
+        M2C_FIELD(arg0, u8 ***, 0x1EC) = h3;
         sub_DllBattle_00063924(t, M2C_FIELD(M2C_FIELD(arg0, u8 ***, 0xB8), s32 *, 0x148), 0x20);
+        u8 ** h1 = arg0;
         if (sub_DllBattle_00000A70(M2C_FIELD(M2C_FIELD(arg0, u8 ***, 0xB8), s32 *, 0x14C)) != 0) {
-            s32 val_2 = M2C_FIELD(M2C_FIELD(arg0, u8 ***, 0xB8), s32 *, 0x14C);
+            s32 val_2 = M2C_FIELD(M2C_FIELD(h1, u8 ***, 0xB8), s32 *, 0x14C);
             u8 ** val_4 = M2C_FIELD(arg0, u8 ***, 0x1EC);
             sub_DllBattle_00063B80(val_4, val_2, 1, 0, 0);
             const s32 &k_4 = 0;

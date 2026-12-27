@@ -97,7 +97,7 @@ extern "C" u8 sub_DllBag_00002A80(u8 *arg0) {
             {
                 u8 *temp_r1 = M2C_FIELD(arg0, u8 **, 0x58);
                 M2C_FIELD(temp_r1, u8 *, 0x108) = var_r0;
-                M2C_FIELD(temp_r1, s32 *, 0x110) = kHeld4;
+                M2C_FIELD(temp_r1, s32 *, 0x110) = 0x10;
             }
             M2C_FIELD(temp_r4, s32 *, 0x128) = 0;
             return 0x21;

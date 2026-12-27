@@ -55,6 +55,7 @@ static void CancelSwap(PokeListCursor *m)
 // the swap step: pick up the page under the cursor, then wait for the drop and exchange the two pages
 extern "C" s32 sub_DllPokeList_00009AC8(PokeListCursor *m)
 {
+    PokeListCursor * h1;
     switch (m->m_40) {
     case 0:
         {
@@ -65,9 +66,12 @@ extern "C" s32 sub_DllPokeList_00009AC8(PokeListCursor *m)
             sub_DllPokeList_00006C54(m->m_24->m_3c, page);
             m->m_30 = 1;
             m->m_31 = page;
-            { s32 *g_40 = &m->m_40; (*g_40)++;
-            break; }
-}
+            {
+                s32 *g_40 = &m->m_40;
+                (*g_40)++;
+                break;
+            }
+        }
     case 1:
         {
             if (!sub_DllPokeList_000002EC(sub_DllPokeList_000002E4(m))) {
@@ -75,7 +79,8 @@ extern "C" s32 sub_DllPokeList_00009AC8(PokeListCursor *m)
             }
             PokeListCursor * v_in = m;
             if (v_in->m_30 != 0) {
-                u8 r = sub_DllPokeList_00006B70(v_in->m_24->m_3c);
+                PokeListLayoutView * h0 = v_in->m_24->m_3c;
+                u8 r = sub_DllPokeList_00006B70(h0);
                 v_in->m_1c->m_bytes[0x40] = r;
                 if (r != 9) {
                     sub_DllPokeList_00000414(v_in->m_c, r);
@@ -84,16 +89,19 @@ extern "C" s32 sub_DllPokeList_00009AC8(PokeListCursor *m)
             }
             PokeListPageState *st = v_in->m_1c;
             u32 a = st->m_bytes[0x40];
-            if (a != 9) {
+            if ((u16)a != 9) {
                 u32 b = st->m_bytes[0x41];
-                sub_DllPokeList_00007C3C(v_in->m_24, st->Page(a));
-                if (b != 9 && a != 9) {
-                    SwapPages(v_in->m_1c, a, b);
+                sub_DllPokeList_00007C3C(v_in->m_24, st->Page((s16)a));
+                u32 h2 = b;
+                if (h2 != 9 && a != 9) {
+                    PokeListCursor * h3 = v_in;
+                    SwapPages(h3->m_1c, a, h2);
                 }
             } else {
                 u32 c = st->m_bytes[0x41];
+                h1 = v_in;
                 if (c != 9) {
-                    sub_DllPokeList_00000414(v_in->m_c, c);
+                    sub_DllPokeList_00000414(h1->m_c, c);
                 }
             }
             sub_DllPokeList_00007A34(v_in, 0);

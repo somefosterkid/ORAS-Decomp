@@ -108,9 +108,10 @@ extern "C" s32 sub_main_003A531C(u8 *arg0, s32 arg1, u8 **arg2, s32 arg3, s32 ar
             s32 val = 0x3C;
             var_r0 = sub_main_0012BB30(arg2_c19_in, val, 0 - HeapDefaultAlign(arg2_c19_in), 1);
         }
+        u8 ** h0 = arg2_c19;
         if (0 != var_r0) {
             u8* a_75 = var_r0;
-            var_r0 = sub_main_0014E424(a_75, M2C_FIELD(*arg2_c19, s32 (**)(u8 **), 0x34)(arg2_c19), 0x1000, 0);
+            var_r0 = sub_main_0014E424(a_75, M2C_FIELD(*h0, s32 (**)(u8 **), 0x34)(h0), 0x1000, 0);
             s32* p_data_005DE38C34 = &data_005DE38C;
             s32* p_data_005DE38C33 = &(*p_data_005DE38C34);
             M2C_FIELD(var_r0, s32 **, 0) = &(*p_data_005DE38C33);

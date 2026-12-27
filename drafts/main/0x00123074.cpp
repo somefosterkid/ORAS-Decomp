@@ -91,19 +91,19 @@ static inline void TwinHeld(int kHeld)
         sub_00126174(kHeld, kHeld, kHeld);
 }
 
-static inline bool BitTest(u8 *bs, u32 i) {
+static inline bool BitTest(u8 *bs, const u32 &i) {
     if (M2C_FIELD(bs, u32 *, 0) <= i) {
         {
         sub_00126174(0, 0, 0);
         }
     }
-    u32 n = M2C_FIELD(bs, u32 *, 0);
-    return (n > i) && (((u8) M2C_FIELD((M2C_FIELD(bs, s32 *, 4) + (i >> 3)), u8 *, 0) >> (i & 7)) & 1);
+    return (M2C_FIELD(bs, u32 *, 0) > i) && (((u8) M2C_FIELD((M2C_FIELD(bs, s32 *, 4) + (i >> 3)), u8 *, 0) >> (i & 7)) & 1);
 }
 
 // find first index whose bit is clear; writes it through out (when non-null)
 static inline bool FindClearBit(u8 *bs, u32 *out) {
-    u32 i = 0;
+    int kHeld0 = 0;
+    u32 i = kHeld0;
     for (; M2C_FIELD(bs, u32 *, 0) > i; i += 1) {
         if (!BitTest(bs, i)) {
             if (out != 0) {
@@ -140,7 +140,8 @@ extern "C" s8 sub_main_00123074(s32 arg2, u8 * arg0, s32 arg3, s32 arg1) {
     var_sb = -1;
     if ((s32) M2C_FIELD(arg0, s8 *, 4) < 0x10) {
         temp_r1 = arg1 + arg3;
-        var_r0 = (temp_r1 + 3) & ~3;
+        s8 h5 = (u8)temp_r1;
+        var_r0 = (h5 + 3) & ~3;
         temp_r8 = (arg3 + 3) & ~3;
         if (temp_r1 < var_r0) {
             if (var_r0 >= 4U) {
@@ -166,13 +167,15 @@ block_5:
                         u32 *var_r1;
                         u32 *temp_ip_2;
                         var_sb = (s8) sp0;
-                        body = temp_r8 + hdr;
+                        u32 h0 = temp_r7 - hdr;
                         InitBlockHeader(temp_r8, temp_r7, var_sb, &arg2);
-                        rest = temp_r7 - hdr;
+                        body = (s8)temp_r8 + hdr;
+                        rest = h0;
                         temp_ip = body + rest;
                         temp_r0_2 = (u8 *) (temp_r8 + 0x10);
+                        u32 h3 = body + 3;
                         var_r2 = (temp_ip + 3) & ~3;
-                        temp_r3 = (body + 3) & ~3;
+                        temp_r3 = (h3) & ~3;
                         if (temp_ip < var_r2) {
                             if (var_r2 >= 4U) {
                                 var_r2 -= 4;
@@ -180,9 +183,10 @@ block_5:
                             }
                         } else {
 block_20:
-                            if (temp_r3 < var_r2) {
-                                M2C_FIELD(temp_r0_2, s32 *, 0x2C) = (s32) (var_r2 - temp_r3);
-                                M2C_FIELD(temp_r0_2, u32 *, 0x30) = temp_r3;
+                            u32 h1 = temp_r3;
+                            if (h1 < var_r2) {
+                                M2C_FIELD(temp_r0_2, s32 *, 0x2C) = (s32) (var_r2 - h1);
+                                M2C_FIELD(temp_r0_2, u32 *, 0x30) = h1;
                             }
                         }
                         temp_r2_2 = temp_r0_2 + 8;
@@ -197,11 +201,13 @@ block_20:
                         M2C_FIELD(temp_r0_2, s16 *, 0x1C) = -1;
                         M2C_FIELD(temp_r0_2, s8 *, 0x1E) = 0xFF;
                         var_r0_2 = M2C_FIELD(arg0, u32 **, 0xC);
+                        u8 * h2 = arg0;
                         var_r1 = 0;
                         temp_ip_2 = var_r0_2;
                         if (temp_ip_2 != 0) {
 loop_25:
-                            if ((s32) M2C_FIELD(var_r0_2, s8 *, 9) <= (s32) M2C_FIELD(temp_r8, s8 *, 9)) {
+                            s32 h4 = M2C_FIELD(temp_r8, s8 *, 9);
+                            if ((s32) M2C_FIELD(var_r0_2, s8 *, 9) <= (s32) h4) {
                                 var_r1 = var_r0_2;
                                 var_r0_2 = M2C_FIELD(var_r0_2, u32 **, 0);
                                 if (var_r0_2 != 0) {
@@ -217,9 +223,9 @@ loop_25:
                         } else {
 block_29:
                             M2C_FIELD(temp_r8, u32 *, 0) = (u32) temp_ip_2;
-                            M2C_FIELD(arg0, u32 **, 0xC) = (u32 *) temp_r8;
+                            M2C_FIELD(h2, u32 **, 0xC) = (u32 *) temp_r8;
                         }
-                        M2C_FIELD(arg0, s8 *, 4) = (s8) ((u8) M2C_FIELD(arg0, s8 *, 4) + 1);
+                        M2C_FIELD(h2, s8 *, 4) = (s8) ((u8) M2C_FIELD(h2, s8 *, 4) + 1);
                     }
                 }
             }

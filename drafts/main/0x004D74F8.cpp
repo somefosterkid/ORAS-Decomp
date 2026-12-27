@@ -84,7 +84,7 @@ extern "C" bool sub_main_004D74F8(Unk_ResList004DB1D8 *list, const Unk_ResHit004
         } else {
             const Unk_Node_003C9018 *to = sub_main_004D5D90(list, corner->m_08, entry->m_block->m_id);
             if (to) {
-                const Unk_Node_003C9018 *from = sub_main_004D7094(list, corner->m_0C, entry->m_block->m_id);
+                const Unk_Node_003C9018 *from = sub_main_004D7094(list, corner->m_0C, (u16)entry->m_block->m_id);
                 if (from) {
                     Unk_ResHit004DB1D8 turned;
                     if (!local) {

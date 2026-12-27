@@ -88,31 +88,45 @@ extern "C" u8 *sub_main_004C9138(void* set, u32 idx);
 extern s32 data_005F3DC0;
 
 extern "C" void sub_main_0034D768(u8 *arg0, u8 *arg1) {
+    s32 h5 = 0x0;
+    f32 a0;
     void *temp_r0;
     s32 temp_r1;
     u8 *temp_r0_4;
     u8 *temp_r5;
-    void * ahead = M2C_FIELD(arg0, void **, 8);
-    temp_r5 = M2C_FIELD(&data_005F3DC0, u8 **, M2C_FIELD(arg0, u16 *, 0x1C) * 0x34);
+    s32 *p_data_005F3DC0 = &data_005F3DC0;
+    u8 * h0 = M2C_FIELD(p_data_005F3DC0, u8 **, M2C_FIELD(arg0, u16 *, 0x1C) * 0x34);
+    u8 *temp_r0_2;
+    void * ahead = M2C_FIELD(arg1, void **, 8);
+    temp_r5 = h0;
     temp_r0 = ahead;
-    temp_r1 = *M2C_FIELD(&data_005F3DC0, s32 **, M2C_FIELD(arg1, u16 *, 0x1C) * 0x34);
+    arg1 = arg1;
+    temp_r1 = *M2C_FIELD(p_data_005F3DC0, s32 **, (s8)M2C_FIELD(arg1, u16 *, 0x1C) * 0x34);
+    s32 h4 = temp_r1;
+    s32 h3 = h4;
+    h3 = h3;
     if (M2C_FIELD(temp_r5, s32 *, 8) != 0x8B) {
-        u8 *temp_r7 = sub_main_004C9138(temp_r0, temp_r1);
-        u8 *temp_r0_2 = sub_main_004C9138(M2C_FIELD(arg0, void **, 8), M2C_FIELD(temp_r5, s32 *, 8));
-        f32 a0 = M2C_FIELD(temp_r7, f32 *, 0x28);
-        f32 a1 = M2C_FIELD(temp_r7, f32 *, 0x2C);
+        u8 *temp_r7 = sub_main_004C9138(temp_r0, h3);
+        temp_r5 = temp_r5;
+        temp_r5 = temp_r5;
+        temp_r0_2 = sub_main_004C9138(M2C_FIELD(arg0, void **, 8), M2C_FIELD(temp_r5, s32 *, 8));
+        a0 = M2C_FIELD(temp_r7, f32 *, 0x28);
+        u8 * h1 = temp_r0_2;
         f32 a2 = M2C_FIELD(temp_r7, f32 *, 0x30);
-        f32 b0 = M2C_FIELD(temp_r0_2, f32 *, 0x28);
-        f32 b1 = M2C_FIELD(temp_r0_2, f32 *, 0x2C);
-        f32 b2 = M2C_FIELD(temp_r0_2, f32 *, 0x30);
-        M2C_FIELD(arg1, f32 *, 0) = a0 + b0;
+        temp_r0_2 = h1;
+        u8 * h2 = temp_r0_2;
+        f32 a1 = M2C_FIELD(temp_r7, f32 *, 0x2C);
+        f32 b0 = M2C_FIELD(h2, f32 *, 0x28);
+        f32 b1 = M2C_FIELD(h2, f32 *, 0x2C);
+        f32 b2 = M2C_FIELD(h2, f32 *, 0x30);
+        M2C_FIELD(arg1, f32 *, 0) = b0 + a0;
         M2C_FIELD(arg1, f32 *, 4) = a1 + b1;
         M2C_FIELD(arg1, f32 *, 8) = a2 + b2;
         return;
     }
-    temp_r0_4 = sub_main_004C9138(temp_r0, temp_r1);
+    temp_r0_4 = sub_main_004C9138(temp_r0, h4);
     {
-        Vec3 *at_3 = &M2C_FIELD(arg1, Vec3 *, 0x0);
+        Vec3 *at_3 = &M2C_FIELD(arg1, Vec3 *, h5);
         *at_3 = M2C_FIELD(temp_r0_4, Vec3 *, 0x28);
     }
 }

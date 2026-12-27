@@ -47,15 +47,18 @@ static __forceinline Vec3 Scale(const Vec3 &a, f32 s) {
 
 extern "C" void sub_DllField_000259F0(f32 radius, void *self, Vec3 *pos, Vec3 *normal, Unk_DllField_000259F0_Obj *obj, const Unk_TriHit_004EE128<Vec3> *tris, s32 num, const Unk_DllField_000259F0_Target *target)
 {
+    f32 h0_1 = 0.0f;
     *pos = obj->m_48;
     *normal = Neg(target->m_18);
     Vec3 d = Sub(obj->m_48, obj->m_3C);
-    f32 len = sqrtf(d.x * d.x + d.y * d.y + d.z * d.z);
+    f32 len = sqrtf((d.x * d.x) + (d.z * d.z) + (d.y * d.y));
     Vec3 dir;
     Vec3 end;
-    if (len > 0.0f) {
-        dir = Scale(d, 1.0f / len);
-        end = Add(obj->m_48, Scale(dir, radius));
+    f32 h0 = len;
+    if (h0 > h0_1) {
+        dir = Scale(d, 1.0f / h0);
+        Vec3 h0_0 = obj->m_48;
+        end = Add(h0_0, Scale(dir, radius));
         Vec3 hit;
         if (sub_DllField_000016F8(&hit, 0, 0, &obj->m_3C, &end, tris, num) != 0) {
             sub_DllField_00089B9C(pos, &hit, &obj->m_3C, &dir, radius);

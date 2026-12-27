@@ -85,6 +85,8 @@ static inline u32 M2C_rev16(u32 x) { return ((x >> 8) & 0x00FF00FFU) | ((x << 8)
 
 
 extern "C" f32 sub_main_00546388(u8 *arg0, f32 arg_s0) {
+    u8 * h4 = arg0;
+    f32 arg_s0_in;
     f32 fld_2;
     f32 fld_1;
     f32 temp_s1_3;
@@ -95,7 +97,7 @@ extern "C" f32 sub_main_00546388(u8 *arg0, f32 arg_s0) {
     u8 *temp_ip;
     u8 *temp_r3;
     u8 *var_r1;
-    u8 temp_r5;
+    s32 temp_r5;
     temp_s2_2 = M2C_FIELD(arg0, f32 *, 0x18);
     {
         u16 rc = M2C_FIELD(arg0, u16 *, 0xE);
@@ -104,12 +106,15 @@ extern "C" f32 sub_main_00546388(u8 *arg0, f32 arg_s0) {
     var_r1 = M2C_FIELD(arg0, u8 **, 0x20);
     temp_ip = var_r1;
     temp_s1_2 = (u32) (arg_s0 / temp_s2_2);
-    temp_r3 = temp_ip + (temp_r4 * 4 - 4);
+    s32 h1 = temp_r4 * 4 - 4;
+    temp_r3 = temp_ip + (h1);
+    f32 h11 = arg_s0;
     if ((u32) *var_r1 <= temp_s1_2) {
-        f32 arg_s0_in = arg_s0;
+        arg_s0_in = h11;
         temp_r5 = *temp_r3;
         var_r1 = temp_r3;
-        if (temp_s1_2 < (u32) temp_r5) {
+        s32 h10 = (u32) temp_r5;
+        if (temp_s1_2 < h10) {
             var_r1 = temp_ip + ((u32) (M2C_FIELD(arg0, f32 *, 0x1C) * ((f32) (temp_r4 - 1) * arg_s0_in)) * 4);
             if (temp_s1_2 < (u32) *var_r1) {
                 do {
@@ -123,18 +128,30 @@ extern "C" f32 sub_main_00546388(u8 *arg0, f32 arg_s0) {
             }
         }
     }
-    temp_s1_3 = (f32) M2C_FIELD(var_r1, u8 *, 0) * temp_s2_2;
-    if (!((temp_s1_3 != arg_s0) && (var_r1 != temp_r3))) {
-        f32 v_14 = M2C_FIELD(arg0, f32 *, 0x14);
+    u8 * h3 = var_r1;
+    f32 h12 = temp_s2_2;
+    temp_s1_3 = (f32) M2C_FIELD(h3, u8 *, 0) * h12;
+    if (!((temp_s1_3 != h11) && (var_r1 != temp_r3))) {
+        arg_s0_in = M2C_FIELD(arg0, f32 *, 0x10);
         u8 val = M2C_FIELD(var_r1, u8 *, 2);
-        { f32 fma1 = (f32) (((val & 0xF) << 8) + M2C_FIELD(var_r1, u8 *, 1)) * M2C_FIELD(arg0, f32 *, 0x10); return fma1 + v_14; }
-    } else {
         {
-            f32 fma0 = (f32) M2C_FIELD(var_r1, u8 *, 4) * temp_s2_2;
-            temp_s3 = (arg_s0 - temp_s1_3) / ((fma0) - temp_s1_3);
+            f32 h6 = (f32) (((val & 0xF) << 8) + M2C_FIELD(var_r1, u8 *, 1));
+            return arg_s0_in + h6 * M2C_FIELD(arg0, f32 *, 0x14);
         }
-        fld_1 = M2C_FIELD(arg0, f32 *, 0x10);
+    } else {
+        temp_ip = var_r1 + 4;
+        u8 * h8 = temp_ip;
+        u8 * h0 = (u8 *) (h8);
+        s16 h2 = M2C_FIELD(var_r1, u8 *, 4);
+        {
+            u8 h9 = h2;
+            f32 fma0 = h12 * (f32) h9;
+            temp_s2_2 = fma0;
+            f32 h14 = temp_s1_3;
+            temp_s3 = (h11 - h14) / ((temp_s2_2) - h14);
+        }
+        fld_1 = M2C_FIELD(h4, f32 *, 0x10);
         fld_2 = M2C_FIELD(arg0, f32 *, 0x14);
-        return (((f32) (((M2C_FIELD(var_r1, u8 *, 2) & 0xF) << 8) + M2C_FIELD(var_r1, u8 *, 1)) * fld_1 + fld_2) * (1.0f - temp_s3)) + (((f32) (((M2C_FIELD(((u8 *) (var_r1 + 4)), u8 *, 2) & 0xF) << 8) + M2C_FIELD(((u8 *) (var_r1 + 4)), u8 *, 1)) * fld_1 + fld_2) * temp_s3);
+        return ((fld_1 * (f32) (((M2C_FIELD(var_r1, u8 *, 2) & 0xF) << 8) + M2C_FIELD(var_r1, u8 *, 1)) + fld_2) * (1.0f - temp_s3)) + (((f32) (((M2C_FIELD((h0), u8 *, 2) & 0xF) << 8) + M2C_FIELD(((u8 *) (var_r1 + 4)), u8 *, 1)) * fld_1 + fld_2) * temp_s3);
     }
 }

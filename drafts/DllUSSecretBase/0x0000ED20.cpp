@@ -14,15 +14,28 @@ extern "C" int sub_DllUSSecretBase_00000188(...);
 extern "C" float * sub_DllUSSecretBase_00008FEC(Unk_DllUSSecretBase_vtable_00012344 *, float *param_2);
 extern "C" float * sub_DllUSSecretBase_0000ED20(Unk_DllUSSecretBase_vtable_00012344 *param_1, Unk_DllUSSecretBase_flow_00008FEC_A1 *param_2)
 {
-  float *pfVar1;
-  Unk_Rec8_DllUSSecretBase_00000188 rec_18;
-  
-  sub_DllUSSecretBase_00000188(param_1->m_4,rec_18.m_0);
-  pfVar1 = sub_DllUSSecretBase_00008FEC(param_1,(float *)param_2);
-  *pfVar1 = param_1->m_28.x + *pfVar1;
-  pfVar1[1] = pfVar1[1] + param_1->m_28.y;
-  pfVar1[2] = pfVar1[2] + param_1->m_28.z;
-  param_2->m_4 = param_2->m_4 + rec_18.m_4 * 0.5;
-  return &param_2->m_0;
+    float h8;
+    Unk_DllUSSecretBase_vtable_00012344 * h3 = param_1;
+    float *pfVar1;
+    float * h0_1 = (float *)param_2;
+    Unk_Rec8_DllUSSecretBase_00000188 rec_18;
+    sub_DllUSSecretBase_00000188(h3->m_4,rec_18.m_0);
+    pfVar1 = sub_DllUSSecretBase_00008FEC(h3,h0_1);
+    f32 h2 = h3->m_28.x;
+    h8 = *pfVar1;
+    f32 h4 = 0.5;
+    f32 * h0_0 = &param_2->m_0;
+    *pfVar1 = h8 + h2;
+    float h0 = pfVar1[1];
+    f32 h5 = h3->m_28.y;
+    pfVar1[1] = h0 + h5;
+    pfVar1[2] = pfVar1[2] + h3->m_28.z;
+    f32 h6 = param_2->m_4;
+    f32 h1 = rec_18.m_4;
+    h1 = h1;
+    f32 h9 = h1;
+    f32 h7 = h6 + h9 * h4;
+    param_2->m_4 = h7;
+    return h0_0;
 }
 

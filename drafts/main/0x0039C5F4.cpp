@@ -73,7 +73,8 @@ extern "C" void sub_main_0039C5F4(Unk_ParticleContext *self, Unk_ParticleContext
     s32 modelCount = file->m_Data->m_Dics[0].m_Count;
     {
         s32 modelCount_in = modelCount;
-        s32 nodeCount = modelCount_in + emitterCount;
+        s32 h1 = modelCount_in;
+        s32 nodeCount = emitterCount + h1;
         s32 emitterCount_in_2 = emitterCount;
         self_in->m_Nodes = new (allocators.m_Allocator->m_Heap) nw::ut::AllocMoveArray<nw::gfx::SceneNode *>(allocators.m_Allocator, nodeCount);
         self_in->m_ParticleModels = new (allocators.m_Allocator->m_Heap) nw::ut::AllocMoveArray<Unk_ParticleModelNode *>(allocators.m_Allocator, modelCount_in);
@@ -83,7 +84,8 @@ extern "C" void sub_main_0039C5F4(Unk_ParticleContext *self, Unk_ParticleContext
             nw::gfx::ResSceneNode resource = GetNode(file->m_Data->m_Dics[0], i);
             nw::gfx::SceneBuilder builder;
             nw::gfx::SceneNode *node = sub_main_002EDCD8(&builder.Resource(resource).MaxCallbacks(sizes.m_Count[1]).MaxChildren(0).MaxAnimObjects(0).WithAnimations(false), allocators);
-            nw::gfx::SceneNode *sceneNode = nw::ut::CheckedCastOrNull(node, &data_0062B128);
+            nw::gfx::SceneNode * h0 = node;
+            nw::gfx::SceneNode *sceneNode = nw::ut::CheckedCastOrNull(h0, &data_0062B128);
             PushNode(self_in->m_Nodes, sceneNode);
             nw::gfx::SceneNode * node_in = node;
             Unk_ParticleModelNode *typed = static_cast<Unk_ParticleModelNode *>(nw::ut::CheckedCastOrNull(node_in, &data_0062B10C));

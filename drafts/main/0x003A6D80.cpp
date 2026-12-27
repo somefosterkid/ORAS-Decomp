@@ -1,3 +1,4 @@
+//@flags: fpreg
 //! 0x003A6D80 sub_main_003A6D80
 #include "types.h"
 #include "Unk_main_vtable_005DE3CC.h"
@@ -52,15 +53,16 @@ static inline s32 StrWinNextState(Unk_main_vtable_005DE3CC *self)
 }
 
 //! 0x003A6D80 sub_main_003A6D80
-static __forceinline s32 Value1(s32 s_1, s32 num1, s32 num2, const s32 &num3) { if (s_1 == num1) return num2; return num3; }
+static __forceinline s8 Value1(s32 s_1, s32 num1, s32 num2, const s32 &num3) { if (s_1 == num1) return num2; return num3; }
 extern "C" s32 sub_main_003A6D80(Unk_main_vtable_005DE3CC *self, u8 *result)
 {
     *result = 0;
     switch (self->m_2d) {
+    case 1:
+        return 4;
     case 0:
         if (!self->m_3f && self->m_18 && sub_main_003A60A8(self)) {
             StrWinSetState(self, 1);
-        case 1:
             return 4;
         }
         return 0;
@@ -100,9 +102,10 @@ extern "C" s32 sub_main_003A6D80(Unk_main_vtable_005DE3CC *self, u8 *result)
     case 6:
         {
             s32 s = StrWinNextState(self);
+            s32 h0 = 0;
             StrWinSetState(self, s);
-            if (s == 0) {
-                return 0;
+            if (s == h0) {
+                return (s8)h0;
             }
             return Value1(s, 2, 2, 1);
         }

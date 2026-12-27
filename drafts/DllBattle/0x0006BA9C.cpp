@@ -100,7 +100,7 @@ extern "C" s32 sub_DllBattle_0007A934(s32 *, int);
 
 
 
-static __forceinline bool IsDead(s32 *const &p) {
+static __forceinline bool IsDead(s32 *p) {
     if (sub_DllBattle_0007A934(p, 0xD) == 0) {
         return true;
     }
@@ -116,6 +116,7 @@ static __forceinline void Step1(u8 *arg0, s32 temp_r0_4, s32 temp_r6_2, u8 var_s
                             sub_DllBattle_0006DBB8(arg0, var_sl, temp_r0_4, 1, 1);
                         }
 }
+static __forceinline void Call1(s32 a0, u32 a2, s32 a3, u8 a4, s32 a5) { sub_DllBattle_00071F78(a0, 0x5C, a2, a3, a4, a5); }
 extern "C" void sub_DllBattle_0006BA9C(u8 *arg0) {
     s32 *temp_r5;
     s32 *temp_r5_2;
@@ -176,7 +177,8 @@ extern "C" void sub_DllBattle_0006BA9C(u8 *arg0) {
         temp_r7 = (u8 *) (temp_r4_2 + (var_sl * 0x1C) + 4);
         if ((sub_DllBattle_00079794(temp_r6) == 1) && (sub_DllBattle_00079794(temp_r7) == 1)) {
             var_r4 = 0;
-            if ((s32) M2C_FIELD(temp_r6, s8 *, 0x18) > 0) {
+            s32 held1 = M2C_FIELD(temp_r6, u8 *, 0x18);
+            if ((s32) held1 > 0) {
 loop_10:
                 temp_r5 = M2C_FIELD((temp_r6 + (var_r4 * 4)), s32 **, 0);
                 if ((sub_DllBattle_00000828(*temp_r5, 2) == 0) && (!IsDead(temp_r5))) {
@@ -220,12 +222,12 @@ done_16:
                 temp_r0_4 = sub_DllBattle_00077F28(M2C_FIELD(arg0, u8 **, 4), temp_r5_4);
                 if (temp_r6_2 == temp_r0_4) {
                     if ((temp_r4_3_c != 2) && (temp_r4_3_c != 3)) {
+                        u8 * arg1_0 = arg0;
                         {
-                            s32 ld0 = M2C_FIELD(arg0, s32 *, 0xC);
-                            sub_DllBattle_00071F78(ld0, 0x5C, (u32) var_sb, temp_r6_2, var_sl, temp_r0_4);
+                            Call1(M2C_FIELD(arg0, s32 *, 0xC), (u32) var_sb, temp_r6_2, var_sl, temp_r0_4);
                         }
                         Step1(arg0, temp_r0_4, temp_r6_2, var_sl, var_sb);
-                        sub_DllBattle_0006DAA8(arg0, (u32) var_sb, temp_r6_2, 1);
+                        sub_DllBattle_0006DAA8(arg1_0, (u32) var_sb, temp_r6_2, 1);
                         sub_DllBattle_0006DAA8(arg0, var_sl, temp_r0_4, 1);
                     }
                 }

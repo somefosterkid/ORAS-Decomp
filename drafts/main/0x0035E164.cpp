@@ -90,6 +90,11 @@ extern "C" __softfp s32 sub_main_0035C800(s32, s32, s32, s32, s32, f32);
 extern s32 data_005DD450;
 extern s32 sub_main_0014DBF0;
 
+static inline void Part_sub_main_0035E164(u8 *arg0) {
+    M2C_FIELD(arg0, s32 *, 0x50) = 0;
+    M2C_FIELD(arg0, s32 *, 0x54) = 0;
+    M2C_FIELD(arg0, s32 *, 0x58) = 0;
+}
 extern "C" __softfp s32 sub_main_0035E164(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4, f32 arg5) {
     s32 arg1_c2 ;
     arg1_c2 = arg1;
@@ -120,22 +125,16 @@ extern "C" __softfp s32 sub_main_0035E164(u8 *arg0, s32 arg1, s32 arg2, s32 arg3
     M2C_FIELD(arg0, s32 *, 0x34) = 0;
     M2C_FIELD(arg0, s32 *, 0x38) = 0;
     M2C_FIELD(arg0, s32 *, 0x4C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x50) = 0;
-    M2C_FIELD(arg0, s32 *, 0x54) = 0;
-    M2C_FIELD(arg0, s32 *, 0x58) = 0;
+    Part_sub_main_0035E164(arg0);
     M2C_FIELD(arg0, s32 *, 0x5C) = 0;
     M2C_FIELD(arg0, s32 *, 0x60) = 0;
     temp_r0 = sub_main_0010018C(arg0 + 0x60 + 4, &sub_main_0014DBF0, 0x54, 6);
     M2C_FIELD(temp_r0, s32 *, 0x1F8) = 0;
-    s32 arg3_t21 = arg3;
-    M2C_FIELD(temp_r0, s32 *, 0x1FC) = arg3_t21;
+    M2C_FIELD(temp_r0, s32 *, 0x1FC) = arg3;
     M2C_FIELD((temp_r0 + 0x1FC), s32 *, 4) = 0;
     temp_r4 = (s32) (temp_r0 - 0x64);
     M2C_FIELD(temp_r0, f32 *, 0x204) = temp_s16;
     M2C_FIELD(temp_r0, s32 *, 0x208) = 0;
-    s32 temp_r4_t51 = temp_r4;
-    s32 a_24 = temp_r4_t51;
-    s32 temp_r4_in = temp_r4;
-    sub_main_0035C800(a_24, arg1_c, arg2, 0, 0, temp_s17_c);
-    return temp_r4_in;
+    sub_main_0035C800(temp_r4, arg1_c, arg2, 0, 0, temp_s17_c);
+    return temp_r4;
 }

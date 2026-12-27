@@ -119,7 +119,9 @@ extern "C" s32 sub_DllSangoZukan_000199CC(u8 *, int);
 
 extern s32 data_DllSangoZukan_0002C064;
 
+//! DllSangoZukan:0x000027F4 sub_DllSangoZukan_000027F4
 extern "C" void sub_DllSangoZukan_000027F4(Unk_DllSangoZukan_vtable_00030AA8 *arg0) {
+    int k12 = 0x0;
     Vec4 sp0;
     s32 temp_r0;
     u8 *temp_r0_2;
@@ -179,7 +181,7 @@ block_16:
         u8 * c56_0 = M2C_FIELD(((u8 *)arg0), u8 **, 0x18);
         M2C_FIELD(c56_0, s32 *, 0xBFC) = 1;
     }
-    M2C_FIELD(((u8 *) (((u8 *)arg0) + 0x34)), s32 *, 0x0) = 3;
+    M2C_FIELD(((u8 *) (((u8 *)arg0) + 0x34)), s32 *, k12) = 3;
     M2C_FIELD((((u8 *)arg0) + 0x34), s32 *, 4) = 0;
     (*(s32 *)&arg0->m_3c) = 0;
     goto block_25;

@@ -17,19 +17,20 @@ extern "C" int sub_main_00416DC8(Unk_sub_00416DC8_Arg0 *);
 //! 0x0040B188 sub_main_0040B188
 extern "C" undefined4 sub_main_0040B188(int *param_1,Unk_main_vtable_005DAE24 *param_2,Unk_main_vtable_005D66D0 *param_3, int param_4,u8 *param_5)
 {
-  int param_4_l = param_4;
-  Unk_main_vtable_005D66D0 * param_3_l = param_3;
-    
+    int param_4_l = param_4;
     int *param_1_c = param_1;
     undefined4 *puVar1;
+    Unk_main_vtable_005D66D0 * param_3_l = param_3;
     int iVar2;
     Unk_DllField_vtable_00107604 *pUVar3;
     int iVar4;
     *param_1_c = (int)param_2;
     param_1_c[1] = (int)param_3_l;
+    u8 * h1 = param_5;
+    int h3 = param_4_l;
     if (param_2 != (Unk_main_vtable_005DAE24 *)0x0) {
-        
-        if (param_3_l < (Unk_main_vtable_005D66D0 *)(param_5 + param_4_l * 0x98 + 0x18U)) {
+        u8 * h2 = h1;
+        if (param_3_l < (Unk_main_vtable_005D66D0 *)(h2 + h3 * 0x98 + 0x18U)) {
             return 0;
         }
         sub_main_0015EBE0(param_2,param_3_l);
@@ -40,15 +41,14 @@ extern "C" undefined4 sub_main_0040B188(int *param_1,Unk_main_vtable_005DAE24 *p
         puVar1[5] = 0;
         puVar1[1] = 0x315f3030;
         *puVar1 = 0x514a5531;
-        u8 *param_5_18 = param_5 + 0x18;
+        h1 = param_5 + 0x18;
         {
-            int param_4_c_t12 = param_4_l;
+            u16 param_4_c_t12 = h3;
             *(short *)(puVar1 + 3) = (short)param_4_c_t12;
         }
-        
         iVar4 = 0;
-        *(short *)((int)puVar1 + 0x16) = (short)param_5_18;
-        if (0 < param_4_l) {
+        *(short *)((int)puVar1 + 0x16) = (short)h1;
+        if (0 < h3) {
             do {
                 int k50 = 0x16;
                 pUVar3 = (Unk_DllField_vtable_00107604 *) (*param_1_c + (uint)*(ushort *)(*param_1_c + 0x16) + iVar4 * 0x98);
@@ -56,10 +56,11 @@ extern "C" undefined4 sub_main_0040B188(int *param_1,Unk_main_vtable_005DAE24 *p
                 iVar2 = 0;
                 do {
                     sub_main_00416DC8((Unk_sub_00416DC8_Arg0 *)(((u8 *)&pUVar3->m_4) + iVar2 * 0x12 + 0x4c));
-                    iVar2 = iVar2 + 1;
+                    u32 h4 = iVar2 + 1;
+                    iVar2 = h4;
                 } while (iVar2 < 4);
                 iVar4 = iVar4 + 1;
-            } while (iVar4 < param_4_l);
+            } while (iVar4 < h3);
         }
     }
     return 1;

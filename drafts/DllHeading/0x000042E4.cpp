@@ -49,8 +49,6 @@ template <class T, class U> static inline T M2C_bitcast(U x) { return sizeof(T) 
 #define M2C_PREFETCH(addr) (0)
 #define M2C_PREFETCH_STORE(addr) (0)
 
-static inline u32 M2C_ror(u32 x, u32 s) { return (x >> (s & 31)) | (x << ((32 - s) & 31)); }
-static inline u32 M2C_rev16(u32 x) { return ((x >> 8) & 0x00FF00FFU) | ((x << 8) & 0xFF00FF00U); }
 #define GLUE_F64(a, b) (0.0)
 #define MULT_HI(a, b) ((s32) (((s64) (s32) (a) * (s32) (b)) >> 32))
 #define MULTU_HI(a, b) ((u32) (((u64) (u32) (a) * (u32) (b)) >> 32))
@@ -91,6 +89,7 @@ extern "C" s8 sub_DllHeading_00000570(...);
 
 extern s32 data_DllHeading_0000B038;
 
+static __forceinline const u32 &MaxU(const u32 &a, const u32 &b) { return a > b ? a : b; }
 static __forceinline void Part1(u8 *obj1, s32 kept1_1) { M2C_FIELD ( obj1 , s32 * , 0x68 ) = 3 ; M2C_FIELD ( obj1 , s8 * , 0x8A ) = kept1_1 ; }
 extern "C" void sub_DllHeading_000042E4(u8 *arg0) {
     s32 temp_r1;
@@ -114,9 +113,7 @@ extern "C" void sub_DllHeading_000042E4(u8 *arg0) {
     Part1(arg0, kept1);
     M2C_FIELD(arg0, s32 *, 0x7C) = kept1;
     var_r0 = sub_DllHeading_00000568(*M2C_FIELD(arg0, s32 **, 0x2C) + 0x1000 + 0x228, temp_r1);
-    if (var_r0 <= 0U) {
-        var_r0 = kept1;
-    }
+    var_r0 = MaxU(var_r0, 0U);
     M2C_FIELD(arg0, s16 *, 0x78) = (s16) var_r0;
     M2C_FIELD(arg0, s8 *, 0x7A) = sub_DllHeading_00000570(*M2C_FIELD(arg0, s32 **, 0x2C) + 0x1000 + 0x228, *at1);
     M2C_FIELD(arg0, s8 *, 0x8D) = kept1;

@@ -41,25 +41,31 @@ static __forceinline u32 GetNumberEnd(u8 kind)
 
 extern "C" void sub_main_0046A470(Unk_main_vtable_005E0E38 *self, s32 kind)
 {
+    s32 h0 = kind;
     Unk_main_vtable_005E0E38 * self_in = self;
-    self_in->m_count = 0;
-    if (kind != 1) {
-        sub_main_0014EA9C(0, 0, 0);
+    self_in->m_count = 1;
+    s32 h1 = (u8)h0;
+    if (h1 != 1) {
+        h1 = 0;
+        sub_main_0014EA9C(h1, (s16)h1, (s16)h1);
         return;
     }
-    for (u32 number = 1; GetNumberEnd(kind) > number; number++) {
+    for (u32 number = 1; GetNumberEnd(h0) > number; number++) {
         const Unk_sub_main_0046A470_Table *table = reinterpret_cast<const Unk_sub_main_0046A470_Table *>(reinterpret_cast<Unk_main_vtable_005E0E70 *>(self_in)->m_c);
-        u32 found = FindIndex(table, number, kind);
+        u32 found = FindIndex(table, number, (s8)h0);
         for (u32 j = 0; self_in->m_source->Count() > j; j++) {
-            if (self_in->m_source->Get(j) == found) {
+            u32 h2 = found;
+            u32 h3 = h2;
+            if (self_in->m_source->Get(j) == h3) {
                 bool ok = true;
                 for (s32 k = 0; k < 16; k++) {
                     if (self_in->m_filters[k]) {
                         ok = (self_in->*self_in->m_filters[k])(j) & ok;
                     }
                 }
+                Unk_main_vtable_005E0E38 * h0_0 = self_in;
                 if (ok) {
-                    self_in->m_list[self_in->m_count++] = j;
+                    h0_0->m_list[h0_0->m_count++] = j;
                 }
             }
         }

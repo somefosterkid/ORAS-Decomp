@@ -95,14 +95,17 @@ extern "C" u64 sub_main_00542CFC(s32 unused, Unk_main_00542B74_Obj *obj, u32 arg
     {
         Unk_main_00542B74_Model *q = obj_l->m_08.model;
         if ((((Unk_main_00542B74_Mat *) (obj_l->m_08.mat)) != 0) && (q != 0)) {
-            Unk_main_00542B74_Entry *e = q->m_164[((Unk_main_00542B74_Mat *) (obj_l->m_08.mat))->m_1C];
+            u32 h0 = ((Unk_main_00542B74_Mat *) (obj_l->m_08.mat))->m_1C;
+            Unk_main_00542B74_Entry *e = q->m_164[h0];
             {
                 Unk_main_00542B74_Tex * *g_8 = &e->m_08;
                 Unk_main_00542B74_Entry * e_in = e;
-                u64 y = Value1(M2C_FIELD(e_in, u32 *, 0x1C), ((Unk_main_00542B74_Tex *) ((*g_8)))->m_2D4);
+                Unk_main_00542B74_Tex * h3 = *g_8;
+                u64 y = Value1(M2C_FIELD(e_in, u32 *, 0x1C), ((Unk_main_00542B74_Tex *) ((h3)))->m_2D4);
+                u64 h2 = (u64)(((Unk_main_00542B74_Shader *) (((Unk_main_00542B74_Shader *) (e_in->m_2C))))->m_20 & 3);
                 y &= ~0xE0000000ull;
                 v |= y << 24;
-                v |= ((u64)(((Unk_main_00542B74_Shader *) (((Unk_main_00542B74_Shader *) (e_in->m_2C))))->m_20 & 3)) << 54;
+                v |= (h2) << 54;
                 v |= (u64)(((Unk_main_00542B74_Mat *) (obj_l->m_08.mat))->m_25 & 0xF) << 49;
             }
         }

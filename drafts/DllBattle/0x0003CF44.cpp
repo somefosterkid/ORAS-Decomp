@@ -38,8 +38,12 @@ static __forceinline void LoadModel(Unk_DllBattle_3CF44_Model *model, Unk_DllBat
 
 extern "C" s32 sub_DllBattle_0003CF44(Unk_DllBattle_3CF44 *self)
 {
+    s32 h3 = 0;
     void *name;
-    switch (self->m_6C0) {
+    s32 h0 = self->m_6C0;
+    f32 h1 = -1.0f;
+    f32 h2 = -480.0f;
+    switch (h0) {
     case 0:
         if (sub_DllBattle_00001088(self->m_CC, 0x1f) && sub_DllBattle_00001088(self->m_CC, 0x20) && sub_DllBattle_00001088(self->m_CC, 0x21) && sub_DllBattle_00001088(self->m_CC, 0xa0)) {
             self->m_D0 = (Unk_DllBattle_3CF44_Arc *)sub_DllBattle_00001090(self->m_CC, 3);
@@ -73,7 +77,8 @@ extern "C" s32 sub_DllBattle_0003CF44(Unk_DllBattle_3CF44 *self)
             cmd.m_18 = self->m_1C;
             cmd.m_10 = self->m_28->v13();
             cmd.m_4 = 6;
-            cmd.Set(self->m_1C->v7(), &self->m_850);
+            Unk_DllBattle_3CF44_Res ** h5 = &self->m_850;
+            cmd.Set(self->m_1C->v7(), h5);
             sub_DllBattle_00000E78(self->m_CC, &cmd);
             self->m_6C0++;
             break;
@@ -86,17 +91,18 @@ extern "C" s32 sub_DllBattle_0003CF44(Unk_DllBattle_3CF44 *self)
             }
             self->m_184 = obj;
             name = sub_DllBattle_00000F58(&self->m_848, 8);
-            sub_DllBattle_00001060(self->m_184, self->m_68, name, self->m_8C->m_18, 0);
+            sub_DllBattle_00001060(self->m_184, self->m_68, name, self->m_8C->m_18, h3);
             self->m_6C0++;
             break;
         }
     case 4:
         if (sub_DllBattle_000010A0(self->m_128)) {
             sub_DllBattle_000010A8(self->m_128);
+            f32 h4 = -1.0f;
             sub_DllBattle_000010B0(self->m_128);
             s32 r_ = sub_DllBattle_000010B8(self->m_128, 0xa);
-            self->m_128->SetBC(Unk_DllBattle_3CF44_Vec3Init(0.0f, -1.0f, -480.0f));
-            self->m_128->SetB0(Unk_DllBattle_3CF44_Vec3Init(0.0f, -1.0f, 0.0f));
+            self->m_128->SetBC(Unk_DllBattle_3CF44_Vec3Init(0.0f, h1, h2));
+            self->m_128->SetB0(Unk_DllBattle_3CF44_Vec3Init(0.0f, h4, 0.0f));
             sub_DllBattle_000010C0(self->m_128, 0, r_);
             sub_DllBattle_000010C8(self->m_128, 0);
             Unk_DllBattle_3CF44_Bg * v_128 = self->m_128;

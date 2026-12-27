@@ -147,7 +147,8 @@ extern "C" FieldEvent *sub_DllField_00021064(FieldSysMgr *field, FieldMgr48 *wor
                 if (other != 0) {
                     FieldEvent *event = sub_DllField_00000C40(field, FIELD_EVENT_TRAINER_EYE, 0, 0, Unk_Triple());
                     FieldTrainerEyeWork *work = sub_DllField_000013E0(owner)->m_90;
-                    work->m_entries[0].Set(actor, 1, dir);
+                    FieldTrainerEyeWork * h0 = work;
+                    h0->m_entries[0].Set(actor, 1, dir);
                     work->m_entries[1].Set(other, 1, dir);
                     return event;
                 }

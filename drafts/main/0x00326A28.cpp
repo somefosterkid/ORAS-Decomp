@@ -67,24 +67,28 @@ static __forceinline void SetPair(f32 &x, f32 &y, f32 a, f32 b)
 
 extern "C" void sub_main_00326A28(Unk_main_vtable_005DBFBC *self, const Unk_Rec32_003269A4 *rec)
 {
-    const Unk_Rec32_003269A4 *rec_c = rec;
+    const Unk_Rec32_003269A4 * h1 = rec;
+    h1 = h1;
     Unk_Mat_00326A28 *mat = GetMat(self);
-    u32 num = mat->m_30;
+    u32 h0 = mat->m_30 & 3;
     Unk_Mat_00326A28 * mat_in = mat;
-    if ((num & 3) < (((u32) (mat_in->m_2c)) & 3) && ((num << 26) >> 30) < ((((u32) (mat_in->m_2c)) << 26) >> 30)) {
-        u32 idx = num & 3;
+    { u32 *g_2c = &mat_in->m_2c; u32 h3 = ((u32) ((*g_2c))) & 3;
+    { u32 *g_30 = &mat->m_30; if ((h0) < (h3) && (((*g_30) << 26) >> 30) < ((((s32) (mat_in->m_2c)) << 26) >> 30)) {
+        u32 idx = mat->m_30 & 3;
+        s32 h2 = 0;
         sub_main_00327BC4(mat_in, idx + 1);
-        Unk_Mat_00326A28 * r_ = SetRec(GetMat(self), idx, *rec_c);
+        Unk_Mat_00326A28 * r_ = SetRec(GetMat(self), idx, *h1);
         sub_main_00329034(GetMat(self), GetMat(self)->m_30 & 3);
-        SetWord(r_, idx, 0, 0);
+        SetWord(r_, idx, h2, h2);
         sub_main_00329A84(&self->unk_140[0x10], GetMat(self)->m_30 & 3);
         const f32 zero = 0.0f;
         if (self->m_width == zero && self->m_height == zero) {
             Unk_Mat_00326A28 *m = GetMat(self);
             if ((m->m_30 & 3) == 1) {
-                Unk_Size16_00326A28 size = GetSize(m->m_34[0]);
+                Unk_Size16_00326A28 size = GetSize(m->m_34[h2]);
                 SetPair(self->m_width, self->m_height, size.width, size.height);
             }
         }
-    }
+    } }
+}
 }

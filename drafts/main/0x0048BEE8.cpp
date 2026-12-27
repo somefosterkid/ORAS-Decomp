@@ -29,8 +29,8 @@ static __forceinline Mtx34 *RotXYZ(Mtx34 *pOut, const Vec3 &r)
     {
         f32 f1 = cosx * sinz;
         f32 f2 = sinx * cosz;
-        pOut->m[0][1] = f2 * siny - f1;
         pOut->m[1][2] = f1 * siny - f2;
+        pOut->m[0][1] = f2 * siny - f1;
     }
     {
         f32 f1 = sinx * sinz;

@@ -82,6 +82,7 @@ static inline u32 M2C_rev16(u32 x) { return ((x >> 8) & 0x00FF00FFU) | ((x << 8)
 
 #define M2C_CMP_STR(a, b) (0)
 #define M2C_TAS_B(a) (0)
+extern "C" u8 * sub_DllField_000E5DC8(const void *);
 extern "C" u8 * sub_DllField_000E5D98(const void *);
 
 
@@ -102,23 +103,35 @@ extern "C" s32 sub_DllField_00087218(...);
 extern s32 data_00672DB8;
 
 extern "C" void sub_DllField_000331C4(u8 *arg0) {
+    u8 * h5 = arg0;
     Unk_Rec12_DllField_00001D18 rec_0;
     s32 temp_r0_2;
     s32 temp_r0_3;
     u8 *temp_r0;
-
-    temp_r0 = M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x1C), u8 **, 0x164);
-    temp_r0_2 = M2C_FIELD(temp_r0, s32 *, 0xC);
-    temp_r0_3 = sub_DllField_00000BD0(temp_r0_2);
+    temp_r0 = sub_DllField_000E5DC8(M2C_FIELD(arg0, u8 **, 0x1C));
+    u8 * h2 = temp_r0;
+    s32 h1 = M2C_FIELD(h2, s32 *, 0xC);
+    temp_r0_2 = h1;
+    h1 = temp_r0_2;
+    temp_r0_3 = sub_DllField_00000BD0(h1);
     if (temp_r0_3 != 0) {
         sub_DllField_000871F4(temp_r0_3, 0);
     }
-    sub_DllField_00087218(M2C_FIELD(sub_DllField_000E5D98(M2C_FIELD(arg0, u8 **, 0x1C)), s32 *, 0xAA0), 0);
-    sub_DllField_00001D18(temp_r0_2, &rec_0.m_0);
+    sub_DllField_00087218(M2C_FIELD(sub_DllField_000E5D98(M2C_FIELD(h5, u8 **, 0x1C)), s32 *, 0xAA0), 0);
+    f32 * h0 = &rec_0.m_0;
+    sub_DllField_00001D18(temp_r0_2, h0);
     s32 *p_data_00672DB8 = &data_00672DB8;
-    { f32 fma0 = M2C_FIELD(p_data_00672DB8, f32 *, 0) * 100.0f; f32 fma1 = M2C_FIELD(p_data_00672DB8, f32 *, 4) * 100.0f; f32 fma2 = M2C_FIELD(p_data_00672DB8, f32 *, 8) * 100.0f; rec_0.m_0 += fma0;
-    rec_0.m_4 += fma1;
-    rec_0.m_8 += fma2; }
+    f32 h4 = M2C_FIELD(p_data_00672DB8, f32 *, 8);
+    s32 * h6 = p_data_00672DB8;
+    {
+        f32 h7 = 100.0f;
+        f32 fma0 = M2C_FIELD(h6, f32 *, 0) * h7;
+        f32 fma1 = M2C_FIELD(h6, f32 *, 4) * h7;
+        f32 fma2 = h4 * h7;
+        rec_0.m_0 += fma0;
+        rec_0.m_4 += fma1;
+        rec_0.m_8 += fma2;
+    }
     sub_DllField_00001B68(temp_r0_2, &rec_0.m_0);
     M2C_FIELD(arg0, s8 *, 0x5D) = sub_DllField_00087210(temp_r0);
     sub_DllField_00001AA0(temp_r0_2, 0x01000000);

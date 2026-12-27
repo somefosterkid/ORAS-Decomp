@@ -252,8 +252,7 @@ block_21:
         var_r7 = 1;
         M2C_FIELD(temp_r6, s32 *, 4) = (s32) M2C_FIELD(arg0_c, s32 *, 0x64);
         {
-            s32 *at_14 = &M2C_FIELD(temp_r6, s32 *, 8);
-            *at_14 = (s32) M2C_FIELD(arg0_c, s32 *, 0x68);
+            *(&M2C_FIELD(temp_r6, s32 *, 8)) = (s32) M2C_FIELD(arg0_c, s32 *, 0x68);
         }
         M2C_FIELD(temp_r6, u8 **, 0x48) = (u8 *) (arg0_c + 0x54);
         M2C_FIELD(temp_r6, s8 *, 0x54) = 1;

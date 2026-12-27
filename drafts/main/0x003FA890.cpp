@@ -18,6 +18,7 @@ extern "C" s32 sub_main_003F413C(void *a0, void *a1);
 
 extern "C" s32 sub_main_003FA890(Unk_003FA890_Arg0 *arg0)
 {
+    Unk_003FA890_Arg0 * h1 = arg0;
     Unk_003FA890_Arg0 * arg0_in = arg0;
     if (nw::ut::CheckFlag<u32>(arg0_in->m_8, 0x04000000U)) {
         Unk_Rec56_0019C570 sp8;
@@ -37,10 +38,10 @@ extern "C" s32 sub_main_003FA890(Unk_003FA890_Arg0 *arg0)
             sub_main_003F413C(arg0_in, &sp8);
         }
     }
-    if (!nw::ut::CheckFlag<u32>(arg0->m_8, 0x04000000U) && nw::ut::CheckFlag<u32>(arg0->m_8, 0x1000U)) {
+    if (!nw::ut::CheckFlag<u32>(arg0->m_8, 0x3fffffcU) && nw::ut::CheckFlag<u32>(arg0->m_8, 0x1000U)) {
         sub_main_003F2E68(arg0, 0);
     }
-    s32 flags = arg0->m_8;
+    s32 flags = h1->m_8;
     if (!nw::ut::CheckFlag<u32>(flags, 0x04000000U) && !nw::ut::CheckFlag<u32>(flags, 0x1000U)) {
         s32 var_r5 = 0;
         if (nw::ut::CheckFlag<u32>(flags, 0x800U)) {
@@ -53,10 +54,12 @@ extern "C" s32 sub_main_003FA890(Unk_003FA890_Arg0 *arg0)
     }
     s32 var_r0 = 0x80 & ~arg0->m_8B4->m_3000.m_6B0;
     if (var_r0 == 0) {
-        var_r0 = 0x20000 & ~arg0->m_4;
+        s32 h0 = 0x20000;
+        var_r0 = h0 & ~arg0->m_4;
         if (var_r0 != 0) {
+            u32 h2 = 0x04000000U;
             var_r0 = arg0->m_8;
-            if (nw::ut::CheckFlag<u32>(var_r0, 0x04000000U)) {
+            if (nw::ut::CheckFlag<u32>(var_r0, h2)) {
                 var_r0 |= 0x800000;
                 arg0->m_8 = var_r0;
             }

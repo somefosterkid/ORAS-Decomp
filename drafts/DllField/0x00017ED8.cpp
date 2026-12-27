@@ -69,9 +69,11 @@ extern "C" void sub_DllField_00017ED8(Unk_DllField_17ED8 *self)
         FieldEvActor *actor = sub_DllField_00000BD0(self->m_0c);
         motion = sub_DllField_00000BE8(self->m_0c);
         s32 *wait = &self->m_7dc;
-        if (((u8) (self->m_24)) == 0 || ((u8) (self->m_24)) == 3 || ((u8) (self->m_24)) == 12) {
+        s32 h0 = (u8) (self->m_24);
+        if (((u8) (self->m_24)) == 0 || (h0) == 3 || ((u8) (self->m_24)) == 12) {
             if (motion == 0) {
-                if (self->m_7dc > 0) {
+                s32 h1 = 0;
+                if (self->m_7dc > h1) {
                     --*wait;
                 } else {
                     Vec3 pos;
@@ -79,10 +81,12 @@ extern "C" void sub_DllField_00017ED8(Unk_DllField_17ED8 *self)
                     sub_DllField_00000BF0(self->m_34->m_100->m_aa0, &target);
                     self->vf7(&pos);
                     f32 reach = Distance(pos, target);
+                    s32 h2 = h1;
                     if (reach >= 240.0f) {
-                        self->vf3(1, 0);
+                        s32 h3 = h2;
+                        self->vf3(1, h3);
                     } else {
-                        self->vf3(2, 0);
+                        self->vf3(2, h1);
                     }
                     self->m_7dc = sub_DllField_00000BF8(0x5a) + 300;
                 }

@@ -120,8 +120,9 @@ extern "C" void sub_DllPssMessageWindow_000013B0(u8 *arg0) {
         sub_DllPssMessageWindow_00000348(arg0 + 0xC, temp_r0_2, temp_r6, 0xC6, 0x10000, 0xC7, 0x40000);
     }
     var_r0 = sub_DllPssMessageWindow_000001A8(0x94, M2C_FIELD(arg0, void **, 0x10));
+    bool h0 = var_r0 != 0;
     u8 *win = 0;
-    if (var_r0 != 0) {
+    if (h0) {
         temp_r0_3 = M2C_FIELD(arg0, u8 **, 0x24);
         win = sub_DllPssMessageWindow_00000E2C(var_r0, arg0 + 0xC, M2C_FIELD(temp_r0_3, s32 *, 4), M2C_FIELD(temp_r0_3, s32 *, 8), M2C_FIELD(temp_r0_3, s32 *, 0xC), (s32) M2C_FIELD(temp_r0_3, s32 *, 0), var_r5, (s32) M2C_FIELD(temp_r0_3, s32 *, 0x30), (s32) M2C_FIELD(temp_r0_3, u8 *, 0x34), (s32) M2C_FIELD(temp_r0_3, s32 *, 0x28), (s32) M2C_FIELD(temp_r0_3, u8 *, 0x10));
     }

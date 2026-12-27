@@ -9,7 +9,7 @@ Unk_main_vtable_005DF6A8::Unk_main_vtable_005DF6A8(const void *a, u32 b)
 {
     int kHeld78;
     int kHeldA0 = 0xA0;
-    int kHeld140 = 0x140;
+    u16 kHeld140 = 0x140;
     kHeld78 = 0x78;
     m_8.m_4 = 0;
     m_18 = 0;
@@ -18,14 +18,13 @@ Unk_main_vtable_005DF6A8::Unk_main_vtable_005DF6A8(const void *a, u32 b)
     int kHeld400 = 0x400;
     m_24 = kHeld400;
     m_28 = kHeld78;
+    m_48 = (u16)kHeld140;
     m_2c = kHeldA0;
     m_30 = 0x300;
     m_34 = 0;
-    m_48 = kHeld140;
     m_44 = 0xF0;
     m_40 = 0;
     m_4c = 0;
-    m_38 = kHeld140;
     m_3c = 0xf0;
     m_50 = 1;
     m_51 = 1;
@@ -34,10 +33,11 @@ Unk_main_vtable_005DF6A8::Unk_main_vtable_005DF6A8(const void *a, u32 b)
     m_58 = 0;
     m_5c = 0;
     m_60 = 9;
+    m_38 = kHeld140;
     m_64 = 0;
     s32 val_in = 0x20;
     s32 val = 0x20;
-    s32 val_2 = 0x20;
+    s32 val_2 = 0x2;
     s32 r_ = sub_002CD6B8();
     u32 heap = r_;
     m_18 = (*sub_0040B000())->Alloc(heap, val_2);

@@ -88,8 +88,12 @@ extern s32 data_DllHeading_00014B80[];
 extern s8 data_DllHeading_00013EE8[];
 
 extern "C" void sub_DllHeading_00009560(u8 *arg0) {
+    u8 * h13 = arg0;
+    u8 * h2 = h13;
+    s32 h7 = 0x10003A;
     s32 *tbl1;
-    if (sub_DllHeading_000005C8(0x10003A, -1) != 0) {
+    s32 h8 = sub_DllHeading_000005C8(h7, -1);
+    if (h8 != 0) {
         {
             Vec3 sp0;
             s32 *tbl0 = data_DllHeading_00014B80 - 14;
@@ -99,12 +103,17 @@ extern "C" void sub_DllHeading_00009560(u8 *arg0) {
                 s32 *row = data_DllHeading_00014B80 + *M2C_FIELD((*g_c), s32 **, 0x4C) * 10;
                 u8 i = 0;
                 do {
-                    sub_DllHeading_00000228(arg0 + 4, M2C_FIELD(arg0, s32 *, 0x10), data_DllHeading_00014B80[i + 51], &sp0);
+                    s32 h10 = M2C_FIELD(h2, s32 *, 0x10);
+                    sub_DllHeading_00000228(h2 + 4, h10, data_DllHeading_00014B80[i + 51], &sp0);
+                    s32 * h6 = row;
                     if (tbl0[M2C_FIELD(arg0, u8 *, 0x28)] > i) {
-                        sub_DllHeading_00000520(arg0 + 4, M2C_FIELD(arg0, s32 *, 0x10), row[i + 11], &sp0);
+                        sub_DllHeading_00000520(arg0 + 4, M2C_FIELD(arg0, s32 *, 0x10), h6[i + 11], &sp0);
                     }
-                    if (tbl1[M2C_FIELD(arg0, u8 *, 0x28)] > i) {
-                        sub_DllHeading_00000520(arg0 + 4, M2C_FIELD(arg0, s32 *, 0x10), row[i + 16], &sp0);
+                    s32 * h3 = tbl1;
+                    if (h3[M2C_FIELD(arg0, u8 *, 0x28)] > i) {
+                        u32 h5 = M2C_FIELD(arg0, s32 *, 0x10);
+                        u8 h11 = i;
+                        sub_DllHeading_00000520(arg0 + 4, h5, h6[h11 + 16], &sp0);
                     }
                     i++;
                 } while (i < 5);
@@ -114,14 +123,19 @@ extern "C" void sub_DllHeading_00009560(u8 *arg0) {
         if (b != 8) {
             {
                 u8 * *g_c = &M2C_FIELD(arg0, u8 **, 0xC);
-                u8 *c = (*g_c);
+                u8 * h14 = *g_c;
+                u8 *c = (h14);
+                u8 * h0 = arg0;
                 {
-                    s32 *g_10 = &M2C_FIELD(arg0, s32 *, 0x10);
-                    s32 val = 0x38;
-                    u8 * c_in = c;
-                    s32 val_2 = ((s32) data_DllHeading_00013EE8[b + val + *M2C_FIELD(c_in, s32 **, 0x8) * 0x318]);
+                    u16 val = 0x38;
+                    h14 = c;
+                    u8 * h4 = h14;
+                    s32 h12 = *M2C_FIELD(h4, s32 **, 0x8);
+                    s32 h1 = (s8)b + (s16)val + h12 * 0x318;
+                    s32 val_2 = ((s32) data_DllHeading_00013EE8[h1]);
                     const s32 &k = 0x19;
-                    sub_DllHeading_00000440(arg0 + 4, (*g_10), k, M2C_FIELD(c_in, s32 *, 0x44), val_2);
+                    s32 * h9 = &M2C_FIELD(arg0, s32 *, 0x10);
+                    sub_DllHeading_00000440(h0 + 4, (*h9), k, M2C_FIELD(h4, s32 *, 0x44), val_2);
                 }
             }
         }

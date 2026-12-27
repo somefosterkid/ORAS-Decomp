@@ -92,6 +92,7 @@ extern "C" s32 sub_DllColosseum_000032DC(u8 *, int, u8);
 extern s32 data_DllColosseum_000065A4;
 
 extern "C" void sub_DllColosseum_00003790(u8 *arg0, s32 arg1) {
+    u8 * h1 = arg0;
     s32 *temp_r1;
     s32 temp_r1_2;
     s32 var_r6;
@@ -102,25 +103,29 @@ extern "C" void sub_DllColosseum_00003790(u8 *arg0, s32 arg1) {
     u8 *temp_r0_3;
     var_r6 = 1;
 loop_1:
-    temp_r0 = M2C_FIELD(arg0, u8 *, 0x34);
+    s32 h2 = M2C_FIELD(arg0, u8 *, 0x34);
+    temp_r0 = h2;
+    u8 h5 = temp_r0;
     if (!(arg1 == 0)) {
-        var_r0 = temp_r0 + 1;
+        var_r0 = h5 + 1;
     } else {
         var_r0 = temp_r0 - 1;
     }
+    s32 h3 = 4;
     M2C_FIELD(arg0, u8 *, 0x34) = var_r0;
     if (!(var_r0 != 0xFF)) {
         M2C_FIELD(arg0, u8 *, 0x34) = 0x16U;
     } else {
         if (!((u32) var_r0 < 0x17U)) {
             var_r6 = 0;
-            M2C_FIELD(arg0, u8 *, 0x34) = 0U;
+            u8 const &c0 = 0U; M2C_FIELD(arg0, u8 *, 0x34) = c0;
         }
     }
-    temp_r1 = M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x88), s32 **, 0x1C);
-    temp_r0_2 = M2C_FIELD(((s32 *)((u8 *)(&data_DllColosseum_000065A4) + (M2C_FIELD(arg0, u8 *, 0x34) * 0xC))), u8 *, 4);
+    temp_r1 = M2C_FIELD(M2C_FIELD(h1, u8 **, 0x88), s32 **, 0x1C);
+    temp_r0_2 = M2C_FIELD(((s32 *)((u8 *)(&data_DllColosseum_000065A4) + (M2C_FIELD(arg0, u8 *, 0x34) * 0xC))), u8 *, h3);
     if (!(temp_r0_2 == 1)) {
-        if ((u32) temp_r0_2 < 2U) {
+        u32 h6 = (u32) temp_r0_2;
+        if (h6 < 2U) {
             goto block_17;
         }
         if (M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x28), u8 *, 0x2C) != 3) {
@@ -134,8 +139,9 @@ loop_1:
     if (sub_DllColosseum_00000428((void *)(*temp_r1 + 0x13140), 0xAA0U) == 0) {
         goto block_16;
 block_15:
-        s32 * temp_r1_in = temp_r1;
-        if (sub_DllColosseum_00000428((void *)(*temp_r1_in + 0x13140), (u16)M2C_FIELD((u8 *)(&data_DllColosseum_000065A4) + 0x114 + ((temp_r0_2 - 2) * 4), s32 *, 0)) != 0) {
+        temp_r1 = temp_r1;
+        s32 * h0 = temp_r1;
+        if (sub_DllColosseum_00000428((void *)(*h0 + 0x13140), (u16)M2C_FIELD((u8 *)(&data_DllColosseum_000065A4) + 0x114 + ((temp_r0_2 - 2) * h3), s32 *, 0)) != 0) {
             goto block_17;
         }
 block_16:
@@ -146,7 +152,7 @@ block_16:
 block_17:
     sub_DllColosseum_0000319C(M2C_FIELD(arg0, s32 *, 8), M2C_FIELD(((s32 *)((u8 *)(&data_DllColosseum_000065A4) + (M2C_FIELD(arg0, u8 *, 0x34) * 0xC))), s32 *, 8), 1);
     temp_r1_2 = M2C_FIELD(((s32 *)((u8 *)(&data_DllColosseum_000065A4) + (M2C_FIELD(arg0, u8 *, 0x34) * 0xC))), s32 *, 0);
-    M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x28), s32 *, 4) = temp_r1_2;
+    M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x28), s32 *, h3) = temp_r1_2;
     if (M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x28), u8 *, 0x2C) == 1) {
         temp_r0_3 = M2C_FIELD(arg0, u8 **, 0xC);
         var_r2 = M2C_FIELD(temp_r0_3, u8 *, 0x24);
@@ -181,6 +187,7 @@ block_29:
 block_30:
         sub_DllColosseum_000032DC(temp_r0_3, 2, var_r2);
     }
-    M2C_FIELD((*M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x88), s32 **, 0x1C) + 0x2F400), s32 *, 0x394) = (s32) M2C_FIELD(arg0, u8 *, 0x34);
+    u8 h4 = M2C_FIELD(arg0, u8 *, 0x34);
+    M2C_FIELD((*M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x88), s32 **, 0x1C) + 0x2F400), s32 *, 0x394) = (s32) h4;
     return;
 }

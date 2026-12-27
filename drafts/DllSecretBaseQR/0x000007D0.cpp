@@ -45,7 +45,9 @@ static __forceinline bool IsWaiting(const Unk_DllSecretBaseQR_000007D0 *self)
 
 extern "C" s32 sub_DllSecretBaseQR_000007D0(Unk_DllSecretBaseQR_000007D0 *self)
 {
-    if (self->m_1d6 != 0) {
+    Unk_DllSecretBaseQR_000007D0 * h1 = self;
+    s8 h0 = self->m_1d6;
+    if (h0 != 0) {
         sub_DllSecretBaseQR_0000352C(self->m_40);
         sub_DllSecretBaseQR_000001A0(0x40);
         self->m_1d6 = 0;
@@ -54,7 +56,9 @@ extern "C" s32 sub_DllSecretBaseQR_000007D0(Unk_DllSecretBaseQR_000007D0 *self)
     if (IsWaiting(self)) {
         s64 elapsed = sub_DllSecretBaseQR_000001A8() - self->m_d0;
         if (TicksToMilliseconds(elapsed) > 1500) {
-            self->m_b8 = 1;
+            Unk_DllSecretBaseQR_000007D0 * h2 = self;
+            Unk_DllSecretBaseQR_000007D0 * h3 = h2;
+            h3->m_b8 = 1;
         }
     }
     if (self->m_c4 == 4) {
@@ -68,9 +72,9 @@ extern "C" s32 sub_DllSecretBaseQR_000007D0(Unk_DllSecretBaseQR_000007D0 *self)
                 self->m_1d0 = 0;
             }
             s32 kind = self->m_c8;
-            if (kind == 3 && self->m_c4 == 6) {
+            if (kind == 3 && h1->m_c4 == 6) {
                 sub_DllSecretBaseQR_000001B0(0x40);
-                self->m_1d6 = 1;
+                h1->m_1d6 = 1;
                 return 0x14;
             }
             return kind;

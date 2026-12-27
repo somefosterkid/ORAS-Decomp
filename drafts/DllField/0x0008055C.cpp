@@ -33,9 +33,10 @@ static __forceinline void Part2(FieldPoolState *obj2) {
 }
 static __forceinline void Part3(FieldPoolState *obj3) { obj3 -> m_2ea0 = 0 ; obj3 -> m_2ea4 [ 0 ] = 0 ; obj3 -> m_2ea4 [ 1 ] = 0 ; }
 extern "C" void sub_DllField_0008055C(FieldPoolState *self) {
+    FieldPoolState * h0_1 = self;
     u8 *self_t = (u8 *)self;
     self->m_04 = 0;
-    self->m_08 = 0;
+    h0_1->m_08 = 0;
     self->m_0c = 0;
     M2C_FIELD(self_t, s8 *, 0x24) = 0;
     M2C_FIELD(self_t, s32 *, 0x28) = 0;
@@ -66,7 +67,8 @@ extern "C" void sub_DllField_0008055C(FieldPoolState *self) {
     self->m_2ea4[2] = 0;
     self->m_2eac = Vec3Init(0.0f, -1.0f, 0.0f);
     self->m_2eb8 = 1.0f;
-    self->m_2ec6 = 0;
+    FieldPoolState * h0_0 = self;
+    h0_0->m_2ec6 = 0;
     self->m_2ec4 = 0;
     self->m_2ec0 = 0;
 }

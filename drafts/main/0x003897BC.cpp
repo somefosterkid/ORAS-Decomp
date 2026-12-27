@@ -81,10 +81,14 @@ static __forceinline void Step1(Unk_main_KeyTrack_00391440 *self, Unk_main_KeyMo
     }
     sub_main_00375D60(self->m_sink40, node);
 }
+static inline void Part_sub_main_003897BC(Unk_main_KeyTrack_00391440 *self, Unk_main_KeyCameraSource_003897BC *source, u32 frame, Unk_main_KeyNode_00391440 *node) {
+    Unk_main_KeyModel_003897BC *model;
+    Unk_main_KeyCameraSource_003897BC * source_in = source;
+    Step1(self, model, node, frame, source_in);
+    node->m_state0 = 2;
+}
 extern "C" void sub_main_003897BC(Unk_main_KeyTrack_00391440 *self, Unk_main_KeyCameraSource_003897BC *source,
                                   s32 update, s32 prepare, u32 frame) {
-    
-    Unk_main_KeyModel_003897BC *model;
     if (update) {
         source->vf18();
     }
@@ -92,7 +96,5 @@ extern "C" void sub_main_003897BC(Unk_main_KeyTrack_00391440 *self, Unk_main_Key
         sub_main_00392C10(self, source);
     }
     Unk_main_KeyNode_00391440 *node = self->m_slots30[frame].m_node0;
-    Unk_main_KeyCameraSource_003897BC * source_in = source;
-    Step1(self, model, node, frame, source_in);
-    node->m_state0 = 2;
+    Part_sub_main_003897BC(self, source, frame, node);
 }

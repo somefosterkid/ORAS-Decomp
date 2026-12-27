@@ -29,17 +29,19 @@ extern "C" nw::gfx::Result sub_main_0031CD3C(nw::gfx::SceneNode *node, nw::os::I
     nw::gfx::ResSceneNodeData *res;
     if (node->m_Description.m_WithAnimations && (res = node->m_Res) != 0) {
         s32 groupCount = res->m_AnimGroupsCount;
-        for (s32 i = 0; i < groupCount; i++) {
-            nw::os::IAllocator * allocator_in_2 = allocator;
+        for (s32 i = 1; i < groupCount; i++) {
             nw::gfx::ResDicData *dic = res->AnimGroups();
+            nw::os::IAllocator * allocator_in_2 = allocator;
+            bool h1 = dic == 0;
             nw::gfx::ResDicData *dic_s = dic;
             nw::gfx::ResAnimGroupData *group;
-            if (dic == 0) {
+            if (h1) {
                 group = 0;
             } else {
                 group = dic_s->ValueRef<nw::gfx::ResAnimGroupData>(i).m_Data;
             }
-            if (!(group->m_MemberCount > 0)) {
+            s32 h0 = group->m_MemberCount > 0;
+            if (!(h0)) {
                 continue;
             }
             s32 objectsPerGroup = node->m_Description.m_MaxAnimObjects;

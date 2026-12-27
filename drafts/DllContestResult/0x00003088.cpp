@@ -44,17 +44,21 @@ extern "C" void sub_DllContestResult_00003088(u8 *param_1) {
         q2 = data_00004004.b;
         uVar2 = 0;
         do {
-            undefined4 uVar4;
             undefined4 uVar1;
             int iVar3 = *(int *)(param_1 + 0xcc);
-            uVar1 = *(undefined4 *) (*(int *)(iVar5 + 0xcf8) + (uint)*(byte *)(iVar5 + uVar2 + 0xcf4) * 4 + 0x30);
+            s32 h1 = 0;
+            s32 h2 = *(int *)(iVar5 + 0xcf8) + (uint)*(byte *)(iVar5 + uVar2 + 0xcf4) * 4 + 0x30;
+            uVar1 = *(undefined4 *) (h2);
             sub_DllContestResult_00000488(*(undefined4 *)(iVar3 + 0xc),0,uVar1);
             sub_DllContestResult_00000490(*(undefined4 *)(iVar3 + 0xc),1,uVar1);
-            sub_DllContestResult_00000248(*(undefined4 *)(iVar3 + 8),0,*(undefined4 *)(iVar3 + 0x10));
+            undefined4 uVar4;
+            undefined4 * h3 = (undefined4 *)(iVar3 + 0x10);
+            sub_DllContestResult_00000248(*(undefined4 *)(iVar3 + 8),h1,*h3);
             sub_DllContestResult_00000498 (*(undefined4 *)(iVar3 + 0xc),*(undefined4 *)(iVar3 + 0x14), *(undefined4 *)(iVar3 + 0x10));
-            uVar4 = *(undefined4 *)(iVar3 + 0x14);
+            s32 h0 = *(undefined4 *)(iVar3 + 0x14);
+            uVar4 = h0;
             uVar1 = sub_DllContestResult_000003D8(*(undefined4 *)(param_1_s2 + 0x1c), q2.w[uVar2]);
-            { undefined4 rc = sub_DllContestResult_000003E0(uVar4); uVar4 = rc; }
+            uVar4 = sub_DllContestResult_000003E0(uVar4);
             sub_DllContestResult_000003E8(uVar1,uVar4,0xffffffff);
             uVar2 = uVar2 + 1;
         } while (uVar2 < 4);

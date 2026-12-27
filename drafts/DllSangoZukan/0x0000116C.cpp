@@ -34,58 +34,66 @@ extern "C" void sub_DllSangoZukan_0000116C(Unk_DllSangoZukan_vtable_00030A34 *se
         if (e->m_28 == 0 && e->m_29 == 0) {
             continue;
         }
-        switch (e->m_28) {
+        s32 h1 = e->m_28;
+        switch (h1) {
         case 1:
-            if (sub_DllSangoZukan_00000190(e->m_2c)) {
-                sub_DllSangoZukan_00000198(e->m_2c);
-                ZukanParadeSlot *slot = sub_DllSangoZukan_0001A320(self, &e->m_18);
-                if (slot && slot->m_10 == 2) {
-                    sub_DllSangoZukan_00000188(self->m_24, slot->m_18);
-                    slot->m_18->m_b7 &= 0xfe;
-                    slot->m_10 = 1;
-                }
+            u32 h3 = sub_DllSangoZukan_00000190(e->m_2c);
+            if (!h3) {
+                break;
+            }
+            sub_DllSangoZukan_00000198(e->m_2c);
+            ZukanParadeSlot *slot = sub_DllSangoZukan_0001A320(self, &e->m_18);
+            if (slot && slot->m_10 == 2) {
+                sub_DllSangoZukan_00000188(self->m_24, slot->m_18);
+                slot->m_18->m_b7 &= 0xfe;
+                slot->m_10 = 1;
+            }
+            {
                 {
-                    { u32 *g_28 = &self->m_28; if ((*g_28) != 0) {
+                    u32 *g_28 = &self->m_28;
+                    if ((*g_28) != 0) {
                         e->m_2c->SetPosition(0.0f, 0.0f, 657.0f);
                         sub_DllSangoZukan_000001A0(e->m_2c->m_1d4, 0.0f);
                         sub_DllSangoZukan_000001A8(e->m_2c, GetParadeMotion(e->m_18), 0);
                         e->m_2c->SetRotation(-0.52359879f);
                     } else {
+                        ZukanParadeModel * h4 = e->m_2c;
+                        f32 h6 = -1.22173047f;
                         e->m_2c->SetScale(1.0f);
                         e->m_2c->SetPosition(900.0f, 0.0f, 0.0f);
                         sub_DllSangoZukan_000001A0(e->m_2c->m_1d4, 0.0f);
-                        sub_DllSangoZukan_000001A8(e->m_2c, 0, 0);
-                        e->m_2c->SetRotation(-1.22173047f);
+                        sub_DllSangoZukan_000001A8(h4, 0, 0);
+                        e->m_2c->SetRotation(h6);
                     }
-                    f32 k_2 = 15.0f;
-                    f32 k_2_in = k_2;
-                    sub_DllSangoZukan_000001B0(e->m_2c, 60.0f, k_2_in); }
-}
-                if (e->m_29 == 2) {
-                    e->m_28 = 2;
-                } else {
-                    if ((e->m_18.unk_c == 0x7530 || e->m_18.unk_c == 0x7531) && e->m_3c == 0) {
-                        e->m_3c = 1;
-                    }
-                    if (e->m_18.unk_c == 0x7531) {
-                        s32 arg1_5 = kept;
-                        sub_DllSangoZukan_000001B8(e->m_2c, self->m_18, kept, 3, -1, arg1_5);
-                    } else {
-                        sub_DllSangoZukan_000001B8(e->m_2c, self->m_18, kept, 1, -1, kept);
-                    }
-                    if (self->m_28 == 1) {
-                        sub_DllSangoZukan_000001C0(e->m_2c, 0, 1);
-                    }
-                    e->m_28 = 3;
+                    f32 k_2_in = 15.0f;
+                    sub_DllSangoZukan_000001B0(e->m_2c, 60.0f, k_2_in);
                 }
-                self->m_44--;
             }
+            if (e->m_29 == 2) {
+                e->m_28 = 2;
+            } else {
+                if ((e->m_18.unk_c == 0x7530 || e->m_18.unk_c == 0x7531) && e->m_3c == 0) {
+                    e->m_3c = 1;
+                }
+                if (e->m_18.unk_c == 0x7531) {
+                    sub_DllSangoZukan_000001B8(e->m_2c, self->m_18, kept, 3, -1, kept);
+                } else {
+                    sub_DllSangoZukan_000001B8(e->m_2c, self->m_18, kept, 1, -1, kept);
+                }
+                bool h5 = self->m_28 == 1;
+                if (h5) {
+                    sub_DllSangoZukan_000001C0(e->m_2c, 0, 1);
+                }
+                e->m_28 = 3;
+            }
+            self->m_44--;
             break;
         case 4:
             sub_DllSangoZukan_000001C8(self->m_1c, e->m_2c);
             e->m_2c = 0;
             e->m_30.x = 0.0f;
-            e->m_30.y = 0.0f;
+            f32 h2 = 0.0f;
+            e->m_30.y = h2;
             e->m_30.z = 0.0f;
             e->m_3c = 0;
             if (self->m_54 && e->m_3d) {
@@ -95,7 +103,8 @@ extern "C" void sub_DllSangoZukan_0000116C(Unk_DllSangoZukan_vtable_00030A34 *se
             e->m_28 = 0;
             e->m_29 = 0;
             e->m_2c = 0;
-            e->m_30 = Vec3Init(0.0f, 0.0f, 0.0f);
+            f32 h0 = 0.0f;
+            e->m_30 = Vec3Init(0.0f, h0, 0.0f);
             e->m_3c = 0;
             e->m_3d = 0;
             break;

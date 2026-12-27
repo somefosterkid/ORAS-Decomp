@@ -28,28 +28,42 @@ static __forceinline void ClearSlot(Tbl *const &t, int kind, int index, const Sp
 
 extern "C" void sub_DllSparring_0000FD70(SparringOwner_0000FD70 *self, int unused, const SparringKey_0000FD70 *key)
 {
+    s32 h6;
+    bool h4;
+    const SparringKey_0000FD70 * h2 = key;
     int n = self->m_0C->m_0C->m_0C;
-    for (int i = 0; i < n; i++) {
+    int i = 0;
+    while (i < n) {
         {
             Tbl *const &t = &self->m_0C->m_tbl;
-    if (HasSlot(t, 3, i, key->m_0)) {
-        SparringObj_0000FD70 *obj = sub_DllSparring_0000AF50(t, 3, i);
-        if (obj->m_B0 == key->m_4) {
-            obj->m_A4 = 0;
+            s32 h5 = 3;
+            h4 = h5;
+            u32 h3 = h2->m_0;
+            int h9 = i;
+            if (HasSlot(t, h4, i, h3)) {
+                SparringObj_0000FD70 *obj = sub_DllSparring_0000AF50(t, 3, h9);
+                if (h2->m_4 == obj->m_B0) {
+                    obj->m_A4 = 0;
+                }
+            }
         }
-    }
-        }
+        i++;
     }
     int m = self->m_0C->m_0C->m_10;
     for (int j = 0; j < m; j++) {
+        const SparringKey_0000FD70 * h0 = key;
         {
+            h6 = 4;
             Tbl *const &t = &self->m_0C->m_tbl;
-    if (HasSlot(t, 4, j, key->m_0)) {
-        SparringObj_0000FD70 *obj = sub_DllSparring_0000AF50(t, 4, j);
-        if (obj->m_B0 == key->m_4) {
-            obj->m_A4 = 0;
-        }
-    }
+            u32 h1 = key->m_0;
+            if (HasSlot(t, h6, j, h1)) {
+                SparringObj_0000FD70 *obj = sub_DllSparring_0000AF50(t, 4, j);
+                s32 h8 = obj->m_B0;
+                s32 h7 = h0->m_4;
+                if (h8 == h7) {
+                    obj->m_A4 = 0;
+                }
+            }
         }
     }
 }

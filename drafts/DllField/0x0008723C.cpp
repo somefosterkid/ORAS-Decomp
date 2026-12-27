@@ -20,27 +20,32 @@ static __forceinline f32 Distance(const FieldNearPos &a, const FieldNearPos &b)
     return sqrtf(dx * dx + dy * dy + dz * dz);
 }
 
-extern "C" FieldNearEntry_0008723C *sub_DllField_0008723C(FieldNearTable *self, s32 x, s32 z)
+extern "C" FieldNearEntry_0008723C *sub_DllField_0008723C(FieldNearTable *self, s32 x, s8 z)
 {
+    f32 h1_0;
+    f32 h2 = 9.0f;
+    f32 h1 = 18.0f;
     u32 found = 0xFFFFFFFF;
+    h1_0 = 0.0f;
     u32 best = 36;
+    f32 h1_1 = z * h1;
     FieldNearPos target;
-    SetPos(target, x * 18.0f + 9.0f, 0.0f, z * 18.0f + 9.0f);
-    for (u32 i = 0; i < self->m_90; i++) {
+    SetPos(target, x * h1 + 9.0f, h1_0, h1_1 + h2);
+    u32 i = 0;
+    while (i < self->m_90) {
         FieldNearEntry_0008723C *e = &self->m_8c[i];
         if (e->m_0) {
             FieldNearPos pos;
-            sub_DllField_000009B8(e->m_2c, &pos);
+            void * h0 = e->m_2c;
+            sub_DllField_000009B8(h0, &pos);
             pos.y = 0.0f;
             f32 d = Distance(target, pos);
-            if (best > d) {
+            if (d < best) {
                 best = (u32)d;
                 found = i;
             }
         }
+        i++;
     }
-    if (found != 0xFFFFFFFF) {
-        return &self->m_8c[found];
-    }
-    return 0;
+    return found != 0xFFFFFFFF ? &self->m_8c[found] : 0;
 }

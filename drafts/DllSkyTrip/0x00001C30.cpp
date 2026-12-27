@@ -79,6 +79,7 @@ typedef void (*SkyTripFnIF)(int *, u32, f32);
 //! DllSkyTrip:0x00001C30 sub_DllSkyTrip_00001C30
 extern "C" void sub_DllSkyTrip_00001C30(u8 *param_1,Unk_main_vtable_005E1930 *param_2,undefined4 param_3, Unk_main_vtable_005DF560 *param_4,int *param_5)
 {
+    s32 h2;
     int iVar1;
     int *piVar2;
     undefined4 uVar3;
@@ -116,6 +117,7 @@ extern "C" void sub_DllSkyTrip_00001C30(u8 *param_1,Unk_main_vtable_005E1930 *pa
                 }
             }
             iVar6 = param_5[slot];
+            int * * h0 = (int * *)puVar4;
             if (!(iVar6 == kHeld0)) {
                 iVar1 = sub_DllSkyTrip_00000190(0x17c,param_2);
                 if (iVar1 != kHeld0) {
@@ -123,8 +125,9 @@ extern "C" void sub_DllSkyTrip_00001C30(u8 *param_1,Unk_main_vtable_005E1930 *pa
                 } else {
                     piVar2 = (int *)kHeld0;
                 }
-                *(int * *)puVar4 = piVar2;
-                (**(code **)(*piVar2 + 0x104))(piVar2,param_3_in,param_4,iVar6,kHeld0,auStack_50);
+                int * h3 = piVar2;
+                *h0 = h3;
+                (**(code **)(*h3 + 0x104))(h3,param_3_in,param_4,iVar6,kHeld0,auStack_50);
             } else {
                 sub_DllSkyTrip_00000188(kHeld0, kHeld0, kHeld0);
             }
@@ -133,7 +136,8 @@ extern "C" void sub_DllSkyTrip_00001C30(u8 *param_1,Unk_main_vtable_005E1930 *pa
                     while (uVar5 < auStack_50[0]) {
                         (**(code **)(*(int *)*puVar4 + 0x108)) ((int *)*puVar4,param_4,puVar4[uVar5 + 1],kHeld0,uVar5,0xffffffff,kHeld0);
                         (*(SkyTripFnIF *)(*(int *)*puVar4 + 0xd4))((int *)*puVar4,uVar5,0.0f);
-                        (**(code **)(*(int *)*puVar4 + 0x100))((int *)*puVar4,1,uVar5);
+                        h2 = 1;
+                        (**(code **)(*(int *)*puVar4 + 0x100))((int *)*puVar4,h2,uVar5);
                         uVar5 = uVar5 + 1;
                     }
                 }
@@ -142,10 +146,11 @@ extern "C" void sub_DllSkyTrip_00001C30(u8 *param_1,Unk_main_vtable_005E1930 *pa
                 u8 *sb0 ;
                 sb0 = param_1 + (u32)slot * 0x18 + 0x8;
                 piVar2 = *(int **)(sb0 + 0x0);
+                u8 h5 = kHeld0;
                 if (piVar2 == (int *)kHeld0) {
                     sub_DllSkyTrip_00000188(kHeld0, kHeld0, kHeld0);
                 } else {
-                    int kHeld0_in = kHeld0;
+                    int kHeld0_in = h5;
                     *(undefined4 *)(sb0 + 0x14) = kHeld0_in;
                     (**(code **)(*piVar2 + 0x40))(piVar2,kHeld0_in);
                     piVar2 = *(int **)(sb0 + 0x0);
@@ -162,9 +167,11 @@ extern "C" void sub_DllSkyTrip_00001C30(u8 *param_1,Unk_main_vtable_005E1930 *pa
                     undefined4 uVar3_t25 = uVar3;
                     *(undefined4 *)(param_1 + iVar6_t61 + 0x28) = uVar3_t25;
                 } while (uVar5 < 3);
-                uVar3 = sub_DllSkyTrip_000002B8(*puVar4,data_00011410);
+                undefined4 h1 = *puVar4;
+                undefined4 h4 = h1;
+                uVar3 = sub_DllSkyTrip_000002B8((u8)h4,data_00011410);
                 *(undefined4 *)(param_1 + 0x34) = uVar3;
-                uVar3 = sub_DllSkyTrip_000002B8(*puVar4,data_00011414);
+                uVar3 = sub_DllSkyTrip_000002B8(h1,data_00011414);
                 *(undefined4 *)(param_1 + 0x38) = uVar3;
             }
         } else {

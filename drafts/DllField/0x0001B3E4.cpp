@@ -89,11 +89,12 @@ extern f32 data_00672DC4;
 
 extern "C" u8 *sub_DllField_0001B3E4(u8 *self, u8 *arg1) {
     u8 *o = sub_DllField_000A7BB0(self, arg1);
+    u8 * h0 = (u8 *)&data_DllField_00107254 + 0x34;
     {
         u8 * *at = &M2C_FIELD(o, u8 **, 0);
         *at = (u8 *)&data_DllField_00107254;
     }
-    M2C_FIELD(o, u8 **, 4) = (u8 *)&data_DllField_00107254 + 0x34;
+    M2C_FIELD(o, u8 **, 4) = h0;
     M2C_FIELD(o, u8 **, 0x698) = (u8 *)&data_DllField_00107254 + 0x40;
     M2C_FIELD(o, s32 *, 0x69C) = 0;
     M2C_FIELD(o, s32 *, 0x6A0) = 0;
@@ -118,7 +119,7 @@ extern "C" u8 *sub_DllField_0001B3E4(u8 *self, u8 *arg1) {
     u8 *part_2 = b + 0x8;
     M2C_FIELD(part_2, f32 *, 0x0) = 1.0f;
     M2C_FIELD(part_2, f32 *, 0x4) = 1.0f;
-    M2C_FIELD(part_2, s32 *, 0x8) = 0;
+    M2C_FIELD(part_2, f32 *, 0x8) = 0.0f;
     M2C_FIELD(part_2, s32 *, 0xC) = 0;
     M2C_FIELD(part_2, s32 *, 0x10) = 0;
     {

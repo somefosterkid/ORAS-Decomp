@@ -49,7 +49,7 @@ extern "C" void sub_main_00353FCC(Unk_main_vtable_005DD2F8 *param_1)
     uVar3 = (uint)*(ushort *)(param_1_c->unk_CA + 4);
   }
   if ((bVar6 && uVar3 == 0) && (param_1_c->m_108 == 0 && iVar5 == cur)) {
-    param_1_c->unk_109[0] = 1;
+    param_1_c->m_109 = 1;
     uVar4 = *(undefined4 *)(iVar1 + 0x20);
     *(undefined4 *)&param_1_c->m_state = *(undefined4 *)(iVar1 + 0x1c);
     *(undefined4 *)((int)&param_1_c->m_state + 4) = uVar4;
@@ -57,8 +57,8 @@ extern "C" void sub_main_00353FCC(Unk_main_vtable_005DD2F8 *param_1)
   }
   void **p_12032 = &param_1_c->m_120;
   if (((*p_12032) != 0) && (iVar5 = sub_main_004C82D4((*p_12032),0), iVar5 != 0)) {
-    if (*(Unk_Owner10b **)(param_1_c->unk_AC + 4) != (Unk_Owner10b *)0x0) {
-      sub_main_003471BC(*(Unk_Owner10b **)(param_1_c->unk_AC + 4),1);
+    if (static_cast<Unk_Owner10b *>(param_1_c->m_b0) != (Unk_Owner10b *)0x0) {
+      sub_main_003471BC(static_cast<Unk_Owner10b *>(param_1_c->m_b0),1);
     }
     sub_main_003529A0(param_1_c,1);
     uVar4 = *(undefined4 *)(iVar1 + 0x20);

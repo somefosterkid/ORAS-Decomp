@@ -30,21 +30,26 @@ extern "C" void sub_main_001F2DA4(const u32 *src, u8 *dst, u32 *work)
     decoder.m_code = ReadWordBig(src);
     const u8 *stream = (const u8 *)(src + 1);
     while (pos < size) {
-        u16 distance;
         u32 symbol = sub_main_001F3A70(stream, &literalModel, &decoder, &used);
         stream += used;
         if (symbol < 0x100) {
             dst[pos] = (u8)symbol;
         } else {
             u32 length = (u8)symbol + 3;
-            distance = (u16)(sub_main_001F3A70(stream, &distanceModel, &decoder, &used) + 1);
+            u16 distance = (u16)(sub_main_001F3A70(stream, &distanceModel, &decoder, &used) + 1);
             stream += used;
             if (pos + length > size || pos < distance) {
                 break;
-            }
-            for (u16 count = (u16)length; count != 0; count--) {
-                dst[pos] = dst[pos - distance];
-                pos++;
+            } else {
+                u16 count = (u16)length;
+                for (;;) {
+                    if (count == 0) {
+                        break;
+                    }
+                    dst[pos] = dst[pos - distance];
+                    pos++;
+                    count--;
+                }
             }
         }
     }

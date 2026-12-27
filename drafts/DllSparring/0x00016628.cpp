@@ -94,7 +94,7 @@ extern "C" s32 sub_DllSparring_00016628(u8 *arg0, u8 *arg1) {
     s32 temp_r0;
     s32 temp_r0_3;
     s32 temp_r0_4;
-    s32 temp_r0_4_c;
+    u32 temp_r0_4_c;
     s32 var_r0;
     u8 **temp_r0_5;
     u8 **temp_r5;
@@ -120,27 +120,40 @@ block_4:
         return var_r0;
     }
     temp_r2 = ((s32 *)((u8 *)&data_DllSparring_0001E400 + (temp_r0_3 * 8)));
-    temp_r0_4 = M2C_FIELD(temp_r2, s32 *, 4);
+    s32 * h12 = temp_r2;
+    s32 * h1 = h12;
+    u32 h5 = M2C_FIELD(h1, s32 *, 4);
+    temp_r0_4 = h5;
     temp_r0_4_c = temp_r0_4;
+    s32 * h7 = h12;
+    s32 * h6 = h12;
     if (!(temp_r0_4_c & 1)) {
-        var_r2 = M2C_FIELD(temp_r2, s32 (**)(), 0);
+        var_r2 = M2C_FIELD(h6, s32 (**)(), 0);
     } else {
-        s32 rhs = (temp_r0_4_c >> 1);
-        var_r2 = M2C_FIELD((M2C_FIELD((arg1 + rhs), s32 *, 0) + M2C_FIELD(temp_r2, s32 *, 0)), s32 (**)(), 0);
+        bool h9 = (s32)temp_r0_4_c;
+        temp_r0_4 = (h9 >> 1);
+        var_r0 = 0;
+        s32 h8 = M2C_FIELD((arg1 + temp_r0_4), s32 *, var_r0);
+        u32 h2 = h8 + M2C_FIELD(h7, s32 *, var_r0);
+        u32 h10 = h2;
+        var_r2 = M2C_FIELD((h10), s32 (**)(), var_r0);
     }
     temp_r0 = var_r2();
     temp_r0_5 = M2C_FIELD(arg0, u8 ***, 0xA4);
     temp_r2_2 = M2C_FIELD(*temp_r0_5, s32 (**)(u8 **, s32), 0x28);
     if (temp_r0 == 0) {
         temp_r2_2(temp_r0_5, 1);
-        temp_r5 = M2C_FIELD(arg0, u8 ***, 0xA4);
+        u8 ** h3 = M2C_FIELD(arg0, u8 ***, 0xA4);
+        temp_r5 = h3;
+        s32 h0 = 0;
         const f32 &k = 0.0f;
-        
         const f32 &k_3 = 0.0f;
         twinVec[1].Set(k, (const f32 &)0.0f, k_3);
         Piece1(twinVec, arg0);
-        u8 ** temp_r5_in = temp_r5;
-        M2C_FIELD(*temp_r5_in, s32 (**)(u8 **, Vec3 *, Vec3 *, u8 *), 8)(temp_r5_in, &twinVec[0], &twinVec[1], arg0 + 0x34);
+        u8 ** h4 = temp_r5;
+        h4 = h4;
+        u8 * h11 = arg0;
+        M2C_FIELD(*h4, s32 (**)(u8 **, Vec3 *, Vec3 *, u8 *), 8)(h4, &twinVec[h0], &twinVec[1], h11 + 0x34);
     } else {
         temp_r2_2(temp_r0_5, 0);
     }

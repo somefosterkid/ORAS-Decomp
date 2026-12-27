@@ -21,9 +21,7 @@ extern "C" int sub_DllTownmap_00000588(...);
 extern "C" void sub_DllTownmap_00000590(...);
 extern "C" int sub_DllTownmap_00000598(...);
 extern "C" int sub_DllTownmap_000005A0(...);
-extern "C" undefined4 sub_DllTownmap_00003E78(Unk_DllTownmap_vtable_0000F284 *param_1)
-{
-  undefined4 uVar1;
+extern "C" undefined4 sub_DllTownmap_00003E78(Unk_DllTownmap_vtable_0000F284 *param_1) { u32 uVar1 ;
   int iVar4;
   
   if (param_1->m_8e != 0) {

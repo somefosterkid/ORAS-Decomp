@@ -80,7 +80,8 @@ extern "C" void sub_DllPorocCase_00005EF0(Unk_DllPorocCase_vtable_00010ADC *self
         self->m_118 = 0;
         return;
     }
-    if (sub_DllPorocCase_00000854(sub_DllPorocCase_0000084C(sub_DllPorocCase_0000050C(sub_DllPorocCase_0000043C()), 0)) != 0) {
+    u32 h1 = sub_DllPorocCase_00000854(sub_DllPorocCase_0000084C(sub_DllPorocCase_0000050C(sub_DllPorocCase_0000043C()), 0));
+    if (h1 != 0) {
         return;
     }
     if (sub_DllPorocCase_0000085C(key, 0xc, 0) != 0) {
@@ -107,9 +108,10 @@ extern "C" void sub_DllPorocCase_00005EF0(Unk_DllPorocCase_vtable_00010ADC *self
                     if (!sub_DllPorocCase_00008430(self, col, row)) {
                         sub_DllPorocCase_0000018C(0, 0, 0);
                     }
-                    if (InRange(self, row, col)) {
+                    s16 h0 = row;
+                    if (InRange(self, h0, col)) {
                         PlaySe();
-                        self->m_102 = row * self->m_9c + col;
+                        self->m_102 = h0 * self->m_9c + col;
                         self->m_120 = 0;
                     } else {
                         PlaySe();
@@ -145,7 +147,12 @@ extern "C" void sub_DllPorocCase_00005EF0(Unk_DllPorocCase_vtable_00010ADC *self
                 s32 col = self->m_102 % self->m_9c;
                 if (sub_DllPorocCase_00008430(self, col, row)) {
                     if (!sub_DllPorocCase_00008430(self, col, row)) {
-                        sub_DllPorocCase_0000018C(0, 0, 0);
+                        {
+                            s32 arg1_0 = 0;
+                            s32 arg1_1 = 0;
+                            s32 arg1_2 = 0;
+                            sub_DllPorocCase_0000018C(arg1_0, arg1_1, arg1_2);
+                        }
                     }
                     if (InRange(self, row, col)) {
                         PlaySe();
@@ -272,7 +279,7 @@ extern "C" void sub_DllPorocCase_00005EF0(Unk_DllPorocCase_vtable_00010ADC *self
             for (Unk_PorocLink *link = self->m_128.next; nw::ut::LinkIter<Unk_PorocLink>(link) != nw::ut::LinkIter<Unk_PorocLink>(&self->m_128); link = link->next) {
                 Unk_PorocItem *item = &static_cast<Unk_PorocItem &>(*link);
                 if (sub_DllPorocCase_00000884(item) == sub_DllPorocCase_000082E4(self) && sub_DllPorocCase_0000088C(item) && sub_DllPorocCase_00000894(item)) {
-                    self->m_c0->vf2(sub_DllPorocCase_0000089C(item), sub_DllPorocCase_00000884(item));
+                    self->m_c0->vf2((s8)sub_DllPorocCase_0000089C(item), sub_DllPorocCase_00000884(item));
                     sub_DllPorocCase_0000087C(self->m_10, sub_DllPorocCase_0000089C(item));
                     SetState(self, data_DllPorocCase_0000F000.m_14);
                     break;

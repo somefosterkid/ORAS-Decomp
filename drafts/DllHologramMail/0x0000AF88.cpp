@@ -152,10 +152,8 @@ extern "C" u8 sub_DllHologramMail_0000AF88(u8 *arg0, s32 arg1, s32 arg2, s32 arg
     case 7:
         goto sw0_7;
     default:
-        goto block_2;
+        goto block_47;
     }
-block_2:
-    goto block_47;
 sw0_0:
     sub_DllHologramMail_00000908(M2C_FIELD(arg0, s32 *, 0x8304));
     M2C_FIELD(arg0, u8 *, 0x8314) = 1U;

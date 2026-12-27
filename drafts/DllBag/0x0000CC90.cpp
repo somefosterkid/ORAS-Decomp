@@ -24,14 +24,14 @@ struct BagWords5 { u32 w[5]; };
 extern "C" void sub_DllBag_0000CC90(u8 *param_1,int param_2,u8 *param_3)
 {
     u8 *uVar1;
+    int param_2_l = param_2;
     int iVar2;
     undefined4 uVar3;
-    int param_2_l = param_2;
     int *piVar4;
-    BagWords5 tbl;
     u8 * param_1_l = param_1;
-    u8 * param_3_l = param_3;
+    BagWords5 tbl;
     uVar1 = data_00015400;
+    u8 * param_3_l = param_3;
     if (param_2_l == 5) {
         sub_DllBag_00000540(*(undefined4 *)(param_1_l + 8),0,uVar1,0x91,param_3_l);
         return;
@@ -42,9 +42,12 @@ extern "C" void sub_DllBag_0000CC90(u8 *param_1,int param_2,u8 *param_3)
         piVar4 = (int *)0x0;
     } else {
         uVar3 = sub_DllBag_000008B0(8);
-        piVar4 = (int *)sub_DllBag_000008B8(iVar2,uVar3,0xa3,*(undefined4 *)(param_3_l + 4),0,5);
+        u8 * h1 = param_3_l + 4;
+        int * h2 = (int *)sub_DllBag_000008B8(iVar2,uVar3,0xa3,*(undefined4 *)(h1),0,5);
+        piVar4 = h2;
     }
-    uVar3 = sub_DllBag_00000300(*(undefined4 *)(param_1_l + 8),0);
+    u8 * h0 = param_1_l;
+    uVar3 = sub_DllBag_00000300(*(undefined4 *)(h0 + 8),0);
     sub_DllBag_000008C0(piVar4,tbl.w[param_2_l],uVar3);
     if (piVar4 != (int *)0x0) {
         (**(code **)(*piVar4 + 4))(piVar4);

@@ -101,8 +101,13 @@ extern "C" void sub_DllField_00073EE0(Unk_DllField_vtable_0010A878 *self, s32 ar
     }
     goto block_10;
 block_4:
-    { u32 k0 = 2U; u32 k1 = 0U; sub_DllField_000008A0(self->m_3c, k0, k1);
- }block_5:
+    u32 h0 = 2U;
+    {
+        bool k0 = h0;
+        u32 k1 = 0U;
+        sub_DllField_000008A0(self->m_3c, k0, k1);
+    }
+block_5:
     self->m_ff = var_r5;
     return;
 block_6:

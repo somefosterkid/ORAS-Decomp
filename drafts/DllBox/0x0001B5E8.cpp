@@ -50,6 +50,7 @@ static __forceinline u32 BoxKey(u32 index, u32 kind) {
 }
 
 extern "C" void sub_DllBox_0001B5E8(Unk_DllBoxList_0001B5E8 *self, Unk_DllBoxDispatch *dispatch, Unk_DllBoxSink *sink, Unk_DllBox_struct_0000E0C4_A1 *src, u32 kind, u32 index) {
+    s32 first;
     for (s32 n = 0; n < 30; n++) {
         self->m_38[n].m_6 = 0xFFFF;
     }
@@ -66,9 +67,9 @@ extern "C" void sub_DllBox_0001B5E8(Unk_DllBoxList_0001B5E8 *self, Unk_DllBoxDis
     u8 column;
     Unk_DllBox_struct_0000E0C4_A1 * src_in = src;
     if (index == 0xFF) {
-        u32 boxKind = src_in->m_4f5;
-        u8 first = src->m_4f4;
         s32 flag;
+        u32 boxKind = src_in->m_4f5;
+        first = src->m_4f4;
         if (boxKind == 0xFE) {
             flag = 0;
             first += 30;
@@ -99,7 +100,7 @@ extern "C" void sub_DllBox_0001B5E8(Unk_DllBoxList_0001B5E8 *self, Unk_DllBoxDis
             srcKind = 0xFF;
         }
         height = src_in->m_4f7;
-        u32 key = BoxKey(index, kind);
+        u32 key = BoxKey((u16)index, kind);
         columns = BoxColumns(key);
         rows = BoxRows(key);
         stride = BoxStride(start, (u8)srcKind);
@@ -134,7 +135,8 @@ extern "C" void sub_DllBox_0001B5E8(Unk_DllBoxList_0001B5E8 *self, Unk_DllBoxDis
         if (row + i < rows) {
             for (u32 j = 0; j < width; j++) {
                 if (column + j < columns) {
-                    sub_DllBox_000132B4(dispatch, sink, srcKind, i * stride + (start + j));
+                    u32 h0 = stride;
+                    sub_DllBox_000132B4(dispatch, sink, srcKind, i * h0 + (start + j));
                     if (sub_DllBox_00000180(sink) == 0) {
                         if (!(index < 30 && kind != 0xFF)) {
                             sub_DllBox_0000CE78(self, &self->m_38[self->m_3F8], data, 0, i * width + j, index, flag);

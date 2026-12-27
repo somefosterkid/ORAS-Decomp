@@ -92,7 +92,7 @@ extern "C" s32 sub_DllBattle_0005DAB4(s32, u8);
 
 extern s32 data_DllBattle_00109364;
 
-static s32 sub_DllBattle_00075E58_body(u8 *arg0, s32 k0, s32 k1) {
+static s32 sub_DllBattle_00075E58_body(u8 *arg0, s32 k0, const s32 &k1) {
     s32 temp_r0;
     u8 *temp_r0_2;
     u8 *temp_r0_3;
@@ -160,6 +160,5 @@ block_21:
 }
 
 extern "C" s32 sub_DllBattle_00075E58(u8 *arg0) {
-    u8 * arg0_l = arg0;
-    return sub_DllBattle_00075E58_body(arg0_l, -1, 0);
+    return sub_DllBattle_00075E58_body(arg0, -1, 0);
 }

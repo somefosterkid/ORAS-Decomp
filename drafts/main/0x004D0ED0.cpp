@@ -26,6 +26,11 @@ extern "C" void *sub_main_004D38E0(Unk_List_004D0ED0 *list, u32 index);
 
 extern "C" s8 sub_main_004D0ED0(void *unused, const void *poke, Unk_List_004D0ED0 *list, Unk_Flags_004D0ED0 *flags, const Unk_Rec4_004D0ED0 *cond)
 {
+            u16 b;
+    const void * h6 = poke;
+    u32 kind;
+    const Unk_Rec4_004D0ED0 * h3 = cond;
+    const Unk_Rec4_004D0ED0 * h0 = cond;
     u32 value;
     if (sub_main_004D2CB8(poke, &flags->m_8) != 0) {
         value = sub_main_004D1A38(poke);
@@ -65,7 +70,7 @@ extern "C" s8 sub_main_004D0ED0(void *unused, const void *poke, Unk_List_004D0ED
     case 10:
         if (cond->m_2 <= sub_main_0014FD54(poke)) {
             u16 a = sub_main_004D30BC(poke, 1);
-            u16 b = sub_main_004D30BC(poke, 2);
+            b = sub_main_004D30BC(poke, 2);
             if (a == b) {
                 return 1;
             }
@@ -73,7 +78,7 @@ extern "C" s8 sub_main_004D0ED0(void *unused, const void *poke, Unk_List_004D0ED
         break;
     case 11:
         if (sub_main_0014FD54(poke) >= cond->m_2) {
-            u16 a = sub_main_004D30BC(poke, 1);
+            u16 a = sub_main_004D30BC(h6, 1);
             u16 b = sub_main_004D30BC(poke, 2);
             if (b > a) {
                 return 1;
@@ -97,7 +102,7 @@ extern "C" s8 sub_main_004D0ED0(void *unused, const void *poke, Unk_List_004D0ED
         }
         break;
     case 14:
-        if (sub_main_0014FD54(poke) >= cond->m_2) {
+        if (sub_main_0014FD54(poke) >= h0->m_2) {
             return 1;
         }
         break;
@@ -115,13 +120,16 @@ extern "C" s8 sub_main_004D0ED0(void *unused, const void *poke, Unk_List_004D0ED
         }
         break;
     case 20:
-        if (sub_main_004D3094(poke) == cond->m_2 && flags->m_4) {
+        u32 h2 = sub_main_004D3094(poke);
+        u16 h5 = cond->m_2;
+        if (h2 == h5 && flags->m_4) {
             return 1;
         }
         break;
     case 21:
         for (u32 i = 0; i < 4; i++) {
-            if (cond->m_2 == sub_main_00153344(poke, i)) {
+            u32 h4 = sub_main_00153344(poke, i);
+            if (cond->m_2 == h4) {
                 return 1;
             }
         }
@@ -159,7 +167,8 @@ extern "C" s8 sub_main_004D0ED0(void *unused, const void *poke, Unk_List_004D0ED
             }
             if (level >= 0x32) {
                 for (u32 i = 0; i < 4; i++) {
-                    if (cond->m_2 == sub_main_003B5EA8(sub_main_00153344(poke, i))) {
+                    u32 h1 = sub_main_003B5EA8(sub_main_00153344(poke, i));
+                    if (cond->m_2 == h1) {
                         return 1;
                     }
                 }
@@ -168,7 +177,7 @@ extern "C" s8 sub_main_004D0ED0(void *unused, const void *poke, Unk_List_004D0ED
         }
     case 30:
         if (sub_main_0014FD54(poke) >= cond->m_2) {
-            u32 kind = 0x10;
+            kind = 0x10;
             Unk_List_004D0ED0 * list_in = list;
             for (u32 i = 0, count = list_in->Count(); i < count; i++) {
                 Unk_List_004D0ED0 * arg1_0 = list_in;
@@ -186,7 +195,7 @@ extern "C" s8 sub_main_004D0ED0(void *unused, const void *poke, Unk_List_004D0ED
         }
         break;
     case 31:
-        if (cond->m_2 <= sub_main_0014FD54(poke) && flags->m_6) {
+        if (h3->m_2 <= sub_main_0014FD54(poke) && flags->m_6) {
             return 1;
         }
         break;
@@ -201,7 +210,8 @@ extern "C" s8 sub_main_004D0ED0(void *unused, const void *poke, Unk_List_004D0ED
         }
         break;
     case 34:
-        if (cond->m_2 <= sub_main_0014FD54(poke) && sub_main_0012FD84(poke) == 1) {
+        const Unk_Rec4_004D0ED0 * h7 = cond;
+        if (h7->m_2 <= sub_main_0014FD54(poke) && sub_main_0012FD84(poke) == 1) {
             return 1;
         }
         break;

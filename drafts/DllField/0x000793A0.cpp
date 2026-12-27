@@ -46,14 +46,18 @@ static __forceinline void Step1(Unk_DllField_000793A0_Self *self, Unk_DllField_0
 }
 extern "C" void sub_DllField_000793A0(Unk_DllField_000793A0_Self *self, Unk_DllField_000793A0_Target *target)
 {
+    
     Unk_DllField_000793A0_Self * self_self = self;
-    Unk_DllField_000793A0_Camera *camera = self_self->m_60->m_1C->m_20;
-    f32 scale;
+    Unk_DllField_000793A0_Owner * h2 = self_self->m_60;
+    Unk_DllField_000793A0_Camera *camera = h2->m_1C->m_20;
+    
     Vec3 pos;
     Vec3 offset;
     pos.Set(0.0f, 0.0f, 0.0f);
-    offset.Set(0.0f, 0.0f, 0.0f);
-    scale = 0.94f;
+    f32 h6 = 0.0f;
+    offset.Set(0.0f, 0.0f, h6);
+    f32 h0 = self_self->m_140.z;
+    f32 scale = 0.94f;
     DefaultPos(&pos, self_self);
     bool tracked = false;
     if (target != 0) {
@@ -68,15 +72,20 @@ extern "C" void sub_DllField_000793A0(Unk_DllField_000793A0_Self *self, Unk_DllF
         sub_DllField_00004128(camera, val);
     }
     offset.x = self_self->m_140.x - pos.x;
-    offset.y = self_self->m_140.y - pos.y;
-    offset.z = self_self->m_140.z - pos.z;
+    f32 h7 = pos.y;
+    f32 h1 = pos.z;
+    offset.y = self_self->m_140.y - h7;
+    offset.z = h0 - h1;
     Unk_DllField_000793A0_Camera *camera_in = camera;
     if (tracked) {
+        f32 h4 = offset.x;
+        s32 h5 = (s32)offset.y;
+        f32 h3 = offset.z;
         Vec3 whole;
-        whole.Set((f32)(s32)offset.x, (f32)(s32)offset.y, (f32)(s32)offset.z);
-        if (!IsSame(whole, self_self->m_1E0) || self_self->m_1EC != scale) {
-            self_self->m_1E0 = whole;
+        { f32 ld0 = (f32)(s32)h3; whole.Set((f32)(s32)h4, (f32)h5, ld0);
+         }if (!IsSame(whole, self_self->m_1E0) || self_self->m_1EC != scale) {
             Unk_DllField_000793A0_Flags * v_100 = self_self->m_100;
+            self_self->m_1E0 = whole;
             Part1(self_self, scale, v_100);
         }
     }

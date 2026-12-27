@@ -82,24 +82,30 @@ template <class T, class U> static inline T M2C_bitcast(U x) { return sizeof(T) 
 #define M2C_TAS_B(a) (0)
 
 
-extern "C" s32 sub_DllSequence_00000358(u32 a, s8 b, u8 c, u32 d, u32 e);
+extern "C" s32 sub_DllSequence_00000358(u32 a, u16 b, u8 c, u32 d, u32 e);
 extern "C" s32 sub_DllSequence_000004A0(u8, s32, f32);
 extern "C" s32 sub_DllSequence_000004A8(u8, f32);
 
 
 
 extern "C" void sub_DllSequence_00007064(u8 *arg0) {
+    s32 val;
     s32 temp_r0;
     s32 temp_r0_c;
-    u8 temp_r1;
-    temp_r1 = M2C_FIELD(arg0, s32 *, 0x2C);
+    s32 h0 = M2C_FIELD(arg0, s32 *, 0x2C);
+    u32 temp_r1;
+    temp_r1 = h0;
     temp_r0 = M2C_FIELD(M2C_FIELD(arg0, u8 **, 0xC), s32 *, 0x44);
     temp_r0_c = temp_r0;
-    if (*(s32 *)(temp_r0_c + ((temp_r1 * 0xC) + 5)) == 0) {
-        s32 val = 2;
+    u8 * h2 = arg0;
+    u8 * h1 = arg0;
+    temp_r0 = (temp_r1 * 0xC) + 5;
+    if (*(s32 *)(temp_r0_c + (temp_r0)) == 0) {
+        s32 h4 = 2;
+        val = h4;
         s32 val_2 = 0;
-        sub_DllSequence_00000358((u8) M2C_FIELD(arg0, s32 *, 0x18), *(u16 *)(temp_r0_c + (temp_r1 * 0xC)), *(u8 *)(temp_r0_c + ((temp_r1 * 0xC) + val)), 0, val_2);
-        sub_DllSequence_000004A0((u8) M2C_FIELD(arg0, s32 *, 0x18), 0, (f32) M2C_FIELD(arg0, s32 *, 0x30));
+        sub_DllSequence_00000358((u8) M2C_FIELD(h1, s32 *, 0x18), *(u16 *)(temp_r0_c + (temp_r1 * 0xC)), *(u8 *)(((temp_r1 * 0xC) + val) + temp_r0_c), 0, val_2);
+        sub_DllSequence_000004A0((u8) M2C_FIELD(h2, s32 *, 0x18), 0, (f32) M2C_FIELD(h2, s32 *, 0x30));
         sub_DllSequence_000004A8((u8) M2C_FIELD(arg0, s32 *, 0x18), (f32) M2C_FIELD(arg0, s32 *, 0x34));
     }
 }

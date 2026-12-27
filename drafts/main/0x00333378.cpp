@@ -239,7 +239,8 @@ block_22:
         M2C_FIELD(arg0_self, Unk_sub_003363BC_Arg0 **, 0x130) = var_r5;
     }
 block_23:
-    temp_r1_3 = M2C_FIELD(arg0_self, u8 *, 0xF8);
+    s32 h0 = M2C_FIELD(arg0_self, u8 *, 0xF8);
+    temp_r1_3 = h0;
     if (!((u32) temp_r1_3 > 0x7FU)) {
         sub_main_0032F398(var_r5->m_90, temp_r1_3);
     }
@@ -249,7 +250,7 @@ block_23:
     }
     temp_r1_5 = M2C_FIELD(arg0_self, u8 *, 0xFA);
     if (!((u32) temp_r1_5 > 0x7FU)) {
-        var_r5->m_90[0x18] = temp_r1_5;
+        var_r5->m_90[0x14] = temp_r1_5;
     }
     temp_r1_6 = M2C_FIELD(arg0_self, u8 *, 0xFB);
     if (!((u32) temp_r1_6 > 0x7FU)) {

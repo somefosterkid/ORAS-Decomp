@@ -84,7 +84,12 @@ typedef s64 M2C_UNK64;
 
 extern "C" u8 *sub_DllBattle_0006573C(u8 *, s32, int);
 
+static inline bool Part_sub_DllBattle_00024388(s32 var_ip, s32 var_r0) {
+    return var_ip >= 0 && var_r0 >= 0 && var_ip > var_r0;
+}
 extern "C" s32 sub_DllBattle_00024388(u8 *arg0, s32 arg1) {
+    u8 * h15 = arg0;
+    u8 * h9 = arg0;
     u8 *var_r3;
     u8 *base;
     s32 var_r1;
@@ -107,7 +112,6 @@ extern "C" s32 sub_DllBattle_00024388(u8 *arg0, s32 arg1) {
     f32 v0;
     u8 *dst;
     u8 *src;
-    f32 s0;
     f32 s1;
     f32 s2;
     f32 s3;
@@ -117,13 +121,14 @@ extern "C" s32 sub_DllBattle_00024388(u8 *arg0, s32 arg1) {
     var_r3 = sub_DllBattle_0006573C(arg0, arg1, 0);
     var_r1 = 0;
     var_r7 = 0;
+    u8 * h16 = h15;
     if (var_r3 != 0) {
         base = arg0 + 0x1000;
-loop_3:
+loop_3:;
         var_r0 = -1;
-        var_r2 = var_r1;
         var_ip = -1;
         temp_r8 = M2C_FIELD(base, u8 *, 0x8C);
+        var_r2 = var_r1;
         if ((s32) temp_r8 > var_r1) {
             for (;;) {
                 if ((arg0 + (var_r2 * 0x10) + 0x1000 + 0xBC) == var_r3) {
@@ -136,91 +141,108 @@ loop_3:
                 }
                 break;
             }
+            var_r2_2 = var_r1;
+        } else {
+            var_r2_2 = var_r1;
         }
-        var_r2_2 = var_r1;
-        if ((s32) temp_r8 > var_r2_2) {
+        u8 h3 = temp_r8;
+        if ((s32) h3 > var_r2_2) {
             for (;;) {
-                if (!(M2C_FIELD((arg0 + (var_r2_2 * 0x10)), u8 *, 0x10C9) != 0)) {
+                u8 h8 = M2C_FIELD((h16 + (var_r2_2 * 0x10)), u8 *, 0x10C9);
+                if (!(h8 != 0)) {
                     var_r0 = var_r2_2;
                 } else {
                     var_r2_2 += 1;
-                    if ((s32) temp_r8 > var_r2_2) {
+                    if ((s32) h3 > var_r2_2) {
                         continue;
                     }
                 }
                 break;
             }
         }
-        if (var_ip >= 0 && var_r0 >= 0 && var_ip > var_r0) {
+        if (Part_sub_DllBattle_00024388(var_ip, var_r0)) {
+            u8 * h5 = base + 0x1FC;
             v3 = M2C_FIELD(var_r3, f32 *, 0xC);
-            tmp = base + 0x1FC;
+            tmp = h5;
             var_r2_3 = var_ip - var_r0;
             v0 = M2C_FIELD(var_r3, f32 *, 0);
             CopyBlockTo<f32, 3>((f32 *) &M2C_FIELD(tmp, f32 *, 0), (const f32 *) &M2C_FIELD(var_r3, f32 *, 0));
             M2C_FIELD(base, f32 *, 0x208) = v3;
             if (var_r2_3 > 0) {
                 var_r1_2 = 0;
-                do {
+                for (;;) {
                     var_r2_3 -= 1;
-                    dst = arg0 + ((var_ip + var_r1_2) * 0x10) + 0x1000;
+                    u32 h12 = var_ip + var_r1_2;
+                    dst = h9 + ((h12) * 0x10) + 0x1000;
                     src = dst + 0xAC;
                     dst = dst + 0xBC;
                     s1 = M2C_FIELD(src, f32 *, 4);
                     s2 = M2C_FIELD(src, f32 *, 8);
                     s3 = M2C_FIELD(src, f32 *, 0xC);
                     var_r1_2 -= 1;
-                    s0 = M2C_FIELD(src, f32 *, 0);
+                    f32 s0 = M2C_FIELD(src, f32 *, 0);
                     M2C_FIELD(dst, f32 *, 0) = s0;
                     M2C_FIELD(dst, f32 *, 4) = s1;
                     M2C_FIELD(dst, f32 *, 8) = s2;
                     M2C_FIELD(dst, f32 *, 0xC) = s3;
-                } while (var_r2_3 != 0);
+                    if (var_r2_3 == 0) {
+                        break;
+                    }
+                }
             }
+            s32 h4 = (s8)var_r0;
             {
-                ent = arg0 + (var_r0 * 0x10) + 0x1000;
+                ent = arg0 + (h4 * 0x10) + 0x1000;
                 dst3 = ent + 0xBC;
                 M2C_FIELD(ent, s32 *, 0xC8) = M2C_FIELD(base, s32 *, 0x208);
-                CopyBlockTo<u32, 3>(&M2C_FIELD(ent, u32 *, 0xBC), &M2C_FIELD(((u8 *) (base + 0x1FC)), u32 *, 0));
+                CopyBlockTo<u32, 3>(&M2C_FIELD(ent, u32 *, 0xBC), &M2C_FIELD(((u8 *) (h5)), u32 *, 0));
             }
-            if (var_r0 >= 0) {
-                temp_r2 = M2C_FIELD(base, u8 *, 0x8C);
-                var_r1 = var_r0 + 1;
+            if (h4 >= 0) {
+                { u8 rc = M2C_FIELD(base, u8 *, 0x8C); temp_r2 = rc; }
+                var_r1 = h4 + 1;
                 var_r3_2 = (u8) var_r1;
-                if ((u32) temp_r2 > (u32) var_r3_2) {
+                s32 h7 = (u32) temp_r2;
+                if (h7 > (u32) var_r3_2) {
                     for (;;) {
-                        temp_r0 = arg0 + (var_r3_2 * 0x10);
+                        u32 h11 = var_r3_2 * 0x10;
+                        temp_r0 = arg0 + (h11);
+                        s32 h0 = 0xBC;
                         if (M2C_FIELD(temp_r0, u8 *, 0x10C9) == 0) {
-                            temp_r0_10c0 = temp_r0 + 0x10C0;
-                            word = M2C_FIELD(temp_r0_10c0, u32 *, 0x0);
+                            u8 * h13 = temp_r0 + 0x10C0;
+                            temp_r0_10c0 = h13;
+                            s32 h6 = M2C_FIELD(temp_r0_10c0, u32 *, 0x0);
+                            word = h6;
+                            u32 h14 = (u32) arg1;
                             if ((word & 0xF) != 1) {
                                 goto block_24;
                             }
-                            if (((word << 8) >> 0x10) != (u32) arg1) {
+                            s32 h2 = 0x10;
+                            if (((word << 8) >> h2) != h14) {
                                 var_r3_2 += 1;
                                 if ((u32) temp_r2 <= (u32) var_r3_2) {
                                     continue;
                                 }
                                 continue;
-                                return var_r7;
                             } else {
-                                var_r3 = arg0 + (var_r3_2 * 0x10) + 0x1000 + 0xBC;
-                                var_r7 = 1;
+                                s32 h10 = 1;
+                                var_r3 = arg0 + (var_r3_2 * 0x10) + 0x1000 + h0;
+                                var_r7 = h10;
                                 if (var_r3 != 0) {
                                     goto loop_3;
                                 }
                             }
                         } else {
-block_24:
+block_24:;
                             var_r3_2 += 1;
                             if ((u32) temp_r2 <= (u32) var_r3_2) {
-                                goto block_25;
+                                var_r7 = 1;
+                                break;
                             }
                             continue;
                         }
                         break;
                     }
                 } else {
-block_25:
                     var_r7 = 1;
                 }
             }

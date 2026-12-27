@@ -132,6 +132,7 @@ extern "C" s32 sub_main_0056E198(s32 arg3, u8 *arg0, s32 arg2, s32 arg1) {
     sp0 = var_r7;
     M2C_FIELD(&sp0, u8 **, 4) = var_r6;
     var_r0 = sp0;
+    s32 * h0 = (s32 *)(&sp8_p);
     var_r4 = 0;
     if (var_r0 != sp4) {
         do {
@@ -158,6 +159,6 @@ extern "C" s32 sub_main_0056E198(s32 arg3, u8 *arg0, s32 arg2, s32 arg1) {
     }
     sp8_p = sp4;
     spC = sp0;
-    Call1((s32 *)(&sp8_p), &spC, arg0_in, &sp10);
+    Call1(h0, &spC, arg0_in, &sp10);
     return var_r4;
 }

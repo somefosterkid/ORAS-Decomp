@@ -12,12 +12,12 @@ extern "C" u32 sub_DllBox_000003D8(void *list, Unk_DllBoxSink *sink);
 extern "C" Unk_DllBox_0001AA10_Entry *sub_DllBox_00012938(Unk_DllBox_0001AA10_Selection *sel, s32 kind);
 extern "C" void sub_DllBox_000132B4(Unk_DllBoxDispatch *disp, Unk_DllBoxSink *sink, s32 page, u32 index);
 
-static __forceinline void Step1(Unk_DllBoxSink *sink, u32 i, Unk_DllBox_0001AA10_Owner *const &self_in, Unk_DllBox_0001AA10_Entry *entries_in) {
+static __forceinline void Step1(Unk_DllBoxSink *sink, const u32 &i, Unk_DllBox_0001AA10_Owner *const &self_in, Unk_DllBox_0001AA10_Entry *entries_in) {
     if (sub_DllBox_00000180(sink) == 0) {
             sub_DllBox_000001B8(self_in->m_04, 2, entries_in[i].m_0, 1);
         }
 }
-static __forceinline void Step2(Unk_DllBox_0001AA10_Owner *self, Unk_DllBox_0001AA10_Entry *target, s32 columns, u16 y, u16 x, u32 slot, u32 width, u32 height_in) {
+static __forceinline void Step2(Unk_DllBox_0001AA10_Owner *self, Unk_DllBox_0001AA10_Entry *target, const s32 &columns, u16 y, u16 x, u32 slot, u32 width, u32 height_in) {
     for (y = 0; y < height_in; y++) {
         for (x = 0; x < width; x++) {
             u64 start = sub_DllBox_00000340(slot, columns);

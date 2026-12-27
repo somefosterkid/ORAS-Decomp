@@ -78,12 +78,13 @@ extern "C" void sub_main_005487B4(const nw_Curve<nw_CurveKey32B>* p, f32 t, s32 
         }
         s32 n = (s32)sub_main_004F42B0(p->m_invDuration * t);
         seg->m_repeat = n;
+        const nw_Curve<nw_CurveKey32B>* h0 = p;
         if (repeat == 2 && (n & 1)) {
             mirrored = true;
             base = (p->m_endFrame - p->m_startFrame) * (f32)(n + 1);
             t = base - t;
         } else {
-            base = (p->m_endFrame - p->m_startFrame) * (f32)n;
+            base = (h0->m_endFrame - h0->m_startFrame) * (f32)n;
             t -= base;
         }
         frame = (u32)(t / p->m_frameScale);

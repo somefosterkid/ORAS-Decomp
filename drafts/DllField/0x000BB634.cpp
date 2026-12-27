@@ -84,7 +84,7 @@ template <class T, class U> static inline T M2C_bitcast(U x) { return sizeof(T) 
 
 
 extern "C" s32 _Z17f_DllField_000708C4PvS_(...);
-extern "C" s32 sub_DllField_000005C8(s32);
+extern "C" bool sub_DllField_000005C8(s32);
 extern "C" s32 sub_DllField_00000810(int);
 extern "C" u8 **sub_DllField_00003A98(s32, u8 *);
 extern "C" s32 sub_DllField_00003C70(s32);
@@ -104,7 +104,7 @@ extern "C" s32 sub_DllField_00070880(u8 *);
 
 
 extern "C" s32 sub_DllField_000BB634(u8 *arg0) {
-    s32 temp_r0;
+    u8 temp_r0;
     s32 temp_r5_3;
     s32 temp_r6;
     s32 temp_r7;
@@ -131,18 +131,21 @@ extern "C" s32 sub_DllField_000BB634(u8 *arg0) {
                 M2C_FIELD(temp_r5_4, s32 *, 0xC) = 0;
                 M2C_FIELD(temp_r5_4, s32 *, 0x10) = 0;
                 M2C_FIELD(temp_r5_4, s32 *, 0x14) = 0;
-                M2C_FIELD(temp_r5_4, s32 *, 0x18) = 0;
-                M2C_FIELD(temp_r5_4, s32 *, 0) = (s32) M2C_FIELD(arg0, s32 *, 0x2C);
-                M2C_FIELD(temp_r5_4, s32 *, 4) = (s32) M2C_FIELD(arg0, s32 *, 0x58);
-                M2C_FIELD(temp_r5_4, s32 *, 8) = (s32) M2C_FIELD(arg0, s32 *, 0x5C);
-                if (sub_DllField_000053D0(temp_r0) != 0) {
+                u8 * h5 = temp_r5_4;
+                M2C_FIELD(h5, s32 *, 0x18) = 0;
+                M2C_FIELD(h5, s32 *, 0) = (s32) M2C_FIELD(arg0, s32 *, 0x2C);
+                M2C_FIELD(h5, s32 *, 4) = (s32) M2C_FIELD(arg0, s32 *, 0x58);
+                M2C_FIELD(h5, s32 *, 8) = (s32) M2C_FIELD(arg0, s32 *, 0x5C);
+                s8 h3 = temp_r0;
+                s16 h0 = (u16)h3;
+                if (sub_DllField_000053D0(h0) != 0) {
                     var_r0_2 = 0x14A;
                 } else {
                     var_r0_2 = 0x14B;
                 }
-                M2C_FIELD(temp_r5_4, s32 *, 0xC) = var_r0_2;
+                M2C_FIELD(h5, s32 *, 0xC) = var_r0_2;
                 _Z17f_DllField_000708C4PvS_(arg0, arg0 + 0x20);
-                temp_r0_2 = sub_DllField_00003A98(M2C_FIELD(arg0, s32 *, 0x1C), temp_r5_4);
+                temp_r0_2 = sub_DllField_00003A98(M2C_FIELD(arg0, s32 *, 0x1C), h5);
                 {
                     u8 ***at_11 = &M2C_FIELD(arg0, u8 ***, 0x20);
                     *at_11 = temp_r0_2;

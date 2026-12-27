@@ -35,10 +35,11 @@ extern "C" void sub_DllSangoZukan_00009D74(Unk_DllSangoZukan_PaneGrid *self) {
             s32 n = 1;
             for (s32 row = 0; row < 24; row++) {
                 if (row == 0) {
-                    s32 off = 0;
+                    u16 off = 0;
                     for (s32 col = 0; col < 31; col++) {
-                        s32 x = sLeft + off;
-                        PlaceTile(self_self, n, row, x, 115 - row * 10);
+                        s32 x = (s8)sLeft + off;
+                        s32 h0 = x;
+                        PlaceTile(self_self, n, row, h0, 115 - row * 10);
                         s32 width = data_DllSangoZukan_0002FC20[col];
                         off += width;
                         n++;
@@ -56,8 +57,9 @@ extern "C" void sub_DllSangoZukan_00009D74(Unk_DllSangoZukan_PaneGrid *self) {
         }
     case 1:
         {
+            f32 h1 = 0.1f;
             f32 scale = 1.0f;
-            scale -= ++self->m_frame * 0.1f;
+            scale -= ++self->m_frame * h1;
             if (scale < 0.5f) {
                 scale = 0.5f;
             }

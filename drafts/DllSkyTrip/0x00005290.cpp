@@ -58,9 +58,12 @@ extern "C" void sub_DllSkyTrip_00005290(Unk_DllSkyTrip_flow_00005430_A0 *self)
     if (self->m_84 == 12) {
         return;
     }
-    Unk_DllSkyTrip_Vec2 half = Scale(data_DllSkyTrip_00011460, 0.5f);
-    Unk_DllSkyTrip_Vec2 center = ((Unk_DllSkyTrip_Vec2) Add(data_DllSkyTrip_00011450, half));
-    sub_DllSkyTrip_00006F0C(&heading, self);
+    f32 h1 = 0.5f;
+    Unk_DllSkyTrip_Vec2 half = Scale(data_DllSkyTrip_00011460, h1);
+    Unk_DllSkyTrip_Vec2 h5 = half;
+    Unk_DllSkyTrip_Vec2 center = ((Unk_DllSkyTrip_Vec2) Add(data_DllSkyTrip_00011450, h5));
+    Unk_DllSkyTrip_flow_00005430_A0 * h2 = self;
+    sub_DllSkyTrip_00006F0C(&heading, h2);
     Unk_DllSkyTrip_Vec2 toCenter(center.x - self->m_c.x, center.y - self->m_c.z);
     Normalize(toCenter);
     if (Dot(heading, toCenter) < 0.0f) {
@@ -72,10 +75,15 @@ extern "C" void sub_DllSkyTrip_00005290(Unk_DllSkyTrip_flow_00005430_A0 *self)
             return;
         }
     }
+    Unk_DllSkyTrip_flow_00005430_A0 * h4 = self;
+    Unk_sub_main_004C812C_Arg0_Arr * h0 = h4->m_160;
     Vec2f *out = &stick;
-    void *pad = sub_DllSkyTrip_00000380(self->m_160, 0);
-    stick.x = 0.0f;
-    stick.y = 0.0f;
-    sub_DllSkyTrip_00000388(pad, out);
-    Step1(self, stick);
+    void *pad = sub_DllSkyTrip_00000380(h0, 0);
+    f32 h1_0 = 0.0f;
+    stick.x = h1_0;
+    f32 h1_1 = 0.0f;
+    stick.y = h1_1;
+    void * h3 = pad;
+    sub_DllSkyTrip_00000388(h3, out);
+    Step1(h4, stick);
 }

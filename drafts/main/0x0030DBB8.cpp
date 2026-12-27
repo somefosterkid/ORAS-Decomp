@@ -105,7 +105,7 @@ static __forceinline bool Ask2(s32 var_r5) {
     return false;
 }
 
-extern "C" s32 sub_main_0030DBB8(u8 **arg0, s32 arg1, s32 arg2) {
+extern "C" void sub_main_0030DBB8(u8 **arg0, s32 arg1, s32 arg2) {
     Unk_main_0030DBB8_Res *arg0_t;
     u8 *sp0;
     s32 temp_r0_3;
@@ -114,6 +114,7 @@ extern "C" s32 sub_main_0030DBB8(u8 **arg0, s32 arg1, s32 arg2) {
     s32 temp_r1_3;
     s32 temp_r2_3;
     s32 var_r1;
+    u8 *temp_r0_6;
     s32 var_r5;
     u32 temp_r2_2;
     u32 temp_r3;
@@ -122,7 +123,6 @@ extern "C" s32 sub_main_0030DBB8(u8 **arg0, s32 arg1, s32 arg2) {
     u8 *temp_r0_2;
     u8 *temp_r0_4;
     u8 *temp_r0_5;
-    u8 *temp_r0_6;
     u8 *temp_r1_4;
     u8 *temp_r2;
     u8 *var_r2;
@@ -133,7 +133,7 @@ extern "C" s32 sub_main_0030DBB8(u8 **arg0, s32 arg1, s32 arg2) {
     kHeld100 = 0x100;
     temp_r2 = *arg0;
     var_r5 = 0;
-    if (!nw::ut::CheckFlag<u32>(arg0_t->m_Data->m_Flags, 0x100)) {
+    if (!nw::ut::CheckFlag<u32>((s32)arg0_t->m_Data->m_Flags, 0x100)) {
         s32 arg3_1 = arg2;
         var_r5 = sub_main_0030D47C(arg0, arg3_1, temp_r2, arg2);
     }
@@ -143,8 +143,9 @@ extern "C" s32 sub_main_0030DBB8(u8 **arg0, s32 arg1, s32 arg2) {
     }
     temp_r0 = *arg0;
     temp_r0 += 0x284;
-    temp_r1 = M2C_FIELD(temp_r0, s32 *, 0);
-    var_r2 = temp_r1 != 0 ? temp_r1 + temp_r0 : var_r8;
+    u8 * h0 = temp_r0;
+    temp_r1 = M2C_FIELD(h0, s32 *, 0);
+    var_r2 = temp_r1 != 0 ? temp_r1 + h0 : var_r8;
     var_r5 |= sub_main_0030D328(arg0, arg1, var_r2, arg2);
 block_7:
     if (!(nw::ut::CheckFlag<u32>(M2C_FIELD(*arg0, s32 *, 0x18), 0x200U))) {
@@ -258,7 +259,7 @@ block_48:
         temp_r1_4 = *arg0;
         M2C_FIELD(temp_r1_4, s32 *, 0x18) = (s32) (sub_main_004B2AA4(temp_r1_4) | 0x40);
     }
-    return var_r5;
+    return;
 block_51:
     var_r1 = temp_r1_3 | 0x80000000;
     goto block_48;

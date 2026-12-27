@@ -114,31 +114,37 @@ extern "C" void sub_main_003B4DF0(u32 arg2, u32 arg1, u8 * arg0) {
     u32 arg1_c32;
     s32 var_r5 = arg2;
     arg1_c32 = arg1;
-    u32 temp_r6 = sub_main_004D2A2C(var_r5, arg1_c32);
-    u32 temp_r6_c = temp_r6;
+    u32 h2 = arg1_c32;
+    u32 temp_r6 = sub_main_004D2A2C(var_r5, h2);
+    u32 h1 = temp_r6;
+    u32 h5 = h1;
     if (var_r5 >= 0xFCU) {
         var_r5 = 0xFC;
     }
-    if (temp_r6_c < var_r5) {
-        u8 * arg0_in = arg0;
+    if (h5 < var_r5) {
+        u8 * h4 = arg0;
+        u8 * arg0_in = h4;
         u32 temp_sb = sub_main_004D2A2C(arg0_in, 0);
         s32 temp_sb_2 = temp_sb + sub_main_004D2A2C(arg0_in, 1);
-        s32 temp_sb_3 = temp_sb_2 + sub_main_004D2A2C(arg0_in, 2);
+        s32 h3 = temp_sb_2;
+        s32 temp_sb_3 = h3 + sub_main_004D2A2C(arg0_in, 2);
         s32 temp_sb_4 = temp_sb_3 + sub_main_004D2A2C(arg0_in, 3);
         s32 temp_sb_5 = temp_sb_4 + sub_main_004D2A2C(arg0_in, 4);
-        u32 temp_r0 = sub_main_004D2A2C(arg0_in, 5) + temp_sb_5 + (var_r5 - temp_r6_c);
+        u32 temp_r0 = sub_main_004D2A2C(arg0_in, 5) + temp_sb_5 + (var_r5 - h5);
         if (temp_r0 > 0x1FE) {
             int k1 = 0x1FE;
             var_r5 -= temp_r0 - k1;
         }
     }
-    switch (arg1_c32) {
+    arg1 = arg1_c32;
+    switch (arg1) {
     case 0:
         sub_main_003B2BBC(M2C_FIELD(arg0_s, s32 *, 0xC), (u8) var_r5);
         sub_main_0013A4B4(arg0_s, 1);
         return;
     case 1:
-        sub_main_003B2CFC(M2C_FIELD(arg0_s, s32 *, 0xC), (u8) var_r5);
+        u8 * h0 = arg0_s;
+        sub_main_003B2CFC(M2C_FIELD(h0, s32 *, 0xC), (u8) var_r5);
         sub_main_0014F658(arg0_s);
         return;
     case 2:

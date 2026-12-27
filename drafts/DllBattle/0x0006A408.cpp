@@ -142,7 +142,7 @@ static __forceinline bool IsEnough(s32 need, s32 have) {
     return need <= have;
 }
 
-extern "C" s32 sub_DllBattle_0006A408(Unk_DllBattle_HitHost * host, s32 quiet, Unk_DllBattle_PokeParam * mon, Unk_DllBattle_HitRec * hit) {
+extern "C" s32 sub_DllBattle_0006A408(Unk_DllBattle_HitHost * host, Unk_DllBattle_HitRec * hit, s32 quiet, Unk_DllBattle_PokeParam * mon) {
     u8 id = MonId(mon);
     Unk_DllBattle_HitHost * host_in = host;
     if (IsMarked(host_in->m_ca4, id)) {

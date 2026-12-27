@@ -31,7 +31,7 @@ static __forceinline Vec3 GetPos(FieldMoveQuery *query) {
     return pos;
 }
 
-static __forceinline void SetPos(Unk_DllField_vtable_001078F8_Poly *model, Vec3 pos) {
+static __forceinline void SetPos(Unk_DllField_vtable_001078F8_Poly *const &model, Vec3 pos) {
     sub_DllField_00001C10(model, &pos);
 }
 
@@ -42,8 +42,9 @@ static __forceinline void SetupWindows(Unk_DllField_vtable_001078F8 *self) {
 
 static __forceinline void Part1(u32 val_1, Unk_DllField_vtable_001078F8 *self_1) { switch ( sub_DllField_00001C38 ( val_1 ) ) { case 3 : case 10 : GetObj ( self_1 ) -> vf7 ( 0 ) ; break ; default : GetObj ( self_1 ) -> vf7 ( 1 ) ; break ; } }
 extern "C" s32 sub_DllField_00031470(Unk_DllField_vtable_001078F8 *self, Unk_DllField_31470_Arg *arg) {
+    Unk_DllField_31470_Owner * h0 = static_cast<Unk_DllField_31470_Owner *>(self->m_2c);
     Unk_DllField_31470_Work *work = arg->m_48;
-    Unk_DllField_A5858_Obj *obj = static_cast<Unk_DllField_A5858_Obj *>(static_cast<Unk_DllField_31470_Owner *>(self->m_2c)->m_c);
+    Unk_DllField_A5858_Obj *obj = static_cast<Unk_DllField_A5858_Obj *>(h0->m_c);
     FieldMoveMapData *map = work->m_10c;
     switch (self->m_1c) {
     case 0:

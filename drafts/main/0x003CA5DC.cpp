@@ -90,6 +90,7 @@ extern "C" s32 sub_main_003CA104(Vec3 *, Vec3 *, u8 *, s32, f32);
 
 
 extern "C" void sub_main_003CA5DC(u8 *arg0, u8 *arg1, u8 *arg2, u8 *arg3, f32 arg_s0, u8 *arg4, u8 *arg5) {
+    u8 * h2 = arg0;
     u8 * arg1_l = arg1;
     u8 * arg3_l = arg3;
     u8 *arg5_c = arg5;
@@ -109,7 +110,7 @@ extern "C" void sub_main_003CA5DC(u8 *arg0, u8 *arg1, u8 *arg2, u8 *arg3, f32 ar
     temp_s16 = M2C_FIELD(arg1_l, f32 *, 0x28);
     temp_s17 = M2C_FIELD((arg1_l + 0x28), f32 *, 4);
     temp_s18 = M2C_FIELD((arg1_l + 0x28), f32 *, 8);
-    temp_s2 = M2C_FIELD(arg0, f32 *, 0x10) - temp_s16;
+    temp_s2 = M2C_FIELD(h2, f32 *, 0x10) - temp_s16;
     temp_s1 = M2C_FIELD(arg0, f32 *, 0x14) - temp_s17;
     temp_s0 = M2C_FIELD(arg0, f32 *, 0x18) - temp_s18;
     M2C_FIELD(arg3_l, f32 *, 0) = temp_s2;
@@ -118,11 +119,15 @@ extern "C" void sub_main_003CA5DC(u8 *arg0, u8 *arg1, u8 *arg2, u8 *arg3, f32 ar
     u8 *arg2_c = arg2;
     M2C_FIELD(arg2_c, f32 *, 0) = temp_s2;
     M2C_FIELD(arg2_c, f32 *, 4) = temp_s1;
-    M2C_FIELD((arg2_c + 4), f32 *, 4) = temp_s0;
+    u8 * h1 = arg2_c;
+    M2C_FIELD((h1 + 4), f32 *, 4) = temp_s0;
     sub_main_001484D4((f32 *)arg3_l, (const f32 *)arg3_l);
     temp_r6 = arg0 + 0x1C;
     temp_r7 = arg1_l + 0x34;
-    { f32 *at_6 = &M2C_FIELD(arg2_c, f32 *, 0); *at_6 = (f32) (M2C_FIELD(arg2_c, f32 *, 0) * arg_s0); }
+    {
+        f32 *at_6 = &M2C_FIELD(arg2_c, f32 *, 0);
+        *at_6 = (f32) (M2C_FIELD(arg2_c, f32 *, 0) * arg_s0);
+    }
     {
         f32 *rt_6 = &M2C_FIELD(arg2_c, f32 *, 4);
         rt_6[0] = (f32) (M2C_FIELD(arg2_c, f32 *, 4) * arg_s0);
@@ -149,5 +154,6 @@ extern "C" void sub_main_003CA5DC(u8 *arg0, u8 *arg1, u8 *arg2, u8 *arg3, f32 ar
     sub_main_003CA104(&sp0, &spC, arg4, 0, arg_s0);
     sub_main_002DC010((Vec3 *)arg5_c, (const Vec3 *)arg3_l, (const Vec3 *)arg4);
     sub_main_001484D4((f32 *)arg5_c, (const f32 *)arg5_c);
-    sub_main_002DC010((Vec3 *)arg4, (const Vec3 *)arg5_c, (const Vec3 *)arg3_l);
+    u8 * h0 = arg5_c;
+    sub_main_002DC010((Vec3 *)arg4, (const Vec3 *)h0, (const Vec3 *)arg3_l);
 }

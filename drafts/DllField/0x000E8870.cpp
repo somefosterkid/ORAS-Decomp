@@ -37,17 +37,19 @@ static inline s32 FieldSlide_Stopped(const FieldSlide *self) {
 }
 
 extern "C" s32 sub_DllField_000E8870(s32 arg0, FieldSlide * self, FieldSlideHit * out, const FieldSlideHit * in) {
+    FieldSlideHit * h1 = out;
     s32 kind;
     s32 ret = 0;
     switch (self->m_14) {
     case 0:
         {
             s32 own = sub_DllField_00000C30(self->m_c);
-            s32 type = sub_DllField_00075C1C(in, self->m_c);
+            const FieldSlideHit * h0 = in;
+            s32 type = sub_DllField_00075C1C(h0, self->m_c);
             if (type == 9) {
                 return FieldSlide_Stopped(self);
             }
-            if (type != own && in->m_19 == 0) {
+            if (own != type && in->m_19 == 0) {
                 return 0xE;
             }
             return sub_DllField_00064450(self, in, out);
@@ -74,12 +76,12 @@ extern "C" s32 sub_DllField_000E8870(s32 arg0, FieldSlide * self, FieldSlideHit 
             if (sub_DllField_00000DF0(self->m_c) == 0) {
                 return ret;
             }
-            kind = sub_DllField_00064284(self, in, out, 0);
+            kind = sub_DllField_00064284(self, in, h1, 0);
             FieldSlide_Install();
             break;
         }
     default:
-        return ret;
+        return (s8)ret;
     }
-    return sub_DllField_0007468C(self, in, out, kind, 1);
+    return sub_DllField_0007468C(self, in, out, kind, 0);
 }

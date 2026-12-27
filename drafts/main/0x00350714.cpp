@@ -96,21 +96,22 @@ static __forceinline void Step1(u8 *arg1_0, f32 s1_in, f32 s0_in) {
 extern "C" void sub_main_00350714(u8 *arg0) {
     Unk_Rec12__ZN2nw3lyt4Pane12SetTranslateEPK4Vec3 rec;
     if (M2C_FIELD(arg0, u8 **, 0x1A0) != 0) {
+        f32 s1;
         u8 *obj = M2C_FIELD(M2C_FIELD(arg0, u8 **, 0), u8 *(**)(u8 *), 0x1C)(arg0);
         u8 * obj_in = obj;
-        u8 *host = M2C_FIELD(arg0, u8 **, 0x1A0);
+        obj = M2C_FIELD(arg0, u8 **, 0x1A0);
         CopyBlockTo<s32, 3>(&rec.m_0, &M2C_FIELD(obj_in, s32 *, 0x28));
-        if (M2C_FIELD(host, u8 **, 0x10) != 0) {
-            Unk_PaneSize *pane = sub_main_004C8C30(M2C_FIELD(host, u8 **, 0x10), 0);
+        if (M2C_FIELD(obj, u8 **, 0x10) != 0) {
+            Unk_PaneSize *pane = sub_main_004C8C30(M2C_FIELD(obj, u8 **, 0x10), 0);
             _ZN2nw3lyt4Pane12SetTranslateEPK4Vec3(pane, &rec);
         }
         f32 fpair[2];
         CopyBlockTo<f32, 2>(fpair, &M2C_FIELD(obj_in, f32 *, 0x48));
         f32 s0 = fpair[0];
-        f32 s1 = fpair[1];
+        s1 = fpair[1];
         if (M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x1A0), u8 **, 0x10) == 0) {
         } else {
-            u8 * v_10 = M2C_FIELD(host, u8 **, 0x10);
+            u8 * v_10 = M2C_FIELD(obj, u8 **, 0x10);
             u8 * arg1_0 = v_10;
             if (s0 < 40.0f) {
                 s0 = 40.0f;

@@ -87,23 +87,29 @@ static inline u32 M2C_rev16(u32 x) { return ((x >> 8) & 0x00FF00FFU) | ((x << 8)
 extern "C" s32 sub_main_0045CE18(s32, s32, s32, s32);
 
 extern "C" void sub_main_00407EF0(u8 *arg0, s8 arg1, s32 arg2) {
+    s8 h1 = arg1;
     u32 temp_ip;
     u32 temp_r4;
     u32 var_r1;
     u8 *temp_ip_2;
-    { s32 arg3_2 = 0x150; temp_r4 = M2C_FIELD(arg0, u32 *, arg3_2); }
+    {
+        s32 arg3_2 = 0x150;
+        temp_r4 = M2C_FIELD(arg0, u32 *, arg3_2);
+    }
     int kHeld0 = 0;
     if (temp_r4 == kHeld0) {
         goto block_10;
     }
-    temp_ip = temp_r4 & 1;
+    u32 h0 = temp_r4;
+    temp_ip = h0 & 1;
     u32 temp_ip_l = temp_ip;
     var_r1 = 0;
     if (temp_ip_l <= kHeld0) {
         goto block_4;
     }
 loop_2:
-    if (M2C_FIELD((arg0 + var_r1), u8 *, 0x140) == arg1) {
+    u8 h4 = M2C_FIELD((arg0 + var_r1), u8 *, 0x140);
+    if (h4 == arg1) {
         goto block_8;
     }
     var_r1 += 1;
@@ -111,8 +117,10 @@ loop_2:
         goto loop_2;
     }
 block_4:
-    var_r1 = temp_ip_l;
-    if (temp_ip_l >= temp_r4) {
+    u32 h5 = temp_ip_l;
+    u32 h3 = h5;
+    var_r1 = h3;
+    if (h5 >= temp_r4) {
         goto block_9;
     }
 loop_5:
@@ -120,7 +128,8 @@ loop_5:
     if (M2C_FIELD(temp_ip_2, u8 *, 0x140) == arg1) {
         goto block_8;
     }
-    if (M2C_FIELD(temp_ip_2, u8 *, 0x141) != arg1) {
+    u8 * h2 = temp_ip_2;
+    if (M2C_FIELD(h2, u8 *, 0x141) != h1) {
         goto block_11;
     }
     var_r1 += 1;

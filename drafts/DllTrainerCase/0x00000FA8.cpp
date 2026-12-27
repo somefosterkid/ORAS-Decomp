@@ -114,7 +114,7 @@ extern s32 data_DllTrainerCase_0000426C;
 extern s32 data_DllTrainerCase_00006984;
 extern s32 data_DllTrainerCase_00006988;
 
-static inline void TwinHeld(u8 * arg0, s32 var_r4, int kHeld)
+static inline void TwinHeld(u8 * arg0, s32 var_r4, const int &kHeld)
 {
     do {
         if (M2C_FIELD(arg0, u8 *, 0xAC) == var_r4) {

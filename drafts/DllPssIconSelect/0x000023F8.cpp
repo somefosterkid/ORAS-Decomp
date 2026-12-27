@@ -17,23 +17,32 @@ extern "C" void sub_DllPssIconSelect_000023F8(u8 *param_1,int param_2)
     sVar3 = (short)(*(int *)(param_1 + 0xcd8) * -0x32 + 0x140);
     *(short *)(param_1 + 0x22) = sVar3;
     if (0 < sVar3) {
-        { undefined2 *at_1 = (undefined2 *)(param_1 + 0x22); *at_1 = 0; }
+        {
+            undefined2 *at_1 = (undefined2 *)(param_1 + 0x22);
+            *at_1 = 0;
+        }
     }
     if ((sVar3 = *(short *)(param_1 + 0x22)) > *(short *)(param_1 + 0x20)) {
+        s32 h0 = (s32)sVar3;
         sVar5 = *(short *)(param_1 + 0x20) + 8;
         *(short *)(param_1 + 0x20) = sVar5;
-        if ((s32)sVar3 <= (s32)sVar5) {
+        if (h0 <= (s32)sVar5) {
             sVar5 = sVar3;
         }
         *(short *)(param_1 + 0x20) = sVar5;
     } else {
-        { short *at_3 = (short *)(param_1 + 0x20); *at_3 = sVar3; }
+        {
+            short *at_3 = (short *)(param_1 + 0x20);
+            *at_3 = sVar3;
+        }
     }
     if (*(char *)(param_1 + 0x24) != '\0') {
-        if (sVar3 == *(short *)(param_1 + 0x1c)) {
+        short h2 = *(short *)(param_1 + 0x1c);
+        if (sVar3 == h2) {
             *(undefined2 *)(param_1 + 0x1e) = 0;
         }
-        *(short *)(param_1 + 0x1c) = *(short *)(param_1 + 0x1c) + *(short *)(param_1 + 0x1e);
+        u8 * h1 = param_1 + 0x1e;
+        *(short *)(param_1 + 0x1c) = h2 + *(short *)(h1);
         sVar3 = (short)(((int)*(short *)(param_1 + 0x1e) * 0xe) / 15);
         *(short *)(param_1 + 0x1e) = sVar3;
         if (sVar3 == 0) {
@@ -51,6 +60,9 @@ extern "C" void sub_DllPssIconSelect_000023F8(u8 *param_1,int param_2)
     } else {
         sVar3 = 0;
     }
-    { short *at_9 = (short *)(param_1 + 0x1c); *at_9 = sVar3; }
+    {
+        short *at_9 = (short *)(param_1 + 0x1c);
+        *at_9 = sVar3;
+    }
     return;
 }

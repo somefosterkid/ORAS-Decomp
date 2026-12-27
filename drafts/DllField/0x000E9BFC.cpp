@@ -99,10 +99,11 @@ extern "C" void sub_DllField_000E9BFC(s32 arg0) {
 
     temp_r4 = (u8 *) (arg0 - 0x38);
     M2C_FIELD(temp_r4, u8 **, 0x38) = (u8 *) ((s32 *)((u8 *)(&(*p_data_DllField_0010ABF432)) + 0x20));
-    M2C_FIELD(temp_r4, s32 **, 0) = &(*p_data_DllField_0010ABF432);
+    s32 * *count = &M2C_FIELD(temp_r4, s32 **, 0);
+    (*count) = &(*p_data_DllField_0010ABF432);
     M2C_FIELD(temp_r4, u8 **, 0x50) = (u8 *) ((s32 *)((u8 *)(&(*p_data_DllField_0010ABF432)) + 0x30));
     sub_DllField_000053F8(M2C_FIELD(temp_r4, s32 *, 0x5C), temp_r4 + 0x50);
-    M2C_FIELD(temp_r4, s32 **, 0) = &data_DllField_0010AA50;
+    (*count) = &data_DllField_0010AA50;
     if (M2C_FIELD(temp_r4, s32 *, 0x20) != 0) {
         u8 * temp_r4_t45 = temp_r4;
         _Z17f_DllField_000708C4PvS_(temp_r4_t45, temp_r4_t45 + 0x20);

@@ -64,11 +64,7 @@ static __forceinline u8 Collect(Unk_DllBattle_000793D4_Obj *const &obj, u8 *out,
     return count;
 }
 
-extern "C" u8 sub_DllBattle_000793D4(Unk_DllBattle_000793D4_Obj *obj, u8 *out) {
-    u8 start = obj->m_bc;
-    if (obj->m_0->m_10->m_1 == 3) {
-        start = 3;
-    }
+static inline u8 Part_sub_DllBattle_000793D4(Unk_DllBattle_000793D4_Obj *obj, u8 *const &out, u8 start) {
     u8 count = 0;
     {
         const s32 &k = 1;
@@ -78,4 +74,11 @@ extern "C" u8 sub_DllBattle_000793D4(Unk_DllBattle_000793D4_Obj *obj, u8 *out) {
         count = Collect(arg1_0, arg1_1, count, start, 0);
     }
     return count;
+}
+extern "C" u8 sub_DllBattle_000793D4(Unk_DllBattle_000793D4_Obj *obj, u8 *out) {
+    u8 start = obj->m_bc;
+    if (obj->m_0->m_10->m_1 == 3) {
+        start = 3;
+    }
+    return Part_sub_DllBattle_000793D4(obj, out, start);
 }

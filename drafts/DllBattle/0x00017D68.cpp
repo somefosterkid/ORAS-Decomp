@@ -101,10 +101,10 @@ extern "C" s32 sub_DllPuzzle_00000190(...);
 extern "C" s32 sub_DllBattle_00017D68(u8 *arg0) {
     u8 *temp_r2;
     s32 var_r4;
+    s32 var_r1;
     u8 *var_r0_2;
     u32 var_r0;
     s32 var_r2;
-    s32 var_r1;
     s32 var_ip;
     s32 temp_z;
     var_r4 = 0;
@@ -118,8 +118,8 @@ block_3:
     goto block_17;
 loop_4:
     temp_r2 = arg0 + var_r0;
-    if (M2C_FIELD(temp_r2, u8 *, 0x7EC) != var_r4) {
-        if (M2C_FIELD(temp_r2, u8 *, 0x7ED) == var_r4) {
+    if (M2C_FIELD(temp_r2, u8 *, 0x7EC) != (u8)var_r4) {
+        if (M2C_FIELD(temp_r2, u8 *, 0x7ED) == (u8)var_r4) {
             goto block_7;
         }
     } else {
@@ -132,12 +132,16 @@ block_7:
     }
     goto block_17;
 block_10:
-    var_r2 = 0;
     var_r0_2 = arg0 + 0x700 + 0xEB;
+    var_r2 = 0;
     var_r1 = 0;
     var_ip = 5;
 loop_11:
-    temp_z = M2C_FIELD(var_r0_2, u8 *, 1) == (u8)var_r4;
+    u8 h0 = M2C_FIELD(var_r0_2, u8 *, 1);
+    u8 h1 = h0;
+    h0 = h1;
+    u8 h2 = h0;
+    temp_z = h2 == (u8)var_r4;
     if (temp_z) {
         var_r2 += 1;
     }

@@ -22,7 +22,7 @@ static __forceinline bool IsOutside(const Unk_Path003CF52C *path, s32 x, s32 y) 
     return x < 0 || y < 0 || x >= path->m_0C.w || y >= path->m_0C.h;
 }
 
-static __forceinline bool IsGoal(const Unk_Path003CF52C *path, s32 x, s32 y) {
+static __forceinline bool IsGoal(const Unk_Path003CF52C *path, s32 x, const s32 &y) {
     return x == path->m_1C.x && y == path->m_1C.y;
 }
 
@@ -38,7 +38,7 @@ static __forceinline Unk_PathNode003CF52C *Push(Unk_Path003CF52C *path, const Gr
     return 0;
 }
 
-static __forceinline Unk_PathNode003CF52C *Open(Unk_Path003CF52C *path, GridPoint pos, u32 cost, const u8 &dir, Unk_PathNode003CF52C *parent) {
+static __forceinline Unk_PathNode003CF52C *Open(Unk_Path003CF52C * const &path, GridPoint pos, u32 cost, const u8 &dir, Unk_PathNode003CF52C *parent) {
     return Push(path, pos, cost, dir, parent);
 }
 
@@ -50,7 +50,7 @@ static __forceinline bool Ask1(GridPoint next) {
 }
 
 extern "C" bool sub_main_003CF0A8(Unk_Path003CF52C *path) {
-    s8 h0;
+    s16 h0;
     GridPoint pos(path->m_30->m_04.x, path->m_30->m_04.y);
     GridPoint next = pos;
     switch (path->m_38) {

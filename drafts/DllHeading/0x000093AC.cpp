@@ -8,16 +8,15 @@ extern "C" s32 sub_DllHeading_000005C8(s32 a0, s32 a1);
 extern "C" void sub_DllHeading_00000678(s32 a0, s32 a1, s32 a2);
 extern "C" void sub_DllHeading_00003E7C(Unk_DllHeading_struct_000093AC *self);
 extern s32 data_DllHeading_00013EE8[][198];
-static __forceinline bool InRank(const s32 *const &row, u8 i, s32 value) {
+static __forceinline bool InRank(const s32 *row, u8 i, s32 value) {
     if (i == 6) {
         return row[6] <= value;
     }
     return row[i] <= value && value < row[i + 1];
 }
-extern "C" void sub_DllHeading_000093AC(Unk_DllHeading_struct_000093AC *self) {
+static inline void Part_sub_DllHeading_000093AC(Unk_DllHeading_struct_000093AC *self) {
     Unk_DllHeading_struct_000093AC_Data *data;
     s32 kind;
-    s32 value;
     u8 i;
     sub_DllHeading_00000288(&self->m_4, self->m_10, 0x15);
     data = self->m_c;
@@ -36,7 +35,7 @@ extern "C" void sub_DllHeading_000093AC(Unk_DllHeading_struct_000093AC *self) {
             self->m_24 = 0;
             kind = self->m_c->m_4c->m_0;
             if (kind == 3) {
-                value = self->m_20;
+                s32 value = self->m_20;
                 for (i = 0; i < 7; i++) {
                     if (InRank(data_DllHeading_00013EE8[kind], i, value)) {
                         self->m_28 = i;
@@ -49,5 +48,11 @@ extern "C" void sub_DllHeading_000093AC(Unk_DllHeading_struct_000093AC *self) {
             }
         }
     }
+}
+extern "C" void sub_DllHeading_000093AC(Unk_DllHeading_struct_000093AC *self) {
+    Unk_DllHeading_struct_000093AC_Data *data;
+    s32 kind;
+    u8 i;
+    Part_sub_DllHeading_000093AC(self);
     sub_DllHeading_00003E7C(self);
 }

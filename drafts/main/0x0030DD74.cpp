@@ -53,9 +53,10 @@ extern "C" void sub_main_0030DD74(Unk_main_0030DD74_Res **self)
         if (p != 0 && (p->m_flags & 0x80000001) != 0x80000001) {
             p = 0;
         }
-        Unk_main_0030DD74_Sub284 * const &jt_2 = p;
+        Unk_main_0030DD74_Sub284 * h0 = p;
+        Unk_main_0030DD74_Sub284 * const &jt_2 = h0;
         if (jt_2 != 0) {
-            p->m_1c = 0;
+            h0->m_1c = 0;
         }
     }
     {

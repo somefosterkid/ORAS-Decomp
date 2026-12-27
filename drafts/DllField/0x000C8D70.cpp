@@ -10,7 +10,7 @@ extern "C" int sub_DllField_00000310(int, int, int);
 extern "C" int sub_DllField_00000328(...);
 extern "C" undefined4 sub_DllField_000004A8(...);
 extern "C" undefined4 sub_DllField_00000B20(int, int);
-extern "C" int sub_DllField_00001028(int, int, int);
+extern "C" int sub_DllField_00001028(int, int, int, undefined4);
 extern "C" int sub_DllField_00003C00(int);
 extern "C" undefined4 sub_DllField_00003C08(int);
 extern "C" int sub_DllField_00003C18(...);
@@ -97,28 +97,32 @@ extern "C" undefined4 sub_DllField_000C8D70(u8 *param_1)
     s32 var_r0_2;
     iVar2 = *(int *)(param_1 + 300);
     switch (iVar2) {
+    default:
+        {
+            return 5;
+        }
+    case 1:
+        {
+            iVar2 = 2;
+            goto LAB_000c8ebc;
+        }
     case 0:
         {
             sub_DllField_0006E4DC(param_1,0x11,1);
-            if (*(int *)(param_1 + 0x128) == 5) {
-                uVar5 = 9;
-            } else {
+            if (*(int *)(param_1 + 0x128) != 5) {
                 uVar5 = 10;
+            } else {
+                uVar5 = 9;
             }
-            uVar3 = sub_DllField_000056E8(*(undefined4 *)(param_1 + 0xec),*(undefined4 *)(param_1 + 0x144));
+            undefined4 r_ = sub_DllField_000056E8(*(undefined4 *)(param_1 + 0xec),*(undefined4 *)(param_1 + 0x144));
+            uVar3 = r_;
             uVar1 = data_000FA088;
-            sub_DllField_00001028(*(undefined4 *)(param_1 + 0xd0),0,*(undefined4 *)(param_1 + 0x14c));
+            sub_DllField_00001028(*(undefined4 *)(param_1 + 0xd0), 0, *(undefined4 *)(param_1 + 0x14c), r_);
             uVar4 = sub_DllField_00003C08(*(undefined4 *)(param_1 + 0x14c));
             sub_DllField_000056D8(*(undefined4 *)(param_1 + 0xd0),1,uVar4);
             sub_DllField_000056D8(*(undefined4 *)(param_1 + 0xd0),2,uVar3);
             u8* a_75 = param_1;
             sub_DllField_00073D84(a_75,1,uVar1,uVar5,0x100);
-        }
-        break;
-    case 1:
-        {
-            iVar2 = 2;
-            goto LAB_000c8ebc;
         }
         break;
     case 2:
@@ -144,9 +148,12 @@ extern "C" undefined4 sub_DllField_000C8D70(u8 *param_1)
                     iVar2 = sub_DllField_00003C00(*(undefined4 *)(param_1 + 0x14c));
                     if (iVar2 == 4) {
                         sub_DllField_00003C20(*(undefined4 *)(param_1 + 0x14c), 0);
+                        sub_DllField_00003C60(*(undefined4 *)(param_1 + 0xec));
+                        sub_DllField_000056F8(*(undefined4 *)(param_1 + 0xec),*(undefined4 *)(param_1 + 0x144));
+                    } else {
+                        sub_DllField_00003C60(*(undefined4 *)(param_1 + 0xec));
+                        sub_DllField_000056F8(*(undefined4 *)(param_1 + 0xec),*(undefined4 *)(param_1 + 0x144));
                     }
-                    sub_DllField_00003C60(*(undefined4 *)(param_1 + 0xec));
-                    sub_DllField_000056F8(*(undefined4 *)(param_1 + 0xec),*(undefined4 *)(param_1 + 0x144));
                     if ((*(char *)(param_1 + 0x27c) != '\0') && (iVar2 = sub_DllField_000056C0(*(undefined4 *)(param_1 + 0xec)), iVar2 == 3)) {
                         sub_DllField_00005700(*(undefined4 *)(param_1 + 0xec));
                     }
@@ -160,7 +167,6 @@ extern "C" undefined4 sub_DllField_000C8D70(u8 *param_1)
                 {
                     return 5;
                 }
-                break;
             }
         }
         break;
@@ -170,20 +176,16 @@ extern "C" undefined4 sub_DllField_000C8D70(u8 *param_1)
             sub_DllField_0006DB98(param_1,0,0xffffffff);
             if ((*(char *)(param_1 + 0x27c) != '\0') && (iVar2 = sub_DllField_000056C0(*(undefined4 *)(param_1 + 0xec)), iVar2 == 4)) {
                 return 5;
+            } else {
+                sub_DllField_0006E4DC(param_1,0,1);
+                uVar5 = sub_DllField_0006E170(param_1,1,0xffffffff,0xffffffff,0xffffffff,1);
+                return uVar5;
             }
-            sub_DllField_0006E4DC(param_1,0,1);
-            uVar5 = sub_DllField_0006E170(param_1,1,0xffffffff,0xffffffff,0xffffffff,1);
-            return uVar5;
         }
-        break;
-    default:
-        {
-            return 5;
-        }
-        break;
     }
     iVar2 = *(int *)(param_1 + 300) + 1;
 LAB_000c8ebc:
+    ;
     *(int *)(param_1 + 300) = iVar2;
     return 5;
 }

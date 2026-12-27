@@ -102,71 +102,94 @@ extern "C" void sub_DllSangoZukan_00019598(Unk_DllSangoZukan_vtable_00030AF4 *ar
     s32 var_r1_2;
     s32 var_r4;
     u8 *temp_ip;
-
     *(f32 *)arg2 = 0.0f;
+    u8 h3 = arg0->m_4;
     var_r0 = -1;
     var_r4 = 0;
     u32* p_3c10 = &arg0->m_3c;
-    if (arg0->m_4 != 5 || (*(s32 *)&(*p_3c10)) != 1) return;
+    if (h3 != 5 || (*(s32 *)&(*p_3c10)) != 1) {
+        return;
+    }
     temp_ip = M2C_FIELD(((u8 *)arg0), u8 **, 0x10);
-    if (M2C_FIELD(temp_ip, u8 *, 0xBD2) == 0) goto block_13;
+    if (M2C_FIELD(temp_ip, u8 *, 0xBD2) == 0) {
+        goto block_13;
+    }
     temp_r5 = arg0->m_48;
     var_ip = 0;
-    if ((s32) temp_r5 <= 0) goto block_34;
+    if ((s32) temp_r5 <= 0) {
+        goto block_34;
+    }
 loop_6:
-    if (M2C_FIELD((((u8 *)arg0) + (var_ip * 4)), s16 *, 0x4A) != arg1) goto block_30;
+    if (M2C_FIELD((((u8 *)arg0) + (var_ip * 4)), s16 *, 0x4A) != arg1) {
+        goto block_30;
+    }
     var_r4 = 1;
     if (!(var_ip < 0)) {
-      var_r0 = var_ip;
-      goto block_10;
+        var_r0 = var_ip;
+        goto block_10;
     }
     return;
 block_10:
-    if (var_r0 == -1) goto block_34;
-    if (var_r4 == 0) goto block_32;
+    if (var_r0 == -1) {
+        goto block_34;
+    }
+    if (var_r4 == 0) {
+        goto block_32;
+    }
     var_r1 = M2C_FIELD((((u8 *)arg0) + (var_r0 * 4)), M2C_UNK32 *, 0x2284);
     goto block_33;
 block_13:
-    if (M2C_FIELD(temp_ip, u8 *, 0x64) == 0) goto block_23;
+    if (M2C_FIELD(temp_ip, u8 *, 0x64) == 0) {
+        goto block_23;
+    }
     var_r5 = arg0->m_48;
     var_r0 = 0;
     if (!((s32) var_r5 <= 0)) {
-      var_ip_2 = 0;
-      goto loop_17;
+        var_ip_2 = 0;
+        goto loop_17;
     }
     goto block_32;
 loop_17:
     temp_r6 = M2C_FIELD((((u8 *)arg0) + (var_ip_2 * 4)), s16 *, 0x4A);
     if (!((s32) temp_r6 > arg1)) {
-      var_r0 = var_ip_2;
+        var_r0 = var_ip_2;
     }
     if (!(temp_r6 != arg1)) {
-      var_r4 = 1;
+        var_r4 = 1;
     }
     var_r5 -= 1;
     var_ip_2 += 1;
-    if (var_r5 != 0) goto loop_17;
+    if (var_r5 != 0) {
+        goto loop_17;
+    }
     goto block_10;
 block_23:
+    u8 * h1 = (u8 *)&data_DllSangoZukan_0002F42C;
     temp_r7 = arg0->m_48;
-    temp_ip_2 = M2C_FIELD((((s32 *)((u8 *)&data_DllSangoZukan_0002F42C + ((u16) arg1 * 2)))), s16 *, 0);
+    temp_ip_2 = M2C_FIELD((((s32 *)(h1 + ((u16) arg1 * 2)))), s16 *, 0);
     var_r1_2 = 0;
     var_r0 = 0;
-    if ((s32) temp_r7 <= 0) goto block_32;
+    s32 h0 = (s32) temp_r7;
+    if ((s32) temp_r7 <= 0) {
+        goto block_32;
+    }
     do {
-    temp_r5_2 = M2C_FIELD((((s32 *)((u8 *)&data_DllSangoZukan_0002F42C + (M2C_FIELD((((u8 *)arg0) + (var_r1_2 * 4)), u16 *, 0x4A) * 2)))), s16 *, 0);
-    if (!((s32) temp_r5_2 > (s32) temp_ip_2)) {
-      var_r0 = var_r1_2;
-    }
-    if (!(temp_r5_2 != temp_ip_2)) {
-      var_r4 = 1;
-    }
-    var_r1_2 += 1;
-    } while ((s32) temp_r7 > var_r1_2);
+        temp_r5_2 = M2C_FIELD((((s32 *)(h1 + (M2C_FIELD((((u8 *)arg0) + (var_r1_2 * 4)), u16 *, 0x4A) * 2)))), s16 *, 0);
+        s16 h2 = temp_ip_2;
+        if (!((s32) h2 < (s32) temp_r5_2)) {
+            var_r0 = var_r1_2;
+        }
+        if (!(temp_r5_2 != temp_ip_2)) {
+            var_r4 = 1;
+        }
+        var_r1_2 += 1;
+    } while (h0 > var_r1_2);
     goto block_10;
 block_30:
     var_ip += 1;
-    if ((s32) temp_r5 > var_ip) goto loop_6;
+    if ((s32) temp_r5 > var_ip) {
+        goto loop_6;
+    }
     goto block_10;
 block_32:
     var_r1 = M2C_FIELD((((u8 *)arg0) + (var_r0 * 4)), M2C_UNK32 *, 0xBB4);

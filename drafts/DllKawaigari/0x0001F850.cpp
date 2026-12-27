@@ -24,7 +24,8 @@ extern "C" void sub_DllKawaigari_0001F850(Unk_KawaigariMain *self) {
                 return;
             }
         } else {
-            sub_DllKawaigari_00000448(model, (s32)((f32)open * rate), -1);
+            s32 h0 = open;
+            sub_DllKawaigari_00000448(model, (s32)((f32)h0 * rate), -1);
         }
     }
     self->m_1c8 = time;

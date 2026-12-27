@@ -3,6 +3,7 @@
 #include "DllUSSecretBase/Unk_DllUSSecretBase_vtable_00012344.h"
 #include "DllUSSecretBase/SBGoodsSize.h"
 extern "C" SBGoodsSize *sub_DllUSSecretBase_00000188(u32, SBGoodsSize *);
+//! DllUSSecretBase:0x00008FEC sub_DllUSSecretBase_00008FEC
 extern "C" Vec3 *sub_DllUSSecretBase_00008FEC(Unk_DllUSSecretBase_vtable_00012344 *self, Vec3 *out) {
     SBGoodsSize size;
     SBGoodsSize* a_72 = &size;
@@ -14,6 +15,7 @@ extern "C" Vec3 *sub_DllUSSecretBase_00008FEC(Unk_DllUSSecretBase_vtable_0001234
     f32 px = pos.x + half.x;
     f32 py = pos.y + half.y;
     f32 pz = pos.z + half.z;
+    out->z = pz;
     out->x = px;
     out->y = py;
     out->z = pz;

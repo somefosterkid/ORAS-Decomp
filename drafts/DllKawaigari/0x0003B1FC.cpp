@@ -74,15 +74,17 @@ extern "C" void sub_DllKawaigari_0003B1FC(Unk_DllKawaigari_vtable_000E1FF4 *s)
         if (s->m_360 == 0) {
             return;
         }
-        if (sub_DllKawaigari_00039174(s->m_360, 2, 1, 3, &s->m_4c4)) {
+        { KgFaceCamera * *g_360 = &s->m_360; u32 h5 = sub_DllKawaigari_00039174((*g_360), 2, 1, 3, &s->m_4c4);
+        if (h5) {
             return;
         }
         sub_DllKawaigari_0001F5C8(s->m_360);
         KgFaceHeap *heap = s->m_364;
-        s->m_368 = heap->Alloc(((KgFaceCamera *) (s->m_360))->m_20 * ((KgFaceCamera *) (s->m_360))->m_24 * 3 + 0x12, 0x10);
-    }
+        KgFaceCamera * h1 = s->m_360;
+        s->m_368 = heap->Alloc(((KgFaceCamera *) (h1))->m_20 * ((KgFaceCamera *) (h1))->m_24 * 3 + 0x12, 0x10); }
+}
     if (s->m_4c5 != 6) {
-        if (sub_DllKawaigari_00038AB4(&s->m_338, s->m_360->m_20, s->m_360->m_24, s->m_4bc, &s->m_4c5)) {
+        { KgFaceCamera * *g_360 = &s->m_360; if (sub_DllKawaigari_00038AB4(&s->m_338, s->m_360->m_20, (*g_360)->m_24, s->m_4bc, &s->m_4c5)) {
             return;
         }
         KgFaceCtrl *ctrl = s->m_338.m_4;
@@ -91,8 +93,8 @@ extern "C" void sub_DllKawaigari_0003B1FC(Unk_DllKawaigari_vtable_000E1FF4 *s)
         ctrl->m_5 = 1;
         ctrl->m_0 = 1;
         ctrl->m_1 = 1;
-        s->m_38 = 0xf;
-    }
+        s->m_38 = 0x1; }
+}
     Unk_KawaigariMain *main = data_DllKawaigari_0010CD64.m_10;
     KgParam *param = data_DllKawaigari_0010CD64.m_48->m_20;
     KgParamValue *p = sub_DllKawaigari_00000328(param, "p_FR_GameType");
@@ -105,9 +107,10 @@ extern "C" void sub_DllKawaigari_0003B1FC(Unk_DllKawaigari_vtable_000E1FF4 *s)
         force = GetInt(param, "p_FR_ForceDecline");
         s32 degree = GetInt(param, "p_FaceDeclineDegree");
         f32 v = rad * degree;
+        f32 h2 = 0.0f;
         switch (force) {
         case 0:
-            v = 0.0f;
+            v = h2;
             break;
         case 1:
             v = -v;
@@ -181,7 +184,9 @@ extern "C" void sub_DllKawaigari_0003B1FC(Unk_DllKawaigari_vtable_000E1FF4 *s)
                 if (low > angle) {
                     decline = 1;
                 } else {
-                    decline = (high < angle) ? 2 : 0;
+                    s8 h0 = high < angle;
+                    s32 h4 = 2;
+                    decline = (h0) ? h4 : 0;
                 }
                 SetInt(param, "p_FR_Decline", decline);
             }
@@ -195,10 +200,10 @@ extern "C" void sub_DllKawaigari_0003B1FC(Unk_DllKawaigari_vtable_000E1FF4 *s)
                 s->m_34 = frames;
                 if (s->m_38 && s->m_38 <= s->m_34) {
                     f32 average = (f32)s->m_30 / (f32)s->m_34;
+                    s32 judge = (((s32)average) * 5) >> 3;
                     s->m_30 = 0;
                     s->m_34 = 0;
                     s->m_2c = ((s32)average);
-                    s32 judge = (((s32)average) * 5) >> 3;
                     s32 last = GetInt(param, "p_FR_BlinkJudge");
                     if (last) {
                         judge = (last + judge) >> 1;
@@ -213,7 +218,7 @@ extern "C" void sub_DllKawaigari_0003B1FC(Unk_DllKawaigari_vtable_000E1FF4 *s)
             SetSmooth(param, "p_FR_BlinkAverageR", s->m_3c + 4, right, frame);
             SetSmooth(param, "p_FR_Width", s->m_3c + 12, width, frame);
             s32 mx = s->m_a0i[64].x - s->m_a0i[70].x;
-            s32 my = s->m_a0i[64].y - s->m_a0i[70].y;
+            s32 my = s->m_a0i[64].y - s->m_a0i[78].y;
             SetFloat(param, "p_FR_MouthXSize", sub_DllKawaigari_0001EB30(s->m_7c, frame, sqrtf((f32)(mx * mx + my * my))));
             my = s->m_a0i[67].y - s->m_a0i[73].y;
             mx = s->m_a0i[67].x - s->m_a0i[73].x;
@@ -233,8 +238,9 @@ extern "C" void sub_DllKawaigari_0003B1FC(Unk_DllKawaigari_vtable_000E1FF4 *s)
         }
     }
     if (type == 0) {
+        f32 h3 = 0.0f;
         if (s->m_4c0 == 0) {
-            if (main->m_face.m_d8 == 0.0f) {
+            if (main->m_face.m_d8 == h3) {
                 SetInt(param, "p_FR_Decline", 0);
             }
         } else {

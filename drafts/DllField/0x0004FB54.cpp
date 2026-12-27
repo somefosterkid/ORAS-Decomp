@@ -84,10 +84,7 @@ template <class T, class U> static inline T M2C_bitcast(U x) { return sizeof(T) 
 
 extern "C" u8 *sub_DllField_00001048(void);
 extern "C" u8 **sub_DllField_0007E9D8(s32 *, s32);
-extern "C" s32 sub_DllField_0007EB9C(u8 *, s32 *);
-
-
-
+extern "C" s32 sub_DllField_0007EB9C(s32 *);
 extern "C" s32 sub_DllField_0004FB54(s32 arg0, u8 *arg1) {
     s32 *temp_r6;
     s32 temp_r1;
@@ -104,63 +101,71 @@ extern "C" s32 sub_DllField_0004FB54(s32 arg0, u8 *arg1) {
     u8 **temp_r0_5;
     u8 **var_r4;
     u8 *temp_r0;
-
+    u8 *r_;
+    s32 *temp_r6_s;
+    s32 *ptr0;
     temp_r5 = (u8) M2C_FIELD(arg1, s32 *, 4);
     temp_r5_c2 = temp_r5;
     temp_r5_c = temp_r5_c2;
-    u8 * r_ = sub_DllField_00001048();
+    r_ = sub_DllField_00001048();
     temp_r0 = r_;
     temp_r6 = M2C_FIELD(M2C_FIELD(temp_r0, u8 **, 0xC), s32 **, 0x1C);
-    s32 *temp_r6_s = temp_r6;
-    temp_r1 = sub_DllField_0007EB9C(r_, temp_r6_s);
-    s32 *ptr0 = M2C_FIELD(temp_r0, s32 **, 0x1C);
-    temp_r7 = *ptr0;
+    temp_r6_s = temp_r6;
+    temp_r1 = sub_DllField_0007EB9C(temp_r6);
+    ptr0 = M2C_FIELD(temp_r0, s32 **, 0x1C);
+    s32 * ptr0_in = ptr0;
+    temp_r7 = *ptr0_in;
     temp_r2 = *temp_r6_s + 0x1A000 + 0x420;
     switch (temp_r5_c) {
-    case 0: goto sw0_0;
-    case 1: goto sw0_1;
-    case 2: goto sw0_2;
-    case 3: goto sw0_3;
-    case 4: goto sw0_4;
-    default: goto block_2;
+    case 0:
+        if (temp_r1 == -1) {
+            var_r0 = 0;
+            return var_r0;
+        }
+        var_r0 = 1;
+        return var_r0;
+    case 1:
+        temp_r0_2 = sub_DllField_0007E9D8(temp_r6, temp_r2);
+        var_r4 = temp_r0_2;
+        var_r5 = M2C_FIELD(*temp_r0_2, s32 (**)(u8 **), 0xC)(var_r4);
+        if (var_r4 == 0) {
+            return var_r5;
+        } else {
+            M2C_FIELD(*var_r4, s32 (**)(u8 **), 4)(var_r4);
+        }
+        return var_r5;
+    case 2:
+        temp_r0_3 = sub_DllField_0007E9D8(temp_r6, temp_r2);
+        var_r4 = temp_r0_3;
+        var_r5 = M2C_FIELD(*temp_r0_3, s32 (**)(u8 **, s32), 0x14)(var_r4, temp_r7);
+        if (var_r4 == 0) {
+            return var_r5;
+        } else {
+            M2C_FIELD(*var_r4, s32 (**)(u8 **), 4)(var_r4);
+        }
+        return var_r5;
+    case 3:
+        temp_r0_4 = sub_DllField_0007E9D8(temp_r6, temp_r2);
+        var_r4 = temp_r0_4;
+        var_r5 = M2C_FIELD(*temp_r0_4, s32 (**)(u8 **, s32), 0x18)(var_r4, temp_r7);
+        if (var_r4 == 0) {
+            return var_r5;
+        } else {
+            M2C_FIELD(*var_r4, s32 (**)(u8 **), 4)(var_r4);
+        }
+        return var_r5;
+    case 4:
+        temp_r0_5 = sub_DllField_0007E9D8(temp_r6, temp_r2);
+        var_r4 = temp_r0_5;
+        var_r5 = M2C_FIELD(*temp_r0_5, s32 (**)(u8 **), 8)(var_r4);
+        if (var_r4 == 0) {
+            return var_r5;
+        } else {
+            M2C_FIELD(*var_r4, s32 (**)(u8 **), 4)(var_r4);
+        }
+        return var_r5;
+    default:
+        var_r0 = 0;
+        return var_r0;
     }
-block_2:
-    goto block_10;
-sw0_0:
-    if (!(temp_r1 == -1)) {
-      var_r0 = 1;
-      goto block_11;
-    }
-block_10:
-    var_r0 = 0;
-block_11:
-    return var_r0;
-sw0_1:
-    temp_r0_2 = sub_DllField_0007E9D8(temp_r6, temp_r2);
-    var_r4 = temp_r0_2;
-    var_r5 = M2C_FIELD(*temp_r0_2, s32 (**)(u8 **), 0xC)(var_r4);
-    if (var_r4 == 0) goto block_19;
-block_13:
-    M2C_FIELD(*var_r4, s32 (**)(u8 **), 4)(var_r4);
-    goto block_19;
-sw0_2:
-    temp_r0_3 = sub_DllField_0007E9D8(temp_r6, temp_r2);
-    var_r4 = temp_r0_3;
-    var_r5 = M2C_FIELD(*temp_r0_3, s32 (**)(u8 **, s32), 0x14)(var_r4, temp_r7);
-    if (!(var_r4 == 0)) {
-      goto block_13;
-  sw0_3:
-      temp_r0_4 = sub_DllField_0007E9D8(temp_r6, temp_r2);
-      var_r4 = temp_r0_4;
-      var_r5 = M2C_FIELD(*temp_r0_4, s32 (**)(u8 **, s32), 0x18)(var_r4, temp_r7);
-      if (var_r4 == 0) goto block_19;
-      goto block_13;
-  sw0_4:
-      temp_r0_5 = sub_DllField_0007E9D8(temp_r6, temp_r2);
-      var_r4 = temp_r0_5;
-      var_r5 = M2C_FIELD(*temp_r0_5, s32 (**)(u8 **), 8)(var_r4);
-      if (var_r4 != 0) goto block_13;
-    }
-block_19:
-    return var_r5;
 }

@@ -82,6 +82,7 @@ static __forceinline void BlendRotation(Mtx34 *out, const Mtx34 *a, const Mtx34 
 
 // sub_main_003ADDE4 for the nodes of [first, last) only; the keys of the others are skipped
 extern "C" f32 *sub_main_003AE2F8(Unk_Updater3AF *self, Unk_NodeMtx3AF *node, u8 *keys, s32 count, const Unk_NodeMtx3AF *first, const Unk_NodeMtx3AF *last) {
+    Mtx34 b;
     f32 *key = reinterpret_cast<f32 *>(keys + 8);
     f32 *next = reinterpret_cast<f32 *>(self->m_2C);
     if (next != 0) {
@@ -154,7 +155,6 @@ extern "C" f32 *sub_main_003AE2F8(Unk_Updater3AF *self, Unk_NodeMtx3AF *node, u8
             } else {
                 if (active) {
                     Mtx34 out;
-                    Mtx34 b;
                     Mtx34 a;
                     MakeRotation(rx, key[1], &a, key[2]);
                     MakeRotation(next[0], next[1], &b, next[2]);

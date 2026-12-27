@@ -23,7 +23,8 @@ extern "C" bool sub_DllContest_0001004C(Unk_ContestUiAnim *self) {
             if (!(self->m_264 & data_DllContest_00014000.m_slot[i])) {
             } else if (self->m_278[i] < 0 && self->m_3c[i].m_4 > -16) {
                 n = self->m_3c[i].m_4;
-                positive = n > 0;
+                s32 h0 = n;
+                positive = h0 > 0;
                 if (n > 0) {
                     sub_DllContest_000003C8(self->m_18, self->m_3c[i].m_8[n - 1], 0);
                 } else {

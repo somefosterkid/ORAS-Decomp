@@ -107,11 +107,16 @@ extern "C" s32 sub_main_003EAED0(u8 *, u8 *, u8 *, s32, int, int, int);
 
 
 
+static inline void Part_sub_main_003DAD44(u8 *arg0_c_s, u8 *var_r4) {
+    M2C_FIELD(var_r4, u8 **, 0x20) = (u8 *) (var_r4 + 0x30);
+    M2C_FIELD(var_r4, s32 *, 0x270) = 0;
+    u8* a_9 = var_r4;
+    sub_main_003DAF38(a_9, arg0_c_s);
+}
 //! 0x003DAD44 sub_main_003DAD44
 extern "C" u8 *sub_main_003DAD44(u8 *arg0, s32 arg1, s32 arg2, u16 arg3) {
-    u8 * arg0_l = arg0;
     s32 arg2_l = arg2;
-    u8 *arg0_c = arg0_l;
+    u8 *arg0_c = arg0;
     s32 var_r0;
     u8 *arg0_c_s = arg0_c;
     s32 arg2_c = arg2_l;
@@ -131,7 +136,6 @@ extern "C" u8 *sub_main_003DAD44(u8 *arg0, s32 arg1, s32 arg2, u16 arg3) {
     var_r5 = 0;
     sub_main_003EAED0(var_r4 + 0x248, arg0_c, var_r4 + 0x28C, M2C_FIELD(var_r4, s32 *, 0x284), 0, 0, 0);
     switch (arg1) {
-        /* irregular */
     case 0:
         var_r5 = sub_main_001E07BC(var_r4 + 0x30, arg0_c_s, var_r4 + 0x248, arg2_c, temp_r0_2);
         break;
@@ -140,15 +144,12 @@ extern "C" u8 *sub_main_003DAD44(u8 *arg0, s32 arg1, s32 arg2, u16 arg3) {
         goto block_9;
     case 2:
         var_r0 = sub_main_001E0A50(var_r4 + 0x30, arg0_c_s, var_r4 + 0x248, arg2_c, (s32) arg3, (u16)temp_r0_2);
-block_9:
+block_9:;
         s32 var_r0_t45 = var_r0;
         var_r5 = var_r0_t45;
         break;
     }
-    M2C_FIELD(var_r4, u8 **, 0x20) = (u8 *) (var_r4 + 0x30);
-    M2C_FIELD(var_r4, s32 *, 0x270) = 0;
-    u8* a_9 = var_r4;
-    sub_main_003DAF38(a_9, arg0_c_s);
+    Part_sub_main_003DAD44(arg0_c_s, var_r4);
     temp_r0_3 = M2C_FIELD(var_r4, u8 **, 0x20);
     M2C_FIELD(temp_r0_3, s32 *, 0xA8) = (s32) (M2C_FIELD(temp_r0_3, s32 *, 0xA8) | 0x100);
     {

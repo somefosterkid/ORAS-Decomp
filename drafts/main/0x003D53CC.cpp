@@ -22,9 +22,25 @@ extern "C" int sub_main_004EA808(...);
 extern "C" uint sub_main_004EB004(...);
 
 
+static inline void Part_sub_main_003D53CC(u8 *param_2_c, int *piVar2, int iVar3, int iVar4, int iVar5, s32 kept) {
+    iVar5 = *piVar2 + 0x13140;
+    iVar3 = sub_main_004EA808(iVar4);
+    if (iVar3 != 0) {
+        sub_main_00464950(iVar4);
+        sub_main_0011FB38(iVar5,kept);
+        sub_main_0043647C(*(Unk_sub_0017727C_Arg0 **)(param_2_c + 0x40));
+    } else {
+        sub_main_004648B4(iVar4);
+        sub_main_004071E4(iVar5);
+        sub_main_0046EE80((Unk_main_vtable_005DE89C *)piVar2[5]);
+        sub_main_0045AAB8(*piVar2 + 0x20400);
+        sub_main_00464950(iVar4);
+        sub_main_0011FB38(iVar5,0xBD1);
+        sub_main_0043647C(*(Unk_sub_0017727C_Arg0 **)(param_2_c + 0x40));
+    }
+}
 extern "C" void sub_main_003D53CC(u8 *param_1,u8 *param_2)
 {
-    u8 *param_2_c = param_2;
     uint uVar1;
     uint uVar1_c;
     int *piVar2;
@@ -33,8 +49,7 @@ extern "C" void sub_main_003D53CC(u8 *param_1,u8 *param_2)
     int iVar5;
     int iVar6;
     int iVar7;
-    s32 kept = 0xBD1;
-piVar2 = *(int **)(param_2_c + 0x1c);
+    piVar2 = *(int **)(param_2 + 0x1c);
     uVar1 = sub_main_004EB004((Unk_sub_004EB004_Arg0 *)(*piVar2 + 0xef0));
     uVar1_c = uVar1;
     if (uVar1_c != 0) {
@@ -68,21 +83,6 @@ piVar2 = *(int **)(param_2_c + 0x1c);
         *(int *)(param_1 + 0x50) = iVar7;
     }
     iVar4 = *piVar2 + 0xeb0;
-    iVar5 = *piVar2 + 0x13140;
-    iVar3 = sub_main_004EA808(iVar4);
-    if (iVar3 != 0) {
-        sub_main_00464950(iVar4);
-        sub_main_0011FB38(iVar5,kept);
-        sub_main_0043647C(*(Unk_sub_0017727C_Arg0 **)(param_2_c + 0x40));
-        return;
-    } else {
-        sub_main_004648B4(iVar4);
-        sub_main_004071E4(iVar5);
-        sub_main_0046EE80((Unk_main_vtable_005DE89C *)piVar2[5]);
-        sub_main_0045AAB8(*piVar2 + 0x20400);
-        sub_main_00464950(iVar4);
-        sub_main_0011FB38(iVar5,0xBD1);
-        sub_main_0043647C(*(Unk_sub_0017727C_Arg0 **)(param_2_c + 0x40));
-        return;
-    }
+    Part_sub_main_003D53CC(param_2, piVar2, iVar3, iVar4, iVar5, 0xBD1);
+    return;
 }

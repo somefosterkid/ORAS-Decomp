@@ -92,35 +92,43 @@ extern "C" void sub_DllField_00000C70(void *model, const Vec3 &);
 
 extern "C" void sub_DllField_000A3814(u8 *owner, u8 *in)
 {
+    u8 * h6 = owner;
     if (M2C_FIELD(in, u8 *, 4) != 0) {
         Vec3 vIn = M2C_FIELD(in, Vec3 *, 8);
         Vec3 a;
         Vec3 b;
         Mtx33f m;
-        sub_DllField_00002EC8(M2C_FIELD(owner, void **, 0xc), &a);
+        sub_DllField_00002EC8(M2C_FIELD(h6, void **, 0xc), &a);
         if (sub_DllField_00000E80(M2C_FIELD(owner, void **, 0xc), 0x4000000)) {
             Mtx33f * arg2_1 = &m;
             void * arg2_0 = M2C_FIELD(owner, void **, 0xc);
             sub_DllField_000038B8(arg2_0, arg2_1);
             sub_DllField_0008FA40(&m, &m);
-            Vec3 * arg1_0 = &vIn;
             const Mtx33f * arg1_1 = &m;
             const Vec3 * arg1_2 = &vIn;
-            sub_DllField_00000B80(arg1_0, arg1_1, arg1_2);
+            sub_DllField_00000B80(&vIn, arg1_1, arg1_2);
         }
+        u8 * h2 = owner;
         sub_DllField_00001F98(M2C_FIELD(owner, void **, 0xc), &vIn);
         {
+            f32 h8 = a.x * a.x + a.y * a.y;
             const Vec3 *dir = &M2C_FIELD(in, Vec3 *, 8);
-            f32 len = SQRT(a.x * a.x + a.y * a.y + a.z * a.z);
-            f32 part0 = dir->x * len;
-            f32 part1 = dir->y * len;
-            f32 part2 = dir->z * len;
+            f32 len = SQRT(h8 + a.z * a.z);
+            f32 h0 = len;
+            f32 h5 = h0;
+            f32 part0 = dir->x * h5;
+            const Vec3 * h4 = dir;
+            f32 part1 = h4->y * h0;
+            f32 h1 = h0;
+            f32 part2 = h4->z * h1;
             b.x = part0;
             b.y = part1;
             b.z = part2;
         }
         Vec3 *b_at = &b;
-        sub_DllField_00000C68(M2C_FIELD(owner, void **, 0xc), b_at);
-        sub_DllField_00000C70(M2C_FIELD(owner, void **, 0xc), Vec3Init(0.0f, 0.0f, 0.0f));
+        sub_DllField_00000C68(M2C_FIELD(h2, void **, 0xc), b_at);
+        f32 h3 = 0.0f;
+        f32 h7 = 0.0f;
+        sub_DllField_00000C70(M2C_FIELD(owner, void **, 0xc), Vec3Init(h3, 0.0f, h7));
     }
 }

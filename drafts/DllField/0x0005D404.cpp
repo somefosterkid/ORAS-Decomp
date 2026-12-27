@@ -48,6 +48,7 @@ typedef s64 M2C_UNK64;
 
 #define GLUE_F64(a, b) (0.0)
 #define MULT_HI(a, b) (0)
+struct Unk_DllField_EffectWork;
 #define MULTU_HI(a, b) (0)
 #define DMULT_HI(a, b) (0)
 #define DMULTU_HI(a, b) (0)
@@ -83,7 +84,7 @@ typedef s64 M2C_UNK64;
 extern "C" s32 sub_DllField_000001F8(...);
 extern "C" s32 sub_DllField_00000C18(...);
 extern "C" s32 sub_DllField_00000C28(...);
-extern "C" u8 *sub_DllField_00001048(...);
+extern "C" Unk_DllField_EffectWork *sub_DllField_00001048(void);
 extern "C" s32 sub_DllField_00003158(...);
 extern "C" s32 sub_DllField_00003160(...);
 

@@ -84,30 +84,28 @@ static inline u32 M2C_rev16(u32 x) { return ((x >> 8) & 0x00FF00FFU) | ((x << 8)
 #define M2C_TAS_B(a) (0)
 
 
-extern "C" s32 sub_DllBag_00000C80(u8 *, u8 *, u8 *);
+extern "C" s32 sub_DllBag_00000C80(u8 *);
 extern "C" s32 sub_DllBag_00000C88(void* owner);
 extern "C" s8 sub_DllBag_00000C90(...);
 
 
 
-extern "C" s32 sub_DllBag_000140A4(s32 unused0, u8 * arg1) {
+extern "C" s32 sub_DllBag_000140A4(u8 *arg0, u8 *arg1) {
     u16 temp_r0_2;
     u8 *temp_r0;
     u8 *temp_r2;
     u8 *temp_r2_c;
     u8 *temp_r4;
     u8 *temp_r5;
-    temp_r2 = M2C_FIELD(arg1, u8 **, 0x24);
+
+    temp_r2 = M2C_FIELD(arg0, u8 **, 0x24);
     temp_r2_c = temp_r2;
     temp_r0 = M2C_FIELD(arg1, u8 **, 0x14);
     temp_r4 = temp_r2_c + 8;
     M2C_FIELD(temp_r2_c, u8 **, 0xC) = temp_r0;
     M2C_FIELD(temp_r2_c, s32 *, 0x10) = (s32) M2C_FIELD(temp_r0, s32 *, 0x40);
-    M2C_FIELD(temp_r4, s32 *, 0x24) = sub_DllBag_00000C80(M2C_FIELD(temp_r2_c, u8 **, 0xC), arg1, temp_r2);
-    {
-        u8 * ha = M2C_FIELD(temp_r4, u8 **, 4);
-        M2C_FIELD(temp_r4, s32 *, 0x28) = sub_DllBag_00000C88(ha);
-    }
+    M2C_FIELD(temp_r4, s32 *, 0x24) = sub_DllBag_00000C80(M2C_FIELD(temp_r2_c, u8 **, 0xC));
+    M2C_FIELD(temp_r4, s32 *, 0x28) = sub_DllBag_00000C88(M2C_FIELD(temp_r4, u8 **, 4));
     temp_r5 = M2C_FIELD(M2C_FIELD(temp_r4, u8 **, 4), u8 **, 0x1C);
     M2C_FIELD(temp_r4, s32 *, 0xC) = (s32) (M2C_FIELD(temp_r5, s32 *, 0) + 0x14000 + 0xE60);
     M2C_FIELD(temp_r4, s32 *, 0x10) = (s32) (M2C_FIELD(temp_r5, s32 *, 0) + 0x13400 + 0x248);
@@ -119,15 +117,18 @@ extern "C" s32 sub_DllBag_000140A4(s32 unused0, u8 * arg1) {
     temp_r0_2 = M2C_FIELD(temp_r5, u16 *, 0x128);
     if (temp_r0_2 == 1) {
         M2C_FIELD(temp_r4, s8 *, 0x2D) = 1;
-    } else if (temp_r0_2 == 2) {
-        M2C_FIELD(temp_r4, s8 *, 0x2D) = 2;
-    } else {
-        M2C_FIELD(temp_r4, s8 *, 0x2D) = 0;
-        if (temp_r0_2 == 0xB) {
-            M2C_FIELD(temp_r4, s8 *, 0x2E) = 1;
-            return 1;
-        }
+        goto block_6;
     }
-    M2C_FIELD(temp_r4, s8 *, 0x2E) = 0;
+    if (temp_r0_2 == 2) {
+        M2C_FIELD(temp_r4, s8 *, 0x2D) = 2;
+        goto block_6;
+    }
+    M2C_FIELD(temp_r4, s8 *, 0x2D) = 0;
+    if (temp_r0_2 == 0xB) {
+        M2C_FIELD(temp_r4, s8 *, 0x2E) = 1;
+    } else {
+block_6:
+        M2C_FIELD(temp_r4, s8 *, 0x2E) = 0;
+    }
     return 1;
 }

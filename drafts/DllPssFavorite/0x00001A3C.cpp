@@ -24,19 +24,23 @@ static __forceinline void Approach(s16 &cur, const s16 &target) {
     cur = target <= cur ? target : cur;
 }
 extern "C" void sub_DllPssFavorite_00001A3C(Unk_DllPssFavorite_Menu *self) {
-  Unk_DllPssFavorite_Menu * self_l = self;
+    Unk_DllPssFavorite_Menu * self_l = self;
     Unk_DllPssFavorite_Node *node = self_l->m_1640.m_end.m_next;
     for (node = self_l->m_1640.m_end.m_next; node != &self_l->m_1640.m_end;) {
         Unk_DllPssFavorite_Item &item = static_cast<Unk_DllPssFavorite_Item &>(*node);
         if (item.m_28) {
             node = node->m_next;
         } else {
+            void * h5 = self_l->m_c;
             if (self_l->m_c && item.m_29) {
                 s32 index = item.m_20;
+                u32 h1 = self_l->m_18;
                 const Unk_DllPssFavorite_Row *row = &data_DllPssFavorite_00003050[index];
-                sub_DllPssFavorite_00000228(self_l->m_c, self_l->m_18, row->m_0, 0);
+                const Unk_DllPssFavorite_Row * h3 = row;
+                const Unk_DllPssFavorite_Row * h4 = row;
+                sub_DllPssFavorite_00000228(h5, h1, h4->m_0, 0);
                 sub_DllPssFavorite_00000228(self_l->m_c, self_l->m_18, row->m_8, 0);
-                sub_DllPssFavorite_00000228(self_l->m_c, self_l->m_18, row->m_c, 0);
+                sub_DllPssFavorite_00000228(self_l->m_c, self_l->m_18, h3->m_c, 0);
                 self_l->m_1608[index] = 0;
             }
             node = sub_DllPssFavorite_000003D0(&self_l->m_1640, node);
@@ -47,13 +51,15 @@ extern "C" void sub_DllPssFavorite_00001A3C(Unk_DllPssFavorite_Menu *self) {
         self_l->m_22 = 0;
     }
     if (self_l->m_22 <= self_l->m_20) {
-        self_l->m_20 = self_l->m_22;
+        s16 h0 = self_l->m_22;
+        s16 h2 = h0;
+        self_l->m_20 = h2;
     } else {
         {
             s16 &cur = self_l->m_20;
             const s16 &target = self_l->m_22;
-    cur += 8;
-    cur = target <= cur ? target : cur;
+            cur += 8;
+            cur = target <= cur ? target : cur;
         }
     }
     if (self_l->m_24) {
@@ -63,10 +69,12 @@ extern "C" void sub_DllPssFavorite_00001A3C(Unk_DllPssFavorite_Menu *self) {
         Advance(self_l->m_1c, self_l->m_1e);
         s32 val = 14;
         self_l->m_1e = self_l->m_1e * val / 15;
-        if (self_l->m_1e == 0) {
+        s32 h7 = self_l->m_1e;
+        if (h7 == 0) {
             self_l->m_24 = 0;
         }
     }
-    self_l->m_1c = Clamp(self_l->m_1c, self_l->m_20, 0);
+    s16 h6 = self_l->m_20;
+    self_l->m_1c = Clamp(self_l->m_1c, h6, 0);
     sub_DllPssFavorite_00001820(self_l);
 }

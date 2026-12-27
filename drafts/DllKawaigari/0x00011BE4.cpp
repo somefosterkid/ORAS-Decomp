@@ -33,14 +33,14 @@ extern "C" s32 sub_DllKawaigari_00011BE4(Unk_DllKawaigari_00011BE4_Self *self, c
     M2C_FIELD(diff_t, s32 *, 0x7C) = 0;
     best.m_2c.m_0 = 0;
     s32 prev = M2C_FIELD(profile_t, s32 *, 0);
-    best.m_2c.m_4 = 0;
     best.m_14.m_8 = 0;
+    best.m_2c.m_4 = 0;
     best.m_2c.m_8 = 0;
     diff[31] = 0;
     diff[0] = 0;
     const s32 *src = profile;
-    prev = *src++;
     s32 cur = *src++;
+    prev = *src++;
     s32 *diff_in = diff;
     s32 n = 30;
     s32 *dst = diff_in + 1;
@@ -48,7 +48,7 @@ extern "C" s32 sub_DllKawaigari_00011BE4(Unk_DllKawaigari_00011BE4_Self *self, c
         s16 next = *src++;
         *dst++ = prev - cur * 2 + next;
         prev = cur;
-        cur = next;
+        cur = (u8)next;
     } while (--n != 0);
     s32 nRight = 0;
     prev = diff_in[0];
@@ -77,8 +77,10 @@ extern "C" s32 sub_DllKawaigari_00011BE4(Unk_DllKawaigari_00011BE4_Self *self, c
                 h1->m_0 = rise;
                 h1->m_4 = depth;
                 s32 weight = self->m_180[i];
-                h1->m_c = weight;
-                h1->m_14 = sub_DllKawaigari_000001B0(0x14000000, rise + 10) + sub_DllKawaigari_000001B0(0x28000000, depth + 10) + sub_DllKawaigari_000001B0(0x28000000, prev + 10) + sub_DllKawaigari_000001B0(0x64000000, weight + 10);
+                Unk_DllKawaigari_00012438_Peak * h9 = h1;
+                h9->m_c = weight;
+                u32 h10 = sub_DllKawaigari_000001B0(0x14000000, rise + 10) + sub_DllKawaigari_000001B0(0x28000000, depth + 10) + sub_DllKawaigari_000001B0(0x28000000, prev + 10);
+                h9->m_14 = h10 + sub_DllKawaigari_000001B0(0x64000000, weight + 10);
                 nRight++;
                 i = j - 1;
                 prev = h3[j];
@@ -88,33 +90,39 @@ extern "C" s32 sub_DllKawaigari_00011BE4(Unk_DllKawaigari_00011BE4_Self *self, c
     prev = diff_in[31];
     s32 nLeft = 0;
     for (i = 30; i > 0; i--) {
-        s32 * h2 = diff_in;
-        v = h2[i];
+        v = diff_in[i];
         if (v >= prev) {
             prev = v;
         }
+        s32 h4 = v;
         if (v >= 0) {
-            min = h2[i - 1];
+            min = diff_in[i - 1];
+            s32 h8 = h4;
             if (min < 0) {
                 j = i - 1;
-                rise = v - min;
+                rise = h8 - min;
                 for (; j > -1; j--) {
-                    if (min <= h2[j]) {
+                    if (min <= diff_in[j]) {
                         break;
                     }
-                    min = h2[j];
+                    min = diff_in[j];
                 }
                 peak = &left[nLeft];
-                peak->m_0 = rise;
+                Unk_DllKawaigari_00012438_Peak * h11 = peak;
+                s32 h15 = rise;
+                h11->m_0 = h15;
                 peak->m_8 = prev;
                 peak->m_4 = Abs(min);
                 peak->m_10 = i;
-                peak->m_c = self->m_180[i];
-                s32 h0 = (s8)peak->m_8;
-                peak->m_14 = sub_DllKawaigari_000001B0(0x14000000, peak->m_0 + 10) + sub_DllKawaigari_000001B0(0x28000000, h0 + 10) + sub_DllKawaigari_000001B0(0x28000000, peak->m_4 + 10) + sub_DllKawaigari_000001B0(0x64000000, peak->m_c + 10);
-                i = j + 1;
-                prev = h2[j];
+                Unk_DllKawaigari_00012438_Peak * h6 = peak;
+                h6->m_c = self->m_180[i];
+                s32 h0 = (s8)h6->m_8;
+                Unk_DllKawaigari_00012438_Peak * h13 = h6;
+                h13->m_14 = sub_DllKawaigari_000001B0(0x14000000, h13->m_0 + 10) + sub_DllKawaigari_000001B0(0x28000000, h0 + 10) + sub_DllKawaigari_000001B0(0x28000000, h13->m_4 + 10) + sub_DllKawaigari_000001B0(0x64000000, h13->m_c + 10);
+                prev = diff_in[j];
+                s32 h14 = j + 1;
                 nLeft++;
+                i = h14;
             }
         }
     }
@@ -127,9 +135,12 @@ extern "C" s32 sub_DllKawaigari_00011BE4(Unk_DllKawaigari_00011BE4_Self *self, c
                 continue;
             }
             pair.m_0 = self->m_510;
-            pair.m_4 = pair.m_2c.m_10 - pair.m_14.m_10;
-            pair.m_8 = (pair.m_14.m_10 + pair.m_2c.m_10) / 2;
-            pair.m_10 = (((Abs(pair.m_4 - 8) + Abs(pair.m_0 - pair.m_8)) << 23) + pair.m_14.m_14) + pair.m_2c.m_14;
+            s32 h7 = pair.m_14.m_10;
+            pair.m_4 = pair.m_2c.m_10 - h7;
+            s32 h12 = pair.m_2c.m_10;
+            s32 h5 = pair.m_14.m_10;
+            pair.m_8 = (h5 + h12) / 2;
+            pair.m_10 = pair.m_2c.m_14 + (((Abs(pair.m_4 - 8) + Abs(pair.m_0 - pair.m_8)) << 23) + pair.m_14.m_14);
             if (pair.m_10 < bestCost) {
                 sub_DllKawaigari_000001B8(&best, &pair, sizeof(best));
                 bestCost = pair.m_10;

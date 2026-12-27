@@ -5,7 +5,7 @@
 #include "DllField/FieldSmall.h"
 #include "Unk_main_Timing.h"
 
-extern "C" void sub_00126174(int, int, int);
+extern "C" void sub_00126174(s32, u16, int);
 extern "C" Unk_main_003EFFAC_Plant *sub_main_0045A534(FieldPartH *part, u16 index);
 extern "C" void sub_main_004E8194(FieldPartH *part, u16 index, FieldEntryBuf *out);
 extern "C" Unk_main_Timing *sub_main_0019C548(u16 kind);
@@ -13,11 +13,10 @@ extern "C" void sub_main_0045A63C(FieldPartH *part, u16 index, u16 kind, u8 valu
 extern "C" int sub_main_0019C550(u8 stage);
 
 static inline void Restart(FieldPartH *part, u16 index) {
-    FieldPartH *part_s = part;
     FieldEntryBuf buf;
     sub_main_004E8194(part, index, &buf);
     u16 kind = buf.m_06;
-    sub_main_0045A63C(part_s, index, kind, sub_main_0019C548(kind)->m_05);
+    sub_main_0045A63C(part, index, kind, sub_main_0019C548(kind)->m_05);
 }
 
 static __forceinline u32 MinutesOf(u16 kind, u8 stage) {
@@ -49,30 +48,40 @@ extern "C" FieldWorld **sub_main_003EFFAC(void *self, FieldWorld **world, s32 mi
     FieldPartH *part = &(*world)->m_19ddc;
     for (u32 i = 0; i < 0x5A; i++) {
         Unk_main_003EFFAC_Plant *plant = sub_main_0045A534(part, i);
-        if (plant->m_0 == 0) {
+        Unk_main_003EFFAC_Plant * h8 = plant;
+        u8 h0 = h8->m_0;
+        if (h0 == 0) {
             continue;
-        } else if (plant->m_0 >= 6) {
-            sub_00126174(0, 0, 0);
+        } else if (h8->m_0 >= 6) {
+            s32 h2 = 0;
+            sub_00126174((u16)h2, h2, h2);
             Restart(part, i);
         }
-        s32 minutes_in = minutes;
-        if (plant->m_c == 0) {
-            u32 limit = Piece1(plant);
-            u32 total = minutes_in + plant->m_2;
+        Unk_main_003EFFAC_Plant * h10 = h8;
+        if (h10->m_c == 0) {
+            u32 limit = Piece1(h10);
+            s32 h6 = minutes;
+            u32 total = h6 + h10->m_2;
+            Unk_main_003EFFAC_Plant * h1 = h10;
+            s16 h9 = h6;
             if (total >= limit) {
                 Restart(part, i);
             } else {
-                plant->m_2 = total;
-                u8 stage = StageAt(plant->m_6, plant->m_2);
-                plant->m_0 = stage;
+                h10->m_2 = total;
+                s32 h4 = h10->m_2;
+                u16 h7 = h10->m_6;
+                u8 stage = StageAt(h7, h4);
+                h10->m_0 = stage;
+                s16 h3 = h9;
                 if (sub_main_0019C550(stage)) {
-                    if (plant->m_4 > minutes_in) {
-                        plant->m_4 -= minutes_in;
+                    s32 h5 = h1->m_4;
+                    if (h5 > h3) {
+                        h1->m_4 -= h3;
                     } else {
-                        plant->m_4 = 0;
+                        h1->m_4 = 0;
                     }
                 } else {
-                    plant->m_4 = 0;
+                    h10->m_4 = 0;
                 }
             }
         }

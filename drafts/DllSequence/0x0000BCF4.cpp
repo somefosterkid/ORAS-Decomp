@@ -122,9 +122,10 @@ extern "C" void sub_DllSequence_0000BCF4(u8 *arg0) {
         }
         var_r0 = 0;
         do {
+            s32 h0 = var_r0;
             if (M2C_FIELD(M2C_FIELD(arg0, u8 **, 0xC), s32 *, (var_r0 * 0x10) + 0x98) == M2C_FIELD(arg0, s32 *, 0x18)) {
                 M2C_FIELD(arg0, s32 *, 0x3C) = 1;
-                M2C_FIELD(arg0, s32 *, 0x78) = M2C_FIELD(M2C_FIELD(arg0, u8 **, 0xC), s32 *, (var_r0 * 0x10) + 0xA0);
+                M2C_FIELD(arg0, s32 *, 0x78) = M2C_FIELD(M2C_FIELD(arg0, u8 **, 0xC), s32 *, (h0 * 0x10) + 0xA0);
                 {
                     s32 *at_12 = &M2C_FIELD(arg0, s32 *, 0x50);
                     *at_12 = M2C_FIELD(M2C_FIELD(arg0, u8 **, 0xC), s32 *, (var_r0 * 0x10) + 0xA4);

@@ -95,7 +95,10 @@ extern "C" s32 sub_DllField_000023C0(...);
 
 
 
+//! DllField:0x0004CB18 sub_DllField_0004CB18
 extern "C" s32 sub_DllField_0004CB18(s32 arg0, u8 *arg1) {
+    u32 h11;
+    u8* arg1_c50;
     u8 *temp_r1;
     u8 temp_r7;
     s32 temp_r0_2;
@@ -103,24 +106,32 @@ extern "C" s32 sub_DllField_0004CB18(s32 arg0, u8 *arg1) {
     s32 temp_r0;
     s32 temp_sb;
     s16 temp_r4;
-    u8 * h6 = arg1;
-    temp_r1 = h6 + 4;
+    arg1_c50 = arg1;
+    u8 * h6 = arg1_c50;
+    u8 * h6_t58 = h6;
+    temp_r1 = h6_t58 + 4;
     temp_sb = M2C_FIELD(temp_r1, s32 *, 8);
     temp_r7 = (u8) M2C_FIELD(temp_r1, s32 *, 4);
     temp_r4 = (s16) M2C_FIELD(h6, s32 *, 4);
     temp_r6 = M2C_FIELD((M2C_FIELD(sub_DllField_00001048(), u8 **, 0xC)), s32 **, 0x1C);
-    s32 temp_r8 = M2C_FIELD(temp_r6, s32 *, 0x14);
     s16 h10 = temp_r4;
+    s32 temp_r8 = M2C_FIELD(temp_r6, s32 *, 0x14);
     s32 h1 = 0x194;
     s32 h12 = temp_r8;
     if (!(temp_r4 == -2)) {
-        if (h10 == -1) goto block_6;
-        s32 h8 = 0;
-        u32 h11 = sub_DllField_00000B28(h12);
-        if (!(h11 <= (u32) temp_r4)) {
-            if ((s32) temp_r4 >= 0) goto block_12;
+        if (h10 == -1) {
+            goto block_6;
         }
-        sub_DllField_00000330(h8, 0, 0);
+        h11 = sub_DllField_00000B28(h12);
+        if (!(h11 <= (u32) temp_r4)) {
+            if ((s32) temp_r4 >= 0) {
+                goto block_12;
+            }
+        }
+        {
+            s32 arg2_2 = 0;
+            sub_DllField_00000330(0, 0, arg2_2);
+        }
         return 0;
     }
     u8 h5 = temp_r7;
@@ -134,11 +145,13 @@ block_6:
         s32 h15 = h12;
         u16 count = sub_DllField_00000B28(h15);
         for (u32 i = 0; i < count; i++) {
-            s32 h2 = h15;
+            s32 h15_t16 = h15;
+            s32 h2 = h15_t16;
             temp_r0 = sub_DllField_000010A8(h2, i);
             s32 h14 = temp_r0;
             if (h14 != 0) {
-                sub_DllField_000010D0(temp_r7, temp_sb, h14, temp_r6, 0, 0);
+                u8 a_98 = temp_r7;
+                sub_DllField_000010D0(a_98, temp_sb, h14, temp_r6, 0, 0);
             } else {
                 u16 h0;
                 h0 = 0;

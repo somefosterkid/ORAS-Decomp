@@ -115,6 +115,7 @@ extern "C" s32 sub_main_00311368(u8 **arg0, s32 arg1) {
     u8 *temp_r0;
     u8 *temp_r0_4;
     u8 *temp_r0_6;
+    u8 *var_sb;
     u8 *temp_r0_7;
     u8 *temp_r0_8;
     u8 *var_r0;
@@ -123,7 +124,6 @@ extern "C" s32 sub_main_00311368(u8 **arg0, s32 arg1) {
     u8 *var_r3;
     u8 *var_r3_2;
     u8 *var_r6;
-    u8 *var_sb;
     sp0 = arg0_c;
     var_r8 = 0;
     var_sb = 0;

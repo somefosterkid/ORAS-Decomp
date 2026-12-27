@@ -27,13 +27,16 @@ extern "C" void sub_DllSequence_00008C40(u8 *param_1)
         iVar4 = -1;
         const int &jt = iVar3;
         if ((jt < iVar2) || (iVar2 != iVar3)) {
-            if (iVar2 <= iVar3) {
-                iVar4 = iVar3 - iVar2;
+            bool h0 = iVar2 <= iVar3;
+            int h2 = iVar2;
+            if (h2 <= iVar3) {
+                u32 h1 = iVar3 - h2;
+                iVar4 = h1;
             }
             VSlot *vt = *(VSlot **)piVar1;
             vt[0x33](piVar1, *(undefined4 *)(param_1_c + 0x34), (float)iVar4);
-            if (iVar2 <= iVar3) {
-                int iVar2_t88 = iVar2;
+            if (h0) {
+                int iVar2_t88 = h2;
                 iVar4 = iVar3 - iVar2_t88;
             }
             (float)(int)(iVar4);

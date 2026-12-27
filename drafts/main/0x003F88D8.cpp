@@ -150,29 +150,33 @@ extern "C" void sub_main_003F88D8(Unk_main_003F88D8 *self) {
     Unk_main_003F88D8 * self_in = self;
     bool first = Value1(self_in->m_8);
     bool second = Value2(self->m_8, 0x100U);
-    if (first || second) {
+    s32 h0 = first || second;
+    if (h0) {
+        Unk_main_003F88D8 * h4 = self_in;
+        Unk_main_003F88D8 * h2 = h4;
         if (second) {
-            if (!first && self_in->m_c != 0xFF && !nw::ut::CheckFlag<u32>(self_in->m_8, 0x10000U)) {
-                sub_main_0044FC88(self_in->m_10 == 0x1039 ? 0xA0085 : 0xA001B, 0, -1, 0);
+            if (!first && h2->m_c != 0xFF && !nw::ut::CheckFlag<u32>(h2->m_8, 0x10000U)) {
+                sub_main_0044FC88(h2->m_10 == 0x1039 ? 0xA0085 : 0xA001B, 0, -1, 0);
             }
-            if (sub_main_004E3F90(self_in) != 0) {
-                sub_main_003F9F90(self_in);
-                sub_main_003FA810(self_in);
+            if (sub_main_004E3F90(h4) != 0) {
+                Unk_main_003F88D8 * h1 = h4;
+                sub_main_003F9F90(h1);
+                sub_main_003FA810(h4);
             }
         } else {
-            if (sub_main_004E3F90(self_in) != 0) {
-                sub_main_003F9F90(self_in);
-                sub_main_003FA810(self_in);
-                sub_main_003FA74C(self_in);
-                sub_main_003F9F38(self_in);
-                sub_main_003F9C10(self_in);
-                Unk_main_003F88D8_Actor *actor = sub_main_004E3F90(self_in);
+            if (sub_main_004E3F90(h4) != 0) {
+                sub_main_003F9F90(h4);
+                sub_main_003FA810(h4);
+                sub_main_003FA74C(h4);
+                sub_main_003F9F38(h4);
+                sub_main_003F9C10(h4);
+                Unk_main_003F88D8_Actor *actor = sub_main_004E3F90(h4);
                 if (actor != 0 && actor->m_2e5 >= 0) {
-                    sub_main_003F9B48(self_in);
+                    sub_main_003F9B48(h4);
                 }
             }
         }
-        Unk_main_003F88D8 *self_c = self_in;
+        Unk_main_003F88D8 *self_c = h4;
         kind = self_c->m_148 >> 24;
         if (kind == 0xA0 || kind == 0xA1) {
             sub_main_003F23D4(self_c, kind == 0xA0);
@@ -181,8 +185,9 @@ extern "C" void sub_main_003F88D8(Unk_main_003F88D8 *self) {
     if (sub_main_003EAA9C(self_in->m_90, self_in->m_bc, data_005A4310, data_005A4310) != 0 && IsBusy(self_in) && IsHeld(self_in)) {
         kind = self_in->m_148 >> 24;
         if (self_in->m_e8 == 1) {
-            if (kind != 0xA1) {
-                sub_main_003F23D4(self_in, kind == 0xA0);
+            if ((s8)kind != 0xA1) {
+                u32 h3 = kind;
+                sub_main_003F23D4(self_in, h3 == 0xA0);
             }
         } else {
             if (kind == 0xA0) {

@@ -146,6 +146,7 @@ extern "C" bool sub_main_001E8F4C(Unk_main_001E8F4C *self, Unk_ActorHandle *list
             }
         }
     }
-    *result |= 1;
+    u32 *result_s = result;
+    *result_s |= 1;
     return false;
 }

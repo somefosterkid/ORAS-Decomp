@@ -32,13 +32,16 @@ static __forceinline s32 ParticlesCount(Unk_ResParticleSet_002F24A0 *set) {
 extern "C" void sub_main_002F1DE4(MemorySizeCalculator *calc, ResRef<Unk_ResParticleModelData> resource, const ModelSizeArgs &args) {
     calc->Add(0x270);
     MemorySizeCalculator * calc_in = calc;
-    sub_main_002F1ED4(calc_in, resource.m_Data, args, calc);
+    MemorySizeCalculator * h0 = calc;
+    sub_main_002F1ED4(calc_in, resource.m_Data, args, h0);
     s32 count = resource.m_Data->m_ParticleSetsCount;
     for (s32 i = 0; i < count; i++) {
-        Unk_ResParticleSet_002F24A0 *set = SetResource(resource, i);
-        ResRef<ResSceneObjectData> shape = ParticleShape(resource, i);
+        ResRef<Unk_ResParticleModelData> h2 = resource;
+        Unk_ResParticleSet_002F24A0 *set = SetResource(h2, i);
+        ResRef<ResSceneObjectData> shape = ParticleShape(h2, i);
         sub_main_002F3B78(calc_in, ParticlesCount(set));
         Unk_ParticleSetDescription_002F24A0 description;
-        sub_main_002E98D4(calc_in, set, &description);
+        MemorySizeCalculator * h1 = calc_in;
+        sub_main_002E98D4(h1, set, &description);
     }
 }

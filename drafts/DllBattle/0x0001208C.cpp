@@ -53,8 +53,7 @@ static __forceinline bool IsNeeded(const BtlSetupProc *self) {
         return false;
     }
     const Unk_DllBattle_00074AFC_Parties *parties = self->m_parties;
-    const BtlSetupProc *self_s = self;
-    u8 side = self_s->m_ctx->m_815;
+    u8 side = self->m_ctx->m_815;
     if (side >= 4) {
         sub_DllBattle_000003A8(0, 0, 0);
     }
@@ -119,7 +118,7 @@ extern "C" s32 sub_DllBattle_0001208C(BtlSetupProc *self, s32 *step) {
             if (IsNeeded(self)) {
                 self->m_11c = Choice(self);
                 Unk_DllBattle_000752C8_Entry *const &entry = &self->m_entries[0];
-                SendTo(entry, 4, &self->m_11c, 1);
+                SendTo(entry, 0, &self->m_11c, 1);
             }
             (*step)++;
         }
@@ -131,13 +130,14 @@ extern "C" s32 sub_DllBattle_0001208C(BtlSetupProc *self, s32 *step) {
             if (ctx->m_rule->m_4b == 1 && IsMarked(ctx)) {
                 ctx->m_812 = 2;
                 BtlSetupProcFn fn = data_DllBattle_000DB258[28];
-                int const &c0 = 0; self->m_step = c0;
+                int const &c0 = 0;
+                self->m_step = c0;
                 self->m_fn = fn;
             } else {
                 sub_DllBattle_00075018(self);
                 u32 size;
                 s32 kind = 2;
-                s32 index = 0;
+                s32 index = 2;
                 const void *data = sub_DllBattle_00074DA8(self, kind, index, &size);
                 if (data == 0) {
                     *step += 2;
@@ -166,7 +166,8 @@ extern "C" s32 sub_DllBattle_0001208C(BtlSetupProc *self, s32 *step) {
     case 6:
         if (sub_DllBattle_00075150(self)) {
             sub_DllBattle_000750D8(self);
-            switch (self->m_result) {
+            u8 h1 = self->m_result;
+            switch (h1) {
             case 2:
                 *step = 0;
                 break;
@@ -178,7 +179,8 @@ extern "C" s32 sub_DllBattle_0001208C(BtlSetupProc *self, s32 *step) {
                 break;
             case 4:
                 {
-                    u8 result = sub_DllBattle_00074AFC(self->m_work->m_4328, self->m_work);
+                    Unk_DllBattle_00074AFC_Work * h0 = self->m_work;
+                    u8 result = sub_DllBattle_00074AFC(h0->m_4328, h0);
                     if (self->m_ctx->m_812 == 7) {
                         self->m_ctx->m_812 = result;
                     }

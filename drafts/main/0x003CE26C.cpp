@@ -84,24 +84,29 @@ extern "C" s32 sub_main_00113548(...);
 
 //! 0x003CE26C sub_main_003CE26C
 extern "C" void sub_main_003CE26C(u8 *arg0, u8 *arg1, s32 arg2, s32 arg3, s32 arg4) {
+    s32 h0 = arg3;
     u8*arg1_c = arg1;
     s32 arg3_c47 ;
-    arg3_c47 = arg3;
+    arg3_c47 = (u16)h0;
     s32 arg4_c29 = arg4;
     u32 temp_r8;
     u32 temp_r8_c;
     s32 temp_sb;
+    u16 h3 = M2C_FIELD(arg0, u16 *, 0);
     u16 temp_sb_c;
-
-    temp_sb = M2C_FIELD(arg0, u16 *, 0);
+    u16 h4 = h3;
+    temp_sb = h4;
+    { u16 *g_2 = &M2C_FIELD(arg0, u16 *, 2); u16 h1 = (*g_2);
     temp_sb_c = temp_sb;
-    temp_r8 = M2C_FIELD(arg0, u16 *, 2);
+    temp_r8 = h1;
     temp_r8_c = temp_r8;
     sub_main_00113548(arg1_c);
     M2C_FIELD(arg1_c, s8 *, 0) = 1;
     M2C_FIELD(arg1_c, u16 *, 2) = temp_sb_c;
     M2C_FIELD(arg1_c, u16 *, 4) = temp_r8_c;
-    M2C_FIELD(arg1_c, u16 *, 8) = (u16) ((((0xF & arg2) | (M2C_FIELD(arg1_c, u16 *, 8) & ~0xF)) & ~0xF0) | (0xF0 & (arg3_c47 * 0x10)));
+    u32 h2 = (0xF & arg2) | (M2C_FIELD(arg1_c, u16 *, 8) & ~0xF);
+    M2C_FIELD(arg1_c, u16 *, 8) = (u16) (((h2) & ~0xF0) | (0xF0 & (arg3_c47 * 0x10)));
     s32 arg4_c29_t96 = arg4_c29;
-    M2C_FIELD(arg1_c, s8 *, 9) = (s8) arg4_c29_t96;
+    s32 h5 = arg4_c29_t96;
+    { u8 *g_9 = &M2C_FIELD(arg1_c, u8 *, 9); (*g_9) = (s8) h5; } }
 }

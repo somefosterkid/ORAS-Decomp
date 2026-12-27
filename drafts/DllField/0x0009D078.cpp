@@ -191,7 +191,8 @@ extern "C" s32 sub_DllField_0009D078(u8 *arg0) {
         temp_r6 = sub_DllField_00004B68(temp_r5);
         sp0[0] = sub_DllField_00000360(M2C_FIELD(arg0, u8 **, 0x60));
         M2C_FIELD(sp0, u8 * *, 0x4) = M2C_FIELD(arg0, u8 **, 0);
-        sp0[2] = temp_r6;
+        s32 h2 = temp_r6;
+        sp0[2] = h2;
         sub_DllField_0009E3D4(M2C_FIELD(arg0, u8 **, 0x100), M2C_FIELD(arg0, s32 *, 0x24), M2C_FIELD(arg0, u8 **, 0x2C), M2C_FIELD(arg0, u8 **, 0x60));
         sub_DllField_00078CF8(M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x100), s32 *, 0xB7C), temp_r5);
         temp_r6_2 = M2C_FIELD(arg0, u8 **, 0x100);
@@ -212,8 +213,9 @@ extern "C" s32 sub_DllField_0009D078(u8 *arg0) {
         M2C_FIELD(sp0, u8 * *, 0x18) = arg0;
         var_r0_3 = sub_DllField_000001F8(0x708, M2C_FIELD(arg0, s32 *, 4));
         if (!(var_r0_3 == 0)) {
+            s32 h0 = 0;
             temp_r5_2 = sub_DllField_00000F80(M2C_FIELD(arg0, u8 **, 0) + 0x84, 2);
-            var_r0_3 = sub_DllField_0003832C(var_r0_3, &sp0[0], sub_DllField_00000F80(M2C_FIELD(arg0, u8 **, 0) + 0x84, 3), temp_r5_2);
+            var_r0_3 = sub_DllField_0003832C(var_r0_3, &sp0[h0], sub_DllField_00000F80(M2C_FIELD(arg0, u8 **, h0) + 0x84, 3), temp_r5_2);
         }
         M2C_FIELD(arg0, u8 **, 0x19C) = var_r0_3;
         temp_r5_3 = M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x60), u8 **, 0x1C), s32 *, 0x188);
@@ -234,12 +236,13 @@ extern "C" s32 sub_DllField_0009D078(u8 *arg0) {
         }
         M2C_FIELD(arg0, u8 **, 0x1D0) = temp_r0_3;
         temp_r0_4 = sub_DllField_000001F8(0xDC, M2C_FIELD(arg0, s32 *, 4));
+        u8 * h1 = temp_r0_4;
         if (!(temp_r0_4 != 0)) {
             var_r5 = 0;
         } else {
             M2C_FIELD(temp_r0_4, s32 **, 0x4C) = &data_DllField_001073B0;
             M2C_FIELD(temp_r0_4, s8 *, 0x50) = 0;
-            temp_r0_5 = temp_r0_4 + 0x80;
+            temp_r0_5 = h1 + 0x80;
             M2C_FIELD(temp_r0_4, s32 *, 0x80) = 0;
             Piece1(temp_r0_5);
             M2C_FIELD(temp_r0_5, s32 *, 0x1C) = 0;

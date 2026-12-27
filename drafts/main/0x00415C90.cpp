@@ -84,6 +84,7 @@ static inline u32 M2C_rev16(u32 x) { return ((x >> 8) & 0x00FF00FFU) | ((x << 8)
 
 
 extern "C" s32 sub_main_00415C90(u8 *arg0, s32 *arg1) {
+    u8 * h1 = arg0;
     s32 temp_r2_2;
     s8 temp_ip;
     s8 temp_r0_4;
@@ -97,23 +98,24 @@ extern "C" s32 sub_main_00415C90(u8 *arg0, s32 *arg1) {
     u8 *temp_r0;
     u8 *temp_r0_2;
     u8 *temp_r0_3;
-    temp_r4 = M2C_FIELD(arg0, s8 *, 0);
+    temp_r4 = M2C_FIELD(h1, s8 *, 0);
     if ((u32) (temp_r4 - 0x30) < 0xAU) {
-        u8 *base1 = arg0 + 1;
+        u8 *base1 = h1 + 1;
         temp_ip = M2C_FIELD(base1, s8 *, 0);
+        s32 h0 = 0x30;
         if ((u32) (temp_ip - 0x30) < 0xAU) {
             temp_r2 = M2C_FIELD(base1, s8 *, 1);
             temp_r2_c = temp_r2;
             if ((u32) (temp_r2_c - 0x30) < 0xAU) {
                 s32 val = 0xA;
                 s32 val_2 = 0xA;
-                temp_r2_2 = ((((((temp_r4 - 0x30) * val) - 0x30) + temp_ip) * val_2) - 0x30) + temp_r2_c;
+                temp_r2_2 = ((((((temp_r4 - 0x30) * val) - 0x30) + temp_ip) * val_2) - h0) + temp_r2_c;
                 if ((u32) (temp_r2_2 - 0x64) < 0x384U) {
                     if (arg1 != 0) {
                         *arg1 = temp_r2_2;
                     }
-                    temp_r0 = arg0 + 3;
-                    temp_r1 = M2C_FIELD(arg0, s8 *, 3);
+                    temp_r0 = h1 + 3;
+                    temp_r1 = M2C_FIELD(h1, s8 *, 3);
                     if (((u32) (temp_r1 - 0x30) > 9U) && ((u32) (temp_r1 - 0x41) > 0x19U) && ((u32) (temp_r1 - 0x61) > 0x19U)) {
                         if (temp_r1 == 0x5F) {
                             goto block_12;

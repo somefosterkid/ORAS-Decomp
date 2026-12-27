@@ -87,8 +87,10 @@ static __forceinline void ReadTouch(Unk_DllBag_vtable_00015C68 *self)
     Unk_DllBag_MainSystemView *work = self->m_58;
     u16 x;
     u16 y;
+    u16 *px = &x;
+    u16 *py = &y;
     void *panel = work->m_4->m_10;
-    sub_DllBag_00000258(panel, &x, &y);
+    sub_DllBag_00000258(panel, px, py);
     Unk_DllBag_vtable_00015C88 *view = work->m_0;
     sub_DllBag_00000570(view->m_8, 2, 0, x, y);
     work->m_36 = x;
@@ -125,6 +127,11 @@ static __forceinline bool CanUse(Unk_DllBag_vtable_00015C68 *self, u32 item)
         return false;
     }
     return true;
+}
+
+static __forceinline void UpdateMember(Unk_DllBag_MainSystemEnv *env, void *mon)
+{
+    sub_DllBag_000005B0(env->m_10, mon, 1);
 }
 
 static __forceinline s32 StartProcess(Unk_DllBag_vtable_00015C68 *self, s32 next)
@@ -168,7 +175,7 @@ extern "C" s32 sub_DllBag_00005810(Unk_DllBag_vtable_00015C68 *self)
             if (row != 0xFF) {
                 f32 top;
                 sub_DllBag_000002D0(work->m_14, 0, &top);
-                u32 to = row + (u32)top;
+                u32 to = (u32)top + row;
                 sub_DllBag_00000580(env->m_0->m_30, env->m_34, (u32)work->m_40 + work->m_3c, to);
                 if (row == 6) {
                     row = 5;
@@ -231,21 +238,22 @@ extern "C" s32 sub_DllBag_00005810(Unk_DllBag_vtable_00015C68 *self)
                 if (items[0] == 5) {
                     sub_DllBag_0000B43C(self, slot, 0);
                     sub_DllBag_000001E0(work->m_0->m_58, 0);
-                    if (self->m_58->m_5c != 0) {
+                    bool changed = self->m_58->m_5c == 0;
+                    if (!changed) {
                         sub_DllBag_000001E8(work->m_0->m_8, 2, 0, 0);
                         sub_DllBag_0000A840(work->m_0, &self->m_5c, 2, 0, work->m_5c, work->m_58);
                         work->m_128 = 0;
                         return StartProcess(self, 0x13);
                     }
-                    s32 changed = 1;
                     sub_DllBag_000003B8(work->m_58, work->m_4c.m_0);
                     sub_DllBag_000003A8(env->m_0->m_30, work->m_4c.m_0, 1, self->m_5c.field_4);
                     sub_DllBag_0000C824(self, work->m_4c.m_0);
                     s32 form = sub_DllBag_000005A0(work->m_58, work->m_4c.m_0);
-                    if (sub_DllBag_000003F8(work->m_58) != form) {
+                    s32 current = sub_DllBag_000003F8(work->m_58);
+                    if (current != form) {
                         sub_DllBag_00008DEC(self, work->m_5e, work->m_4c.m_0, 6, 0);
                         sub_DllBag_000005A8(work->m_58, form);
-                        sub_DllBag_000005B0(env->m_10, work->m_58, 1);
+                        UpdateMember(env, work->m_58);
                         work->m_124[0] = changed;
                     }
                     Vec3Ret pos = GetIconPos(table, icon, work->m_0);

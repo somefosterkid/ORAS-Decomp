@@ -81,6 +81,7 @@ extern "C" s32 sub_DllBag_0000D590(Unk_DllBag_D590_Self *self) {
         }
     }
     result = sub_DllBag_0000B004(flow->m_4);
+    s32 h0 = result - 9;
     switch (result) {
     case 1:
         sub_DllBag_0000AFAC(flow->m_0, self->m_5c, 0);
@@ -127,7 +128,7 @@ extern "C" s32 sub_DllBag_0000D590(Unk_DllBag_D590_Self *self) {
             req->m_words[8] = 0;
             req->m_words[9] = 0;
             req->m_words[10] = 0;
-            req->m_head.m_kind = result - 9;
+            req->m_head.m_kind = h0;
             req->m_head.m_value = self->m_8.m_34;
             return 8;
         }

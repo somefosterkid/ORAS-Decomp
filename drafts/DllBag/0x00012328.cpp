@@ -11,7 +11,6 @@ extern "C" int sub_DllBag_000006D8(Unk_DllBag_Window_00012328 *a0, s32 a1, s32 a
 extern "C" __softfp void sub_DllBag_00012328(Unk_sub_DllBag_00012328_Arg0 *arg0, const u16 *values, s32 numeric, s32 visible, f32 value)
 {
     Unk_DllBag_Ids_00012328 table = data_DllBag_00015400.m_2fc;
-    const s32 *ids = &table.m_0;
     if (visible != 0) {
         sub_DllBag_000001E8(arg0->m_8, 2, 0x29, 1);
         sub_DllBag_000001E8(arg0->m_8, 2, 0x2C, 1);
@@ -20,16 +19,26 @@ extern "C" __softfp void sub_DllBag_00012328(Unk_sub_DllBag_00012328_Arg0 *arg0,
         sub_DllBag_000001E8(arg0->m_8, 2, 0x38, 1);
         sub_DllBag_000001E8(arg0->m_8, 2, 0x3C, 1);
         sub_DllBag_000001E8(arg0->m_8, 2, 0x40, 1);
-        { u32 i = 0; for (;;) { if (i >= 6) break; 
-            sub_DllBag_000001E8(arg0->m_8, 2, ids[i], 1);
-            if (numeric == 0) {
-                f32 value_in = value;
-                sub_DllBag_000006D8(arg0->m_8, 0, values[i], 3, 0, 1);
-                { Unk_DllBag_Window_00012328 * *g_8 = &arg0->m_8; sub_DllBag_000001D8((*g_8), 2, ids[i], 0x7F, value_in); }
-} else {
-                sub_DllBag_00000548(arg0->m_8, 2, ids[i], 0x9E, values[i], 3, 0, 0, 1);
+        {
+            u32 i = 0;
+            for (;;) {
+                if (i >= 6) {
+                    break;
+                }
+                sub_DllBag_000001E8(arg0->m_8, 2, (&table.m_0)[i], 1);
+                if (numeric == 0) {
+                    f32 value_in = value;
+                    sub_DllBag_000006D8(arg0->m_8, 0, values[i], 3, 0, 1);
+                    {
+                        Unk_DllBag_Window_00012328 * *g_8 = &arg0->m_8;
+                        sub_DllBag_000001D8((*g_8), 2, (&table.m_0)[i], 0x7F, value_in);
+                    }
+                } else {
+                    sub_DllBag_00000548(arg0->m_8, 2, (&table.m_0)[i], 0x9E, values[i], 3, 0, 0, 1);
+                }
+                i++;
             }
-          i++; } }
+        }
     } else {
         sub_DllBag_000001E8(arg0->m_8, 2, 0x29, 0);
     }

@@ -85,13 +85,13 @@ template <class T, class U> static inline T M2C_bitcast(U x) { return sizeof(T) 
 
 extern "C" s32 sub_DllSangoZukan_000185C4(u8 *arg0, u32 arg1, u32 arg2, s32 arg3, f32 *arg4) {
     f32 *arg4_c = arg4;
+    f32 temp_s4;
+    f32 temp_s6;
     f32 temp_s1;
     f32 temp_s1_2;
+    f32 temp_s5;
     f32 temp_s2;
     f32 temp_s3;
-    f32 temp_s4;
-    f32 temp_s5;
-    f32 temp_s6;
     u16 temp_r4;
     u16 temp_r4_c;
     u16 temp_r5;
@@ -99,22 +99,27 @@ extern "C" s32 sub_DllSangoZukan_000185C4(u8 *arg0, u32 arg1, u32 arg2, s32 arg3
         return 0;
     }
     temp_r5 = M2C_FIELD(arg0, u16 *, 0x24);
-    temp_r4 = M2C_FIELD(arg0, u16 *, 0x26);
+    u8* a_72 = arg0;
+    temp_r4 = M2C_FIELD(a_72, u16 *, 0x26);
+    u8 * h5 = arg0;
+    s16 h1 = M2C_FIELD(h5, s16 *, 0x28);
+    f32 h7 = (f32) arg2;
+    temp_s1 = 120.0f - h7;
     temp_r4_c = temp_r4;
-    temp_s1 = 120.0f - (f32) arg2;
-    temp_s6 = (f32) M2C_FIELD(arg0, s16 *, 0x28);
-    u8 *arg0_in1 = arg0;
+    f32 h0 = 0.5f;
+    temp_s6 = (f32) h1;
+    u8 *arg0_in1 = h5;
     temp_s4 = (f32) M2C_FIELD(arg0_in1, s16 *, 0x2A);
     u32 arg1_in = arg1;
     temp_s2 = (f32) arg1_in - 160.0f;
     temp_s5 = (f32) temp_r5 * 0.5f;
-    temp_s3 = (f32) temp_r4_c * 0.5f;
+    temp_s3 = (f32) temp_r4_c * h0;
     if (!(arg3 != 0)) {
         if (!((temp_s6 - temp_s5) > temp_s2)) {
         } else {
             return 0;
         }
-        if ((temp_s6 + temp_s5) >= temp_s2) {
+        if ((temp_s5 + temp_s6) >= temp_s2) {
         } else {
             goto block_16;
         }
@@ -122,11 +127,12 @@ extern "C" s32 sub_DllSangoZukan_000185C4(u8 *arg0, u32 arg1, u32 arg2, s32 arg3
         } else {
             goto block_16;
         }
-        if ((temp_s4 + temp_s3) >= temp_s1) {
+        if ((temp_s3 + temp_s4) >= temp_s1) {
         } else {
             goto block_16;
         }
     }
+    f32 h3 = 0.0f;
     if (M2C_FIELD(M2C_FIELD(arg0_in1, u8 **, 0x18), u8 *, 8) != 0) {
         temp_s1_2 = (temp_s6 - temp_s5) + 8.0f;
         if (temp_s1_2 > temp_s2) {
@@ -134,12 +140,13 @@ extern "C" s32 sub_DllSangoZukan_000185C4(u8 *arg0, u32 arg1, u32 arg2, s32 arg3
             goto block_12;
         }
 block_8:
-        *arg4_c = 0.0f;
+        *arg4_c = h3;
     } else {
         if (!(((f32) ((temp_s4 + temp_s3) - 8.0f)) >= temp_s1)) {
             goto block_8;
         }
-        if (((temp_s4 - temp_s3) + 8.0f) > temp_s1) {
+        f32 h2 = temp_s4 - temp_s3;
+        if (((h2) + 8.0f) > temp_s1) {
             float const &c1 = 1.0f;
             *arg4_c = c1;
             goto block_15;
@@ -147,7 +154,8 @@ block_8:
         *arg4_c = (((f32) ((temp_s4 + temp_s3) - 8.0f)) - temp_s1) / (f32) (temp_r4_c - 0x10);
         goto block_15;
 block_12:
-        if (!(((temp_s6 + temp_s5) - 8.0f) >= temp_s2)) {
+        f32 h6 = temp_s5 + temp_s6;
+        if (!(((h6) - 8.0f) >= temp_s2)) {
 block_13:
             float const &c1 = 1.0f;
             *arg4_c = c1;
@@ -158,5 +166,6 @@ block_13:
 block_15:
     return 1;
 block_16:
-    return 0;
+    s32 h4 = 0;
+    return h4;
 }

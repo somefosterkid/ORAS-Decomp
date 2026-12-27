@@ -49,8 +49,6 @@ template <class T, class U> static inline T M2C_bitcast(U x) { return sizeof(T) 
 #define M2C_PREFETCH(addr) (0)
 #define M2C_PREFETCH_STORE(addr) (0)
 
-static inline u32 M2C_ror(u32 x, u32 s) { return (x >> (s & 31)) | (x << ((32 - s) & 31)); }
-static inline u32 M2C_rev16(u32 x) { return ((x >> 8) & 0x00FF00FFU) | ((x << 8) & 0xFF00FF00U); }
 #define GLUE_F64(a, b) (0.0)
 #define MULT_HI(a, b) ((s32) (((s64) (s32) (a) * (s32) (b)) >> 32))
 #define MULTU_HI(a, b) ((u32) (((u64) (u32) (a) * (u32) (b)) >> 32))
@@ -105,37 +103,41 @@ typedef unsigned long long ulonglong;
 typedef long long longlong;
 typedef unsigned long long undefined8;
 extern "C" f32 sub_main_00347F38(s32 arg0, u8 *arg1) {
+    f32 h0;
     Vec3 sp8;
     Vec3 sp28;
     f32 temp_s19;
     f32 temp_s3;
     f32 temp_s3_2;
+    f32 h2 = 1.0f;
     f32 var_s0;
     f32 var_s0_2;
     f32 var_s0_3;
     f32 var_s1;
     f32 var_s2;
-
-    sp8.Set(0.0f, 1.0f, 0.0f);
-    {
+    { float k0 = 0.0f; sp8.Set(0.0f, h2, k0);
+     }{
         Vec3 sp1C;
         sub_main_0034D768(arg0 + 0x20, &sp1C);
         temp_s3 = M2C_FIELD(arg1, f32 *, 0);
         if ((sp1C.x == temp_s3) && (sp1C.y == M2C_FIELD(arg1, f32 *, 4)) && (sp1C.z == M2C_FIELD(arg1, f32 *, 8))) {
-            sp28.Set(0.0f, -1.0f, 0.0f);
-            var_s2 = sp28.x;
+            { float k1 = -1.0f; sp28.Set(0.0f, k1, 0.0f);
+             }var_s2 = sp28.x;
             var_s0_2 = sp28.y;
             var_s1 = M2C_FIELD((s32 *)&sp28.y, f32 *, 4);
         } else {
-            var_s0_2 = M2C_FIELD(arg1, f32 *, 4) - M2C_FIELD(&sp1C.y, f32 *, 0);
+            u8 * h3 = arg1;
+            var_s0_2 = M2C_FIELD(h3, f32 *, 4) - M2C_FIELD(&sp1C.y, f32 *, 0);
             var_s1 = M2C_FIELD((arg1 + 4), f32 *, 4) - M2C_FIELD(&sp1C.y, f32 *, 4);
         }
     }
-    temp_s3_2 = 1.0f / sqrtf((var_s2 * var_s2) + (var_s0_2 * var_s0_2) + (var_s1 * var_s1));
+    h0 = 1.0f;
+    temp_s3_2 = h0 / sqrtf((var_s1 * var_s1) + (var_s2 * var_s2) + (var_s0_2 * var_s0_2));
     temp_s19 = var_s2 * temp_s3_2;
-    var_s0_3 = (sp8.x * temp_s19) + (sp8.y * (var_s0_2 * temp_s3_2)) + (sp8.z * (var_s1 * temp_s3_2));
+    f32 h1 = temp_s19 * sp8.x;
+    var_s0_3 = (h1) + (sp8.y * (var_s0_2 * temp_s3_2)) + (sp8.z * (var_s1 * temp_s3_2));
     if (M2C_BITWISE(s32, var_s0_3) > 0x3F800000) {
-        var_s0_3 = 1.0f;
+        var_s0_3 = h0;
     } else if (M2C_BITWISE(u32, var_s0_3) > 0xBF800000U) {
         var_s0_3 = -1.0f;
     }

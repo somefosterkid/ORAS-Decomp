@@ -144,11 +144,12 @@ block_6:
     if (temp_r0 > rhs) {
         TwinHeld(0);
     }
+    u8 * h0 = arg0;
     if (M2C_FIELD(arg0, u32 *, 0xC0) != 0) {
         if (M2C_FIELD(arg0, s32 **, 0xB0) != 0) {
             sub_00126174(0, 0, 0);
         }
-        temp_r5 = M2C_FIELD(arg0, u32 *, 0xC0);
+        temp_r5 = M2C_FIELD(h0, u32 *, 0xC0);
         temp_r0_2 = _Znaj(temp_r5 * 4, arg1);
         M2C_FIELD(arg0, s32 **, 0xB0) = temp_r0_2;
         if (temp_r5 != 0) {
@@ -173,11 +174,11 @@ block_6:
     M2C_FIELD(arg0, s32 **, 0xB8) = temp_r0_4;
     temp_r0_5 = M2C_FIELD(arg0, s32 *, 0xC4);
     if (temp_r0_5 > 0) {
+        var_r1_2 = 0;
         var_r0_3 = temp_r0_5 & 1;
         if (var_r0_3 == 1) {
             *temp_r0_4 = 0;
         }
-        var_r1_2 = 0;
         if (var_r0_3 == 1) {
             var_r1_2 = 1;
         }

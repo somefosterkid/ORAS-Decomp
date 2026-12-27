@@ -83,15 +83,16 @@ typedef s64 M2C_UNK64;
 extern "C" s32 sub_DllBattle_00071F78(...);
 
 extern "C" void sub_DllBattle_0006AE5C(u8 *arg0, u8 *arg1, u32 arg2, s32 arg3) {
-    
-    
-    
-
+    s32 arg3_s = arg3;
+    u32 h0 = arg2;
     u8 temp_r7 = M2C_FIELD(arg1, u8 *, 0x19);
     if (arg2 < 6U) {
         u16 var_r0 = 1;
         do {
-            { s32 *at_0 = &M2C_FIELD((arg1 + (var_r0 * 4)), s32 *, 0x1C); *at_0 = 0; }
+            {
+                s32 *at_0 = &M2C_FIELD((arg1 + (var_r0 * 4)), s32 *, 0x1C);
+                *at_0 = 0;
+            }
             M2C_FIELD((arg0 + var_r0), s8 *, 0xB4) = 0;
             s32 temp_z = var_r0 == 2;
             if (temp_z) {
@@ -103,10 +104,13 @@ extern "C" void sub_DllBattle_0006AE5C(u8 *arg0, u8 *arg1, u32 arg2, s32 arg3) {
     }
     M2C_FIELD((arg1 + (arg2 * 4)), s32 *, 0x1C) = arg3;
     M2C_FIELD((arg1 + arg2), s8 *, 0xB4) = 0;
-    { s32 ld0 = M2C_FIELD(arg0, s32 *, 0xC); sub_DllBattle_00071F78(ld0, 0x10, temp_r7, (u8) arg2, arg3);
-     }if (arg2 < 6U) {
-        if ((arg2 == 5) && ((arg3 & 7) == 1)) {
-            if ((arg3 & 0x1F8) == 0x78) {
+    {
+        s32 ld0 = M2C_FIELD(arg0, s32 *, 0xC);
+        sub_DllBattle_00071F78(ld0, 0x10, temp_r7, (u8) h0, arg3_s);
+    }
+    if (arg2 < 6U) {
+        if ((arg2 == 5) && ((arg3_s & 7) == 1)) {
+            if ((arg3_s & 0x1F8) == 0x78) {
                 arg2 = 6;
             }
         }

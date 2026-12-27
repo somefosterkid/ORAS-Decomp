@@ -21,11 +21,16 @@ static __forceinline CroScene* StartNuts(CroSceneOwner* owner)
 
 extern "C" void sub_main_00367E08(Unk_main_NutsParent* self, u32 a2, u32 a3)
 {
-  CroScene* scene = StartNuts(self->m_14);
-  Unk_main_NutsStartArg arg;
-  arg.m_parent = self;
-  arg.m_4 = self->m_1c;
-  arg.m_8 = a3;
-  arg.m_c = a2;
-  sub_main_0019BFE0(scene, &arg);
+    Unk_main_NutsParent* h4 = self;
+    u32 h3 = a2;
+    Unk_main_NutsParent* h1 = self;
+    Unk_main_NutsParent* h0 = h4;
+    CroSceneOwner * h2 = self->m_14;
+    CroScene* scene = StartNuts(h2);
+    Unk_main_NutsStartArg arg;
+    arg.m_parent = h0;
+    arg.m_4 = h1->m_1c;
+    arg.m_8 = a3;
+    arg.m_c = h3;
+    sub_main_0019BFE0(scene, &arg);
 }

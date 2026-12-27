@@ -80,7 +80,8 @@ extern "C" undefined4 sub_main_0041A8A0(u8 *param_1, int param_2, int *param_3) 
     if (!(*psVar7 == 0x10)) {
         if (param_2 == 9) {
             iVar5 = *param_3;
-            iVar6 = *(int *)(iVar5 + 0x58);
+            int * h2 = (int *)(iVar5 + 0x58);
+            iVar6 = *h2;
             if (0 < iVar6) {
                 if (*(char *)(iVar5 + 0x48) == '\0') {
                     in_s0 = sub_main_004C41B0(iVar5);
@@ -98,9 +99,10 @@ extern "C" undefined4 sub_main_0041A8A0(u8 *param_1, int param_2, int *param_3) 
             iVar6 = *param_3;
             iVar5 = param_3[2];
             in_s0 = sub_main_0056DD9C(iVar6);
+            float h0 = *(float *)(iVar6 + 0x30);
             *(int *)(iVar6 + 0x2c) = iVar5;
             uVar2 = 3;
-            *(float *)(iVar6 + 0x30) = *(float *)(iVar6 + 0x30) + in_s0;
+            *(float *)(iVar6 + 0x30) = in_s0 + h0;
         } else {
             uVar2 = 0;
         }
@@ -131,8 +133,10 @@ extern "C" undefined4 sub_main_0041A8A0(u8 *param_1, int param_2, int *param_3) 
             }
             break;
         case 0xff:
+            u8 * h3 = param_1_c;
+            short * h1 = psVar7;
             {
-                uVar2 = Step1(param_1_c, param_3, cVar1, uVar2, puVar4, iVar5, psVar7, uStack_30);
+                uVar2 = Step1(h3, param_3, cVar1, uVar2, puVar4, iVar5, h1, uStack_30);
                 uVar2 = 1;
             }
             break;

@@ -27,17 +27,22 @@ static __forceinline bool Ask1(Unk_DllSangoZukan_Flow140FC *self) {
     return false;
 }
 
-extern "C" void sub_DllSangoZukan_0001D694(Unk_DllSangoZukan_Flow140FC *self, u16 species) {
-    if (!Ask1(self)) {
-        for (s16 i = 0; i < self->m_138; i++) {
+static inline void TwinHeld(Unk_DllSangoZukan_Flow140FC * self, int kHeld)
+{
+        for (s16 i = kHeld; i < self->m_138; i++) {
             nw::lyt::Pane *pane = self->m_13C[i].m_10;
             pane->SetVisible(false);
         }
         sub_DllSangoZukan_00017B00(self->m_630);
+}
+
+extern "C" void sub_DllSangoZukan_0001D694(Unk_DllSangoZukan_Flow140FC *self, u16 species) {
+    if (!Ask1(self)) {
+        TwinHeld(self, 0);
     }
-    s32 num = 0;
     self->m_66E = 1;
     u16 no = species;
+    s32 num = 0;
     sub_DllSangoZukan_000008E8(no, 0);
     u32 total = sub_DllSangoZukan_000008F0(0x20);
     sub_DllSangoZukan_00000900(no);
@@ -172,17 +177,18 @@ extern "C" void sub_DllSangoZukan_0001D694(Unk_DllSangoZukan_Flow140FC *self, u1
                 self->m_5F0 = 3;
             }
             for (u32 i = normal; i < total; i++) {
+                s16 h0 = (s16)((s16)num + 1);
                 {
                     s32 num_in = num;
                     self->m_13C[num_in].m_4 = base;
                 }
-                self->m_13C[num].m_4.m_2 = i;
                 self->m_13C[num].m_2 = 0;
-                num = (s16)(num + 1);
+                self->m_13C[num].m_4.m_2 = i;
+                num = h0;
                 self->m_13C[num].m_4 = self->m_13C[num - 1].m_4;
                 self->m_13C[num].m_4.m_4 = 1;
                 self->m_13C[num].m_2 = 0;
-                num = (s16)(num + 1);
+                num = h0;
             }
         }
     }

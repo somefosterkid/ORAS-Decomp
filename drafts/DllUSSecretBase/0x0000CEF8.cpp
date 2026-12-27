@@ -150,7 +150,7 @@ extern "C" void sub_DllUSSecretBase_0000CEF8(u8 *arg0) {
     s32 temp_r0;
     temp_r8 = M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x1C4), u8 **, 0x10C);
     temp_fp = *M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x1C0), s32 **, 0x1C) + 0x20400;
-    temp_sb = M2C_FIELD(temp_r8, s32 *, 0x7C);
+    { s32 rc = M2C_FIELD(temp_r8, s32 *, 0x7C); temp_sb = rc; }
     sub_DllUSSecretBase_000006C0(temp_fp);
     if (!(sub_DllUSSecretBase_00000758(temp_fp) == 0)) {
         var_r4 = 0;
@@ -158,11 +158,14 @@ extern "C" void sub_DllUSSecretBase_0000CEF8(u8 *arg0) {
             if (sub_DllUSSecretBase_000007F8(temp_fp, var_r4, &spA8) != 0) {
                 sub_DllUSSecretBase_00000800(&sp50, &spA8);
                 if (sub_DllUSSecretBase_00000808(&sp50) != 0) {
-                    temp_r6 = M2C_FIELD(arg0, u8 **, 0x2C);
+                    { u8 * rc = M2C_FIELD(arg0, u8 **, 0x2C); temp_r6 = rc; }
                     temp_r2 = sub_DllUSSecretBase_00000798(var_r4);
-                    { s32 arg1_2 = 4; var_r0 = M2C_FIELD(temp_r6, u8 **, arg1_2); }
-                    temp_ip = M2C_FIELD((temp_r6 + 4), u32 *, 4);
                     var_r1 = 0;
+                    {
+                        s32 arg1_2 = 4;
+                        var_r0 = M2C_FIELD(temp_r6, u8 **, arg1_2);
+                    }
+                    temp_ip = M2C_FIELD((temp_r6 + 4), u32 *, 4);
                     if (!IsIndexValid(0, temp_ip)) {
                         goto block_11;
                     }

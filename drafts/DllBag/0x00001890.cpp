@@ -211,9 +211,9 @@ extern "C" s32 sub_DllBag_00001890(Unk_DllBag_Self_00001890 *self)
     case 9:
     case 10:
         {
+            Unk_DllBag_Flags_00001890 *fl = &self->m_8;
             u16 item = ctx->m_4c;
             Unk_DllBag_Ctx_00001890 *c = self->m_58;
-            Unk_DllBag_Flags_00001890 *fl = &self->m_8;
             void *data = sub_DllBag_00000318(item);
             if (data == 0) {
                 sub_DllBag_00000218(0, 0, 0);

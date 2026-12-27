@@ -122,11 +122,12 @@ extern "C" s32 sub_DllBattle_00011DD8(u8 *arg0) {
     s16 temp_r0;
     u8 var_r3;
     u8 *temp_r0_2;
+    u8 * h0 = M2C_FIELD(arg0, u8 **, 0x10);
     u8 *temp_r2;
     undefined4 uVar5;
-    temp_r0 = sub_DllBattle_00074A14(M2C_FIELD(arg0, u8 **, 0x10));
+    temp_r0 = sub_DllBattle_00074A14(h0);
     M2C_FIELD(arg0, s16 *, 0xA8) = temp_r0;
-    temp_r0_2 = M2C_FIELD(arg0, u8 **, 0x10);
+    temp_r0_2 = h0;
     u8 * temp_r0_2_in = temp_r0_2;
     M2C_FIELD(arg0, s16 *, 0xA6) = (s16) M2C_FIELD(temp_r0_2_in, s8 *, 0x815);
     temp_r2 = M2C_FIELD(temp_r0_2, u8 **, 0x10);
@@ -139,30 +140,34 @@ extern "C" s32 sub_DllBattle_00011DD8(u8 *arg0) {
     }
     goto block_9;
     for (;;) {
+        s32 * h1 = &M2C_FIELD(arg0, s32 *, 0);
         switch (var_r3) {
         default:
-            if (temp_r0 != 1) {
+            if ((u16)temp_r0 == 1) {
+            } else {
                 goto block_26;
             }
             goto block_28;
 block_9:
             s32 val = M2C_FIELD(temp_r2, s32 *, 0x60);
-            if ((!(val != 1))) {
-                var_r3 = 2;
-            } else {
+            s32 * h3 = &M2C_FIELD(&data_DllBattle_000DB368, s32 *, 0);
+            s32 h4 = !((!(val != 1)));
+            if (h4) {
                 var_r3 = 3;
+            } else {
+                var_r3 = 2;
             }
             continue;
         case 1:
-            CopyBlockTo<u32, 2>((u32 *) &M2C_FIELD(arg0, s32 *, 0), (const u32 *) &M2C_FIELD(&data_DllBattle_000DB368, s32 *, 0));
+            CopyBlockTo<u32, 2>((u32 *) &M2C_FIELD(arg0, s32 *, 0), (const u32 *) h3);
             M2C_FIELD(arg0, s32 *, 8) = 0;
             break;
         case 2:
-            CopyBlockTo<u32, 2>((u32 *) &M2C_FIELD(arg0, s32 *, 0), (const u32 *) &M2C_FIELD(&data_DllBattle_000DB368, s32 *, 0));
+            CopyBlockTo<u32, 2>((u32 *) h1, (const u32 *) h3);
             M2C_FIELD(arg0, s32 *, 8) = 0;
             break;
         case 3:
-            CopyBlockTo<u32, 2>((u32 *) &M2C_FIELD(arg0, s32 *, 0), (const u32 *) &M2C_FIELD(&data_DllBattle_000DB370, s32 *, 0));
+            CopyBlockTo<u32, 2>((u32 *) h1, (const u32 *) &M2C_FIELD(&data_DllBattle_000DB370, s32 *, 0));
             M2C_FIELD(arg0, s32 *, 8) = 0;
             break;
         case 0:
@@ -173,22 +178,23 @@ block_9:
                     }
                 }
             } else {
-                CopyBlockTo<u32, 2>((u32 *) &M2C_FIELD(arg0, s32 *, 0), (const u32 *) &M2C_FIELD(&data_DllBattle_000DB380, s32 *, 0));
+                CopyBlockTo<u32, 2>((u32 *) h1, (const u32 *) &M2C_FIELD(&data_DllBattle_000DB380, s32 *, 0));
                 M2C_FIELD(arg0, s32 *, 8) = 0;
                 break;
             }
             if (!(!(M2C_FIELD(temp_r2, s32 *, 0xA8) & 0x20000))) {
-                CopyBlockTo<u32, 2>((u32 *) &M2C_FIELD(arg0, s32 *, 0), (const u32 *) &M2C_FIELD(&data_DllBattle_000DB258, s32 *, 0x130));
+                CopyBlockTo<u32, 2>((u32 *) h1, (const u32 *) &M2C_FIELD(&data_DllBattle_000DB258, s32 *, 0x130));
                 M2C_FIELD((arg0 + 4), s32 *, 4) = 0;
                 break;
             }
-            CopyBlockTo<u32, 2>((u32 *) &M2C_FIELD(arg0, s32 *, 0), (const u32 *) &M2C_FIELD(&data_DllBattle_000DB390, s32 *, 0));
+            CopyBlockTo<u32, 2>((u32 *) h1, (const u32 *) &M2C_FIELD(&data_DllBattle_000DB390, s32 *, 0));
             M2C_FIELD(arg0, s32 *, 8) = 0;
             break;
 block_26:
 block_21:
-            CopyBlockTo<u32, 2>((u32 *) &M2C_FIELD(arg0, s32 *, 0), (const u32 *) &M2C_FIELD(&data_DllBattle_000DB388, s32 *, 0));
-            M2C_FIELD(arg0, s32 *, 8) = 0;
+            s32 h2 = 0;
+            CopyBlockTo<u32, 0>((u32 *) h1, (const u32 *) &M2C_FIELD(&data_DllBattle_000DB388, s32 *, 0));
+            M2C_FIELD(arg0, s32 *, 8) = h2;
             break;
         }
         return 0;
@@ -196,8 +202,9 @@ block_28:
         s32 ahead = M2C_FIELD(temp_r2, s32 *, 0x40);
         M2C_FIELD(temp_r0_2, s8 *, 0x7D8) = 1;
         M2C_FIELD(temp_r0_2, s8 *, 0x7D9) = 1;
+        s32 h5 = 0xA;
         M2C_FIELD(temp_r0_2, s32 *, 0x7E0) = (s32) ahead;
-        sub_DllBattle_00000470(0xA);
+        sub_DllBattle_00000470(h5);
         break;
     }
 }

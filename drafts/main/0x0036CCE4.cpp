@@ -147,7 +147,7 @@ static __forceinline u8 Remove(Unk_main_FileTask_0036CCE4 *self, const u16 *path
     self->m_468 = sub_main_001F5CCC(path);
     return sub_main_0036BD98(&self->m_468);
 }
-static __forceinline u8 Rename(Unk_main_FileTask_0036CCE4 *self, const u16 *path, const u16 *path2) {
+static __forceinline u8 Rename(Unk_main_FileTask_0036CCE4 *self, const u16 * const &path, const u16 *path2) {
     sub_main_001F7AD4();
     self->m_468 = sub_main_001F5D38(path, path2);
     return sub_main_0036BD98(&self->m_468);

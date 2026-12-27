@@ -1,3 +1,4 @@
+//@flags: fpreg
 //! DllField:0x000ABBC4 sub_DllField_000ABBC4
 #include "types.h"
 /*
@@ -152,15 +153,13 @@ static inline void Part_sub_DllField_000ABBC4(u8 *arg0, u8 idx) {
     }
 }
 extern "C" void sub_DllField_000ABBC4(u8 *arg0) {
-    u8 *flags = arg0 + 0xF0;
-    u16 state = M2C_FIELD(arg0, u16 *, 0xEE);
-    u8 idx = flags[state];
-    Part_sub_DllField_000ABBC4(arg0, idx);
+    Part_sub_DllField_000ABBC4(arg0, (arg0 + 0xF0)[M2C_FIELD(arg0, u16 *, 0xEE)]);
+    u8 * h0 = arg0;
     {
-        u16 nextState = (u16)(M2C_FIELD(arg0, u16 *, 0xEE) + 1);
-        M2C_FIELD(arg0, u16 *, 0xEE) = nextState;
+        u16 nextState = (u16)(M2C_FIELD(h0, u16 *, 0xEE) + 1);
+        M2C_FIELD(h0, u16 *, 0xEE) = nextState;
         if ((u32)nextState >= 8U) {
-            M2C_FIELD(arg0, u16 *, 0xEE) = 0;
+            M2C_FIELD(h0, u16 *, 0xEE) = 0;
         }
     }
 }

@@ -43,8 +43,8 @@ extern "C" void sub_DllBox_0001E9B8(Unk_DllBox_BoxMove *self, s32 tray, s32 srcB
             for (u32 i = 0; i < sub_DllBox_000001B0(self->m_0); i++) {
                 order[i] = i;
             }
-            for (s32 i = sub_DllBox_000001B0(self->m_0); i < 12; i++) {
-                order[i] = 0xff;
+            for (s32 i_2 = sub_DllBox_000001B0(self->m_0); i_2 < 12; i_2++) {
+                order[i_2] = 0xff;
             }
             for (u32 y = 0; y < height; y++) {
                 for (u32 x = 0; x < width; x++) {
@@ -55,11 +55,11 @@ extern "C" void sub_DllBox_0001E9B8(Unk_DllBox_BoxMove *self, s32 tray, s32 srcB
                     }
                 }
             }
-            for (s32 i = 0; i < 11; i++) {
-                if (order[i] == 0xff) {
-                    for (s32 j = i + 1; j < 12; j++) {
+            for (s32 i_3 = 0; i_3 < 11; i_3++) {
+                if (order[i_3] == 0xff) {
+                    for (s32 j = i_3 + 1; j < 12; j++) {
                         if (order[j] != 0xff) {
-                            order[i] = order[j];
+                            order[i_3] = order[j];
                             order[j] = 0xff;
                             break;
                         }
@@ -79,19 +79,19 @@ extern "C" void sub_DllBox_0001E9B8(Unk_DllBox_BoxMove *self, s32 tray, s32 srcB
                     }
                 }
             }
-            for (s32 i = 5; i >= 0; i--) {
-                if (items[i]) {
-                    sub_DllBox_00000310(self->m_0, i);
+            for (s32 i_4 = 5; i_4 >= 0; i_4--) {
+                if (items[i_4]) {
+                    sub_DllBox_00000310(self->m_0, i_4);
                 }
             }
             if (dstBox == 0xff) {
                 u32 slot = sub_DllBox_00000968(self->m_8, self->m_14);
                 self->m_c = dstBox;
-                for (s32 i = 0; i < 6; i++) {
-                    if (items[i]) {
-                        sub_DllBox_0000CDBC(self, items[i], slot);
+                for (s32 i_5 = 0; i_5 < 6; i_5++) {
+                    if (items[i_5]) {
+                        sub_DllBox_0000CDBC(self, items[i_5], slot);
                         slot++;
-                        sub_DllBox_00000970(self->m_8, items[i], (u8)tray);
+                        sub_DllBox_00000970(self->m_8, items[i_5], (u8)tray);
                     }
                 }
             } else {
@@ -108,9 +108,9 @@ extern "C" void sub_DllBox_0001E9B8(Unk_DllBox_BoxMove *self, s32 tray, s32 srcB
                     }
                 }
             }
-            for (s32 i = 0; i < 6; i++) {
-                if (items[i]) {
-                    items[i]->vf2();
+            for (s32 i_6 = 0; i_6 < 6; i_6++) {
+                if (items[i_6]) {
+                    items[i_6]->vf2();
                 }
             }
         }
@@ -128,16 +128,18 @@ extern "C" void sub_DllBox_0001E9B8(Unk_DllBox_BoxMove *self, s32 tray, s32 srcB
                     }
                 }
             }
-            for (s32 i = 5; i >= 0; i--) {
-                if (items[i]) {
-                    sub_DllBox_00000320(self->m_8, i, tray);
+            s32 i_7 = 5;
+            while (i_7 >= 0) {
+                if (items[i_7]) {
+                    sub_DllBox_00000320(self->m_8, i_7, tray);
                 }
+                i_7--;
             }
             if (dstSlot >= 0x1e) {
-                for (s32 i = 0; i < 6; i++) {
-                    if (items[i]) {
+                for (s32 i_8 = 0; i_8 < 6; i_8++) {
+                    if (items[i_8]) {
                         void *mem = sub_DllBox_00000540(sizeof(Unk_DllBox_BoxMoveItem), self->m_14, 1);
-                        Unk_DllBox_BoxMoveItem *item = mem ? sub_DllBox_00000220(mem, self->m_14, items[i]) : 0;
+                        Unk_DllBox_BoxMoveItem *item = mem ? sub_DllBox_00000220(mem, self->m_14, items[i_8]) : 0;
                         sub_DllBox_00000538(self->m_0, item);
                         if (item) {
                             item->vf2();
@@ -145,9 +147,9 @@ extern "C" void sub_DllBox_0001E9B8(Unk_DllBox_BoxMove *self, s32 tray, s32 srcB
                     }
                 }
             } else if (dstBox == 0xff) {
-                for (s32 i = 0; i < 6; i++) {
-                    if (items[i]) {
-                        sub_DllBox_00000970(self->m_8, items[i], tray);
+                for (s32 i_9 = 0; i_9 < 6; i_9++) {
+                    if (items[i_9]) {
+                        sub_DllBox_00000970(self->m_8, items[i_9], tray);
                     }
                 }
             } else {
@@ -160,31 +162,29 @@ extern "C" void sub_DllBox_0001E9B8(Unk_DllBox_BoxMove *self, s32 tray, s32 srcB
                     }
                 }
             }
-            for (s32 i = 0; i < 6; i++) {
-                if (items[i]) {
-                    items[i]->vf2();
+            for (s32 i_10 = 0; i_10 < 6; i_10++) {
+                if (items[i_10]) {
+                    items[i_10]->vf2();
                 }
             }
             return;
-        } else {
-            if (dstSlot >= 0x1e) {
-                for (u32 y = 0; y < height; y++) {
-                    for (u32 x = 0; x < width; x++) {
-                        u32 slot = y * srcStride + (srcSlot + x);
-                        sub_DllBox_00000638(self->m_4, tray, srcBox, slot);
-                        if (sub_DllBox_00000180(tray) == 0) {
-                            void *mem = sub_DllBox_00000540(sizeof(Unk_DllBox_BoxMoveItem), self->m_14, 1);
-                            Unk_DllBox_BoxMoveItem *item = mem ? sub_DllBox_00000220(mem, self->m_14, tray) : 0;
-                            sub_DllBox_00000538(self->m_0, item);
-                            if (item) {
-                                item->vf2();
-                            }
-                            sub_DllBox_00000318(self->m_4, srcBox, slot, tray);
+        } else if (dstSlot >= 0x1e) {
+            for (u32 y = 0; y < height; y++) {
+                for (u32 x = 0; x < width; x++) {
+                    u32 slot = y * srcStride + (srcSlot + x);
+                    sub_DllBox_00000638(self->m_4, tray, srcBox, slot);
+                    if (sub_DllBox_00000180(tray) == 0) {
+                        void *mem = sub_DllBox_00000540(sizeof(Unk_DllBox_BoxMoveItem), self->m_14, 1);
+                        Unk_DllBox_BoxMoveItem *item = mem ? sub_DllBox_00000220(mem, self->m_14, tray) : 0;
+                        sub_DllBox_00000538(self->m_0, item);
+                        if (item) {
+                            item->vf2();
                         }
+                        sub_DllBox_00000318(self->m_4, srcBox, slot, tray);
                     }
                 }
-                return;
             }
+            return;
         }
         if (dstBox == 0xff) {
             for (u32 y = 0; y < height; y++) {

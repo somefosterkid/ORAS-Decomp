@@ -1,7 +1,7 @@
 //@flags: fpreg
 //! 0x004A4AE0 sub_main_004A4AE0
+#include "types.h"
 #include "main/Unk_main_0049A658_Load.h"
-
 static __forceinline void ReadPart(Unk_main_0049A658_Sys *const &sys, Unk_main_0049DA2C_Part *part, const s32 &id)
 {
     void *buffer = *part->m_4;
@@ -34,14 +34,25 @@ static __forceinline void BuildPart(Unk_main_0049A658_Owner *const &owner, Unk_m
     view->Setup(owner, sys, *part->m_8, 0);
 }
 
+static __forceinline void AddPart(void *cache, void *buffer, s32 id, u64 key)
+{
+    sub_main_004A03C8(cache, key, id, 0x80, buffer);
+}
+
+static __forceinline void AddSlot(void **slot, const s32 &id, u64 key)
+{
+    AddPart(data_0062F81C, *slot, id, key);
+}
+
 static __forceinline void StorePart(s32 playerId, const Unk_main_0049DA2C_Part &part, const s32 &id)
 {
     u64 key = data_0062F818->GetKey(playerId, part.m_0);
     if (playerId == 0) {
-        Unk_main_0049A658_CacheAdd(data_0062F81C, *part.m_4, id, key);
+        AddSlot(part.m_4, id, key);
     }
 }
 
+//! 0x004A4AE0 sub_main_004A4AE0
 extern "C" s32 sub_main_004A4AE0(Unk_main_0049A658_Player *player, Unk_main_0049DA2C_Work *work)
 {
     s32 result = 0;
@@ -64,21 +75,19 @@ extern "C" s32 sub_main_004A4AE0(Unk_main_0049A658_Player *player, Unk_main_0049
                     break;
                 }
                 work->m_54 = sub_main_0011CA10(work->m_C, work->m_10[0].m_0);
-                void *buffer = sub_main_0012BB4C(work->m_8->m_4, work->m_54, -0x80);
-                void * buffer_in = buffer;
-                *work->m_10[0].m_4 = buffer_in;
-                Unk_main_0049A658_Owner * v_4 = work->m_4;
-                if (sub_main_0036ED10(work->m_C, v_4->m_4, work->m_10[0].m_0, buffer_in, 0x11, 0, 0) == 0) {
+                void *made = sub_main_0012BB4C(work->m_8->m_4, work->m_54, -0x80);
+                *work->m_10[0].m_4 = made;
+                void *buffer = made;  // needed for the match
+                Unk_main_0049A658_Owner *owner = work->m_4;
+                if (sub_main_0036ED10(work->m_C, owner->m_4, work->m_10[0].m_0, buffer, 0x11, 0, 0) == 0) {
                     sub_main_0011F074(0, 0, 0);
                 }
                 work->m_50++;
             } else {
-                {
-                    int k0 = 0;
-                    int k1 = 0;
-                    int k2 = 0;
-                    sub_0014EA9C(k0, k1, k2);
-                }
+                u32 c = 0;
+                u32 b = 0;
+                u32 a = 0;
+                sub_0014EA9C(a, b, c);
                 return 1;
             }
         }
@@ -111,18 +120,15 @@ extern "C" s32 sub_main_004A4AE0(Unk_main_0049A658_Player *player, Unk_main_0049
                 break;
             }
             work->m_54 = sub_main_0011CA10(work->m_C, work->m_10[1].m_0);
-            {
-                Unk_main_0049A658_Sys * *g_8 = &work->m_8;
-                void *buffer = sub_main_0012BB4C((*g_8)->m_4, work->m_54, -0x80);
-                *work->m_10[1].m_4 = buffer;
-                const s32 &k = 0x11;
-                const s32 &k_2 = 0;
-                const s32 &k_3 = 0;
-                if (sub_main_0036ED10(work->m_C, work->m_4->m_4, work->m_10[1].m_0, buffer, k, k_2, k_3) == 0) {
-                    sub_main_0011F074(0, 0, 0);
-                }
-                work->m_50++;
+            void *made = sub_main_0012BB4C(work->m_8->m_4, work->m_54, -0x80);
+            Unk_main_0049DA2C_Part *list1 = work->m_10;
+            *list1[1].m_4 = made;
+            void *buffer = made;  // needed for the match
+            Unk_main_0049A658_Owner *owner = work->m_4;
+            if (sub_main_0036ED10(work->m_C, owner->m_4, work->m_10[1].m_0, buffer, 0x11, 0, 0) == 0) {
+                sub_main_0011F074(0, 0, 0);
             }
+            work->m_50++;
         }
     case 6:
         if (sub_main_0036ECC4(work->m_C) != 0) {
@@ -133,13 +139,15 @@ extern "C" s32 sub_main_004A4AE0(Unk_main_0049A658_Player *player, Unk_main_0049
     case 7:
         BuildPart(work->m_4, work->m_8, &work->m_10[1], work->m_54);
         work->m_50++;
+        break;
     case 8:
         if (*work->m_10[1].m_8 != 0) {
             Unk_main_0049A658_Simple dst;
             Unk_main_0049A658_GetImage(&dst, work->m_10[0].m_C);
             Unk_main_0049A658_Simple src;
             Unk_main_0049A658_GetImage(&src, work->m_10[1].m_C);
-            sub_main_003C6C94(&dst, &src, work->m_40[0], work->m_40[1], work->m_40[2]);
+            Unk_main_0049A658_Simple* a_32 = &src;
+            sub_main_003C6C94(&dst, a_32, work->m_40[0], work->m_40[1], work->m_40[2]);
         }
         Unk_main_0049A658_Release(work->m_10[1]);
         work->m_50++;
@@ -182,15 +190,16 @@ extern "C" s32 sub_main_004A4AE0(Unk_main_0049A658_Player *player, Unk_main_0049
                 work->m_50 += 2;
                 break;
             }
-            if (sub_main_0036ECC4(work->m_C) == 0) {
-                work->m_54 = sub_main_0011CA10(work->m_C, work->m_10[2].m_0);
-                void *buffer = sub_main_0012BB4C(work->m_8->m_4, work->m_54, -0x80);
-                *work->m_10[2].m_4 = buffer;
-                const s32 &k_4 = 0x11;
-                sub_main_0036ED10(work->m_C, work->m_4->m_4, work->m_10[2].m_0, buffer, k_4, 0, 0);
-                work->m_50++;
+            if (sub_main_0036ECC4(work->m_C) != 0) {
+                break;
             }
-            break;
+            work->m_54 = sub_main_0011CA10(work->m_C, work->m_10[2].m_0);
+            void *made = sub_main_0012BB4C(work->m_8->m_4, work->m_54, -0x80);
+            *work->m_10[2].m_4 = made;
+            void *buffer = made;  // needed for the match
+            Unk_main_0049A658_Owner *owner = work->m_4;
+            sub_main_0036ED10(work->m_C, owner->m_4, work->m_10[2].m_0, buffer, 0x11, 0, 0);
+            work->m_50++;
         }
     case 12:
         if (sub_main_0036ECC4(work->m_C) != 0) {

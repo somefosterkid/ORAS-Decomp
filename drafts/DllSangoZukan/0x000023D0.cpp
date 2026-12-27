@@ -78,14 +78,18 @@ typedef s64 M2C_UNK64;
 
 extern "C" void sub_DllSangoZukan_000002A8(void *env, void *obj);
 
-extern "C" s32 sub_DllSangoZukan_000023D0(u8 *arg0) {
-    u8 pending = M2C_FIELD(arg0, u8 *, 0x38);
-    if (pending != 0) {
-        M2C_FIELD(arg0, u8 *, 0x38) = 0;
+static inline void Part_b_DllSangoZukan_000023D0(u8 *const &arg0, u8 pending) {
+    u8 kept = 0;
+if (pending != 0) {
+        M2C_FIELD(arg0, u8 *, 0x38) =  kept;
     }
     if (pending != 0) {
         sub_DllSangoZukan_000002A8(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x18), u8 **, 0x1C), void **, 0x38), M2C_FIELD(arg0, void **, 0x34));
     }
     M2C_FIELD(arg0, u8 *, 4) = (u8) ((M2C_FIELD(arg0, u8 *, 4) + 1) % 12);
+}
+extern "C" s32 sub_DllSangoZukan_000023D0(u8 *arg0) {
+    u8 pending = M2C_FIELD(arg0, u8 *, 0x38);
+    Part_b_DllSangoZukan_000023D0(arg0, pending);
     return 1;
 }

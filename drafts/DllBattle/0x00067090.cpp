@@ -150,6 +150,7 @@ extern "C" void sub_DllBattle_00067090(s32 arg0, s32 arg1, u32 arg2, s32 arg3, s
     s32 var_sl_2;
     u8 *temp_r0;
     u8 *temp_r0_2;
+    u8 *temp_r0_2_c;
     u8 *temp_r1_2;
     u8 *temp_r2_2;
     u8 *temp_r4_2;
@@ -431,10 +432,11 @@ block_82:
                     sub_DllBattle_000003A8(0, 0, 0);
 block_84:
                     temp_r0_2 = M2C_FIELD(temp_r5_4, u8 **, 0x84);
-                    if (temp_r0_2 == 0) {
+                    temp_r0_2_c = temp_r0_2;
+                    if (temp_r0_2_c == 0) {
                         goto block_106;
                     }
-                    if (M2C_FIELD(temp_r0_2, u16 *, 0xC) != M2C_FIELD(temp_sb_2, u16 *, 0xC)) {
+                    if (M2C_FIELD(temp_r0_2_c, u16 *, 0xC) != M2C_FIELD(temp_sb_2, u16 *, 0xC)) {
                         goto block_106;
                     }
                     temp_ip = (*count);

@@ -119,10 +119,13 @@ extern int data_0057A6EC;
 extern int data_0057A6FC;
 static __forceinline void Piece1(u32 var_r2, f32 v1_1, s8 v2_1) { sub_main_0035A01C(( v1_1 / (f32) var_r2) * (f32) v2_1 , 0); }
 static __forceinline void Piece2(u32 var_r2, f32 v1_2, s8 v2_2) { Piece1(var_r2, v1_2 , v2_2 ); }
+static inline void Part_sub_main_0035A4E8(u8 *arg0, u32 var_r2, s8 h4) {
+    Piece2(var_r2, M2C_FIELD(arg0, f32 *, 0x28), (u16)h4);
+    M2C_FIELD(arg0, s8 *, 0x6F) = (s8) ((u8) M2C_FIELD(arg0, s8 *, 0x6F) + 1);
+}
 extern "C" s32 sub_main_0035A4E8(u8 *arg0) {
     s32 var_r0_2;
     s32 var_r5;
-    s8 temp_r1;
     s8 temp_r1_2;
     u32 var_r2;
     u8 temp_r0;
@@ -134,7 +137,7 @@ extern "C" s32 sub_main_0035A4E8(u8 *arg0) {
     if (M2C_FIELD(arg0, u8 *, 0xB8) == 1) {
         goto block_10;
     }
-    temp_r1 = M2C_FIELD(arg0, s8 *, 0x6F);
+    s8 temp_r1 = M2C_FIELD(arg0, s8 *, 0x6F);
     if (!((s32) M2C_FIELD(arg0, s8 *, 0x6E) >= 0)) {
         var_r5 = 1;
     } else {
@@ -154,29 +157,24 @@ extern "C" s32 sub_main_0035A4E8(u8 *arg0) {
             goto block_11;
         }
         goto block_26;
-block_10:
+block_10:;
         return sub_main_0035BC44(arg0);
-block_11:
+block_11:;
         if (!(M2C_FIELD(arg0, u8 *, 0xD5) == 0)) {
             if (M2C_FIELD(arg0, u8 *, 0xD6) == 0) {
-                goto block_17;
+                var_r0_2 = sub_main_004C80E0(M2C_FIELD(arg0, s32 *, 0x4C), 1);
+                goto block_14;
             }
         }
         var_r0_2 = 0;
-block_14:
-        {
-            s8 rc = M2C_FIELD(arg0, s8 *, 0x6E);
-            temp_r1_2 = rc;
-        }
+block_14:;
+        temp_r1_2 = M2C_FIELD(arg0, s8 *, 0x6E);
         if (temp_r1_2 == -1) {
             goto block_18;
         }
         if (temp_r1_2 != 1) {
             goto block_26;
-block_17:
-            var_r0_2 = sub_main_004C80E0(M2C_FIELD(arg0, s32 *, 0x4C), 1);
-            goto block_14;
-block_18:
+block_18:;
             if (var_r0_2 == 0) {
                 M2C_FIELD(arg0, s32 *, 0x70) = 0;
                 return 0;
@@ -200,34 +198,33 @@ block_18:
                     goto block_26;
                 }
             }
-block_25:
             M2C_FIELD(arg0, s32 *, 0x70) = 0;
             return 0;
         }
-block_26:
+block_26:;
         temp_r0_2 = M2C_FIELD(arg0, u8 *, 0x6C);
         if (!(temp_r0_2 == 6)) {
             M2C_FIELD(arg0, u8 *, 0x6C) = (u8) (temp_r0_2 + 1);
         } else {
             goto block_30;
         }
-block_29:
-        u8 * arg0_in = arg0;
-        pUVar2 = (Unk_DllField_Base *)sub_main_0035A444(arg0_in,0);
-        {
-            f32 *at_7 = &M2C_FIELD(arg0, f32 *, 0x98);
-            *at_7 = (f32) M2C_FIELD(arg0, f32 *, 0x1C);
+        for (;;) {
+            u8 * arg0_in = arg0;
+            pUVar2 = (Unk_DllField_Base *)sub_main_0035A444(arg0_in,0);
+            {
+                f32 *at_7 = &M2C_FIELD(arg0, f32 *, 0x98);
+                *at_7 = (f32) M2C_FIELD(arg0, f32 *, 0x1C);
+            }
+            M2C_FIELD(arg0, s8 *, 0x6F) = 0;
+            return var_r5;
+block_30:;
+            s8 h5 = M2C_FIELD(arg0, u8 *, 0x6D);
+            temp_r0_3 = h5;
+            M2C_FIELD(arg0, u8 *, 0x6C) = 0U;
+            if (!((u32) temp_r0_3 >= 3U)) {
+                M2C_FIELD(arg0, u8 *, 0x6D) = (u8) (temp_r0_3 + 1);
+            }
         }
-        M2C_FIELD(arg0, s8 *, 0x6F) = 0;
-        return var_r5;
-block_30:
-        s8 h5 = M2C_FIELD(arg0, u8 *, 0x6D);
-        temp_r0_3 = h5;
-        M2C_FIELD(arg0, u8 *, 0x6C) = 0U;
-        if (!((u32) temp_r0_3 >= 3U)) {
-            M2C_FIELD(arg0, u8 *, 0x6D) = (u8) (temp_r0_3 + 1);
-        }
-        goto block_29;
     }
     if (!(temp_r1 != 0)) {
         sub_main_00359AE8(arg0, M2C_FIELD(arg0, s32 *, 0x18));
@@ -239,8 +236,6 @@ block_30:
     } else {
         var_r2 = *((s32 *)(temp_r7 + (M2C_FIELD(arg0, u8 *, 0x6D) * 4)));
     }
-    Piece2(var_r2, M2C_FIELD(arg0, f32 *, 0x28), (u16)h4);
-    M2C_FIELD(arg0, s8 *, 0x6F) = (s8) ((u8) M2C_FIELD(arg0, s8 *, 0x6F) + 1);
-block_39:
+    Part_sub_main_0035A4E8(arg0, var_r2, h4);
     return var_r5;
 }

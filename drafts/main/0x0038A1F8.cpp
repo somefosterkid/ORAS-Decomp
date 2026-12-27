@@ -95,9 +95,10 @@ template <class T, class U> static inline T M2C_bitcast(U x) { return sizeof(T) 
 extern "C" u8 *_ZN10Unk_KeyMap9FindEntryEjPiPh(...);
 
 extern "C" u8 *_ZN10Unk_KeyMap8SetValueEji(s32 arg0, s32 arg1, u32 arg2) {
+    u32 h7 = arg2;
     s32 sp0;
     s8 sp4;
-    u32 sp8;
+    s8 sp8;
     s32 temp_r1_2;
     s32 var_r2;
     u8 temp_ip;
@@ -109,7 +110,8 @@ extern "C" u8 *_ZN10Unk_KeyMap8SetValueEji(s32 arg0, s32 arg1, u32 arg2) {
     u8 *temp_r4;
     u8 *var_r0;
     sp4 = 0;
-    sp0 = -1;
+    s32 h4 = -1;
+    sp0 = h4;
     var_r0 = _ZN10Unk_KeyMap9FindEntryEjPiPh(arg0, arg1, &sp0, &sp4);
     if (var_r0 == 0) {
         goto block_14;
@@ -118,13 +120,13 @@ extern "C" u8 *_ZN10Unk_KeyMap8SetValueEji(s32 arg0, s32 arg1, u32 arg2) {
     int kHeld1 = 1;
     if (!((u32) M2C_FIELD(temp_r1, u32 *, 0) <= arg2)) {
         temp_r1_2 = M2C_FIELD(temp_r1, s32 *, 4);
-        M2C_FIELD((temp_r1_2 + (arg2 >> 3)), s8 *, 0) = M2C_FIELD((temp_r1_2 + (arg2 >> 3)), u8 *, 0) | (kHeld1 << (arg2 & 7));
+        M2C_FIELD((temp_r1_2 + (h7 >> 3)), s8 *, 0) = M2C_FIELD((temp_r1_2 + (h7 >> 3)), u8 *, 0) | (kHeld1 << (h7 & 7));
     }
     temp_r4 = M2C_FIELD(var_r0, u8 **, 0xC);
     u8 *temp_r4_s = temp_r4;
     var_r2 = 0;
     var_r1 = 0;
-    temp_ip = M2C_FIELD(temp_r4, u32 *, 0);
+    { u8 rc = M2C_FIELD(temp_r4, u32 *, 0); temp_ip = rc; }
     if (!IsIndexValid(0, temp_ip)) {
         goto block_15;
     }
@@ -153,23 +155,30 @@ block_13:
 block_14:
     return var_r0;
 block_15:
-    M2C_FIELD(var_r0, s16 *, 8) = -1;
+    M2C_FIELD(var_r0, s16 *, 8) = h4;
     goto block_13;
 block_16:
     temp_r3 = M2C_FIELD(temp_r4_s, u32 *, 0);
     for (var_r1_3 = 0; temp_r3 > var_r1_3; var_r1_3 += 1) {
-        if (!(temp_r3 <= var_r1_3)) {
-            if (!(((u8) M2C_FIELD((M2C_FIELD(temp_r4_s, s32 *, 4) + (var_r1_3 >> 3)), u8 *, 0) >> (var_r1_3 & 7)) & 1)) {
+        u32 h0 = var_r1_3;
+        if (!(temp_r3 <= h0)) {
+            u32 h6 = h0;
+            s32 h1 = h6 & 7;
+            s32 h2 = M2C_FIELD((M2C_FIELD(temp_r4_s, s32 *, 4) + (h6 >> 3)), u8 *, 0);
+            s32 h5 = h1;
+            u8 h8 = (u8) h2;
+            if (!((h8 >> (h5)) & 1)) {
                 goto block_22;
             }
             if (!(&sp8 == 0)) {
-                sp8 = var_r1_3;
+                sp8 = h6;
             }
             goto block_23;
         }
-block_22: ;
+block_22:
     }
 block_23:
-    var_r1_2 = sp8;
+    u32 h3 = (u16)sp8;
+    var_r1_2 = (s16)h3;
     goto block_12;
 }

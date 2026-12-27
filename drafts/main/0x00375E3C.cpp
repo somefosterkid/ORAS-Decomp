@@ -94,7 +94,7 @@ static __forceinline void Set2(f32 *d, f32 a, f32 b)
     d[1] = b;
 }
 
-extern "C" void sub_main_00375E3C(u8 *arg0, u8 *arg1, s32 arg2)
+extern "C" void sub_main_00375E3C(u8 *arg0, u8 *arg1, s8 arg2)
 {
     s32 arg2_c = arg2;
     Vec3 sp0;
@@ -131,27 +131,30 @@ extern "C" void sub_main_00375E3C(u8 *arg0, u8 *arg1, s32 arg2)
     temp_s16 = M2C_FIELD(arg0, f32 *, 0x14);
     {
         s32 size2 = 0x98;
-        temp_s17 = M2C_FIELD(arg0, f32 *, 0xC);
-        temp_s18 = M2C_FIELD((arg0 + 0xC), f32 *, 4);
+        u8 * h1 = arg0;
+        temp_s17 = M2C_FIELD(h1, f32 *, 0xC);
+        temp_s18 = M2C_FIELD((h1 + 0xC), f32 *, 4);
         temp_r0_2 = (u8 *)sub_main_0012BB30(temp_r4_2, size2, M2C_FIELD(*temp_r4_2, s32 (**)(u8 **), 0x1C)(temp_r4_2), 1);
     }
     u8 * temp_r0_2_in = temp_r0_2;
     if (temp_r0_2_in != 0) {
         p10 = temp_r0_2_in + 0x10;
         temp_r5 = temp_r0_2_in + 8;
-        dst = (Mtx34 *)(temp_r5 + 0x10);
         new (temp_r0_2_in) Unk_main_vtable_005DDBC0;
         M2C_FIELD(temp_r0_2_in, s32 *, 4) = 0;
         M2C_FIELD(temp_r0_2_in, s32 *, 8) = 0;
+        u8 * h2 = temp_r5 + 0x10;
+        dst = (Mtx34 *)(h2);
         M2C_FIELD(temp_r0_2_in, s32 *, 0xC) = 0;
         M2C_FIELD(p10, s32 *, 0) = 0;
         M2C_FIELD(p10, s32 *, 4) = 0;
         sub_main_001452B4(dst, sub_main_0017A428());
         M2C_FIELD(temp_r5, s32 *, 0x40) = 0;
         M2C_FIELD(temp_r5, s32 *, 0x44) = 0;
-        Set2((f32 *)(temp_r5 + 0x48), 240.0f, 400.0f);
-        M2C_FIELD(temp_r5, s32 *, 0x50) = 0x18000000;
-        u8 * temp_r5_in = temp_r5;
+        u8 * h0 = temp_r5;
+        Set2((f32 *)(h0 + 0x48), 240.0f, 400.0f);
+        M2C_FIELD(h0, s32 *, 0x50) = 0x18000000;
+        u8 * temp_r5_in = h0;
         Set2((f32 *)(temp_r5_in + 0x58), 0.0f, 1.0f);
         M2C_FIELD(temp_r5_in, s32 *, 0x60) = 0;
         M2C_FIELD(temp_r5_in, s32 *, 0x64) = 0;
@@ -169,5 +172,5 @@ extern "C" void sub_main_00375E3C(u8 *arg0, u8 *arg1, s32 arg2)
     sp0.z = temp_s16;
     sp0.x = temp_s17;
     sp0.y = temp_s18;
-    sub_main_0037D1BC(temp_r0_2, arg1, arg2_c, &sp0.x);
+    sub_main_0037D1BC(temp_r0_2, arg1, (s16)arg2_c, &sp0.x);
 }

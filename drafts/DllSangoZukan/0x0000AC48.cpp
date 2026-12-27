@@ -37,54 +37,55 @@ extern "C" void sub_DllSangoZukan_0000AC48(Unk_DllSangoZukan_flow_0000AC48_A0 *s
     for (u32 i = 0; i < NELEMS(textures); i++) {
         textures[i] = sub_DllSangoZukan_00000678(system, self->m_8, 0xB2, data_DllSangoZukan_0002FD44[i]);
     }
-    for (s32 i = 0; i < 18; i++) {
+    for (s32 i_2 = 0; i_2 < 18; i_2++) {
         s32 index;
-        if (i < 6) {
-            index = i;
+        if (i_2 < 6) {
+            index = i_2;
         } else {
-            index = i;
-            if (i >= NELEMS(textures)) {
-                index = i - 6;
+            index = i_2;
+            if (i_2 >= NELEMS(textures)) {
+                index = i_2 - 6;
             }
         }
-        panes[i] = sub_DllSangoZukan_00000680(system, self->m_8, textures[index]);
-        sub_DllSangoZukan_00000688(system, panes[i], 0);
+        panes[i_2] = sub_DllSangoZukan_00000680(system, self->m_8, textures[index]);
+        sub_DllSangoZukan_00000688(system, panes[i_2], 0);
     }
-    f32 kept1 = 0.0f;
-    for (s32 i = 6; i < 18; i++) {
-        sub_DllSangoZukan_00000690(system, panes[i], Vec2fInit(0.0f, kept1));
-        sub_DllSangoZukan_00000698(system, panes[i], kept1);
+    s32 i_3 = 6;
+    while (i_3 < 18) {
+        sub_DllSangoZukan_00000690(system, panes[i_3], Vec2fInit(0.0f, 0.0f));
+        sub_DllSangoZukan_00000698(system, panes[i_3], 0.0f);
+        i_3++;
     }
     f32 length = Value1(self->m_26, 16.0f);
     f32 top = self->m_26 / 2 - 4.0f;
     f32 bottom = -self->m_26 / 2;
     f32 start = top - 4.0f;
-    f32 pos = kept1;
+    f32 pos = 0.0f;
     s32 total = 0;
     s32 last = -1;
     bool first = true;
-    for (s32 i = 0; i < 6; i++) {
+    for (s32 i_4 = 0; i_4 < 6; i_4++) {
         s32 from = -1;
         s32 to = -1;
-        f32 center = kept1;
+        f32 center = 0.0f;
         f32 span;
-        if (counts[i] != 0) {
+        if (counts[i_4] != 0) {
             from = total;
-            total += counts[i];
+            total += counts[i_4];
             to = total - 1;
         }
         if (from == -1 || to == -1) {
-            span = kept1;
+            span = 0.0f;
         } else {
             if (first) {
                 first = false;
                 pos = start;
-                Step2(system, panes, i);
-                sub_DllSangoZukan_000006A0(system, panes[i + 6], top);
-                sub_DllSangoZukan_000006A8(system, panes[i + 6], 1, 1);
-                sub_DllSangoZukan_00000688(system, panes[i + 6], 1);
+                Step2(system, panes, i_4);
+                sub_DllSangoZukan_000006A0(system, panes[i_4 + 6], top);
+                sub_DllSangoZukan_000006A8(system, panes[i_4 + 6], 1, 1);
+                sub_DllSangoZukan_00000688(system, panes[i_4 + 6], 1);
             }
-            last = i;
+            last = i_4;
             s32 steps = self->m_20 + 1;
             {
                 f32 rate = (f32)(to - from + 1) / (f32)steps;
@@ -93,8 +94,8 @@ extern "C" void sub_DllSangoZukan_0000AC48(Unk_DllSangoZukan_flow_0000AC48_A0 *s
             center = pos - span * 0.5f;
             pos -= span;
         }
-        sub_DllSangoZukan_00000690(system, panes[i], Vec2fInit(8.0f, span));
-        sub_DllSangoZukan_000006A0(system, panes[i], center);
+        sub_DllSangoZukan_00000690(system, panes[i_4], Vec2fInit(8.0f, span));
+        sub_DllSangoZukan_000006A0(system, panes[i_4], center);
     }
     if (last != -1) {
         f32 y = bottom + 4.0f;
@@ -103,7 +104,7 @@ extern "C" void sub_DllSangoZukan_0000AC48(Unk_DllSangoZukan_flow_0000AC48_A0 *s
         sub_DllSangoZukan_000006A8(system, panes[last + 12], 1, 0);
         sub_DllSangoZukan_00000688(system, panes[last + 12], 1);
     }
-    for (s32 i = 0; i < 6; i++) {
-        sub_DllSangoZukan_00000688(system, panes[i], 1);
+    for (s32 i_5 = 0; i_5 < 6; i_5++) {
+        sub_DllSangoZukan_00000688(system, panes[i_5], 1);
     }
 }

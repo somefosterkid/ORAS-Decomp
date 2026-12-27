@@ -81,13 +81,15 @@ static __forceinline void DrawLine(Unk_0034ED24_Canvas *self, const Unk_0034ED24
 
 extern "C" void sub_main_0034ED24(Unk_0034ED24_Canvas *self, const Unk_0034ED24_Vec2 *points, s32 count, s32 color, s32 outline, s32 copy)
 {
+    s32 copy_l = copy;
     if (count < 3) {
         sub_main_0014EA9C(0, 0, 0);
         return;
     }
     Unk_0034ED24_Size *size = &self->m_image->m_size;
-    if (copy) {
-        sub_main_00300CDC(self->m_buffer, self->m_source, size->m_width * size->m_height * 2);
+    Unk_0034ED24_Size * h2 = size;
+    if (copy_l) {
+        sub_main_00300CDC(self->m_buffer, self->m_source, h2->m_width * h2->m_height * 2);
     }
     f32 minY = points[0].y;
     s32 top = 0;
@@ -133,10 +135,11 @@ extern "C" void sub_main_0034ED24(Unk_0034ED24_Canvas *self, const Unk_0034ED24_
                     line->m_y1 = (s32)b.y;
                     line->m_count = 0;
                     line->m_dx = line->m_x1 > line->m_x0 ? line->m_x1 - line->m_x0 : line->m_x0 - line->m_x1;
+                    s32 h1 = line->m_x0;
                     line->m_dy = line->m_y1 > line->m_y0 ? line->m_y1 - line->m_y0 : line->m_y0 - line->m_y1;
-                    line->m_stepX = line->m_x1 > line->m_x0 ? 1 : -1;
+                    line->m_stepX = line->m_x1 > h1 ? 1 : -1;
                     line->m_stepY = line->m_y1 > line->m_y0 ? 1 : -1;
-                    line->m_error = line->m_dx > line->m_dy ? -line->m_dx : -line->m_dy;
+                    line->m_error = (u16)(line->m_dx > line->m_dy ? -line->m_dx : -line->m_dy);
                 }
                 work->m_spans[i].m_startY = work->m_spans[i].m_left.m_line.m_y0;
             } else {
@@ -191,10 +194,10 @@ extern "C" void sub_main_0034ED24(Unk_0034ED24_Canvas *self, const Unk_0034ED24_
         }
         if (outline) {
             for (;;) {
-                s32 width = size->m_width;
-                s32 leftIndex = 0;
+                s32 width = h2->m_width;
                 s32 rightIndex = 0;
-                s32 minRight = size->m_width;
+                s32 leftIndex = 0;
+                s32 minRight = h2->m_width;
                 s32 minLeft = width;
                 for (s32 i = 0; i < count; i++) {
                     if (work->m_spans[i].m_active) {
@@ -212,8 +215,9 @@ extern "C" void sub_main_0034ED24(Unk_0034ED24_Canvas *self, const Unk_0034ED24_
                     break;
                 }
                 work->m_spans[leftIndex].m_left.m_drawn = 1;
+                s32 h0 = work->m_spans[rightIndex].m_right.m_line.m_y0;
                 work->m_spans[rightIndex].m_right.m_drawn = 1;
-                DrawLine(self, Unk_0034ED24_Vec2((f32)work->m_spans[leftIndex].m_left.m_line.m_x0, (f32)work->m_spans[leftIndex].m_left.m_line.m_y0), Unk_0034ED24_Vec2((f32)work->m_spans[rightIndex].m_right.m_line.m_x0, (f32)work->m_spans[rightIndex].m_right.m_line.m_y0), color);
+                DrawLine(self, Unk_0034ED24_Vec2((f32)work->m_spans[leftIndex].m_left.m_line.m_x0, (f32)work->m_spans[leftIndex].m_left.m_line.m_y0), Unk_0034ED24_Vec2((f32)work->m_spans[rightIndex].m_right.m_line.m_x0, (f32)h0), color);
             }
         }
         work->m_y++;

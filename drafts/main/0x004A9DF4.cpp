@@ -83,26 +83,37 @@ typedef s64 M2C_UNK64;
 
 //! 0x004A9DF4 sub_main_004A9DF4
 extern "C" s32 sub_main_004A9DF4(u8 *arg0, s32 arg1, s32 *arg2, s32 *arg3) {
+    s32 h0;
+    h0 = 0x130;
     int var_ip;
     s8 temp_r4;
     u8 *temp_ip;
-    var_ip = 0x130;
-    temp_r4 = M2C_FIELD(arg0, s8 *, 0x130);
+    u8 * h1 = arg0;
+    s8 h0_1 = M2C_FIELD(h1, s8 *, h0);
+    int kHeldC8810BEF = 0xC8810BEF;
+    var_ip = h0;
+    temp_r4 = h0_1;
+    s32 h7 = 0xC8810BEF;
     if (temp_r4 != 0) {
         var_ip = 0;
     }
-    int kHeldC8810BEF = 0xC8810BEF;
+    s32 h0_0 = (s32) temp_r4;
     if ((s32) temp_r4 > 0) {
 loop_3:
-        if (M2C_FIELD((arg0 + (var_ip * 0xC)), s32 *, 0x70) == arg1) {
-            temp_ip = arg0 + (var_ip * 0xC);
-            *arg2 = M2C_FIELD(temp_ip, s32 *, 0x74);
-            s32 ret = 0;
+        u32 h6 = var_ip * 0xC;
+        if (M2C_FIELD((arg0 + (h6)), s32 *, 0x70) == arg1) {
+            s32 h3 = var_ip * 0xC;
+            u8 * h5 = arg0;
+            u8 * h4 = h5 + (h3);
+            temp_ip = h4;
+            s32 h2 = M2C_FIELD(temp_ip, s32 *, 0x74);
+            *arg2 = h2;
+            h0 = 0;
             *arg3 = M2C_FIELD(temp_ip, s32 *, 0x78);
-            return ret;
+            return (u16)h0;
         }
         var_ip += 1;
-        if ((s32) temp_r4 <= var_ip) {
+        if (h0_0 <= var_ip) {
             /* Duplicate return node #6. Try simplifying control flow for better match */
             *arg2 = 0;
             return kHeldC8810BEF;
@@ -110,5 +121,5 @@ loop_3:
         goto loop_3;
     }
     *arg2 = 0;
-    return 0xC8810BEF;
+    return h7;
 }

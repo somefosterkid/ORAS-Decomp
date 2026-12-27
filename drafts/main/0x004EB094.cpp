@@ -24,6 +24,7 @@ static __forceinline bool TestBit(const u8 *bits, u16 n) {
 }
 
 extern "C" void sub_main_004EB094(Unk_004EB094 *self, s32 id, u8 *outA, u8 *outB, u8 *outIndex) {
+    u8 *outA_s = outA;
     s32 index = FindEntry(id);
     s32 other = FindEntry(id);
     if ((other == -1 || data_0058C4A4[other].m_4 == 0 || outIndex != 0) && index != -1) {
@@ -41,7 +42,8 @@ extern "C" void sub_main_004EB094(Unk_004EB094 *self, s32 id, u8 *outA, u8 *outB
                 break;
             }
         }
-        if (TestBit(self->m_1ec, ((u16) (id - 1))) || TestBit(self->m_2ac, ((u16) (id - 1)))) {
+        u8 * h2 = self->m_1ec;
+        if (TestBit(h2, ((u16) (id - 1))) || TestBit(self->m_2ac, ((u16) (id - 1)))) {
             *outA = 0;
         }
         if (TestBit(self->m_24c, ((u16) (id - 1))) || TestBit(self->m_30c, ((u16) (id - 1)))) {
@@ -49,26 +51,29 @@ extern "C" void sub_main_004EB094(Unk_004EB094 *self, s32 id, u8 *outA, u8 *outB
         }
         sub_main_0014EB68(id, *outIndex);
     } else {
+        u16 h0 = (u16) (id - 1);
         *outIndex = 0;
         if (TestBit(self->m_1ec, ((u16) (id - 1)))) {
             *outA = 0;
             *outB = 0;
         }
-        if (TestBit(self->m_24c, ((u16) (id - 1)))) {
+        Unk_004EB094 * h3 = self;
+        if (TestBit(h3->m_24c, (h0))) {
             *outA = 1;
             *outB = 0;
         }
-        if (TestBit(self->m_2ac, ((u16) (id - 1)))) {
-            *outA = 0;
+        u8 * h1 = h3->m_2ac;
+        if (TestBit(h1, ((u16) (id - 1)))) {
+            *outA_s = 0;
             *outB = 1;
         }
-        if (TestBit(self->m_30c, ((u16) (id - 1)))) {
-            *outA = 1;
+        if (TestBit(h3->m_30c, ((u16) (id - 1)))) {
+            *outA_s = 1;
             *outB = 1;
         }
         sub_main_0014EB68(id, *outIndex);
     }
     if (sub_main_0014EB40(0x14) == 0xFF) {
-        *outA = 2;
+        *outA_s = 2;
     }
 }

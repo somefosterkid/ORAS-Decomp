@@ -117,27 +117,37 @@ static __forceinline Vec3 Step1(u32 *seed, Unk_Emitter_002FAFAC *self, f32 &base
     return scale;
 }
 extern "C" void sub_main_002FAFAC(Unk_Emitter_002FAFAC * self, s32 n, u32 * seed, Vec3 * out) {
+    Unk_Emitter_002FAFAC *self_s = self;
+    u32 * h6 = seed;
+    s32 h5 = n;
+    Unk_Emitter_002FAFAC * h4 = self;
+    Unk_Emitter_002FAFAC * h2 = h4;
+    f32 h1 = 1e-05f;
     f32 base;
-    Vec3 scale = Step1(seed, self, base);
-    if (fabsf(scale.z) < 1e-05f) {
+    u32 * h0 = h6;
+    Vec3 scale = Step1(h0, h2, base);
+    if (fabsf(scale.z) < h1) {
         scale.z = 0.00001f;
     }
-    for (s32 i = 0; i < n; i++) {
-        f32 r = RadiusRate(NextRate(seed), self->m_0->m_8);
-        f32 angle = base + NextRate(seed) * self->m_0->m_C;
-        if (self->m_0->m_14 != 0.0f) {
-            angle += sub_main_0019BDA8(seed) * self->m_0->m_14;
+    s32 i = 0;
+    while (i < h5) {
+        f32 h3 = 0.0f;
+        f32 r = RadiusRate(NextRate(h0), self_s->m_0->m_8);
+        f32 angle = base + NextRate(h0) * self_s->m_0->m_C;
+        if (self_s->m_0->m_14 != 0.0f) {
+            angle += sub_main_0019BDA8(h0) * self_s->m_0->m_14;
         }
         f32 sn = 0.0f;
         f32 cs = 1.0f;
-        if (angle != 0.0f) {
+        if (angle != h3) {
             sub_main_00164584(&sn, &cs, angle * 40.743664f);
         }
         f32 x = sn * r;
         f32 x_in = x;
-        f32 y = sub_main_0019BD60(seed) * scale.y;
-        out[i].z = (-cs * r) * scale.z;
+        f32 y = sub_main_0019BD60(h0) * scale.y;
+        out[i].z = r * (-cs * scale.z);
         out[i].x = x_in * scale.x;
         out[i].y = y;
+        i++;
     }
 }

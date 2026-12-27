@@ -104,7 +104,13 @@ static undefined4 sub_DllBattle_00005E64_body(undefined4 *param_1, int param_2, 
 }
 
 extern "C" bool sub_DllBattle_00005E64(undefined4 * param_1, int param_2, uint param_3, byte * param_4) {
-  int param_2_l = param_2;
   byte * param_4_l = param_4;
-    return sub_DllBattle_00005E64_body(param_1, param_2_l, param_3, param_4_l, 31);
+  uint param_3_l = param_3;
+    undefined4 * h4 = param_1;
+    undefined4 * h3 = h4;
+    int h0 = param_2;
+    int param_2_l = h0;
+    byte * h2 = param_4_l;
+    undefined4 h1 = sub_DllBattle_00005E64_body(h3, param_2_l, param_3_l, h2, 31);
+    return h1;
 }

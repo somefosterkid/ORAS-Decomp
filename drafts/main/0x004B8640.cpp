@@ -138,8 +138,10 @@ const void *Unk_main_vtable_005DBB00::GetResult(void *result, s32 member) {
                 }
             }
         }
-        if (!IsNotZero(sum[0]) && !IsNotZero(sum[1]) && !IsNotZero(sum[2])) {
-            return 0;
+        if (!IsNotZero(sum[0]) && !IsNotZero(sum[1])) {
+            if (!IsNotZero(sum[2])) {
+                return 0;
+            }
         }
         Vec3 norm;
         norm.x = Normalizer(sum[0]);
@@ -221,9 +223,9 @@ const void *Unk_main_vtable_005DBB00::GetResult(void *result, s32 member) {
             for (s32 j = 0; j < m_20.Size(); ++j) {
                 total += m_20[j];
             }
-            f32 norm = Normalizer(total);
+            f32 norm_2 = Normalizer(total);
             for (s32 j = 0; j < m_20.Size(); ++j) {
-                m_30[j] = m_20[j] * norm;
+                m_30[j] = m_20[j] * norm_2;
             }
             m_41 = 0;
         }
@@ -238,12 +240,12 @@ const void *Unk_main_vtable_005DBB00::GetResult(void *result, s32 member) {
         for (s32 i = m_10.Size() - 1; i >= 0; --i) {
             Unk_main_vtable_005DB46C *anim = m_10[i];
             f32 w = m_30[i];
-            Vec3 weight;
-            f32 *p = &weight.x;
+            Vec3 weight_2;
+            f32 *p = &weight_2.x;
             for (s32 k = 0; k < 3; ++k) {
                 p[k] = w;
             }
-            if (!(!IsNotZero(weight))) {
+            if (!(!IsNotZero(weight_2))) {
                 if (isAccumulate) {
                     work.m_Flags.bits |= 0x40000000;
                 } else {
@@ -259,7 +261,7 @@ const void *Unk_main_vtable_005DBB00::GetResult(void *result, s32 member) {
                     isFirst = false;
                     saved = work.m_Matrix;
                 }
-                if (!op->Blend(target, 0, source, &weight)) {
+                if (!op->Blend(target, 0, source, &weight_2)) {
                     break;
                 }
                 mask &= work.m_Flags.bits;

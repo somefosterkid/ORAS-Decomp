@@ -42,25 +42,31 @@ static __forceinline void Dispatch(Unk_List375B68 *list, CmdHost *host, Unk_Mesh
 
 extern "C" void sub_main_00375B68(Unk_Owner375B68 *self, Unk_Scene375B68 *scene, Unk_Item375B68 *item,
                                   Unk_Camera375B68 *camera, Unk_Info375B68 *info, s32 sorted) {
-    Unk_List375B68 *list = info->m_4;
-    if (item != 0 && sub_main_0013EFB8(scene->m_178, item->m_8) != 0) {
+    Unk_Item375B68 *item_s = item;
+    Unk_Info375B68 * h1 = info;
+    Unk_Owner375B68 * h0 = self;
+    Unk_List375B68 *list = h1->m_4;
+    if (item_s != 0 && sub_main_0013EFB8(scene->m_178, item_s->m_8) != 0) {
         Unk_Pass375B68 pass;
         pass.m_14 = 0;
         pass.m_20 = 0;
         pass.m_1c = 0;
+        s32 h2 = sorted;
+        Unk_List375B68 * h3 = list;
         {
-            Unk_List375B68 * list_in = list;
             pass.m_10 = 0;
-            pass.m_18 = info;
+            pass.m_18 = h1;
             pass.m_0 = scene;
             pass.m_84 = 0;
             pass.m_4 = self;
-            pass.m_8 = item;
+            Unk_Item375B68 * h4 = item;
+            Unk_List375B68 * list_in = h3;
+            pass.m_8 = h4;
             pass.m_c = camera;
             pass.m_24 = camera->m_148;
             pass.m_84 = sub_main_00195D50(&pass.m_54, &pass.m_24);
             sub_main_00376424(self->m_4, self->m_24, &pass);
-            if (sorted != 0) {
+            if (h2 != 0) {
                 Unk_Pair375B68 range;
                 range.m_0 = 0;
                 range.m_4 = 0;
@@ -73,7 +79,7 @@ extern "C" void sub_main_00375B68(Unk_Owner375B68 *self, Unk_Scene375B68 *scene,
         if (pass.m_20 == 1) {
             sub_main_00375FDC(self->m_4, self->m_24, &pass);
         } else if (pass.m_20 == 2) {
-            sub_main_003760A8(self->m_4, self->m_24, &pass);
+            sub_main_003760A8(h0->m_4, h0->m_24, &pass);
         }
     }
     self->m_34 = 0;

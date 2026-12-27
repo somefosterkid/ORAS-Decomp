@@ -138,9 +138,10 @@ extern "C" u8 *sub_DllPssPlaySelect_00000A20(s32 arg0, u8 *arg1, s32 arg2, s32 a
         M2C_FIELD(temp_r0, s8 *, 0x7D) = (s8) temp_r7;
         M2C_FIELD(temp_r0, u8 *, 0x7C) = (u8) temp_r8;
     }
+    s32 h0_0 = arg3;
     sub_DllPssPlaySelect_00000248(temp_r0, arg1, 0);
     temp_ip = (s32 *)((u8 *)(&data_DllPssPlaySelect_000020EC) - 0x14);
-    if (Ask1(arg3)) {
+    if (Ask1(h0_0)) {
         if (temp_r6 == 0) {
             goto block_3;
         }
@@ -149,7 +150,7 @@ block_3:
         goto block_9;
     }
     u8 * arg1_in = arg1;
-    sub_DllPssPlaySelect_00000250(temp_r0, arg1_in, arg2, 1, temp_ip, 1, &data_DllPssPlaySelect_000020EC, 1, arg3, temp_r6, 1, 0);
+    sub_DllPssPlaySelect_00000250(temp_r0, arg1_in, arg2, 1, temp_ip, 1, &data_DllPssPlaySelect_000020EC, 1, h0_0, temp_r6, 1, 0);
 block_5:
     sub_DllPssPlaySelect_000004D8(temp_r0);
     sub_DllPssPlaySelect_0000091C(temp_r0);
@@ -159,7 +160,8 @@ block_5:
         sub_DllPssPlaySelect_00000260(M2C_FIELD(temp_r0, s32 *, 0x10), M2C_FIELD((&data_DllPssPlaySelect_00002000 + (var_r4 * 0x1C)), s32 *, 0), M2C_FIELD(((s32 *)((u8 *)(&data_DllPssPlaySelect_00002000) + 0xA8) + (var_r4 * 4)), s32 *, 0));
         var_r4 += 1;
     } while (var_r4 < 6U);
-    if (M2C_FIELD(temp_r0, u8 *, 0x7C) == 1) {
+    s8 h0_1 = M2C_FIELD(temp_r0, u8 *, 0x7C);
+    if (h0_1 == 1) {
         goto block_10;
 block_9:
         {

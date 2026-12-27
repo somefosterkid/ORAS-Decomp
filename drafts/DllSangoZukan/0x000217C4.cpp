@@ -107,11 +107,12 @@ extern "C" s32 sub_DllSangoZukan_00028018(u8 **, s32, s32);
 
 
 static __forceinline void Piece1(u8 *arg0, s32 kept) { { s32 * at = & M2C_FIELD ( M2C_FIELD ( M2C_FIELD ( arg0 , u8 * * , 0x18 ) , u8 * * , 0x2C ) , s32 * , 0xE0 ) ; * at = kept ; } }
+//! DllSangoZukan:0x000217C4 sub_DllSangoZukan_000217C4
 extern "C" s32 sub_DllSangoZukan_000217C4(u8 *arg0, s32 arg1, s32 arg2) {
     s32 kept;
     u8 *arg5_1;
     u8 *arg3_0;
-    s32 arg4_0;
+    u32 arg4_0;
     s32 temp_r0;
     void *temp_r0_21;
     s32 temp_r0_23;

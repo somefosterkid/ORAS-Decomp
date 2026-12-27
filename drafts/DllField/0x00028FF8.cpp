@@ -33,7 +33,8 @@ extern "C" void sub_DllField_00028FF8(Unk_DllField_vtable_00107604 *self) {
         sub_DllField_000892FC(self, &view, self->m_e0);
     }
     Vec3 off;
-    if (sub_DllField_0002C120(&self->m_34c, &off) != 0) {
+    s32 h0 = sub_DllField_0002C120(&self->m_34c, &off);
+    if (h0 != 0) {
         sub_DllField_00001918(self, &pos, &target);
         const Vec3 &newPos = AddVC(pos, off);
         const Vec3 &newTarget = AddVC(target, off);

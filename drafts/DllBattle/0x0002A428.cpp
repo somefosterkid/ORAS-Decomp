@@ -28,12 +28,16 @@ extern "C" void sub_DllBattle_0002A428(u8 *self)
     BtlPlaceArg arg;
     sub_DllBattle_000003E8(&arg, arg1_1, sizeof(arg));
     u32 key = *(u32 *)(*(u8 **)(self_in + 8) + 0xc);
+    f32 h5 = 0.0f;
     arg.place.pos.Set(0.0f, 0.0f, 0.0f);
     arg.place.scaleX = 1.0f;
     arg.place.scaleY = 1.0f;
-    arg.place.rot.Set(0.0f, 0.0f, 0.0f);
+    arg.place.rot.Set(h5, 0.0f, 0.0f);
     arg.result = &result;
-    sub_DllBattle_00064990(self_in + 0xc, key, &arg, *(u32 *)(self_in + 4), 0);
+    u32 * h1 = (u32 *)(self_in + 4);
+    u32 h2 = key;
+    u8 * h4 = self_in;
+    sub_DllBattle_00064990(h4 + 0xc, h2, &arg, *h1, 0);
     sub_DllBattle_00000990(*(u32 *)(self_in + 0x14));
     s32 val = 0;
     sub_DllBattle_00000500(*(u32 *)(self_in + 0x14), val, 0);

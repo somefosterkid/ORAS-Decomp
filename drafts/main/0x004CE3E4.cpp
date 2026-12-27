@@ -10,8 +10,7 @@ typedef unsigned long long ulonglong; typedef long long longlong; typedef unsign
 
 extern "C" void sub_main_004CE3E4(u8 *param_1,undefined4 *param_2)
 {
-  undefined4 uVar1;
-  undefined4 uVar2;
+  undefined4 uVar1 ; u32 uVar2 ;
   
   uVar1 = *(undefined4 *)(param_1 + 0x68);
   uVar2 = *(undefined4 *)(param_1 + 0x6c);

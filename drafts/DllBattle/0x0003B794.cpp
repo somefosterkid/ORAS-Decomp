@@ -24,15 +24,9 @@ extern "C" const BtlPosList4 data_DllBattle_000E0BA4[];
 struct Unk_main_Heap;
 extern "C" void sub_DllBattle_0003B794(Unk_DllBattle_0003B794 *self) {
     s32 side;
-    
-    
     s32 j;
     s32 i;
-    
-    
     u8* p_1ac10 = &self->m_1ac;
-    
-    
     if ((*p_1ac10) == 0) {
         if (!(self->m_1b4)) {
             side = 0;
@@ -56,7 +50,8 @@ extern "C" void sub_DllBattle_0003B794(Unk_DllBattle_0003B794 *self) {
             self->m_1cc[i] = p ? sub_DllBattle_00001058(p) : 0;
             sub_DllBattle_00001060(self->m_1cc[i], self->m_68, self->m_74[side], sub_DllBattle_00000F58(&self->m_1c0[side], i + 1), 0, 1);
             s32 ok = 0;
-            switch (i) {
+            s32 h0 = i;
+            switch (h0) {
             case 0:
                 ok = sub_DllBattle_00000A70(self->m_1cc[0]);
                 break;
@@ -68,12 +63,12 @@ extern "C" void sub_DllBattle_0003B794(Unk_DllBattle_0003B794 *self) {
                 break;
             }
             if (!(ok)) {
-                if (self->m_1cc[i]) {
-                    delete self->m_1cc[i];
-                    self->m_1cc[i] = 0;
+                if (self->m_1cc[h0]) {
+                    delete self->m_1cc[h0];
+                    self->m_1cc[h0] = 0;
                 }
             } else {
-                sub_DllBattle_00063B80(self->m_1c8, self->m_1cc[i], pos.m[i], i, 1);
+                sub_DllBattle_00063B80(self->m_1c8, self->m_1cc[h0], pos.m[h0], h0, 1);
             }
         }
         (*p_1ac10) = 1;

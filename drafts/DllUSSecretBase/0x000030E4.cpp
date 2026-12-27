@@ -44,6 +44,13 @@ static __forceinline int Step1(Unk_main_vtable_005E1930 *param_4, int * &piVar6,
     }
     return iVar1;
 }
+static inline void Part_DllUSSecretBase_000030E4(u8 *param_1, Unk_main_vtable_005E1930 *param_3, Unk_main_vtable_005E1930 *param_4_self, int iVar1, int *piVar6) {
+    int **pf;
+    (**(code **)(*piVar6 + 0xc))(piVar6,param_3,param_4_self,iVar1,0);
+    pf = (int **)(param_1 + 0x34);
+    (**(code **)(*pf[0] + 0x108)) (pf[0],param_4_self,pf[1],0,0,0xfffffffe,1);
+    (**(code **)(**(int **)(param_1 + 0x34) + 0x108)) (*(int **)(param_1 + 0x34),param_4_self,ihget_retBase_000030E4_1_c(param_1),0,1,0xfffffffe,1);
+}
 extern "C" void sub_DllUSSecretBase_000030E4(u8 *param_1,Unk_main_vtable_005E1930 *param_2,Unk_main_vtable_005E1930 *param_3, Unk_main_vtable_005E1930 *param_4,int *param_5)
 {
     Unk_main_vtable_005E1930 * param_4_self = param_4;
@@ -52,7 +59,6 @@ extern "C" void sub_DllUSSecretBase_000030E4(u8 *param_1,Unk_main_vtable_005E193
     uint uVar3;
     undefined4 *puVar5;
     undefined4 uStack_48[4];
-    int **pf;
     uStack_48[2] = 4;
     uStack_48[3] = 0;
     iVar1 = Step1(param_4, piVar6, uStack_48);
@@ -81,10 +87,7 @@ extern "C" void sub_DllUSSecretBase_000030E4(u8 *param_1,Unk_main_vtable_005E193
     }
     *(int **)(param_1 + 0x38) = piVar6;
     iVar1 = FindEntry_000030E4(param_5, 6);
-    (**(code **)(*piVar6 + 0xc))(piVar6,param_3,param_4_self,iVar1,0);
-    pf = (int **)(param_1 + 0x34);
-    (**(code **)(*pf[0] + 0x108)) (pf[0],param_4_self,pf[1],0,0,0xfffffffe,1);
-    (**(code **)(**(int **)(param_1 + 0x34) + 0x108)) (*(int **)(param_1 + 0x34),param_4_self,ihget_retBase_000030E4_1_c(param_1),0,1,0xfffffffe,1);
+    Part_DllUSSecretBase_000030E4(param_1, param_3, param_4_self, iVar1, piVar6);
     if (*(int **)(param_1 + 0x34) == (int *)0x0) {
         sub_DllUSSecretBase_000001B0(0, 0, 0);
     } else {
@@ -92,9 +95,9 @@ extern "C" void sub_DllUSSecretBase_000030E4(u8 *param_1,Unk_main_vtable_005E193
         (**(code **)(**(int **)(param_1 + 0x34) + 0x40))(*(int **)(param_1 + 0x34));
         (**(code **)(**(int **)(param_1 + 0x34) + 0x48)) (*(int **)(param_1 + 0x34),ihget_retBase_000030E4_2_c(param_1));
     }
-    if (ihget_retBase_000030E4_3_c(param_1) != '\0') {
-        *(undefined1 *)(param_1 + 4) = 0;
-        (**(code **)(**(int **)(param_1 + 0x34) + 0xc0)) (*(int **)(param_1 + 0x34),1,ihget_retBase_000030E4_1_c(param_1));
+    if (ihget_retBase_000030E4_3_c(param_1) == '\0') {
+        return;
     }
-    return;
+    *(undefined1 *)(param_1 + 4) = 0;
+    (**(code **)(**(int **)(param_1 + 0x34) + 0xc0)) (*(int **)(param_1 + 0x34),1,ihget_retBase_000030E4_1_c(param_1));
 }

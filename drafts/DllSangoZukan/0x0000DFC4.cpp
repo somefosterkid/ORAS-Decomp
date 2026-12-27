@@ -69,6 +69,8 @@ static __forceinline void SetMode(Unk_DllSangoZukan_vtable_00030F04 *self, u32 m
 }
 
 extern "C" void sub_DllSangoZukan_0000DFC4(Unk_DllSangoZukan_vtable_00030F04 *self) {
+    u16 y;
+    u16 x;
     u32 voice = sub_DllSangoZukan_00000618(self->m_12c, 0);
     if (sub_DllSangoZukan_000008C8(self->m_12c) != 0) {
         sub_DllSangoZukan_000008D0(self->m_12c);
@@ -99,10 +101,11 @@ extern "C" void sub_DllSangoZukan_0000DFC4(Unk_DllSangoZukan_vtable_00030F04 *se
             break;
         case 1:
             Back(&self->m_18->m_4c);
+            Unk_ZukanLink * h0 = self->m_18;
             Refresh(self);
             break;
         case 2:
-            Forth(&self->m_18->m_4c);
+            Forth(&h0->m_4c);
             Refresh(self);
             break;
         default:
@@ -123,12 +126,12 @@ extern "C" void sub_DllSangoZukan_0000DFC4(Unk_DllSangoZukan_vtable_00030F04 *se
             sub_DllSangoZukan_00000368(self->m_18->m_0, 1);
             sub_DllSangoZukan_00000370(self->m_18->m_0, 0);
             void *panel = sub_DllSangoZukan_00000378(self->m_18->m_0, 0);
+            void * h1 = panel;
             if (sub_DllSangoZukan_00000388(panel) != 0) {
-                u16 y = 0;
+                y = 0;
                 {
-                    void * panel_in = panel;
-                    u16 x = 0;
-                    sub_DllSangoZukan_00000390(panel_in, &x, &y);
+                    x = 0;
+                    sub_DllSangoZukan_00000390(h1, &x, &y);
                 }
                 if (y >= 0xd2) {
                     self->m_18->m_bfc = 1;

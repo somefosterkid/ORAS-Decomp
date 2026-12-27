@@ -114,7 +114,8 @@ extern "C" u8 sub_main_0032C1A4(Unk_main_vtable_005DC360 *self, Unk_sub_0032A904
             bool exists;
             switch (type) {
             case 1:
-                exists = self->m_114->Find(label, data_005BB318, data_005BB328) != 0;
+                s32 h0 = self->m_114->Find(label, data_005BB318, data_005BB328) != 0;
+                exists = h0;
                 disabled = !exists;
                 break;
             case 2:
@@ -222,7 +223,8 @@ extern "C" u8 sub_main_0032C1A4(Unk_main_vtable_005DC360 *self, Unk_sub_0032A904
     case 1:
         {
             Unk_SeqSoundInfo seqInfo;
-            if (!sub_main_00152A38(self->m_4, id, &seqInfo)) {
+            s32 h1 = sub_main_00152A38(self->m_4, id, &seqInfo);
+            if (!h1) {
                 seq->vf4();
                 Unk_UnlockSoundHooks(self, disabled);
                 return 3;
@@ -252,8 +254,8 @@ extern "C" u8 sub_main_0032C1A4(Unk_main_vtable_005DC360 *self, Unk_sub_0032A904
                 Unk_UnlockSoundHooks(self, disabled);
                 return 3;
             }
-            Unk_StrmLoopInfo loop;
             const Unk_StrmLoopInfo *loopInfo = 0;
+            Unk_StrmLoopInfo loop;
             if (data.m_3f == 2) {
                 if (!sub_main_004BECA8(self->m_4, id, &loop)) {
                     strm->vf4();

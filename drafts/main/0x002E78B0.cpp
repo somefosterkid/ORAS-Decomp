@@ -181,7 +181,7 @@ extern "C" void sub_main_002E78B0(Unk_002E8E24_Object *self, const Mtx34 *world,
                 const Vec3 *a = &vel[index];
                 out->x = a->x + b->x;
                 out->y = a->y + b->y;
-                out->z = a->z + b->z;
+                out->z = b->z + a->z;
             }
         }
     }

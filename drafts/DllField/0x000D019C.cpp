@@ -100,12 +100,10 @@ static __forceinline void Call1(const s32 &a0, const s32 &a1) { sub_DllField_000
 static __forceinline s32 Call2(s32 a0, const s32 &a1) { return sub_DllField_000016F0(a0, a1); }
 extern "C" void sub_DllField_000D019C(u8 *arg0) {
     s32 temp_r1;
-    s8 temp_r5;
     s32 var_r0;
     s32 var_r5;
-    s32 var_r6;
+    s16 var_r6;
     u8 temp_r0;
-    u8 temp_r0_2;
     u8 temp_r0_3;
     s32 tc2;
     s32 tc4;
@@ -113,14 +111,17 @@ extern "C" void sub_DllField_000D019C(u8 *arg0) {
     s32 tc4_in;
     temp_r0 = M2C_FIELD(arg0, u8 *, 0x80);
     if ((temp_r0 != 1) && (M2C_FIELD(arg0, u8 *, 0x81) & 1) && ((u32) temp_r0 < 4U)) {
-        var_r5 = 0;
-        var_r0 = 0;
-        var_r6 = 0;
-        if ((temp_r0 != 2) && (temp_r1 = M2C_FIELD(arg0, s32 *, 0xDC), (temp_r1 != 0))) {
+        s32 h1 = 0;
+        var_r0 = h1;
+        s32 h0 = h1;
+        bool h3 = temp_r0 != 2;
+        var_r6 = h0;
+        if ((h3) && (temp_r1 = M2C_FIELD(arg0, s32 *, 0xDC), (temp_r1 != h0))) {
             var_r0 = sub_DllField_00003BE0(temp_r1);
         }
+        var_r5 = h1;
         if (1 & ~var_r0 & M2C_FIELD(arg0, u8 *, 0x81)) {
-            temp_r0_2 = M2C_FIELD(arg0, u8 *, 0x80);
+            u8 temp_r0_2 = M2C_FIELD(arg0, u8 *, 0x80);
             if (temp_r0_2 == 2) {
                 var_r5 = 1;
             } else if (temp_r0_2 == 3) {
@@ -132,18 +133,20 @@ extern "C" void sub_DllField_000D019C(u8 *arg0) {
         sub_DllField_0006D594(arg0, 2, 0x8A, var_r6);
         sub_DllField_0006D594(arg0, 2, 0x88, var_r6);
         temp_r0_3 = M2C_FIELD(arg0, u8 *, 0x80);
+        s32 h4 = 0xB;
         switch (temp_r0_3) {
         case 3:
             {
-                s32 rc = M2C_FIELD(arg0, s32 *, 0x70);
-                tc2 = rc;
+                s32 h2 = M2C_FIELD(arg0, s32 *, 0x70);
+                var_r5 = h2;
+                tc2 = var_r5;
             }
             const int &kB = 0xb;
-            temp_r5 = tc2;
-            if (sub_DllField_000016F0(tc2, kB) != 0) {
+            s32 h5 = sub_DllField_000016F0(tc2, kB);
+            if (h5 != h0) {
                 sub_DllField_00003990(tc2, kB);
             }
-            sub_DllField_000011B8((Unk_DllBattle_Obj8 *)tc2, 0xB, 1);
+            sub_DllField_000011B8((Unk_DllBattle_Obj8 *)tc2, (s16)h4, 1);
             sub_DllField_00001318(tc2, kB, 0.0f);
             sub_DllField_000011C0(tc2, kB, 1);
             return;
@@ -152,7 +155,7 @@ extern "C" void sub_DllField_000D019C(u8 *arg0) {
             s32 tc4_in_3 = tc4;
             tc4_in_2 = tc4_in_3;
             s32 arg1_0 = tc4_in_2;
-            if (Call2(arg1_0, 0xA) != 0) {
+            if (Call2(arg1_0, 0xA) != h0) {
                 tc4_in = tc4_in_2;
                 Call1(tc4_in, 0xA);
             }

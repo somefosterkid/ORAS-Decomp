@@ -3,10 +3,10 @@
 #include "types.h"
 #include "DllSkyTrip/Unk_DllSkyTrip_struct_0000B8F0.h"
 
-extern "C" u32 sub_DllSkyTrip_00000818(Unk_DllSkyTrip_Party_0000B8F0 *party);
+extern "C" u32 sub_DllSkyTrip_00000818(Unk_DllSkyTrip_Party_0000B8F0 *party, s32);
 extern "C" Unk_DllSkyTrip_Member_0000B8F0 *sub_DllSkyTrip_00000820(Unk_DllSkyTrip_Party_0000B8F0 *party, u32 index);
 extern "C" s32 sub_DllSkyTrip_00000828(Unk_DllSkyTrip_Member_0000B8F0 *member, s32 kind);
-extern "C" s32 sub_DllSkyTrip_00000830(Unk_DllSkyTrip_Member_0000B8F0 *member);
+extern "C" bool sub_DllSkyTrip_00000830(Unk_DllSkyTrip_Member_0000B8F0 *member);
 extern "C" u32 sub_DllSkyTrip_00000838(Unk_DllSkyTrip_Member_0000B8F0 *member);
 extern "C" u32 sub_DllSkyTrip_00000840(Unk_DllSkyTrip_Member_0000B8F0 *member);
 extern "C" u32 sub_DllSkyTrip_00000848(Unk_DllSkyTrip_Member_0000B8F0 *member);
@@ -15,8 +15,7 @@ extern "C" void sub_DllSkyTrip_00000858(u8 *record, s32 id);
 
 extern u16 data_DllSkyTrip_0000DC20[];
 
-extern "C" void sub_DllSkyTrip_0000B8F0(Unk_DllSkyTrip_struct_0000B8F0 *self)
-{
+static void sub_DllSkyTrip_0000B8F0_body(Unk_DllSkyTrip_struct_0000B8F0 *self, s32 k0) {
     s32 birds[2];
     s32 dragons[2];
     s32 kept1 = 0;
@@ -36,7 +35,7 @@ extern "C" void sub_DllSkyTrip_0000B8F0(Unk_DllSkyTrip_struct_0000B8F0 *self)
     s32 count1 = kept1;
     s32 found = kept1;
     dragons[1] = kept1;
-    u32 num = sub_DllSkyTrip_00000818(party);
+    u32 num = sub_DllSkyTrip_00000818(party, k0);
     for (u32 i = 0; i < num; i++) {
         Unk_DllSkyTrip_Member_0000B8F0 *member = sub_DllSkyTrip_00000820(party, i);
         if (sub_DllSkyTrip_00000828(member, 2) == 0) {
@@ -44,7 +43,7 @@ extern "C" void sub_DllSkyTrip_0000B8F0(Unk_DllSkyTrip_struct_0000B8F0 *self)
             u32 value1 = sub_DllSkyTrip_00000838(member);
             u32 value2 = sub_DllSkyTrip_00000840(member);
             u32 value3 = sub_DllSkyTrip_00000848(member);
-            switch (species) {
+            switch ((u8)species) {
             case 0xF9:
                 birds[1] = 1;
                 break;
@@ -114,6 +113,7 @@ extern "C" void sub_DllSkyTrip_0000B8F0(Unk_DllSkyTrip_struct_0000B8F0 *self)
         sub_DllSkyTrip_00000858(record, 0xB9F);
     }
     Unk_DllSkyTrip_State_0000B8F0 *state = self->m_20;
+    Unk_DllSkyTrip_State_0000B8F0 *state_s = state;
     if (!(state->m_24 & 2)) {
         if (azelf & (uxie & mesprit)) {
             self->m_164 |= 8;
@@ -122,7 +122,7 @@ extern "C" void sub_DllSkyTrip_0000B8F0(Unk_DllSkyTrip_struct_0000B8F0 *self)
             self->m_164 |= 0x20;
         }
     }
-    if (!(state->m_24 & 1)) {
+    if (!(state_s->m_24 & 1)) {
         if (kind15F) {
             self->m_164 |= 1;
         }
@@ -130,4 +130,8 @@ extern "C" void sub_DllSkyTrip_0000B8F0(Unk_DllSkyTrip_struct_0000B8F0 *self)
             self->m_164 |= 4;
         }
     }
+}
+
+extern "C" void sub_DllSkyTrip_0000B8F0(Unk_DllSkyTrip_struct_0000B8F0 *self) {
+    sub_DllSkyTrip_0000B8F0_body(self, 0);
 }

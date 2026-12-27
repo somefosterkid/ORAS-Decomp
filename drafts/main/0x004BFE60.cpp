@@ -86,7 +86,8 @@ extern "C" u8 sub_main_004BFE60(u8 *arg0, u32 arg1, u32 arg2, s32 arg3, s32 arg4
     u8 *obj;
     u32 found;
     u8 result;
-    u32 key;
+    u8 key;
+    s32 h0 = 0;
     if (M2C_FIELD(arg0, s8 *, 0x190) == 0) {
         return 0;
     }
@@ -117,13 +118,16 @@ extern "C" u8 sub_main_004BFE60(u8 *arg0, u32 arg1, u32 arg2, s32 arg3, s32 arg4
     if (found == 0) {
         return 0;
     }
-    key = arg1 + 0x54U;
-    if (((u32) (arg1 + 0x54U)) == 0) {
-        return 0;
+    u32 h3 = arg1;
+    u32 h2 = h3 + 0x54U;
+    key = h2;
+    if (((u32) (h2)) == h0) {
+        return h0;
     }
     result = sub_main_00330964(key, obj);
-    if (result != 0 && arg4 != 0 && arg5 != 0) {
-        sub_main_0033076C(result, arg4, arg5);
+    u8 h1 = result;
+    if (h1 != h0 && arg4 != h0 && arg5 != h0) {
+        sub_main_0033076C(h1, arg4, arg5);
     }
     return result;
 }

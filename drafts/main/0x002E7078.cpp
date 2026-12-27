@@ -9,7 +9,7 @@ typedef u8 byte; typedef u16 ushort; typedef u32 uint; typedef u32 ulong; typede
 typedef int code(...);   // a function Ghidra could not type: called with whatever the call passes
 typedef unsigned long long ulonglong; typedef long long longlong; typedef unsigned long long undefined8;
 extern "C" uint sub_main_001004B8(int, int, int, va_list);
-extern "C" void sub_main_002E7078(undefined4 param_1,uint param_2,int param_3,int param_4, ...)
+extern "C" void sub_main_002E7078( u32 param_1,uint param_2,int param_3,int param_4, ...)
 {
   int param_4_s = param_4;
   va_list ap;

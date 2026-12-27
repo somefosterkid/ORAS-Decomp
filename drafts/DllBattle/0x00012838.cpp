@@ -5,7 +5,7 @@
 #include "gdata/DllBattle/DllBattle_Unk_00011FD4_Pair.h"
 #include "DllBattle/sub_DllBattle_000750D8.h"
 
-extern "C" void sub_DllBattle_000003A8(u32 a, u32 b, u32 c);
+extern "C" void sub_DllBattle_000003A8(u16 a, u32 b, u32 c);
 extern "C" int sub_DllBattle_0007493C(Unk_DllBattle_00012838_Ctx *ctx, Unk_main_vtable_005DF560 *item, Unk_DllBattle_00012838_Out *out);
 extern "C" int sub_DllBattle_00075150(void *a0);
 extern "C" void sub_DllBattle_000752C8(void *a0, s32 a1, const void *a2, u32 a3);
@@ -38,14 +38,17 @@ extern "C" s32 sub_DllBattle_00012838(Unk_DllBattle_00012838_Self *self, s32 *st
             sub_DllBattle_000750D8(self);
             obj = self->m_entries[index].m_obj;
             if (obj->m_1783_lo == 0) {
-                sub_DllBattle_000003A8(0, 0, 0);
+                s32 h1 = 0;
+                sub_DllBattle_000003A8(h1, (u16)h1, h1);
             }
             if (*obj->m_0 == 0) {
                 Unk_00011FD4_Pair held1 = data_DllBattle_000DB258[31];
                 self->SetProc(held1);
             } else {
                 ctx = self->m_4C;
-                item = GetItem(ctx->m_8->m_lists[ctx->m_4->m_815], 0);
+                s32 h0 = ctx->m_4->m_815;
+                Unk_DllBattle_00012838_Side * h2 = ctx->m_8;
+                item = GetItem(h2->m_lists[h0], 0);
                 out = ctx->m_C;
                 out->Clear();
                 result = sub_DllBattle_0007493C(ctx, item, out) != 0;

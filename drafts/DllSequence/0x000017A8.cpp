@@ -54,8 +54,10 @@ static __forceinline Unk_main_vtable_005DD6F8 * Step1(Unk_SeqCameraContext * &co
     return file;
 }
 extern "C" void sub_DllSequence_000017A8(Unk_SeqCameraContext *context, Unk_SeqCameraOwner *owner, u32 arc, s32 index, s32 mode, s32 compressed) {
+    Unk_SeqCameraOwner* owner_c64;
     Unk_SeqCameraWork *work = new (context->m_0) Unk_SeqCameraWork;
-    work->m_c = owner;
+    owner_c64 = owner;
+    work->m_c = owner_c64;
     Unk_SeqCamera *camera = (Unk_SeqCamera *)sub_DllSequence_00000248(sizeof(Unk_SeqCamera), context->m_0);
     if (camera != 0) {
         camera = sub_DllSequence_00000D54(camera);
@@ -64,8 +66,9 @@ extern "C" void sub_DllSequence_000017A8(Unk_SeqCameraContext *context, Unk_SeqC
     Unk_main_vtable_005DD6F8 *file = Step1(context, arc);
     work->m_0 = sub_DllSequence_00000260(context->m_0, sub_DllSequence_00000258(file, index), 0x80);
     sub_DllSequence_00000268(file, index, work->m_0);
+    void * h0 = work->m_0;
     if (compressed == 0) {
-        work->m_4 = work->m_0;
+        work->m_4 = h0;
     } else {
         void *data = sub_DllSequence_00000260(context->m_0, sub_DllSequence_00000270(work->m_0), 0x80);
         sub_DllSequence_00000278(work->m_0, data, 0);
@@ -79,17 +82,18 @@ extern "C" void sub_DllSequence_000017A8(Unk_SeqCameraContext *context, Unk_SeqC
         }
     }
     {
+        s32 h1 = 0;
         Unk_SeqCamera *camera = work->m_8;
         void *data = work->m_4;
         void *heap = context->m_0;
-        sub_DllSequence_000002A0(camera, data, heap, 0, 0);
+        sub_DllSequence_000002A0(camera, data, heap, h1, h1);
         {
             s32 count = camera->m_26;
-            if (count != 0) {
+            if (count != h1) {
                 camera->m_174 = sub_DllSequence_000002A8(count * sizeof(u32), heap);
                 sub_DllSequence_000002B0(data_DllSequence_0001572C, count);
                 for (int i = 0; i < count; ++i) {
-                    camera->m_174[i] = 0;
+                    camera->m_174[i] = h1;
                 }
             }
         }

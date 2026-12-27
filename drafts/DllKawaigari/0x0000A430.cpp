@@ -57,7 +57,7 @@ extern "C" void sub_DllKawaigari_0000A430(const KgSourceImage *src, KgFoundFaces
                 s32 y = faces->m_face[i].m_y0;
                 s32 w = faces->m_face[i].m_x1 - x;
                 s32 h = faces->m_face[i].m_y1 - y;
-                rect.x0 = x - (w * 153 >> 8);
+                rect.x0 = x - (w * 161 >> 8);
                 rect.y0 = y - (h * 153 >> 8);
                 rect.x1 = x + (w * 409 >> 8);
                 rect.y1 = y + (h * 409 >> 8);
@@ -204,7 +204,7 @@ extern "C" void sub_DllKawaigari_0000A430(const KgSourceImage *src, KgFoundFaces
             s32 size = w * step >> 8;
             s32 size_in = size;
             faces->m_face[found].m_x0 = x;
-            faces->m_face[found].m_x1 = x + size_in;
+            faces->m_face[found].m_x1 = (x + size_in);
             faces->m_face[found].m_y0 = y;
             faces->m_face[found].m_y1 = y + size_in;
             faces->m_face[found].m_xMid = x + size_in / 2;

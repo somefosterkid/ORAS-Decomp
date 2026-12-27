@@ -2,9 +2,11 @@
 #include "Unk_FloatCurve.h"
 
 typedef Unk_CurveKeyHermite64 Key;
+typedef Unk_FloatCurve<Key> Curve;
 
 static __forceinline f32 Value(const Unk_FloatCurveBase* curve, const Key* key) {
-    return (f32)key->value * curve->valueScale + curve->valueOffset;
+    f32 offset = curve->valueOffset;
+    return (f32)key->value * curve->valueScale + offset;
 }
 
 static __forceinline f32 Frame(const Unk_FloatCurveBase* curve, const Key* key) {
@@ -33,12 +35,9 @@ static __forceinline void SetHermite(Unk_FloatSegment* segment, f32 start, f32 v
     segment->coef[3] = (2.0f * difference + length * m0 + length * m1) * (inverse * inverse * inverse);
 }
 
-static void SetHermiteKeys(Unk_FloatSegment* segment, f32 start, const Unk_FloatCurve <Key>* curve, const Key* key, f32 end, const Key* next);
-//! 0x00547A9C sub_main_00547A9C
-extern "C" bool sub_main_00547A9C(Unk_FloatSegment* segment, const Unk_FloatCurve<Key>* curve, const Key* key, f32 offset,
-                              f32 frame) {
-    f32 base = curve->startFrame;
+extern "C" bool sub_main_00547A9C(Unk_FloatSegment* segment, const Curve* curve, const Key* key, f32 offset, f32 frame) {
     const Key* next = key + 1;
+    f32 base = curve->startFrame;
     f32 start = Frame(curve, key) + offset + base;
     f32 end = Frame(curve, next) + offset + base;
     if (frame < start || end <= frame) {
@@ -46,19 +45,22 @@ extern "C" bool sub_main_00547A9C(Unk_FloatSegment* segment, const Unk_FloatCurv
     }
     segment->key = next;
     switch (curve->interpolation) {
-    case 0:
-        const Unk_FloatCurve <Key>* owner = curve;
-        segment->Set(start, end, Value(owner, key), 0.0f, 0.0f, 0.0f);
+    case 0: {
+        f32 v0 = Value(curve, key);
+        segment->startFrame = start;
+        segment->coef[1] = 0.0f;
+        segment->coef[2] = 0.0f;
+        segment->coef[3] = 0.0f;
+        segment->endFrame = end;
+        segment->coef[0] = v0;
         break;
+    }
     case 1:
-        f32 from = start;
-        SetLinear(segment, from, end, Value(curve, key), Value(curve, next));
+        SetLinear(segment, start, end, Value(curve, key), Value(curve, next));
         break;
     case 2:
-        SetHermiteKeys(segment, start, curve, key, end, next);
+        SetHermite(segment, start, Value(curve, key), end, Value(curve, next), key->OutSlope(), next->InSlope());
         break;
     }
     return true;
 }
-static void SetHermiteKeys(Unk_FloatSegment* segment, f32 start, const Unk_FloatCurve <Key>* curve, const Key* key, f32 end, const Key* next) { SetHermite(segment, start, Value(curve, key), end, Value(curve, next), key->OutSlope(), next->InSlope()); }
-

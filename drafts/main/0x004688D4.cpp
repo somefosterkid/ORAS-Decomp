@@ -47,8 +47,6 @@ template <class T, class U> static inline T M2C_bitcast(U x) { return sizeof(T) 
 #define M2C_PREFETCH(addr) (0)
 #define M2C_PREFETCH_STORE(addr) (0)
 
-static inline u32 M2C_ror(u32 x, u32 s) { return (x >> (s & 31)) | (x << ((32 - s) & 31)); }
-static inline u32 M2C_rev16(u32 x) { return ((x >> 8) & 0x00FF00FFU) | ((x << 8) & 0xFF00FF00U); }
 #define GLUE_F64(a, b) (0.0)
 #define MULT_HI(a, b) ((s32) (((s64) (s32) (a) * (s32) (b)) >> 32))
 #define MULTU_HI(a, b) ((u32) (((u64) (u32) (a) * (u32) (b)) >> 32))
@@ -92,15 +90,22 @@ extern "C" s32 sub_main_001C86FC(void);
 
 extern "C" void sub_main_004688D4(s32 arg0, s32 arg1) {
     s32 temp_r0;
-
     temp_r0 = sub_main_001C86FC();
     if (temp_r0 == 1) {
         sub_main_001027F0(arg0 + 0x180, ((s32 *)"%s\n"), 0x89834783);
     } else {
-        if (temp_r0 == 2) goto block_8;
-        if (temp_r0 == 7) goto block_7;
-        if (temp_r0 == 8) goto block_9;
-        sub_main_001027F0(arg0 + 0x180, ((s32 *)"%s\n"), 0x58835683);
+        
+        if ((temp_r0 == 2)) {
+            goto block_8;
+        }
+        if (temp_r0 == 7) {
+            goto block_7;
+        }
+        if (temp_r0 == 8) {
+            goto block_9;
+        }
+        s32 * h1 = (s32 *)"%s\n";
+        sub_main_001027F0(arg0 + 0x180, (h1), 1);
     }
 block_5:
     sub_main_0010079C(arg0 + 0x180, arg1);
@@ -109,7 +114,8 @@ block_7:
     sub_main_001027F0(arg0 + 0x180, ((s32 *)"%s\n"), 0x42815B81);
     goto block_5;
 block_8:
-    sub_main_001027F0(arg0 + 0x180, ((s32 *)"%s\n"), 0x0);
+    s32 * h2 = (s32 *)"%s\n";
+    sub_main_001027F0(arg0 + 0x180, (h2), 0x0);
     goto block_5;
 block_9:
     sub_main_001027F0(arg0 + 0x180, ((s32 *)"%s\n"), 0xA7325);

@@ -1,54 +1,37 @@
+//@flags: fpreg
 //! DllBattle:0x000B521C sub_DllBattle_000B521C
 #include "types.h"
-#include "DllBattle/BtlIdFnEntry.h"
+#include "DllBattle/Unk_DllBattle_NodeList.h"
+#include "DllBattle/Unk_DllBattle_PokeParam.h"
+#include "DllBattle/BtlIdQueryTbl.h"
+extern "C" u8 sub_DllBattle_0007CA20(const void *);
+extern "C" Unk_DllBattle_Node *sub_DllBattle_00050EFC(u32, u32, u32, u32, u32, s32, u32);
+extern "C" u32 sub_DllBattle_0007A8BC(Unk_DllBattle_PokeParam *self, u32);
 #include "DllBattle/Unk_000892A0.h"
 #include "DllBattle/BtlSmallObjs.h"
-#include "Unk_main_vtable_005DF560.h"
-
-// Ghidra's names for its types (an autoport draft: the types and offsets are its guesses)
-typedef u8 undefined; typedef u8 undefined1; typedef u16 undefined2; typedef u32 undefined3; typedef u32 undefined4;
-typedef u8 byte; typedef u16 ushort; typedef u32 uint; typedef u32 ulong; typedef signed char sbyte;
-typedef int code(...);   // a function Ghidra could not type: called with whatever the call passes
-typedef unsigned long long ulonglong; typedef long long longlong; typedef unsigned long long undefined8;
-extern "C" void sub_DllBattle_00050EC8(Unk_DllBattle_Words1c *, int, int);
-extern "C" Unk_DllBattle_Words1c * sub_DllBattle_00050EFC(...);
-extern "C" uint sub_DllBattle_0007A8BC(Unk_main_vtable_005DF560 *, int);
-extern "C" int sub_DllBattle_000892A0(Unk_000892A0 *);
-extern BtlIdFnEntry data_000DDA04[0xb8];
-//! DllBattle:0x000B521C sub_DllBattle_000B521C
-extern "C" Unk_DllBattle_Words1c * sub_DllBattle_000B521C(Unk_main_vtable_005DF560 *param_1,int param_2)
-{
-    BtlIdFnEntry *gp_data_000DDA04 = data_000DDA04;
-    Unk_main_vtable_005DF560 *param_1_c = param_1;
-    byte bVar1;
-    int iVar2;
-    Unk_DllBattle_Words1c *self;
-    uint uVar3;
-    undefined4 uVar4;
-    Unk_DllBattle_Words1c *self_c;
-    uint uVar5;
-    uint uStack_1c;
-    if (param_2 != 0) {
-        uVar5 = 0;
-        do {
-            if (gp_data_000DDA04[uVar5].id == param_2) {
-                uVar3 = sub_DllBattle_0007A8BC(param_1_c,0xc);
-                byte m19 = param_1_c->m_19;
-                uVar4 = gp_data_000DDA04[uVar5].fn(&uStack_1c);
-                uint w16 = uVar3 & 0xffff;
-                byte a_3 = m19;
-                self = (Unk_DllBattle_Words1c *) sub_DllBattle_00050EFC(5,param_2,6,w16,a_3,uVar4,uStack_1c & 0xffff);
-                self_c = self;
-                if (self_c == (Unk_DllBattle_Words1c *)0x0) {
-                    return (Unk_DllBattle_Words1c *)0x0;
-                }
-                sub_DllBattle_000892A0((Unk_000892A0 *)self);
-                sub_DllBattle_00050EC8(self,6,1);
-                return self;
-            }
-            uVar5 = uVar5 + 1;
-        } while (uVar5 < 0xb8);
+extern "C" void sub_DllBattle_00050EC8(Unk_DllBattle_Node *, int, int);
+extern "C" int sub_DllBattle_000892A0(Unk_DllBattle_Node *);
+static __forceinline Unk_DllBattle_Node *Ask(Unk_DllBattle_PokeParam *self, u32 id) {
+    for (u32 i = 0; i < 0xB8; i++) {
+        if (data_DllBattle_000DDA04[i].m_id == id) {
+            u32 out;
+            u16 v = sub_DllBattle_0007A8BC(self, 0xC);
+            u8 b = sub_DllBattle_0007CA20(self);
+            s32 q = data_DllBattle_000DDA04[i].m_query(&out);
+            return sub_DllBattle_00050EFC(5, id, 6, v, b, q, (u16)out);
+        }
     }
-    return (Unk_DllBattle_Words1c *)0x0;
+    return 0;
 }
-
+extern "C" Unk_DllBattle_Node *sub_DllBattle_000B521C(Unk_DllBattle_PokeParam *self, u16 id) {
+    if (id == 0) {
+        return 0;
+    }
+    Unk_DllBattle_Node *node = Ask(self, id);
+    if (node == 0) {
+        return 0;
+    }
+    sub_DllBattle_000892A0(node);
+    sub_DllBattle_00050EC8(node, 6, 1);
+    return node;
+}

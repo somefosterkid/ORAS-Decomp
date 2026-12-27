@@ -98,12 +98,15 @@ extern "C" void sub_main_001F3960(u8 *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0) = arg1;
     M2C_FIELD(arg0, s32 *, 4) = 0;
     M2C_FIELD(arg0, s8 *, 0x9028) = 8;
+    u8 * h3 = arg0 + 0x1000;
     M2C_FIELD(arg0, s16 *, 0x9026) = 0;
     M2C_FIELD(arg0, s32 *, 8) = 0;
+    u8 * h1 = arg0 + 0x800 + 0xC;
     temp_r6 = arg0 + 0xC;
-    temp_r7 = arg0 + 0x800 + 0xC;
-    temp_r4 = arg0 + 0x1000 + 0xC;
-    temp_r5 = arg0 + 0x5000 + 0xC;
+    temp_r7 = h1;
+    u8 * h4 = arg0 + 0x5000;
+    temp_r4 = h3 + 0xC;
+    temp_r5 = h4 + 0xC;
     s32 kept1 = 1;
     u32 kHeld200 = 0x200U;
     var_r0 = 0;
@@ -121,7 +124,8 @@ extern "C" void sub_main_001F3960(u8 *arg0, s32 arg1) {
     int kHeld1000 = 0x1000;
     var_r0_2 = 0;
     do {
-        temp_r8_2 = var_r0_2 + 1;
+        s32 h0 = var_r0_2 + 1;
+        temp_r8_2 = h0;
         M2C_FIELD((temp_r4 + (var_r0_2 * 4)), s32 *, 0) = kept1;
         temp_r7_2 = (var_r0_2 * 4) + 4;
         M2C_FIELD((temp_r5 + (var_r0_2 * 4)), u32 *, 0) = var_r0_2;

@@ -12,15 +12,15 @@ static __forceinline bool Ask1(void *work) {
 
 nw::gfx::SceneNode005DBC04::~SceneNode005DBC04() {
     {
-        GfxObject *object = m_Object164;
-        if (m_Object164 != 0) {
-            object->~GfxObject();
-            object->m_Allocator->Free(object);
-            m_Object164 = 0;
+        AnimGroup *object = m_AnimGroup;
+        if (m_AnimGroup != 0) {
+            object->~AnimGroup();
+            object->m_4->Free(object);
+            m_AnimGroup = 0;
         }
     }
-    if (!Ask1(((void *) m_Work168))) {
-        m_Allocator->Free(m_Work168);
-        m_Work168 = 0;
+    if (!Ask1(m_OriginalValue)) {
+        m_Allocator->Free(m_OriginalValue);
+        m_OriginalValue = 0;
     }
 }

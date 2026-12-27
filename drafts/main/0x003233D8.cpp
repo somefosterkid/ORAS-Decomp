@@ -88,6 +88,24 @@ extern "C" s32 sub_main_0017A868(u8 *, u8 *, u8 *, u8 *);
 
 extern s32 data_005DBEA4;
 
+static __forceinline u16 Step1(u8 *arg1_c, s32 var_hi, u32 var_r2, u8 *var_r0, u8 *var_r1, u8 * &temp_r6) {
+    u16 temp_r0;
+    do {
+        var_r2 += 1;
+        *var_r1 = *var_r0;
+        var_r1 += 1;
+        var_r0 += 1;
+        u8 temp_r4 = *var_r0;
+        var_hi = (u32) temp_r4 > 0U;
+        if (!(temp_r4 == 0)) {
+            var_hi = var_r2 < 0x10U;
+        }
+    } while (var_hi);
+    *var_r1 = 0;
+    temp_r0 = M2C_FIELD(arg1_c, u16 *, 0x18);
+    temp_r6 = arg1_c + 0x1C;
+    return temp_r0;
+}
 extern "C" u8 *sub_main_003233D8(u8 *arg0, u8 *arg1, u8 **arg2, u8 **arg3, s32 arg4) {
     u8 *arg1_c = arg1;
     s32 temp_r0_2;
@@ -95,12 +113,10 @@ extern "C" u8 *sub_main_003233D8(u8 *arg0, u8 *arg1, u8 **arg2, u8 **arg3, s32 a
     s32 temp_r0_4;
     s32 var_hi;
     s32 var_r4;
-    s32 var_r4_2;
     u16 temp_r0;
     u32 var_r2;
     u8 *var_r0;
     u8 *var_r1;
-    u8 temp_r4;
     u8 *temp_r0_3;
     u8 *temp_r0_5;
     u8 *temp_r1;
@@ -121,20 +137,7 @@ extern "C" u8 *sub_main_003233D8(u8 *arg0, u8 *arg1, u8 **arg2, u8 **arg3, s32 a
     var_r0 = arg1_c + 8;
     var_r2 = 0;
     M2C_FIELD(arg0, s8 *, 0x29) = 0;
-    do {
-        var_r2 += 1;
-        *var_r1 = *var_r0;
-        var_r1 += 1;
-        var_r0 += 1;
-        temp_r4 = *var_r0;
-        var_hi = (u32) temp_r4 > 0U;
-        if (!(temp_r4 == 0)) {
-            var_hi = var_r2 < 0x10U;
-        }
-    } while (var_hi);
-    *var_r1 = 0;
-    temp_r0 = M2C_FIELD(arg1_c, u16 *, 0x18);
-    temp_r6 = arg1_c + 0x1C;
+    temp_r0 = Step1(arg1_c, var_hi, var_r2, var_r0, var_r1, temp_r6);
     if (!(arg4 == 0)) {
         var_r4 = 0;
         if ((s32) temp_r0 <= 0) {
@@ -157,32 +160,34 @@ extern "C" u8 *sub_main_003233D8(u8 *arg0, u8 *arg1, u8 **arg2, u8 **arg3, s32 a
                 sub_main_0017A868(temp_r3, arg0 + 0x10, temp_r0_3_in, temp_r3);
             }
 block_11:
+            ;
             var_r4 += 1;
         } while ((s32) M2C_FIELD(arg1_c, u16 *, 0x18) > var_r4);
     } else {
-        var_r4_2 = 0;
-        if (!((s32) temp_r0 <= 0)) {
-            do {
-                temp_r0_4 = M2C_FIELD(*arg2, s32 (**)(u8 **, u8 *, s32), 0x2C)(arg2, temp_r6 + (var_r4_2 * 0x10), 1);
-                if (temp_r0_4 != 0) {
-                    s32 temp_r0_4_in = temp_r0_4;
-                    temp_r0_5 = sub_main_0014A050(0xC, 4);
-                    if (!(temp_r0_5 == 0)) {
-                        M2C_FIELD(temp_r0_5, s32 *, 0) = 0;
-                        M2C_FIELD(temp_r0_5, s32 *, 4) = 0;
-                    } else {
-                        goto block_19;
-                    }
-                    temp_r3_2 = arg0 + 0xC;
-                    u8 * temp_r0_5_in = temp_r0_5;
-                    M2C_FIELD(temp_r0_5_in, s32 *, 8) = temp_r0_4_in;
-                    sub_main_0017A868(temp_r3_2, arg0 + 0x10, temp_r0_5_in, temp_r3_2);
-                }
-block_19:
-                var_r4_2 += 1;
-            } while ((s32) M2C_FIELD(arg1_c, u16 *, 0x18) > var_r4_2);
+        s32 var_r4_2 = 0;
+        if ((s32) temp_r0 <= 0) {
+            return arg0;
         }
+        do {
+            temp_r0_4 = M2C_FIELD(*arg2, s32 (**)(u8 **, u8 *, s32), 0x2C)(arg2, temp_r6 + (var_r4_2 * 0x10), 1);
+            if (temp_r0_4 != 0) {
+                s32 temp_r0_4_in = temp_r0_4;
+                temp_r0_5 = sub_main_0014A050(0xC, 4);
+                if (!(temp_r0_5 == 0)) {
+                    M2C_FIELD(temp_r0_5, s32 *, 0) = 0;
+                    M2C_FIELD(temp_r0_5, s32 *, 4) = 0;
+                } else {
+                    goto block_19;
+                }
+                temp_r3_2 = arg0 + 0xC;
+                u8 * temp_r0_5_in = temp_r0_5;
+                M2C_FIELD(temp_r0_5_in, s32 *, 8) = temp_r0_4_in;
+                sub_main_0017A868(temp_r3_2, arg0 + 0x10, temp_r0_5_in, temp_r3_2);
+            }
+block_19:
+            ;
+            var_r4_2 += 1;
+        } while ((s32) M2C_FIELD(arg1_c, u16 *, 0x18) > var_r4_2);
     }
-block_20:
     return arg0;
 }

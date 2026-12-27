@@ -81,46 +81,59 @@ template <class T, class U> static inline T M2C_bitcast(U x) { return sizeof(T) 
 #define M2C_TAS_B(a) (0)
 
 
-extern "C" s32 sub_DllBattle_000003A8(u32 a, u32 b, u32 c);
+extern "C" s32 sub_DllBattle_000003A8(s32 a, u8 b, u32 c);
 extern "C" u32 sub_DllBattle_00069A1C(...);
 
 
 //! DllBattle:0x00082130 sub_DllBattle_00082130
 extern "C" s32 sub_DllBattle_00082130(u8 *arg0) {
     u8 temp_r8;
-    u8 temp_r8_c2;
+    s32 temp_r8_c2;
     u8 temp_r8_c;
     s32 var_r7;
     u8 *temp_r5;
-    var_r7 = 0;
-    u8 *ptr2 = M2C_FIELD(arg0, u8 **, 0x1C);
+    u8 * h0 = arg0;
+    u8 *ptr2 = M2C_FIELD(h0, u8 **, 0x1C);
     temp_r8 = M2C_FIELD(ptr2, u8 *, 0x152);
     temp_r8_c2 = temp_r8;
     u8 temp_r8_t25 = temp_r8_c2;
+    var_r7 = 0;
     temp_r8_c = temp_r8_t25;
     if ((u32) temp_r8_c > 0U) {
 loop_1:
+        u32 h5 = (u32) var_r7;
         {
             u8 * *g_1c = &M2C_FIELD(arg0, u8 **, 0x1C);
             temp_r5 = (*g_1c);
             {
-                u8 *g_152 = &M2C_FIELD(temp_r5, u8 *, 0x152);
-                if ((u32) (*g_152) <= (u8)((u32) var_r7)) {
-                    sub_DllBattle_000003A8(0, 0, 0);
+                temp_r5 = temp_r5;
+                u8 * h7 = temp_r5;
+                u8 * h3 = arg0;
+                if ((u32) (*&M2C_FIELD(h7, u8 *, 0x152)) <= (u8)(h5)) {
+                    s32 h1 = 0;
+                    s8 h11 = (u8)h1;
+                    sub_DllBattle_000003A8((u16)h1, h11, (u16)h1);
                 }
                 {
-                    u8 *ptr0 = M2C_FIELD(arg0, u8 **, 0x20);
-                    u16 val = M2C_FIELD((temp_r5 + (var_r7 * 0xE)), u16 *, 0x11C);
+                    u8 * h10 = h3;
+                    u8 *ptr0 = M2C_FIELD(h10, u8 **, 0x20);
+                    u16 val = M2C_FIELD((h7 + ((u8)var_r7 * 0xE)), u16 *, 0x11C);
                     u16 val_in = val;
-                    u8 * arg0_in = arg0;
-                    { u8 *g_19 = &M2C_FIELD(ptr0, u8 *, 0x19); u8 val_2 = (*g_19);
-                    { u8 * *g_1c = &M2C_FIELD(arg0, u8 **, 0x1C); if (sub_DllBattle_00069A1C(M2C_FIELD(arg0_in, s32 *, 4), M2C_FIELD((*g_1c), u8 *, 0x19), val_2, val_in) >= 8U) {
-                        return 1;
-                    } }
-}
-}
+                    {
+                        u8 *g_19 = &M2C_FIELD(ptr0, u8 *, 0x19);
+                        u8 val_2 = (*g_19);
+                        {
+                            u8 * *g_1c = &M2C_FIELD(h10, u8 **, 0x1C);
+                            if (sub_DllBattle_00069A1C(M2C_FIELD(h10, s32 *, 4), M2C_FIELD((*g_1c), u8 *, 0x19), val_2, val_in) >= 8U) {
+                                return 1;
+                            }
+                        }
+                    }
+                }
                 var_r7 += 1;
-                if ((u32) var_r7 >= (u32) temp_r8_c2) {
+                s32 h4 = temp_r8_c2;
+                s32 h8 = var_r7;
+                if ((u32) h8 >= (u32) h4) {
                     /* Duplicate return node #6. Try simplifying control flow for better match */
                     return 0;
                 }

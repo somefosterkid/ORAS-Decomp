@@ -94,8 +94,9 @@ extern "C" Unk_DllTitle_FileTable data_DllTitle_00022DA0;
 
 
 extern "C" void sub_DllTitle_0000DE80(s32 arg0) {
+    bool h0 = data_DllTitle_00022DA0.unk_00[3] != 0;
     data_DllTitle_00022DA0.unk_00[3] = 1;
-    if (data_DllTitle_00022DA0.unk_00[3] != 0) {
+    if (h0) {
         do {
             sub_DllTitle_0000DED8(arg0);
             sub_DllTitle_000001D8();

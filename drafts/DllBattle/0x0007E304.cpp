@@ -1,5 +1,6 @@
 //! DllBattle:0x0007E304 sub_DllBattle_0007E304
 #include "types.h"
+#include "Unk_main_TimeSpan.h"
 #include "DllBattle/sub_DllBattle_00000960.h"
 /*
  * This header contains macros emitted by m2c in "valid syntax" mode,
@@ -78,7 +79,7 @@ typedef s64 M2C_UNK64;
 #define M2C_TAS_B(a) (0)
 
 extern "C" {
-void sub_DllBattle_00001B68(s32 a0, s32 a1);
+void sub_DllBattle_00001B68(Unk_main_TimeSpan span);
 void sub_DllBattle_00001C10(void *a0);
 void sub_DllBattle_00001C18(void *a0);
 void sub_DllBattle_00001C20(void *a0);
@@ -93,8 +94,7 @@ extern "C" void sub_DllBattle_0007E304(u8 *arg0) {
     u8 **temp_r0_3;
     u8 **temp_r0_4;
     while (sub_DllBattle_00000960(M2C_FIELD(arg0, u8 ***, 0x24)) != 0) {
-        s32 kept = 0xF4240;
-        sub_DllBattle_00001B68(kept, 0);
+        sub_DllBattle_00001B68(Unk_main_TimeSpan::Nanoseconds(1000000));
     }
     temp_r0 = M2C_FIELD(arg0, u8 ***, 0x24);
     if (temp_r0 != 0) {

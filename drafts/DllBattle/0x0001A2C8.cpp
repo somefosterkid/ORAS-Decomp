@@ -102,12 +102,11 @@ static inline void SetView(u8 *cam, const u32 *pos, s32 angle) {
 }
 
 static inline void LoadData(u8 *self, const u8 *data, u32 size) {
+    u32 size_s = size;
     if (data != 0) {
-        u8 * self_in_2 = self;
-        sub_DllBattle_00000430(M2C_FIELD(M2C_FIELD(self_in_2, u8 **, 0x10), void **, 0x120), data, size);
-        M2C_FIELD(M2C_FIELD(self_in_2, u8 **, 0x10), u32 *, 0x124) = size;
-        u8 * self_in = self_in_2;
-        SetView(M2C_FIELD(self_in, u8 **, 0x10), &M2C_FIELD(self_in, u32 *, 0x28), M2C_FIELD(self_in, s32 *, 0x34));
+        sub_DllBattle_00000430(M2C_FIELD(M2C_FIELD(self, u8 **, 0x10), void **, 0x120), data, size);
+        M2C_FIELD(M2C_FIELD(self, u8 **, 0x10), u32 *, 0x124) = size_s;
+        SetView(M2C_FIELD(self, u8 **, 0x10), &M2C_FIELD(self, u32 *, 0x28), M2C_FIELD(self, s32 *, 0x34));
     }
 }
 
@@ -154,26 +153,31 @@ extern "C" s32 sub_DllBattle_0001A2C8(u8 *self) {
     if (M2C_FIELD(cam, u8 *, 0x4B) != 1) {
         s32 kind = sub_DllBattle_00074A14(self);
         if (M2C_FIELD(M2C_FIELD(self, u8 **, 0x10), void **, 0x120) != 0 && M2C_FIELD(M2C_FIELD(self, u8 **, 0x10), u8 *, 0x4B) != 1) {
-            u8 *file = M2C_FIELD(M2C_FIELD(self + M2C_FIELD(self, u8 *, 0x815) * 4, u8 **, 0x828), u8 **, 0x18);
+            u8 c14_0 = M2C_FIELD(self, u8 *, 0x815);
+            u8 * c14_1 = M2C_FIELD(self + c14_0 * 4, u8 **, 0x828);
+            { u8 * *g_18 = &M2C_FIELD(c14_1, u8 **, 0x18); u8 *file = (*g_18);
             if (file != 0) {
                 Call1(self, file + 4, M2C_FIELD(file, u16 *, 0));
-            }
-        }
+            } }
+}
         sub_DllBattle_00016BEC(self);
         sub_DllBattle_000153E8(self);
         switch (kind) {
         case 1:
             {
                 s32 v = sub_DllBattle_00077BDC(self);
-                M2C_FIELD(M2C_FIELD(self, u8 **, 0x10), s32 *, 0x118) = v + M2C_FIELD(self, s32 *, 0x800);
-                break;
-            }
+                { u8 * *g_10 = &M2C_FIELD(self, u8 **, 0x10); M2C_FIELD((*g_10), s32 *, 0x118) = v + M2C_FIELD(self, s32 *, 0x800);
+                break; }
+}
         case 0:
         case 2:
             {
-                { u8 * *g_10 = &M2C_FIELD(self, u8 **, 0x10); s32 *at = &M2C_FIELD((*g_10), s32 *, 0x118);
-                *at = -M2C_FIELD(self, s32 *, 0x808); }
-}
+                {
+                    u8 * *g_10 = &M2C_FIELD(self, u8 **, 0x10);
+                    s32 *at = &M2C_FIELD((*g_10), s32 *, 0x118);
+                    *at = -M2C_FIELD(self, s32 *, 0x808);
+                }
+            }
             break;
         }
     } else {

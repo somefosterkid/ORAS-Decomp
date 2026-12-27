@@ -12,6 +12,7 @@ extern "C" ulonglong sub_DllField_00001E88(...);
 //! DllField:0x00038758 sub_DllField_00038758
 extern "C" void sub_DllField_00038758(u8 *param_1)
 {
+    u8 * h0 = param_1;
     int k45 = 0x1ac;
     u8 cVar1;
     s16 uVar2;
@@ -37,7 +38,7 @@ extern "C" void sub_DllField_00038758(u8 *param_1)
         switch ((*(byte *)(param_1 + 0x1f8))) {
         case '\x01':
             {
-                sub_DllField_00001E88(iVar5,*(undefined4 *)(param_1 + 0x8));
+                sub_DllField_00001E88(iVar5,*(undefined4 *)(h0 + 0x8));
                 iVar5 = *(int *)(iVar5 + 0xe0);
                 if (iVar5 != 0) {
                     sub_DllField_00001E88(iVar5,0);
@@ -71,7 +72,8 @@ extern "C" void sub_DllField_00038758(u8 *param_1)
                 if (bVar10) {
                     cVar1 = (*(char *)(param_1 + 0x50));
                 }
-                if (bVar10 && cVar1 == '\0') {
+                u8 h1 = cVar1;
+                if (bVar10 && h1 == '\0') {
                     goto LAB_00038850;
                 }
             }
@@ -87,13 +89,15 @@ extern "C" void sub_DllField_00038758(u8 *param_1)
         if ((*(char *)(param_1 + 0x250)) != '\0') {
             *(undefined1 *)(param_1 + 0x250) = 0;
         }
-        if ((*(char *)(param_1 + 0x148)) != '\0') {
+        u8 * h5 = param_1 + 0x148;
+        if ((*(char *)(h5)) != '\0') {
             *(undefined1 *)(param_1 + 0x250) = 1;
         }
     } else {
         int xo_r1_01;
-        (**(code **)(**(int **)(param_1 + 0xC) + 0x54))(*(int **)(param_1 + 0x200));
-        u8 xo_r1_01_t89 = xo_r1_01;
+        int ** h4 = (int **)(param_1 + 0x200);
+        (**(code **)(**(int **)(param_1 + 0xC) + 0x54))(*h4);
+        u16 xo_r1_01_t89 = xo_r1_01;
         iVar5 = xo_r1_01_t89;
     }
 LAB_00038850:
@@ -102,7 +106,8 @@ LAB_00038850:
     if (!bVar10) {
         cVar1 = *(char *)(param_1 + 0x271);
     }
-    if (!((bVar10 || cVar1 == '\0') || (piVar3 = (int *)(uint)*(byte *)(param_1 + 0x27c), piVar3 == (int *)0x0))) {
+    s32 h2 = (uint)*(byte *)(param_1 + 0x27c);
+    if (!((bVar10 || cVar1 == '\0') || (piVar3 = (int *)h2, piVar3 == (int *)0x0))) {
     } else {
         return;
     }
@@ -119,7 +124,8 @@ LAB_00038850:
     }
     if (!(*(int *)(param_1 + 0x274) <= 0)) {
         iVar6 = *(int *)(param_1 + 0x274) + -1;
-        *(int *)(param_1 + 0x274) = iVar6;
+        int * h3 = (int *)(param_1 + 0x274);
+        *h3 = iVar6;
         if (0 < iVar6) {
             return;
         }

@@ -4,8 +4,9 @@
 #include "InlineCopy.h"
 #include "main/Unk_main_003AEB00.h"
 
+static __forceinline void RotZ_(Unk_Mtx34 *m, Unk_SinCosPair r) { Unk_SinCosPair q = r; sub_main_003A8C88(m, q.s, q.c); }
 static __forceinline f32 Value1(f32 z_1) { f32 r = 1.0f / z_1; return r; }
-static __forceinline void Step1(Unk_WorldNode3AE * &node, u8 flag, Unk_SinCosPair *twinVec, Unk_SinCosPair &r3, const Unk_WorldNode3AE *parent, Unk_Mtx34 *world) {
+static __forceinline void Step1(Unk_WorldNode3AE * &node, u8 flag, Unk_SinCosPair *twinVec, Unk_SinCosPair &r3, const Unk_WorldNode3AE *parent, Unk_Mtx34 *const &world) {
     if (flag && parent && parent->m_C7) {
         f32 ix = 1.0f / parent->m_A0.x;
         f32 iy = 1.0f / parent->m_A0.y;
@@ -23,7 +24,7 @@ static __forceinline void Step1(Unk_WorldNode3AE * &node, u8 flag, Unk_SinCosPai
     f32 rx = node->m_94.x;
     f32 ry = node->m_94.y;
     sub_main_00164584(&twinVec[0].s, &twinVec[0].c, node->m_94.z * 40.743664f);
-    sub_main_003A8C88(world, twinVec[0]);
+    RotZ_(world, twinVec[0]);
     sub_main_00164584(&twinVec[1].s, &twinVec[1].c, ry * 40.743664f);
     sub_main_003A8C24(world, twinVec[1]);
     sub_main_00164584(&r3.s, &r3.c, rx * 40.743664f);
@@ -53,13 +54,15 @@ extern "C" void sub_main_003AEB00(Unk_WorldUpdater3AE *self, Unk_WorldNode3AE *n
         Step1(node, flag, twinVec, r3, parent_in1, world);
         sub_main_003A8BC0(world, r3);
         if (node->m_C7) {
+            s32 h0 = 1;
             f32 sz = node->m_A0.z;
             f32 sx = node->m_A0.x;
             f32 sy = node->m_A0.y;
             world->w[0][0] *= sx;
             world->w[1][0] *= sx;
-            world->w[2][0] *= sx;
-            world->w[0][1] *= sy;
+            s32 h1 = 2;
+            world->w[h1][0] *= sx;
+            world->w[0][h0] *= sy;
             world->w[1][1] *= sy;
             world->w[2][1] *= sy;
             world->w[0][2] *= sz;

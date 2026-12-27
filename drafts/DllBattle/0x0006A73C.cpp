@@ -58,25 +58,29 @@ static __forceinline void PutEffort(CmdPacketBuf *buf, u8 id, u8 hp, u8 atk, u8 
 
 extern "C" bool sub_DllBattle_0006A73C(Unk_DllBattle_BtlSetup *self, Unk_00061A04_0007C71C *party,
                                        Unk_DllBattle_ExpReward *rewards) {
-    bool result = false;
     bool addedNow = false;
+    Unk_DllBattle_PokeParam * mon_in;
+    Unk_DllBattle_PokeParam * mon_in_2;
+    bool result = false;
     for (u32 i = 0; i < 6; i++) {
-        u32 exp = 0;
         s8 now = 0;
+        u32 exp = 0;
         Unk_DllBattle_PokeParam *mon = GetRewardMon(party, (u8)i);
-        Unk_DllBattle_PokeParam * mon_in = mon;
+        mon_in = mon;
         if (mon_in) {
             if (IsDead(mon_in) || !rewards[i].m_0) {
                 continue;
             }
             if ((s32)sub_DllBattle_0007A934(mon_in, 0xf) < 100) {
+                Unk_DllBattle_ExpReward * h5 = rewards;
+                now = h5[i].m_12 != 0;
                 exp = rewards[i].m_0;
-                now = rewards[i].m_12 != 0;
             }
         }
         if (mon_in) {
+            s32 h2 = 0;
             u8 id = mon_in->m_19;
-            sub_DllBattle_00076B00(mon_in, 0, rewards[i].m_4);
+            sub_DllBattle_00076B00(mon_in, h2, rewards[i].m_4);
             sub_DllBattle_00076B00(mon_in, 1, rewards[i].m_6);
             sub_DllBattle_00076B00(mon_in, 2, rewards[i].m_8);
             sub_DllBattle_00076B00(mon_in, 3, rewards[i].m_c);
@@ -86,13 +90,16 @@ extern "C" bool sub_DllBattle_0006A73C(Unk_DllBattle_BtlSetup *self, Unk_00061A0
             sub_DllBattle_00071F78(self->m_c, 0x4e, id);
             if (exp) {
                 if (!now) {
-                    sub_DllBattle_0007132C(self->m_c, 0x69, rewards[i].m_10 ? 0x2c : 0x2b, id, exp, 0xFFFF0000);
+                    s32 h3 = 0xFFFF0000;
+                    s8 h4 = rewards[i].m_10;
+                    u16 h6 = (s16)h3;
+                    sub_DllBattle_0007132C(self->m_c, 0x39, h4 ? 0x2c : 0x2b, id, (u8)exp, h6);
                     AddExp(self, mon_in, exp);
                     sub_DllBattle_00071F78(self->m_c, 0x4d, id, exp);
                 } else {
                     addedNow = true;
                 }
-                CountExp(self, exp);
+                CountExp(self, (u8)exp);
                 result = true;
             }
         }
@@ -104,7 +111,7 @@ extern "C" bool sub_DllBattle_0006A73C(Unk_DllBattle_BtlSetup *self, Unk_00061A0
             s8 now = 0;
             Unk_DllBattle_PokeParam *mon = GetRewardMon(party, (u8)i);
             if (mon) {
-                Unk_DllBattle_PokeParam * mon_in_2 = mon;
+                mon_in_2 = mon;
                 if (IsDead(mon_in_2) || !rewards[i].m_0) {
                     continue;
                 }
@@ -113,9 +120,11 @@ extern "C" bool sub_DllBattle_0006A73C(Unk_DllBattle_BtlSetup *self, Unk_00061A0
                     now = rewards[i].m_12 != 0;
                 }
             }
+            Unk_DllBattle_BtlSetup * h0 = self;
             if (exp && now) {
                 AddExp(self, mon, exp);
-                sub_DllBattle_00071F78(self->m_c, 0x4d, mon->m_19, exp);
+                CmdPacketBuf * h1 = h0->m_c;
+                sub_DllBattle_00071F78(h1, 0x4d, mon->m_19, exp);
             }
         }
     }

@@ -83,13 +83,14 @@ extern "C" void *sub_DllField_000001F8(u32 size, Unk_main_Heap *heap);
 extern "C" void *sub_DllField_00001E70(void *obj, u8 *arg);
 
 extern "C" void sub_DllField_000380CC(u8 *arg0) {
+    f32 c3;
     M2C_FIELD(arg0, Vec3 *, 0x108) = Vec3Init(0.0f, 0.0f, 0.0f);
     M2C_FIELD(arg0, f32 *, 0x114) = 1.0f;
     M2C_FIELD(arg0, f32 *, 0x118) = 1.0f;
+    f32 k_3 = 0.0f;
     f32 k_2 = 0.0f;
     u8 *part = arg0 + 0x100;
     f32 k = 0.0f;
-    f32 k_3 = 0.0f;
     M2C_FIELD(part, Vec3 *, 0x1C) = Vec3Init(k, k_2, k_3);
     u8 *part_in1 = part;
     M2C_FIELD(part_in1, s16 *, 0x28) = 0x64;
@@ -98,7 +99,7 @@ extern "C" void sub_DllField_000380CC(u8 *arg0) {
     f32 c0 = M2C_FIELD(arg0, f32 *, 0x108);
     f32 c1 = M2C_FIELD(arg0, f32 *, 0x10C);
     f32 c2 = M2C_FIELD(arg0, f32 *, 0x110);
-    f32 c3 = M2C_FIELD(arg0, f32 *, 0x114);
+    c3 = M2C_FIELD(arg0, f32 *, 0x114);
     f32 c4 = M2C_FIELD(arg0, f32 *, 0x118);
     M2C_FIELD(arg0, f32 *, 0xBC) = c0;
     M2C_FIELD(arg0, f32 *, 0xC0) = c1;

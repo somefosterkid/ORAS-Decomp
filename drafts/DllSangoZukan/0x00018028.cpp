@@ -17,10 +17,11 @@ extern const Unk_DllSangoZukan_00018028_Pos data_DllSangoZukan_0002CF88[];
 static __forceinline void Call1(void * const &a0, void * const &a1, const u32 &a2, const u32 &a3, const u32 &a4) { sub_DllSangoZukan_00000408(a0, a1, a2, a3, a4); }
 static __forceinline void Call2(Unk_DllSangoZukan_00018028_Self * const &a0, const s32 &a1, const s32 &a2) { sub_DllSangoZukan_00018464(a0, a1, a2, 0); }
 extern "C" void sub_DllSangoZukan_00018028(Unk_DllSangoZukan_00018028_Self *self) {
+    s32 h1 = self->m_54;
     u32 msg = ((Unk_DllSangoZukan_00018028_Info *) (self->m_18->m_34))->m_c[((Unk_DllSangoZukan_00018028_Info *) (self->m_18->m_34))->m_e0];
     const u32 *table = 0;
     u32 other = 0;
-    switch (self->m_54) {
+    switch (h1) {
     case 0:
         table = data_DllSangoZukan_0002CD30;
         break;
@@ -56,7 +57,8 @@ extern "C" void sub_DllSangoZukan_00018028(Unk_DllSangoZukan_00018028_Self *self
                 if (other != 0) {
                     if (index == 0) {
                         Unk_DllSangoZukan_00018028_Window * v_1c = self->m_18->m_1c;
-                        sub_DllSangoZukan_00000408(v_1c->m_54, self->m_30, data_DllSangoZukan_0002CBE8[i].m_c, other, table_in[self->m_7c[self->m_54].m_0]);
+                        u32 h0 = self->m_54;
+                        sub_DllSangoZukan_00000408(v_1c->m_54, self->m_30, data_DllSangoZukan_0002CBE8[i].m_c, other, table_in[self->m_7c[h0].m_0]);
                     } else {
                         s32 base = self->m_7c[self->m_54].m_8;
                         s32 val_2 = 1;
@@ -66,15 +68,15 @@ extern "C" void sub_DllSangoZukan_00018028(Unk_DllSangoZukan_00018028_Self *self
                         }
                     }
                 } else {
+                    const u32 h2 = table_in[self->m_7c[self->m_54].m_8 + index];
                     void * arg5_0 = self->m_18->m_1c->m_54;
-                    sub_DllSangoZukan_00000408(arg5_0, self->m_30, data_DllSangoZukan_0002CBE8[i].m_c, msg_in, table_in[self->m_7c[self->m_54].m_8 + index]);
+                    sub_DllSangoZukan_00000408(arg5_0, self->m_30, data_DllSangoZukan_0002CBE8[i].m_c, msg_in, h2);
                 }
             } else {
                 if (index != 0) {
                     s32 base = self->m_7c[self->m_54].m_8;
                     s32 val = 1;
-                    Unk_DllSangoZukan_00018028_App * v_18_2 = self->m_18;
-                    Unk_DllSangoZukan_00018028_Window * v_1c_3 = v_18_2->m_1c;
+                    Unk_DllSangoZukan_00018028_Window * v_1c_3 = self->m_18->m_1c;
                     sub_DllSangoZukan_00000408(v_1c_3->m_54, self->m_30, data_DllSangoZukan_0002CBE8[i].m_c, base, index - val + base);
                 } else {
                     Unk_DllSangoZukan_00018028_App * v_18 = self->m_18;

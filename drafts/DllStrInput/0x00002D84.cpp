@@ -105,14 +105,14 @@ extern "C" u32 sub_DllStrInput_00002D84(s32 arg0, s32 arg1, u32 arg2) {
     u32 var_r0;
     u32 var_r2;
     u32 var_r2_2;
+    s32 h2 = arg0 + 4;
     u8 *temp_ip_2;
     u8 *temp_r4;
     u8 *temp_r7_2;
     u8 *temp_r7_3;
     u8 *temp_r8;
-
     var_r0 = arg2;
-    temp_r4 = (u8 *) (arg0 + 4);
+    temp_r4 = (u8 *) (h2);
     var_r2 = 0;
     if ((s32)((s64) var_r0) <= (s32)0) {
         goto block_3;
@@ -135,7 +135,8 @@ block_5:
     goto block_8;
 loop_6:
     temp_r3 = M2C_FIELD(temp_r4, u32 *, 0x58);
-    temp_ip = M2C_FIELD(temp_r4, u16 *, 0x54) + var_r2_2;
+    s32 h3 = M2C_FIELD(temp_r4, u16 *, 0x54);
+    temp_ip = h3 + var_r2_2;
     if (temp_ip < temp_r3) {
         goto block_10;
     }
@@ -164,8 +165,8 @@ block_13:
         goto block_15;
     }
     temp_r7_2 = temp_r4 + (temp_r3_2 * 2);
-    var_r5 = 1;
     M2C_FIELD(temp_r7_2, u16 *, 0x26) = (u16) M2C_FIELD(temp_r7_2, u16 *, 0x24);
+    var_r5 = 1;
 block_15:
     if (temp_r6 <= var_ip) {
         goto block_17;
@@ -175,11 +176,13 @@ loop_16:
     temp_r7_3 = temp_r4 + ((temp_r3_2 - var_r5) * 2);
     temp_r8 = temp_r4 + ((temp_r3_2 - temp_r5) * 2);
     var_ip += 2;
+    s32 h4 = temp_r5 + 1;
     M2C_FIELD(temp_r7_3, u16 *, 0x26) = (u16) M2C_FIELD(temp_r7_3, u16 *, 0x24);
     temp_r7_4 = M2C_FIELD(temp_r8, u16 *, 0x24);
-    var_r5 = temp_r5 + 1;
+    var_r5 = h4;
     M2C_FIELD(temp_r8, u16 *, 0x26) = temp_r7_4;
-    if (temp_r6 > var_ip) {
+    s32 h0 = temp_r6;
+    if (h0 > var_ip) {
         goto loop_16;
     }
 block_17:
@@ -190,5 +193,6 @@ block_17:
     if (var_r2_2 < var_r0) {
         goto loop_6;
     }
-    return var_r0;
+    u32 h1 = var_r0;
+    return h1;
 }

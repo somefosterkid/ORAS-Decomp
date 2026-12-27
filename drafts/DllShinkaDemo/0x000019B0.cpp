@@ -105,6 +105,7 @@ extern "C" s32 sub_DllShinkaDemo_00000558(...);
 extern s32 data_DllShinkaDemo_000040B8;
 
 extern "C" s32 sub_DllShinkaDemo_000019B0(Unk_DllShinkaDemo_flow_000019B0_A0 *arg0, u8 *arg1) {
+    arg1 = arg1;
     s32 temp_r0_2;
     s32 temp_r0_2_c;
     s32 temp_r6_2;
@@ -198,6 +199,8 @@ sw2_2:
 sw2_3:
 sw2_4:
     temp_r6_2 = (*(s32 *)&arg0->m_2c) ^ 1;
+    arg0 = arg0;
+    
     (*(s32 *)&arg0->m_2c) = temp_r6_2;
     temp_r4 = M2C_FIELD(M2C_FIELD(arg1, u8 **, 8), u8 **, 0);
     sub_DllShinkaDemo_00000548(M2C_FIELD(temp_r4, s32 *, 0x6C), sub_DllShinkaDemo_00000540(M2C_FIELD(temp_r4, s32 *, 0x18), 1), M2C_FIELD(((u8 *)&data_DllShinkaDemo_000040B8 + (temp_r6_2 * 4)), s32 *, 0));
@@ -209,9 +212,10 @@ sw2_5:
 sw2_6:
     temp_r0_2 = sub_DllShinkaDemo_00000558(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg1, u8 **, 8), u8 **, 4), s32 *, 0x14));
     if (!((*(s32 *)&arg0->m_2c) == temp_r0_2)) {
-        (*(s32 *)&arg0->m_2c) = temp_r0_2;
+        (*(s32 *)&arg0->m_2c) = (u8)temp_r0_2;
         temp_r4_2 = M2C_FIELD(M2C_FIELD(arg1, u8 **, 8), u8 **, 0);
-        sub_DllShinkaDemo_00000548(M2C_FIELD(temp_r4_2, s32 *, 0x6C), sub_DllShinkaDemo_00000540(M2C_FIELD(temp_r4_2, s32 *, 0x18), 1), M2C_FIELD(((u8 *)&data_DllShinkaDemo_000040B8 + (temp_r0_2 * 4)), s32 *, 0));
+        u32 h1 = sub_DllShinkaDemo_00000540(M2C_FIELD(temp_r4_2, s32 *, 0x18), 1);
+        sub_DllShinkaDemo_00000548(M2C_FIELD(temp_r4_2, s32 *, 0x6C), h1, M2C_FIELD(((u8 *)&data_DllShinkaDemo_000040B8 + ((u8)temp_r0_2 * 4)), s32 *, 0));
 sw2_0:
     }
 block_35:

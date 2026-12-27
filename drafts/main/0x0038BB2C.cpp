@@ -29,7 +29,7 @@ typedef s64 M2C_UNK64;
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 
 /* Bitwise (reinterpret) cast */
-template <class T, class U> static inline T M2C_bitcast(U x) { return sizeof(T) == sizeof(U) ? *(T *)&x : (T)x; }
+template <class T, class U> static inline T M2C_bitcast(U x) { return sizeof(T) == sizeof(U) ? *&x : (T)x; }
 #define M2C_BITWISE(type, expr) (M2C_bitcast<type>(expr))
 
 /* Unaligned reads */
@@ -107,6 +107,7 @@ static __forceinline void Step1(s32 temp_r0_5_c_2_c) {
                         *at_4 = -1;
                     }
 }
+static __forceinline u8 * Value1(const s32 &val_1, s32 temp_r7_3_1) { u8 *r = M2C_FIELD ( ( val_1 + temp_r7_3_1 ) , u8 * * , 0 ); return r; }
 extern "C" void sub_main_0038BB2C(Unk_main_vtable_005DDCC8 *self) {
     Unk_main_vtable_005DDCC8 *self_c = self;
     s32 sp0;
@@ -158,8 +159,8 @@ extern "C" void sub_main_0038BB2C(Unk_main_vtable_005DDCC8 *self) {
             sp4 = 0;
             if (_ZN10Unk_KeyMap9FindEntryEjPiPh((Unk_main_vtable_005DDF40 *) self_c, temp_r6_2, &sp0, (u8 *)(&sp4)) != 0) {
                 sp8 = -1;
-                Unk_main_vtable_005DE1FC * temp_r6_2_in = temp_r6_2;
                 Unk_main_vtable_005DDCC8 * self_in = self_c;
+                Unk_main_vtable_005DE1FC * temp_r6_2_in = temp_r6_2;
                 spC = 0;
                 temp_r0_5 = _ZN10Unk_KeyMap9FindEntryEjPiPh((Unk_main_vtable_005DDF40 *) self_in, temp_r6_2_in, &sp8, (u8 *)(&spC));
                 s32 temp_r0_5_c_2 = temp_r0_5;
@@ -178,7 +179,7 @@ extern "C" void sub_main_0038BB2C(Unk_main_vtable_005DDCC8 *self) {
             _ZN10Unk_KeyMap8SetValueEji((Unk_main_vtable_005DDF40 *) self_c, temp_r7_2, temp_r6_3);
             for (var_r6 = 0; (u32) M2C_FIELD(temp_r4, u32 *, 0x34) > var_r6; var_r6 += 1) {
                 temp_r7_3 = (var_r6 * 0x18) + 4;
-                u8 * arg1_178 = M2C_FIELD((M2C_FIELD(temp_r4, s32 *, 0x38) + temp_r7_3), u8 **, 0);
+                u8 * arg1_178 = Value1(M2C_FIELD(temp_r4, s32 *, 0x38), temp_r7_3);
                 sub_main_00391AAC(self_c, arg1_178, M2C_FIELD(temp_r4, s32 *, 0x2C));
                 temp_r8 = M2C_FIELD((M2C_FIELD(temp_r4, s32 *, 0x38) + temp_r7_3), Unk_main_vtable_005DE1FC **, 0);
                 sp0 = -1;

@@ -99,7 +99,7 @@ extern "C" s32 sub_DllKawaigari_000201F4(void *arg0, s32 arg1, void *arg2, s32 a
     rect[1] = ((s32) (arg4 - 0x10));
     u8 * arg5_in = arg5;
     rect[2] = arg1 - 0x10 + M2C_FIELD(arg5_in, s32 *, 0x538);
-    rect[3] = ((s32) (arg4 - 0x10)) + 0x1f;
+    rect[3] = ((s32) (arg4 - 0x10)) + 0x2f;
     sub_DllKawaigari_00020E14(arg0, rect, arg5 + 0x280);
     sub_DllKawaigari_000214BC(arg5 + 0x280, 0x20);
     sub_DllKawaigari_000214BC(arg5 + 0x280, 0x20);
@@ -130,5 +130,6 @@ extern "C" s32 sub_DllKawaigari_000201F4(void *arg0, s32 arg1, void *arg2, s32 a
         return -1;
     }
     M2C_FIELD(arg5, u8 *, 0x4f4) = 1;
-    return 0;
+    s32 h0 = 0;
+    return h0;
 }

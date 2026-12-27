@@ -19,7 +19,8 @@ extern "C" s32 sub_main_003EE5A8(Unk_3EE5A8_Self *self, Unk_3EE5A8_Ctx *ctx) {
     switch (self->m_B4) {
     case 0:
         if (self->m_DC != 0) {
-            sub_main_0044D71C(self->m_DC);
+            s32 h2 = self->m_DC;
+            sub_main_0044D71C(h2);
         }
         sub_main_0052B1FC(ctx->m_18)->vf6(0, 0, 0);
         self->m_B4++;
@@ -43,11 +44,13 @@ extern "C" s32 sub_main_003EE5A8(Unk_3EE5A8_Self *self, Unk_3EE5A8_Ctx *ctx) {
             if (self->m_B0 == 0) {
                 request->m_04 = self->m_1C;
                 request->m_24 = self->m_3C;
-                u8 kind = ctx->m_1C->m_30;
+                u32 kind = ctx->m_1C->m_30;
+                Unk_3EE5A8_Request * h1 = request;
                 if (kind != 0) {
                     request->m_44 = 1;
-                    request->m_43 = kind;
-                    request->m_41 = 1;
+                    h1->m_43 = kind;
+                    Unk_3EE5A8_Request * h0 = request;
+                    h0->m_41 = 1;
                     request->m_44 = 0;
                 }
             }

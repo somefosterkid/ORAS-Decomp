@@ -102,40 +102,56 @@ typedef int code(...);   // a function Ghidra could not type: called with whatev
 typedef unsigned long long ulonglong;
 typedef long long longlong;
 typedef unsigned long long undefined8;
-extern "C" void sub_DllSequence_0000509C(u8 *arg0) {
-    f32 scale;
-    f32 zero_c = 0.0f;
-    scale = 0.007874016f;
+static inline void Part_sub_DllSequence_0000509C(u8 *arg0, u8 *h2, f32 scale, f32 zero_c, s32 temp_r1, s32 var_ip) {
+    s32 h0;
     f32 temp_s1;
     f32 var_s0;
-    f32 var_s1;
     f32 temp_s2;
-    s32 temp_r1;
-    s32 temp_r2;
-    s32 var_ip;
+    s8 temp_r2;
     s32 var_r3;
-    temp_r1 = ihget_equence_0000509C_0_c(arg0);
-    var_r3 = -1;
+    f32 var_s1;
     temp_s1 = ihget_equence_0000509C_1_c(arg0);
-    temp_r2 = M2C_FIELD(M2C_FIELD(arg0, u8 **, 0xC), s32 *, 0x2D8);
-    temp_s2 = ihget_equence_0000509C_2_c(arg0);
-    var_ip = -1;
+    temp_r2 = M2C_FIELD(M2C_FIELD(h2, u8 **, 0xC), s32 *, 0x2D8);
+    var_r3 = -1;
     if (temp_r1 <= temp_r2) {
-        var_ip = temp_r2 - temp_r1;
+        h0 = (temp_r2 - temp_r1);
+        s32 h5 = h0;
+        var_ip = h5;
     }
-    if ((temp_s1 + (temp_s2 * (f32) var_ip)) < zero_c) {
-        if (temp_r1 <= temp_r2) {
-            var_r3 = temp_r2 - temp_r1;
+    temp_s2 = ihget_equence_0000509C_2_c(arg0);
+    f32 h7 = temp_s2;
+    s32 h9 = temp_r1;
+    if ((temp_s1 + (h7 * (f32) var_ip)) < zero_c) {
+        f32 h10 = 127.0f;
+        if (h9 <= temp_r2) {
+            var_r3 = temp_r2 - h9;
         }
+        f32 h3 = h10 + (h7 * (f32) var_r3) + temp_s1;
+        f32 h8 = (h3) * 0.5f;
         var_s0 = 0.5f;
-        var_s1 = (127.0f + (temp_s2 * (f32) var_r3) + temp_s1) * 0.5f;
+        var_s1 = h8;
     } else {
-        if (temp_r1 <= temp_r2) {
-            var_r3 = temp_r2 - temp_r1;
+        if (h9 <= temp_r2) {
+            var_r3 = temp_r2 - h9;
         }
         var_s0 = 1.0f;
-        var_s1 = temp_s1 + (temp_s2 * (f32) var_r3);
+        s32 h6 = var_r3;
+        f32 h11 = temp_s1 + (h7 * (f32) h6);
+        var_s1 = h11;
     }
     u8 *q = ihget_equence_0000509C_3_c(arg0) + ihget_equence_0000509C_4_c(arg0) * 0x18;
-    sub_DllSequence_00000300(M2C_FIELD(q, s32 *, 0x14), var_s0 + (var_s1 * scale));
+    f32 h1 = var_s1;
+    f32 h4 = scale;
+    sub_DllSequence_00000300(M2C_FIELD(q, s32 *, 0x14), var_s0 + (h1 * h4));
+}
+extern "C" void sub_DllSequence_0000509C(u8 *arg0) {
+    u8 * h2 = arg0;
+    f32 scale;
+    scale = 0.007874016f;
+    f32 zero_c = 0.0f;
+    s32 temp_r1;
+    s32 var_ip;
+    var_ip = -1;
+    temp_r1 = ihget_equence_0000509C_0_c(arg0);
+    Part_sub_DllSequence_0000509C(arg0, h2, scale, zero_c, temp_r1, var_ip);
 }

@@ -24,18 +24,22 @@ extern "C" u32 sub_DllContest_00009E44(AppealUi *self, u32 id);
 //! DllContest:0x000109E8 sub_DllContest_000109E8
 extern "C" u32 sub_DllContest_000109E8(AppealUi *self, u32 id, u32 prev)
 {
+    u32 h0 = id;
     AppealUi *self_s = self;
     u32 next = id;
     for (u32 i = 0; i < 4; i++) {
         sub_DllContest_000004A0(self->m_part20, i, data_DllContest_000142F0[i].m_idleAnim);
     }
-    if ((prev == 0 && id == 4) || (prev == 1 && id == 4)) {
+    AppealUi * h1 = self;
+    u32 h3 = prev;
+    if ((prev == 0 && h0 == 4) || (prev == 1 && h0 == 4)) {
         sub_DllContest_000004E0(self->m_object24, prev);
         {
             u8 button = self->GetContestantButton();
             sub_DllContest_000004E0(self->m_object24, button);
         }
-        next = (u8)sub_DllContest_00000628(self->m_object24);
+        s32 h2 = sub_DllContest_00000628(self->m_object24);
+        next = (u8)h2;
         sub_DllContest_00009B78(self, 0, next);
         sub_DllContest_000003C8(self->m_buffers14[1], 0x160, 0);
         sub_DllContest_000003C8(self->m_buffers14[1], 0x16C, 1);
@@ -45,17 +49,17 @@ extern "C" u32 sub_DllContest_000109E8(AppealUi *self, u32 id, u32 prev)
             u8 button = self->GetContestantButton();
             sub_DllContest_000004A8(self->m_part20, button, 0);
         }
-    } else if (prev - 4 <= 3 && id == 0) {
-        self->m_contestant24C = prev;
+    } else if (prev - 4 <= 3 && h0 == 0) {
+        self->m_contestant24C = h3;
         sub_DllContest_00009C58(self, sub_DllContest_00009E44(self, prev));
         sub_DllContest_00009B78(self, 1, next);
         sub_DllContest_00009890(self);
         sub_DllContest_000003C8(self->m_buffers14[1], 0x16C, 0);
         {
             u8 button = self->GetContestantButton();
-            sub_DllContest_000004B0(self->m_part20, button, 0);
+            sub_DllContest_000004B0(h1->m_part20, button, 0);
         }
-    } else if (id <= 3 && prev <= 3) {
+    } else if (h0 <= 3 && prev <= 3) {
         sub_DllContest_00009B78(self, 1, next);
         sub_DllContest_00009890(self);
         u8 button = self->GetContestantButton();
@@ -64,11 +68,12 @@ extern "C" u32 sub_DllContest_000109E8(AppealUi *self, u32 id, u32 prev)
         } else {
             sub_DllContest_000004A8(self->m_part20, button, 0);
         }
-    } else if (id - 4 <= 3 && prev - 4 <= 3) {
+    } else if (h0 - 4 <= 3 && prev - 4 <= 3) {
         sub_DllContest_00009D5C(self, 0, 0x60);
         {
+            s32 h4 = 0;
             u8 button = self->GetContestantButton();
-            sub_DllContest_000004A8(self->m_part20, button, 0);
+            sub_DllContest_000004A8(self->m_part20, button, h4);
         }
         self->m_contestant24C = next;
         sub_DllContest_00009C58(self, sub_DllContest_00009E44(self, next));

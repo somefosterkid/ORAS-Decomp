@@ -90,13 +90,17 @@ extern "C" s32 sub_main_004944A4(u8 *, u8 *);
 
 
 
-extern "C" s32 sub_main_004A0304(u8 *arg0, s32 arg2, s32 arg3, s32 *arg4, s32 *arg5) {
+extern "C" s32 sub_main_004A0304(u8 *arg0, s8 arg2, s16 arg3, s32 *arg4, s32 *arg5) {
     u8 *arg0_c = arg0;
     s32 var_r5;
+    s32 h6 = arg3;
+    s32 h1 = h6;
+    u8 h5 = arg2;
     s32 var_r6;
     u8 *var_r4;
     u8 *var_sb;
-  s32 * arg4_l = arg4;
+    s32 * h2 = arg4;
+    s32 * arg4_l = h2;
     var_r5 = 0;
     var_r6 = 0;
     var_r4 = M2C_FIELD(arg0_c, u8 **, 0xC);
@@ -104,16 +108,21 @@ extern "C" s32 sub_main_004A0304(u8 *arg0, s32 arg2, s32 arg3, s32 *arg4, s32 *a
 loop_3:
         var_sb = M2C_FIELD(var_r4, u8 **, 0x1C);
 loop_4:
+        s32 h0 = h1;
+        h5 = h5;
         if (var_sb != (var_r4 + 0x18)) {
-            if (((M2C_FIELD(var_sb, s32 *, 8) ^ arg2) | (M2C_FIELD((var_sb + 8), s32 *, 4) ^ arg3)) != 0) {
+            u32 h4 = M2C_FIELD(var_sb, s32 *, 8);
+            if (((h4 ^ h5) | (M2C_FIELD((var_sb + 8), s32 *, 4) ^ h0)) != 0) {
                 var_sb = M2C_FIELD(var_sb, u8 **, 4);
                 goto loop_4;
             }
+            u8 * h7 = var_r4;
             if (var_sb != 0) {
                 *arg4_l = M2C_FIELD(var_sb, s32 *, 0x10);
-                u8 * arg1_0 = var_r4 + 0x10;
-                __aeabi_memcpy(*arg5, var_sb + 0x18);
-                sub_main_004944A4(arg1_0, var_sb);
+                u8 * arg1_0 = h7 + 0x18;
+                u8 * h3 = arg1_0;
+                __aeabi_memcpy(*arg5);
+                sub_main_004944A4(h3, var_sb);
                 var_r5 = 1;
             } else {
                 goto block_9;
@@ -121,11 +130,13 @@ loop_4:
         } else {
 block_9:
             var_r4 = M2C_FIELD(var_r4, u8 **, 0);
+            var_r5 = 0;
             const int &k0 = 0;
             var_r6 += 1;
-            var_r5 = 0;
             if (var_r6 >= 0x3E8) {
-                sub_main_0011F074(k0, 0, 0);
+                arg3 = 0;
+                h1 = arg3;
+                sub_main_0011F074(k0, h1, h1);
             }
             if (var_r4 != 0) {
                 goto loop_3;

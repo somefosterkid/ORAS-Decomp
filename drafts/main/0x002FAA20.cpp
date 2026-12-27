@@ -33,8 +33,14 @@ static __forceinline f32 RingRadius(f32 t, f32 inner)
     return r;
 }
 
-extern "C" void sub_main_002FAA20(Unk_main_RingShape_002FAA20 * self, Unk_main_RingPos_002FAA20 * out, u32 * seed, s32 count) {
-    const f32 eps = 0.00001f;
+static __forceinline bool Ask1(f32 total, f32 zero) {
+    if (total == zero) {
+        return true;
+    }
+    return false;
+}
+
+static inline void Part_sub_main_002FAA20(Unk_main_RingShape_002FAA20 *self, Unk_main_RingPos_002FAA20 *out, u32 *seed, s32 count) {
     s32 count_in = count;
     f32 start = self->m_00->m_20 ? self->m_00->m_10 : RandUnit(seed) * 3.14159274f * 2.0f;
     f32 step = 0.0f;
@@ -70,7 +76,7 @@ extern "C" void sub_main_002FAA20(Unk_main_RingShape_002FAA20 * self, Unk_main_R
         f32 s = zero;
         f32 c = 1.0f;
         f32 total = angle + start;
-        if (total != zero) {
+        if (!Ask1(total, zero)) {
             sub_main_00164584(&s, &c, total * 40.743664f);
         }
         f32 x = s * r * radius.m_x;
@@ -86,4 +92,8 @@ extern "C" void sub_main_002FAA20(Unk_main_RingShape_002FAA20 * self, Unk_main_R
         f32 h0 = z;
         out[i].m_z = h0;
     }
+}
+extern "C" void sub_main_002FAA20(Unk_main_RingShape_002FAA20 * self, Unk_main_RingPos_002FAA20 * out, u32 * seed, s32 count) {
+    const f32 eps = 0.00001f;
+    Part_sub_main_002FAA20(self, out, seed, count);
 }

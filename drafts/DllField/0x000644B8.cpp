@@ -24,7 +24,7 @@ static __forceinline Unk_644B8_Checker *GetChecker(Unk_644B8_Mid *mid, const u8 
     return mid->m_1a8[i];
 }
 
-extern "C" int sub_DllField_000644B8(Unk_644B8_Self *self, u32 flags, u32 unused, s32 id, const Unk_644B8_Rec *src,
+extern "C" int sub_DllField_000644B8(Unk_644B8_Self *self, u32 flags, u32 unused, u16 id, const Unk_644B8_Rec *src,
                                      s32 a6, Unk_644B8_Arg7 *a7, s32 kind, Unk_644B8_Out *out, const u8 *pdir) {
     Unk_644B8_Arg7 *a7_s2 = a7;
     s32 kind_s = kind;

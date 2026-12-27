@@ -42,14 +42,16 @@ extern "C" void sub_main_003BD9C0(Unk_NodeBlend3BD *self)
         const Joint *j = self->m_0C;
         const Joint *up = j->m_b4;
         const Vec4 *rest = j->m_bc;
-        Conjugate(&quat[1], up->m_bc);
-        Vec4 * arg3_0 = &quat[1];
-        sub_main_003A8278(arg3_0, &quat[1], rest);
+        Vec4 * h2 = &quat[1];
+        Conjugate(h2, up->m_bc);
+        Vec4 * arg3_0 = h2;
+        sub_main_003A8278(arg3_0, h2, rest);
     }
     Conjugate(&quat[5], &quat[1]);
     sub_main_003A8278(&quat[0], &quat[5], &quat[0]);
     if (self->m_10 != 0) {
-        sub_main_004CF93C(&self->m_10->m_30, &quat[3]);
+        Vec4 * h0 = &quat[3];
+        sub_main_004CF93C(&self->m_10->m_30, h0);
         Conjugate(&quat[4], self->m_10->m_bc);
         sub_main_003A8278(&quat[3], &quat[4], &quat[3]);
     } else {
@@ -57,19 +59,21 @@ extern "C" void sub_main_003BD9C0(Unk_NodeBlend3BD *self)
     }
     sub_main_003A82EC(&quat[0], &quat[0], &quat[3], self->m_1C);
     {
+        Vec4 * h3 = &quat[2];
         const Joint *j = self->m_08;
         const Joint *up = j->m_b4;
         const Vec4 *rest = j->m_bc;
-        Conjugate(&quat[2], up->m_bc);
-        sub_main_003A8278(&quat[2], &quat[2], rest);
+        Conjugate(h3, up->m_bc);
+        sub_main_003A8278(h3, h3, rest);
     }
     const Vec4 * arg4_1 = &quat[2];
     sub_main_003A8278((&quat[1]), arg4_1, &quat[0]);
     quat[0] = *(&quat[1]);
     Vec4 * arg1_0 = &quat[2];
     sub_main_003A8278(arg1_0, &self->m_08->m_b4->m_60, &quat[0]);
+    Vec4 * h1 = &quat[0];
     sub_main_003A8544(&self->m_08->m_30, &quat[2]);
     f32 * arg2_2 = &self->m_08->m_94.y;
     f32 * arg2_1 = &self->m_08->m_94.x;
-    sub_main_004CF5F4(&quat[0], arg2_1, arg2_2, &self->m_08->m_94.z);
+    sub_main_004CF5F4(h1, arg2_1, arg2_2, &self->m_08->m_94.z);
 }

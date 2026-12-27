@@ -24,33 +24,42 @@ static __forceinline bool Ask1(FieldPoolState*pool, u32 id) {
 
 extern "C" __softfp FieldSpawnObj* sub_DllField_00067AA4(FieldPoolState* pool, u32 id, u32 kindId, f32 z, f32 rot, u32 limit, s32 scale)
 {
-  FieldPoolState* pool_l = pool;
-  u32 id_l = id;
+    FieldSpawnRes* res;
+    FieldPoolState* pool_l = pool;
+    u32 id_l = id;
     FieldSpawnObj* obj = 0;
     if (Ask1(pool_l, id_l)) {
         if (pool_l->m_2ec6 != 0 && limit != 0) {
-            if (FieldSpawnOverBudget(pool_l, 0x2710)) {
+            s32 h2 = 0x2710;
+            if (FieldSpawnOverBudget(pool_l, h2)) {
                 return obj;
             }
         }
         s64 start = sub_DllField_00002170();
         u32 out;
         obj = sub_DllField_0008109C(pool_l, &out);
-        FieldSpawnRes* res = sub_DllField_00081040(pool_l, id_l);
+        res = sub_DllField_00081040(pool_l, id_l);
+        FieldSpawnRes * h4 = res;
         u32 count = FieldSpawnCount(pool_l, res->m_00->m_18->m_11);
-        FieldSpawnAdvance(pool_l, res->m_00->m_18->m_11);
-        s32 index = FieldSpawnKindIndex(res->m_00->m_18->m_06 - 1);
+        FieldSpawnAdvance(pool_l, h4->m_00->m_18->m_11);
+        s32 index = FieldSpawnKindIndex(h4->m_00->m_18->m_06 - 1);
         s32 kind = FieldSpawnKind(index);
+        f32 h0 = rot;
         if (IsSpecialId(kindId)) {
             scale = 2;
         }
         s32 index16 = (s16)index;
-        f32 rot_in = rot;
-        { s32 arg1_10 = 0; sub_DllField_00080C78(obj, res->m_08, pool_l->m_2ea0->m_08, pool_l->m_2ea0->m_08, res->m_00->m_0c, pool_l->m_2c->m_34, FieldSpawnArea(pool_l->m_28, pool_l->m_1c.x, pool_l->m_1c.y, z), count, rot_in, 0, arg1_10, scale, index16, kind, pool_l->m_2ebc); }
-        if (res->m_04) {
-            sub_DllField_00080B04(obj, res->m_54, pool_l->m_1c, false);
+        f32 rot_in = h0;
+        FieldPoolSource * h1 = pool_l->m_2ea0;
+        f32 h3 = rot_in;
+        {
+            s32 arg1_10 = 0;
+            sub_DllField_00080C78(obj, h4->m_08, h1->m_08, h1->m_08, h4->m_00->m_0c, (s16)pool_l->m_2c->m_34, FieldSpawnArea(pool_l->m_28, pool_l->m_1c.x, pool_l->m_1c.y, z), (u8)count, h3, 0, (s8)arg1_10, scale, index16, kind, pool_l->m_2ebc);
         }
-        if (res->m_00->m_18->m_06) {
+        if (h4->m_04) {
+            sub_DllField_00080B04(obj, h4->m_54, pool_l->m_1c, false);
+        }
+        if (h4->m_00->m_18->m_06) {
             sub_DllField_00080A1C(pool_l, obj);
         }
         if (IsSpecialId(kindId)) {

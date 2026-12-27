@@ -45,7 +45,8 @@ extern "C" undefined8 sub_main_004EC328(u8 *param_1)
                     puVar4 = (ushort *)(&(*(data_0058C696)) + iVar2 * 2);
                     uVar1 = *puVar4;
                     if ((ushort *)(uint)uVar1 != puVar3) {
-                        puVar4 = (ushort *)(uint)*(ushort *)((u8 *)puVar4 + 2);
+                        s32 h0 = (uint)*(ushort *)((u8 *)puVar4 + 2);
+                        puVar4 = (ushort *)h0;
                     }
                     if ((ushort *)(uint)uVar1 == puVar3 || puVar4 == puVar3) {
                         goto LAB_004ec1ec;

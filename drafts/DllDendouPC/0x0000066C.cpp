@@ -101,6 +101,7 @@ extern "C" s32 sub_DllDendouPC_00000C84(u8 *);
 static __forceinline void Call1(void * const &a0, const s32 &a1, const s32 &a2, const s32 &a3) { sub_DllDendouPC_00000198(a0, a1, a2, a3); }
 static __forceinline void Piece1(u8 *temp_r5, s32 val1) { { s32 arg3_1 = val1 ; Call1 ( M2C_FIELD ( temp_r5 , void * * , 4 ) , arg3_1 , 0x1B , 0 ) ; } }
 extern "C" s32 sub_DllDendouPC_0000066C(u8 *arg0, s32 arg1, s32 arg2) {
+    u8 * h2 = arg0;
     Vec4 sp0;
     s32 var_r0;
     u32 var_r5;
@@ -116,12 +117,14 @@ extern "C" s32 sub_DllDendouPC_0000066C(u8 *arg0, s32 arg1, s32 arg2) {
     var_r0 = sub_DllDendouPC_00000188(M2C_FIELD(*temp_r6, s32 *, 4));
     if (var_r0 != 0) {
         u16 * held1 = M2C_FIELD(arg0, u16 **, 0);
+        u8 * h3 = arg0;
         if (*held1 == 0) {
-            M2C_FIELD(arg0, u16 *, 0x14) = 1U;
+            u8 * h4 = arg0;
+            M2C_FIELD(h4, u16 *, 0x14) = 1U;
             M2C_FIELD(arg0, u16 *, 0x16) = 0U;
         } else {
             var_r5 = 1;
-            M2C_FIELD(arg0, u16 *, 0x14) = 0U;
+            M2C_FIELD(h3, u16 *, 0x14) = 0U;
 loop_9:
             if (sub_DllDendouPC_00000190(M2C_FIELD(arg0, s32 *, 0x10), var_r5) != 0) {
                 var_r5 += 1;
@@ -141,8 +144,9 @@ loop_9:
             const s32 &k = 0;
             sub_DllDendouPC_000001A0(M2C_FIELD(temp_r5, s32 *, 4), 1, 0x1B, k);
             u8 * temp_r5_in = temp_r5;
-            sub_DllDendouPC_00000198(M2C_FIELD(temp_r5_in, void **, 4), 1, 0x1D, k);
             s32 kept1 = 0;
+            u8 * h1 = temp_r5_in;
+            sub_DllDendouPC_00000198(M2C_FIELD(h1, void **, 4), 1, 0x1D, k);
             sub_DllDendouPC_000001A0(M2C_FIELD(temp_r5_in, s32 *, 4), 1, 0x1D, kept1);
             const s32 &k_2 = kept1;
             sub_DllDendouPC_00000198(M2C_FIELD(temp_r5_in, void **, 4), 1, 0x42, k_2);
@@ -150,14 +154,15 @@ loop_9:
         sub_DllDendouPC_00000C84(arg0);
         f32 lit0 = 0.0f;
         sp0.x = lit0;
+        s32 * h0 = (s32 *)(&sp0.z);
         sp0.y = lit0;
         {
             f32 *rt_0 = &M2C_FIELD(&sp0.z, f32 *, 0);
             rt_0[0] = lit0;
             rt_0[1] = 1.0f;
         }
-        u8 * arg0_in = arg0;
-        sub_DllDendouPC_000001A8(2, &sp0, (s32 *)(&sp0.z));
+        u8 * arg0_in = h2;
+        sub_DllDendouPC_000001A8(2, &sp0, h0);
         sub_DllDendouPC_000001B0(2, 8);
         var_r0 = 2;
         M2C_FIELD(arg0_in, s32 *, 0x24) = 3;

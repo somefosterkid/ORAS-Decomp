@@ -253,7 +253,8 @@ extern "C" s32 sub_main_003EBBE8(u8 *arg0, u8 *arg1) {
             M2C_FIELD(M2C_FIELD(arg0, u8 **, 0), s32 (**)(u8 *, u8 *), 0x18)(arg0, arg1);
             {
                 s32 *at_4 = &M2C_FIELD(arg0, s32 *, 0x18);
-                *at_4 = (s32) (M2C_FIELD(arg0, s32 *, 0x18) + 1);
+                s32 h0 = (s32) (M2C_FIELD(arg0, s32 *, 0x18) + 1);
+                *at_4 = h0;
             }
             var_r0 = 0x21;
             /* Duplicate return node #15. Try simplifying control flow for better match */
@@ -307,7 +308,6 @@ extern "C" s32 sub_main_003EBBE8(u8 *arg0, u8 *arg1) {
                     temp_r2_4 = temp_r0_2 + 0x108;
                     CopyBlockTo<u32, 14>(&M2C_FIELD(temp_r0_2, u32 *, 0xE8), &M2C_FIELD(temp_r0_2, u32 *, 0x78));
                     {
-
                     }
                 }
             }

@@ -52,19 +52,21 @@ extern "C" u32 sub_DllField_00043380(FieldWork *work) {
             ret = 0;
             FieldSlotRec *self = &work_l->slot[i].rec;
             for (u32 j = 0; j < 20; j++) {
-                if (sub_DllField_00002068(&work_l->slot[j].rec, self) != 0) {
+                s32 h0 = 0;
+                u32 h1 = sub_DllField_00002068(&work_l->slot[j].rec, self);
+                if (h1 != 0) {
                     FieldSlotRec r;
                     if (((u8) (work_l->slot[j].kind)) == 0) {
                         work_l->slot[j].state = 0;
-                        if (work_l->slot[j].rec.g != 0) {
+                        if (work_l->slot[j].rec.g != h0) {
                             sub_DllField_00002070(&work_l->slot[j].rec);
                         }
                         FieldSlotRec* a_11 = &r;
                         {
-                            u8 e = -1;
                             s32 a = -1;
+                            u8 e = -1;
                             s32 b = -1;
-                            s32 c = -1;
+                            bool c = -1;
                             u8 f = -1;
                             a_11->a = (u8)a;
                             a_11->b = (u8)b;
@@ -76,7 +78,8 @@ extern "C" u32 sub_DllField_00043380(FieldWork *work) {
                         }
                         work_l->slot[j].rec = r;
                     } else {
-                        if (((u8) (work_l->slot[j].kind)) == 5) {
+                        u8 h2 = (u8) (work_l->slot[j].kind);
+                        if ((h2) == 5) {
                             work_l->slot[j].state = 0;
                         } else {
                             work_l->slot[j].state = 4;

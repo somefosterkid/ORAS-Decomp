@@ -16,11 +16,12 @@ extern "C" u32 sub_DllStrInput_00002F90(StrInputScreen *self, s32 key)
     if (ch == 0x309B) {
         kind = kHeld0;
     }
+    StrInputTables * h0 = h->m_tables;
     if (kind == 1 && ch != 0x309C) {
         if (in->m_max <= in->m_count) {
             goto fail;
         }
-        c2 = CurPage(in, h->m_tables)->m_chars[key_c];
+        c2 = CurPage(in, h0)->m_chars[key_c];
         const int &jt = in->m_pending;
         if (!(jt != kHeld0)) {
             sub_DllStrInput_00003338(self, c2);
@@ -43,12 +44,15 @@ extern "C" u32 sub_DllStrInput_00002F90(StrInputScreen *self, s32 key)
         {
             s32 at = n - 1;
             u16 c = in->m_chars[at];
-            h->m_c = c;
-            if (c == kHeld0) {
+            u16 h4 = c;
+            bool h1 = h4;
+            h->m_c = h1;
+            if (h4 == kHeld0) {
                 h->m_c = 0x3000;
             }
             bool kHeld0_in = kHeld0;
-            if (h->m_e == kHeld0_in) {
+            s16 h2 = h->m_e;
+            if ((s8)h2 == kHeld0_in) {
                 h->m_e = 0x3000;
             }
             if (h->m_10 == kHeld0_in) {
@@ -57,24 +61,26 @@ extern "C" u32 sub_DllStrInput_00002F90(StrInputScreen *self, s32 key)
             StrInputCombo *cb = tables->m_combo[kind];
             StrInputCombo * cb_in = cb;
             for (s32 i = kHeld0_in; i < cb_in->m_count; i++) {
-                if (cb_in->m_e[i].m_from[0] == h->m_c && cb_in->m_e[i].m_from[1] == h->m_e && cb_in->m_e[i].m_from[2] == h->m_10) {
+                if ((s16)cb_in->m_e[i].m_from[0] == h->m_c && cb_in->m_e[i].m_from[0] == h->m_e && (s16)cb_in->m_e[i].m_from[2] == h->m_10) {
                     u16 t = cb_in->m_e[i].m_to[0];
                     h->m_c = t;
                     if (t == 0x3000) {
                         h->m_c = kHeld0_in;
                     }
-                    t = cb_in->m_e[i].m_to[1];
+                    StrInputCombo * h3 = cb_in;
+                    t = h3->m_e[i].m_to[1];
                     h->m_e = t;
                     if (t == 0x3000) {
                         h->m_e = kHeld0_in;
                     }
-                    t = cb_in->m_e[i].m_to[2];
+                    t = h3->m_e[i].m_to[2];
                     h->m_10 = t;
+                    u8 * h5 = self->m_68;
                     if (t == 0x3000) {
                         h->m_10 = kHeld0_in;
                     }
                     in->m_chars[at] = h->m_c;
-                    sub_DllStrInput_00003E18(h->m_a, 3, &in->m_chars[at], at, self->m_68);
+                    sub_DllStrInput_00003E18(h->m_a, 3, &in->m_chars[at], at, h5);
                     ok = 1;
                     goto done;
                 }

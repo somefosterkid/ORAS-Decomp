@@ -47,7 +47,8 @@ extern "C" void sub_DllSangoZukan_0000BA50(Unk_ZkSelf_0000BA50 *self)
 {
     Unk_ZkSelf_0000BA50 * self_self = self;
     Unk_ZkObj94_0000BA50 *first = static_cast<Unk_ZkObj94_0000BA50 *>( sub_DllSangoZukan_00000210(sizeof(Unk_ZkObj94_0000BA50), self_self->m_8));
-    if (first != 0) {
+    if (first == 0) {
+    } else {
         first = static_cast<Unk_ZkObj94_0000BA50 *>(sub_DllSangoZukan_00000768(first));
     }
     self_self->m_38 = first;
@@ -60,15 +61,30 @@ extern "C" void sub_DllSangoZukan_0000BA50(Unk_ZkSelf_0000BA50 *self)
         void *arg = self_self->m_14;
         Unk_ZkViewDesc_0000BA50 desc;
         desc.m_0 = lit1;
-        { float k0 = 0.0f; desc.m_4.Set(k0, 0.0f, 100.0f);
-         }{ float k1 = 0.0f; desc.m_10.Set(k1, 0.0f, 0.0f);
-         }{ float k2 = 0.0f; desc.m_1c.Set(k2, 1.0f, 0.0f);
-         }desc.m_28 = 0.0f;
-        { float k3 = 0.0f; desc.m_2c.Set(k3, 0.0f, 0.0f);
-         }desc.m_38 = 0.0f;
+        {
+            float k0 = 0.0f;
+            desc.m_4.Set(k0, 0.0f, 100.0f);
+        }
+        {
+            float k1 = 0.0f;
+            desc.m_10.Set(k1, 0.0f, 0.0f);
+        }
+        {
+            float k2 = 0.0f;
+            desc.m_1c.Set(k2, 1.0f, 0.0f);
+        }
+        desc.m_28 = 0.0f;
+        {
+            float k3 = 0.0f;
+            desc.m_2c.Set(k3, 0.0f, 0.0f);
+        }
+        desc.m_38 = 0.0f;
         desc.m_3c = 0;
-        { float k4 = 0.6597344f; desc.m_40.Set(k4, 1.6666666f, 240.0f);
-         }desc.m_50 = 0.0f;
+        {
+            f32 h0 = 1.6666666f;
+            desc.m_40.Set(0.6597344f, h0, 240.0f);
+        }
+        desc.m_50 = 0.0f;
         desc.m_4c = 0.0f;
         desc.m_54 = 1.0f;
         desc.m_58 = 10000.0f;
@@ -85,5 +101,9 @@ extern "C" void sub_DllSangoZukan_0000BA50(Unk_ZkSelf_0000BA50 *self)
     }
     sub_DllSangoZukan_00029B34(self_self->m_1c, self_self->m_3c);
     self_self->m_1c->Set44(0);
-    { f32 k5 = 0.25f; sub_DllSangoZukan_00000790(self_self->m_38, k5, 50.0f, 10.0f);
- }}
+    {
+        f32 h3 = 50.0f;
+        f32 k5 = 0.25f;
+        sub_DllSangoZukan_00000790(self_self->m_38, k5, h3, 10.0f);
+    }
+}

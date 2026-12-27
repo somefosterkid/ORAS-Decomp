@@ -1,3 +1,4 @@
+//@flags: fpreg
 //! 0x00396D84 sub_main_00396D84
 #include "types.h"
 #include "main/Unk_main_00396A58.h"
@@ -55,7 +56,11 @@ static __forceinline void WriteDepthFog(Writer *w, Material *material, Unk_main_
 
 static __forceinline void WriteColour(Writer *w, const Unk_main_004BA5AC_Color &value, u32 reg) {
     u32 *p = Unk_NwCursor(w);
-    *p++ = value.m_Bits.m_Rgb | (value.m_Bits.m_A << 24);
+    Unk_main_004BA5AC_Color out;
+    out.m_Word = 0;
+    out.m_Bits.m_Rgb = value.m_Bits.m_Rgb;
+    out.m_Bits.m_A = value.m_Bits.m_A;
+    *p++ = out.m_Word;
     *p++ = ((reg & 0xFFFF) + 3) | 0xF0000;
     Unk_NwSetCursor(w, p);
 }
@@ -88,8 +93,8 @@ extern "C" void sub_main_00396D84(Unk_main_00396A58_Self *self, Unk_main_00396A5
     if (model->m_94 & 1) {
         return;
     }
-    Writer *w = ctx->m_20;
     Material *material = &self->m_30[index];
+    Writer *w = ctx->m_20;
     Mesh *mesh = &self->m_28->m_34[index];
     Unk_004BA090_Scene *scene = &model->m_8;
     Unk_00381798 *state = self->m_6c ? &self->m_6c[index] : 0;
@@ -110,11 +115,11 @@ extern "C" void sub_main_00396D84(Unk_main_00396A58_Self *self, Unk_main_00396A5
         } else {
             AddCommands(w, mesh->m_0->m_c8, mesh->m_0->m_cc << 2);
             {
-            Unk_NwCommandChain chain(w);
-            chain.Add(mesh->m_10, mesh->m_14);
-            chain.Add(material->m_13c, material->m_140);
-            chain.Add(material->m_144, material->m_148);
-            chain.Add(material->m_14c, material->m_150);
+                Unk_NwCommandChain chain(w);
+                chain.Add(mesh->m_10, mesh->m_14);
+                chain.Add(material->m_13c, material->m_140);
+                chain.Add(material->m_144, material->m_148);
+                chain.Add(material->m_14c, material->m_150);
             }
         }
     } else {
@@ -130,8 +135,7 @@ extern "C" void sub_main_00396D84(Unk_main_00396A58_Self *self, Unk_main_00396A5
         WriteDepthFog(w, material, model);
     }
     sub_main_004BA5AC(mesh, w, material, scene);
-    const Unk_main_00396A58_TextureSlot *slot =
-        self->m_2c && self->m_2c->m_c ? &self->m_2c->m_c[index] : 0;
+    const Unk_main_00396A58_TextureSlot *slot = self->m_2c && self->m_2c->m_c ? &self->m_2c->m_c[index] : 0;
     u32 size;
     if (slot && slot->m_8 && (size = (slot->m_0->m_Cur - slot->m_0->m_Base) << 2) != 0) {
         Unk_NwJump(w, slot->m_0->m_Base, size);

@@ -1,51 +1,38 @@
-//@flags: O2
+//@flags: fpreg
 //! 0x002F09AC sub_main_002F09AC
 #include "types.h"
-
-// Ghidra's names for its types (an autoport draft: the types and offsets are its guesses)
-typedef u8 undefined; typedef u8 undefined1; typedef u16 undefined2; typedef u32 undefined3; typedef u32 undefined4;
-typedef u8 byte; typedef u16 ushort; typedef u32 uint; typedef u32 ulong; typedef signed char sbyte;
-typedef int code(...);   // a function Ghidra could not type: called with whatever the call passes
-typedef unsigned long long ulonglong; typedef long long longlong; typedef unsigned long long undefined8;
-extern "C" int sub_main_004C2C10(int *param_1);
-static void sub_main_002F09AC_body(u8 *param_1, s32 k0) {
-    int *piVar1;
-    int iVar2;
-    int iVar3;
-    int iVar4;
-    int iVar5;
-    int iStack_20;
-    iVar4 = *(int *)(param_1 + 0x5c);
-    iVar3 = 0;
-    iVar5 = *(int *)(*(int *)(param_1 + 0x54) + 0x18);
-    if (0 < iVar5) {
-        do {
-            *(int *)(*(int *)(param_1 + 0x68) + iVar3 * 4) = iVar4;
-            piVar1 = (int *)(*(int *)(param_1 + 0x54) + 0x1c);
-            iVar2 = *piVar1;
-            if (iVar2 == 0) {
-                iVar2 = 0;
-            } else {
-                iVar2 = (int)piVar1 + iVar2;
-            }
-            iStack_20 = 0;
-            if (iVar2 != 0) {
-                piVar1 = (int *)(iVar2 + iVar3 * 0x10 + 0x28);
-                if ((iStack_20 = *piVar1) == 0) {
-                    iStack_20 = 0;
-                } else {
-                    iStack_20 = (int)piVar1 + iStack_20;
-                }
-            }
-            iVar2 = sub_main_004C2C10(&iStack_20);
-            iVar4 = iVar4 + ((iVar2 + k0 + 3U) & 0xfffffffc);
-            iVar3 = iVar3 + 1;
-        } while (iVar3 < iVar5);
-    }
-    return;
+#include "main/Unk_ResBlockSize_002F0A40.h"
+static __forceinline Unk_RelTarget *Target(const s32 *field, Unk_RelTarget *const &none) {
+    const u8 *base = reinterpret_cast<const u8 *>(field);
+    s32 offset = *field;
+    return offset != 0 ? reinterpret_cast<Unk_RelTarget *>(const_cast<u8 *>(base + offset)) : none;
 }
-
-extern "C" void sub_main_002F09AC(u8 *param_1) {
-    u8 * param_1_l = param_1;
-    sub_main_002F09AC_body(param_1_l, 8);
+static __forceinline Unk_RelTarget *TargetNullFirst(const s32 *field, Unk_RelTarget *const &none) {
+    const u8 *base = reinterpret_cast<const u8 *>(field);
+    s32 offset = *field;
+    if (offset == 0) {
+        return none;
+    }
+    return reinterpret_cast<Unk_RelTarget *>(const_cast<u8 *>(base + offset));
+}
+static __forceinline Unk_RelTarget *EntryData(Unk_ResBlock_002F0A40 *h, s32 i, Unk_RelTarget *const &none) {
+    Unk_RelTarget *t = Target(&h->m_table.m_off, none);
+    if (t != 0) {
+        t = TargetNullFirst(&static_cast<Unk_ResTable_002F0A40 *>(static_cast<void *>(t))->m_entries[i].m_data.m_off, none);
+    }
+    return t;
+}
+static __forceinline void SetOffsets(Unk_ResBlockOwner_002F09AC *self, s32 header) {
+    Unk_RelTarget *none = 0;
+    s32 offset = self->m_5c;
+    s32 count = self->m_block->m_count;
+    for (s32 i = 0; i < count; ++i) {
+        self->m_68[i] = offset;
+        Unk_RelTargetRef ref;
+        ref.m_target = EntryData(self->m_block, i, none);
+        offset += (sub_main_004C2C10(&ref) + header + 3) & ~3;
+    }
+}
+extern "C" void sub_main_002F09AC(Unk_ResBlockOwner_002F09AC *self) {
+    SetOffsets(self, 8);
 }

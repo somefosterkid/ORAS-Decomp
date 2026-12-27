@@ -61,8 +61,9 @@ extern "C" void sub_DllKawaigari_00010EAC(KawaCascade **cascades, KawaFaceWork *
                 {
                     const u8 *row = work->img;
                     u8 *dst = work->blur;
-                    s32 h_in = h;
-                    const u8 *rowEnd = work->img + (h_in - 1) * 36;
+                    s32 h_in = (s16)h;
+                    s16 h1 = (s16)h_in;
+                    const u8 *rowEnd = work->img + (h1 - 1) * 36;
                     for (; row < rowEnd; dst += 36) {
                         const u8 *p0 = row;
                         u8 a0 = *p0;
@@ -96,8 +97,8 @@ extern "C" void sub_DllKawaigari_00010EAC(KawaCascade **cascades, KawaFaceWork *
                     for (s32 x = x0; x < x1; x++) {
                         s32 sum = 0;
                         u8 *p = row + x;
-                        stages = c->stageCount;
-                        s32 i = 0;
+                        stages = (s16)c->stageCount;
+                        s8 i = 0;
                         const s32 *start = c->stageStart;
                         const s32 *th = c->stageThreshold;
                         for (; i < stages; i++, start++, th++) {
@@ -106,11 +107,11 @@ extern "C" void sub_DllKawaigari_00010EAC(KawaCascade **cascades, KawaFaceWork *
                             for (; f < fEnd; f++) {
                                 s32 centre = p[c->centerOfs[f]] - 8;
                                 s32 b0 = p[c->neighbourOfs[f][0]] < centre;
-                                s32 b1 = p[c->neighbourOfs[f][1]] < centre;
+                                s32 b1 = p[c->neighbourOfs[f][1]] < (u8)centre;
                                 s32 b2 = p[c->neighbourOfs[f][2]] < centre;
                                 s32 b3 = p[c->neighbourOfs[f][3]] < centre;
                                 s32 b4 = p[c->neighbourOfs[f][4]] < centre;
-                                sum += weight[f][b0 | (b1 << 1) | (b2 << 2) | (b3 << 3) | (b4 << 4)];
+                                sum += weight[f][b0 | (b1 << 1) | ((u8)b2 << 2) | (b3 << 3) | (b4 << 4)];
                             }
                             if (sum < *th) {
                                 break;

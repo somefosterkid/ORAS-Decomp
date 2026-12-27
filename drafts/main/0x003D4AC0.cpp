@@ -57,10 +57,14 @@ extern "C" void sub_main_003D4AC0(Unk_main_vtable_005DEEEC *self, Unk_sub_main_0
         sub_main_00478B60(0x233, (u16)sub_main_00463D68(record, 100, 1), 0, 0);
         sub_main_00466CDC(ctx->m_0->m_8);
         Unk_sub_main_003D4AC0_List *list = ctx_self->m_14;
-        for (u32 i = 0; i < list->GetCount(); i++) {
+        u32 i = 0;
+        while (i < list->GetCount()) {
             void *actor = sub_main_003B63DC(list, i);
-            if (sub_main_004D3024(actor, 2) == 0) {
+            if (sub_main_004D3024(actor, 2) != 0) {
+                i++;
+            } else {
                 sub_main_003B3CF0(actor, 0x27);
+                i++;
             }
         }
         if (self_in->m_70 == 0) {

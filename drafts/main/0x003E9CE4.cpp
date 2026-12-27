@@ -28,8 +28,7 @@ extern "C" void sub_main_003E9CE4(Unk_003E9CE4_Owner *self, Unk_003E9CE4_Data *d
         self->m_0 = type;
         self->m_4 = data;
         s32 count = data->m_40;
-        Unk_003E9CE4_Owner * self_in = self;
-        self_in->m_8.Create(count, heap, sub_main_003DD030);
+        self->m_8.Create(count, heap, sub_main_003DD030);
         for (s32 i = 0; i < count; i++) {
             s32 count_in = count;
             Unk_003E9CE4_Link &link = self->m_8.At(i);
@@ -48,10 +47,12 @@ extern "C" void sub_main_003E9CE4(Unk_003E9CE4_Owner *self, Unk_003E9CE4_Data *d
         if (type == 1) {
             Unk_003E9CE4_Owner * self_in_2 = self;
             self_in_2->m_14 = new (heap) Unk_003E9CE4_Obj;
-            Setup(self_in_2->m_14, self_in_2, &data_00581C88, data_005F45E4, &data_00586D94, heap);
+            void * h0 = heap;
+            Setup(self_in_2->m_14, self_in_2, &data_00581C88, data_005F45E4, &data_00586D94, h0);
         } else {
             sub_00126174(0, 0, 0);
         }
-        int const &c0 = 1; self->m_18 = c0;
+        int const &c0 = 1;
+        self->m_18 = c0;
     }
 }

@@ -1,4 +1,3 @@
-//@flags: fpreg
 //! DllPuzzle:0x00001028 sub_DllPuzzle_00001028
 #include "types.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
@@ -92,15 +91,17 @@ extern "C" void sub_DllPuzzle_00001028(u8 *arg0) {
     s32 temp_ip;
     s32 temp_r3;
     s32 var_z;
+    u8 * h6 = M2C_FIELD(arg0, u8 **, 4);
     u8 temp_r1;
     u8 *var_r0;
     Vec3 sp0;
     Vec3 spC;
     Vec3 sp18;
-    var_r0 = M2C_FIELD(arg0, u8 **, 4);
+    var_r0 = h6;
     temp_r1 = M2C_FIELD(M2C_FIELD(var_r0, u8 **, 0x2C), u8 *, 0x63);
-    var_z = temp_r1 == 1;
-    if (temp_r1 != 1) {
+    u8 h1 = temp_r1;
+    var_z = h1 == 1;
+    if (h1 != 1) {
         var_z = M2C_FIELD(arg0, s32 *, 0x24) == 0;
     } else {
         var_r0 = (u8 *)4;
@@ -110,14 +111,22 @@ extern "C" void sub_DllPuzzle_00001028(u8 *arg0) {
         temp_ip = M2C_FIELD(var_r0, s32 *, 0x34);
         temp_r3 = M2C_FIELD((var_r0 + 0x34), s32 *, 8);
         if ((u32) M2C_FIELD(arg0, u8 *, 0x28) <= 2U) {
-            sub_DllPuzzle_00000270(temp_ip, &sp0.x, &spC.x, temp_r3, 0.8f, 0.0f);
+            s32 h4 = temp_r3;
+            sub_DllPuzzle_00000270(temp_ip, &sp0.x, &spC.x, h4, 0.8f, 0.6f);
         } else {
-            sub_DllPuzzle_00000270(temp_ip, &sp0.x, &spC.x, temp_r3, 0.4f, 0.0f);
+            sub_DllPuzzle_00000270(temp_ip, &sp0.x, &spC.x, temp_r3, 0.4f, 0.6f);
         }
+        f32 h8 = 100.0f;
+        f32 h3 = sp0.x;
+        f32 h9 = h3 * h8;
+        f32 h0 = spC.y;
+        sp0.x = h9;
+        sp0.z = sp0.z * h8;
         u8 * arg1_0 = arg0;
-        sp0.x = sp0.x * 100.0f;
-        sp0.z = sp0.z * 100.0f;
-        sp18.Set(sp0.x + spC.x, spC.y + sp0.y, spC.z + sp0.z);
+        f32 h2 = spC.z;
+        f32 h7 = h2;
+        f32 h5 = sp0.z;
+        sp18.Set(sp0.x + spC.x, h0 + sp0.y, h7 + h5);
         sub_DllPuzzle_00000278(M2C_FIELD(arg1_0, s32 *, 0x24), &sp18);
     }
 }

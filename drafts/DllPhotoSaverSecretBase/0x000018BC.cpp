@@ -102,22 +102,23 @@ extern "C" void sub_DllPhotoSaverSecretBase_000018BC(Unk_DllPhotoSaverSecretBase
         Vec3 posB;
         Unk_DllPhotoSaverSecretBase_Rect rect;
         sub_DllPhotoSaverSecretBase_00000428(&posA, sub_DllPhotoSaverSecretBase_00000218(self), 0, 8);
-        sub_DllPhotoSaverSecretBase_00000428(&posB, sub_DllPhotoSaverSecretBase_00000218(self), 0, 9);
-        sub_DllPhotoSaverSecretBase_00000430(&rect, sub_DllPhotoSaverSecretBase_00000218(self), 0, 8);
+        Unk_DllPhotoSaverSecretBase_000018BC_Self * h0 = self;
+        sub_DllPhotoSaverSecretBase_00000428(&posB, sub_DllPhotoSaverSecretBase_00000218(h0), 0, 9);
+        sub_DllPhotoSaverSecretBase_00000430(&rect, sub_DllPhotoSaverSecretBase_00000218(h0), 0, 8);
         Unk_DllPhotoSaverSecretBase_00003078 desc = data_DllPhotoSaverSecretBase_00003078;
         desc.m_0 = arg->m_4;
-        desc.m_4 = (void *)(sub_DllPhotoSaverSecretBase_00000440(self, 0));
+        desc.m_4 = (void *)(sub_DllPhotoSaverSecretBase_00000440(h0, 0));
         desc.m_20 = posA.y;
         desc.m_24 = rect.m_8 - rect.m_0;
         desc.m_28 = posA.y - posB.y;
-        desc.m_44 = self->m_74;
+        desc.m_44 = h0->m_74;
         desc.m_4C = sub_DllPhotoSaverSecretBase_000002D0(sub_DllPhotoSaverSecretBase_000002C8());
-        desc.m_50 = self->m_84;
+        desc.m_50 = h0->m_84;
         void *made = sub_DllPhotoSaverSecretBase_00000180(0xE0, arg->m_4);
         if (made) {
             made = sub_DllPhotoSaverSecretBase_00000448(made, &desc, 0);
         }
-        self->m_80 = made;
+        h0->m_80 = made;
     }
     sub_DllPhotoSaverSecretBase_00000450(self, 0, 2, self->v3C(0));
     sub_DllPhotoSaverSecretBase_00000450(self, 0, 6, self->v3C(1));

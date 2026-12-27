@@ -49,13 +49,16 @@ extern "C" void sub_DllField_000A7494(Unk_DllField_000A7494 *self) {
         f32 length = sub_DllField_000DB360(actor);
         s32 handle = sub_DllField_00000C00(self->m_c);
         u32 row = FindRow(id);
+        f32* p_data_005A431010 = &data_005A4310;
         f32 half = 0.5f;
         f32 end = begin + length;
-        f32* p_data_005A431010 = &data_005A4310;
-        if ((*p_data_005A431010) + half > length && length != 0.0f) {
+        f32 h0 = 0.5f;
+        f32 h2 = length;
+        if ((*p_data_005A431010) + half > h2 && h2 != 0.0f) {
             f32 whole;
             f32 frac = sub_DllField_00004E20(end, &whole);
-            if (fabsf(1.0f - frac) <= length * 0.5f) {
+            f32 h1 = h2 * h0;
+            if (fabsf(1.0f - frac) <= h1) {
                 end = whole + 1.0f;
             }
         }
@@ -67,7 +70,8 @@ extern "C" void sub_DllField_000A7494(Unk_DllField_000A7494 *self) {
         }
         s32 level = 0;
         for (u32 i = 0; i < count; i++) {
-            s32 value = LookupValue(self->m_10 == 0 ? data_DllField_000F2EB8 : data_DllField_000F2F48, row, start + i);
+            s32 h3 = start;
+            s32 value = LookupValue(self->m_10 == 0 ? data_DllField_000F2EB8 : data_DllField_000F2F48, row, i + h3);
             if (value >= 1) {
                 level = value;
             }

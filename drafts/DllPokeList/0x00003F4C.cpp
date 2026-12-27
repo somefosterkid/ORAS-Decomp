@@ -28,6 +28,7 @@ extern "C" Unk_DllPokeListVtable_00012A2C *sub_DllPokeList_00003F4C(Unk_DllPokeL
             PokeListWork*w = self->m_24;
             w->m_3c->m_3c = 0;
             sub_DllPokeList_00000484(w->m_58);
+            return self;
         }
     }
     return self;

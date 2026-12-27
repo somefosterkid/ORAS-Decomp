@@ -198,7 +198,7 @@ extern "C" s32 sub_DllStatus_000018C4(u8 *arg0) {
     u8 *temp_r5_4;
     u8 *temp_r5_5;
     u8 *temp_r6_4;
-    s8 kept = 1;
+    s32 kept = 1;
     temp_r0 = M2C_FIELD(arg0, s32 *, 0x34);
     if (temp_r0 == 0) {
         goto block_4;

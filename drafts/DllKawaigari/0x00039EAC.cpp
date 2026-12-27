@@ -190,5 +190,6 @@ static s32 sub_DllKawaigari_00039EAC_body(u8 *arg0, s32 k0) {
 }
 
 extern "C" s32 sub_DllKawaigari_00039EAC(u8 *arg0) {
-    return sub_DllKawaigari_00039EAC_body(arg0, 1);
+    s32 h0 = 1;
+    return sub_DllKawaigari_00039EAC_body(arg0, h0);
 }

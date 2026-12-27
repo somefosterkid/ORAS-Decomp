@@ -56,10 +56,11 @@ static __forceinline void InitBuf(StrOpenEditBuf *buf, u16 *chars, u32 max, void
 
 static __forceinline void Call1(void * const &a0, const s32 &a1, const s32 &a2, s32 a3) { sub_DllStrInput_000001B0(a0, a1, a2, a3); }
 extern "C" s32 sub_DllStrInput_00000920(StrOpenScreen *self) {
+    StrOpenText text;
     StrOpenCtx *ctx;
     StrOpenEdit *edit;
     void *msg;
-    u32 max;
+    s16 max;
     StrOpenEditBuf *buf;
     StrOpenView *view;
     u32 first;
@@ -71,21 +72,21 @@ extern "C" s32 sub_DllStrInput_00000920(StrOpenScreen *self) {
     StrOpenView *v;
     void *a;
     void *mem;
-    void *save;
     void *target;
     void *str;
     sub_DllStrInput_00002054(self);
     sub_DllStrInput_00000198(self->m_4->m_0, &self->m_4c);
     sub_DllStrInput_00004A30(self);
     sub_DllStrInput_00003F78(self);
+    StrOpenCtx * h1 = self->m_64;
     sub_DllStrInput_00005220(self, self->m_4c);
-    ctx = self->m_64;
+    ctx = h1;
     edit = ctx->m_4;
     msg = sub_DllStrInput_000001A0(ctx->m_0->m_4, 3);
     max = self->m_5c;
     buf = static_cast<StrOpenEditBuf *>(sub_DllStrInput_000001A8(sizeof(StrOpenEditBuf), self->m_6c));
     if (buf) {
-        InitBuf(buf, self->m_28, max, msg);
+        InitBuf(buf, self->m_28, (u8)max, msg);
     }
     edit->m_224 = buf;
     view = ctx->m_0;
@@ -112,7 +113,7 @@ extern "C" s32 sub_DllStrInput_00000920(StrOpenScreen *self) {
     for (s32 i = 0; i < cursor; i++) {
         sub_DllStrInput_00003E18(ctx->m_0, 3, &self->m_28[i], i, &self->m_68);
     }
-    sub_DllStrInput_0000371C(ctx->m_0, self->m_58, self->m_5a);
+    sub_DllStrInput_0000371C(ctx->m_0, self->m_58, (s16)self->m_5a);
     sub_DllStrInput_00005690(ctx->m_0, self->m_4->m_4, &self->m_68);
     sub_DllStrInput_000053BC(ctx->m_0, self->m_4c);
     sub_DllStrInput_00003C8C(self, self->m_4c);
@@ -125,7 +126,7 @@ extern "C" s32 sub_DllStrInput_00000920(StrOpenScreen *self) {
     case 5:
         {
             v = ctx->m_0;
-            a = self->m_c;
+            a = ((void *) (self->m_c));
             mem = sub_DllStrInput_000001A8(sizeof(StrOpenMsgWin), self->m_6c);
             StrOpenMsgWin *win = static_cast<StrOpenMsgWin *>(mem);
             if (mem) {
@@ -133,12 +134,11 @@ extern "C" s32 sub_DllStrInput_00000920(StrOpenScreen *self) {
             }
             v->m_10 = win;
             {
-                save = self->m_14;
                 v = ctx->m_0;
                 StrOpenList list;
                 list.m_0 = 0;
                 StrOpenItem item;
-                void * save_in = save;
+                void * save_in = ((void *) (self->m_14));
                 item.m_0 = 2;
                 item.m_4 = 0;
                 item.m_0 = sub_DllStrInput_000001D0(self->m_14) == 0 ? 0x25 : 0x26;
@@ -147,10 +147,9 @@ extern "C" s32 sub_DllStrInput_00000920(StrOpenScreen *self) {
                 v->m_14 = sub_DllStrInput_000001E0(v->m_10, self->m_6c, self->m_70, self->m_6c, self->m_70, &item, &list, 0, 0);
             }
             {
-                StrOpenText text;
                 text.m_0 = 2;
-                text.m_4 = 0;
                 text.m_8 = 0;
+                text.m_4 = 0;
                 text.m_c = 0;
                 text.m_4 = sub_DllStrInput_000001E8(sub_DllStrInput_000001A0(v->m_4, 3), 0x45);
                 sub_DllStrInput_000001F0(v->m_14, &text);
@@ -176,9 +175,6 @@ extern "C" s32 sub_DllStrInput_00000920(StrOpenScreen *self) {
             sub_DllStrInput_00000208(v->m_c, 0, target, 0, str, 0, 0, 0);
             sub_DllStrInput_000001B0(v->m_4, 3, 0, 1);
             switch (sub_DllStrInput_00000210(target)) {
-            default:
-                sub_DllStrInput_000001B0(v->m_4, 3, 0x66, 0);
-                break;
             case 0:
                 sub_DllStrInput_00000218(v->m_4, 3, 0x66, 0x18, 0);
                 sub_DllStrInput_000001B0(v->m_4, 3, 0x66, 1);
@@ -186,6 +182,9 @@ extern "C" s32 sub_DllStrInput_00000920(StrOpenScreen *self) {
             case 1:
                 sub_DllStrInput_00000218(v->m_4, 3, 0x66, 0x19, 0);
                 sub_DllStrInput_000001B0(v->m_4, 3, 0x66, 1);
+                break;
+            default:
+                sub_DllStrInput_000001B0(v->m_4, 3, 0x66, 0);
                 break;
             }
             closed = 1;

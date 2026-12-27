@@ -84,23 +84,21 @@ extern "C" int * sub_DllPssRuleSelect_00001FEC(Unk_DllPssRuleSelectVtable_000032
     *piVar1 = (int)&data_000032E8;
     piVar1[0x1d] = iVar5;
     piVar1[0x1e] = param_6_c;
-    
     *(undefined1 *)(piVar1 + 0xa3) = 0;
     piVar1[0x1f] = param_2;
     *(undefined1 *)(piVar1 + 0xa0) = 0;
     *(undefined1 *)((int)piVar1 + 0x28e) = 0;
     *(undefined1 *)((int)piVar1 + 0x28f) = 0;
     *(undefined1 *)(piVar1 + 0xa4) = 0;
-    
     *(undefined1 *)((int)piVar1 + 0x291) = param_7_in;
     sub_DllPssRuleSelect_000002A8(piVar1,param_2,0);
     iVar_d = (int)&data_000030B8;
     TwinHeld(param_2, param_3_in, param_4, param_5, piVar1, aiStack_54, iVar_d, 2);
     aiStack_54[1] = sub_DllPssRuleSelect_00000258(piVar1, 1);
+    iVar10 = 0;
     iVar5 = 0;
     iVar8 = 0;
     iVar9 = 0;
-    iVar10 = 0;
     TwinHeld(aiStack_54, 0);
     uVar6 = 0;
     do {
@@ -150,7 +148,7 @@ extern "C" int * sub_DllPssRuleSelect_00001FEC(Unk_DllPssRuleSelectVtable_000032
         int iVar5_in = iVar10;
         piVar1[0x20] = iVar5_in;
     }
-    sub_DllPssRuleSelect_00000994(piVar1);
+    sub_DllPssRuleSelect_00000994(piVar1, 0);
     sub_DllPssRuleSelect_000002E0(piVar1,piVar1 + 0x1d);
     if (*(char *)piVar1[0x1e] == '\x04') {
         iVar5 = 10;

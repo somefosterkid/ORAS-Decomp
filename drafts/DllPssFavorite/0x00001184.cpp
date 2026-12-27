@@ -140,8 +140,8 @@ extern "C" u8 *sub_DllPssFavorite_00001184(s32 arg0, u8 *arg1, s32 arg2, s32 arg
     M2C_FIELD(temp_r0, s32 *, 0x84) = (s32) (*M2C_FIELD(sub_DllPssFavorite_000002E0(), s32 **, 0x1C) + 0x3000 + 0xF10);
     sub_DllPssFavorite_000002E8(temp_r0, arg1, 0);
     u8 *temp_r0_in = temp_r0;
-    s32 arg2_in = arg2;
     u8 *arg1_in = arg1;
+    s32 arg2_in = arg2;
     if (!((arg3 != 0) && (temp_r6 != 0))) {
         twinVec[5] = 8;
         twinVec[2] = -1;

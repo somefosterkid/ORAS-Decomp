@@ -114,13 +114,15 @@ static __forceinline s32 ** Step1(u8 *arg0, s32 arg1, s32 ** *sp4, u8 *dat, void
         }
         M2C_FIELD(dat, s32 ***, 0x10) = var_r0;
     }
-    M2C_FIELD(sp4, s8 *, 0x11) = 1;
+    s8 kept_2 = 1;
+    M2C_FIELD(sp4, s8 *, 0x11) = kept_2;
     s32 ** var_r0_c = var_r0;
-    M2C_FIELD(sp4, s8 *, 0xD) = 1;
+    M2C_FIELD(sp4, s8 *, 0xD) = kept_2;
     sp4[0] = var_r0_c;
     M2C_FIELD(sp4, s8 *, 0x4) = 1;
     M2C_FIELD(sp4, s32 *, 0x8) = 1;
-    M2C_FIELD(sp4, s8 *, 0xE) = 0;
+    s8 kept = 0;
+    M2C_FIELD(sp4, s8 *, 0xE) = kept;
     M2C_FIELD(arg0, s32 *, 0xF8) = sub_DllKawaigari_00000720(M2C_FIELD(arg0, s32 *, 0xF4), arg1, M2C_FIELD(arg0, u8 **, 0), M2C_FIELD(arg0, s32 *, 4), &sp4[0]);
     return var_r0_c;
 }

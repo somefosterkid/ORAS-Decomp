@@ -22,7 +22,7 @@ extern "C" void sub_main_003A67EC(int *param_1)
     u32 v[2];
     v[0] = 0xffffffff;
     v[1] = 0xffffffff;
-    if ((**(code **)(*param_1_c + 0x20))(param_1_c,&v[0],&v[1]) != 0) {
+    if ((**(code **)( * ( u8 * * ) param_1_c + 0x20))(param_1_c,&v[0],&v[1]) != 0) {
         int * param_1_in = param_1_c;
         Piece1(param_1_in, v);
     }

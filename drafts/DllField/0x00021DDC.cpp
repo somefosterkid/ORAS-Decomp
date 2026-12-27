@@ -270,6 +270,7 @@ extern "C" s32 sub_DllField_00021DDC(Unk_DllField_flow_000240F0_A0 *self, s32 *a
     s32 temp_r1_5;
     s32 temp_r3;
     s32 temp_r5_2;
+    s32 var_r0;
     s32 temp_r5_4;
     s32 temp_r5_5;
     s32 temp_r6;
@@ -278,7 +279,6 @@ extern "C" s32 sub_DllField_00021DDC(Unk_DllField_flow_000240F0_A0 *self, s32 *a
     s32 temp_r8_6;
     s32 temp_sl_2;
     s32 var_gt;
-    s32 var_r0;
     s32 var_r0_3;
     s32 var_r0_4;
     s32 var_r0_5;
@@ -370,7 +370,7 @@ block_3:
 block_15:
         temp_r1 = M2C_FIELD(self, s32 *, 0x48);
         s32 temp_r1_in = temp_r1;
-        sub_DllField_00097D4C(M2C_FIELD(self->m_10, Unk_DllField_this_0007DFE8 **, 0x104), (u32) var_r6, (s32) ((u32) (temp_r1_in & 4) >> 2), (s32) ((u32) (temp_r1_in & 0x800) >> 0xB));
+        sub_DllField_00097D4C(M2C_FIELD(self->m_10, Unk_DllField_this_0007DFE8 **, 0x14), (u32) var_r6, (s32) ((u32) (temp_r1_in & 4) >> 2), (s32) ((u32) (temp_r1_in & 0x800) >> 0xB));
     }
     if (M2C_FIELD(self, s32 *, 0x48) & 8) {
         u8 **temp_r0_3;

@@ -77,6 +77,7 @@ static __forceinline void StartPaneAnim(Layout *l, const u32 id) {
 static __forceinline void Piece1(Intro *self, s32 val1) { if ( self -> m_24 ) { self -> m_18 -> m_24 -> m_24 = val1 ; } else { self -> m_18 -> m_24 -> m_24 = 6 ; } }
 extern "C" void sub_DllSangoIntro_00001D38(Intro *self)
 {
+    Intro * h1 = self;
     switch (self->m_20) {
     case 14:
         if (self->m_30 == 0) {
@@ -115,6 +116,7 @@ extern "C" void sub_DllSangoIntro_00001D38(Intro *self)
         if (!IsScreenReady(self->m_18->m_24)) {
             break;
         }
+        Intro * h0 = self;
         if (self->m_46) {
             if (self->m_40 == 1) {
                 sub_DllSangoIntro_00000400(0x60004, 0, -1, 0);
@@ -149,7 +151,7 @@ extern "C" void sub_DllSangoIntro_00001D38(Intro *self)
             Sound &snd = self->m_18->m_10->m_0->m_129A0;
             sub_DllSangoIntro_00000468(&snd, self->m_40 != 0);
             sub_DllSangoIntro_00000470(&snd, 1, 1);
-            self->m_20++;
+            h0->m_20++;
         }
         break;
     case 17:
@@ -206,11 +208,12 @@ extern "C" void sub_DllSangoIntro_00001D38(Intro *self)
                 sub_DllSangoIntro_000004A8(obj, s->m_98, 0);
                 s->m_9C = 1;
             }
-            if (s->m_4C && s->m_A4 == 2) {
-                sub_DllSangoIntro_000004B0(s->m_A0, sub_DllSangoIntro_00000408(s->m_48), 1, 0x1D, 1, 0x1E);
-                s->m_A4 = 3;
+            Screen * h2 = s;
+            if (h2->m_4C && h2->m_A4 == 2) {
+                sub_DllSangoIntro_000004B0(h2->m_A0, sub_DllSangoIntro_00000408(h2->m_48), 1, 0x1D, 1, 0x1E);
+                h2->m_A4 = 3;
             }
-            s->m_20 = 0xA;
+            h2->m_20 = 0xA;
             self->m_20++;
         } else {
             self->m_20 = 0xF;
@@ -223,7 +226,7 @@ extern "C" void sub_DllSangoIntro_00001D38(Intro *self)
     case 21:
         if (self->m_30 == 0) {
             ShowMessage(self, self->m_18->m_28, data_DllSangoIntro_00008200[self->m_34][self->m_40], 0);
-            self->m_30++;
+            h1->m_30++;
         } else if (self->m_30 >= 1) {
             if (IsTalkEnd(self->m_18->m_28) && self->m_44) {
                 if (self->m_34 >= 6) {

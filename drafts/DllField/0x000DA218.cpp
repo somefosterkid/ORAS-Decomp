@@ -17,7 +17,7 @@ static __forceinline s32 TurnSize(FieldStickInput from, FieldStickInput to) {
 }
 
 extern "C" s32 sub_DllField_000DA218(FieldStickCommand *self) {
-  FieldStickCommand * self_l = self;
+    FieldStickCommand * self_l = self;
     u32 count = self_l->m_inputs.GetCount();
     if (count < 3) {
         return 0;
@@ -26,7 +26,8 @@ extern "C" s32 sub_DllField_000DA218(FieldStickCommand *self) {
     bool full = false;
     bool light = false;
     FieldStickInput prev = self_l->m_inputs[0];
-    for (u32 i = 1; i < count; i++) {
+    u32 count_in1 = count;
+    for (u32 i = 1; i < count_in1; i++) {
         FieldStickInput cur = self_l->m_inputs[i];
         s32 turn = TurnSize(prev, cur);
         prev = cur;
@@ -55,10 +56,14 @@ extern "C" s32 sub_DllField_000DA218(FieldStickCommand *self) {
                 }
                 return 1;
             }
+            held = 0;
+            full = false;
+            light = false;
+        } else {
+            held = 0;
+            full = false;
+            light = false;
         }
-        held = 0;
-        full = false;
-        light = false;
     }
     return 0;
 }

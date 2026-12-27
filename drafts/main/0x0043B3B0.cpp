@@ -124,7 +124,10 @@ extern "C" u32 sub_main_0043B3B0(u8 *arg0, u8 *arg1) {
     u8 *temp_r0_6;
     u8 *temp_r6;
     u8 *temp_r6_2;
-    { s32 arg2_2 = 0x11C5; var_r0 = sub_main_001FDD38(arg1, M2C_FIELD(&data_005F488C, s32 *, 4), arg2_2); }
+    {
+        s32 arg2_2 = 0x11C5;
+        var_r0 = sub_main_001FDD38(arg1, M2C_FIELD(&data_005F488C, s32 *, 4), arg2_2);
+    }
     var_r8 = var_r0;
     if ((s32) (var_r0 & 0x80000000) < 0) {
         goto block_9;
@@ -150,9 +153,10 @@ loop_6:
     temp_r0 = sub_main_004A9918(arg1, 0, var_r5);
     temp_r0_2 = M2C_FIELD(arg0, s32 (****)(void *, s32, s32), 8);
     temp_r0_3 = (**temp_r0_2)(temp_r0_2, temp_r0, 4);
-    temp_r0_4 = sub_main_001FD620(arg1, sp68, temp_r0_3, temp_r0, 0, &sp180);
-    var_r8 = temp_r0_4;
-    if ((temp_r0_4 >> 0x1F) == 0) {
+    temp_r0_4 = (s8)sub_main_001FD620(arg1, sp68, temp_r0_3, temp_r0, 0, &sp180);
+    u32 h2 = temp_r0_4 >> 0x1F;
+    var_r8 = (s16)temp_r0_4;
+    if ((h2) == 0) {
         goto block_10;
     }
 block_7:
@@ -168,14 +172,16 @@ block_8:
 block_9:
     return var_r0;
 block_10:
-    if (!((sub_main_004A9E70(sp68, &sp170, &sp174) >> 0x1F) != 0)) {
+    bool h1 = (sub_main_004A9E70(sp68, &sp170, &sp174) >> 0x1F) != 0;
+    if (!(h1)) {
         temp_r0_6 = arg0 + (var_r5 * 0x740);
         {
             s32 *rt_1 = &M2C_FIELD(temp_r0_6, s32 *, 0x20);
             rt_1[0] = 0;
             rt_1[1] = 0;
         }
-        M2C_FIELD(temp_r0_6, s32 *, 0x28) = 0;
+        u8 * h0 = temp_r0_6;
+        M2C_FIELD(h0, s32 *, 0x28) = 0;
         M2C_FIELD(temp_r0_6, s32 *, 0x2C) = 0;
         M2C_FIELD(temp_r0_6, s32 *, 0x30) = 0;
         M2C_FIELD(temp_r0_6, s32 *, 0x34) = 0;

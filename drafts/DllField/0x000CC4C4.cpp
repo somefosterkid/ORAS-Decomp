@@ -39,7 +39,7 @@ extern "C" s32 sub_DllField_000CC4C4(Unk_DllField_CC4C4 *self) {
     s32 button;
     void *pad;
     u8 *bag;
-  Unk_DllField_CC4C4 * self_l = self;
+    Unk_DllField_CC4C4 * self_l = self;
     mode = sub_DllField_00001308(self_l->m_7c);
     icons = data_DllField_000F9630.icons;
     const Unk_DllField_CC4C4_Icon * icons_l = icons;
@@ -49,8 +49,10 @@ extern "C" s32 sub_DllField_000CC4C4(Unk_DllField_CC4C4 *self) {
     case 1:
         {
             kind = sub_DllField_00005770(self_l->m_7c);
+            const Unk_DllField_CC4C4_Icon * h3 = icons_l;
             if (kind == 4 || kind == 5 || kind == 6 || kind == 7 || kind == 8 || kind == 9) {
-                sub_DllField_00005778(sub_DllField_00002268(sub_DllField_000004A8(self_l->m_1c->m_60), 0), &self_l->m_84, &self_l->m_86);
+                Unk_DllField_CC4C4_Sub60 * h0 = self_l->m_1c->m_60;
+                sub_DllField_00005778(sub_DllField_00002268(sub_DllField_000004A8(h0), 0), &self_l->m_84, &self_l->m_86);
                 if (sub_DllField_00005780(self_l->m_70, self_l->m_84, self_l->m_86, data_DllField_000F9630.rows[kind].m_04) == 0) {
                     self_l->m_83 = 0;
                 } else if (self_l->m_83 != 0xA) {
@@ -58,7 +60,7 @@ extern "C" s32 sub_DllField_000CC4C4(Unk_DllField_CC4C4 *self) {
                     slot = kind - 4;
                     self_l->m_82 = slot;
                     sub_DllField_00005788(self_l->m_78, sub_DllField_00000F28(&(*self_l->m_1c->m_60->m_1c)->unk_16AB8, slot));
-                    sub_DllField_00000478(self_l->m_110, self_l->m_70, icons_l[self_l->m_82].m_8);
+                    sub_DllField_00000478(self_l->m_110, self_l->m_70, h3[self_l->m_82].m_8);
                 } else {
                     self_l->m_83 = 0;
                     sub_DllField_00000328(0x60009, 0, -1, 0);
@@ -86,25 +88,26 @@ extern "C" s32 sub_DllField_000CC4C4(Unk_DllField_CC4C4 *self) {
                 ret = 0x2D;
             } else {
                 sub_DllField_00000328(0x60001, 0, -1, 0);
+                s32 h1 = button;
                 if (button == 4) {
                     self_l->m_82 = 0;
                     self_l->SetFlag(5);
                     ret = 0x38;
                 } else {
-                    if (button == 5) {
+                    if (h1 == 5) {
                         self_l->m_82 = 1;
                         self_l->SetFlag(6);
-                    } else if (button == 6) {
+                    } else if (h1 == 6) {
                         self_l->m_82 = 2;
                         self_l->SetFlag(7);
-                    } else if (button == 7) {
+                    } else if (h1 == 7) {
                         self_l->m_82 = 3;
                         self_l->SetFlag(8);
-                    } else if (button == 8) {
+                    } else if (h1 == 8) {
                         self_l->m_82 = 4;
                         self_l->SetFlag(9);
                         self_l->SetFlag(4);
-                    } else if (button == 9) {
+                    } else if (h1 == 9) {
                         self_l->m_82 = 5;
                         self_l->SetFlag(10);
                     } else {
@@ -128,7 +131,8 @@ extern "C" s32 sub_DllField_000CC4C4(Unk_DllField_CC4C4 *self) {
     }
     if (sub_DllField_00000310(pad, 0x10, 0)) {
         sub_DllField_00000328(0x60001, 0, -1, 0);
-        self_l->SetFlag(self_l->m_82 + 5);
+        s32 h2 = self_l->m_82 + 5;
+        self_l->SetFlag(h2);
         if (self_l->m_82 == 4) {
             self_l->SetFlag(4);
         }

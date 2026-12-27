@@ -76,18 +76,24 @@ static __forceinline void ResetSlots(Unk_GymWaterField *field)
 
 extern "C" s32 sub_DllUSGymWater_000005A4(Unk_GymWaterEvent *self)
 {
+    Unk_GymWaterEvent * h8 = self;
+    Unk_GymWaterEvent * h4 = self;
+    Unk_GymWaterEvent * h1 = self;
     void *script = sub_DllUSGymWater_00000180(self->m_18);
     void *game = sub_DllUSGymWater_000001C0(self->m_18)->m_0c;
+    f32 h2 = 0.0f;
     switch (self->m_20) {
     case 0:
+        void * h7 = game;
         if (sub_DllUSGymWater_000001C8(game) && !sub_DllUSGymWater_000001D8(sub_DllUSGymWater_000001D0(game))) {
-            sub_DllUSGymWater_000001E8(game, 0x39, sub_DllUSGymWater_000001E0(game));
+            sub_DllUSGymWater_000001E8(h7, 0x39, sub_DllUSGymWater_000001E0(h7));
             self->m_20++;
         }
         break;
     case 1:
+        void * h5 = script;
         if (sub_DllUSGymWater_000001F0(game)) {
-            sub_DllUSGymWater_000001F8(script, 7);
+            sub_DllUSGymWater_000001F8(h5, 7);
             self->m_20++;
         }
         break;
@@ -97,14 +103,14 @@ extern "C" s32 sub_DllUSGymWater_000005A4(Unk_GymWaterEvent *self)
             sub_DllUSGymWater_00000218(game, 0x20000);
             sub_DllUSGymWater_00000220(game, 0x800000);
             sub_DllUSGymWater_00000228(sub_DllUSGymWater_000001D0(game), 0);
-            ResetCamera(GetCamera(self->m_18));
+            ResetCamera(GetCamera(h1->m_18));
             ResetSlots(sub_DllUSGymWater_00000230(self->m_18));
             Unk_GymWaterObj *gym = self->m_1c;
             Vec3 pos;
             sub_DllUSGymWater_00000258(sub_DllUSGymWater_000001C0(gym->m_08)->m_0c, &pos);
             gym->m_40->SetVisible(1);
             gym->m_40->SetSpeed(0, 1.0f);
-            gym->m_40->SetFrame(0, 0.0f);
+            gym->m_40->SetFrame(0, h2);
             pos.x = pos.x - 9.0f;
             pos.z = pos.z + 9.0f;
             sub_DllUSGymWater_00000260(gym->m_40, &pos);
@@ -114,6 +120,8 @@ extern "C" s32 sub_DllUSGymWater_000005A4(Unk_GymWaterEvent *self)
         break;
     case 3:
         Unk_GymWaterSpawn spawn;
+        f32 h0 = 0.0f;
+        void * h3 = game;
         if (self->m_1c->m_40->IsEnd(0)) {
             Vec3 pos;
             sub_DllUSGymWater_00000258(game, &pos);
@@ -121,9 +129,12 @@ extern "C" s32 sub_DllUSGymWater_000005A4(Unk_GymWaterEvent *self)
             {
                 Unk_GymWaterSpawnOut out;
                 spawn.m_00 = 0;
-                spawn.m_04 = pos;
+                spawn.m_04.x = pos.x;
+                Vec3 copy = spawn.m_04;
+                copy.y = pos.y;
+                spawn.m_04.z = pos.z;
                 spawn.m_14 = 0.0f;
-                spawn.m_18.Set(0.0f, 1.0f);
+                spawn.m_18.Set(h0, 1.0f);
                 spawn.m_20.Set(0.0f, 1.0f);
                 spawn.m_28 = 0.0f;
                 Unk_GymWaterZone *zone = self->m_18->m_10c;
@@ -133,7 +144,7 @@ extern "C" s32 sub_DllUSGymWater_000005A4(Unk_GymWaterEvent *self)
             }
             sub_DllUSGymWater_000001A0(game);
             sub_DllUSGymWater_000001D0(game)->m_29e = 1;
-            sub_DllUSGymWater_00000268(game, 0, 0, 0.0f);
+            sub_DllUSGymWater_00000268(h3, 0, 0, 0.0f);
             sub_DllUSGymWater_00000270(game);
             sub_DllUSGymWater_000001A8(0xA000D, 0, -1, 0);
             self->m_20++;
@@ -149,6 +160,7 @@ extern "C" s32 sub_DllUSGymWater_000005A4(Unk_GymWaterEvent *self)
             sub_DllUSGymWater_00000258(sub_DllUSGymWater_000001C0(gym->m_08)->m_0c, &pos);
             gym->m_18->SetVisible(1);
             pos.y += 9.0f;
+            f32 h9 = 0.0f;
             sub_DllUSGymWater_00000260(gym->m_18, &pos);
             for (int i = 0; i < 3; i++) {
                 gym->m_18->SetSpeed(i, 1.0f);
@@ -156,16 +168,17 @@ extern "C" s32 sub_DllUSGymWater_000005A4(Unk_GymWaterEvent *self)
                 gym->m_18->SetAnime(0, i);
             }
             gym = self->m_1c;
-            gym->m_40->SetFrame(0, 0.0f);
+            gym->m_40->SetFrame(0, h9);
             gym->m_40->SetSpeed(0, 0.0f);
             gym->m_40->SetVisible(0);
             sub_DllUSGymWater_000001A8(0xA000E, 0, -1, 0);
         }
+        void * h6 = script;
         if (sub_DllUSGymWater_00000288(game)) {
-            sub_DllUSGymWater_00000290(script);
+            sub_DllUSGymWater_00000290(h6);
             sub_DllUSGymWater_00000298(game);
-            sub_DllUSGymWater_000021CC(self->m_1c);
-            sub_DllUSGymWater_000019F8(self->m_1c);
+            sub_DllUSGymWater_000021CC(h8->m_1c);
+            sub_DllUSGymWater_000019F8(h4->m_1c);
             sub_DllUSGymWater_000002A0(game, 0x20000);
             return 1;
         }

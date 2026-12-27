@@ -99,6 +99,9 @@ extern "C" s32 sub_DllBox_0001AC60(u8 *arg0) {
     u8 temp_r1;
     int kHeldFF00;
     int kHeldFF;
+    s32 h2 = 0x10;
+    s32 h1 = 8;
+    s32 h4 = 0xFF;
     int kHeldFF0000 = 0xFF0000;
     if (!(M2C_FIELD(arg0, u16 *, 0xE3A) == 0x10)) {
         temp_r0 = *sub_DllBox_00000560(M2C_FIELD(arg0, s32 *, 4), 2, *((s32 *)((u8 *)(&data_DllBox_00020540) + (M2C_FIELD(arg0, u16 *, 0xE36) * 8))), 0);
@@ -111,37 +114,40 @@ extern "C" s32 sub_DllBox_0001AC60(u8 *arg0) {
             goto block_12;
         }
         var_r0 = (u8) (temp_r1 - 0x10) | (temp_r0 & ~0xFF);
-        goto block_12;
-    }
-    temp_r0_2 = M2C_FIELD(arg0, s16 *, 0xE3C);
-    temp_r0_3 = temp_r0_2 & ~0xFF;
-    if (!((s32) temp_r0_2 <= 0)) {
-        temp_r0_4 = (((((temp_r0_3 | kHeldFF) & ~0xFF00) | (kHeldFF00 & kHeldFF00)) & ~0xFF0000) | (kHeldFF0000 & kHeldFF0000)) & ~0xFF000000;
-        sp4 = temp_r0_4;
-        sub_DllBox_00000568(M2C_FIELD(arg0, s32 *, 4), 2, *((s32 *)((u8 *)(&data_DllBox_00020540) + (M2C_FIELD(arg0, u16 *, 0xE36) * 8))), 0, &sp4);
-        sp4 = temp_r0_4;
-        sub_DllBox_00000568(M2C_FIELD(arg0, s32 *, 4), 2, M2C_FIELD(((s32 *)((u8 *)(&data_DllBox_00020540) + (M2C_FIELD(arg0, u16 *, 0xE36) * 8))), s32 *, 4), 0, &sp4);
-        goto block_8;
-    }
-    temp_r0_5 = ((((temp_r0_3 & ~0xFF00) | (0 & kHeldFF00)) & ~0xFF0000) | (0 & kHeldFF0000)) & ~0xFF000000;
-    sp4 = temp_r0_5;
-    sub_DllBox_00000568(M2C_FIELD(arg0, s32 *, 4), 2, *((s32 *)((u8 *)(&data_DllBox_00020540) + (M2C_FIELD(arg0, u16 *, 0xE36) * 8))), 0, &sp4);
-    sp4 = temp_r0_5;
-    sub_DllBox_00000568(M2C_FIELD(arg0, s32 *, 4), 2, M2C_FIELD(((s32 *)((u8 *)(&data_DllBox_00020540) + (M2C_FIELD(arg0, u16 *, 0xE36) * 8))), s32 *, 4), 0, &sp4);
-block_8:
-    return 0;
+    } else {
+        temp_r0_2 = M2C_FIELD(arg0, s16 *, 0xE3C);
+        s16 h5 = temp_r0_2;
+        temp_r0_3 = h5 & ~h4;
+        u16 h0 = temp_r0_3;
+        if (!((s32) h5 <= 0)) {
+            temp_r0_4 = (((((h0 | kHeldFF) & ~0xFF00) | (kHeldFF00 & kHeldFF00)) & (s16)~0xFF0000) | (kHeldFF0000 & kHeldFF0000)) & ~0xFF000000;
+            sp4 = temp_r0_4;
+            sub_DllBox_00000568(M2C_FIELD(arg0, s32 *, 4), 2, *((s32 *)((u8 *)(&data_DllBox_00020540) + (M2C_FIELD(arg0, u16 *, 0xE36) * 8))), 0, &sp4);
+            sp4 = temp_r0_4;
+            sub_DllBox_00000568(M2C_FIELD(arg0, s32 *, 4), 2, M2C_FIELD(((s32 *)((u8 *)(&data_DllBox_00020540) + (M2C_FIELD(arg0, u16 *, 0xE36) * 8))), s32 *, 4), 0, &sp4);
+        } else {
+            temp_r0_5 = ((((temp_r0_3 & ~0xFF00) | (0 & kHeldFF00)) & ~0xFF0000) | (0 & kHeldFF0000)) & ~0xFF000000;
+            sp4 = temp_r0_5;
+            sub_DllBox_00000568(M2C_FIELD(arg0, s32 *, 4), 2, *((s32 *)((u8 *)(&data_DllBox_00020540) + (M2C_FIELD(arg0, u16 *, 0xE36) * 8))), 0, &sp4);
+            sp4 = temp_r0_5;
+            sub_DllBox_00000568(M2C_FIELD(arg0, s32 *, 4), 2, M2C_FIELD(((s32 *)((u8 *)(&data_DllBox_00020540) + (M2C_FIELD(arg0, u16 *, 0xE36) * 8))), s32 *, 4), 0, &sp4);
+        }
+        return 0;
 block_9:
-    if (!((u32) temp_r1 < 0xEFU)) {
-        var_r0 = (temp_r0 & ~0xFF) | kHeldFF;
-        goto block_12;
+        if (!((u32) temp_r1 < 0xEFU)) {
+            var_r0 = (temp_r0 & ~0xFF) | kHeldFF;
+            goto block_12;
+        }
+        var_r0 = (u8) (temp_r1 + h2) | (temp_r0 & ~0xFF);
     }
-    var_r0 = (u8) (temp_r1 + 0x10) | (temp_r0 & ~0xFF);
 block_12:
-    temp_r8 = (((var_r0 & ~0xFF00) | ((var_r0 << 8) & kHeldFF00)) & ~0xFF0000) | ((var_r0 << 0x10) & kHeldFF0000);
+    temp_r8 = (((var_r0 & ~0xFF00) | ((var_r0 << h1) & kHeldFF00)) & ~0xFF0000) | ((var_r0 << h2) & kHeldFF0000);
     sp4 = temp_r8;
     sub_DllBox_00000568(M2C_FIELD(arg0, s32 *, 4), 2, *((s32 *)((u8 *)(&data_DllBox_00020540) + (M2C_FIELD(arg0, u16 *, 0xE36) * 8))), 0, &sp4);
     sp4 = temp_r8;
     sub_DllBox_00000568(M2C_FIELD(arg0, s32 *, 4), 2, M2C_FIELD(((s32 *)((u8 *)(&data_DllBox_00020540) + (M2C_FIELD(arg0, u16 *, 0xE36) * 8))), s32 *, 4), 0, &sp4);
-    M2C_FIELD(arg0, u16 *, 0xE3A) = (u16) (M2C_FIELD(arg0, u16 *, 0xE3A) + 1);
+    u16 h3 = M2C_FIELD(arg0, u16 *, 0xE3A);
+    u16 h6 = h3;
+    M2C_FIELD(arg0, u16 *, 0xE3A) = (u16) (h6 + 1);
     return 1;
 }

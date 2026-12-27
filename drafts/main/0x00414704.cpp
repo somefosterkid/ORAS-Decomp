@@ -91,28 +91,27 @@ extern u8 **data_0062F864;
 //! 0x00414704 sub_main_00414704
 extern "C" s32 sub_main_00414704(s32 arg0) {
     s32 sp0[11];
-    
     s32 var_r0;
-    
     int kind = 0x15;
-
+    int h1 = kind;
     if (arg0 != 0) {
         if (arg0 != 1) {
             var_r0 = 0;
         } else {
-            sub_main_00414F90(sp0, kind, arg0, 0);
-            s32 a_72 = arg0;
-            var_r0 = sub_main_00411E1C(a_72, sp0);
+            sub_main_00414F90(sp0, h1, arg0, 0);
+            var_r0 = sub_main_00411E1C(arg0, sp0);
         }
         return var_r0;
     }
     s32 var_r5 = 0;
-    sub_main_00414F90(sp0, kind, arg0, 0);
+    int h0 = h1;
+    sub_main_00414F90(sp0, h0, arg0, 0);
     s32 temp_r6 = sub_main_00411E1C(arg0, sp0);
     if (M2C_FIELD(*data_0062F864, s32 (**)(u8 **), 0x10)(data_0062F864) != 0) {
         s32 a_78 = arg0;
-        sub_main_00414F90(sp0, kind, a_78, 1);
-        var_r5 = sub_main_00411E1C(arg0, sp0);
+        sub_main_00414F90(sp0, h0, a_78, 1);
+        s32 h2 = sub_main_00411E1C(arg0, sp0);
+        var_r5 = h2;
     }
     return temp_r6 | var_r5;
 }

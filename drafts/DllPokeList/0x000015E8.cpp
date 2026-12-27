@@ -17,7 +17,7 @@ extern "C" void sub_DllPokeList_00009164(...);
 extern "C" undefined4 sub_DllPokeList_00009A60(...);
 extern u32 data_DllPokeList_000116E8[][28];
 //! DllPokeList:0x000015E8 sub_DllPokeList_000015E8
-extern "C" void sub_DllPokeList_000015E8(Unk_DllPokeList_this_00000B0C *param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,undefined4 param_5)
+extern "C" void sub_DllPokeList_000015E8(Unk_DllPokeList_this_00000B0C *param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4 , void * param_5 )
 {
     int pb;
     int pc;

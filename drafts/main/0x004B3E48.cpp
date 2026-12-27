@@ -102,6 +102,10 @@ static __forceinline u8 * Step1(s32 arg2, s32 temp_r2_2, u8 *temp_r1_2, u8 *var_
     return var_r1;
 }
 extern "C" u8 *sub_main_004B3E48(u8 *arg0, u8 *arg1, s32 arg2) {
+    s32 h2 = arg2;
+    u8 * h4 = arg0;
+    s32 h0 = h2;
+    u8 * h1 = h4;
     u8 *sp0;
     s32 temp_ip;
     s32 temp_r0;
@@ -122,29 +126,33 @@ extern "C" u8 *sub_main_004B3E48(u8 *arg0, u8 *arg1, s32 arg2) {
     u8 *var_r0;
     u8 *var_r0_2;
     u8 *var_r1;
+    u8 * h3 = arg0;
     {
         u8 *var_r2;
-        var_r0 = M2C_FIELD(M2C_FIELD(arg0, u8 **, 0), u8 *(**)(u8 *, s32), 0x1C)(arg0, arg2);
+        var_r0 = M2C_FIELD(M2C_FIELD(arg0, u8 **, 0), u8 *(**)(u8 *, s32), 0x1C)(arg0, h0);
+        u8 * h7 = arg0;
         if (var_r0 != 0) {
             u8 *temp_r3;
             temp_r3 = M2C_FIELD(arg0, u8 **, 8);
             var_r0_2 = 0;
             temp_r2 = M2C_FIELD(M2C_FIELD(temp_r3, u8 **, 8), s32 *, 0x14);
+            s32 h6 = 4;
             if (!(temp_r2 != 0)) {
                 var_r1 = 0;
             } else {
                 var_r1 = ((u8 *) (M2C_FIELD(temp_r3, u8 **, 8) + 0x14)) + temp_r2;
             }
-            var_r1 = Step1(arg2, temp_r2_2, temp_r1_2, var_r1);
-            temp_ip = M2C_FIELD((M2C_FIELD(temp_r3, s32 *, 0x10) + (M2C_FIELD(var_r1, s32 *, 0xC) * 4)), s32 *, 0);
-            s32 val = M2C_FIELD(arg0, s32 *, 0x14);
-            temp_r1_3 = M2C_FIELD((val + (arg2 * 4)), s32 *, 0);
-            if (!(M2C_FIELD(arg0, s32 *, 0x5C) == 0)) {
-                if (M2C_FIELD(arg0, u8 *, 0x58) == 0) {
+            var_r1 = Step1(h2, temp_r2_2, temp_r1_2, var_r1);
+            h0 = M2C_FIELD((M2C_FIELD(temp_r3, s32 *, 0x10) + (M2C_FIELD(var_r1, s32 *, 0xC) * 4)), s32 *, 0);
+            temp_ip = h0;
+            s32 val = M2C_FIELD(h3, s32 *, 0x14);
+            temp_r1_3 = M2C_FIELD((val + (h2 * h6)), s32 *, 0);
+            if (!(M2C_FIELD(h1, s32 *, 0x5C) == 0)) {
+                if (M2C_FIELD(h1, u8 *, 0x58) == 0) {
                     goto block_23;
                 }
             }
-            temp_r2_3 = M2C_FIELD(arg0, u8 **, 0x54);
+            temp_r2_3 = M2C_FIELD(h7, u8 **, 0x54);
             u8 *p1c = temp_r2_3 + 0x1C;
             temp_r7 = M2C_FIELD(p1c, s32 *, 0);
             var_r2 = (u8 *) nw::gfx::ResOffsetRef<void>((const s32 *) p1c).m_Data;
@@ -152,16 +160,17 @@ extern "C" u8 *sub_main_004B3E48(u8 *arg0, u8 *arg1, s32 arg2) {
                 var_r0_2 = 0;
             } else {
                 temp_r1_4 = var_r2 + (temp_r1_3 * 0x10);
-                u8 *p28b = temp_r1_4 + 0x28;
+                h7 = temp_r1_4 + 0x28;
                 temp_r2_4 = M2C_FIELD(temp_r1_4, s32 *, 0x28);
                 if (!(temp_r2_4 == 0)) {
-                    var_r0_2 = temp_r2_4 + p28b;
+                    var_r0_2 = temp_r2_4 + h7;
                 }
             }
             sp0 = var_r0_2;
             temp_r0 = M2C_FIELD(temp_r3, s32 *, 0x54);
+            val = h2;
             if (!(((s32) (M2C_FIELD(temp_r3, s32 *, 0x58) - temp_r0) >> 2) == 0)) {
-                var_r3 = M2C_FIELD((temp_r0 + (arg2 * 4)), s32 *, 0);
+                var_r3 = M2C_FIELD((temp_r0 + (val * 4)), s32 *, 0);
             } else {
                 var_r3 = 0;
             }
@@ -179,10 +188,11 @@ block_23:
         return var_r0;
     }
     temp_r2_5 = M2C_FIELD(arg0, u8 **, 0x54);
-    u8 *p1c2 = temp_r2_5 + 0x1C;
-    temp_r3_2 = M2C_FIELD(p1c2, s32 *, 0);
-    if (!(temp_r3_2 == 0)) {
-        var_r2_2 = p1c2 + temp_r3_2;
+    var_r1 = temp_r2_5 + 0x1C;
+    temp_r3_2 = (s8)M2C_FIELD(var_r1, s32 *, 0);
+    s32 h5 = temp_r3_2;
+    if (!(h5 == 0)) {
+        var_r2_2 = var_r1 + h5;
     } else {
         var_r2_2 = 0;
     }
@@ -190,10 +200,10 @@ block_23:
         var_r0_2 = 0;
     } else {
         temp_r2_6 = var_r2_2 + (temp_r1_3 * 0x10);
-        u8 *p28c = temp_r2_6 + 0x28;
-        temp_r3_3 = M2C_FIELD(p28c, s32 *, 0);
+        temp_r1_2 = temp_r2_6 + 0x28;
+        temp_r3_3 = M2C_FIELD(temp_r1_2, s32 *, 0);
         if (!(temp_r3_3 == 0)) {
-            var_r0_2 = temp_r3_3 + p28c;
+            var_r0_2 = temp_r3_3 + temp_r1_2;
         }
     }
     sp0 = var_r0_2;

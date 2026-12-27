@@ -69,7 +69,7 @@ extern "C" void sub_DllPuzzle_00001E58(Unk_DllPuzzle_1E58 *self)
             sub_DllPuzzle_000003A0(&self->m_4, self->m_3c, h, p, 0x9f, 0x49);
             Unk_DllPuzzle_1E58_Owner * v_c = self->m_c;
             s32 v_18 = self->m_c->m_2c->m_18;
-            const s32 &k_5 = 0x4a;
+            const s32 &k_5 = 0x0;
             const s32 &k_6 = 0x77;
             sub_DllPuzzle_000003A8(&self->m_4, self->m_3c, h, v_c->m_24, k_6, 0x4A, v_18, 5, 0, 1, 1);
         } else {

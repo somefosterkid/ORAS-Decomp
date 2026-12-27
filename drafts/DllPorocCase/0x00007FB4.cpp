@@ -91,7 +91,9 @@ extern "C" u8 *sub_DllPorocCase_0000097C(s32, int);
 
 
 extern "C" void sub_DllPorocCase_00007FB4(u8 *arg0, void *arg1, s32 arg2) {
-    s32 arg2_c = arg2;
+    void * h1 = arg1;
+    s32 h0 = arg2;
+    s32 arg2_c = h0;
     f32 var_s0_c;
     Vec3 sp0;
     u8 *temp_r6;
@@ -100,7 +102,7 @@ extern "C" void sub_DllPorocCase_00007FB4(u8 *arg0, void *arg1, s32 arg2) {
     u8 *temp_r0_2;
     u8 *temp_r6_2;
     u8 *var_r4;
-    var_r4 = sub_DllPorocCase_0000096C(arg1, arg2_c);
+    var_r4 = sub_DllPorocCase_0000096C(h1, arg2_c);
     {
         u8 * rc = M2C_FIELD(sub_DllPorocCase_00000974(arg1), u8 **, 0x10);
         temp_r6 = rc;
@@ -111,7 +113,8 @@ extern "C" void sub_DllPorocCase_00007FB4(u8 *arg0, void *arg1, s32 arg2) {
         f32 rc = M2C_FIELD(var_r4, f32 *, 0x4C);
         var_s16 = rc;
     }
-    if (!(M2C_FIELD(arg0, s32 *, 0x10) == 0)) {
+    s32 h4 = M2C_FIELD(arg0, s32 *, 0x10) == 0;
+    if (!(h4)) {
         if (!(var_s0 >= 0x42200000)) {
             var_s0 = 0x42200000;
         }
@@ -125,18 +128,20 @@ extern "C" void sub_DllPorocCase_00007FB4(u8 *arg0, void *arg1, s32 arg2) {
             temp_r0_2 = sub_DllPorocCase_0000097C((*g_10), 0);
             u8 * temp_r0_2_in = temp_r0_2;
             M2C_FIELD(temp_r0_2_in, f32 *, 0x48) = var_s0_c;
-            M2C_FIELD(temp_r0_2_in, f32 *, 0x4C) = var_s16_in;
+            u8 * h6 = temp_r0_2_in;
+            M2C_FIELD(h6, f32 *, 0x4C) = var_s16_in;
         }
     }
     for (;;) {
         u8 *temp_r0_4;
         s32 temp_r0_3;
         var_r4 = M2C_FIELD(var_r4, u8 **, 0xC);
+        u8 * h3 = arg0;
         if (var_r4 == 0) {
 block_9:
             {
-                s32 *g_10 = &M2C_FIELD(arg0, s32 *, 0x10);
-                u8 * arg0_in = arg0;
+                s32 *g_10 = &M2C_FIELD(h3, s32 *, 0x10);
+                u8 * arg0_in = h3;
                 s32 * g_10_in = g_10;
                 temp_r0_3 = (*g_10_in);
                 if (!(temp_r0_3 == 0)) {
@@ -146,18 +151,20 @@ block_9:
                         Vec3 *at_2 = &M2C_FIELD(temp_r0_4, Vec3 *, 0x28);
                         *at_2 = sp0;
                     }
-                    M2C_FIELD(temp_r0_4, u8 *, 0xB7) = (u8) (M2C_FIELD(temp_r0_4, u8 *, 0xB7) & 0xCF);
+                    s32 h2 = (u8) (M2C_FIELD(temp_r0_4, u8 *, 0xB7) & 0xCF);
+                    M2C_FIELD(temp_r0_4, u8 *, 0xB7) = h2;
                     sub_DllPorocCase_00000674(M2C_FIELD((arg0_in + 0x18), s32 *, 4), 0, M2C_FIELD(arg0_in, s32 *, 0x18), &sp0);
                 }
                 return;
             }
         } else {
-            if (var_r4 == temp_r6) {
+            if (temp_r6 == var_r4) {
                 goto block_9;
             }
         }
         sp0.x += M2C_FIELD(var_r4, f32 *, 0x28);
         sp0.y += M2C_FIELD(var_r4, f32 *, 0x2C);
-        sp0.z += M2C_FIELD(var_r4, f32 *, 0x30);
+        u8 * h5 = var_r4;
+        sp0.z += M2C_FIELD(h5, f32 *, 0x30);
     }
 }

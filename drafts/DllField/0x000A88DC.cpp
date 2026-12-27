@@ -226,7 +226,7 @@ sw0_1:
 sw0_2:
         sub_DllField_A88DC_flags(arg0, 1);
 sw0_3:
-        temp_r5 = M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x10), s32 *, 0xD0);
+        temp_r5 = M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x10), s32 *, 0x10);
         u8 *e_p1 = arg0 + (M2C_FIELD(arg0, u16 *, 0xEC) * 4);
         sub_DllField_000002B8(M2C_FIELD(arg0, s32 *, 0x48), M2C_FIELD(e_p1, s32 *, 0x6C), M2C_FIELD(arg0, s32 *, 0x58));
         sub_DllField_00001238(temp_r5, M2C_FIELD(arg0, s32 *, 0x5C), M2C_FIELD(arg0, s32 *, 0x58));

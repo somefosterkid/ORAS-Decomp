@@ -39,7 +39,7 @@ static __forceinline bool IsClear(const Unk_DllField_00039E00_Cells &cells)
 }
 
 extern "C" s32 sub_DllField_00039E00(Unk_DllField_00039E00_Obj *obj, u32 dir, u32 turn, u32 count, s32 check, u8 *outDir, s8 *outAttr) {
-    s32 sideAttr;
+    s16 sideAttr;
     FieldMoveMapData *data;
     u32 i;
     s32 attr;
@@ -58,10 +58,10 @@ extern "C" s32 sub_DllField_00039E00(Unk_DllField_00039E00_Obj *obj, u32 dir, u3
             return 0;
         }
         attr = sub_DllField_00000DF8(obj, dir, 0);
-        if (attr == 0 || attr == 4) {
+        if (attr == 0 || (u16)attr == 4) {
             ok = true;
             obj_in = obj;
-            if (check_in != 0) {
+            if ((u16)check_in != 0) {
                 Unk_DllField_00039E00_Cells cells;
                 sub_DllField_00001F08(obj_in, dir, &cells);
                 ok = !IsClear(cells);
@@ -69,9 +69,12 @@ extern "C" s32 sub_DllField_00039E00(Unk_DllField_00039E00_Obj *obj, u32 dir, u3
             if (ok) {
                 if (dir >= 4) {
                     side = TurnDir(dir, turn);
-                    { s32 rc = sub_DllField_00000DF8(obj_in, side, 0); sideAttr = rc; }
+                    {
+                        s32 rc = sub_DllField_00000DF8(obj_in, side, 0);
+                        sideAttr = rc;
+                    }
                     Unk_DllField_00039E00_Cells sideCells;
-                    sub_DllField_00001F08(obj_in, side, &sideCells);
+                    sub_DllField_00001F08(obj_in, (s8)side, &sideCells);
                     if (IsClear(sideCells)) {
                         attr |= sideAttr & ~4;
                         ok = attr == 0 || attr == 4;

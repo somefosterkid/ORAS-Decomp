@@ -34,7 +34,8 @@ extern "C" void sub_main_003CA710(const Unk_Node_003C9018 *from, const Unk_Node_
     f32 y = to->m_pos.y - start.y;
     f32 z = to->m_pos.z - start.z;
     front->x = x;
-    front->y = y;
+    RailVec3 * h0 = front;
+    h0->y = y;
     front->z = z;
     RailVec3 &place = *pos_l;
     place = *front;

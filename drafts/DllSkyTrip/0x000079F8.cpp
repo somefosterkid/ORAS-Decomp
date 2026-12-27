@@ -91,6 +91,7 @@ static __forceinline void Approach3(f32 &x, f32 &y, f32 &z, const Vec3 &target, 
 }
 
 extern "C" void sub_DllSkyTrip_000079F8(Unk_DllSkyTrip_this_00002C14 *self, const Vec3 *at, const Vec3 *eye, s32 flags, f32 angleRate, f32 targetRate, f32 atRate, f32 eyeRate) {
+    Unk_CameraOwner_0039487C *cam;
     f32 sz;
     Mtx33f m;
     Vec3 pos;
@@ -102,16 +103,16 @@ extern "C" void sub_DllSkyTrip_000079F8(Unk_DllSkyTrip_this_00002C14 *self, cons
     pos.z = GetTarget(self)->m_C.z;
     const Unk_DllSkyTrip_ViewTarget *t2 = GetTarget(self);
     {
+        f32 az = t2->m_38;
         f32 ax = t2->m_24;
         f32 ay = t2->m_28;
-        f32 az = t2->m_38;
         if (!(flags & 2)) {
             f32 dx = ax - self->m_8;
             f32 dy = ay - self->m_C;
             f32 dz = az - self->m_10;
             f32 sx = dx * angleRate;
             f32 sy = dy * angleRate;
-            sz = dz * angleRate;
+            sz = angleRate * dz;
             self->m_8 += sx;
             self->m_C += sy;
             self->m_10 += sz;
@@ -145,7 +146,7 @@ extern "C" void sub_DllSkyTrip_000079F8(Unk_DllSkyTrip_this_00002C14 *self, cons
     Vec3 eye_;
     Vec3Sum(&eye_, self->m_64, self->m_58);
     Vec3Sum(&at_, self->m_4C, self->m_40);
-    Unk_CameraOwner_0039487C *cam = self->m_14;
+    cam = self->m_14;
     cam->vf15(&at_, &eye_);
     s8 flag = 0;
     GetUp(up, self, flags, flag);

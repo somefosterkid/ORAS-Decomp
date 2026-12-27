@@ -47,8 +47,6 @@ typedef s64 M2C_UNK64;
 #define M2C_PREFETCH(addr) (0)
 #define M2C_PREFETCH_STORE(addr) (0)
 
-static inline u32 M2C_ror(u32 x, u32 s) { return (x >> (s & 31)) | (x << ((32 - s) & 31)); }
-static inline u32 M2C_rev16(u32 x) { return ((x >> 8) & 0x00FF00FFU) | ((x << 8) & 0xFF00FF00U); }
 #define GLUE_F64(a, b) (0.0)
 #define MULT_HI(a, b) ((s32) (((s64) (s32) (a) * (s32) (b)) >> 32))
 #define MULTU_HI(a, b) ((u32) (((u64) (u32) (a) * (u32) (b)) >> 32))
@@ -87,20 +85,19 @@ static inline u32 M2C_rev16(u32 x) { return ((x >> 8) & 0x00FF00FFU) | ((x << 8)
 extern s32 data_005B0D84;
 
 extern "C" void sub_main_00306374(u8 *arg0) {
-    s32 temp_r1;
+    u8 *arg0_s = arg0;
     s32 var_r5;
-
-    if (M2C_FIELD(arg0, s32 *, 0x64) == M2C_FIELD(arg0, s32 *, 0x68)) {
+    if (M2C_FIELD(arg0_s, s32 *, 0x64) == M2C_FIELD(arg0_s, s32 *, 0x68)) {
         goto block_3;
     }
-    if (M2C_FIELD(arg0, u8 *, 0x58) == 0) {
+    if (M2C_FIELD(arg0_s, u8 *, 0x58) == 0) {
         goto block_3;
     }
     goto block_4;
 block_3:
     return;
 block_4:
-    if (M2C_FIELD(arg0, s32 *, 0x54) == 0) {
+    if (M2C_FIELD(arg0_s, s32 *, 0x54) == 0) {
         goto block_6;
     }
     var_r5 = 0;
@@ -110,15 +107,15 @@ block_6:
 block_7:
     goto loop_11;
 block_8:
-    temp_r1 = *(s32 *)(M2C_FIELD(arg0, s32 *, 0x14) + (var_r5 * 4));
-    if (data_005B0D84 == temp_r1) {
+    s32 *arr = M2C_FIELD(arg0_s, s32 **, 0x14);
+    if (((s32) data_005B0D84) == ((s32) arr[var_r5])) {
         goto block_10;
     }
-    M2C_FIELD(M2C_FIELD(arg0, u8 **, 0), s32 (**)(u8 *, s32, s32), 0x18)(arg0, M2C_FIELD(arg0, s32 *, 0x64) + (temp_r1 << 6), var_r5);
+    M2C_FIELD(M2C_FIELD(arg0_s, u8 **, 0), s32 (**)(u8 *, s32, s32), 0x18)(arg0_s, M2C_FIELD(arg0_s, s32 *, 0x64) + (((s32) arr[var_r5]) << 6), var_r5);
 block_10:
     var_r5 += 1;
 loop_11:
-    if ((s32) M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, u8 **, 8), u8 **, 8), s32 *, 0x10) > var_r5) {
+    if ((s32) M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0_s, u8 **, 8), u8 **, 8), s32 *, 0x10) > var_r5) {
         goto block_8;
     }
 block_12:

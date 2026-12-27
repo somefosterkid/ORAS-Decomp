@@ -116,7 +116,8 @@ extern "C" void sub_DllUSSecretBase_0000CBF4(Unk_DllUSSecretBase_this_0000B9BC *
         FieldAnimState setup;
         sub_DllUSSecretBase_000002E8(&setup, ctx, &p);
         MoveModel *model = sub_DllUSSecretBase_00000780(mgr, id, 0);
-        if (model != 0 && sub_DllUSSecretBase_000007F0(model, &setup, 0, 259.2f)) {
+        f32 h0 = 259.2f;
+        if (model != 0 && sub_DllUSSecretBase_000007F0(model, &setup, 0, h0)) {
             Notify(self->m_2C, index, 0);
         } else {
             Notify(self->m_2C, index, 1);

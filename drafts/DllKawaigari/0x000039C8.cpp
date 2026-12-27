@@ -35,20 +35,23 @@ extern "C" void sub_DllKawaigari_000039C8(u32 a0, void **targets, Unk_KgCellMap 
                 s32 x0 = range->m_x0;
                 s32 x1 = range->m_x1;
                 s32 y1 = range->m_y1;
-                Unk_KgCellDot *dot = &list->m_dots[count];
-                for (; y < y1; y++) {
+                for (Unk_KgCellDot *dot = &list->m_dots[count]; y < y1; y++) {
                     const u8 *row = map->m_cells[y];
-                    for (s32 x = x0; x < x1; x++) {
-                        if (sub_DllKawaigari_000035EC(target, row + x) != 0) {
-                            s32 px = size * x;
-                            if (j == 1) {
-                                px += 0xC0;
+                    s32 x = x0;
+                    if (x < x1) {
+                        do {
+                            if (sub_DllKawaigari_000035EC(target, row + x) != 0) {
+                                s32 px = size * x;
+                                if (j == 1) {
+                                    px += 0xC0;
+                                }
+                                dot->m_x = px;
+                                dot->m_y = size * y;
+                                dot++;
+                                count++;
                             }
-                            dot->m_x = px;
-                            dot->m_y = size * y;
-                            dot++;
-                            count++;
-                        }
+                            x++;
+                        } while (x < x1);
                     }
                 }
             }

@@ -82,7 +82,7 @@ template <class T, class U> static inline T M2C_bitcast(U x) { return sizeof(T) 
 #define M2C_TAS_B(a) (0)
 
 
-extern "C" s32 sub_00126174(s32 a, s32 b, s32 c);
+extern "C" s32 sub_00126174(u8 a, s16 b, s32 c);
 
 extern s32 data_006307D0;
 
@@ -110,23 +110,29 @@ extern "C" void sub_main_00406CFC(u8 *arg0, f32 arg_s0) {
     } else {
         var_r0 = &data_006307D0;
     }
-    vl1 = M2C_FIELD(var_r0, f32 *, 0);
-    vl1_c = vl1;
+    vl1_c = (M2C_FIELD(var_r0, f32 *, 0));
     vl2 = M2C_FIELD(var_r0, f32 *, 4);
     vl0 = M2C_FIELD(var_r0, f32 *, 8);
     sz = vl0;
-    { u8 * c29_0 = M2C_FIELD(arg0, u8 **, 0); k = M2C_FIELD(c29_0, f32 *, 0xC); }
+    {
+        u8 * c29_0 = M2C_FIELD(arg0, u8 **, 0);
+        k = M2C_FIELD(c29_0, f32 *, 0xC);
+    }
     mz = sz * k;
-    M2C_FIELD(arg0, f32 *, 0x18) = mz;
+    f32 h5 = mz;
+    M2C_FIELD(arg0, f32 *, 0x18) = h5;
     my = vl2 * k;
     mx = vl1_c * k;
+    f32 h4 = h5;
+    dz = sz - h4;
     vel[0] = mx;
     vel[1] = my;
-    dy = vl2 - M2C_FIELD(arg0, f32 *, 0x14);
+    f32 h1 = M2C_FIELD(arg0, f32 *, 0x14);
+    f32 h0 = vl1_c - mx;
+    dy = vl2 - h1;
     f32 arg_s0_in = arg_s0;
-    dz = sz - mz;
     dy_c = dy;
-    dx = vl1_c - mx;
+    dx = h0;
     {
         f32 *rt_0 = &M2C_FIELD(arg0, f32 *, 0x1c);
         rt_0[0] = dx;
@@ -138,12 +144,15 @@ extern "C" void sub_main_00406CFC(u8 *arg0, f32 arg_s0) {
             f32 dt = arg_s0_in;
             u8 *temp_r6 = arg0 + 4;
             if (var_r4 < 0 || var_r4 >= (s32) M2C_FIELD(temp_r6, s32 *, 4)) {
-                sub_00126174(0, 0, 0);
+                s32 h3 = 0;
+                s32 h2 = 0;
+                sub_00126174(h3, (u8)h2, h2);
             }
-            u8 *temp_r0 = M2C_FIELD(temp_r6, u8 **, 8) + (var_r4 * 0xC);
+            u32 h6 = var_r4 * 0xC;
+            u8 *temp_r0 = M2C_FIELD(temp_r6, u8 **, 8) + (h6);
             f32 pos = M2C_FIELD(temp_r0, f32 *, 4);
             if (M2C_FIELD(temp_r0, u8 *, 8) == 1) {
-                f32 v = pos + (M2C_FIELD(temp_r0, f32 *, 0) * dt);
+                f32 v = pos + (dt * M2C_FIELD(temp_r0, f32 *, 0));
                 M2C_FIELD(temp_r0, f32 *, 4) = v;
                 if (M2C_BITWISE(s32, v) >= 0x3F800000) {
                     while (M2C_BITWISE(s32, v) > 0x40000000) {

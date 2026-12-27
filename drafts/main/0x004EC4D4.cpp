@@ -135,9 +135,15 @@ block_15:
 }
 
 extern "C" u32 sub_main_004EC4D4(u8 *arg0, s32 arg1, s32 arg2) {
-    s32 arg1_l = arg1;
-    s32 arg2_l = arg2;
+    s32 h2 = arg2;
+    s32 h1 = arg1;
+    s32 h3 = h1;
+    s32 h0 = h3;
+    s32 arg1_l = h0;
+    s32 h4 = h2;
+    s32 arg2_l = h4;
     u8 * arg0_in = arg0;
-    const s32 &k = 1;
+    bool kHeld1 = true;
+    const s32 &k = kHeld1;
     return sub_main_004EC4D4_body(arg0_in, arg1_l, arg2_l, k);
 }

@@ -60,7 +60,8 @@ extern "C" undefined4 sub_main_002B42D4(u8 *param_1,int *param_2)
         if ((u32)(*(ushort *)(iVar8 + iVar7 * 2) - 0x30) < (u32)10) {
             iVar5 = 0;
             for (;;) {
-                if (iVar7 == iVar6 || !(uVar4 = (uint)*(ushort *)(iVar8 + iVar7 * 2), 0x30 <= uVar4) || uVar4 > 0x39) {
+                u8 h0 = iVar8;
+                if (iVar7 == iVar6 || !(uVar4 = (uint)*(ushort *)(h0 + iVar7 * 2), 0x30 <= uVar4) || uVar4 > 0x39) {
                     break;
                 }
                 iVar5 = Value1(iVar5, uVar4, 10, 0x30);
@@ -79,16 +80,18 @@ extern "C" undefined4 sub_main_002B42D4(u8 *param_1,int *param_2)
             if (!(iVar5 == -1)) {
                 if (*(short *)(iVar8 + iVar7 * 2) == 0x7d) {
                     if (iVar3 == iVar5) {
-                        *(undefined2 *)(*param_2 + 10) = uVar2;
+                        s32 h2 = *param_2 + 10;
+                        *(undefined2 *)(h2) = uVar2;
                         *(undefined1 *)(*param_2 + 8) = 0xe;
                         *(int *)(param_1_c + 0x10) = *(int *)(param_1_c + 0x10) + 1;
                         return 0;
                     }
                     if (iVar3 < iVar5) {
+                        int * h1 = (int *)(param_1_c + 0x10);
                         *(undefined2 *)(*param_2 + 10) = uVar2;
                         *(short *)(*param_2 + 0xc) = (short)iVar5;
                         *(undefined1 *)(*param_2 + 8) = 0x10;
-                        *(int *)(param_1_c + 0x10) = *(int *)(param_1_c + 0x10) + 1;
+                        *(int *)(param_1_c + 0x10) = *h1 + 1;
                         return 0;
                     }
                 }

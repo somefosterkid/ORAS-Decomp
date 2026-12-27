@@ -13,10 +13,13 @@ static __forceinline void Load(Unk_main_vtable_005E19E4 *self, void *sys, Unk_ma
             sub_main_00128E4C(sys, table[i], self->m_14[i]);
         }
 }
+//! 0x00498924 sub_main_00498924
 extern "C" void sub_main_00498924(Unk_main_vtable_005E19E4 *self, Unk_main_0049A658_Owner *owner) {
     if (data_0062F818 != 0 && self->m_10 == 0) {
         void *sys = sub_main_0049521C(data_0062F818, (s8)self->m_4);
-        Load(self, sys, owner, self->m_4 == 0 ? data_00581338 : data_00581360);
+        Unk_main_vtable_005E19E4* a_20 = self;
+        Unk_main_0049A658_Owner* a_17 = owner;
+        Load(a_20, sys, a_17, self->m_4 == 0 ? data_00581338 : data_00581360);
         self->m_10 = 1;
     }
 }

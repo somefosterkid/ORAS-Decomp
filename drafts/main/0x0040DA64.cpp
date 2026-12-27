@@ -138,14 +138,14 @@ extern u8 data_0062F264;
 static __forceinline void Call1(s32 * a0, const s32 &a1, s32 * a2, s32 * a3) { sub_main_00412E54(a0, a1, a2, a3); }
 extern "C" void sub_main_0040DA64(s32 *arg0, u8 *arg1, s32 af_p2, s32 af_p3) {
     u8 *arg1_c = arg1;
+    s32 *spEC;
     s32 *arg0_c = arg0;
     s32 *arg0_c_s = arg0_c;
     s32 *sp0;
     s32 sp4;
     u8 sp8;
-    s32 *spEC;
     s32 spF0;
-    u8 sp148;
+    u32 sp148;
     s32 *sp14C;
     s32 *temp_r7_2;
     s32 temp_r0_2;
@@ -153,10 +153,10 @@ extern "C" void sub_main_0040DA64(s32 *arg0, u8 *arg1, s32 af_p2, s32 af_p3) {
     s32 temp_r0_5;
     s32 temp_r0_6;
     s32 temp_r0_7;
-    s32 temp_r1;
     s32 temp_r1_2;
     s32 temp_r1_3;
     s32 temp_r1_4;
+    s32 temp_r1;
     s32 temp_r1_5;
     s32 temp_r2;
     s32 temp_r3;
@@ -216,8 +216,8 @@ block_6:
             sp0 = 0;
             Call1(&spF0, 0x2C, arg0_c, spEC);
             temp_ret_2 = sub_main_00411FE0(arg0_c, &spF0, (u8 *) &sp4);
-            temp_r0_3 = (u32) temp_ret_2;
             temp_r1_2 = (u32) (temp_ret_2 >> 32);
+            temp_r0_3 = (u32) temp_ret_2;
             if (sp4 != 0) {
                 if ((temp_r0_3 | temp_r1_2) != 0) {
                     goto block_10;
@@ -237,7 +237,8 @@ block_10:
                 goto block_15;
             }
         } else {
-            sub_main_0040EC4C(arg0_c, temp_r7_c);
+            s32 h5 = temp_r7_c;
+            sub_main_0040EC4C(arg0_c, h5);
             goto block_21;
 block_15:
             if (sub_main_004E6AF0(sp0) == 0) {
@@ -259,7 +260,8 @@ block_20:
 block_21:
         temp_r7_2 = sub_main_004E600C(temp_r7_c);
         if (sub_main_004E6AF0(temp_r7_2) != 0) {
-            temp_r0_6 = sub_main_00415B3C(temp_r7_2) - 0x64;
+            u32 h4 = sub_main_00415B3C(temp_r7_2) - 0x64;
+            temp_r0_6 = h4;
             temp_r1_3 = temp_r0_6 + ((u32) (temp_r0_6 >> 0x1F) >> 0x1D);
             u8 *bit_p = &sp8 + (temp_r1_3 >> 3);
             *bit_p = (u8) (*bit_p | (1 << (temp_r0_6 - (temp_r1_3 & ~7))));
@@ -275,7 +277,8 @@ loop_24:
 loop_26:
         temp_r1_4 = var_r4_2 + ((u32) (var_r4_2 >> 0x1F) >> 0x1D);
         s32 temp_r1_4_in = temp_r1_4;
-        if (*(&sp8 + (temp_r1_4_in >> 3)) & (1 << (var_r4_2 - (temp_r1_4_in & ~7)))) {
+        s32 h2 = *(&sp8 + (temp_r1_4_in >> 3)) & (1 << (var_r4_2 - (temp_r1_4_in & ~7)));
+        if (h2) {
             var_r4_2 += 1;
         } else {
             goto block_32;
@@ -291,10 +294,13 @@ block_29:
     return;
 block_32:
     var_r0 = 1;
-    if (!((s32) (var_r4_2 + 1) >= 0x383)) {
+    s32 h1 = (s32) (var_r4_2 + 1);
+    if (!(h1 >= 0x383)) {
 loop_33:
         temp_r1_5 = var_r4_2 + var_r0;
-        temp_r2 = temp_r1_5 + ((u32) (temp_r1_5 >> 0x1F) >> 0x1D);
+        u32 h0 = (u32) (temp_r1_5 >> 0x1F);
+        u32 h3 = temp_r1_5 + (h0 >> 0x1D);
+        temp_r2 = h3;
         if (*(&sp8 + (temp_r2 >> 3)) & (1 << (temp_r1_5 - (temp_r2 & ~7)))) {
             goto block_35;
         }

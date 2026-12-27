@@ -82,13 +82,15 @@ extern "C" void sub_DllPuzzle_00003590(u8 *param_1)
         }
         *(int *)(param_1_c + 0xc) = iVar1;
     } else {
-        *(undefined4 *)(param_1_c + 0xc) = 0x1e;
+        s32 h7 = 0x1e;
+        *(undefined4 *)(param_1_c + 0xc) = h7;
     }
     u64 rv = sub_DllPuzzle_000004A0(cnt);
     u32 xo_r1 = (u32)(rv >> 32);
     f32 vl2 = *(float *)(param_1_c + 0x2c);
     f32 vl3 = *(float *)(param_1_c + 0x30);
-    f32 vl0 = *(float *)(param_1_c + 0x24);
+    float * h2 = (float *)(param_1_c + 0x24);
+    f32 vl0 = *h2;
     f32 vl1 = *(float *)(param_1_c + 0x28);
     fVar4 = vl3;
     fVar3 = vl2;
@@ -96,16 +98,20 @@ extern "C" void sub_DllPuzzle_00003590(u8 *param_1)
     fVar6 = vl0;
     if (xo_r1 == 0) {
         if (*(char *)(param_1_c + 0x10) == '\0') {
-            *(undefined1 *)(param_1_c + 0x10) = 1;
+            u8 * h5 = param_1_c + 0x10;
+            *(undefined1 *)(h5) = 1;
+            u8 * h1 = param_1_c + 0x14;
             f32 *dp = data_400001C8 + 4;
             fVar6 = dp[0] - fVar6;
             fVar5 = dp[1] - fVar5;
+            u8 * h0 = param_1_c + 0x20;
+            f32 h6 = dp[3] - fVar4;
             fVar3 = dp[2] - fVar3;
-            fVar4 = dp[3] - fVar4;
-            *(float *)(param_1_c + 0x14) = fVar6;
+            *(float *)(h1) = fVar6;
+            fVar4 = h6;
             *(float *)(param_1_c + 0x18) = fVar5;
             *(float *)(param_1_c + 0x1c) = fVar3;
-            *(float *)(param_1_c + 0x20) = fVar4;
+            *(float *)(h0) = fVar4;
         } else {
             *(undefined1 *)(param_1_c + 0x10) = 0;
             fVar3 = data_400001C8[2] - fVar3;
@@ -116,17 +122,19 @@ extern "C" void sub_DllPuzzle_00003590(u8 *param_1)
             *(float *)(param_1_c + 0x14) = fVar6;
             *(float *)(param_1_c + 0x18) = fVar5;
             *(float *)(param_1_c + 0x1c) = fVar3;
-            *(float *)(param_1_c + 0x20) = fVar4;
+            u8 * h3 = param_1_c;
+            *(float *)(h3 + 0x20) = fVar4;
         }
         uVar2 = *(undefined4 *)(param_1_c + 0xc);
+        int h4 = (int)(uVar2);
         fVar4 = (float)(int)(uVar2);
         fVar7 = (float)(int)(uVar2);
-        fVar8 = (float)(int)(uVar2);
+        fVar8 = (float)h4;
         *(float *)(param_1_c + 0x14) = fVar6 / fVar4;
         *(float *)(param_1_c + 0x18) = fVar5 / fVar7;
         *(float *)(param_1_c + 0x1c) = fVar3 / fVar8;
-        sub_DllPuzzle_000004A8(M2C_FIELD(param_1, s32 *, 0x44), 0, 0, param_1 + 0x24);
-        return;
+        { int k0 = 0; int k1 = 0; sub_DllPuzzle_000004A8(M2C_FIELD(param_1, s32 *, 0x44), k0, k1, param_1 + 0x24);
+         }return;
     }
     f32 vl4 = *(float *)(param_1_c + 0x14);
     f32 vl5 = *(float *)(param_1_c + 0x18);

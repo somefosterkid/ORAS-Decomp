@@ -100,16 +100,17 @@ extern "C" u8 sub_DllTrainingAppManager_00000884(Unk_DllTrainingAppManager_vtabl
     s32 var_r5;
     u32 temp_r0;
     u32 temp_r0_3;
+    u8 temp_r0_4;
     u8 *temp_r2;
     u8 *temp_r3;
     u8 temp_r0_2;
-    u8 temp_r0_4;
     u8 temp_r0_5;
     u8 var_r7;
     u8 *temp_r6;
     var_r7 = 0;
     temp_r6 = sub_DllTrainingAppManager_00000260();
     temp_r0 = self_c->m_3c;
+    s32 h6 = 0xC;
     switch (temp_r0) {
     case 0:
         temp_r0_2 = self_c->m_40;
@@ -127,14 +128,18 @@ block_8:
             self_c->m_60 = (u8 *) self_c->m_5dc;
             temp_r0_3 = M2C_FIELD(self_c->m_20, u32 *, 0);
             self_c->m_64 = temp_r0_3;
-            sub_DllTrainingAppManager_00000268(temp_r0_3, &self_c->unk_BC[0xC]);
+            sub_DllTrainingAppManager_00000268(temp_r0_3, &self_c->unk_BC[h6]);
+            u8 * h1 = &self_c->unk_BC[0x318];
+            s32 h2 = *M2C_FIELD(temp_r6, s32 **, 0x1C) + 0x2D4;
             temp_r2 = &self_c->unk_BC[0x214];
-            temp_r3 = &self_c->unk_BC[0x318];
-            self_c->m_7c = *M2C_FIELD(temp_r6, s32 **, 0x1C) + 0x2D4;
+            u8 * h4 = self_c->unk_BC;
+            temp_r3 = h1;
+            u8 * h0 = &h4[0x214];
+            self_c->m_7c = h2;
             u8 * held1 = M2C_FIELD(self_c, u8 **, 0x70);
             u8 * held2 = M2C_FIELD(self_c, u8 **, 0x74);
-            Put0(M2C_FIELD(self_c, u8 **, 0x68), M2C_FIELD(self_c, u8 **, 0x6C), held1, held2, M2C_FIELD(self_c, u8 **, 0x78), (u8 *) (&self_c->unk_BC[0xC]), (u8 *) (&self_c->unk_BC[0x110]), (u8 *) (temp_r2), (u8 *) (temp_r3), (u8 *) (&self_c->unk_BC[0x41C]));
-            sub_DllTrainingAppManager_00000270(M2C_FIELD(temp_r6, s32 *, 0x14), &self_c->m_44, &self_c->unk_BC[0x214], &self_c->unk_BC[0x318]);
+            Put0(M2C_FIELD(self_c, u8 **, 0x68), M2C_FIELD(self_c, u8 **, 0x6C), held1, held2, M2C_FIELD(self_c, u8 **, 0x8), (u8 *) (&self_c->unk_BC[0xC]), (u8 *) (&self_c->unk_BC[0x110]), (u8 *) (temp_r2), (u8 *) (temp_r3), (u8 *) (&self_c->unk_BC[0x41C]));
+            sub_DllTrainingAppManager_00000270(M2C_FIELD(temp_r6, s32 *, 0x14), &self_c->m_44, h0, h1);
             break;
         case 1:
             var_r5 = 0;
@@ -148,7 +153,8 @@ block_8:
                 sub_DllTrainingAppManager_00000278(M2C_FIELD((((Unk_DllTrainingAppManager_vtable_000010EC *) &M2C_FIELD(self_c, u8 *, (var_r5 * 4)))), s32 *, 0xA8), ((Unk_DllTrainingAppManager_vtable_000010EC *) &M2C_FIELD(self_c, u8 *, (var_r5 * 0x104) + 0xC8)));
                 var_r5 += 1;
             } while (var_r5 < 5);
-            sub_DllTrainingAppManager_00000280(M2C_FIELD(temp_r6_in, s32 *, 0x14), &self_c->m_88);
+            u8 * h5 = temp_r6_in;
+            sub_DllTrainingAppManager_00000280(M2C_FIELD(h5, s32 *, 0x14), &self_c->m_88);
             break;
         }
         self_c->m_3c = 1;
@@ -163,7 +169,8 @@ block_8:
                 break;
             }
         }
-        temp_r0_5 = self_c->m_45;
+        s8 h3 = self_c->m_45;
+        temp_r0_5 = h3;
         if (!(temp_r0_5 != 0)) {
             var_r7 = 1;
             goto block_30;

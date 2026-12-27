@@ -97,24 +97,33 @@ extern "C" void sub_DllBag_00006FC0(u8 *arg0, u16 arg1) {
     u8 *temp_r4;
     u8 *temp_sb;
     temp_r1 = M2C_FIELD(arg0, u8 ***, 0x58);
-    temp_r5 = (s32) ((u8 **)((u8 *)(temp_r1) + 0x60));
+    u8 ** h0 = temp_r1;
+    temp_r5 = (s32) ((u8 **)((u8 *)(h0) + 0x60));
     s32 temp_r5_l = temp_r5;
-    temp_sb = *temp_r1;
+    temp_sb = *h0;
     temp_r0 = sub_DllBag_000004E8(M2C_FIELD(M2C_FIELD(arg0, u8 **, 8), s32 *, 0x34));
     for (var_r1 = 0; var_r1 < 5U; var_r1++) {
-        if (*(u16 *)(temp_r0 + (var_r1 * 2)) == arg1) {
+        u16 * h7 = (u16 *)(temp_r0 + (var_r1 * 2));
+        s32 h4 = (u8)*h7;
+        if (h4 == arg1) {
             break;
         }
     }
-    temp_r4 = (u8 *) (temp_r5_l + (arg1 * 8));
+    u8 h1 = temp_r5_l + (arg1 * 8);
+    temp_r4 = (u8 *) (h1);
+    u8 * h10 = (u8 *)(&data_DllBag_0001537C);
     {
-        Vec3 *sp0_at = &sp0;
-        sub_DllBag_00000590(sp0_at, M2C_FIELD(temp_sb, s32 *, 8), 1, *((s32 *)((u8 *)(&data_DllBag_0001537C) + (arg1 * 8))));
+        s32 h9 = 8;
+        sub_DllBag_00000590(&sp0, M2C_FIELD(temp_sb, s32 *, h9), 1, *((s32 *)(h10 + (arg1 * h9))));
     }
+    f32 h8 = (-143.0f + ((f32) var_r1 * 32.0f)) - sp0.x;
+    f32 h5 = 0.125f;
     u8 * temp_r4_in = temp_r4;
-    M2C_FIELD(temp_r4_in, f32 *, 4) = (f32) ((-143.0f + ((f32) var_r1 * 32.0f)) - sp0.x);
+    u8 * h2 = temp_r4_in;
+    M2C_FIELD(h2, f32 *, 4) = (f32) (h8);
     temp_s0 = 100.0f - sp0.y;
-    M2C_FIELD(temp_r4_in, f32 *, 8) = temp_s0;
-    M2C_FIELD(temp_r4_in, f32 *, 4) = (f32) (M2C_FIELD(temp_r4_in, f32 *, 4) * 0.125f);
-    M2C_FIELD(temp_r4_in, f32 *, 8) = (f32) (temp_s0 * 0.125f);
+    f32 h3 = temp_s0;
+    M2C_FIELD(temp_r4_in, f32 *, 8) = h3;
+    M2C_FIELD(temp_r4_in, f32 *, 4) = (f32) (M2C_FIELD(temp_r4_in, f32 *, 4) * h5);
+    M2C_FIELD(temp_r4_in, f32 *, 8) = (f32) (h3 * h5);
 }

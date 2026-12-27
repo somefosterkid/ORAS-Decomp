@@ -22,10 +22,8 @@ extern "C" const Mtx34 * sub_main_00195BF8(Mtx34 *out, const Mtx34 *a, const Mtx
 extern "C" void sub_main_0015EB50(Mtx44 *dst, const Unk_data_006AD57C *src);
 
 static __forceinline void FinishTexture(Mtx44 *mtx) {
-    const f32 zero = 0.0f;
-    const f32 one = 1.0f;
-    mtx->m[0][2] = mtx->m[1][2] = mtx->m[2][0] = mtx->m[2][1] = mtx->m[2][3] = mtx->m[3][0] = mtx->m[3][1] = mtx->m[3][2] = zero;
-    mtx->m[2][2] = mtx->m[3][3] = one;
+    mtx->m[0][2] = mtx->m[1][2] = mtx->m[2][0] = mtx->m[2][1] = mtx->m[2][3] = mtx->m[3][0] = mtx->m[3][1] = mtx->m[3][2] = 0.0f;
+    mtx->m[2][2] = mtx->m[3][3] = 1.0f;
 }
 
 static __forceinline void SetTexture0(Mtx44 *mtx, f32 scaleS, f32 scaleT, f32 rotation, f32 s, f32 t) {
@@ -202,26 +200,28 @@ extern "C" s32 sub_main_0031E108(ModelMaterialParams *params, const ModelMateria
         ModelTextureCoord &coord = params->m_coords[unit];
         if (!(coord.m_flags & 1) && !(IsProjected(coord) && (GetCamera(scene, coord.m_camera + 1).m_Flags & 1)) && !(state->m_flags & data_005A3E38[unit])) {
             continue;
+        } else {
+            coord.m_flags &= ~1;
         }
-        coord.m_flags &= ~1;
         Mtx44 mtx;
         CalcTexture(&mtx, coord);
         ApplyMapping(params, unit, coord, &mtx, scene);
         u32 parts = (data_005B0F74[state->m_unk02[1]] >> (unit * 4)) & 7;
-        if (parts != 0) {
-            {
-                s32 i = 0;
-                do {
-                    if (parts & (1 << i)) {
-                        for (s32 j = 0; j < data_005B0F80[i]; j++) {
-                            CopyRow(&params->m_rows[data_005B0F83[i] + j], mtx.m[j]);
-                        }
-                    }
-                    i++;
-                } while (i < 3);
-            }
-            changed = 1;
+        if (parts == 0) {
+            continue;
         }
+        {
+            s32 i = 0;
+            do {
+                if (parts & (1 << i)) {
+                    for (s32 j = 0; j < data_005B0F80[i]; j++) {
+                        CopyRow(&params->m_rows[data_005B0F83[i] + j], mtx.m[j]);
+                    }
+                }
+                i++;
+            } while (i < 3);
+        }
+        changed = 1;
     }
     return changed;
 }

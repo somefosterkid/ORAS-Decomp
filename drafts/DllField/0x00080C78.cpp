@@ -61,11 +61,12 @@ static __forceinline void Step1(Unk_DllField_this_00080C78 * &self, void *res) {
         self->m_298 = sqrtf(x * x + z * z);
     }
 }
-extern "C" __softfp void sub_DllField_00080C78(Unk_DllField_this_00080C78 *self, u32 a1, u32 a2, u32 a3, u32 a4, f32 a5, f32 a6, Unk_DllField_OwnerArg_00080C78 owner, u32 a9, u32 a10, f32 a11, s32 a12, f32 a13, u32 a14, s32 a15, s32 a16, f32 a17) {
-  u32 a1_l = a1;
+extern "C" __softfp void sub_DllField_00080C78(Unk_DllField_this_00080C78 *self, u32 a1, u32 a2, u32 a3, u32 a4, f32 a5, f32 a6, Unk_DllField_OwnerArg_00080C78 owner, u32 a9, u32 a10, f32 a11, s32 a12, f32 a13, u32 a14, s32 a15, u8 a16, f32 a17) {
     self->m_1A8 = a11;
     self->m_1B8 = a6;
+    u32 h0 = a1;
     {
+        f32 h1;
         {
             f32 *g_1bc = &self->m_1BC;
             (*g_1bc) = a5;
@@ -75,7 +76,7 @@ extern "C" __softfp void sub_DllField_00080C78(Unk_DllField_this_00080C78 *self,
         self->m_1C8 = 0;
         self->m_1C1 = 0;
         self->m_1D4 = a4;
-        self->m_1D0 = a1_l;
+        self->m_1D0 = h0;
         self->m_1CC = 0;
         self->m_1D8 = self->m_1D4 != 0;
         self->m_214 = 1;
@@ -99,10 +100,14 @@ extern "C" __softfp void sub_DllField_00080C78(Unk_DllField_this_00080C78 *self,
             if (mode) {
                 mode = 5;
             }
-            sub_DllField_00043B68(&self->m_1F4, owner, self->m_1BC, a1_l, 0, a2, a3, mode, 8, a17);
+            sub_DllField_00043B68(&self->m_1F4, owner, self->m_1BC, h0, 1, a2, a3, mode, 8, a17);
         }
         sub_DllField_00043DE0(&self->m_1F4, a10);
-        if (self->m_1D8) {
+        if (!(self->m_1D8)) {
+            self->m_270 = 0;
+            self->m_271 = 0;
+            self->m_274 = 0;
+        } else {
             sub_DllField_00001EA0(self, self->m_1D4, owner.m_0->m_4, self->m_1F4.m_8, 0);
             self->vf6(a9);
             self->m_128 = 0.0f;
@@ -110,10 +115,10 @@ extern "C" __softfp void sub_DllField_00080C78(Unk_DllField_this_00080C78 *self,
             self->m_1D9 = 1;
             Unk_DllField_this_00080C78 * arg1_0 = self;
             self->m_22C = sub_DllField_00084848(arg1_0, (&data_DllField_00142250)[7]);
+            self->m_270 = 0;
+            self->m_271 = 0;
+            self->m_274 = 0;
         }
-        self->m_270 = 0;
-        self->m_271 = 0;
-        self->m_274 = 0;
         self->m_278 = 0;
         self->m_27C = 0;
         self->m_27D = 0;
@@ -127,7 +132,8 @@ extern "C" __softfp void sub_DllField_00080C78(Unk_DllField_this_00080C78 *self,
         self->m_1F0 = 0.0f;
         void *res = GetRes(&self->m_1F4);
         Step1(self, res);
-        self->m_2A0 = Vec3Init(-1.0f, -1.0f, -1.0f);
+        h1 = -1.0f;
+        self->m_2A0 = Vec3Init(h1, -1.0f, -1.0f);
         self->m_2AC = Vec3Init(-1.0f, -1.0f, -1.0f);
         self->m_2B8 = Vec3Init(-1.0f, -1.0f, -1.0f);
         self->m_2C4 = 0;

@@ -19,7 +19,7 @@ s32 sub_main_004C9988(Unk_UserDataRef_00488A38 *view, s32 index);
 bool sub_main_004CDAD8(Unk_main_00488A38 *self, s32 member, s32 kind);
 u32 sub_main_004CDF70(Unk_main_00488A38 *self, s32 member, s32 kind);
 u16 sub_main_004CDB3C(Unk_main_00488A38 *self, s32 member, s32 kind);
-u16 sub_main_004CDC84(Unk_main_00488A38 *self, s32 member, s32 kind);
+s16 sub_main_004CDC84(Unk_main_00488A38 *self, s32 member, s32 kind);
 u8 sub_main_004CDDBC(Unk_main_00488A38 *self, s32 member, s32 kind);
 u8 sub_main_004CDD5C(Unk_main_00488A38 *self, s32 member, s32 kind);
 u32 sub_main_004C8914(s32 area, s32 mode);
@@ -113,7 +113,7 @@ extern "C" void sub_main_00488A38(Unk_main_00488A38 *self, const Unk_ThumbArg_00
             desc.m_1c = address;
             sub_main_0014C804(&self->m_images[i], env, gfx, &desc);
             if (address != 0) {
-                s32 align = sub_main_0037164C(0x103);
+                s16 align = sub_main_0037164C(0x103);
                 address += sub_0030093C(align + desc.m_4 * desc.m_8 * 2 - 1, align) * align;
             }
         }
@@ -188,7 +188,6 @@ extern "C" void sub_main_00488A38(Unk_main_00488A38 *self, const Unk_ThumbArg_00
             } else {
                 object = sub_0039BAA4(mem);
             }
-            
             Unk_main_vtable_005DDFFC * object_in_2 = object;
             self->m_models[i].m_object = object;
             Unk_Rec8_00396570 rec;

@@ -75,11 +75,12 @@ template <class T, class U> static inline T M2C_bitcast(U x) { return sizeof(T) 
 extern "C" u32 sub_main_004CD168(s32);
 
 extern "C" void sub_main_0048C264(u8 *arg0, f32 arg_s0) {
+    bool h0 = M2C_FIELD(arg0, s32 *, 0x98) != 0;
     f32 sp0[4];
     u8 *temp_r5;
     u8 *temp_r6;
     s8 var_sb = 0;
-    s32 var_r7 = (M2C_FIELD(arg0, s32 *, 0x98) != 0) ? 1 : 0;
+    s32 var_r7 = (h0) ? 1 : 0;
     s32 var_r8 = (M2C_FIELD(arg0, s32 *, 0x98) != 0) ? 0 : 1;
     do {
         u8 *temp_r0 = arg0 + (var_sb * 0x24);
@@ -88,6 +89,7 @@ extern "C" void sub_main_0048C264(u8 *arg0, f32 arg_s0) {
         u32 var_r4;
         for (var_r4 = 0; count > var_r4; var_r4++) {
             u8 *obj;
+            u32 h4 = var_r4;
             sp0[0] = 0.0f;
             sp0[1] = 0.0f;
             sp0[2] = 0.0f;
@@ -96,24 +98,30 @@ extern "C" void sub_main_0048C264(u8 *arg0, f32 arg_s0) {
             M2C_FIELD(M2C_FIELD(obj, u8 **, 0), s32 (**)(u8 *, u32, s32, f32 *), 0x54)(obj, var_r4, var_r7, &sp0[0]);
             sp0[3] = 1.0f - arg_s0;
             obj = M2C_FIELD(temp_r5, u8 **, 4);
-            M2C_FIELD(M2C_FIELD(obj, u8 **, 0), void (**)(u8 *, u32, s32, f32 *), 0x50)(obj, var_r4, var_r7, &sp0[0]);
+            M2C_FIELD(M2C_FIELD(obj, u8 **, 0), void (**)(u8 *, u32, s32, f32 *), 0x50)(obj, h4, var_r7, &sp0[0]);
             sp0[0] = 0.0f;
             sp0[1] = 0.0f;
             sp0[2] = 0.0f;
             sp0[3] = 1.0f;
             obj = M2C_FIELD(temp_r5, u8 **, 4);
+            u32 h3 = var_r4;
             M2C_FIELD(M2C_FIELD(obj, u8 **, 0), s32 (**)(u8 *, u32, s32, f32 *), 0x54)(obj, var_r4, var_r8, &sp0[0]);
             sp0[3] = arg_s0;
             obj = M2C_FIELD(temp_r5, u8 **, 4);
-            M2C_FIELD(M2C_FIELD(obj, u8 **, 0), s32 (**)(u8 *, u32, s32, f32 *), 0x50)(obj, var_r4, var_r8, &sp0[0]);
+            M2C_FIELD(M2C_FIELD(obj, u8 **, 0), s32 (**)(u8 *, u32, s32, f32 *), 0x50)(obj, h3, var_r8, &sp0[0]);
         }
         var_r4 = 1;
         u8 *obj7 = M2C_FIELD(temp_r5, u8 **, 4);
         M2C_FIELD(M2C_FIELD(obj7, u8 **, 0), s32 (**)(u8 *, s32), 0x40)(obj7, var_r4);
         u8 *obj8 = M2C_FIELD(temp_r5, u8 **, 4);
+        u8 * h5 = temp_r5 + 4;
         M2C_FIELD(M2C_FIELD(obj8, u8 **, 0), s32 (**)(u8 *, s32), 0x48)(obj8, var_r4);
-        temp_r6 = temp_r5 + 4;
-        { u8 *at_0 = &M2C_FIELD(((u8 *) (M2C_FIELD(temp_r6, u8 *, 0) ? M2C_FIELD(temp_r6, u8 **, 0) : M2C_FIELD(temp_r6, u8 **, 0))), u8 *, 0x14C); *at_0 = (u8) (M2C_FIELD(temp_r6, u32 *, 0x18) & 0xFF); }
+        temp_r6 = h5;
+        {
+            u32 h1 = M2C_FIELD(temp_r6, u32 *, 0x18);
+            u8 *at_0 = &M2C_FIELD(((u8 *) (M2C_FIELD(temp_r6, u8 *, 0) ? M2C_FIELD(temp_r6, u8 **, 0) : M2C_FIELD(temp_r6, u8 **, 0))), u8 *, 0x14C);
+            *at_0 = (u8) (h1 & 0xFF);
+        }
         var_sb += 1;
     } while (var_sb < 4);
 }

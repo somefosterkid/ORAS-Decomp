@@ -22,12 +22,12 @@ extern int data_00005000;
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 extern s32 data_DllSecretBaseQR_000051DC;
 extern "C" void sub_DllSecretBaseQR_00002420(u8 * param_1, undefined4 param_2, int param_3, int param_4) {
-    int iVar1;
-    uint uVar2;
+    
+    
     if (param_4 == 0) {
-        sub_DllSecretBaseQR_00000468(*(void **)(param_1 + 0x5c), 0, *data_000051DC, 0);
-        iVar1 = ((int)&data_00005000);
-        uVar2 = 0;
+        sub_DllSecretBaseQR_00000468(*(void **)(param_1 + 0x5c), 0, 0x3A, 0);
+        int iVar1 = ((int)&data_00005000);
+        uint uVar2 = 0;
         do {
             sub_DllSecretBaseQR_00000468(M2C_FIELD(param_1, void **, 0x5C), 1, M2C_FIELD(((s32 *)((u8 *)(&data_DllSecretBaseQR_000051DC) + (uVar2 * 4))), s32 *, 0), 0);
             uVar2 = uVar2 + 1;
@@ -49,7 +49,8 @@ extern "C" void sub_DllSecretBaseQR_00002420(u8 * param_1, undefined4 param_2, i
     sub_DllSecretBaseQR_00000468(*(void **)(param_1 + 0x5c),1,0x17,0);
     {
         Unk_main_vtable_005DE3BC auStack_28(0x200, *(Unk_main_Heap **)(*(int *)(param_1 + 0x7c) + 4));
-        sub_DllSecretBaseQR_00000470(*(undefined4 *)(param_1 + 0x5c),&auStack_28,param_2);
+        Unk_main_vtable_005DE3BC* a_97 = &auStack_28;
+        sub_DllSecretBaseQR_00000470(*(undefined4 *)(param_1 + 0x5c),a_97,param_2);
         sub_DllSecretBaseQR_00000478(*(undefined4 *)(param_1 + 0x5c),&auStack_28);
         *(undefined1 *)(param_1 + 0x90) = 1;
     }

@@ -85,6 +85,7 @@ typedef s64 M2C_UNK64;
 
 static __forceinline f32 Value1(f32 temp_s5_c_1, f32 val_1, f32 num1) { return temp_s5_c_1 * val_1 * num1; }
 extern "C" void sub_main_003096F4(u8 *arg0, u8 *arg1, u8 *arg2) {
+    s32 h0 = 4;
     Unk_main_vtable_005DBAA0 *arg0_t = (Unk_main_vtable_005DBAA0 *)arg0;
     u8 *arg2_c;
     u8 *arg1_c2;
@@ -171,10 +172,10 @@ extern "C" void sub_main_003096F4(u8 *arg0, u8 *arg1, u8 *arg2) {
     temp_s1_2 = temp_s2 - temp_s4;
     temp_s2_2 = temp_s2 + temp_s4;
     vs0 = 0.0f;
-    vs1 = 0.0f;
     vs2 = 0.0f;
     vs3 = 0.0f;
     vs4 = 0.0f;
+    vs1 = 0.0f;
     vs5 = 0.0f;
     temp_s6_2 = 1.0f / (temp_s2_2 - temp_s1_2);
     vs6 = 0.0f;
@@ -184,12 +185,13 @@ extern "C" void sub_main_003096F4(u8 *arg0, u8 *arg1, u8 *arg2) {
     temp_s7 = 1.0f / (temp_s0 - temp_s3);
     temp_s3_2 = temp_s8 * temp_s6_2;
     vs8 = temp_s3_2;
+    f32 h2 = (f32) (temp_s0 * temp_s7);
     temp_s5_3 = 1.0f / (temp_s10 - temp_s6);
     temp_s4_2 = (temp_s2_2 + temp_s1_2) * temp_s6_2;
     temp_s6_3 = (temp_s10 + temp_s6) * temp_s5_3;
     temp_s5_4 = temp_s8 * temp_s5_3;
     vs9 = temp_s4_2;
-    vs10 = (f32) (temp_s0 * temp_s7);
+    vs10 = h2;
     vs11 = (f32) (temp_s0 * temp_s3 * temp_s7);
     vs12 = temp_s5_4;
     M2C_FIELD(arg1_c, f32 *, 4) = vs0;
@@ -216,7 +218,8 @@ extern "C" void sub_main_003096F4(u8 *arg0, u8 *arg1, u8 *arg2) {
         vs15 = (f32) -temp_s4_2;
         vs16 = -0.0f;
         vs17 = -0.0f;
-        M2C_FIELD(arg1_c, f32 *, 0) = vs13;
+        u8 * h1 = arg1_c;
+        M2C_FIELD(h1, f32 *, 0) = vs13;
         M2C_FIELD(arg1_c, f32 *, 4) = vs14;
         M2C_FIELD(arg1_c, f32 *, 8) = vs15;
         M2C_FIELD(arg1_c, f32 *, 0xC) = vs16;
@@ -241,7 +244,7 @@ block_10:
         var_r3 = arg1_c + 0x10;
         goto block_10;
     } else {
-        vs24 = (f32) M2C_FIELD(arg1_c, f32 *, 0x10);
+        vs24 = (f32) M2C_FIELD(arg1_c, f32 *, 0x14);
         vs25 = (f32) -temp_s3_2;
         vs26 = -0.0f;
         vs28 = -0.0f;
@@ -263,7 +266,7 @@ block_10:
     {
         M2C_FIELD(arg2_c, f32 *, 8) = (f32) ((((f32) (temp_s4_2 * temp_s8_2))) - M2C_FIELD(arg0_8, f32 *, 0xC));
     }
-    M2C_FIELD((arg2_c + 8), f32 *, 4) = 0.0f;
+    M2C_FIELD((arg2_c + 8), f32 *, h0) = 0.0f;
     vs32 = 0.0f;
     vs33 = (f32) (temp_s5_4 * temp_s7_2);
     M2C_FIELD(arg2_c, f32 *, 0x10) = vs32;
@@ -277,6 +280,6 @@ block_10:
     M2C_FIELD(arg2_c, f32 *, 0x1C) = vs34;
     M2C_FIELD(arg2_c, f32 *, 0x20) = vs35;
     temp_s2_2 = arg0_t->m_10;
-    M2C_FIELD((arg2_c + 0x24), f32 *, 4) = -1.0f;
+    M2C_FIELD((arg2_c + 0x24), f32 *, h0) = -1.0f;
     M2C_FIELD(arg2_c, f32 *, 0x2C) = 0.0f;
 }

@@ -104,7 +104,7 @@ extern "C" void sub_DllField_000911B4(u8 *arg0) {
     f32 var_s1;
     s32 temp_s0;
     s32 temp_s0_2;
-    s8 var_r1;
+    s32 var_r1;
     u32 temp_r0;
     u8 temp_r2;
     Vec3 sp0;
@@ -120,26 +120,27 @@ extern "C" void sub_DllField_000911B4(u8 *arg0) {
     if (var_s0 >= 0.0f) {
         goto block_2;
     }
-        var_s0 = -var_s0;
+    var_s0 = -var_s0;
 block_2:
+    ;
     temp_s0 = (s32) var_s0;
     var_s0_2 = sp10.w - sp10.y;
     if (var_s0_2 >= 0.0f) {
-        goto block_4;
-    }
+    } else {
         var_s0_2 = -var_s0_2;
-block_4:
+    }
     temp_s0_2 = (s32) var_s0_2;
     if (M2C_FIELD(arg0, u8 *, 0xB8) != 0) {
-        if (M2C_FIELD(arg0, u8 *, 0xBC) != 0) {
-            var_s0_3 = -10.0f;
-        } else {
+        if (M2C_FIELD(arg0, u8 *, 0xBC) == 0) {
             sp0.y = 0.0f;
-            goto block_9;
-    }
+        } else {
+            var_s0_3 = -10.0f;
 block_8:
-        sp0.y = var_s0_3;
+            ;
+            sp0.y = var_s0_3;
+        }
 block_9:
+        ;
         if (M2C_FIELD(arg0, u8 *, 0xBC) == 0) {
             goto block_18;
         }
@@ -149,29 +150,31 @@ block_9:
         if (M2C_FIELD(arg0, u8 *, 0xB9) == 0) {
             goto block_9;
         }
-            temp_r2 = M2C_FIELD(arg0, u8 *, 0xBC);
-            if (temp_r2 != 0) {
-                var_r1 = temp_s0_2 - 0xE6;
-            } else {
-                var_r1 = temp_s0_2 - 0xF0;
-            }
-            var_s0_3 = (f32) var_r1;
+        temp_r2 = M2C_FIELD(arg0, u8 *, 0xBC);
+        if (temp_r2 != 0) {
+            var_r1 = temp_s0_2 - 0xE6;
+        } else {
+            var_r1 = temp_s0_2 - 0xF0;
+        }
+        var_s0_3 = (f32) var_r1;
         if (temp_r2 == 0) {
-                sp0.y = var_s0_3;
+            sp0.y = var_s0_3;
             goto block_9;
-            }
+        }
         goto block_8;
 block_18:
+        ;
         if (M2C_FIELD(arg0, u8 *, 0xBA) != 0) {
             sp0.x = 0.0f;
             goto block_22;
         }
         if (M2C_FIELD(arg0, u8 *, 0xBB) == 0) {
             goto block_22;
-    }
+        }
         sp0.x = (f32) (0x190 - temp_s0);
     }
 block_22:
+    ;
     sub_DllField_00000A58(arg0 + 0x20, &spC, &sp20);
     temp_s0_3 = spC + (spC * 0.33333334f);
     spC = temp_s0_3;
@@ -185,11 +188,13 @@ block_22:
             var_s1 = sp0.y - temp_s1;
             sp0.y = var_s1;
         }
-        if (M2C_FIELD(arg0, u8 *, 0xBA) != 0) {
+        if (M2C_FIELD(arg0, u8 *, 0xBA) == 0) {
+            if (M2C_FIELD(arg0, u8 *, 0xBB) != 0) {
+                var_s0_4 = sp0.x + temp_s0_3;
+                sp0.x = var_s0_4;
+            }
+        } else {
             var_s0_4 = sp0.x - temp_s0_3;
-            sp0.x = var_s0_4;
-        } else if (M2C_FIELD(arg0, u8 *, 0xBB) != 0) {
-            var_s0_4 = sp0.x + temp_s0_3;
             sp0.x = var_s0_4;
         }
     }

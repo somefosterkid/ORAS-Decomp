@@ -105,8 +105,7 @@ extern "C" s32 sub_main_004D7DE0(Unk_main_vtable_005DEDE0 *self, u32 arg1)
     u8 *map;
     u8 *layer;
     Vec4 pos;
-    Unk_main_vtable_005DEDE0 * arg2_0 = self;
-    if (Call1(arg2_0, arg1, &tile, &map, &layer) == 0) {
+    if (Call1(self, arg1, &tile, &map, &layer) == 0) {
         return -1;
     }
     u8 *src = tile;
@@ -119,20 +118,17 @@ extern "C" s32 sub_main_004D7DE0(Unk_main_vtable_005DEDE0 *self, u32 arg1)
     s8 x = sub_main_0030093C((s32)(pos.z + half), (s32)size);
     s32 y = pos.w >= 0.0f ? sub_main_0030093C((s32)(pos.w + half), (s32)size) : sub_main_0030093C((s32)(pos.w - (half - data_005A4310)), (s32)size);
     s32 result = -1;
-    if (Ask1(tile)) {
-        s32 h = GetHeight(tile);
-        const s32 *cells = (const s32 *)(M2C_FIELD(tile, u8 **, 0x44) + M2C_FIELD(tile, s32 *, 0x54));
-        y += h / 2;
-        if (x >= 0 && GetWidth(tile) >= x && y >= 0 && h > y) {
-            return cells[h * x + y];
-        }
-    } else {
+    if (!(Ask1(tile))) {
         u16 h_2 = M2C_FIELD(map, u16 *, 0x3E);
         const s32 *cells = (const s32 *)(M2C_FIELD(map, u8 **, 0x40) + M2C_FIELD(map, s32 *, 0x44));
         y += h_2 / 2;
         if (x >= 0 && GetWidth(map) >= x && y >= 0 && h_2 > y) {
             return cells[h_2 * x + y];
         }
+        return result;
     }
-    return result;
+    s32 h = GetHeight(tile);
+    const s32 *cells = (const s32 *)(M2C_FIELD(tile, u8 **, 0x44) + M2C_FIELD(tile, s32 *, 0x54));
+    y += h / 2;
+    return (x >= 0 && GetWidth(tile) >= x && y >= 0 && h > y) ? cells[h * x + y] : result;
 }

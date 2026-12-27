@@ -110,6 +110,7 @@ static inline void TwinHeld(u32 var_r4, u8 * var_r5, u16 kHeld)
 }
 
 extern "C" void sub_main_0045B554(s32 arg0, s32 arg1, s16 arg2, s32 arg3, u8 *arg4, s32 arg5) {
+    s32 h2 = arg0;
     s32 arg3_s = arg3;
     u8 *arg4_s = arg4;
     s32 uninit_r10;
@@ -154,7 +155,14 @@ loop_4:
     }
     temp_r1 = var_r0;
     var_r0 = (s32 *)((u8 *)(var_r0) - 0x14);
-    { s32 *rt_0 = &M2C_FIELD(temp_r1, s32 *, 0); rt_0[0] = *var_r0; rt_0[1] = (s32) M2C_FIELD(temp_r1, s32 *, -0x10); rt_0[2] = (s32) M2C_FIELD(temp_r1, s32 *, -0xC); rt_0[3] = (s32) M2C_FIELD(temp_r1, s32 *, -8); rt_0[4] = (s32) M2C_FIELD(temp_r1, s32 *, -4); }
+    {
+        s32 *rt_0 = &M2C_FIELD(temp_r1, s32 *, 0);
+        rt_0[0] = *var_r0;
+        rt_0[1] = (s32) M2C_FIELD(temp_r1, s32 *, -0x10);
+        rt_0[2] = (s32) M2C_FIELD(temp_r1, s32 *, -0xC);
+        rt_0[3] = (s32) M2C_FIELD(temp_r1, s32 *, -8);
+        rt_0[4] = (s32) M2C_FIELD(temp_r1, s32 *, -4);
+    }
 block_8:
     var_r1 = temp_r2 >> 1;
     if (var_r1 == 0) {
@@ -163,7 +171,15 @@ block_8:
 loop_9:
     var_r1 -= 1;
     temp_r2_2 = (s32 *)((u8 *)(var_r0) - 0x14);
-    { s32 *rt_5 = &M2C_FIELD(var_r0, s32 *, 0); rt_5[0] = M2C_FIELD(var_r0, s32 *, -0x14); rt_5[1] = (s32) M2C_FIELD(var_r0, s32 *, -0x10); rt_5[2] = (s32) M2C_FIELD(var_r0, s32 *, -0xC); rt_5[3] = (s32) M2C_FIELD(var_r0, s32 *, -8); rt_5[4] = (s32) M2C_FIELD(var_r0, s32 *, -4); }
+    s32 h1 = 0;
+    {
+        s32 *rt_5 = &M2C_FIELD(var_r0, s32 *, h1);
+        rt_5[0] = M2C_FIELD(var_r0, s32 *, -0x14);
+        rt_5[1] = (s32) M2C_FIELD(var_r0, s32 *, -0x10);
+        rt_5[2] = (s32) M2C_FIELD(var_r0, s32 *, -0xC);
+        rt_5[3] = (s32) M2C_FIELD(var_r0, s32 *, -8);
+        rt_5[4] = (s32) M2C_FIELD(var_r0, s32 *, -4);
+    }
     temp_r3 = var_r0;
     var_r0 = (s32 *)((u8 *)(var_r0) - 0x28);
     M2C_FIELD(temp_r2_2, s32 *, 0) = (s32) *var_r0;
@@ -188,13 +204,15 @@ block_14:
     if (arg5 == 0) {
         goto block_21;
     }
-    temp_r0_2 = sub_main_0045B454(arg0, arg2);
+    temp_r0_2 = sub_main_0045B454(h2, arg2);
     var_sl = temp_r0_2;
-    var_r5 = sub_main_0045B7DC(arg0, arg1, temp_r0_2);
+    s32 arg1_s = arg1;
+    var_r5 = sub_main_0045B7DC(arg0, arg1_s, temp_r0_2);
     sub_main_0014E278(arg0 + (var_sl * 0x42) + 0xE0, arg5, 0x17);
 block_16:
     M2C_FIELD(var_r5, u16 *, 0) = arg2;
-    var_r0_2 = sub_main_0016AC24(arg3) - 0x7D0;
+    s32 h0 = arg3;
+    var_r0_2 = sub_main_0016AC24(h0) - 0x7D0;
     if (var_r0_2 <= 0x7FU) {
         goto block_18;
     }
@@ -206,7 +224,8 @@ block_18:
     var_r4 = 0;
     temp_r7 = M2C_FIELD(arg4_s, u8 *, 0x18);
 loop_19:
-    if (var_r4 < (u32) temp_r7) {
+    u8 h4 = temp_r7;
+    if (var_r4 < (u32) h4) {
         goto block_22;
     }
     TwinHeld(var_r4, var_r5, 0);
@@ -224,9 +243,11 @@ block_22:
     M2C_FIELD((var_r5 + (var_r4 * 4)), s8 *, 7) = sub_main_0012FD84(temp_r0_4);
 block_23:
     var_r4 += 1;
-    if ((s32) var_r4 < 4) {
+    s32 h3 = (s32) var_r4;
+    if (h3 < 4) {
         goto loop_19;
     }
-    M2C_FIELD((arg5 + arg0), s8 *, 0x216) = (s8) var_sl;
+    s32 h5 = arg5 + arg0;
+    M2C_FIELD((h5), s8 *, 0x216) = (s8) var_sl;
     return;
 }

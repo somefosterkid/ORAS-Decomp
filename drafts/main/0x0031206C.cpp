@@ -15,7 +15,7 @@ extern "C" void sub_main_0031206C(int *param_1)
     (*(void (**)(int *, int))(**(int **)(*param_1 + 0x80) + 0xc))(*(int **)(*param_1_s + 0x80), *(int *)(*param_1_s + 0x60));
     *(undefined4 *)(*param_1_s + 0x60) = 0;
     *(undefined4 *)(*param_1_s + 100) = 0;
-    if (*(int *)(*param_1_s + 0x68) != 0) {
+    if ( * ( u8 * * ) (*param_1_s + 0x68) != 0) {
       *(undefined4 *)(*param_1_s + 0x68) = 0;
       *(undefined4 *)(*param_1_s + 0x6c) = 0;
     }

@@ -53,12 +53,13 @@ extern "C" void sub_main_00310C80(nw::gfx::Unk_TexUnitDst00310C80 *dst, nw::gfx:
     nw::gfx::Unk_TexUnitWords00310C80 & words = Step1(dst, src);
     for (s32 i = 0; i < 6; i++) {
         void *buffer = GetBuffer(GetImage(src, i));
+        s32 h0 = 0;
         switch (i) {
         default:
             words.m_address[i] |= (sub_main_00164A34(buffer) >> 3) & 0xe03fffff;
             break;
         case 0:
-            words.m_address[0] |= (sub_main_00164A34(buffer) << 1) >> 4;
+            words.m_address[h0] |= (sub_main_00164A34(buffer) << 1) >> 4;
         }
     }
 }

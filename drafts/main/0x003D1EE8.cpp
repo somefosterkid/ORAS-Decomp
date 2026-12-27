@@ -94,9 +94,10 @@ extern "C" s32 sub_main_003DC114(...);
 
 
 //! 0x003D1EE8 sub_main_003D1EE8
-#include "Unk_main_vtable_005D47C0.h"
 #include "Unk_main_vtable_005D888C.h"
 #include "Unk_main_vtable_005DDC08.h"
+#include "Unk_StructorLayouts.h"
+#include "Unk_main_vtable_005E1930.h"
 typedef u8 undefined;
 typedef u8 undefined1;
 typedef u16 undefined2;
@@ -111,7 +112,7 @@ typedef int code(...);   // a function Ghidra could not type: called with whatev
 typedef unsigned long long ulonglong;
 typedef long long longlong;
 typedef unsigned long long undefined8;
-extern "C" Unk_main_vtable_005D47C0 * _Z12sub_001235A8jPv(...);
+extern "C" Unk_main_vtable_005DEE24 * _Z12sub_001235A8jPv(...);
 extern "C" int sub_main_0012BC9C(void* a0);
 extern "C" void sub_main_003D1EE8(u8 *arg0) {
     s32 temp_r5;

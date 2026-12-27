@@ -138,7 +138,7 @@ extern "C" s32 sub_DllBattle_00065830(u8 *arg0, u8 arg1, u8 *arg2, u8 arg3, s32 
     sub_DllBattle_0007180C(2, M2C_FIELD(arg2, u8 *, 0x19));
     sub_DllBattle_0007180C(3, arg5);
     sub_DllBattle_0007180C(0x20, arg3);
-    sub_DllBattle_00071748(0x21, arg4);
+    sub_DllBattle_00071748(0x21, arg8);
     sub_DllBattle_000716F0(arg0_c, 0x63);
     s8 temp_r8 = sub_DllBattle_00071668(0x21);
     sub_DllBattle_000715CC();

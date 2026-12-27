@@ -86,7 +86,7 @@ template <class T, class U> static inline T M2C_bitcast(U x) { return sizeof(T) 
 #define M2C_TAS_B(a) (0)
 
 
-extern "C" u64 sub_00126174(s32 a, s32 b, s32 c);
+extern "C" u64 sub_00126174(s32 a, s16 b, s32 c);
 extern "C" Unk_main_struct_003F5B1C *sub_main_0019BF60(s32);
 extern "C" u8 * sub_main_003AB4C0(Unk_main_vtable_005DE6D8 *self, s32);
 extern "C" u64 sub_main_003FE1CC(u8 *, int, s32);
@@ -98,6 +98,8 @@ extern "C" SeqGlobals * data_005F46FC;
 extern u8 data_005DF5B0;
 
 extern "C" void sub_main_003FCF20(Unk_main_vtable_005DE6D8 *arg0) {
+    Unk_main_vtable_005DE6D8 * h2 = arg0;
+    s32 h1;
     u8 **at_0;
     s32 temp_r0;
     s32 temp_r0_2;
@@ -111,7 +113,9 @@ extern "C" void sub_main_003FCF20(Unk_main_vtable_005DE6D8 *arg0) {
         *at_0 = &data_005DF5B0;
     }
     if (data_005F46FC == 0) {
-        sub_00126174(0, 0, 0);
+        s32 h4;
+        h4 = 0;
+        sub_00126174(h4, 0, 0);
     }
     temp_r2 = M2C_FIELD(arg0, s32 *, 0x94);
     {
@@ -137,29 +141,33 @@ loop_3:
         goto block_18;
 block_9:
         var_r1 = (u32) (sub_main_003FE1CC(temp_ip, 2, temp_r2) >> 32);
-        temp_r5 = M2C_FIELD(arg0, s32 *, 0x94);
+        temp_r5 = M2C_FIELD(h2, s32 *, 0x94);
         if (data_005F46FC == 0) {
-            var_r1 = (u32) (sub_00126174(0, 0, 0) >> 32);
+            s32 h3 = 0;
+            h1 = h3;
+            var_r1 = (u32) (sub_00126174(0, h1, (s8)0) >> 32);
         }
         temp_r0 = M2C_FIELD(data_005F46FC->m_0c, s32 *, 0x48);
+        s32 h0 = temp_r5;
         if (temp_r0 != 0) {
-            if (temp_r5 == 0xF0) {
+            if (h0 == 0xF0) {
                 goto block_14;
             }
         } else {
 block_14:
             goto block_18;
         }
-        temp_r0_2 = sub_main_004E3870(sub_main_0019BF60(temp_r0), temp_r5);
+        temp_r0_2 = sub_main_004E3870(sub_main_0019BF60(temp_r0), h0);
         if (temp_r0_2 != 0) {
-            var_r1 = 0xFFF0;
             {
                 s16 *at_1 = &M2C_FIELD(temp_r0_2, s16 *, 0x50);
                 *at_1 = 0xFFF0;
             }
+            var_r1 = 0xFFF0;
             goto block_18;
         }
-        var_r1 = (u32) (sub_00126174(0, 0, 0) >> 32);
+        u64 h5 = sub_00126174(0, 0, 0);
+        var_r1 = (u32) (h5 >> 32);
     }
 block_18:
     sub_main_003AB4C0(arg0, var_r1);

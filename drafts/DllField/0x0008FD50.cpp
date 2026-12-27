@@ -15,16 +15,18 @@ extern "C" FieldMoveSlot *sub_DllField_0008FD50(FieldMoveCtrl *self, Unk_DllFiel
     FieldMoveCtrl *self_c = self;
     FieldMoveCtrl * self_l = self_c;
     u32 code = 9;
+    FieldMoveWorld * h2 = self_l->m_34;
     u8 * dir_in = dir;
     Unk_DllField_0009224C * move_c = move;
-    if (((FieldMoveWorkFlags *) (self_l->m_34->m_100))->m_E54 != -1 && ((FieldMoveWorkFlags *) (self_l->m_34->m_100))->m_FC8 == 1) {
+    { FieldMoveWorkFlags * *g_100 = &h2->m_100; if (((FieldMoveWorkFlags *) (h2->m_100))->m_E54 != -1 && ((FieldMoveWorkFlags *) ((*g_100)))->m_FC8 == 1) {
         if (self_l->m_740.m_18) {
             f32 x = sub_DllField_00000BA0(self_l->m_69C);
+            f32 h1 = 0.0f;
             f32 y = sub_DllField_00000B98(self_l->m_69C);
             f32 ax = fabsf(x);
             f32 ay = fabsf(y);
-            if (ax > 0.0f || ay > 0.0f) {
-                code = (ax > ay) ? x > 0.0f ? 3 : 2 : y > 0.0f ? 0 : 1;
+            if (ax > h1 || ay > h1) {
+                code = (ax > ay) ? x > h1 ? 3 : 2 : y > h1 ? 0 : 1;
             }
             return sub_DllField_0008E67C(self_l, move_c, len, rec, dir_in, out, keep, code, self_l->m_69C, &self_l->m_740);
         } else {
@@ -64,5 +66,6 @@ extern "C" FieldMoveSlot *sub_DllField_0008FD50(FieldMoveCtrl *self, Unk_DllFiel
         }
         return &self_l->m_740;
     }
-    return sub_DllField_0001A810(self_l, move_c, len, rec, dir_in, out, keep);
+    move = move_c;
+    return sub_DllField_0001A810(self_l, move, len, rec, dir_in, out, keep); }
 }

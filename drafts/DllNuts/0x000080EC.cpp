@@ -105,8 +105,16 @@ extern s32 data_DllNuts_00010FB8;
 extern s32 sub_DllNuts_00008A44;
 
 static __forceinline u8 *Step1(f32 zero_in) { u8 *temp_r1; sub_DllNuts_00000338 ( ( s32 * ) ( ( u8 * ) ( & data_DllNuts_00010D38 ) + 0x1B4 ) , & sub_DllNuts_00008A44 , 0xC , 5 ) ; M2C_FIELD ( & data_DllNuts_00010D38 , Vec3 * , 0x214 ) . Set ( zero_in , - 290.0f , zero_in ) ; temp_r1 = ( u8 * ) ( ( s32 * ) ( ( u8 * ) ( & data_DllNuts_00010D38 ) + 0x214 ) ) ; return temp_r1; }
+static inline void Part_sub_DllNuts_000080EC(u8 *temp_r4_4, f32 zero_in) {
+    M2C_FIELD(temp_r4_4, Vec3 *, 0x198).Set(75.0f, 30.0f, zero_in);
+    M2C_FIELD(temp_r4_4, Vec3 *, 0x1A4).Set(125.0f, 30.0f, zero_in);
+    M2C_FIELD(&data_DllNuts_00010CCC, Vec3 *, 0).Set(zero_in, -290.0f, zero_in);
+    {
+        f32 *at_18 = &M2C_FIELD(&data_DllNuts_00010CCC, f32 *, 0xC);
+        *at_18 = 1.0f;
+    }
+}
 extern "C" f32 sub_DllNuts_000080EC(void) {
-    
     s32 *temp_r0;
     u8 *temp_r0_26;
     u8 *temp_r0_33;
@@ -142,7 +150,6 @@ extern "C" f32 sub_DllNuts_000080EC(void) {
     float k22;
     float k23;
     f32 zero_in;
-    
     M2C_FIELD(&data_DllNuts_000002F4, f32 *, 8) = 1.0f;
     M2C_FIELD(&data_DllNuts_000002F4, f32 *, 0xC) = 1.0f;
     f32 kept1 = 0.7f;
@@ -241,7 +248,10 @@ extern "C" f32 sub_DllNuts_000080EC(void) {
     M2C_FIELD(&data_DllNuts_000000CC, Vec3 *, 0x18).Set(zero_in, -290.0f, zero_in);
     M2C_FIELD(&data_DllNuts_00010F70, Vec3 *, 0).Set(zero_in, -290.0f, zero_in);
     M2C_FIELD(&data_DllNuts_00010F70, f32 *, 0xC) = 1.0f;
-    M2C_FIELD(&data_DllNuts_00010F70, f32 *, 0x10) = 1.0f;
+    {
+        f32 *at_13 = &M2C_FIELD(&data_DllNuts_00010F70, f32 *, 0x10);
+        *at_13 = 1.0f;
+    }
     M2C_FIELD(&data_DllNuts_00010F70, Vec3 *, 0x14).Set(zero_in, zero_in, zero_in);
     M2C_FIELD(&data_DllNuts_000000CC, Vec3 *, 0x24).Set(zero_in, -290.0f, 100.0f);
     temp_r4 = (u8 *)(((s32 *)((u8 *)&data_DllNuts_000000CC + 0x24)));
@@ -291,10 +301,7 @@ extern "C" f32 sub_DllNuts_000080EC(void) {
     M2C_FIELD(temp_r4_4, Vec3 *, 0x174).Set(-75.0f, 30.0f, zero_in);
     M2C_FIELD(temp_r4_4, Vec3 *, 0x180).Set(-25.0f, 30.0f, zero_in);
     M2C_FIELD(temp_r4_4, Vec3 *, 0x18C).Set(25.0f, 30.0f, zero_in);
-    M2C_FIELD(temp_r4_4, Vec3 *, 0x198).Set(75.0f, 30.0f, zero_in);
-    M2C_FIELD(temp_r4_4, Vec3 *, 0x1A4).Set(125.0f, 30.0f, zero_in);
-    M2C_FIELD(&data_DllNuts_00010CCC, Vec3 *, 0).Set(zero_in, -290.0f, zero_in);
-    { f32 *at_18 = &M2C_FIELD(&data_DllNuts_00010CCC, f32 *, 0xC); *at_18 = 1.0f; }
+    Part_sub_DllNuts_000080EC(temp_r4_4, zero_in);
     M2C_FIELD(&data_DllNuts_00010CCC, f32 *, 0x10) = 1.0f;
     M2C_FIELD(&data_DllNuts_00010CCC, Vec3 *, 0x14).Set(zero_in, zero_in, zero_in);
     M2C_FIELD((temp_r4_4 - 0xC0), Vec3 *, 0).Set(zero_in, -290.0f, 100.0f);

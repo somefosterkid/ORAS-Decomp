@@ -1,3 +1,4 @@
+//@flags: fpreg
 //! 0x003504B0 sub_main_003504B0
 #include "types.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
@@ -85,30 +86,28 @@ extern "C" s32 sub_main_003507FC(u8 *, u8 *);
 
 
 extern "C" void sub_main_003504B0(u8 *arg0, u8 *arg1, u8 *arg2) {
+    u8 *arg1_c = arg1;
     u32 temp_r6;
     u32 temp_r6_c;
     u32 temp_sb;
     u32 var_r5;
     u8 *temp_r0;
     u8 *temp_r1;
-    {
-        u32 rc = M2C_FIELD(arg1, s32 *, 0x14) * M2C_FIELD(arg1, s32 *, 0x18);
-        temp_sb = rc;
-    }
+    temp_sb = M2C_FIELD(arg1_c, s32 *, 0x14) * M2C_FIELD(arg1_c, s32 *, 0x18);
     var_r5 = 0;
     while (var_r5 < temp_sb) {
-        temp_r6 = M2C_FIELD(arg1, u32 *, 0x190);
+        temp_r6 = M2C_FIELD(arg1_c, u32 *, 0x190);
         temp_r6_c = temp_r6;
-        if ((u32) (M2C_FIELD(arg1, s32 *, 0x14) * M2C_FIELD(arg1, s32 *, 0x18)) <= var_r5) {
+        if ((u32) (M2C_FIELD(arg1_c, s32 *, 0x14) * M2C_FIELD(arg1_c, s32 *, 0x18)) <= var_r5) {
             sub_00126174(0, 0, 0);
         }
-        bool doBlock8 = *(u8 *)(M2C_FIELD(arg1, s32 *, 0x20) + ((var_r5 * 0x1C) + 0x10)) == 0;
+        bool doBlock8 = *(u8 *)(M2C_FIELD(arg1_c, s32 *, 0x20) + ((var_r5 * 0x1C) + 0x10)) == 0;
         if (!doBlock8) {
             if (temp_r6_c < 0x10U) {
                 temp_r0 = arg0 + (temp_r6_c * 0x18);
                 M2C_FIELD(temp_r0, u32 *, 0x10) = temp_r6_c;
                 M2C_FIELD(temp_r0, s8 *, 0x14) = 1;
-                M2C_FIELD(temp_r0, u8 **, 0x18) = arg1;
+                M2C_FIELD(temp_r0, u8 **, 0x18) = arg1_c;
                 M2C_FIELD(temp_r0, u32 *, 0x1C) = var_r5;
                 M2C_FIELD(temp_r0, s8 *, 0x20) = 0xA;
                 M2C_FIELD(temp_r0, u8 **, 0x24) = arg2;
@@ -120,14 +119,12 @@ extern "C" void sub_main_003504B0(u8 *arg0, u8 *arg1, u8 *arg2) {
         } else {
 block_8:
             {
-                s32 *g_14 = &M2C_FIELD(arg1, s32 *, 0x14);
+                s32 *g_14 = &M2C_FIELD(arg1_c, s32 *, 0x14);
                 if ((u32) ((*g_14) * M2C_FIELD(arg0, s32 *, 0x18)) <= var_r5) {
                     sub_00126174(0, 0, 0);
                 }
-                {
-                    u8 * rc = *(u8 * *)(M2C_FIELD(arg1, s32 *, 0x20) + ((var_r5 * 0x1C) + 0x18));
-                    temp_r1 = rc;
-                }
+                s32 rhs = ((var_r5 * 0x1C) + 0x18);
+                temp_r1 = *(u8 * *)(M2C_FIELD(arg1_c, s32 *, 0x20) + rhs);
                 if (temp_r1 != 0) {
                     sub_main_003504B0(arg0, temp_r1, arg0 + (temp_r6_c * 0x18) + 0x10);
                 }

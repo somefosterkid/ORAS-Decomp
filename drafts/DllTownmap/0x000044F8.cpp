@@ -1,265 +1,84 @@
+//@flags: fpreg
 //! DllTownmap:0x000044F8 sub_DllTownmap_000044F8
 #include "types.h"
+#include "DllTownmap/Unk_DllTownmap_vtable_0000F340.h"
+#include "DllTownmap/TownmapViewCalls.h"
 
-// true if entry i exists
-static __forceinline bool IsIndexValid(u32 i, u32 n) {
-    if (i >= n) {
-        return false;
+extern "C" void sub_DllTownmap_00000210(u32 a, u32 b, u32 c);
+extern "C" void sub_DllTownmap_00000458(u32 a, u32 b, u32 c);
+extern "C" u32 sub_DllTownmap_00000258(void *list, u32 id);
+extern "C" u32 sub_DllTownmap_000002C8(void *list, s32 spot);
+extern "C" Unk_DllTownmap_NaviEntry *sub_DllTownmap_000002D0(void *list, s32 spot, u32 index);
+extern "C" u32 sub_DllTownmap_000003B0(void *list);
+extern "C" Unk_DllTownmap_NaviEntry *sub_DllTownmap_000003B8(void *list, u32 index);
+extern "C" Unk_DllTownmap_NaviEntry *sub_DllTownmap_00000610(void *list, u32 id);
+extern "C" u32 sub_DllTownmap_00000618(void *list);
+extern "C" Unk_DllTownmap_NaviEntry *sub_DllTownmap_00000620(void *list, s32 number);
+extern "C" bool sub_DllTownmap_00000628(void *list, Unk_DllTownmap_NaviEntry *entry);
+
+// 0: no row has the id, 1: there is one, 2: one is shown
+static __forceinline u32 FindRow(const Unk_DllTownmap_vtable_0000F340 *self, u32 id)
+{
+    u32 found = 0;
+    for (u32 i = 0; i < self->m_590; i++) {
+        u32 rhs = id;
+if (self->m_spots[i].m_00 == rhs) {
+            if (self->m_spots[i].m_0a == 1)
+                return 2;
+            found = 1;
+        }
     }
-    return true;
+    return found;
 }
 
-//m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
-typedef long long s64;
-typedef unsigned long long u64;
-/*
- * This header contains macros emitted by m2c in "valid syntax" mode,
- * which can be enabled by passing `--valid-syntax` on the command line.
- *
- * In this mode, unhandled types and expressions are emitted as macros so
- * that the output is compilable without human intervention.
- */
-
-
-
-
-/* Unknown types */
-typedef s32 M2C_UNK;
-typedef s8  M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-typedef s64 M2C_UNK64;
-
-/* Unknown field access, like `*(type_ptr) &expr->unk_offset` */
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-
-/* Bitwise (reinterpret) cast */
-#define M2C_BITWISE(type, expr) ((type)(expr))
-
-/* Unaligned reads */
-#define M2C_LWL(expr) (expr)
-#define M2C_FIRST3BYTES(expr) (expr)
-#define M2C_UNALIGNED32(expr) (expr)
-
-/* Unhandled instructions */
-#define M2C_ERROR(desc) (0)
-#define M2C_TRAP_IF(cond) (0)
-#define M2C_BREAK() (0)
-#define M2C_SYNC() (0)
-#define M2C_DCACHE_CLEAN(addr) (0)
-#define M2C_DCACHE_INVALIDATE(addr) (0)
-#define M2C_DCACHE_CLEAN_INVALIDATE(addr) (0)
-#define M2C_DCACHE_BLOCK_SETZERO(addr) (0)
-#define M2C_DCACHE_BLOCK_SETZERO_LOCKED(addr) (0)
-#define M2C_ICACHE_INVALIDATE(addr) (0)
-#define M2C_PREFETCH(addr) (0)
-#define M2C_PREFETCH_STORE(addr) (0)
-
-#define GLUE_F64(a, b) (0.0)
-#define MULT_HI(a, b) ((s32) (((s64) (s32) (a) * (s32) (b)) >> 32))
-#define MULTU_HI(a, b) ((u32) (((u64) (u32) (a) * (u32) (b)) >> 32))
-#define DMULT_HI(a, b) (0)
-#define DMULTU_HI(a, b) (0)
-#define CLZ(x) ((u32) __clz((u32) (x)))
-#define REVERSE_BITS(x) (0)
-#define ROTATE_RIGHT(x, shift) M2C_ror((u32) (x), (u32) (shift))
-#define ARM_RRX(x, carry) ((u32) (((u32) (x) >> 1) | ((u32) (carry) << 31)))
-#define BSWAP32(x) ((u32) __rev((u32) (x)))
-#define BSWAP16(x) ((s16) M2C_rev16((u32) (x)))
-#define BSWAP16X2(x) M2C_rev16((u32) (x))
-
-/* Carry/overflow bits from partially-implemented instructions */
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-
-/* Memcpy patterns */
-#define M2C_MEMCPY_ALIGNED memcpy
-#define M2C_MEMCPY_UNALIGNED memcpy
-#define M2C_STRUCT_COPY memcpy
-
-/* Sh2 control register loads/stores */
-#define M2C_LOAD_SR() (0)
-#define M2C_LOAD_GBR() (0)
-#define M2C_LOAD_VBR() (0)
-#define M2C_STORE_SR(a)
-#define M2C_STORE_GBR(a)
-#define M2C_STORE_VBR(a)
-
-#define M2C_CMP_STR(a, b) (0)
-#define M2C_TAS_B(a) (0)
-
-
-extern "C" s32 sub_DllTownmap_00000210(u32 a, u32 b, u32 c);
-extern "C" s32 sub_DllTownmap_00000258(s32, u16);
-extern "C" u32 sub_DllTownmap_000002C8(s32, u16);
-extern "C" u16 *sub_DllTownmap_000002D0(s32, u16, u32);
-extern "C" u32 sub_DllTownmap_000003B0(s32);
-extern "C" u8 *sub_DllTownmap_000003B8(s32, u32);
-extern "C" s32 sub_DllTownmap_00000458(u32 a, u32 b, u32 c);
-extern "C" u8 *sub_DllTownmap_00000610(s32, u16);
-extern "C" u32 sub_DllTownmap_00000618(s32);
-extern "C" u16 *sub_DllTownmap_00000620(s32);
-extern "C" s32 sub_DllTownmap_00000628(s32, u16 *);
-
-
-
-
-
-
-
-
-
-
-
-extern "C" u16 *sub_DllTownmap_000044F8(u8 *arg0, s32 arg1) {
-    u8 *arg0_c = arg0;
-    s32 sp8;
-    u8 *sp0;
-    s16 temp_r0_4;
-    s16 temp_sl;
-    s32 temp_r1;
-    s32 temp_r1_3;
-    s32 var_r2;
-    u16 *temp_r0_5;
-    u16 *var_r5;
-    u16 temp_r1_2;
-    u16 temp_r6;
-    u32 temp_ip;
-    u32 temp_r0_3;
-    u32 var_r0_2;
-    u32 var_r5_2;
-    u32 var_r6;
-    u32 var_r8;
-    u8 *temp_r0;
-    u8 *temp_r0_2;
-    u8 *temp_r3;
-    u8 *var_r0;
-
-    sp0 = arg0_c;
-
-    if (M2C_FIELD(arg0_c, u16 *, 0x59C) != 0) {
-        goto block_10;
+extern "C" Unk_DllTownmap_NaviEntry *sub_DllTownmap_000044F8(Unk_DllTownmap_vtable_0000F340 *self, s32 step)
+{
+    s32 arg1_0;
+    if (self->m_59c == 0) {
+        Unk_DllTownmap_NaviEntry *e = sub_DllTownmap_00000610(self->m_80, self->m_59a);
+        if (!e) {
+            {
+                arg1_0 = 0;
+                s32 arg1_1 = 0;
+                s32 arg1_2 = 0;
+                sub_DllTownmap_00000210(arg1_0, arg1_1, arg1_2);
+            }
+            return 0;
+        }
+        u16 spot = e->m_4;
+        for (u32 i = 0; i < sub_DllTownmap_000003B0(self->m_80); i++) {
+            Unk_DllTownmap_NaviEntry *n = sub_DllTownmap_000003B8(self->m_80, i);
+            if (n->m_4 == spot && n->m_10 != 0) {
+                self->m_59c = n->m_10;
+                break;
+            }
+        }
+        if (self->m_59c == 0) {
+            sub_DllTownmap_00000458(0, 0, 0);
+        }
     }
-    temp_r0 = sub_DllTownmap_00000610(M2C_FIELD(arg0_c, s32 *, 0x80), M2C_FIELD(arg0_c, u16 *, 0x59A));
-    if (temp_r0 == 0) {
-        goto block_6;
+    s16 start = self->m_59c;
+    u32 count = sub_DllTownmap_00000618(self->m_80);
+    for (u32 i = 0; i < count; i++) {
+        self->m_59c += step;
+        if (self->m_59c == 0) {
+            self->m_59c = count;
+        } else if (self->m_59c > count) {
+            self->m_59c = 1;
+        }
+        if (self->m_59c == start) {
+            break;
+        }
+        Unk_DllTownmap_NaviEntry *e = sub_DllTownmap_00000620(self->m_80, self->m_59c);
+        if (e && !sub_DllTownmap_00000628(self->m_80, e)) {
+            sub_DllTownmap_000002C8(self->m_80, e->m_4);
+            for (u32 j = 0; j < sub_DllTownmap_000002C8(self->m_80, e->m_4); j++) {
+                e = sub_DllTownmap_000002D0(self->m_80, e->m_4, j);
+                if (FindRow(self, sub_DllTownmap_00000258(self->m_80, e->m_0))) {
+                    return e;
+                }
+            }
+        }
     }
-    temp_r6 = M2C_FIELD(temp_r0, u16 *, 4);
-    var_r5_2 = 0;
-    if (!IsIndexValid(0, sub_DllTownmap_000003B0(M2C_FIELD(arg0_c, s32 *, 0x80)))) {
-        goto block_8;
-    }
-loop_3:
-    temp_r0_2 = sub_DllTownmap_000003B8(M2C_FIELD(arg0_c, s32 *, 0x80), var_r5_2);
-    if (M2C_FIELD(temp_r0_2, u16 *, 4) != temp_r6) {
-        goto block_7;
-    }
-    if ((M2C_FIELD(temp_r0_2, s32 *, 0x10)) == 0) {
-        goto block_7;
-    }
-    M2C_FIELD(arg0_c, u16 *, 0x59C) = (u16) (M2C_FIELD(temp_r0_2, s32 *, 0x10));
-    goto block_8;
-block_6:
-    sub_DllTownmap_00000210(0, 0, 0);
-    return 0;
-block_7:
-    var_r5_2 += 1;
-    if (sub_DllTownmap_000003B0(M2C_FIELD(arg0_c, s32 *, 0x80)) > var_r5_2) {
-        goto loop_3;
-    }
-block_8:
-    if (M2C_FIELD(arg0_c, u16 *, 0x59C) != 0) {
-        goto block_10;
-    }
-    sub_DllTownmap_00000458(0, 0, 0);
-block_10:
-    temp_sl = (s16) M2C_FIELD(arg0_c, u16 *, 0x59C);
-    temp_r0_3 = sub_DllTownmap_00000618(M2C_FIELD(arg0_c, s32 *, 0x80));
-    var_r8 = 0;
-    if ((s32)((s64) temp_r0_3) <= (s32)0) {
-        goto block_12;
-    }
-    sp0 = (u8 *) (s16) temp_r0_3;
-    goto loop_13;
-block_12:
-    goto block_33;
-loop_13:
-    temp_r0_4 = arg1 + M2C_FIELD(arg0_c, u16 *, 0x59C);
-    M2C_FIELD(arg0_c, u16 *, 0x59C) = (u16) temp_r0_4;
-    if (temp_r0_4 != 0) {
-        goto block_15;
-    }
-    var_r0 = sp0;
-    goto block_18;
-block_15:
-    if ((u32) temp_r0_4 <= temp_r0_3) {
-        goto block_17;
-    }
-    var_r0 = (u8 *)1;
-    goto block_18;
-block_17:
-    goto block_19;
-block_18:
-    M2C_FIELD(arg0_c, u16 *, 0x59C) = (u16) var_r0;
-block_19:
-    if ((s16) M2C_FIELD(arg0_c, u16 *, 0x59C) == temp_sl) {
-        goto block_33;
-    }
-    var_r5 = sub_DllTownmap_00000620(M2C_FIELD(arg0_c, s32 *, 0x80));
-    if (var_r5 == 0) {
-        goto block_32;
-    }
-    if (sub_DllTownmap_00000628(M2C_FIELD(arg0_c, s32 *, 0x80), var_r5) != 0) {
-        goto block_32;
-    }
-    sub_DllTownmap_000002C8(M2C_FIELD(arg0_c, s32 *, 0x80), M2C_FIELD(var_r5, u16 *, 4));
-    var_r6 = 0;
-    if (sub_DllTownmap_000002C8(M2C_FIELD(arg0_c, s32 *, 0x80), M2C_FIELD(var_r5, u16 *, 4)) <= 0U) {
-        goto block_32;
-    }
-loop_23:
-    temp_r0_5 = sub_DllTownmap_000002D0(M2C_FIELD(arg0_c, s32 *, 0x80), M2C_FIELD(var_r5, u16 *, 4), var_r6);
-    temp_r1_2 = M2C_FIELD(temp_r0_5, u16 *, 0);
-    var_r5 = temp_r0_5;
-    temp_ip = M2C_FIELD(arg0_c, u32 *, 0x590);
-    temp_r1_3 = sub_DllTownmap_00000258(M2C_FIELD(arg0_c, s32 *, 0x80), temp_r1_2);
-    var_r2 = 0;
-    var_r0_2 = 0;
-    if (temp_ip <= 0U) {
-        goto block_31;
-    }
-loop_24:
-    temp_r3 = arg0_c + (var_r0_2 * 0x28);
-    if (M2C_FIELD(temp_r3, s32 *, 0xB8) != temp_r1_3) {
-        goto block_28;
-    }
-    if (M2C_FIELD(temp_r3, u8 *, 0xC2) == 1) {
-        goto block_27;
-    }
-    var_r2 = 1;
-    goto block_28;
-block_27:
-    goto block_30;
-block_28:
-    var_r0_2 += 1;
-    if (temp_ip > var_r0_2) {
-        goto loop_24;
-    }
-    if (var_r2 == 0) {
-        goto block_31;
-    }
-block_30:
-    return var_r5;
-block_31:
-    var_r6 += 1;
-    if (sub_DllTownmap_000002C8(M2C_FIELD(arg0_c, s32 *, 0x80), M2C_FIELD(var_r5, u16 *, 4)) > var_r6) {
-        goto loop_23;
-    }
-block_32:
-    var_r8 += 1;
-    if (temp_r0_3 > var_r8) {
-        goto loop_13;
-    }
-block_33:
     return 0;
 }

@@ -1,4 +1,5 @@
 //! 0x003A510C sub_main_003A510C
+//@flags: fpregNoai
 #include "types.h"
 #include "Vec3.h"
 #include "nw_gfx_SceneContext.h"

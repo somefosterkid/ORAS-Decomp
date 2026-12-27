@@ -96,7 +96,7 @@ extern "C" void sub_main_00545A68(u8 *arg0, s32 arg1, u8 arg2, s32 arg3, f32 arg
             goto block_8;
         }
     } else {
-        sub_main_00547A9C(arg_s1, arg_s1, arg3, arg0, arg3);
+        sub_main_00547A9C(arg_s1, arg_s2, arg3, arg0, arg3);
         return;
 block_8:
         if (!(!(arg1 & 1))) {

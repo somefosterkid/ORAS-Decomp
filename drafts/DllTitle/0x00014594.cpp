@@ -102,17 +102,24 @@ extern "C" void sub_DllTitle_00014594(Unk_DllTitle_flow_00014214_A0 *arg0) {
     u8 temp_r0_3_c;
     u8 *temp_r1;
     u8 *var_r2;
-    if (arg0->m_c != 1) {
+    s32 h2 = arg0->m_c;
+    u8 ** h3;
+    if (h2 != 1) {
         if (sub_DllTitle_0000D850(arg0) != 0 && arg0->m_c != 4) {
+            s32 h1;
+            h1 = 0;
             var_r7 = 0;
-            var_r5 = 0;
+            var_r5 = h1;
             do {
+                u8 * h5 = (u8 *)arg0;
                 if (!((M2C_FIELD((((u8 *)arg0) + (var_r5 * 4)), s32 *, 0x474)) < 0)) {
-                    temp_r0_2 = M2C_FIELD((((u8 *)arg0) + ((M2C_FIELD((((u8 *)arg0) + (var_r5 * 4)), s32 *, 0x474)) * 4)), u8 ***, 0x2F4);
+                    h3 = M2C_FIELD((((u8 *)arg0) + ((M2C_FIELD((((u8 *)arg0) + (var_r5 * 4)), s32 *, 0x474)) * 4)), u8 ***, 0x2F4);
+                    temp_r0_2 = h3;
                     M2C_FIELD(*temp_r0_2, s32 (**)(u8 **, s32 *), 0x10)(temp_r0_2, &sp0);
-                    sp0 = M2C_FIELD(*M2C_FIELD((((u8 *)arg0) + (M2C_FIELD((((u8 *)arg0) + (var_r5 * 4)), s32 *, 0x474) * 4)), u8 ***, 0x2F4), s32 (**)(...), 0x20)(M2C_FIELD((((u8 *)arg0) + (M2C_FIELD((((u8 *)arg0) + (var_r5 * 4)), s32 *, 0x474) * 4)), u8 ***, 0x2F4)) - sp0;
+                    sp0 = M2C_FIELD(*M2C_FIELD((((u8 *)arg0) + (M2C_FIELD((((u8 *)arg0) + (var_r5 * 4)), s32 *, 0x474) * 4)), u8 ***, 0x2F4), s32 (**)(...), 0x20)(M2C_FIELD(((h5) + (M2C_FIELD((((u8 *)arg0) + (var_r5 * 4)), s32 *, 0x474) * 4)), u8 ***, 0x2F4)) - sp0;
+                    s32 h7 = M2C_FIELD((((u8 *)arg0) + (M2C_FIELD((((u8 *)arg0) + (var_r5 * 4)), s32 *, 0x474) * 4)), s32 *, 0x454);
                     ptr0 = M2C_FIELD(((u8 *)arg0), s32 **, 0x18);
-                    sub_DllTitle_000127B0(*ptr0, M2C_FIELD((((u8 *)arg0) + (M2C_FIELD((((u8 *)arg0) + (var_r5 * 4)), s32 *, 0x474) * 4)), s32 *, 0x454), &sp4);
+                    sub_DllTitle_000127B0(*ptr0, h7, &sp4);
                     if (sp4 == 0 && sp0 > 0) {
                         var_r7 = 1;
                     }
@@ -134,10 +141,13 @@ extern "C" void sub_DllTitle_00014594(Unk_DllTitle_flow_00014214_A0 *arg0) {
                 arg0->m_c = 7;
                 return;
             }
-            if (arg0->m_c == 3) {
+            if (arg0->m_c != 3) {
+                arg0->m_c = 8;
+            } else {
                 var_r0 = 0;
                 for (;;) {
-                    temp_r1 = ((u8 *)arg0) + (var_r0 * 4);
+                    u32 h0 = var_r0 * 4;
+                    temp_r1 = ((u8 *)arg0) + (h0);
                     temp_r2 = M2C_FIELD(temp_r1, s32 *, 0x474);
                     if (temp_r2 >= 0) {
                         var_r2 = ((u8 *)arg0) + (temp_r2 * 0x28) + 0x314;
@@ -149,7 +159,9 @@ extern "C" void sub_DllTitle_00014594(Unk_DllTitle_flow_00014214_A0 *arg0) {
                                 var_r2 = (u8 *)2;
                             }
                         }
-                        if (!((s32) var_r2 <= (s32) (M2C_FIELD(temp_r1, s32 *, 0x47C) - M2C_FIELD(temp_r1, s32 *, 0x484)))) {
+                        u8 * h6 = temp_r1;
+                        s32 h4 = M2C_FIELD(h6, s32 *, 0x47C) - M2C_FIELD(h6, s32 *, 0x484);
+                        if (!((s32) var_r2 <= (s32) (h4))) {
                             arg0->m_c = 8;
                         }
                     }
@@ -158,8 +170,6 @@ extern "C" void sub_DllTitle_00014594(Unk_DllTitle_flow_00014214_A0 *arg0) {
                         return;
                     }
                 }
-            } else {
-                arg0->m_c = 8;
             }
         }
     } else {

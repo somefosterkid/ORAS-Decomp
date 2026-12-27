@@ -17,13 +17,17 @@ extern "C" void sub_main_004B992C(nw::gfx::ProjectionRectOwner *self, f32 *left,
     f32 width = rect.m_AspectRatio * ((f32) (rect.m_Height));
     {
         Vec2f center = rect.m_Center;
-        f32 r = Value1(center.x, width, 0.5f);
+        f32 h3 = 0.5f;
+        f32 r = Value1(center.x, width, h3);
+        f32 h0 = center.y;
+        f32 h4 = width;
         {
-            f32 t = Value2(center.y, rect.m_Height, 0.5f);
-            f32 b = center.y - ((f32) (rect.m_Height)) * 0.5f;
-            f32 l = center.x - width * 0.5f;
+            f32 t = Value2(h0, rect.m_Height, h3);
+            f32 b = center.y - ((f32) (rect.m_Height)) * h3;
+            f32 h1 = h4;
+            f32 l = center.x - h1 * h3;
             if (left != 0) {
-                *left = ((f32) (center.x - width * 0.5f));
+                *left = ((f32) (center.x - h4 * h3));
             }
             if (right != 0) {
                 *right = r;
@@ -32,7 +36,8 @@ extern "C" void sub_main_004B992C(nw::gfx::ProjectionRectOwner *self, f32 *left,
                 *bottom = b;
             }
             if (top != 0) {
-                *top = t;
+                f32 h2 = t;
+                *top = h2;
             }
         }
     }

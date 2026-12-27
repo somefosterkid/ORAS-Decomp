@@ -113,17 +113,18 @@ extern "C" void sub_DllPhotoSaverSecretBase_00001390(Unk_DllPhotoSaverSecretBase
     u32 temp_r0_2;
     u8 **var_r5;
     sub_DllPhotoSaverSecretBase_00000348(0x20);
+    u8 * h0 = (u8 *)arg0;
     temp_ip = 4 * 0x100;
     var_r1 = temp_ip * 0x200;
     if (!(((((temp_ip * 0) + (((4 / 16777216) * 0x200) + ((4 * 0x100) / 8388608))) ^ 0) | (var_r1 ^ var_r1)) == 0)) {
         var_r1 = 0;
     }
     temp_r6 = sub_DllPhotoSaverSecretBase_00000308(M2C_FIELD(((u8 *)arg0), s32 *, 0x30), var_r1, 0x80);
-    temp_r0 = sub_DllPhotoSaverSecretBase_00000180(0x88, M2C_FIELD(((u8 *)arg0), void **, 0x2C));
+    temp_r0 = sub_DllPhotoSaverSecretBase_00000180(0x88, M2C_FIELD((h0), void **, 0x2C));
     if (!(temp_r0 != 0)) {
         var_r5 = 0;
     } else {
-        var_r5 = sub_DllPhotoSaverSecretBase_00000350(temp_r0, (*(s32 *)&arg0->m_2c), M2C_FIELD((((u8 *)arg0) + 0x2C), s32 *, 4), 0x11C5);
+        var_r5 = sub_DllPhotoSaverSecretBase_00000350(temp_r0, (*(s32 *)&arg0->m_2c), M2C_FIELD(((h0) + 0x2C), s32 *, 4), 0x11C5);
     }
     sub_DllPhotoSaverSecretBase_00000358(var_r5, 0x130000, 0x190, 0xF0, 0);
     temp_r0_2 = sub_DllPhotoSaverSecretBase_00000360(var_r5, (*(s32 *)&arg0->m_24), 0, 0x200, 0x100, 0, 0, 0x50);
@@ -131,7 +132,7 @@ extern "C" void sub_DllPhotoSaverSecretBase_00001390(Unk_DllPhotoSaverSecretBase
     case 1:
         goto sw0_1;
     case 2:
-        M2C_FIELD(((u8 *)arg0), s8 *, 0x54) = 1;
+        M2C_FIELD((h0), s8 *, 0x54) = 1;
         goto block_16;
     case 3:
         goto sw0_3;
@@ -149,10 +150,10 @@ sw0_1:
     goto block_16;
 sw0_2:
 sw0_3:
-    M2C_FIELD(((u8 *)arg0), s8 *, 0x54) = 1;
+    M2C_FIELD((h0), s8 *, 0x54) = 1;
     goto block_16;
 sw0_4:
-    sub_DllPhotoSaverSecretBase_00000604(((u8 *)arg0), var_r5);
+    sub_DllPhotoSaverSecretBase_00000604((h0), var_r5);
 sw0_0:
 block_16:
     sub_DllPhotoSaverSecretBase_00000368(var_r5);

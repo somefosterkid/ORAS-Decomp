@@ -22,16 +22,15 @@ extern u8 data_00011410[];
 extern "C" void sub_DllSkyTrip_000077B8(u8 *param_1)
 {
     undefined4 *puVar1;
-    int iVar4;
     float fVar6;
     uint uVar7;
     int iVar8;
     int iVar9;
     float fVar10;
+    int iVar4;
     float fVar11;
     float fVar12;
     float fVar13;
-    float fVar14;
     float fVar15;
     Vec3 fStack_38;
     fVar6 = 0.000000000e+00f;
@@ -49,8 +48,9 @@ extern "C" void sub_DllSkyTrip_000077B8(u8 *param_1)
         sub_DllSkyTrip_000004F8(((int)data_DllSkyTrip_0001141C));
     }
     iVar4 = ((int)data_DllSkyTrip_0000DD20);
-    iVar8 = iVar4 + 0x24;
     uVar7 = 0;
+    iVar8 = iVar4 + 0x24;
+    float fVar14;
     iVar9 = iVar8 + 0x24;
     fVar13 = 5.000000000e+02f;
     fVar14 = 1.000000015e-01f;
@@ -59,20 +59,24 @@ extern "C" void sub_DllSkyTrip_000077B8(u8 *param_1)
         float *pfVar5;
         pfVar5 = (float *)(puVar1 + uVar7 * 3);
         fStack_38 = *(Vec3 *)pfVar5;
-        sub_DllSkyTrip_0000704C(param_1,&fStack_38.x);
-        fVar10 = sub_DllSkyTrip_00006A38(*(int *)(param_1 + 0x164), *(float *)(param_1 + 0xc) + fStack_38.x, *(float *)(param_1 + 0x14) + fStack_38.z);
-        fVar11 = *(float *)(param_1 + 0x10);
+        u8 * h1 = param_1;
+        sub_DllSkyTrip_0000704C(h1,&fStack_38.x);
+        fVar10 = sub_DllSkyTrip_00006A38(*(int *)(h1 + 0x164), *(float *)(h1 + 0xc) + fStack_38.x, *(float *)(h1 + 0x14) + fStack_38.z);
+        fVar11 = *(float *)(h1 + 0x10);
         if (fVar10 < fVar6) {
             fVar10 = fVar13;
         }
         if (fVar11 < fVar10) {
             fVar12 = *(float *)(iVar4 + uVar7 * 4);
+            s32 h0 = 4;
             fVar10 = (fVar10 - fVar11) * fVar12;
             fVar12 = fVar10 * fVar14 * fVar12;
-            *(float *)(param_1 + 0x10) = fVar11 + fVar10;
-            *(float *)(param_1 + 0x24) = *(float *)(param_1 + 0x24) + *(float *)(iVar8 + uVar7 * 4) * fVar12;
-            *(float *)(param_1 + 0x38) = *(float *)(param_1 + 0x38) + *(float *)(iVar9 + uVar7 * 4) * fVar12;
-            *(float *)(param_1 + 0x60) = *(float *)(param_1 + 0x60) - fVar12 * fVar15;
+            u8 * h3 = h1 + 0x24;
+            u32 h2 = iVar9 + uVar7 * h0;
+            *(float *)(h1 + 0x10) = fVar11 + fVar10;
+            *(float *)(h3) = *(float *)(h1 + 0x24) + *(float *)(iVar8 + uVar7 * 4) * fVar12;
+            *(float *)(h1 + 0x38) = *(float *)(h1 + 0x38) + *(float *)(h2) * fVar12;
+            *(float *)(h1 + 0x60) = *(float *)(h1 + 0x60) - fVar12 * fVar15;
         }
         uVar7 = uVar7 + 1;
     } while (uVar7 < 9);

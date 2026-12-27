@@ -35,7 +35,7 @@ extern "C" void sub_DllGts_0000CF10(Unk_DllPssRuleSelectVtable_000032E8 *param_1
     sub_DllGts_000001FC(0, 0, 0);
   }
   sub_DllGts_0000C880(param_1,param_2_c);
-  *(int *)(param_1->unk_84 + 0x14) = param_2_c;
+  param_1->m_84[0].m_14 = param_2_c;
   return;
 }
 

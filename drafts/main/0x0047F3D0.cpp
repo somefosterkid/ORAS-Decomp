@@ -1,7 +1,7 @@
 //! 0x0047F3D0 sub_main_0047F3D0
 #include "Unk_Spread47F.h"
 #include "types.h"
-static __forceinline f32 AtLeast(f32 v, f32 low)
+static __forceinline f32 AtLeast(const f32 &v, f32 low)
 {
     if (v >= low) {
         return v;
@@ -9,12 +9,7 @@ static __forceinline f32 AtLeast(f32 v, f32 low)
     return low;
 }
 static __forceinline void Piece1(Unk_Spread47F *p, f32 c, f32 v) { p -> m_44 = c * 0.2f - v ; }
-extern "C" void sub_main_0047F3D0(Unk_Spread47F *p) {
-    f32 a = p->m_10 * p->m_0C;
-    f32 c = p->m_18;
-    f32 d = p->m_14;
-    f32 cc = c * c;
-    f32 n = a * cc;
+static inline void Part_sub_main_0047F3D0(Unk_Spread47F *p, f32 a, const f32 &c, f32 d, f32 n) {
     f32 d_in = d;
     f32 dd = d_in * d_in;
     f32 ac = a * c;
@@ -45,4 +40,12 @@ extern "C" void sub_main_0047F3D0(Unk_Spread47F *p) {
     p->m_58[3] = y + q * 3.0f;
     p->m_48[2] = (p->m_00) * (v * -2.0f);
     p->m_48[3] = (p->m_00) * (v * -3.0f);
+}
+extern "C" void sub_main_0047F3D0(Unk_Spread47F *p) {
+    f32 a = p->m_10 * p->m_0C;
+    f32 c = p->m_18;
+    f32 d = p->m_14;
+    f32 cc = c * c;
+    f32 n = cc * a;
+    Part_sub_main_0047F3D0(p, a, c, d, n);
 }

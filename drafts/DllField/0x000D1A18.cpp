@@ -68,12 +68,12 @@ extern "C" uint sub_DllField_000D1A18(u8 *param_1,uint param_2,uint param_3,uint
                     } while (iVar3 < (u16)((int)uVar2));
                 }
                 uVar7 = uVar7 + 1;
-                if (uVar2 + uVar7 == 300) {
+                if ((u16)uVar2 + uVar7 == 300) {
                     return uVar7;
                 }
             }
         }
-LAB_000d1aa4:
+LAB_000d1aa4: ;
     }
     return uVar7;
 }

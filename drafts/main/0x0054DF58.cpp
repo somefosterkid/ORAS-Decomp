@@ -8,8 +8,14 @@ template <typename It, typename F> static inline F ForEach(It first, It last, F 
     return f;
 }
 extern "C" Unk_RenderFunctorB sub_main_0054DF58(Unk_RenderElement* first, Unk_RenderElement* last, Unk_RenderFunctorB f) {
-  Unk_RenderFunctorB f_c = f;
-  Unk_RenderElement* first_l = first;
-  Unk_RenderElement* last_l = last;
-    return ForEach(first_l, last_l, f_c);
+    Unk_RenderElement* first_l;
+    Unk_RenderElement* h0_1 = last;
+    Unk_RenderElement* h0_0 = first;
+    first_l = h0_0;
+    first_l = first_l;
+    Unk_RenderElement * h0_2 = first_l;
+    f = f;
+    Unk_RenderElement* last_l = h0_1;
+    last_l = last_l;
+    return ForEach(h0_2, last_l, f);
 }

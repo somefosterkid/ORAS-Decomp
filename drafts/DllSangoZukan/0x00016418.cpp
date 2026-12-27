@@ -233,7 +233,7 @@ extern "C" void sub_DllSangoZukan_00016418(Unk_ZukanSaveOwner *self, u16 *count,
     u32 found = sub_DllSangoZukan_00000BC0(self->m_4c);
     if (national == 0) {
         s16 total = self->m_2c;
-        s16 last = 0;
+        u16 last = 0;
         s16 n = 0;
         switch (sort) {
         case 0:
@@ -460,7 +460,6 @@ extern "C" void sub_DllSangoZukan_00016418(Unk_ZukanSaveOwner *self, u16 *count,
         u8 *save = self->m_18->m_0->m_13648;
         for (s32 i = 1; i <= 0x2D1; i++) {
             if (self->m_50[i].m_seen) {
-                
                 sub_DllSangoZukan_00000918(save, i, self->m_50[i].m_sex, self->m_50[i].m_rare, self->m_50[i].m_form);
             }
         }

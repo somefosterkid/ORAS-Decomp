@@ -15,14 +15,18 @@ extern "C" void sub_main_004A78A4(const Unk_RecordSource_004A78A4 *src, Unk_Reco
     dst->m_1bhi = src_s->m_15hi;
     dst->m_1d = src_s->m_16;
     dst->m_1c = src_s->m_17;
-    dst->m_1e = src_s->m_18;
+    s16 h1 = src_s->m_18;
+    dst->m_1e = h1;
     dst->m_20 = src_s->m_1a;
     dst->m_22 = src_s->m_1c;
     dst->m_24 = src_s->m_1e;
     sub_main_004CF360(src_s->m_28, dst->m_name, 13);
     for (s32 i = 0; i < 0x14; i++) {
-        if (src_s->m_2c->m_04[i] == 0) break;
-        dst->m_4a[static_cast<u16>(i)] = src_s->m_2c->m_04[static_cast<u16>(i)];
+        if (src_s->m_2c->m_04[i] == 0) {
+            break;
+        }
+        s32 h0 = static_cast<u16>(i);
+        dst->m_4a[static_cast<u16>(i)] = src_s->m_2c->m_04[h0];
     }
     dst->m_28 = src_s->m_20;
     dst->m_2c = src_s->m_24;

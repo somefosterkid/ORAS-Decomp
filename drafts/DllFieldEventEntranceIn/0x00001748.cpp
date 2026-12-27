@@ -1,5 +1,10 @@
 //! DllFieldEventEntranceIn:0x00001748 sub_DllFieldEventEntranceIn_00001748
 #include "types.h"
+#include "DllFieldEventEntranceIn/Unk_DllFieldEventEntranceIn_vtable_00002890.h"
+#include "DllFieldEventEntranceIn/Unk_EntranceInCamLook.h"
+#include "DllFieldEventEntranceIn/sub_DllFieldEventEntranceIn_00000238.h"
+#include "DllFieldEventEntranceIn/sub_DllFieldEventEntranceIn_00000240.h"
+#include "DllFieldEventEntranceIn/sub_DllFieldEventEntranceIn_00000250.h"
 #include "DllFieldEventEntranceIn/Unk_DllFieldEventEntranceIn_vtable_000028E0.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
@@ -84,24 +89,20 @@ template <class T, class U> static inline T M2C_bitcast(U x) { return sizeof(T) 
 
 
 extern "C" s32 sub_DllFieldEventEntranceIn_000001B0(int, int, int, int);
-extern "C" u8 *sub_DllFieldEventEntranceIn_000001B8(s32);
-extern "C" s32 sub_DllFieldEventEntranceIn_000001C0(s32);
-extern "C" s8 sub_DllFieldEventEntranceIn_00000238(u8 *);
-extern "C" s32 sub_DllFieldEventEntranceIn_00000240(s32, u8 *, int);
-extern "C" s32 sub_DllFieldEventEntranceIn_00000250(s32);
-extern "C" s32 sub_DllFieldEventEntranceIn_00000258(s32);
-extern "C" s32 sub_DllFieldEventEntranceIn_00000268(s32, int);
-extern "C" s32 sub_DllFieldEventEntranceIn_000002A8(s32);
-extern "C" s32 sub_DllFieldEventEntranceIn_000002B0(u8 *, int, int);
+extern "C" s32 sub_DllFieldEventEntranceIn_000001C0(FieldMoveActor *);
+extern "C" s32 sub_DllFieldEventEntranceIn_00000258(FieldMoveActor *);
+extern "C" s32 sub_DllFieldEventEntranceIn_00000268(FieldMoveActor *, int);
+extern "C" s32 sub_DllFieldEventEntranceIn_000002A8(Unk_DllField_Sys_00032F8C *);
+extern "C" s32 sub_DllFieldEventEntranceIn_000002B0(Unk_CamActor *, int, int);
 extern "C" s32 sub_DllFieldEventEntranceIn_000002B8(s32, int);
 extern "C" s32 sub_DllFieldEventEntranceIn_000002C0(s32);
 extern "C" s32 sub_DllFieldEventEntranceIn_000002C8(int);
 extern "C" s32 sub_DllFieldEventEntranceIn_000002D0(...);
-extern "C" s32 sub_DllFieldEventEntranceIn_000002D8(s32, s32, s32, f32);
+extern "C" s32 sub_DllFieldEventEntranceIn_000002D8(FieldMoveActor *, s32, s32, f32);
 extern "C" s32 sub_DllFieldEventEntranceIn_000002E0(int);
 extern "C" f32 sub_DllFieldEventEntranceIn_000002E8(s32);
 extern "C" f32 sub_DllFieldEventEntranceIn_000002F0(s32);
-extern "C" s32 sub_DllFieldEventEntranceIn_00000300(s32, int);
+extern "C" s32 sub_DllFieldEventEntranceIn_00000300(FieldMoveActor *, int);
 
 
 
@@ -123,27 +124,27 @@ extern "C" s32 sub_DllFieldEventEntranceIn_00000300(s32, int);
 
 extern "C" s32 sub_DllFieldEventEntranceIn_00001748(Unk_DllFieldEventEntranceIn_vtable_000028E0 *arg0) {
     f32 temp_s16;
-    s32 temp_r0;
-    s32 temp_r1;
+    FieldMoveActor *temp_r0;
     s32 temp_r7;
-    u8 *temp_r5;
+    Unk_CamActor *temp_r5;
 
-    temp_r5 = sub_DllFieldEventEntranceIn_000001B8((*(s32 *)&arg0->m_1c));
-    temp_r7 = sub_DllFieldEventEntranceIn_000002A8((*(s32 *)&arg0->m_1c));
-    temp_r0 = M2C_FIELD(temp_r5, s32 *, 0xC);
-    switch (*(s32 *)&arg0->m_54) {
+    Unk_CamActor *obj = sub_DllFieldEventEntranceIn_000001B8(arg0->m_1c);
+    temp_r5 = obj;
+    temp_r7 = sub_DllFieldEventEntranceIn_000002A8(arg0->m_1c);
+    temp_r0 = obj->m_c;
+    switch (arg0->m_54) {
     case 0:
     arg0->m_58.m_0 = 0xEF;
     arg0->m_58.m_2 = sub_DllFieldEventEntranceIn_00000238(temp_r5);
     arg0->m_58.m_3 = 1;
-    sub_DllFieldEventEntranceIn_00000240(temp_r0, ((u8 *)arg0) + 0x58, 1);
-    (*(s32 *)&arg0->m_54) = (s32) ((*(s32 *)&arg0->m_54) + 1);
+    sub_DllFieldEventEntranceIn_00000240(temp_r0, &arg0->m_58, 1);
+    arg0->m_54 = arg0->m_54 + 1;
     break;
     case 1:
-    if (sub_DllFieldEventEntranceIn_00000250(temp_r0) == 0) break;
+    if (sub_DllFieldEventEntranceIn_00000250(obj->m_c) == 0) break;
     sub_DllFieldEventEntranceIn_000002B0(temp_r5, 0, 1);
     sub_DllFieldEventEntranceIn_000002B8(temp_r7, 0x1C);
-    (*(s32 *)&arg0->m_54) = (s32) ((*(s32 *)&arg0->m_54) + 1);
+    arg0->m_54 = arg0->m_54 + 1;
     break;
     case 2:
     if (sub_DllFieldEventEntranceIn_000002C0(temp_r7) == 0) break;
@@ -155,7 +156,7 @@ extern "C" s32 sub_DllFieldEventEntranceIn_00001748(Unk_DllFieldEventEntranceIn_
     sub_DllFieldEventEntranceIn_00000268(temp_r0, 0x01000000);
     sub_DllFieldEventEntranceIn_000002D8(temp_r0, 0, 0, 0.0f);
     sub_DllFieldEventEntranceIn_000002E0(0x1A);
-    (*(s32 *)&arg0->m_54) = (s32) ((*(s32 *)&arg0->m_54) + 1);
+    arg0->m_54 = arg0->m_54 + 1;
     break;
     case 3:
     temp_s16 = sub_DllFieldEventEntranceIn_000002E8(sub_DllFieldEventEntranceIn_00000258(temp_r0));

@@ -38,35 +38,50 @@ extern "C" void *sub_DllBattle_0006FCCC(void *queue, u32 kind, u32 id);
 typedef s8  M2C_UNK8;
 extern "C" undefined4 sub_DllBattle_0002EA58(undefined4 param_1,BtlServerFlow *param_2,u8 *param_3,undefined4 param_4, undefined4 param_5,uint param_6)
 {
+    undefined4 h0 = param_4;
+    short h1 = *(short *)(param_3 + 0x116);
+    uint h10 = param_6;
     s32 kept = 0x186;
+    uint h3 = param_6;
+    uint h8 = h3;
     {
         uint uCount;
-        uCount = 0;
-        if ((((*(short *)(param_3 + 0x116) != 0) && (uCount = 1, *(short *)(param_3 + 0x124) != 0)) && (uCount = 2, *(short *)(param_3 + 0x132) != 0)) && (uCount = 3, *(short *)(param_3 + 0x140) != 0)) {
+        s32 h5 = 0;
+        uCount = h5;
+        if ((((h1 != 0) && (uCount = 1, *(short *)(param_3 + 0x124) != 0)) && (uCount = 2, *(short *)(param_3 + 0x132) != 0)) && (uCount = 3, *(short *)(param_3 + 0x140) != 0)) {
             uCount = 4;
         }
-        if ((uCount & 0xff) > param_6) {
+        uint h12 = param_6;
+        if (((s16)uCount & 0xff) > h12) {
+            u32 h6 = h8 * 0xe;
             byte bVar1 = *(byte *)(param_3 + 0x19);
-            param_3 = param_3 + param_6 * 0xe;
+            param_3 = param_3 + h6;
             if (*(short *)(param_3 + 0x116) == 0) {
-                sub_DllBattle_000003A8(0, 0, 0);
+                s32 h2 = 0;
+                sub_DllBattle_000003A8(h2, h2, (s8)h2);
             }
-            uint uVar6 = (uint)*(byte *)(param_3 + 0x119) - (uint)*(byte *)(param_3 + 0x118) & 0xff;
-            uint uVar4 = sub_DllBattle_000003C0(data_DllBattle_001092B0.m_items,param_4,0x3d);
-            bool bVar7 = 0x7e < uVar4;
-            if (uVar4 != 0x7f) {
-                bVar7 = uVar4 <= uVar6;
+            u8 * h13 = param_3 + 0x119;
+            u8 * h7 = param_3 + 0x118;
+            byte h9 = *(byte *)(h7);
+            uint h14 = (uint)*(byte *)(h13);
+            h14 = (s16)h14 - (uint)h9 & 0xff;
+            h12 = sub_DllBattle_000003C0(data_DllBattle_001092B0.m_items,h0,0x3d);
+            bool bVar7 = 0x7e < h12;
+            if (h12 != 0x7f) {
+                uint h4 = h14;
+                bVar7 = h12 <= h4;
             }
-            if (bVar7 && (uVar4 != 0x7f && uVar4 != uVar6)) {
-                uVar6 = uVar4 & 0xff;
+            bool h11 = bVar7 && (h12 != 0x7f && h12 != h14);
+            if (h11) {
+                h14 = h12 & 0xff;
             }
-            if (uVar6 != 0) {
-                
+            h14 = h14;
+            if (h14 != 0) {
                 s32 arg1_1 = 8;
                 Btl_CmdKind08 *cmd = static_cast<Btl_CmdKind08 *>(sub_DllBattle_0006FCCC(&param_2->m_state, arg1_1, bVar1));
-                cmd->m_4 = uVar6;
+                cmd->m_4 = h14;
                 cmd->m_5 = bVar1;
-                cmd->m_6 = param_6;
+                cmd->m_6 = h10;
                 cmd->m_7 |= 2;
                 Unk_00051210 *str = &cmd->m_8;
                 str->Setup(2, kept);

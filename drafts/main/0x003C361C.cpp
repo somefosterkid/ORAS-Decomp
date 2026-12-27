@@ -85,43 +85,57 @@ template <class T, class U> static inline T M2C_bitcast(U x) { return sizeof(T) 
 
 extern "C" s32 sub_main_004CFFF4(u8 *, u8 *, u8 *);
 
+//! 0x003C361C sub_main_003C361C
 extern "C" u8 sub_main_003C361C(u8 *arg0, u8 *arg1, u8 *arg2) {
-    u8 *var_r2;
-    s8 temp_r4;
     s32 var_r0;
+    u8 *var_r2;
+    u8 h9;
+    s8 temp_r4;
     u8 *temp_ip;
     s32 var_r2_2;
-    u8 temp_r1;
     u8 temp_r3;
     u8 *temp_ip_2;
     u8 *temp_r6;
+    u8 * temp_r6_in;
     var_r2 = arg2;
+    u8 temp_r1;
     temp_ip = M2C_FIELD(arg0, u8 **, 0x110);
     if (temp_ip != 0) {
         temp_r3 = *temp_ip;
         temp_ip_2 = temp_ip + 1;
-        u8 * arg0_in = arg0;
+        u32 h6 = (u32) temp_r3;
+        u8 * h1 = arg0;
+        u8 * arg0_in = h1;
         s32 var_r1 = 0;
+        u8 * h13 = temp_ip_2;
         if (*var_r2 != 0) {
             do {
                 temp_r4 = *var_r2;
                 var_r2 += 1;
                 var_r1 = (var_r1 * 0x83) ^ temp_r4;
             } while (*var_r2 != 0);
-            var_r2_2 = (s32) (temp_ip_2 + temp_r3 + 3) & ~3;
+            h9 = temp_r3;
+            u32 h12 = (s32) (temp_ip_2 + h9 + 3);
+            u32 h0 = h12 & ~3;
+            var_r2_2 = h0;
         } else {
-            var_r2_2 = (s32) (temp_ip_2 + temp_r3 + 3) & ~3;
+            var_r2_2 = (s32) (h13 + temp_r3 + 3) & ~3;
         }
         u32 var_r4 = 0;
-        while ((u32) temp_r3 > var_r4) {
+        while (h6 > var_r4) {
             u8 *temp_r2 = (u8 *) (var_r2_2 + 4);
-            if (M2C_FIELD(var_r2_2, s32 *, 0) == var_r1) {
+            s32 h2 = 0;
+            s32 h3 = var_r1;
+            s32 h11 = 0;
+            if (M2C_FIELD(var_r2_2, s32 *, 0) == h3) {
                 if (arg1 != 0) {
-                    temp_r1 = M2C_FIELD((temp_ip_2 + var_r4), u8 *, 0);
+                    temp_r1 = M2C_FIELD((temp_ip_2 + var_r4), u8 *, h2);
                     s32 lim = M2C_FIELD(arg0_in, u8 *, 0x48);
-                    s32 ch = temp_r1;
-                    if (lim > ch) {
-                        var_r0 = (temp_r1 * M2C_FIELD(arg0_in, u16 *, 0x4C)) + M2C_FIELD(arg0_in, s32 *, 0x40);
+                    u8 h5 = temp_r1;
+                    s32 ch = h5;
+                    if ((u8)lim > ch) {
+                        u8 h4 = temp_r1;
+                        var_r0 = (M2C_FIELD(arg0_in, u16 *, 0x4C) * h4) + M2C_FIELD(arg0_in, s32 *, 0x40);
                     } else {
                         {
                             s32 rc = M2C_FIELD(arg0_in, s32 *, 0x40);
@@ -130,16 +144,19 @@ extern "C" u8 sub_main_003C361C(u8 *arg0, u8 *arg1, u8 *arg2) {
                     }
                     temp_r6 = (u8 *) (var_r0 + 0x30);
                     sub_main_004CFFF4(temp_r6, arg1, temp_r2);
-                    u8 * temp_r6_in = temp_r6;
+                    temp_r6_in = temp_r6;
                     f32 c = M2C_FIELD(temp_r6_in, f32 *, 0xC);
                     f32 ahead = M2C_FIELD(temp_r6_in, f32 *, 0x1C);
                     f32 a0 = M2C_FIELD(arg1, f32 *, 0);
                     f32 ahead_2 = M2C_FIELD(temp_r6_in, f32 *, 0x2C);
-                    M2C_FIELD(arg1, f32 *, 0) = (f32) (a0 + c);
-                    M2C_FIELD(arg1, f32 *, 4) = (f32) (M2C_FIELD(arg1, f32 *, 4) + ahead);
-                    M2C_FIELD(arg1, f32 *, 8) = (f32) (M2C_FIELD(arg1, f32 *, 8) + ahead_2);
+                    M2C_FIELD(arg1, f32 *, h11) = (f32) (a0 + c);
+                    
+                    M2C_FIELD(arg1, f32 *, 4) = (f32) (ahead + (M2C_FIELD(arg1, f32 *, 4)));
+                    f32 h8 = (f32) (M2C_FIELD(arg1, f32 *, 8) + ahead_2);
+                    M2C_FIELD(arg1, f32 *, 8) = h8;
                 }
-                return (u8) (var_r4 + 1);
+                s32 h10 = var_r4 + 1;
+                return (u8) (h10);
             }
             var_r4 += 1;
             var_r2_2 = (s32) (temp_r2 + 0xC);

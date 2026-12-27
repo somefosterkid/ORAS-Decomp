@@ -124,13 +124,15 @@ extern "C" void sub_DllSparringMenu_00003898(u8 *arg0) {
     u8 *temp_r1;
     u8 *temp_r3;
     u8 *temp_r3_2;
-    s32 *temp_r8;
-    var_sl = 0;
     var_sb = 0;
+    s32 h10 = 0;
+    s32 *temp_r8;
+    var_sl = h10;
 loop_1:
     var_r5 = 1;
     var_r7 = 0;
-    temp_r0 = *((s32 *)((u8 *)(&data_DllSparringMenu_00006840) + (var_sb * 0xC)));
+    u8 * h5 = (u8 *)(&data_DllSparringMenu_00006840);
+    temp_r0 = *((s32 *)(h5 + (var_sb * 0xC)));
     switch (temp_r0) {
     case 0x14:
     case 0x1A:
@@ -140,7 +142,8 @@ loop_1:
     default:
         temp_r8 = (s32 *)((u8 *)(&data_DllSparringMenu_00006840) + (var_sb * 0xC));
         var_r4 = *((s32 *)((u8 *)(&data_DllSparringMenu_00006840) + (var_sb * 0xC)));
-        if ((s32) M2C_FIELD(temp_r8, s32 *, 4) < var_r4) {
+        s32 * h3 = temp_r8;
+        if ((s32) M2C_FIELD(h3, s32 *, 4) < var_r4) {
             goto block_9;
         }
 loop_6:
@@ -165,7 +168,8 @@ block_19:
         M2C_FIELD(temp_r0_2, s32 *, 0x74) = var_sb;
         M2C_FIELD(temp_r0_2, s32 *, 0x78) = (s32) *((s32 *)((u8 *)(&data_DllSparringMenu_00006840) + (var_sb * 0xC)));
         {
-            s32 *at_2 = &M2C_FIELD(temp_r0_2, s32 *, 0x7C);
+            u8 * h4 = temp_r0_2;
+            s32 *at_2 = &M2C_FIELD(h4, s32 *, 0x7C);
             {
                 s32 *g_4 = &M2C_FIELD(temp_r8, s32 *, 4);
                 *at_2 = (s32) (*g_4);
@@ -181,8 +185,12 @@ block_19:
             goto loop_1;
         }
         M2C_FIELD(arg0, s32 *, 0x44) = (s32) M2C_FIELD(M2C_FIELD(arg0, u8 **, 4), s32 *, 0x48);
-        { u8 * rc = M2C_FIELD(arg0, u8 **, 0x18); temp_r1 = rc; }
-        temp_r0_3 = M2C_FIELD(temp_r1, u8 *, 2);
+        {
+            u8 * rc = M2C_FIELD(arg0, u8 **, 0x18);
+            temp_r1 = rc;
+        }
+        u8 * h9 = temp_r1;
+        temp_r0_3 = M2C_FIELD(h9, u8 *, 2);
         if (temp_r0_3 == 1) {
             goto block_20;
         }
@@ -191,7 +199,8 @@ block_19:
         }
         goto block_34;
 block_16:
-        if (var_r7 == 0) {
+        s32 h1 = var_r7;
+        if (h1 == 0) {
             continue;
         }
         var_sl = 0;
@@ -200,8 +209,12 @@ block_20:
         if (M2C_FIELD(temp_r1, s32 *, 0xC) == 0) {
             goto block_27;
         }
-        { s32 rc = M2C_FIELD(temp_r1, s32 *, 0x10); var_r2 = rc; }
-        var_r0 = 0;
+        {
+            s32 rc = M2C_FIELD(temp_r1, s32 *, 0x10);
+            var_r2 = rc;
+        }
+        s32 h7 = 0;
+        var_r0 = h7;
         if (var_sl <= 0) {
             goto block_34;
         }
@@ -218,7 +231,8 @@ loop_22:
         }
         goto block_34;
 block_27:
-        var_r2 = M2C_FIELD(temp_r1, s32 *, 8);
+        u8 * h0 = temp_r1;
+        var_r2 = M2C_FIELD(h0, s32 *, 8);
         var_r0 = 0;
         if (var_sl <= 0) {
             goto block_34;
@@ -237,7 +251,8 @@ block_32:
         goto block_34;
 block_31:
         var_r0 += 1;
-        if (var_r0 < var_sl) {
+        s32 h8 = var_sl;
+        if (var_r0 < h8) {
             goto loop_28;
         }
 block_34:
@@ -261,9 +276,11 @@ block_37:
             return;
         }
         temp_r5 = M2C_FIELD(temp_r0_5, s32 *, 0xC);
+        s32 h6 = 1;
+        u8 * h2 = (u8 *)(&data_DllSparringMenu_000062B8);
         var_r4_2 = 0;
 loop_39:
-        sub_DllSparringMenu_000004F0(temp_r5, *((u8 *)(&data_DllSparringMenu_000062B8) + (var_r4_2 * 8)), 1);
+        sub_DllSparringMenu_000004F0(temp_r5, *(h2 + (var_r4_2 * 8)), h6);
         var_r4_2 += 1;
         if (var_r4_2 < 3U) {
             goto loop_39;

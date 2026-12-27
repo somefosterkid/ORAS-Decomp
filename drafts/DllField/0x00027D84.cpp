@@ -12,7 +12,7 @@ extern "C" void sub_DllField_00027D84(u8 *param_1, undefined1 param_2)
 {
   undefined4 *puVar1;
   int uVar2;
-  undefined4 uVar3;
+  s32 uVar3;
   undefined4 uVar4;
   
   *(undefined1 *)(param_1 + 4) = param_2;

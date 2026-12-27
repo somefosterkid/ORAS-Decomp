@@ -82,17 +82,20 @@ template <class T, class U> static inline T M2C_bitcast(U x) { return sizeof(T) 
 #define M2C_TAS_B(a) (0)
 
 
-extern "C" s32 sub_00126174(s32 a, s32 b, s32 c);
+extern "C" s32 sub_00126174(s32 a, u32 b, s32 c);
 extern "C" u8 sub_main_0016BD98(...);
 
 
 extern "C" u8 sub_main_00441A7C(u8 arg0, s32 arg1, u32 arg2) {
+    s32 h12 = arg1;
+    s32 h7 = h12;
+    u8 h5 = arg0;
+    bool h4 = 0;
     s32 *var_r7;
-    s32 *val_2;
-    s32 *val;
     u32 temp_r8;
     u8 var_r0;
     u32 var_r4;
+    s32 *val;
     var_r4 = 0;
     do {
         if (!((u32) (u8)var_r4 < 3U)) {
@@ -102,27 +105,34 @@ extern "C" u8 sub_main_00441A7C(u8 arg0, s32 arg1, u32 arg2) {
                 sub_00126174(0, k0, 0);
             }
         } else {
-            temp_r8 = arg0 + (var_r4 * 0xC) + 0xCE0;
-            if (temp_r8 == 0) {
+            temp_r8 = h5 + (var_r4 * 0xC) + 0xCE0;
+            u32 h0 = temp_r8;
+            u32 h10 = temp_r8;
+            if (h10 == 0) {
                 sub_00126174(0, 0, 0);
                 var_r0 = 0;
             } else {
-                var_r7 = M2C_FIELD(temp_r8, s32 **, 4);
-                if (var_r7 == (s32 *)((temp_r8 + 4))) {
+                s32 h6 = 4;
+                var_r7 = M2C_FIELD(h10, s32 **, 4);
+                if (var_r7 == (s32 *)((h10 + h6))) {
                     var_r0 = 0;
                 } else {
                     for (;;) {
-                        val_2 = (s32 *)((u8 *)(var_r7) - 0xD4);
-                        if (sub_main_0016BD98(val_2, arg1) != 0) {
+                        s32 *val_2 = (s32 *)((u8 *)(var_r7) - 0xD4);
+                        if (sub_main_0016BD98(val_2, h7) != 0) {
                             var_r0 = (u8)((s32 *)((u8 *)(var_r7) - 0xD4));
                             break;
                         }
+                        u32 h3 = h0;
+                        u32 h2 = h3 + 4;
                         var_r7 = *(s32 * *)var_r7;
-                        val = (s32 *)((temp_r8 + 4));
-                        if (var_r7 == val) {
-                            var_r0 = 0;
-                            break;
+                        val = (s32 *)((h2));
+                        if (var_r7 != val) {
+                            continue;
                         }
+                        s32 h9 = h4;
+                        var_r0 = h9;
+                        break;
                     }
                 }
             }
@@ -132,9 +142,11 @@ extern "C" u8 sub_main_00441A7C(u8 arg0, s32 arg1, u32 arg2) {
         }
         var_r4 += 1;
     } while ((u32) var_r4 < 3U);
-    var_r0 = sub_main_0016BD98(arg0, arg1, arg2);
+    s32 h8 = h12;
+    s32 h1 = h8;
+    var_r0 = sub_main_0016BD98(h5, h1);
     if (!(var_r0 == 0)) {
-        var_r0 = arg0;
+        var_r0 = h5;
     }
     return var_r0;
 }

@@ -95,11 +95,12 @@ extern "C" void sub_DllNuts_00000750(Unk_DllNuts_this_00000750 *arg0, s32 arg1, 
     f32 temp_s18 = M2C_FIELD(temp_r7, f32 *, 0x68);
     switch (state) {
     case 1:
+        f32 h2 = 99.0f;
         if (M2C_FIELD(temp_r4, u8 *, 0x1C) != 1) {
             var_s16 += 45.0f;
         } else {
             if (M2C_FIELD(temp_r4, s32 *, 0x20) < 5) {
-                var_s16 += 99.0f;
+                var_s16 += h2;
             }
             M2C_FIELD(temp_r4, s32 *, 0x20) = M2C_FIELD(temp_r4, s32 *, 0x20) + 1;
         }
@@ -111,9 +112,10 @@ extern "C" void sub_DllNuts_00000750(Unk_DllNuts_this_00000750 *arg0, s32 arg1, 
             if (temp_ip == 3) {
                 var_r2 = data_DllNuts_0000CE28[arg0_s->m_9C];
             }
+            u8 * h1 = temp_r4;
             if (data_DllNuts_00009048[temp_ip * 990 + var_r2 * 11] >= temp_r1) {
                 M2C_FIELD(temp_r0, u8 *, 0x25) = 1;
-                M2C_FIELD(temp_r4, u8 *, 0x1C) = 1;
+                M2C_FIELD(h1, u8 *, 0x1C) = 1;
                 M2C_FIELD(temp_r4, s32 *, 0x20) = 0;
             } else {
                 M2C_FIELD(temp_r0, u8 *, 0x25) = 0;
@@ -193,7 +195,8 @@ extern "C" void sub_DllNuts_00000750(Unk_DllNuts_this_00000750 *arg0, s32 arg1, 
         M2C_FIELD(temp_r4, s32 *, 0x18) = 0;
         M2C_FIELD(temp_r7, u8 *, 0x6D) = 0;
         if ((s32)arg0_s->m_A4 == arg1) {
-            sub_DllNuts_00000CE8((u8 *)arg0, arg1);
+            u8 * h0 = (u8 *)arg0;
+            sub_DllNuts_00000CE8(h0, arg1);
         }
         if ((s32)arg0->m_A8 == arg1) {
             arg0->m_A8 = -1;
@@ -212,7 +215,10 @@ extern "C" void sub_DllNuts_00000750(Unk_DllNuts_this_00000750 *arg0, s32 arg1, 
     }
     u32 rem = (u32)arg3_in % 10U;
     if (rem != 0) {
-        { (s32)rem; return; }
+        {
+            (s32)rem;
+            return;
+        }
     }
     if (state != 3 && state != 4) {
         return;

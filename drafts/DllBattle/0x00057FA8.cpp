@@ -87,16 +87,22 @@ extern "C" void *sub_DllBattle_000001E8(u32 size, void *heap);
 extern "C" void *sub_DllBattle_00000B50(void *a, void *b);
 extern "C" void sub_DllBattle_00001770(void *a, void *b);
 
+static inline void Part_sub_DllBattle_00057FA8(u8 *obj_s) {
+    {
+        u32 *at_3 = &M2C_FIELD(obj_s, u32 *, 0x30);
+        *at_3 = 0xFFFF;
+    }
+    M2C_FIELD(obj_s, u32 *, 0x34) = 0xFFFF;
+}
 extern "C" __softfp u8 *sub_DllBattle_00057FA8(Unk_main_Heap *heap, u32 arg1, u32 arg2, u32 arg3, u32 w0, u32 w1,
                                                u32 w2, f32 x, f32 y) {
     u32 w2_c2 = w2;
-    u32 arg3_c = arg3;
     u32 w2_c = w2_c2;
+    u32 arg3_c = arg3;
     u8 *obj;
     f32 y_l = y;
     f32 x_l = x;
     u32 w2_l = w2_c;
-    u32 arg3_l = arg3_c;
     u32 arg2_l = arg2;
     Unk_main_Heap * heap_l = heap;
     obj = (u8 *)sub_DllBattle_00001768((u8 *)heap_l + 4) - 4;
@@ -104,11 +110,7 @@ extern "C" __softfp u8 *sub_DllBattle_00057FA8(Unk_main_Heap *heap, u32 arg1, u3
     u8 *obj_s = obj;
     M2C_FIELD(obj_s, f32 *, 0x1C) = x_l;
     M2C_FIELD(obj_s, f32 *, 0x20) = y_l;
-    {
-        u32 *at_3 = &M2C_FIELD(obj_s, u32 *, 0x30);
-        *at_3 = 0xFFFF;
-    }
-    M2C_FIELD(obj_s, u32 *, 0x34) = 0xFFFF;
+    Part_sub_DllBattle_00057FA8(obj_s);
     M2C_FIELD(obj_s, void **, 0xC) = 0;
     M2C_FIELD(obj_s, void **, 0x10) = 0;
     u32 w0_in = w0;
@@ -116,7 +118,7 @@ extern "C" __softfp u8 *sub_DllBattle_00057FA8(Unk_main_Heap *heap, u32 arg1, u3
     M2C_FIELD(obj_s, void **, 0x18) = 0;
     u32 w1_in = w1;
     M2C_FIELD(obj_s, u8 *, 0x24) = 0;
-    M2C_FIELD(obj_s, void **, 0xC) = sub_DllBattle_000001E0(arg1, arg2_l, arg3_l, 0, 0);
+    M2C_FIELD(obj_s, void **, 0xC) = sub_DllBattle_000001E0(arg1, arg2_l, arg3_c, 0, 0);
     if (M2C_FIELD(obj_s, void **, 0x10) != 0) {
         sub_DllBattle_000003A8(0, 0, 0);
     }

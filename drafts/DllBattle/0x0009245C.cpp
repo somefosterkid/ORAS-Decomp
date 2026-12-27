@@ -95,7 +95,7 @@ extern "C" void sub_DllBattle_0009245C(s32 arg0, Unk_DllBattle_Stream * reader, 
     s32 len = (s32)(arg->m_8 - arg->m_4);
     Vec3 rot;
     s32 kind;
-    u8 flags;
+    u32 flags;
     s32 who;
     f32 angle;
     f32 turn;
@@ -112,10 +112,10 @@ extern "C" void sub_DllBattle_0009245C(s32 arg0, Unk_DllBattle_Stream * reader, 
     sub_DllBattle_00001C68(reader_in, &angle, 1);
     sub_DllBattle_00000578(reader_in, &flags, 1);
     sub_DllBattle_00000578(reader_in, &opt, 1);
-    u32 id = (u8)who;
+    u32 id = (s8)who;
     sub_DllBattle_0005AA20(self, id, (u8)kind, &rot, &off.x, &scale.x, &turn, flags, 1);
     self_in_2 = self;
-    sub_DllBattle_0005AA20(self_in_2, id, kind, &pos, &off.x, &scale.x, &turn, flags, 1);
+    sub_DllBattle_0005AA20(self_in_2, (s8)id, kind, &pos, &off.x, &scale.x, &turn, flags, 1);
     rot.x += off.x;
     rot.y += off.y;
     rot.z += off.z;
@@ -129,8 +129,8 @@ extern "C" void sub_DllBattle_0009245C(s32 arg0, Unk_DllBattle_Stream * reader, 
         return;
     }
     M2C_FIELD(self_in_2, Vec3 *, 0x208) = pos;
-    M2C_FIELD(self_in_2, Vec3 *, 0x238) = rot;
     Unk_DllBattle_EffHost * self_in = self_in_2;
+    M2C_FIELD(self_in_2, Vec3 *, 0x238) = rot;
     M2C_FIELD(self_in, u8 *, 0x250) = 1;
     if (angle != 0.0f) {
         sub_DllBattle_00000C48(M2C_FIELD(self_in, Unk_DllBattle_00036A78_Node **, 0x1f4));

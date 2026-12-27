@@ -14,7 +14,6 @@ extern "C" char sub_DllUSR113_00000E54(Unk_DllUSR113_vtable_00002060 *, int);
 extern "C" void sub_DllUSR113_0000110C(Unk_DllUSR113_vtable_00002060 *param_1,int param_2)
 {
     Unk_DllUSR113_SpotStates a;
-    
     Unk_DllUSR113_SpotStates b;
     Unk_DllUSR113_SpotStates c;
     if (param_2 >= 0) {
@@ -24,13 +23,18 @@ extern "C" void sub_DllUSR113_0000110C(Unk_DllUSR113_vtable_00002060 *param_1,in
             b = a;
         }
         if (sub_DllUSR113_00000E54(param_1, param_2) == 2) {
-            b.m_state[param_2] = 3;
-            a = b;
             Unk_DllUSR113_SpotStates *c_at = &c;
-            sub_DllUSR113_000001F0(param_1->m_14, c_at, 0x20);
+            int h1 = param_2;
+            s32 h2 = 0x20;
+            s32 h4 = 1;
+            b.m_state[h1] = 3;
+            Unk_DllUSR113_SpotStates * h5 = param_1->m_14;
+            a = b;
+            sub_DllUSR113_000001F0(h5, c_at, h2, 0);
             return;
         }
     }
-    sub_DllUSR113_000001D8(0, 0, 0);
+    u16 h3 = 0;
+    sub_DllUSR113_000001D8(0, (s16)h3, 0);
     return;
 }

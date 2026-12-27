@@ -89,7 +89,7 @@ extern "C" u8 *sub_main_0046B650(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg
     M2C_FIELD(obj, s8 *, 0x10EC) = (s8)arg5;
     M2C_FIELD(obj, s8 *, 0x10ED) = (s8)arg4;
     M2C_FIELD(obj, u8 **, 0x14) = obj + 0x10C8;
-    if (arg4 == 1) {
+    if ((s16)arg4 == 1) {
         M2C_FIELD(obj, s64 *, 0x10D4) = M2C_FIELD(&data_00589C98, s64 *, 0x64);
         M2C_FIELD(obj, s64 *, 0x10DC) = M2C_FIELD(&data_00589C98, s64 *, 0x6C);
         M2C_FIELD(obj, nw::lyt::Vec2 *, 0x10E4) = M2C_FIELD(&data_00589C98, nw::lyt::Vec2 *, 0x74);

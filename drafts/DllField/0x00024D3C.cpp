@@ -9,7 +9,7 @@ extern "C" s8 sub_DllField_00000BB8(u8 dir, s32 turn);
 extern "C" s32 sub_DllField_00000C00(s32 actor);
 extern "C" u8 sub_DllField_00000C30(s32 actor);
 extern "C" s32 sub_DllField_00000E18(u8 dir);
-extern "C" s32 sub_DllField_00000E20(s32, u8 dir);
+extern "C" s32 sub_DllField_00000E20(u8 dir);
 extern "C" f32 sub_DllField_000010F0(f32 value, f32 mod);
 extern "C" s8 sub_DllField_000014F8(s32 actor, u8 dir, FieldMoveQuery *query, s32 a3);
 extern "C" s32 sub_DllField_000016E0(s32 a0);
@@ -60,7 +60,7 @@ extern "C" void sub_DllField_00024D3C(StepFinder *self) {
             const s32 dx = r_;
             bool away = false;
             const s32 dx_in = dx;
-            const s32 dz = sub_DllField_00000E20(r_, self->m_4C[i]);
+            const s32 dz = sub_DllField_00000E20(self->m_4C[i]);
             if (cell.x * dx_in < 0.0f && Abs(cell.x) > 4.5f) {
                 away = true;
             }

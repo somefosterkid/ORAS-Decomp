@@ -27,15 +27,16 @@ extern "C" void sub_DllPokeList_0000E840(Unk_PokeListWindow_0000E840 *self) {
     }
     Unk_Rec54_0035C680 rec;
     rec.m_38 = self->m_1C;
+    f32 h0 = 0.0f;
     rec.m_3C = self->m_20;
     rec.m_40 = self->m_28;
     rec.m_0 = sub_DllPokeList_00000624(sub_0014E380());
     rec.m_4 = self->m_2C;
     rec.m_8 = data_DllPokeList_00000000;
     rec.m_44 = 0x10;
-    rec.m_2C.x = 0.0f;
-    rec.m_2C.y = 0.0f;
-    rec.m_2C.z = 0.0f;
+    rec.m_2C.x = h0;
+    rec.m_2C.y = h0;
+    rec.m_2C.z = h0;
     rec.m_4C = -2;
     rec.m_50 = 0;
     rec.m_48 = 0;

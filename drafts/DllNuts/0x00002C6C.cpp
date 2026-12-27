@@ -70,7 +70,8 @@ extern "C" void sub_DllNuts_00002C6C(NutsWork *arg0) {
     s32 count = 0;
     s32 i;
     arg0->m_0C = 0;
-    arg0->m_10 = 0;
+    NutsWork * h0 = arg0;
+    h0->m_10 = 0;
     arg0->e0.a = data_00672DA0;
     NutsWork * arg0_in = arg0;
     arg0_in->e0.c = -1;
@@ -93,7 +94,6 @@ extern "C" void sub_DllNuts_00002C6C(NutsWork *arg0) {
     arg0->e2.b.ix = data_00672DA0.ix;
     arg0->e2.b.iy = data_00672DA0.iy;
     arg0->e2.e = 1.0f;
-    s32 bestVal = data_DllNuts_00009000[6];
-    s32 secondIdx = Step1(arg0, i, bestVal);
+    s32 secondIdx = Step1(arg0, i, data_DllNuts_00009000[6]);
     arg0->g1 = sub_DllNuts_000003E0(arg0->m_90, secondIdx);
 }

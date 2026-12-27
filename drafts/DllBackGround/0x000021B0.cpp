@@ -22,13 +22,15 @@ static __forceinline u32 ToByteFromLow(f32 v, const f32 &lo, f32 hi) {
 
 // packs four 0..1 floats (r, g, b, a) into four bytes
 extern "C" void sub_DllBackGround_000021B0(u8 *dst, const f32 *src) {
+    const f32 h2 = src[0];
+    const f32 * h0 = src;
     f32 hi = 1.0f;
-    f32 lo = 0.0f;
     f32 arg1_2 = hi;
-    u32 r = ToByte(src[0], lo, hi);
-    u32 g = ToByte(src[1], lo, arg1_2);
-    u32 b = ToByteFromLow(src[2], lo, hi);
-    u32 a = ToByte(src[3], lo, hi);
+    u32 r = ToByte(h2, 0.0f, hi);
+    f32 h1 = 0.0f;
+    s16 g = ToByte(src[1], h1, arg1_2);
+    u32 b = ToByteFromLow(h0[2], h1, hi);
+    u32 a = ToByte(src[3], h1, hi);
     dst[0] = r;
     dst[1] = g;
     dst[2] = b;

@@ -96,46 +96,39 @@ extern "C" s32 sub_main_004EFD08(s32 arg0, s32 arg1) {
     temp_r4 = (u8 *) (arg0 - 0x74);
     if (arg1 != 0xE) {
         if (!(arg1 >= 0xE)) {
-            if (arg1 == 7) {
+            switch (arg1) {
+            case 7:
                 goto block_17;
-            }
-            if (arg1 == 8) {
+            case 8:
                 goto block_12;
-            }
-            if (arg1 == 0xC) {
+            case 12:
                 goto block_16;
+            default:
+                return 1;
             }
-block_5:
-            return 1;
         }
-        if (!(arg1 == 0x17)) {
-            if (arg1 == 0x25) {
-                goto block_10;
+        if (arg1 != 0x17 && arg1 != 0x25) {
+            if (arg1 != 0x44) {
+                return 1;
             }
-            if (arg1 == 0x44) {
-                goto block_10;
-            }
+            goto block_10;
         } else {
-block_10:
+block_10:;
             goto block_16;
         }
-        return 1;
-block_12:
+block_12:;
         temp_r0 = M2C_FIELD(temp_r4, s32 (****)(), 0x84);
-        if (!(temp_r0 == 0)) {
+        if (temp_r0 != 0) {
             var_r1 = **temp_r0;
-        } else {
-            goto block_16;
+            var_r1();
         }
-block_15:
-        var_r1();
-block_16:
+block_16:;
         return 0;
-block_17:
+block_17:;
         temp_r0_2 = M2C_FIELD(temp_r4, s32 (****)(), 0x84);
         if (!(temp_r0_2 == 0)) {
             var_r1 = M2C_FIELD(*temp_r0_2, s32 (**)(), 4);
-            goto block_15;
+            var_r1();
         }
         goto block_16;
     }
@@ -145,19 +138,18 @@ block_17:
     } else {
         var_r5 = 0;
     }
-block_23:
+block_23:;
     M2C_FIELD(temp_r4, u8 *, 0x91) = var_r5;
     sub_main_00344898(temp_r4);
-block_24:
-    temp_r0_3 = M2C_FIELD(temp_r4, s32 (****)(), 0x84);
-    if (temp_r0_3 == 0) {
-        goto block_16;
-    }
-    M2C_FIELD(*temp_r0_3, s32 (**)(s32 (***)(), u8), 8)(temp_r0_3, var_r5);
-    goto block_16;
-block_26:
-    if (sub_main_0045C024() != 0) {
-        goto block_24;
-    }
+    do {
+        temp_r0_3 = M2C_FIELD(temp_r4, s32 (****)(), 0x84);
+        if (temp_r0_3 == 0) {
+            goto block_16;
+        } else {
+            M2C_FIELD(*temp_r0_3, s32 (**)(s32 (***)(), u8), 8)(temp_r0_3, var_r5);
+            goto block_16;
+        }
+block_26:;
+    } while (sub_main_0045C024() != 0);
     goto block_23;
 }

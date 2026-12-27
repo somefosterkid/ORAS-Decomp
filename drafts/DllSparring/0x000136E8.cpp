@@ -7,11 +7,16 @@ extern "C" u32 sub_DllSparring_00000488(void *rng, u32 max);
 
 extern "C" s32 sub_DllSparring_000136E8(Unk_DllSparring_Mover *self, Unk_DllSparring_MoverArg *arg)
 {
+    Unk_DllSparring_Mover * h3 = self;
     Unk_DllSparring_MoverContext *context = arg->m_c;
     if (context->m_14->m_8 == 0) {
-        sub_DllSparring_000001D0(0, 0, 0);
+        s32 h0;
+        h0 = 0;
+        s32 h2 = 0;
+        sub_DllSparring_000001D0(h0, h2, h2);
     }
-    u32 value = sub_DllSparring_00000488(context->m_18, 6);
+    s32 value = sub_DllSparring_00000488(context->m_18, 6);
+    Unk_DllSparring_Mover * h4 = h3;
     {
         Unk_DllSparring_Vec3 center = self->m_b0;
         Unk_DllSparring_Mover * self_in = self;
@@ -19,8 +24,8 @@ extern "C" s32 sub_DllSparring_000136E8(Unk_DllSparring_Mover *self, Unk_DllSpar
         f32 k = 0.0f;
         f32 k_2 = 0.0f;
         f32 k_3 = 0.0f;
-        self->m_40.Set(k, k_2, k_3);
-        switch (value >> 1) {
+        h4->m_40.Set(k, k_2, k_3);
+        switch ((u32)value >> 1) {
         case 0:
             self->m_40.x = step;
             break;
@@ -31,7 +36,8 @@ extern "C" s32 sub_DllSparring_000136E8(Unk_DllSparring_Mover *self, Unk_DllSpar
             self->m_40.z = step;
             break;
         }
-        if ((self->m_10 + self->m_40 - center).Length() > self->m_c0) {
+        f32 h1 = self->m_c0;
+        if ((self->m_10 + self->m_40 - center).Length() > h1) {
             self->m_40 *= -1.0f;
         }
     }

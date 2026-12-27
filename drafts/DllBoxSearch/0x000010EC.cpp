@@ -92,16 +92,21 @@ extern "C" s32 sub_DllBoxSearch_000010EC(u8 *arg0) {
     M2C_FIELD(*(*count), s16 *, 2) = 0;
     M2C_FIELD(*(*count), s8 *, 4) = 0x12;
     s16 *** count_in = count;
-    M2C_FIELD(*(*count_in), s8 *, 5) = 0x12;
-    M2C_FIELD(*(*count_in), s8 *, 6) = 0;
-    M2C_FIELD(*(*count_in), s8 *, 7) = 0;
-    M2C_FIELD(*(*count_in), s8 *, 8) = 3;
-    M2C_FIELD(*(*count_in), s8 *, 9) = 0;
-    M2C_FIELD(*(*count_in), s8 *, 0xA) = 0x19;
+    s16 *** h3 = count_in;
+    M2C_FIELD(*(*h3), s8 *, 5) = 0x12;
+    s16 ** h2 = *h3;
+    s16 * h5 = *(*h3);
+    M2C_FIELD(h5, s8 *, 6) = 0;
+    M2C_FIELD(*(h2), s8 *, 7) = 0;
+    s32 * h6 = M2C_FIELD(arg0, s32 **, 0x28);
+    s16 ** h0 = *h3;
+    M2C_FIELD(h5, s8 *, 8) = 3;
+    M2C_FIELD(*(*h3), s8 *, 9) = 0;
+    M2C_FIELD(*(h0), s8 *, 0xA) = 0x19;
     {
-        s16 ** c10_0 = (*count_in);
+        s16 ** c10_0 = (*h3);
         M2C_FIELD(*c10_0, s8 *, 0xB) = 0;
     }
-    sub_DllBoxSearch_0000314C(*M2C_FIELD(arg0, s32 **, 0x28), *(*count_in));
+    sub_DllBoxSearch_0000314C(*h6, *(*h3), h3);
     return 4;
 }

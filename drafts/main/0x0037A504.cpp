@@ -3,17 +3,22 @@
 
 extern "C" bool sub_main_0037A504(Unk_sub_0037A504 *self, Unk_sub_0037A504_Obj *obj)
 {
-    obj->m_kind = self->m_kind;
-    Unk_sub_0037A504_List *list = self->m_list;
-    u32 count = self->m_count;
+  Unk_sub_0037A504_Obj * obj_l = obj;
+  Unk_sub_0037A504 * self_l = self;
+    obj_l->m_kind = self_l->m_kind;
+    u32 count = self_l->m_count;
+    Unk_sub_0037A504_List *list = self_l->m_list;
     if (count <= list->m_size) {
         return false;
     }
-    for (u32 i = 0; i < self->m_count; i++) {
-        if (!self->m_used->Test(i)) {
-            list->PushBack(obj);
-            self->m_used->Set(i);
-            obj->m_index = i;
+    u32 i = 0;
+    while (i < self_l->m_count) {
+        if (!(!self_l->m_used->Test(i))) {
+            i++;
+        } else {
+            list->PushBack(obj_l);
+            self_l->m_used->Set(i);
+            obj_l->m_index = i;
             return true;
         }
     }

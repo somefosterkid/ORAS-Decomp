@@ -80,39 +80,52 @@ typedef s64 M2C_UNK64;
 extern "C" u32 sub_main_0012FE90(void *a, u32 b);
 
 extern "C" s32 sub_main_00366D54(u8 *arg0, s32 arg1, s32 *arg2) {
-    u8 *table = M2C_FIELD(arg0, u8 **, 4);
-    s32 count = M2C_FIELD(table, s32 *, 0);
+    s32 i;
+    s32 h7 = arg1;
+    u8 * h1 = arg0;
+    u8 * h2 = arg0;
     u8 *rec;
     u8 *table2;
+    u8 *table = M2C_FIELD(arg0, u8 **, 4);
+    s32 count = M2C_FIELD(table, s32 *, 0);
     s32 count2;
-    s32 i;
     s32 j;
-
     for (i = 0; i < count; i++) {
-        if (M2C_FIELD(table + 4 + i * 0x3C, u16 *, 4) == arg1) {
-            rec = table + 4 + i * 0x3C;
+        s32 h0 = 4;
+        s16 h5 = M2C_FIELD(table + h0 + i * 0x3C, u16 *, 4);
+        s32 h9 = (u16)h7;
+        bool h8 = h5 == h9;
+        s32 h10 = i * 0x3C;
+        if (h8) {
+            rec = table + 4 + h10;
             if (rec == 0) {
-                return 0;
+                break;
             }
-            *arg2 = (s32) M2C_FIELD(rec, u16 *, 2);
+            u32 h3 = (s32) M2C_FIELD(rec, u16 *, 2);
+            *arg2 = h3;
             if (M2C_FIELD(rec, u8 *, 0xE) == 0) {
                 return 0;
             }
-            table2 = M2C_FIELD(arg0, u8 **, 4);
+            table2 = M2C_FIELD(h2, u8 **, 4);
             count2 = M2C_FIELD(table2, s32 *, 0);
             for (j = 0; j < count2; j++) {
-                if (M2C_FIELD(table2 + 4 + j * 0x3C, u16 *, 4) == arg1) {
-                    rec = table2 + 4 + j * 0x3C;
+                u8 * h11 = table2;
+                if (M2C_FIELD(h11 + 4 + j * 0x3C, u16 *, 4) == h7) {
+                    rec = h11 + 4 + j * 0x3C;
                     if (rec == 0) {
-                        return 0;
+                        s32 h12 = 0;
+                        return h12;
                     }
-                    if (M2C_FIELD(rec, s32 *, 0x1C) != 0) {
-                        if (sub_main_0012FE90(M2C_FIELD(arg0, void **, 0x1C), (u16) M2C_FIELD(rec, s32 *, 0x1C)) == 0) {
-                            return 0;
+                    u8 * h6 = rec;
+                    if (M2C_FIELD(h6, s32 *, 0x1C) != 0) {
+                        u8 * h4 = h1;
+                        if (sub_main_0012FE90(M2C_FIELD(h4, void **, 0x1C), (u16) M2C_FIELD(h6, s32 *, 0x1C)) == 0) {
+                            break;
                         }
                     }
-                    if (M2C_FIELD(rec, s32 *, 0x14) != 0) {
-                        if (sub_main_0012FE90(M2C_FIELD(arg0, void **, 0x1C), (u16) M2C_FIELD(rec, s32 *, 0x14)) == 0) {
+                    s32 tc1 = M2C_FIELD(h6, s32 *, 0x14);
+                    if (tc1 != 0) {
+                        if (sub_main_0012FE90(M2C_FIELD(arg0, void **, 0x1C), (u16) tc1) == 0) {
                             return 0;
                         }
                     }

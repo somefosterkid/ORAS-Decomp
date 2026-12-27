@@ -189,7 +189,7 @@ extern "C" void sub_DllBattle_0002B2E4(u8 *arg0) {
     if (sub_DllBattle_00000A08(temp_r0) == 0) {
         goto block_9;
     }
-    temp_r1 = M2C_FIELD(*M2C_FIELD(M2C_FIELD(arg0, u8 **, 4), u8 ***, 0x1C), s32 (**)(), 0x34);
+    temp_r1 = M2C_FIELD(*M2C_FIELD(M2C_FIELD(arg0, u8 **, 4), u8 ***, 0x190), s32 (**)(), 0x34);
     if (sub_DllBattle_00000A08(temp_r0) == 1) {
         goto block_10;
     }
@@ -308,8 +308,9 @@ block_20:
     sub_DllBattle_00000A38(M2C_FIELD(M2C_FIELD(arg0, u8 **, 8), s32 *, 8));
     temp_r0_13 = sub_DllBattle_00000A40();
     M2C_FIELD(*temp_r0_13, s32 (**)(s32 *, u8 **, s32 *), 0x10)(&sp14, temp_r0_13, ((s32 *)"..."));
+    s32 h0 = M2C_FIELD(&sp14, s32 *, 4);
     rec_0.m_0 = M2C_FIELD(&sp14, s32 *, 0);
-    rec_0.m_4 = M2C_FIELD(&sp14, s32 *, 4);
+    rec_0.m_4 = h0;
     sp8 = M2C_FIELD(&sp14, s32 *, 8);
     spC = M2C_FIELD(&sp14, s32 *, 0xC);
     sp10 = M2C_FIELD(&sp14, s32 *, 0x10);

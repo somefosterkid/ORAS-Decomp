@@ -144,9 +144,12 @@ extern "C" s32 sub_DllReport_00000C14(u8 *arg0) {
     }
     if (M2C_FIELD(arg0, u8 *, 0x44) != 0) {
         sub_DllReport_00000268(M2C_FIELD(temp_r5, void **, 0x5C), 0, 0x55, 0);
+        temp_r0_2 = M2C_FIELD(arg0, s32 *, 0x50);
+    } else {
+        temp_r0_2 = M2C_FIELD(arg0, s32 *, 0x50);
     }
-    temp_r0_2 = M2C_FIELD(arg0, s32 *, 0x50);
     int kHeld2 = 2;
+    u8 * h2 = arg0;
     if (temp_r0_2 == 3) {
         if (!(M2C_FIELD(arg0, s32 *, 0x3C) != 0)) {
             var_r0 = sub_DllReport_00000270(0xC, M2C_FIELD(arg0, s32 *, 0x5C), 1);
@@ -163,7 +166,7 @@ extern "C" s32 sub_DllReport_00000C14(u8 *arg0) {
         }
     } else if (temp_r0_2 == 1) {
         M2C_FIELD(arg0, s32 *, 0x50) = 0x13;
-        temp_r0_4 = M2C_FIELD(arg0, u8 **, 0x48);
+        temp_r0_4 = M2C_FIELD(h2, u8 **, 0x48);
         if (M2C_FIELD(temp_r0_4, u8 *, 0x11) != 0) {
             if (M2C_FIELD(temp_r0_4, u8 *, 0x13) != 0) {
                 sub_DllReport_00000288(1, 4, 1, 0);

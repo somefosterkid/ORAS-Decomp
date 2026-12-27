@@ -22,8 +22,9 @@ extern "C" int sub_DllCommendation_000002F0(...);
 extern int data_DllCommendation_00002018;
 extern int data_DllCommendation_00002090;
 //! DllCommendation:0x00000AE4 sub_DllCommendation_00000AE4
-extern "C" void sub_DllCommendation_00000AE4(u8 *param_1,int param_2,undefined4 param_3,undefined4 param_4,int param_5, int param_6,int param_7,undefined4 param_8,int param_9,uint param_10)
+extern "C" void sub_DllCommendation_00000AE4(u8 *param_1,int param_2,undefined4 param_3,undefined4 param_4,int param_5, s16 param_6,u8 param_7,undefined4 param_8,int param_9,uint param_10)
 {
+    s32 h2;
     undefined4 param_3_c = param_3;
     uint param_10_c = param_10;
     int iVar1;
@@ -37,7 +38,7 @@ extern "C" void sub_DllCommendation_00000AE4(u8 *param_1,int param_2,undefined4 
     u8 *iStack_34;
     undefined4 uStack_2c;
     iVar6 = data_DllCommendation_00002090;
-    *(byte *)(param_1 + 0x89) = (char)param_9;
+    *(byte *)(param_1 + 0x89) = (char)param_2;
     auStack_50[0] = 1;
     iStack_34 = param_1;
     auStack_48[7] = param_3;
@@ -61,12 +62,13 @@ extern "C" void sub_DllCommendation_00000AE4(u8 *param_1,int param_2,undefined4 
     iVar6 = iVar6 + param_2 * 0x14;
     do {
         uVar2 = *(uint *)(iVar6 + uVar4 * 4 + 0xc);
+        int h1 = param_5;
         if (uVar2 < 5) {
             puVar5 = (undefined4 *)(iVar1 + uVar2 * 0x18);
             sub_DllCommendation_000002A8(*(undefined4 *)(param_1 + 0x5c),0,*puVar5,1);
             iVar3 = *(int *)(iVar6 + 4);
             if (!(iVar3 != 0xe)) {
-                if (!(param_5 != 0)) {
+                if (!(h1 != 0)) {
                     iVar3 = sub_DllCommendation_000002C8(auStack_48[8],*(undefined4 *)(param_1 + 0x9c),auStack_50) ;
                     u8 * param_1_in = param_1;
                     if (iVar3 == 0) {
@@ -99,17 +101,20 @@ LAB_00000ca0:
             }
             sub_DllCommendation_000002D0(param_1,0,puVar5[1], 0);
             if (!(param_5 == 0)) {
+                undefined4 * h4 = puVar5;
                 if (param_9 == 0) {
-                    sub_DllCommendation_000001F0(0, 0, 0);
+                    s32 h0 = 0;
+                    sub_DllCommendation_000001F0(0, h0, 0);
                     sub_DllCommendation_000002D0(param_1,0,puVar5[2],1);
                 } else {
                     sub_DllCommendation_000002D8 (auStack_48,param_9,*(undefined4 *)(*(int *)(param_1 + 0x90) + 4));
                     if (2 < param_10_c) {
-                        sub_DllCommendation_000001F0(0,0, 0);
+                        h2 = 0;
+                        sub_DllCommendation_000001F0(h2,(u16)h2, h2);
                     }
                     auStack_50[0] = 0;
                     sub_DllCommendation_000002E0(*(undefined4 *)(param_1 + 0x5c),0,auStack_48,param_10);
-                    sub_DllCommendation_000002C0(*(undefined4 *)(param_1 + 0x5c),0,puVar5[2],1);
+                    sub_DllCommendation_000002C0(*(undefined4 *)(param_1 + 0x5c),0,h4[2],1);
                     sub_DllCommendation_000002E8(auStack_48);
                 }
             } else {

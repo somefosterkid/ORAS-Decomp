@@ -9,7 +9,7 @@ typedef int code(...);   // a function Ghidra could not type: called with whatev
 typedef unsigned long long ulonglong; typedef long long longlong; typedef unsigned long long undefined8;
 
 //! 0x002B44FC sub_main_002B44FC
-extern "C" undefined4 sub_main_002B44FC(u8 *param_1,int *param_2)
+extern "C" u32 sub_main_002B44FC (u8 *param_1,int *param_2)
 {
   int iVar1;
   

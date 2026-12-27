@@ -13,13 +13,13 @@ extern "C" int sub_main_0013F980(...);
 //! 0x00440824 sub_main_00440824
 extern "C" int sub_main_00440824(int param_1)
 {
+    int a_72;
     int param_1_c19;
     int param_1_c65 ;
-            int arg3_1;
-            int arg2_0;
-            int arg1_0;
-            int a_72;
-            int a_47;
+    int arg3_1;
+    int arg2_0;
+    int arg1_0;
+    int a_47;
     param_1_c19 = param_1;
     param_1_c65 = param_1_c19;
     int param_1_c66;
@@ -33,18 +33,20 @@ extern "C" int sub_main_00440824(int param_1)
         do {
             iVar1 = _Z12sub_00151D10jPKv (*(Unk_main_vtable_005D66D0 **)(param_1_c67 + 4),(uint *)(iVar3 + -0x10));
             iVar2 = iVar3 + -0x20;
-            a_47 = param_1_c67;
+            int h0 = param_1_c67;
+            a_47 = h0;
             a_72 = iVar1;
             arg1_0 = a_47;
             iVar1 = sub_main_0013F980(arg1_0,a_72,iVar2);
-            arg2_0 = param_1_c67 + 8;
-            *(undefined1 *)(*(int *)(iVar3 + -0x20) + param_1_c67 + 0x1a8) = 0;
+            arg2_0 = h0 + 8;
+            *(undefined1 *)(*(int *)(iVar3 + -0x20) + h0 + 0x1a8) = 0;
             arg3_1 = iVar3;
-            iVar3 = _Z14sub_00165F10PvS_(arg2_0,arg3_1);
+            int h1 = arg2_0;
+            iVar3 = _Z14sub_00165F10PvS_(h1,arg3_1);
             if (0 != iVar1) {
                 return iVar2;
             }
-        } while ((s32)(u16)iVar3 != param_1_c67 + 0xc);
+        } while ((s32)(s16)iVar3 != param_1_c67 + 0xc);
     }
     return 0;
 }

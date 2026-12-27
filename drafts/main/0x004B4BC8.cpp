@@ -122,7 +122,8 @@ const void *Unk_main_vtable_005DB7EC::GetResult(void *target, s32 member) {
                     head->SetEvaluationEnabled(true);
                     AnimResultBuffer result;
                     Vec3 context;
-                    for (s32 j = m_10.Size() - 1; j >= 0; j--) {
+                    s32 j = m_10.Size() - 1;
+                    while (j >= 0) {
                         f32 weight = m_30.m_Elements[j];
                         if (IsNotZero(weight)) {
                             result.m_Result.SetEvaluationEnabled(wasEnabled);
@@ -135,6 +136,7 @@ const void *Unk_main_vtable_005DB7EC::GetResult(void *target, s32 member) {
                                 break;
                             }
                         }
+                        j--;
                     }
                     if (!wasEnabled) {
                         head->SetEvaluationEnabled(false);

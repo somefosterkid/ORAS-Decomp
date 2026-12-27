@@ -46,10 +46,11 @@ extern "C" s32 sub_DllTitle_0001335C(Unk_DllTitle_VideoTexOwner *self, u32 ctx, 
             }
         }
         s32 * texWidth_in = texWidth;
-        s32 texHeight_in = texHeight;
+        u16 texHeight_in = texHeight;
+        void ** h0 = buffers;
         if (info->m_8 == 4 || info->m_8 == 5) {
             Unk_DllTitle_VideoTex &tex = texs[i];
-            const void *pixels = buffers[i];
+            const void *pixels = h0[i];
             s32 w = texWidth_in[0];
             tex.m_14.m_c = 0x1401;
             tex.m_14.m_10 = pixels;
@@ -80,7 +81,7 @@ extern "C" s32 sub_DllTitle_0001335C(Unk_DllTitle_VideoTexOwner *self, u32 ctx, 
             tex.m_14.m_4 = texHeight_in;
             tex.m_14.m_0 = w;
             s32 texHeight_in_in1 = texHeight_in;
-            FinishTex(tex, ctx, w, texHeight_in_in1, pixels);
+            FinishTex(tex, ctx, (u16)w, texHeight_in_in1, pixels);
         }
         if (info->m_24 == 1) {
             sub_DllTitle_0001317C(&texs[i], 90.0f);

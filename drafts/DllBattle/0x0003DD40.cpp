@@ -223,13 +223,13 @@ extern "C" void sub_DllBattle_0003DD40(Unk_DllBattle_vtable_000E57E0 *self, u32 
             StandPosSet(pos_s, 0.0f, 0.0f, -250.0f);
             *frame_s = 0;
             break;
-        case 2:
-            StandPosSet(pos_s, -170.0f, 0.0f, 544.5f);
-            *frame_s = 180;
-            break;
         case 3:
             StandPosSet(pos_s, 170.0f, 0.0f, -544.5f);
             *frame_s = 0;
+            break;
+        case 2:
+            StandPosSet(pos_s, -170.0f, 0.0f, 544.5f);
+            *frame_s = 180;
             break;
         case 4:
             StandPosSet(pos_s, 170.0f, 0.0f, 544.5f);

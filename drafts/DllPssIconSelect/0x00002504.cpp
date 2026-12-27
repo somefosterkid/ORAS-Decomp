@@ -17,21 +17,23 @@ extern "C" void sub_DllPssIconSelect_00002504(u8 *param_1) {
     int *end = (int *)(param_1 + 0xcdc);
     if (node != end) {
         do {
+            s32 h1 = 8;
+            u8 * h0 = (u8 *)node;
             if (*(int *)(param_1 + 4) != 0) {
                 if (M2C_FIELD(node, u8 *, -5) == 0) {
                     u8 *elem = (u8 *)node - 0x18;
                     s32 idx = *(s32 *)(elem + 0xc);
                     u32 *e = data_DllPssIconSelect_00004210[idx];
-                    sub_DllPssIconSelect_000003C8(*(int *)(param_1 + 4), *(int *)(param_1 + 0x18), (int)e[0], 0);
+                    sub_DllPssIconSelect_000003C8((s8)*(int *)(param_1 + 4), *(int *)(param_1 + 0x18), (int)e[0], 0);
                     sub_DllPssIconSelect_000003C8(*(int *)(param_1 + 4), *(int *)(param_1 + 0x18), (int)e[2], 0);
                     sub_DllPssIconSelect_000003C8(*(int *)(param_1 + 4), *(int *)(param_1 + 0x18), (int)e[1], 0);
                     *(u8 *)(param_1 + idx + 0xca9) = 0;
                 }
             }
-            *((u8 *)node - 6) = 0;
-            *((u8 *)node - 5) = 0;
-            *((u8 *)node - 4) = 0;
-            *(u16 *)((u8 *)node - 8) = 8;
+            *(h0 - 6) = 0;
+            *(h0 - 5) = 0;
+            *(h0 - 4) = 0;
+            *(u16 *)(h0 - h1) = h1;
             node = (int *)*node;
         } while (node != end);
     }

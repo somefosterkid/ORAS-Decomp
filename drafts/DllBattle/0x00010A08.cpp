@@ -115,6 +115,7 @@ extern "C" s32 sub_DllBattle_00010A08(u8 *arg0, s32 *arg1, u8 *arg2) {
     s32 var_r6;
     s32 afret0;
     arg0_c = arg0;
+    u8 * h0 = arg0;
     if (!(M2C_FIELD(arg0_c, s32 **, 0x30) != &_ZN17Unk_DllBattle_Cmd8Step7608EPiPKj)) {
         if (M2C_FIELD(arg0_c, s32 *, 0x34) != 0) {
             goto block_3;
@@ -138,19 +139,22 @@ block_3:
         } else {
 block_8:
             temp_r7 = _Z15Btl_FilterEventP17Unk_DllBattle_CtxP23Unk_DllBattle_SlotTableh(M2C_FIELD(arg0_c, s32 *, 0), M2C_FIELD(arg0_c, s32 *, 8), (u8) M2C_FIELD(arg2, s32 *, 0));
+            s32 h1 = temp_r7;
+            u8 * h2 = arg0_c;
             if (!(data_DllBattle_001092E8 == 0)) {
                 if (data_DllBattle_001092E8 != 1) {
                     goto block_24;
                 }
             } else {
-                if (temp_r7 == 0xA) {
+                if (h1 == 0xA) {
                     goto block_24;
                 }
-                afret0 = sub_DllBattle_00076BF0(M2C_FIELD(arg0_c, s32 *, 8), temp_r7);
+                afret0 = sub_DllBattle_00076BF0(M2C_FIELD(h2, s32 *, 8), temp_r7);
                 if (sub_DllBattle_00077D8C(afret0) == 0) {
                     goto block_24;
                 }
-                temp_r7_2 = _Z16Btl_ApplyFilteredP17Unk_DllBattle_Ctxj(M2C_FIELD(arg0_c, s32 *, 0), temp_r7);
+                s32 h4 = temp_r7;
+                temp_r7_2 = _Z16Btl_ApplyFilteredP17Unk_DllBattle_Ctxj(M2C_FIELD(arg0_c, s32 *, 0), h4);
                 temp_r0 = M2C_FIELD(arg2, s32 *, 4);
                 if (!(temp_r0 == 1)) {
                     if (temp_r0 == 2) {
@@ -182,8 +186,7 @@ block_24:
         var_r6 = k1;
 block_25:
         {
-            s32 rc = M2C_FIELD(arg2, s32 *, 8);
-            temp_r1 = rc;
+            temp_r1 = M2C_FIELD(arg2, s32 *, 8);
         }
         var_r0_2 = 1;
         if (!(temp_r1 == 1)) {
@@ -212,8 +215,8 @@ block_31:
             }
             goto block_46;
 block_37:
-            if (!(M2C_FIELD(arg0, s32 **, 0x30) != &_ZN17Unk_DllBattle_Cmd8Step7608EPiPKj)) {
-                if (M2C_FIELD(arg0, s32 *, 0x34) != 0) {
+            if (!(M2C_FIELD(h0, s32 **, 0x30) != &_ZN17Unk_DllBattle_Cmd8Step7608EPiPKj)) {
+                if (M2C_FIELD(h0, s32 *, 0x34) != 0) {
                     goto block_40;
                 }
                 goto block_43;

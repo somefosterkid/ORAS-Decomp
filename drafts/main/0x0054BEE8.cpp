@@ -1,6 +1,7 @@
-//@flags: fpreg
+//@flags: fpregNoai
 //! 0x0054BEE8 sub_main_0054BEE8
 #include "types.h"
+#include "nw_HermiteInterpolate.h"
 #include "nw_CurveSegment.h"
 #include "main/Unk_main_0054BFEC.h"
 
@@ -37,7 +38,7 @@ extern "C" f32 sub_main_0054BEE8(const Track* track, f32 frame) {
     f32 start = key->m_frame;
     if (start != frame && key != last) {
         f32 end = key[1].m_frame;
-        return sub_main_002DB430(key->m_value, key->m_slope, key[1].m_value, key[1].m_slope, frame - start, end - start);
+        return sub_002DB430<f32>(key->m_value, key->m_slope, key[1].m_value, key[1].m_slope, frame - start, end - start);
     }
     return key->m_value;
 }

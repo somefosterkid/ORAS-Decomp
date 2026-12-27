@@ -85,14 +85,15 @@ static __forceinline void Release(Unk_PcEvent_Actor *actor)
 
 extern "C" void *sub_DllFieldEventSecretBaseMyBasePc_00003ED8(Unk_PcEvent *self)
 {
-  Unk_PcEvent * self_l = self;
+    void *view;
+    Unk_PcEvent * self_l = self;
     Unk_PcEvent_PanelOwner *owner = self_l->m_4->m_6c;
     void *sys = self_l->m_4->m_70;
     Unk_PcEvent_Panel *first = owner->m_1a0;
     if (!first) {
         sub_DllFieldEventSecretBaseMyBasePc_000001C0(0, 0, 0);
     }
-    void *view = first->m_2c;
+    view = first->m_2c;
     {
         Unk_PcEvent_List *list = self_l->m_4->m_48;
         Unk_PcEvent_Actor *actor = GetActor(list);

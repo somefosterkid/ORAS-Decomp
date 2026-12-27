@@ -99,21 +99,21 @@ extern "C" u8 sub_DllBattle_000767C4(u8 *arg0) {
     switch (temp_r2) {
     case 0:
         temp_r0_2 = M2C_FIELD(sp0, u16 *, 0);
-        temp_r0_2_c = temp_r0_2;
+        temp_r0_2_c = (u8)temp_r0_2;
         temp_r1_2 = M2C_FIELD(arg0, u8 *, 0x90);
         if ((u8) temp_r0_2_c != temp_r1_2) {
-            if (((temp_r1_2 + 2) & 3) != (u8) temp_r0_2_c) {
+            if (((temp_r1_2 + 2) & 3) != temp_r0_2_c & 0xff) {
                 return 1U;
             }
             break;
         }
         break;
     case 1:
-        temp_r0 = M2C_FIELD(sp0, u16 *, 0);
+        temp_r0 = (u8)M2C_FIELD(sp0, u16 *, 0);
         temp_r0_c = temp_r0;
         temp_r1 = M2C_FIELD(arg0, u8 *, 0x90);
         temp_r1_c = temp_r1;
-        if (((u8) temp_r0_c != temp_r1_c) && ((u8) temp_r0_c != ((temp_r1_c + 2) & 3))) {
+        if (((u8) temp_r0_c != temp_r1_c) && (((temp_r1_c + 2) & 3) != (u8) temp_r0_c)) {
             return 0U;
         }
         break;

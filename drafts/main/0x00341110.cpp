@@ -20,37 +20,40 @@ static __forceinline f32 PaneHeight(Unk_main_vtable_005DCC80_Target *l, u32 pane
 extern "C" void sub_main_00341110(Unk_main_vtable_005DCDF8 *self, Unk_main_ProfileViewArg *arg, s32 arg2) {
     Unk_main_PaneRef a;
     s32 arg2_l = arg2;
-    Unk_main_ProfileViewArg * arg_l = arg;
     Unk_main_vtable_005DCDF8 * self_l = self;
+    Unk_main_ProfileViewArg * arg_l = arg;
     f32 pageHeight, itemHeight, itemWidth, headHeight;
     Unk_main_ProfileRect item;
     {
         Unk_main_ProfileRect frame;
         sub_main_004C66C4(&frame, self_l->m_5c, 0, 0xB4);
         sub_main_004C66C4(&item, self_l->m_5c, 0, 0xB4);
-        pageHeight = PaneHeight(self_l->m_1094->m_5c, 0x25);
+        Unk_main_vtable_005DCDF8 * h2 = self_l;
+        pageHeight = PaneHeight(h2->m_1094->m_5c, 0x25);
         itemWidth = Abs(item.right - item.left);
         itemHeight = Abs(item.bottom - item.top);
-        headHeight = PaneHeight(self_l->m_1094->m_5c, 0xC);
+        headHeight = PaneHeight(h2->m_1094->m_5c, 0xC);
     }
     s32 h = (s32)pageHeight;
     self_l->m_10a8 = h;
     s32 head = (s32)headHeight;
     self_l->m_10a4 = head;
-    data_005F4F14.m_14.Set((0xF0 - h) / 2, (h - head - 0xF0) / 2);
-    data_005F4F14.m_1c.Set((0xF0 - h) / 2, (h - head - 0xF0) / 2);
+    s32 h0 = h - head;
+    data_005F4F14.m_14.Set((0xF0 - h) / 2, (h0 - 0xF0) / 2);
+    data_005F4F14.m_1c.Set((0xF0 - h) / 2, (h0 - 0xF0) / 2);
     Unk_main_vtable_005DCEC4 *view = (Unk_main_vtable_005DCEC4 *)sub_001235A8(sizeof(Unk_main_vtable_005DCEC4), arg_l->m_4);
     if (view) {
         view = sub_main_00342950(view, sub_004C4E08(self_l), arg_l, 0x140, (u32)pageHeight, self_l->m_10a4, arg2_l);
     }
     self_l->m_7c = view;
-    f32 pageHeight_c = pageHeight;
     view->m_c = self_l;
+    f32 pageHeight_c = pageHeight;
     view->m_8 = sub_00407EC8(self_l);
-    view->m_18 = 0;
+    view->m_18 = 80;
     Unk_main_ProfileCursor *cursor = (Unk_main_ProfileCursor *)sub_001235A8(sizeof(Unk_main_ProfileCursor), arg_l->m_4);
     if (cursor) {
-        cursor = sub_main_00343FFC(cursor, sub_004C4E08(self_l), arg_l, (u32)itemWidth, (u32)itemHeight, (u32)pageHeight_c, self_l->m_10a4);
+        f32 h1 = itemWidth;
+        cursor = sub_main_00343FFC(cursor, sub_004C4E08(self_l), arg_l, (u32)h1, (u32)itemHeight, (u32)pageHeight_c, self_l->m_10a4);
     }
     self_l->m_80 = cursor;
     {
@@ -61,7 +64,7 @@ extern "C" void sub_main_00341110(Unk_main_vtable_005DCDF8 *self, Unk_main_Profi
         cursor->SetPane(a.m_layout, a.m_index);
         cursor->m_18 = MakePane(sub_00407EC8(page), 0);
     }
-    const s32 &k = 0x25;
+    const s32 &k = 0x19;
     sub_00361A10(self_l->m_80->m_18.m_layout, self_l->m_80->m_18.m_index, k, 0);
     Unk_main_vtable_005DCEFC *scroll = new (arg_l->m_4) Unk_main_vtable_005DCEFC(arg_l);
     self_l->m_84 = scroll;
@@ -74,7 +77,8 @@ extern "C" void sub_main_00341110(Unk_main_vtable_005DCDF8 *self, Unk_main_Profi
     }
     sub_main_00342C40(self_l->m_84, 0);
     for (u32 i = 0; i < 5; i++) {
-        sub_00361A10(self_l->m_5c, 0, data_0058BCB0[i].m_pane, 0);
+        s32 h3 = 0;
+        sub_00361A10(self_l->m_5c, h3, data_0058BCB0[i].m_pane, (u16)h3);
     }
     for (u32 j = 0; j < 2; j++) {
         for (u32 i = 0; i < 7; i++) {

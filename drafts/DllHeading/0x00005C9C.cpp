@@ -116,14 +116,24 @@ extern "C" void sub_DllHeading_00005C9C(Unk_DllHeading_flow_000008F0_A0 *arg0, s
     case 0:
         temp_r1 = M2C_FIELD(temp_r4, u8 *, 0x21);
         if (!(temp_r1 == 0)) {
-            if (temp_r1 == 1) {
+            switch (temp_r1) {
+            case 1:
+                {
                 goto block_19;
-            }
-            if (temp_r1 != 2) {
-                goto block_77;
-            }
+                }
+                break;
+            case 2:
+                {
             goto block_25;
-        }
+                }
+                break;
+            default:
+                {
+                goto block_77;
+                }
+                break;
+            }
+}
         temp_r1_2 = M2C_FIELD(temp_r4, s32 *, 0x24);
         if (temp_r1_2 & 1) {
             goto block_39;
@@ -177,14 +187,24 @@ block_27:
         case 1:
             temp_r1_5 = M2C_FIELD(temp_r4_s, u8 *, 0x21);
             if (!(temp_r1_5 == 0)) {
-                if (temp_r1_5 != 1) {
-                    if (temp_r1_5 != 2) {
+                switch (temp_r1_5) {
+                case 1:
+                    {
+                goto block_45;
+                    }
+                    break;
+                case 2:
+                    {
+                    goto block_54;
+                    }
+                    break;
+                default:
+                    {
                         goto block_77;
                     }
-                    goto block_54;
+                    break;
                 }
-                goto block_45;
-            }
+}
             temp_r1_6 = M2C_FIELD(temp_r4_s, s32 *, 0x24);
             if (!(temp_r1_6 & 1)) {
                 goto block_40;

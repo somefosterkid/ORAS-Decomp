@@ -109,6 +109,7 @@ extern "C" s32 sub_main_001797F0(u8 *arg0, s32 arg1, u32 arg2, u32 arg3) {
     u32 var_r3;
     u32 var_r4;
     u32 var_r5;
+    s32 h1 = 8;
     var_r2 = arg2;
     var_r3 = arg3;
     if (!(var_r2 != 0)) {
@@ -116,20 +117,23 @@ extern "C" s32 sub_main_001797F0(u8 *arg0, s32 arg1, u32 arg2, u32 arg3) {
     }
     var_r5 = var_r3;
     temp_r7 = var_r2;
+    u32 temp_r7_s = temp_r7;
     var_r4 = M2C_FIELD(arg0, u32 *, 0x10);
     if (!(var_r3 != -1U)) {
         var_r5 = var_r4;
     }
     if (!(var_r5 <= var_r4)) {
-        var_r4 = var_r5 + temp_r7;
+        var_r4 = temp_r7 + var_r5;
     } else {
-        temp_r0 = var_r5 + temp_r7;
-        if (!(temp_r0 <= var_r4)) {
-            var_r4 = temp_r0;
+        temp_r0 = var_r5 + temp_r7_s;
+        u32 h2 = temp_r0;
+        if (!(h2 <= var_r4)) {
+            var_r4 = h2;
         }
     }
     var_r1 = M2C_FIELD(arg0, u32 *, 0x14);
-    temp_r0_2 = M2C_FIELD(arg0, s32 *, 0x18) + var_r4;
+    u32 h3 = var_r4;
+    temp_r0_2 = M2C_FIELD(arg0, s32 *, 0x18) + h3;
     if (var_r1 >= temp_r0_2) {
         goto block_24;
     }
@@ -137,17 +141,18 @@ extern "C" s32 sub_main_001797F0(u8 *arg0, s32 arg1, u32 arg2, u32 arg3) {
         var_r1 = 1;
     }
     fld_1 = M2C_FIELD(&data_006124E0, u8 **, 0x1D0);
+    s32 h0 = 0;
     if (!(fld_1 != 0)) {
         var_r2 = 0;
         goto block_20;
     }
     u8 *ptr0 = fld_1;
-    var_r3 = M2C_FIELD(ptr0, u32 *, 8);
+    var_r3 = M2C_FIELD(ptr0, u32 *, h1);
     if (temp_r0_2 <= var_r3) {
         goto block_15;
     }
 block_14:
-    var_r2 = 0;
+    var_r2 = h0;
     goto block_20;
 block_15:
     {
@@ -164,8 +169,8 @@ block_15:
         goto block_14;
     }
 loop_18:
-    if (!(temp_r0_2 > (u32) M2C_FIELD((temp_ip + (var_r3 * 0x34)), u32 *, 8))) {
-        var_r2 = M2C_FIELD((temp_ip + (var_r3 * 0x34)), u32 *, 8);
+    if (!(temp_r0_2 > (u32) M2C_FIELD((temp_ip + (var_r3 * 0x34)), u32 *, h1))) {
+        var_r2 = M2C_FIELD((temp_ip + (var_r3 * 0x34)), u32 *, h1);
 block_20:
         if (!(var_r2 < temp_r0_2)) {
             var_r1 = var_r2;
@@ -177,8 +182,8 @@ block_20:
         }
 block_24:
         sub_main_0017991C(arg0, var_r1, var_r2, var_r3);
-        M2C_FIELD(arg0, u32 *, 0x10) = var_r4;
-        sub_main_00300CDC(M2C_FIELD(arg0, s32 *, 0xC) + M2C_FIELD((arg0 + 0xC), s32 *, 0xC) + var_r5, arg1, temp_r7);
+        M2C_FIELD(arg0, u32 *, 0x10) = h3;
+        sub_main_00300CDC(M2C_FIELD(arg0, s32 *, 0xC) + M2C_FIELD((arg0 + 0xC), s32 *, 0xC) + var_r5, arg1, temp_r7_s);
         return 1;
     }
     var_r3 += 1;

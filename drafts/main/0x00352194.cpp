@@ -119,11 +119,12 @@ static __forceinline void Step1(u8 *arg0, s32 arg1, s8 arg2, s32 arg3) {
     frame[1] = 0;
     s8 arg2_in = arg2;
     result_r7 = sub_main_001390E4(sp8, temp_r7, var_r5, 0, 1, 0);
+    s32 result_r7_s = result_r7;
     if (var_r5 != 0) {
         M2C_FIELD(*var_r5, s32 (**)(u8 **), 4)(var_r5);
     }
     sub_main_0012AAA0(sp8, result_r7, 0x10000);
-    M2C_FIELD(arg0, s32 *, 0x5C) = result_r7;
+    M2C_FIELD(arg0, s32 *, 0x5C) = result_r7_s;
     M2C_FIELD(arg0, s8 *, 0x19) = 1;
     M2C_FIELD(M2C_FIELD(arg0, u8 **, 0), s32 (**)(u8 *, s8, s32), 0x20)(arg0, arg2_in, arg3);
     M2C_FIELD(spC, Vec3 *, 0) = Vec3Init(0.0f, 0.0f, 0.0f);

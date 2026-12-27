@@ -120,6 +120,7 @@ extern "C" s32 sub_main_001E8D44(u8 *arg0, const void *arg1) {
     u8 *temp_r0;
     s32 temp_r2;
     u8 *temp_r7_2;
+    u8 *temp_r7_2_c3;
     u8 *temp_r7_2_c2;
     u8 *temp_r7_2_c;
     if (!(sub_main_004D3024(arg1, 2) == 0)) {
@@ -190,7 +191,8 @@ block_12:
             s32 rhs = (temp_r3 >> 3);
             s32 rhs_2 = rhs;
             s32 rhs_4 = (temp_r3 & ~7);
-            if (!(!(M2C_FIELD((M2C_FIELD(arg0, u8 **, 8) + rhs_2), u8 *, 0x8A) & (1 << (temp_r0_4 - rhs_4))))) {
+            u8 * h0 = M2C_FIELD(arg0, u8 **, 8) + rhs_2;
+            if (!(!(M2C_FIELD((h0), u8 *, 0x8A) & (1 << (temp_r0_4 - rhs_4))))) {
                 var_r6 |= 0x40;
             }
         } while (sub_main_004D2914(arg1) > (s32) var_r4);
@@ -200,7 +202,8 @@ block_12:
         var_r4_2 = 0;
 loop_22:
         temp_r7_2 = M2C_FIELD(arg0, u8 **, 8);
-        temp_r7_2_c2 = temp_r7_2;
+        temp_r7_2_c3 = temp_r7_2;
+        temp_r7_2_c2 = temp_r7_2_c3;
         temp_r7_2_c = temp_r7_2_c2;
         if (!(var_r4_2 < 8U)) {
             sub_00126174(0, 0, 0);

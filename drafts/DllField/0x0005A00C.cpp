@@ -57,7 +57,12 @@ extern "C" s32 sub_DllField_0005A00C(FieldWalkHost *host, const FieldWalkArgs *a
             }
             sub_DllField_00001FB8(handle, value, &size, &origin, ownerId, kind, cells);
             void *mem = sub_DllField_000001F8(0x3c, heap);
-            FieldWalkStep *step = mem ? sub_DllField_00002ED0(mem, heap, size) : 0;
+            FieldWalkStep *step;
+            if (mem) {
+                step = sub_DllField_00002ED0(mem, heap, size);
+            } else {
+                step = 0;
+            }
             sub_DllField_00001FC8(step, size, origin, FieldPoint(fromX, fromY), FieldPoint(toX, toY), cells);
             dir = sub_DllField_00001FD0(step, flagA, flagB);
             if (prev == 9) {

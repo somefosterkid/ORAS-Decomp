@@ -19,7 +19,7 @@ static inline void TwinHeld(int * param_1, undefined4 param_4, undefined4 param_
 }
 
 //! 0x003720D0 sub_main_003720D0
-extern "C" int sub_main_003720D0(int *param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4, undefined4 param_5,undefined4 param_6,undefined4 param_7,undefined4 param_8, undefined4 param_9,undefined4 param_10,undefined4 param_11,undefined4 param_12)
+extern "C" int sub_main_003720D0(int *param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4, undefined4 param_5,undefined4 param_6,undefined4 param_7,undefined4 param_8, undefined4 param_9,undefined4 param_10,undefined4 param_11 , u32 param_12 )
 {
     int iVar1;
     undefined4 param_11_c = param_11;

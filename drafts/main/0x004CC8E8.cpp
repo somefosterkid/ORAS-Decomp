@@ -18,6 +18,7 @@ extern "C" s32 sub_main_004CC8E8(Unk_main_Owner004CC8E8 *self, s32 arg1, s32 ind
     s32 arg1_l = arg1;
     s32 ret;
     if (sub_main_004CC84C(self, index_l) != 5) {
+        s32 h0_0 = 7;
         out_l[0] = 0;
         out_l[1] = 0;
         out_l[2] = 0;
@@ -25,7 +26,7 @@ extern "C" s32 sub_main_004CC8E8(Unk_main_Owner004CC8E8 *self, s32 arg1, s32 ind
         out_l[4] = 0;
         out_l[5] = 0;
         out_l[6] = 0;
-        out_l[7] = 0;
+        out_l[h0_0] = 0;
         out_l[8] = 0;
         ret = 0;
     } else {
@@ -47,22 +48,23 @@ extern "C" s32 sub_main_004CC8E8(Unk_main_Owner004CC8E8 *self, s32 arg1, s32 ind
         if (flags & 0x40000) {
             out_l[2] = 0;
         }
-        if (flags & 0x80000) {
+        u32 h0_1 = flags;
+        if (h0_1 & 0x80000) {
             out_l[3] = 0;
         }
-        if (flags & 0x100000) {
+        if (h0_1 & 0x100000) {
             out_l[4] = 0;
         }
-        if (flags & 0x200000) {
+        if (h0_1 & 0x200000) {
             out_l[5] = 0;
         }
-        if (flags & 0x800000) {
+        if (h0_1 & 0x800000) {
             out_l[6] = 0;
         }
-        if (flags & 0x01000000) {
+        if (h0_1 & 0x01000000) {
             out_l[7] = 0;
         }
-        if (flags & 0x02000000) {
+        if (h0_1 & 0x02000000) {
             out_l[8] = 0;
         }
         sub_main_004C2D88(&info, arg1_l, 0, &srt, frame_l);

@@ -93,7 +93,7 @@ extern "C" s32 sub_main_0044284C(...);
 
 
 
-extern s32 data_00589B2C;
+extern u8 data_00589B2C[];
 
 static inline void TwinHeld(u8 * arg0, u8 kHeld)
 {
@@ -105,28 +105,37 @@ static inline void TwinHeld(u8 * arg0, s32 arg2, s32 arg3, u8 * temp_r7, u8 * te
     if (((u32) M2C_FIELD(arg0, u32 *, 0x244) < 0xAU) || (sub_00126174(kHeld, kHeld, kHeld), ((u32) M2C_FIELD(arg0, u32 *, 0x244) < 0xAU))) {
         temp_r7 = arg0 + (M2C_FIELD(arg0, u32 *, 0x244) << 5) + 0x104;
         temp_r7_c = temp_r7;
-        sub_main_00102824(temp_r7_c, 0x20, ((s32 *)data_00589B2C), arg2, arg3);
+        sub_main_00102824(temp_r7_c, 0x20, ((s32 *)((s32)data_00589B2C)), arg2, arg3);
         M2C_FIELD(arg0, u32 *, 0x244) = (u32) (M2C_FIELD(arg0, u32 *, 0x244) + 1);
         sub_main_0043B9C8(arg0, ((s32 *)"opponent_gsid"), temp_r7_c);
     }
 }
 
-extern "C" s32 sub_main_0043BF84(u8 *arg0, s32 arg2, s32 arg3) {
-    u8 *temp_r7;
-    u8 *temp_r7_c;
+static inline void TwinHeld(int kHeld)
+{
+        s32 h3 = kHeld;
+        s32 h1 = kHeld;
+        s32 h0 = kHeld;
+        sub_00126174(h0, h1, h3);
+}
+
+extern "C" s32 sub_main_0043BF84(u8 *arg0, bool arg2, s32 arg3) {
     s32 kept_2 = 0;
+    u8 *temp_r7;
     s32 kept_3 = 0;
+    u8 *temp_r7_c;
     if ((M2C_FIELD(arg0, u8 *, 0xB4C) == 0) || (M2C_FIELD(M2C_FIELD(arg0, u8 **, 0xB58), s8 *, 5) != 0)) {
         return 0;
     }
     sub_main_0043CA74(arg0, 0xA, arg3, kept_2);
-    TwinHeld(arg0, arg2, arg3, temp_r7, temp_r7_c, kept_3);
+    s8 h4 = (u8)arg2;
+    TwinHeld(arg0, h4, arg3, temp_r7, temp_r7_c, kept_3);
     if (M2C_FIELD(arg0, s32 *, 0xB64) != 6) {
-        sub_00126174(0, 0, 0);
+        TwinHeld(0);
     }
     M2C_FIELD(arg0, u8 **, 0xB5C) = (u8 *) (arg0 + 0x84);
-    M2C_FIELD(arg0, s32 *, 0x2070) = 0;
     s32 kept = 0x4000;
-    TwinHeld(arg0, 8304);
+    M2C_FIELD(arg0, s32 *, 0x2070) = 0;
+    TwinHeld(arg0, 8404);
     return sub_main_0044284C(M2C_FIELD(arg0, u8 **, 0xB58), arg0 + 0x800 + 0x35C, kept);
 }

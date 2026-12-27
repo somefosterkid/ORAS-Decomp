@@ -38,17 +38,20 @@ static __forceinline void SetCursor(Unk_DllPorocCase_CB04_Scroll *scroll, const 
 extern "C" void sub_DllPorocCase_0000CB04(Unk_DllPorocCase_CB04 *self) {
     if (((u8) (self->m_history.m_num)) != 0) {
         s32 index = self->m_dc;
-        if (index >= 0 && self->m_list.m_num > index) {
+        bool h2 = index >= 0 && self->m_list.m_num > index;
+        s32 h0 = index;
+        if (h2) {
             u16 id = self->m_history.m_entry[((u8) (self->m_history.m_num)) - 1].m_0;
             u8 *num = &self->m_history.m_num;
             *num = ((u8) (self->m_history.m_num)) - 1;
-            u16 old = self->m_list.m_entry[index].m_0;
+            u16 old = self->m_list.m_entry[h0].m_0;
             {
                 self->m_740 = 1;
                 self->m_a4->v_4(id);
                 self->m_740 = 0;
             }
-            if (old != self->m_list.m_entry[self->m_dc].m_0) {
+            s32 h1 = self->m_list.m_entry[self->m_dc].m_0;
+            if (old != h1) {
                 s32 pos = (self->m_dc + 1);
                 self->m_dc = pos;
                 self->m_e0++;

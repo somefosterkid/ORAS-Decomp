@@ -105,10 +105,11 @@ extern "C" void sub_DllSequence_0000DD24(u8 *arg0) {
         if (var_r0 != 0) {
             temp_r2 = M2C_FIELD(arg0, u8 **, 0xC);
             if (M2C_FIELD(temp_r2, s32 *, 0x80) != 0) {
+                s32 h0 = 0;
                 temp_r1 = M2C_FIELD(arg0, s32 *, 0x1C);
                 temp_r2_2 = M2C_FIELD(temp_r2, s32 *, 0x2D8);
                 var_r3 = -1;
-                if (temp_r1 > temp_r2_2 || (temp_r2_2 - temp_r1) != 0) {
+                if (temp_r1 > temp_r2_2 || (temp_r2_2 - temp_r1) != h0) {
                     if (!(temp_r1 > temp_r2_2)) {
                         var_r3 = temp_r2_2 - temp_r1;
                     }

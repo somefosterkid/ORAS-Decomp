@@ -22,27 +22,29 @@ inline void Unk_main_vtable_005DC424::Close() {
 
 Unk_main_vtable_005DC424::Unk_main_vtable_005DC424(const wchar_t *path, u32 offset, u32 length, u32 mode, Unk_FsErrorCallback callback)
     : m_4(0), m_c(0), m_10(0), m_offset(offset), m_length(length), m_errorCallback(callback), m_isAvailable(0), m_closeOnDestroy(1) {
-        s32 fileSize;
-        FsFileHandle *file;
-    const wchar_t * path_in = path;
-    if (sub_0013592C(&m_file.m_0, path_in, mode)) {
+    s32 fileSize;
+    FsFileHandle *file;
+    if (sub_0013592C(&m_file.m_0, path, mode)) {
         m_handle = &m_file.m_0;
         file = m_handle;
         fileSize = 0;
         if (file->m_isReader) {
             long long length = 0;
             Unk_Result result = sub_0013E878(&file->m_handle, &length);
-            file->m_result = result.m_value;
+            s32 h2_0 = result.m_value;
+            file->m_result = h2_0;
             if ((s32)(result.m_value & 0x80000000) >= 0) {
                 fileSize = length;
             }
-        if (Unk_ResultState(result)) {
+            u8 h0 = Unk_ResultState(result);
+            if (h0) {
                 OnError(m_handle->m_result);
                 return;
             }
         } else {
             long long length;
-            Unk_PanicIfFailed(sub_0013E878(&file->m_handle, &length), UNK_CURRENT_PC());
+            Unk_FsTaggedStream * h1 = &file->m_handle;
+            Unk_PanicIfFailed(sub_0013E878(h1, &length), UNK_CURRENT_PC());
             fileSize = length;
         }
         if (length == 0) {

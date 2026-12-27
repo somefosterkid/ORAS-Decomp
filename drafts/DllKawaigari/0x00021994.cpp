@@ -21,7 +21,7 @@ extern "C" s32 sub_DllKawaigari_00021994(Unk_DllKawaigari_this_0000DC08 *self, s
     if (mulX == 0 || mulY == 0 || mulX > self->m_0 * divX || mulY > self->m_2 * divY) {
         return -26;
     }
-    if (((u16) size) == 0 || ((u16) (size >> 16)) == 0 || ( size) > 28 || ((u16) (size >> 16)) > 20 || ((u16) size) * ((u16) (size >> 16)) > 400) {
+    if (((u16) size) == 0 || ((u16) (size >> 16)) == 0 || ( size) > 28 || ((u16) (size >> 120)) > 20 || ((u16) size) * ((u16) (size >> 16)) > 400) {
         return -27;
     }
     u16 id = kind;
@@ -69,50 +69,34 @@ extern "C" s32 sub_DllKawaigari_00021994(Unk_DllKawaigari_this_0000DC08 *self, s
         s32 divY2 = divY * 2;
         u16 outX;
         if (id == 0 || id == 6 || self->m_0 != 64 || self->m_2 != 64) {
-            {
-                s16 i = 0, j = 1, k = 0;
-                if (n > i) {
-                    for (;;) {
-                        s16 cy = sub_DllKawaigari_000001E8(mulY, divY2);
-                        s16 cx = sub_DllKawaigari_000001E8(mulX, divX2);
-                        s16 sy = sub_DllKawaigari_000001B0((s16)delta.m_data[j] * mulY, divY) >> 10;
-                        s16 sx = sub_DllKawaigari_000001B0((s16)delta.m_data[i] * mulX, divX) >> 10;
-                        r = sub_DllKawaigari_000216EC(sx, sy, cx, cy, work->m_rotation.m_a, work->m_rotation.m_b, &outX, &outY);
-                        if (r != 0) {
-                            return r;
-                        }
-                        out[order[k]].m_x = x - sub_DllKawaigari_000001E8(mulX, divX2) + outX;
-                        out[order[k]].m_y = y - sub_DllKawaigari_000001E8(mulY, divY2) + outY;
-                        i += 2;
-                        j += 2;
-                        k++;
-                        if (!(n > i)) break;
-                    }
+            s16 i = 0, j = 1, k = 0;
+            while (n > i) {
+                s16 cy = sub_DllKawaigari_000001E8(mulY, divY2);
+                s16 cx = sub_DllKawaigari_000001E8(mulX, divX2);
+                s16 sy = sub_DllKawaigari_000001B0((s16)delta.m_data[j] * mulY, divY) >> 10;
+                s16 sx = sub_DllKawaigari_000001B0((s16)delta.m_data[i] * mulX, divX) >> 10;
+                r = sub_DllKawaigari_000216EC(sx, sy, cx, cy, work->m_rotation.m_a, work->m_rotation.m_b, &outX, &outY);
+                if (r != 0) {
+                    return r;
                 }
+                out[order[k]].m_x = x - sub_DllKawaigari_000001E8(mulX, divX2) + outX;
+                out[order[k]].m_y = y - sub_DllKawaigari_000001E8(mulY, divY2) + outY;
+                i += 2, j += 2, k++;
             }
         } else {
-            {
-                s16 i = 0, j = 1, k = 0;
-                if (n > i) {
-                    for (;;) {
-                        s16 cy = sub_DllKawaigari_000001E8(mulY, divY2);
-                        s16 cx = sub_DllKawaigari_000001E8(mulX, divX2);
-                        s16 sy = sub_DllKawaigari_000001B0((s16)delta.m_data[j] * mulY, divY) >> 6;
-                        s16 sx = sub_DllKawaigari_000001B0((s16)delta.m_data[i] * mulX, divX) >> 6;
-                        r = sub_DllKawaigari_000216EC(sx, sy, cx, cy, work->m_rotation.m_a, work->m_rotation.m_b, &outX, &outY);
-                        if (r != 0) {
-                            return r;
-                        }
-                        s16 px = outX + (x - sub_DllKawaigari_000001E8(mulX, divX2)) * 16;
-                        s16 py = outY + (y - sub_DllKawaigari_000001E8(mulY, divY2)) * 16;
-                        out[order[k]].m_x = px * 11 / 64;
-                        out[order[k]].m_y = py * 11 / 64 - 16;
-                        i += 2;
-                        j += 2;
-                        k++;
-                        if (!(n > i)) break;
-                    }
+            for (s16 i = 0, j = 1, k = 0; n > i; i += 2, j += 2, k++) {
+                s16 cy = sub_DllKawaigari_000001E8(mulY, divY2);
+                s16 cx = sub_DllKawaigari_000001E8(mulX, divX2);
+                s16 sy = sub_DllKawaigari_000001B0((s16)delta.m_data[j] * mulY, divY) >> 6;
+                s16 sx = sub_DllKawaigari_000001B0((s16)delta.m_data[i] * mulX, divX) >> 6;
+                r = sub_DllKawaigari_000216EC(sx, sy, cx, cy, work->m_rotation.m_a, work->m_rotation.m_b, &outX, &outY);
+                if (r != 0) {
+                    return r;
                 }
+                s16 px = outX + (x - sub_DllKawaigari_000001E8(mulX, divX2)) * 16;
+                s16 py = outY + (y - sub_DllKawaigari_000001E8(mulY, divY2)) * 16;
+                out[order[k]].m_x = px * 11 / 64;
+                out[order[k]].m_y = py * 11 / 64 - 16;
             }
         }
     }

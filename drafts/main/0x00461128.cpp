@@ -1,3 +1,4 @@
+//@flags: fpreg
 //! 0x00461128 sub_main_00461128
 #include "types.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
@@ -83,7 +84,7 @@ typedef s64 M2C_UNK64;
 extern "C" u32 sub_main_0015EC24(s32, u32);
 
 //! 0x00461128 sub_main_00461128
-extern "C" void sub_main_00461128(u8 *arg0) {
+extern "C" s32 sub_main_00461128(u8 *arg0) {
     int k4 = 0x1E;
     u8 temp_r1_5;
     u8 *arg0_s ;
@@ -120,7 +121,7 @@ loop_1:
     var_r1 += 1;
     temp_r3_2 = arg0_s + (temp_r3 * 8);
     u8 * temp_r3_2_t48 = temp_r3_2;
-    M2C_FIELD(temp_r3_2_t48, s8 *, 0x5233) = 0;
+    M2C_FIELD(temp_r3_2_t48, u8 *, 0x5233) = 0;
     if (M2C_FIELD(temp_r3_2, u8 *, 0x5232) == 0) {
         goto block_3;
     }
@@ -264,7 +265,7 @@ block_44:
     temp_r1_2 = 0x23 - var_ip;
     var_ip += 1;
     var_sb += 1;
-    M2C_FIELD((arg0 + (var_r1_2 * 0x78)), s8 *, 0x5233) = temp_r1_2;
+    M2C_FIELD((arg0 + (var_r1_2 * 0x78)), u8 *, 0x5233) = temp_r1_2;
     goto block_49;
 block_45:
     temp_r1_3 = 0x23 - var_ip;
@@ -301,5 +302,6 @@ block_49:
         goto loop_15;
     }
 block_51:
-    return;
+    return var_r0_2;
+    return var_r0_2;
 }

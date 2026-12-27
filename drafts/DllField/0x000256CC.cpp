@@ -90,14 +90,15 @@ static __forceinline f32 Step1(f32 maxZ, f32 &minZ, Vec3 &push) {
     return maxZ;
 }
 extern "C" s32 sub_DllField_000256CC(Unk_DllField_Mover_00025504 *self, Vec3 *out, const Vec3 *pos, const Vec3 *dir, const Unk_sub_DllField_000256CC_Mesh *mesh) {
+    f32 dist;
     s32 found = 0;
     {
         f32 maxX = data_00672DA0.x;
         f32 maxY = data_00672DA0.y;
         f32 minX = maxX;
         f32 maxZ = data_00672DA0.z;
-        f32 minY = maxY;
         f32 minZ = maxZ;
+        f32 minY = maxY;
         Unk_sub_main_00484DE8_Hit hits[0x40];
         __aeabi_vec_ctor_nocookie_nodtor(hits, sub_DllField_000D8E74, sizeof(hits[0]), 0x40);
         s32 count = sub_DllField_00001708(hits, 0x40, dir, mesh->m_60, mesh->m_1A60, 8.0f);
@@ -109,32 +110,36 @@ extern "C" s32 sub_DllField_000256CC(Unk_DllField_Mover_00025504 *self, Vec3 *ou
             Vec3 diff = Sub(*pos, point);
             f32 along = Dot(diff, normal);
             Vec3 side = Sub(diff, Scale(normal, along));
+            dist = Dot(side, side);
             f32 limit = radius * radius;
-            f32 dist = Dot(side, side);
             if (dist < limit) {
+                f32 h0 = 0.0f;
                 f32 depth = sqrtf(limit - dist) - along;
-                if (depth > 0.0f) {
+                if (depth > h0) {
                     Vec3 push = Scale(normal, depth);
-                    if (!(push.x > 0.0f)) {
-                        minX = Min(minX, push.x);
+                    Vec3 h2 = push;
+                    if (!(h2.x > h0)) {
+                        minX = Min(minX, h2.x);
                     } else {
-                        maxX = Max(maxX, push.x);
+                        maxX = Max(maxX, h2.x);
                     }
-                    if (push.y > 0.0f) {
-                        maxY = Max(maxY, push.y);
+                    if (h2.y > h0) {
+                        maxY = Max(maxY, h2.y);
                     } else {
-                        minY = Min(minY, push.y);
+                        minY = Min(minY, h2.y);
                     }
-                    maxZ = Step1(maxZ, minZ, push);
+                    maxZ = Step1(maxZ, minZ, h2);
                     found = 1;
                 }
             }
         }
+        f32 h3 = maxY;
         if (found) {
             Vec3 res;
+            f32 h1 = maxZ + minZ;
             res.x = maxX + minX;
-            res.y = maxY + minY;
-            res.z = maxZ + minZ;
+            res.y = h3 + minY;
+            res.z = h1;
             *out = res;
         } else {
             *out = data_00672DA0;

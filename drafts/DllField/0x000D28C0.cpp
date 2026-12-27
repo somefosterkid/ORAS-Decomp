@@ -100,9 +100,9 @@ extern "C" void sub_DllField_000D28C0(u8 *arg0) {
     u8 *temp_r0;
     f32 temp_s16;
     u8 *temp_r0_2;
-
     sub_DllField_00005880(M2C_FIELD(arg0, s32 *, 0xF0), &sp8, &spC);
     u16 cnt = sp8;
+    u8 * h0 = arg0_c;
     if (cnt != 0) {
         s16 idx = (s16) (cnt - 1);
         temp_r0 = sub_DllField_000003D0(M2C_FIELD(arg0_c, s32 *, 0x98), 0x41);
@@ -114,7 +114,7 @@ extern "C" void sub_DllField_000D28C0(u8 *arg0) {
         int k69 = 0x1BC;
         u16 sp0_t76 = sp0;
         temp_s16 = sub_DllField_00005888(M2C_FIELD(M2C_FIELD(arg0_c, u8 **, k69), s32 *, 8), sp0_t76, sp4);
-        temp_r0_2 = sub_DllField_00001300(M2C_FIELD(arg0_c, s32 *, 0x98), 0x41);
+        temp_r0_2 = sub_DllField_00001300(M2C_FIELD(h0, s32 *, 0x98), 0x41);
         M2C_FIELD(temp_r0_2, f32 *, 0x40) = temp_s16;
         M2C_FIELD(temp_r0_2, f32 *, 0x44) = temp_s16;
         M2C_FIELD(temp_r0_2, u8 *, 0xB7) = (u8) (M2C_FIELD(temp_r0_2, u8 *, 0xB7) & 0xCF);

@@ -18,7 +18,7 @@ extern "C" s32 sub_DllStartMenu_00000278(Unk_main_vtable_005DCC80_Target *);
 extern "C" s32 sub_DllStartMenu_00000280(Unk_DllStartMenu_vtable_000021F4_Poly *, int);
 extern "C" s32 sub_DllStartMenu_00000288(Unk_DllStartMenu_vtable_000021F4_Poly *);
 extern "C" s32 sub_DllStartMenu_00000290(Unk_DllStartMenu_vtable_000021F4_Poly *);
-extern "C" void *sub_DllStartMenu_00000298(void *, Unk_main_Heap *, u32, u32, s32, s32, s32, int, int, int, int, int, int, int);
+extern "C" void *sub_DllStartMenu_00000298(void *, Unk_main_Heap *, Unk_main_Heap *, u32, s32, s32, s32, int, int, int, int, int, int, int);
 extern "C" void sub_DllStartMenu_000002A0(void *, int);
 extern "C" s32 sub_DllStartMenu_000002A8(void *);
 extern "C" void *sub_DllStartMenu_000002B0(void *);

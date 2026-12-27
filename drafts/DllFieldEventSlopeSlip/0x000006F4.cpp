@@ -110,39 +110,37 @@ extern "C" s32 sub_DllFieldEventSlopeSlip_000006F4(u8 *arg0, s32 af_p1, s32 af_p
     s32 one;
     u8 temp_r2;
     temp_r2 = M2C_FIELD(arg0, u8 *, 0x30);
-    if (temp_r2 == 0) {
+    switch (temp_r2) {
+    case 0:
+        {
         arg0_s = arg0;
         if (sub_DllFieldEventSlopeSlip_000001C8(M2C_FIELD(arg0_s, s32 *, 0x1C)) != 0 && sub_DllFieldEventSlopeSlip_000001D0(M2C_FIELD(arg0_s, s32 *, 0x1C)) != 0) {
-            
-            {
-s32 rc = sub_DllFieldEventSlopeSlip_00000188(M2C_FIELD(arg0_s, s32 *, 0x1C));
-                temp_r0 = rc;
-            }
-            s32 c1 = sub_DllFieldEventSlopeSlip_000001D8(temp_r0);
-            one = 1;
-            if (c1 != 0 || sub_DllFieldEventSlopeSlip_00000218(temp_r0) != 9) {
-                if (!((s32) M2C_FIELD(arg0_s, s32 *, 0x2C) > 0)) {
-                    sub_DllFieldEventSlopeSlip_000001E8(0xA0061, 0, -1, 0);
-                }
-                M2C_FIELD(arg0_s, u16 *, 0x20) = (u16) M2C_FIELD(arg0_s, u16 *, 0x32);
-                M2C_FIELD(arg0_s, s8 *, 0x23) = 1;
-                M2C_FIELD(arg0_s, u8 *, 0x22) = (u8) M2C_FIELD(arg0_s, u8 *, 0x24);
-                sub_DllFieldEventSlopeSlip_000001F0(M2C_FIELD(arg0_s, s32 *, 0x1C), arg0_s + 0x20, 1);
-                M2C_FIELD(arg0_s, s32 *, 0x2C) = (s32) (M2C_FIELD(arg0_s, s32 *, 0x2C) + 1);
-                sub_DllFieldEventSlopeSlip_000001F8(M2C_FIELD(arg0_s, s32 *, 0x1C), 0xE, 4);
-                if (!((s32) M2C_FIELD(arg0_s, s32 *, 0x2C) <= 0x28)) {
-                    sub_DllFieldEventSlopeSlip_00000200(0, 0, 0);
-                    return one;
-                }
-            } else {
-                
-                sub_DllFieldEventSlopeSlip_00000198(0xA0061, 0, -1);
-                return one;
-            }
+        {
+        s32 rc = sub_DllFieldEventSlopeSlip_00000188(M2C_FIELD(arg0_s, s32 *, 0x1C));
+        temp_r0 = rc;
+        }
+        s32 c1 = sub_DllFieldEventSlopeSlip_000001D8(temp_r0);
+        one = 1;
+        if (!(c1 != 0 || sub_DllFieldEventSlopeSlip_00000218(temp_r0) != 9)) { sub_DllFieldEventSlopeSlip_00000198(0xA0061, 0, -1);
+        return one; } else { if (!((s32) M2C_FIELD(arg0_s, s32 *, 0x2C) > 0)) {
+        sub_DllFieldEventSlopeSlip_000001E8(0xA0061, 0, -1, 0);
+        }
+        M2C_FIELD(arg0_s, u16 *, 0x20) = (u16) M2C_FIELD(arg0_s, u16 *, 0x32);
+        M2C_FIELD(arg0_s, s8 *, 0x23) = 1;
+        M2C_FIELD(arg0_s, u8 *, 0x22) = (u8) M2C_FIELD(arg0_s, u8 *, 0x24);
+        sub_DllFieldEventSlopeSlip_000001F0(M2C_FIELD(arg0_s, s32 *, 0x1C), arg0_s + 0x20, 1);
+        M2C_FIELD(arg0_s, s32 *, 0x2C) = (s32) (M2C_FIELD(arg0_s, s32 *, 0x2C) + 1);
+        sub_DllFieldEventSlopeSlip_000001F8(M2C_FIELD(arg0_s, s32 *, 0x1C), 0xE, 4);
+        if (!((s32) M2C_FIELD(arg0_s, s32 *, 0x2C) <= 0x28)) {
+        sub_DllFieldEventSlopeSlip_00000200(0, 0, 0);
+        return one;
+        } }
         }
         return 0;
-    }
-    if (temp_r2 != 1) {
+        }
+    case 1:
+        break;
+    default:
         sub_DllFieldEventSlopeSlip_00000200(0, 0, 0);
         return 1;
     }

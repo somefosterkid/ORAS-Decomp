@@ -87,7 +87,6 @@ extern s32 data_DllFieldEventSecretBaseMyBasePc_000074FC;
 //! DllFieldEventSecretBaseMyBasePc:0x00006748 sub_DllFieldEventSecretBaseMyBasePc_00006748
 extern "C" void sub_DllFieldEventSecretBaseMyBasePc_00006748(void) {
     u8 *temp_r0;
-
     temp_r0 = sub_DllFieldEventSecretBaseMyBasePc_00000788();
     s32* p_data_DllFieldEventSecretBaseMyBasePc_000074FC55 = &data_DllFieldEventSecretBaseMyBasePc_000074FC;
     u8* a_55 = temp_r0;
@@ -106,11 +105,12 @@ extern "C" void sub_DllFieldEventSecretBaseMyBasePc_00006748(void) {
     M2C_FIELD(temp_r0, s32 *, 0x38) = 0;
     M2C_FIELD(temp_r0, s32 *, 0x3C) = 0;
     M2C_FIELD(temp_r0, s16 *, 0x40) = 0;
-    M2C_FIELD(temp_r0, s8 *, 0x42) = 0xFF;
+    M2C_FIELD(temp_r0, u8 *, 0x42) = 0xFF;
     M2C_FIELD(temp_r0, s32 *, 0x44) = 0;
     M2C_FIELD(temp_r0, s32 *, 0x48) = 0;
     M2C_FIELD(temp_r0, s32 *, 0x4C) = 0;
-    M2C_FIELD(temp_r0, s32 *, 0x50) = 0;
+    u8 * h0 = temp_r0;
+    M2C_FIELD(h0, s32 *, 0x50) = 0;
     M2C_FIELD(temp_r0, s32 *, 0x54) = 0;
     M2C_FIELD(temp_r0, s32 *, 0x58) = 0;
     M2C_FIELD(temp_r0, s32 *, 0x5C) = 0;

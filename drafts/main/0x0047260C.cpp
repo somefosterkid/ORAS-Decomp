@@ -55,9 +55,9 @@ static __forceinline Vec3Copy Opposite(f32 x, f32 y, f32 z)
 
 extern "C" void sub_main_0047260C(Unk_main_vtable_005E0EF0 *self, f32 pitch, f32 yaw)
 {
+    f32 z = 1.0f;
     f32 x = 0.0f;
     f32 y = 0.0f;
-    f32 z = 1.0f;
     RotateX(&z, &y, pitch);
     RotateY(&x, &z, yaw);
     if (self->m_1e8 != 0) {

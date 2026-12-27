@@ -15,11 +15,13 @@ static __forceinline bool Ask1(s32 a, s32 b) {
 
 //! DllKawaigari:0x00024108 sub_DllKawaigari_00024108
 extern "C" s32 sub_DllKawaigari_00024108(const s32 *vals, s32 n, Unk_DllKawaigari_00021188_Result *result) {
+    Unk_DllKawaigari_00020EE0_Self *high;
     s32 *slope;
     s32 begin = 0;
     s32 dir = 0;
     Unk_DllKawaigari_00024108_Table table = data_DllKawaigari_000E030C;
-    s32 m = n - 1;
+    s32 h4 = n;
+    s32 m = h4 - 1;
     {
         s32 mode = 1;
         slope = data_DllKawaigari_00062394;
@@ -28,13 +30,14 @@ extern "C" s32 sub_DllKawaigari_00024108(const s32 *vals, s32 n, Unk_DllKawaigar
             for (const s32 *p = vals; p < m + vals; ++p) {
                 s32 a = p[0];
                 s32 b = p[1];
-                if (Ask1(a, b)) {
+                s32 h1 = a;
+                if (Ask1(h1, b)) {
                     dir = 2;
                 }
-                if (a > b) {
+                if (h1 > b) {
                     dir = 0;
                 }
-                if (a == b) {
+                if (h1 == b) {
                     dir = 1;
                 }
                 *out++ = table.m_0[mode][dir];
@@ -54,28 +57,29 @@ extern "C" s32 sub_DllKawaigari_00024108(const s32 *vals, s32 n, Unk_DllKawaigar
             *q = q[1];
         }
     }
-    s32 num0 = 0;
-    Unk_DllKawaigari_00020EE0_Self *low = result->m_8;
+    dir = 0;
     int state = 0;
     s32 count = 0;
+    m = 0;
+    Unk_DllKawaigari_00020EE0_Self *low = result->m_8;
     for (s32 i = 0; i < n; ++i) {
         switch (state) {
         case 0:
             if (slope[i] == -2) {
-                low[num0].m_4 = i;
-                low[num0].m_14 = vals[i];
                 state = 1;
+                low[m].m_4 = i;
+                low[m].m_14 = vals[i];
             }
             break;
         case 1:
             switch (slope[i]) {
             case -2:
-                low[num0].m_4 = i;
-                low[num0].m_14 = vals[i];
+                low[m].m_4 = i;
+                low[m].m_14 = vals[i];
                 break;
             case 2:
-                low[num0].m_c = i;
-                low[num0].m_1c = vals[i];
+                low[m].m_c = i;
+                low[m].m_1c = vals[i];
                 count = 1;
                 state = 2;
                 break;
@@ -85,12 +89,14 @@ extern "C" s32 sub_DllKawaigari_00024108(const s32 *vals, s32 n, Unk_DllKawaigar
             if (slope[i] == 2) {
                 count++;
             } else if (slope[i] == -2) {
-                low[num0].m_8 = i;
-                low[num0].m_18 = vals[i];
+                low[m].m_8 = i;
+                const s32 * h3 = vals;
+                low[m].m_18 = h3[i];
                 state = 0;
-                low[num0].m_c += count / 2;
-                low[num0].m_1c = vals[low[num0].m_c];
-                num0++;
+                low[m].m_c += count / 2;
+                s32 h0 = low[m].m_c;
+                low[m].m_1c = h3[h0];
+                m++;
                 i--;
             }
             break;
@@ -98,14 +104,16 @@ extern "C" s32 sub_DllKawaigari_00024108(const s32 *vals, s32 n, Unk_DllKawaigar
             return -1;
         }
     }
-    s32 num1 = 0;
-    Unk_DllKawaigari_00020EE0_Self *high = result->m_3c8;
-    state = 0;
+    Unk_DllKawaigari_00020EE0_Self * h5 = result->m_3c8;
+    high = h5;
     count = 0;
+    s32 num1 = 0;
+    state = dir;
     for (s32 i = 0; i < n; ++i) {
         switch (state) {
         case 0:
-            if (slope[i] == 2) {
+            s32 h2 = slope[i];
+            if (h2 == 2) {
                 high[num1].m_4 = i;
                 state = 1;
                 high[num1].m_14 = vals[i];
@@ -139,7 +147,7 @@ extern "C" s32 sub_DllKawaigari_00024108(const s32 *vals, s32 n, Unk_DllKawaigar
             return -1;
         }
     }
-    result->m_0 = num0;
+    result->m_0 = m;
     result->m_4 = num1;
     sub_DllKawaigari_0002273C(result, vals);
     sub_DllKawaigari_00009568(result, vals);

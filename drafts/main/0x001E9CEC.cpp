@@ -94,11 +94,11 @@ static inline int CountOf(const u8 *party) {
 }
 
 extern "C" int sub_main_001E9CEC(u8 *rule, u8 *party) {
-    int count = CountOf(party);
+    s8 count = CountOf(party);
     s32 held1 = data_0057A004[2];
     s32 species[6] = { held1 };
     s32 level[6] = { 0 };
-    int left = count;
+    int left = (u16)count;
     for (int i = 0; i < count; i++) {
         u8 *mon = sub_main_003B63DC(party, i);
         if (sub_main_001E8D44(rule, mon) == 0) {
@@ -110,9 +110,10 @@ extern "C" int sub_main_001E9CEC(u8 *rule, u8 *party) {
         }
     }
     if (sub_main_001E87F8(M2C_FIELD(rule, s32 *, 8), 8) == 0) {
-        if (count > 1) {
-            for (int i = 0; i < count - 1; i++) {
-                for (int j = i + 1; j < count; j++) {
+        s8 h0_0 = count;
+        if (h0_0 > 1) {
+            for (int i = 0; i < h0_0 - 1; i++) {
+                for (int j = i + 1; j < h0_0; j++) {
                     if (species[i] == species[j] && species[i] != -1) {
                         s32 mine = level[i];
                         s32 other = level[j];

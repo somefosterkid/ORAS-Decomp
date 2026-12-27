@@ -106,25 +106,23 @@ extern "C" void sub_DllField_0001AA9C(FieldMoveCtrl *self) {
             FieldMoveGrid *grid = self->m_34->m_10C->m_7C;
             if (sub_004D7A00(grid, &attr->m_4, &hit, &b0, &b1) && hit) {
                 Vec3Init face(pair.x, 0.0f, pair.y);
-                Unk_DllField_0009224C out;
-                if (sub_003F0440(&out, 0, &face)) {
+                Unk_DllField_0009224C out_2;
+                if (sub_003F0440(&out_2, 0, &face)) {
                     f32 dot = 1.0f;
                     u8 was_in = was;
                     if (was_in) {
-                        if ((0.0f <= out.z ? out.z : -out.z) >= 0.939692974f && sub_004D6114(grid, &self->m_7C4, hit)) {
+                        if ((0.0f <= out_2.z ? out_2.z : -out_2.z) >= 0.939692974f && sub_004D6114(grid, &self->m_7C4, hit)) {
                             self->m_7C4.y = 0.0f;
                             sub_DllField_0009224C(&self->m_7C4, &self->m_7C4);
                             self->m_7C3 = 1;
                             dot = self->m_7C4.x * rec.m_08.x + self->m_7C4.y * rec.m_08.y + self->m_7C4.z * rec.m_08.z;
                         }
-                    } else {
-                        if ((out.z >= 0.0f ? out.z : -out.z) >= 0.984808028f && sub_004D6114(grid, &self->m_7C4, hit)) {
-                            self->m_7C4.y = 0.0f;
-                            sub_DllField_0009224C(&self->m_7C4, &self->m_7C4);
-                            dot = self->m_7C4.x * rec.m_08.x + self->m_7C4.y * rec.m_08.y + self->m_7C4.z * rec.m_08.z;
-                            if ((dot < 0.0f ? -dot : dot) >= 0.984808028f) {
-                                self->m_7C3 = 1;
-                            }
+                    } else if ((out_2.z >= 0.0f ? out_2.z : -out_2.z) >= 0.984808028f && sub_004D6114(grid, &self->m_7C4, hit)) {
+                        self->m_7C4.y = 0.0f;
+                        sub_DllField_0009224C(&self->m_7C4, &self->m_7C4);
+                        dot = self->m_7C4.x * rec.m_08.x + self->m_7C4.y * rec.m_08.y + self->m_7C4.z * rec.m_08.z;
+                        if ((dot < 0.0f ? -dot : dot) >= 0.984808028f) {
+                            self->m_7C3 = 1;
                         }
                     }
                     if (self->m_7C3 == 1) {
@@ -166,10 +164,10 @@ extern "C" void sub_DllField_0001AA9C(FieldMoveCtrl *self) {
         sub_DllField_0008E26C(self);
         u32 state = self->m_14;
         u32 busy;
-        if ((state == 3 || state == 0 || state == 0xD || state == 6 || state == 7 || state == 8 || state == 0x11 || state == 0xE) && rec.m_1C) {
-            busy = 1;
-        } else {
+        if ((state != 3 && state != 0 && state != 0xD && state != 6 && state != 7 && state != 8 && state != 0x11 && state != 0xE) || !(rec.m_1C)) {
             busy = 0;
+        } else {
+            busy = 1;
         }
         u32 raw = 0;
         u32 mode = 0;
@@ -249,11 +247,9 @@ extern "C" void sub_DllField_0001AA9C(FieldMoveCtrl *self) {
     }
     if (rec.m_00 != 9) {
         self->m_7E0 = 0;
-    } else {
-        if (self->m_7E0 == 0) {
-            self->m_7E0 = 1;
-            self->m_7DC = sub_0048AF80(90) + 300;
-        }
+    } else if (self->m_7E0 == 0) {
+        self->m_7E0 = 1;
+        self->m_7DC = sub_0048AF80(90) + 300;
     }
     sub_DllField_00017ED8(self);
 }

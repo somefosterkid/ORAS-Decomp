@@ -13,7 +13,7 @@ extern "C" bool sub_DllBattle_00056258(Unk_DllBattle_PokeParam *);
 extern "C" Unk_DllBattle_PokeParam *sub_DllBattle_00058C4C(Unk_DllBattle_ObjOwner *, int);
 extern "C" uint sub_DllBattle_00071668(int);
 #include "Unk_main_vtable_005DF560.h"
-extern "C" undefined4 sub_DllBattle_000B055C(uint param_1,uint param_2,uint param_3)
+extern "C" s32 sub_DllBattle_000B055C (uint param_1,uint param_2,uint param_3)
 {
   bool bVar1;
   uint uVar2;

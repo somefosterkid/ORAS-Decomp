@@ -1,3 +1,4 @@
+//@flags: fpreg
 //! DllPssMainMenu:0x000009C4 sub_DllPssMainMenu_000009C4
 #include "types.h"
 #include "DllPssMainMenu/Unk_DllPssMainMenu_vtable_000033D0.h"
@@ -17,15 +18,15 @@ extern "C" int sub_DllPssMainMenu_00000230(...);
 extern "C" int sub_DllPssMainMenu_00000238(...);
 extern "C" u32 sub_DllPssMainMenu_00000240(int);
 extern "C" void sub_DllPssMainMenu_000012C8(Unk_DllPssMainMenu_vtable_000033D0 *, Unk_main_vtable_005DE89C *, Unk_main_vtable_005DE89C *);
+static __forceinline void Set3(Unk_DllPssMainMenu_vtable_000033D0 *o, u8 v, bool a, bool b) { o->m_20->m_d = v; o->m_25 = a; o->m_26 = b; }
 extern "C" void sub_DllPssMainMenu_000009C4(Unk_DllPssMainMenu_vtable_000033D0 *param_1)
 {
-  byte bVar1;
   int iVar2;
   byte bVar3;
   
   iVar2 = sub_DllPssMainMenu_00000180();
   if (iVar2 == 0) {
-    param_1->m_24 = 4;
+    { u8 st = 4; param_1->m_24 = st; }
     sub_DllPssMainMenu_000012C8
               (param_1,(Unk_main_vtable_005DE89C *)0x14f,(Unk_main_vtable_005DE89C *)0x3);
     return;
@@ -40,16 +41,13 @@ extern "C" void sub_DllPssMainMenu_000009C4(Unk_DllPssMainMenu_vtable_000033D0 *
       bVar3 = 1;
     }
     iVar2 = sub_DllPssMainMenu_000001D8();
-    bVar1 = sub_DllPssMainMenu_00000240(*(undefined4 *)(iVar2 + 0x24));
-    param_1->m_27 = bVar1 & ~bVar3;
-    *(undefined1 *)((int)param_1->m_20 + 0xd) = 10;
-    param_1->m_25 = 1;
-    param_1->m_26 = 0;
+    param_1->m_27 = sub_DllPssMainMenu_00000240(*(undefined4 *)(iVar2 + 0x24)) & ~bVar3;
+    Set3(param_1, 10, true, false);
     sub_DllPssMainMenu_000001C8(param_1->m_4,0);
     sub_DllPssMainMenu_000001E8(param_1->m_b4,10);
     return;
   }
-  param_1->m_24 = 4;
+  { u8 st = 4; param_1->m_24 = st; }
   sub_DllPssMainMenu_000012C8
             (param_1,(Unk_main_vtable_005DE89C *)0x153,(Unk_main_vtable_005DE89C *)0x3);
   return;

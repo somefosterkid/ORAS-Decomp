@@ -121,6 +121,7 @@ extern "C" s32 sub_DllKawaigariArrange_00005060(u8 *, int);
 
 //! DllKawaigariArrange:0x00003418 sub_DllKawaigariArrange_00003418
 extern "C" s32 sub_DllKawaigariArrange_00003418(u8 *arg0) {
+    s32 h3 = 0;
     u8*arg0_c2 = arg0;
     int k94 = 0x30;
     f32 sp8[8];
@@ -137,10 +138,12 @@ extern "C" s32 sub_DllKawaigariArrange_00003418(u8 *arg0) {
     u8 *temp_r0_3;
     u8 *temp_r5_3;
     u8 *temp_r4;
+    u16 * h0 = &twinVec[1];
     u8 *temp_r5;
     u8 *temp_r5_2;
     u8 *temp_r8;
     temp_r4 = M2C_FIELD(arg0_c2, u8 **, 0x34);
+    s32 h4 = 0;
     temp_r5 = M2C_FIELD(temp_r4, u8 **, 0x10);
     if (sub_DllKawaigariArrange_00000348(M2C_FIELD(temp_r5, s32 *, 0x14)) == 0) {
         if (M2C_FIELD(temp_r4, u8 *, 0x3A) != 1) {
@@ -150,10 +153,11 @@ extern "C" s32 sub_DllKawaigariArrange_00003418(u8 *arg0) {
         sub_DllKawaigariArrange_00000198(0x60006, 0, -1, 0);
         return sub_DllKawaigariArrange_00004490(arg0);
     }
-    sub_DllKawaigariArrange_000001F8(M2C_FIELD(temp_r5, s32 *, 0x14), &twinVec[0], &twinVec[1]);
+    sub_DllKawaigariArrange_000001F8(M2C_FIELD(temp_r5, s32 *, 0x14), &twinVec[h4], h0);
     temp_r5_2 = M2C_FIELD(temp_r4, u8 **, 0xC);
     s32 arg1_4 = (s32) twinVec[1];
-    if (sub_DllKawaigariArrange_00000200(M2C_FIELD(temp_r5_2, s32 *, 4), 0, M2C_FIELD(sub_DllKawaigariArrange_00004E28(M2C_FIELD(temp_r5_2, s32 *, 0x2C), M2C_FIELD(temp_r4, u8 *, 0x39)), s32 *, 4), twinVec[0], arg1_4, 0) == 0) {
+    s32 h2 = twinVec[0];
+    if (sub_DllKawaigariArrange_00000200(M2C_FIELD(temp_r5_2, s32 *, 4), 0, M2C_FIELD(sub_DllKawaigariArrange_00004E28(M2C_FIELD(temp_r5_2, s32 *, 0x2C), M2C_FIELD(temp_r4, u8 *, 0x39)), s32 *, 4), h2, arg1_4, 0) == 0) {
         M2C_FIELD(temp_r4, u8 *, 0x30) = 0U;
         /* Duplicate return node #10. Try simplifying control flow for better match */
         return 0xC;
@@ -168,12 +172,13 @@ extern "C" s32 sub_DllKawaigariArrange_00003418(u8 *arg0) {
         u8 a_13 ;
         a_13 = temp_r6;
         u8* a_67 = temp_r5_3;
-        sub_DllKawaigariArrange_000002F8(M2C_FIELD(a_67, s32 *, 4), 0, -1, *sub_DllKawaigariArrange_00004E28(M2C_FIELD(temp_r5_3, s32 *, 0x2C), a_13), 0, 0);
+        u8 * h1 = temp_r5_3;
+        sub_DllKawaigariArrange_000002F8(M2C_FIELD(a_67, s32 *, 4), 0, -1, *sub_DllKawaigariArrange_00004E28(M2C_FIELD(h1, s32 *, 0x2C), a_13), 0, 0);
         u8 temp_r6_in = temp_r6;
         u8 * temp_r4_in = temp_r4;
-        temp_r0_2 = sub_DllKawaigariArrange_00000320(sub_DllKawaigariArrange_00000300(M2C_FIELD(temp_r5_3, s32 *, 4), 0), 0x1A5);
+        temp_r0_2 = sub_DllKawaigariArrange_00000320(sub_DllKawaigariArrange_00000300(M2C_FIELD(h1, s32 *, 4), 0), 0x1A5);
         temp_r0_2_c = temp_r0_2;
-        sub_DllKawaigariArrange_00000438(M2C_FIELD(temp_r5_3, s32 *, 0x10), temp_r6_in, temp_r0_2_c, 0, 0);
+        sub_DllKawaigariArrange_00000438(M2C_FIELD(h1, s32 *, 0x10), temp_r6_in, temp_r0_2_c, 0, 0);
         u8 *ptr8 = M2C_FIELD(temp_r0_2_c, u8 **, 0);
         M2C_FIELD(ptr8, s32 (**)(u8 *, s32), 0x28)(temp_r0_2_c, 0);
         temp_r0_3 = sub_DllKawaigariArrange_00000440();
@@ -193,7 +198,6 @@ extern "C" s32 sub_DllKawaigariArrange_00003418(u8 *arg0) {
         M2C_FIELD(temp_r4_s36, u16 *, 0x0) = (u16) (0x78 - (s16) twinVec[1]);
         sub_DllKawaigariArrange_00000430(&sp8[0], M2C_FIELD(temp_r8, s32 *, 4), 0, *sub_DllKawaigariArrange_00004E28(M2C_FIELD(temp_r8, s32 *, 0x2C), M2C_FIELD(temp_r8, s32 *, 0x30)));
         M2C_FIELD(temp_r4_s34, u16 *, 0x0) = (u16) ((s32) sp8[0] - M2C_FIELD(temp_r4_s34, u16 *, 0x0));
-        
         M2C_FIELD(temp_r4_s36, u16 *, 0x0) = (u16) ((s32) spC - M2C_FIELD(temp_r4_s36, u16 *, 0x0));
         u8 *ptr7 = M2C_FIELD(temp_r4_in, u8 **, 0xC);
         {
@@ -213,7 +217,7 @@ extern "C" s32 sub_DllKawaigariArrange_00003418(u8 *arg0) {
         u8 *ptr5 = M2C_FIELD(temp_r4_in, u8 **, 0xC);
         sub_DllKawaigariArrange_00000188(M2C_FIELD(ptr5, s32 *, 4), 0, 0xD, 0);
         u8 *ptr4 = M2C_FIELD(temp_r4_in, u8 **, 0xC);
-        sub_DllKawaigariArrange_00000188(M2C_FIELD(ptr4, s32 *, 4), 0, 4, 0);
+        sub_DllKawaigariArrange_00000188(M2C_FIELD(ptr4, s32 *, 4), h3, 4, 0);
         u8 *ptr3 = M2C_FIELD(temp_r4_in, u8 **, 0xC);
         const s32 &k_2 = 7;
         sub_DllKawaigariArrange_00000180(M2C_FIELD(ptr3, s32 *, 4), 0, k_2, 1, 1);

@@ -25,7 +25,7 @@ static __forceinline void Jump(Unk_NwCommandJump *const &jump, const u32 *comman
 }
 
 // count rows as uniforms from register reg on, each row w first (the code of 0x001F9794)
-static __forceinline u32 *PutRows(u32 reg, const Vec4 *rows, s32 count, u32 *command)
+static __forceinline u32 *PutRows(const Vec4 *rows, u32 reg, s32 count, u32 *command)
 {
     *command++ = reg | 0x80000000;
     *command++ = 0x000F02C0;
@@ -52,8 +52,10 @@ static __forceinline u32 *PutMatrix(u32 *command, u32 reg, const Mtx34 *mtx)
 {
     *command++ = reg | 0x80000000;
     *command++ = 0x000F02C0;
-    sub_0019B4A8(command, mtx, 0x00BF02C1);
-    return command + 14;
+    const s32 &k = 0x00BF02C1;
+    u32 * command_in = command;
+    sub_0019B4A8(command_in, mtx, k);
+    return command_in + 14;
 }
 
 // the bones' skinning matrices of one group
@@ -68,22 +70,35 @@ void Unk_NwSkinMesh::sub_004BC8C4(Unk_NwCommandJump *jump, const Unk_NwSkinPose 
 {
     jump->sub_001F98B4(m_8, m_c * sizeof(u32));
     Unk_NwSkinGroup *group = m_10;
+    Unk_NwCommandJump * h2 = jump;
+    Unk_NwCommandJump * h4 = jump;
     Unk_NwSkinGroup *end = m_10 + m_14;
     for (; end != group; ++group) {
-        if (group->m_0 & 1) {
+        s32 h8 = group->m_0 & 1;
+        if ((u8)h8) {
+            u16 h11 = group->m_2;
             Mtx34 mtx[20];
             SkinMatrices(this, mtx, pose, group);
-            jump->m_0 = PutRows(uniform->m_2, (const Vec4 *)mtx, group->m_2 * 3, jump->m_0);
+            u32 * h5 = jump->m_0;
+            s32 h7 = (s16)h11 * 3;
+            const Unk_NwSkinUniform * h6 = uniform;
+            u32 * h10 = h5;
+            jump->m_0 = PutRows((const Vec4 *)mtx, h6->m_2, h7, h10);
         } else if (group->m_0 & 2) {
             Mtx34 mtx[20];
             for (s32 i = 0; i < group->m_2; i++) {
                 memcpy(&mtx[i], &pose->m_14[group->m_4[i]], sizeof(Mtx34));
             }
-            jump->m_0 = PutRows(uniform->m_2, (const Vec4 *)mtx, group->m_2 * 3, jump->m_0);
+            u32 * h9 = jump->m_0;
+            u16 h3 = group->m_2;
+            u16 h12 = h3;
+            jump->m_0 = PutRows((const Vec4 *)mtx, uniform->m_2, h12 * 3, h9);
         } else {
-            jump->m_0 = PutMatrix(jump->m_0, uniform->m_2, &pose->m_14[group->m_4[0]]);
+            s32 h0 = uniform->m_2;
+            Mtx34 * h1 = &pose->m_14[group->m_4[0]];
+            h2->m_0 = PutMatrix(h2->m_0, h0, h1);
         }
         Jump(jump, group->m_2c, group->m_30 * sizeof(u32));
     }
-    jump->sub_001F98B4(m_18, m_1c * sizeof(u32));
+    h4->sub_001F98B4(m_18, m_1c * sizeof(u32));
 }

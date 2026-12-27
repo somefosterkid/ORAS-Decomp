@@ -30,17 +30,12 @@ extern "C" s32 sub_DllField_0008F6EC(s32 *, s32, u8 *);
 static __forceinline void Piece1(s32 *twinVec, const s32 &temp_r6, u8 *temp_r4) { sub_DllField_00086FA0(&twinVec[2], temp_r6, temp_r4, (s16 *)(twinVec + 34)); }
 static __forceinline void Call1(s32 * const &a0, u8 * a2, s32 a1) { sub_DllField_0008F6EC(a0, a1, a2); }
 static __forceinline void Piece2(s32 *twinVec) { sub_DllField_0007F178((twinVec + 20), &twinVec[2], 1); }
-extern "C" s32 sub_DllField_0004C934(s32 arg0, u8 *arg1) {
-    u8 *arg1_s = arg1;
+static inline s32 Part_sub_DllField_0004C934(s32 temp_r5, f32 temp_s19, Vec3 pos) {
     s32 twinVec[45];
     s32 temp_r0_2;
     s32 temp_r0_2_c;
-    s32 temp_r5;
     s32 temp_r6;
     u8 *temp_r4;
-    temp_r5 = M2C_FIELD(arg1_s, s32 *, 4);
-    f32 temp_s19 = M2C_FIELD(arg1_s, f32 *, 8);
-    Vec3 pos = M2C_FIELD(arg1, Vec3 *, 0xC);
     temp_r4 = M2C_FIELD(M2C_FIELD(M2C_FIELD(sub_DllField_00001048(), u8 **, 0xC), u8 **, 0x48), u8 **, 0x10C);
     temp_r6 = M2C_FIELD(temp_r4, s32 *, 0x7C);
     temp_r0_2 = sub_DllField_000022B8(sub_DllField_0008C078(), temp_r5);
@@ -66,4 +61,13 @@ extern "C" s32 sub_DllField_0004C934(s32 arg0, u8 *arg1) {
         sub_DllField_00001D68(temp_r0_2_c_s, 0x40000000);
     }
     return 0;
+}
+extern "C" s32 sub_DllField_0004C934(s32 arg0, u8 *arg1) {
+    u8 *arg1_s = arg1;
+    s32 twinVec[45];
+    s32 temp_r5;
+    temp_r5 = M2C_FIELD(arg1_s, s32 *, 4);
+    f32 temp_s19 = M2C_FIELD(arg1_s, f32 *, 8);
+    Vec3 pos = M2C_FIELD(arg1, Vec3 *, 0xC);
+    return Part_sub_DllField_0004C934(temp_r5, temp_s19, pos);
 }

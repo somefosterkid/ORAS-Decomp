@@ -41,9 +41,9 @@ extern "C" s32 sub_main_00484DE8(f32 radius, Unk_sub_main_00484DE8_Hit *out, s32
     s32 count = 0;
     f32 radiusSq = radius_in * radius_in;
     const Unk_sub_main_00484DE8_Owner *last = 0;
-    f32 radiusSq_in = radiusSq;
     f32 radius_in_in1 = radius_in;
     f32 radius_in_in2 = radius_in;
+    f32 radiusSq_in = radiusSq;
     extent.Set(radius_in_in2, radius_in_in1, radius_in_in1);
     Vec3 hit;
     Vec3 lo, hi;
@@ -56,13 +56,14 @@ extern "C" s32 sub_main_00484DE8(f32 radius, Unk_sub_main_00484DE8_Hit *out, s32
         if (tri->m_30 != last) {
             const Vec3 &pos = tri->m_30->m_2C;
             local.x = center->x - pos.x;
+            f32 h0 = local.x;
             local.y = center->y - pos.y;
             local.z = center->z - pos.z;
-            lo.x = local.x - extent.x;
+            lo.x = h0 - extent.x;
             lo.y = local.y - extent.y;
-            lo.z = local.z - extent.z;
-            hi.x = local.x + extent.x;
+            hi.x = h0 + extent.x;
             hi.y = local.y + extent.y;
+            lo.z = local.z - extent.z;
             hi.z = local.z + extent.z;
             last = tri->m_30;
         }
@@ -80,10 +81,7 @@ extern "C" s32 sub_main_00484DE8(f32 radius, Unk_sub_main_00484DE8_Hit *out, s32
         if (hi.x < mn.x || lo.x > mx.x || hi.y < mn.y || lo.y > mx.y || hi.z < mn.z || lo.z > mx.z) {
             continue;
         }
-        if (!sub_main_00486938(radiusSq_in, &hit, &local, v0, v1, v2, &tri->m_0C, &tri->m_18, &tri->m_24)) {
-            continue;
-        }
-        if (Contains(out, count, v0, v1, v2)) {
+        if (!sub_main_00486938(radiusSq_in, &hit, &local, v0, v1, v2, &tri->m_0C, &tri->m_18, &tri->m_24) || Contains(out, count, v0, v1, v2)) {
             continue;
         }
         const Vec3 &pos = tri->m_30->m_2C;

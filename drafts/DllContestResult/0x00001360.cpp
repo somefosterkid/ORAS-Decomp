@@ -28,12 +28,13 @@ extern "C" void sub_DllContestResult_00001360(Unk_DllContestResultVtable_0000455
     if (self->m_cf8->m_4 == 1) {
         for (u32 i = 0; i < 3; i++) {
             for (u32 j = i + 1; j < 4; j++) {
-                u8 a = self->m_cf0[i];
                 u8 b = self->m_cf0[j];
+                u8 a = self->m_cf0[i];
                 if (self->m_cf8->m_10[a].m_0 < self->m_cf8->m_10[b].m_0) {
                     self->m_cf0[i] = b;
-                    self->m_cf0[j] = a;
-                    sub_DllContestResult_00000270(self, i, j);
+                    Unk_DllContestResultVtable_0000455C * h0_0 = self;
+                    h0_0->m_cf0[j] = a;
+                    sub_DllContestResult_00000270(h0_0, i, j);
                 }
             }
         }
@@ -68,20 +69,21 @@ extern "C" void sub_DllContestResult_00001360(Unk_DllContestResultVtable_0000455
         f32 r = scores->m_78[second];
         f32 t = scores->m_88[second] * 2;
         f32 a = 0.0f;
-        f32 b = 0.0f;
         f32 c = 0.0f;
+        f32 b = 0.0f;
         f32 e = 0.0f;
         f32 q = scores->m_88[first] * 2;
+        f32 z;
         f32 sum = p + q;
         if (sum > 0.0f) {
             a = p / sum;
-            b = q / sum;
             c = r / sum;
+            b = q / sum;
             e = t / sum;
         }
         f32 x = a * 100.0f;
         f32 y = b * 100.0f;
-        f32 z = c * 100.0f;
+        z = c * 100.0f;
         f32 w = e * 100.0f;
         if (((f32) ((x + y) - (z + w))) < 4.0f) {
             self->m_d2c = 1;
@@ -96,12 +98,13 @@ extern "C" void sub_DllContestResult_00001360(Unk_DllContestResultVtable_0000455
                 if (self->m_cf0[r] == 0) {
                     if (r != 3) {
                         u8 t = self->m_cf0[r];
-                        self->m_cf0[r] = first;
+                        Unk_DllContestResultVtable_0000455C * h0_1 = self;
+                        h0_1->m_cf0[r] = first;
                         self->m_cf0[3] = t;
                         sub_DllContestResult_00000270(self, r, 3);
                     }
-                    n--;
                     last--;
+                    n--;
                     break;
                 }
             }

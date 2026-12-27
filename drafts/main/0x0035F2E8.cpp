@@ -84,7 +84,7 @@ extern char data_0057C058[];
 extern "C" s32 sub_main_0011DA70(...);
 extern "C" s32 sub_main_00111AF4(s32, int, float);
 extern "C" s32 sub_main_0011DA9C(s32, int, int);
-extern "C" s32 sub_main_0011F074(int, int, int);
+extern "C" s32 sub_main_0011F074(int, u32, u8);
 extern "C" s32 sub_main_0012FE90(...);
 extern "C" s32 sub_main_0014D580(s32, int);
 extern "C" s32 sub_main_0016B670(...);
@@ -154,18 +154,23 @@ extern "C" s32 sub_main_0035F2E8(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
             var_r6 += 1;
             break;
         }
+        s32 h2 = (s32) var_r5;
         if (var_r6 == 0) {
             if (var_r5 == 0) {
                 goto block_19;
             }
         } else {
-            if (!((s32) var_r6 <= (s32) var_r5)) {
-                sub_main_0011F074(0, 0, 0);
+            if (!((s32) var_r6 <= h2)) {
+                arg2 = 0;
+                sub_main_0011F074(0, arg2, 0);
             }
 block_19:
             temp_r5 = var_r5 - var_r6;
             if (!(temp_r5 < 3U)) {
-                sub_main_0011F074(0, 0, 0);
+                arg3_c2 = 0;
+                s32 h1 = 0;
+                s32 h4 = h1;
+                sub_main_0011F074((s8)h4, arg3_c2, h4);
             }
             var_r7 = *((s32 *)((u8 *)( data_0057C058) + (temp_r5 * 4)));
             if (var_r7 == 2) {
@@ -204,12 +209,13 @@ block_33:
             break;
         }
         temp_r0 = sub_main_004C9138(M2C_FIELD(arg0, s32 *, 0xC), 0xD3);
-        M2C_FIELD(temp_r0, u8 *, 0xB7) = (u8) ((M2C_FIELD(temp_r0, u8 *, 0xB7) & 0xFE) | 1);
+        s32 h3 = (M2C_FIELD(temp_r0, u8 *, 0xB7) & 0xFE) | 1;
+        M2C_FIELD(temp_r0, u8 *, 0xB7) = (u8) (h3);
         var_r5 = 0x17;
-        if (sub_main_0016B670(M2C_FIELD(arg0, s32 *, 0xC), var_r5) == 0) {
-            goto block_39;
+        if (sub_main_0016B670(M2C_FIELD(arg0, s32 *, 0xC), var_r5) != 0) {
+            goto block_40;
         }
-        goto block_40;
+        goto block_39;
     }
     temp_r0_2 = sub_main_004C9138(M2C_FIELD(arg0, s32 *, 0xC), 0xD3);
     const int &k17 = 0x17;

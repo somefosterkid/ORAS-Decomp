@@ -10,19 +10,26 @@ static __forceinline void ToCell(Vec3 v, s32 *x, s32 *z)
     *z = (s32)fz;
 }
 extern "C" s32 sub_DllUSR113_00001198(Unk_DllUSR113_vtable_00002060 *self, const Vec3 *pos) {
-    Unk_DllUSR113_vtable_00002060 *self_c = self;
+    
     s32 x;
     s32 z;
     s32 i;
     s32 spotX;
     s32 spotZ;
-    Unk_DllUSR113_vtable_00002060 *self_l = self_c;
-    ToCell(*pos, &x, &z);
-    for (i = 0; i < self_l->m_2c; i++) {
-        ToCell(self_l->m_30[i], &spotX, &spotZ);
-        if (x == spotX && z == spotZ) {
-            return i;
+    i = 0;
+    const Vec3 h0 = *pos;
+    s32 h1 = -1;
+    ToCell(h0, &x, &z);
+    while (i < self->m_2c) {
+        ToCell(self->m_30[i], &spotX, &spotZ);
+        if (x != spotX) {
+            i++;
+        } else {
+            if (z == spotZ) {
+                return i;
+            }
+            i++;
         }
     }
-    return -1;
+    return h1;
 }

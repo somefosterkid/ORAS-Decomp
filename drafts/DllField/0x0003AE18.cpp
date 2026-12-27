@@ -53,6 +53,7 @@ static __forceinline bool ShowKept(PaneFadeStep *self, u32 pane, s32 motion) {
 }
 
 extern "C" void sub_DllField_0003AE18(s32 motion, s32 state, PaneFadeStep * self) {
+    f32 h1 = 8.0f;
     if (self->m_59 < 8) {
         self->m_59++;
     }
@@ -61,7 +62,7 @@ extern "C" void sub_DllField_0003AE18(s32 motion, s32 state, PaneFadeStep * self
         if (state == 1) {
             Approach(self, 8.0f);
         }
-        if (state == 2 || IsNear(self->m_5c, 8.0f)) {
+        if (state == 2 || IsNear(self->m_5c, h1)) {
             self->m_5b = 1;
             self->m_50->vf16(0);
             self->m_54->vf16(1);
@@ -73,7 +74,7 @@ extern "C" void sub_DllField_0003AE18(s32 motion, s32 state, PaneFadeStep * self
         }
         break;
     case 1:
-        self->m_5c = 8.0f;
+        self->m_5c = h1;
         break;
     default:
         sub_DllField_00000330(0, 0, 0);

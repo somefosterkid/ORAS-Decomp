@@ -100,6 +100,21 @@ static inline f32 Clamp01(f32 v, f32 lo, f32 hi) {
     return v;
 }
 
+static __forceinline f32 Step1(u8 *temp_r5, u8 *arg0_in_2) {
+    f32 temp_s0_4;
+    M2C_FIELD(arg0_in_2, f32 *, 0x134) = (f32) M2C_FIELD(temp_r5, f32 *, 0xD8);
+    temp_s0_4 = M2C_FIELD(temp_r5, f32 *, 0xD8);
+    {
+        f32 *at = &M2C_FIELD(arg0_in_2, f32 *, 0x34);
+        at[0] = (f32) ((M2C_FIELD(arg0_in_2, f32 *, 0x128) - M2C_FIELD(arg0_in_2, f32 *, 0x11C)) * temp_s0_4 + M2C_FIELD(arg0_in_2, f32 *, 0x11C));
+        at[1] = (f32) ((M2C_FIELD(arg0_in_2, f32 *, 0x12C) - M2C_FIELD(arg0_in_2, f32 *, 0x120)) * temp_s0_4 + M2C_FIELD(arg0_in_2, f32 *, 0x120));
+        at[2] = (f32) ((M2C_FIELD(arg0_in_2, f32 *, 0x130) - M2C_FIELD(arg0_in_2, f32 *, 0x124)) * temp_s0_4 + M2C_FIELD(arg0_in_2, f32 *, 0x124));
+    }
+    M2C_FIELD(arg0_in_2, f32 *, 0x20) = (f32) ((1.0f + (M2C_FIELD(temp_r5, f32 *, 0xD8) * 0.5f)) * M2C_FIELD(arg0_in_2, f32 *, 0x154));
+    f32 *count = &M2C_FIELD(arg0_in_2, f32 *, 0xAC);
+    f32 h1 = *count;
+    return h1;
+}
 extern "C" s32 sub_DllSparring_00011B24(u8 *arg0, u8 *arg1) {
     Vec3 b;
     f32 col[4];
@@ -110,7 +125,6 @@ extern "C" s32 sub_DllSparring_00011B24(u8 *arg0, u8 *arg1) {
     f32 temp_s0_4;
     f32 temp_s0_5;
     f32 temp_s1;
-    f32 temp_s18;
     f32 var_s2;
     u8 **temp_r0;
     u8 *temp_r5;
@@ -128,9 +142,10 @@ extern "C" s32 sub_DllSparring_00011B24(u8 *arg0, u8 *arg1) {
             M2C_FIELD(arg0, f32 *, 0xC0) = (f32) (temp_s0_c - 360.0f);
         }
         if (M2C_BITWISE(s32, temp_s1) >= 0x43B40000) {
-            M2C_FIELD(arg0, f32 *, 0xC4) = (f32) (temp_s1 - 360.0f);
+            f32 h2 = temp_s1 - 360.0f;
+            M2C_FIELD(arg0, f32 *, 0xC4) = (f32) (h2);
         }
-        temp_s18 = sub_DllSparring_000006A8(M2C_FIELD(arg0, f32 *, 0xC0) * 0.7111111f);
+        f32 temp_s18 = sub_DllSparring_000006A8(M2C_FIELD(arg0, f32 *, 0xC0) * 0.7111111f);
         u8 * arg0_in_3 = arg0;
         temp_s0_2 = sub_DllSparring_000006A8(M2C_FIELD(arg0_in_3, f32 *, 0xC4) * 0.7111111f) * 6.0f;
         M2C_FIELD(arg0, f32 *, 0x10) = (f32) (temp_s18 * 12.0f);
@@ -142,45 +157,42 @@ extern "C" s32 sub_DllSparring_00011B24(u8 *arg0, u8 *arg1) {
             f32 *at_5 = &M2C_FIELD(arg0, f32 *, 0x18);
             *at_5 = 0.0f;
         }
+        sub_DllSparring_000097F4(arg0, temp_r5);
+        M2C_FIELD(M2C_FIELD(arg0, u8 **, 0), s32 (**)(u8 *), 0x20)(arg0);
+        temp_r0 = sub_DllSparring_0000A828(M2C_FIELD(temp_r5, s32 *, 4), 0x26, 0);
+    } else {
+        sub_DllSparring_000097F4(arg0, temp_r5);
+        M2C_FIELD(M2C_FIELD(arg0, u8 **, 0), s32 (**)(u8 *), 0x20)(arg0);
+        temp_r0 = sub_DllSparring_0000A828(M2C_FIELD(temp_r5, s32 *, 4), 0x26, 0);
     }
-    sub_DllSparring_000097F4(arg0, temp_r5);
-    M2C_FIELD(M2C_FIELD(arg0, u8 **, 0), s32 (**)(u8 *), 0x20)(arg0);
-    temp_r0 = sub_DllSparring_0000A828(M2C_FIELD(temp_r5, s32 *, 4), 0x26, 0);
     M2C_FIELD(*temp_r0, s32 (**)(u8 **, s8), 0x98)(temp_r0, M2C_FIELD(arg0, s8 *, 0xB1));
     temp_s0_3 = M2C_FIELD(arg0, f32 *, 0xB4);
     Vec3Init a(temp_s0_3, temp_s0_3, temp_s0_3);
     u8 * arg0_in_2 = arg0;
+    u8 * arg0_in_2_self = arg0_in_2;
     M2C_FIELD(*temp_r0, s32 (**)(u8 **, f32 *), 0x5C)(temp_r0, &a.x);
-    u8 ** temp_r0_in = temp_r0;
+    
     a.Set(0.0f, 35.0f, 0.0f);
-    u8 **temp_r0_in_s = temp_r0_in;
-    M2C_FIELD(*temp_r0_in, s32 (**)(u8 **, f32 *), 0x44)(temp_r0_in_s, &a.x);
-    M2C_FIELD(arg0_in_2, f32 *, 0x134) = (f32) M2C_FIELD(temp_r5, f32 *, 0xD8);
-    temp_s0_4 = M2C_FIELD(temp_r5, f32 *, 0xD8);
-    {
-        f32 *at = &M2C_FIELD(arg0_in_2, f32 *, 0x34);
-        at[0] = (f32) ((M2C_FIELD(arg0_in_2, f32 *, 0x128) - M2C_FIELD(arg0_in_2, f32 *, 0x11C)) * temp_s0_4 + M2C_FIELD(arg0_in_2, f32 *, 0x11C));
-        at[1] = (f32) ((M2C_FIELD(arg0_in_2, f32 *, 0x12C) - M2C_FIELD(arg0_in_2, f32 *, 0x120)) * temp_s0_4 + M2C_FIELD(arg0_in_2, f32 *, 0x120));
-        at[2] = (f32) ((M2C_FIELD(arg0_in_2, f32 *, 0x130) - M2C_FIELD(arg0_in_2, f32 *, 0x124)) * temp_s0_4 + M2C_FIELD(arg0_in_2, f32 *, 0x124));
-    }
-    M2C_FIELD(arg0_in_2, f32 *, 0x20) = (f32) ((1.0f + (M2C_FIELD(temp_r5, f32 *, 0xD8) * 0.5f)) * M2C_FIELD(arg0_in_2, f32 *, 0x154));
-    f32 *count = &M2C_FIELD(arg0_in_2, f32 *, 0xAC);
-    temp_s0_5 = (*count);
+    u8 **temp_r0_in_s = temp_r0;
+    M2C_FIELD(*temp_r0, s32 (**)(u8 **, f32 *), 0x44)(temp_r0_in_s, &a.x);
+    f32 h1 = Step1(temp_r5, arg0_in_2);
+    temp_s0_5 = (h1);
     if (temp_s0_5 != 0.0f) {
-        var_s2 = M2C_FIELD(arg0_in_2, f32 *, 0xA8) + temp_s0_5;
-        M2C_FIELD(arg0_in_2, f32 *, 0xA8) = var_s2;
+        var_s2 = M2C_FIELD(arg0_in_2_self, f32 *, 0xA8) + temp_s0_5;
+        M2C_FIELD(arg0_in_2_self, f32 *, 0xA8) = var_s2;
         var_s2 = Clamp01(var_s2, 0.0f, 1.0f);
-        M2C_FIELD(arg0_in_2, f32 *, 0xA8) = var_s2;
+        M2C_FIELD(arg0_in_2_self, f32 *, 0xA8) = var_s2;
         if ((var_s2 != 0.0f) && (M2C_BITWISE(s32, var_s2) != 0x3F800000)) {
         } else {
-            (*(&M2C_FIELD(arg0_in_2, f32 *, 0xAC))) = 0.0f;
+            (*(&M2C_FIELD(arg0_in_2_self, f32 *, 0xAC))) = 0.0f;
         }
         b.Set(0.2f, 0.6f, 1.0f);
         a.Set(0.8f, 0.0f, 0.5f);
-        f32 t = M2C_FIELD(arg0_in_2, f32 *, 0xA8);
-        u8 * arg0_in = arg0_in_2;
+        f32 t = M2C_FIELD(arg0_in_2_self, f32 *, 0xA8);
+        u8 * arg0_in = arg0_in_2_self;
         a.x = b.x + (t * (a.x - b.x));
-        a.y = b.y + (t * (a.y - b.y));
+        f32 h0 = a.y - b.y;
+        a.y = b.y + ((h0) * t);
         a.z = b.z + (t * (a.z - b.z));
         col[3] = 1.0f;
         col[0] = a.x;

@@ -91,7 +91,7 @@ static inline void ClearInput(u8 *self) {
     M2C_FIELD(self, s32 *, 0xB8) = 0;
 }
 
-static inline void ShowPanels(u8 *self, s32 on) {
+static inline void ShowPanels(u8 *self, const s32 &on) {
     for (u32 i = 0; i < 4; i++) {
         sub_DllField_0006D1EC(self, M2C_FIELD(self, s32 *, 0x74), data_DllField_000FAB48[i], on);
     }
@@ -99,13 +99,19 @@ static inline void ShowPanels(u8 *self, s32 on) {
 }
 
 static inline bool NextState(s32 mode, s32 *state) {
-    if (mode == 1) {
+    switch (mode) {
+    case 1:
+        {
         *state = 0x1F;
         return true;
-    }
-    if (mode == 2) {
+        }
+        break;
+    case 2:
+        {
         *state = 0;
         return true;
+        }
+        break;
     }
     return false;
 }
@@ -129,11 +135,12 @@ extern "C" u8 sub_DllField_000CC1D8(u8 *self) {
     if (NextState(mode, &state)) {
         M2C_FIELD(self, s32 *, 0xA0) = state;
     }
+    u8 * h2 = self;
     if (sub_DllField_0006C9AC(self) != 0) {
-        ClearInput(self);
+        ClearInput(h2);
         return M2C_FIELD(self, u8 *, 0xCC);
     }
-    s8 input = M2C_FIELD(self, s32 *, 0xB4);
+    u16 input = M2C_FIELD(self, s32 *, 0xB4);
     if ((input & 0x4000) != 0) {
         ClearInput(self);
         return 0x38;
@@ -148,12 +155,15 @@ extern "C" u8 sub_DllField_000CC1D8(u8 *self) {
         }
         if (M2C_FIELD(map, s32 *, 0x2B0) != -1) {
             M2C_FIELD(map, s32 *, 0x128) = M2C_FIELD(map, s32 *, 0x2B0);
-            { s32 *at_7 = &M2C_FIELD(map, s32 *, 0x12C); *at_7 = 0; }
+            {
+                s32 *at_7 = &M2C_FIELD(map, s32 *, 0x12C);
+                *at_7 = 0;
+            }
         }
         if (M2C_FIELD(map, s32 *, 0x2B4) != -1) {
             M2C_FIELD(map, s32 *, 0x12C) = M2C_FIELD(map, s32 *, 0x2B4);
         }
-        M2C_FIELD(map, u8 *, 0x2C0) = 1;
+        M2C_FIELD(map, u8 *, 0x2C0) = 0;
         if (M2C_FIELD(map, s32 *, 0x2B8) != 0) {
             ShowPanels(self, 1);
         }
@@ -162,9 +172,10 @@ extern "C" u8 sub_DllField_000CC1D8(u8 *self) {
         return 0x2A;
     }
     if ((input & 0x2000) != 0) {
-        ShowPanels(self, 0);
-        M2C_FIELD(self, s32 *, 0xA0) = 0;
-        ClearInput(self);
+        u8 * h0 = self;
+        ShowPanels(h0, 0);
+        M2C_FIELD(h0, s32 *, 0xA0) = 0;
+        ClearInput(h0);
     }
     return 0x29;
 }

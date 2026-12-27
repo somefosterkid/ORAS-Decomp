@@ -123,9 +123,10 @@ extern "C" void sub_main_00402244(u8 *arg0, u8 *arg1, s32 arg3) {
     Words3 *temp_r6;
     var_sb = uninit_r9;
     var_sl = uninit_r10;
+    u8 * h0 = arg0;
     if (M2C_FIELD(arg0, s32 *, 0xA0) == 0) {
         temp_r6 = (Words3 *)(arg0 + 0x8C);
-        M2C_FIELD(arg0, s32 *, 0x18) = (s32) M2C_FIELD(arg1_c61, s32 *, 0);
+        M2C_FIELD(h0, s32 *, 0x18) = (s32) M2C_FIELD(arg1_c61, s32 *, 0);
         M2C_FIELD(arg0, s32 *, 0x1C) = (s32) M2C_FIELD(arg1_c61, s32 *, 4);
     } else {
         sub_0014EA9C(0, 0, 0);
@@ -204,10 +205,11 @@ extern "C" void sub_main_00402244(u8 *arg0, u8 *arg1, s32 arg3) {
                     }
                     var_r6 += 1;
                     var_r5 += 1;
+                    u8 * h1 = (u8 *)(temp_r7_c);
                     if (var_sl <= (u32) var_r5) {
                         var_r5 = 1;
                     }
-                    var_sb = *((u16 *)((u8 *)(temp_r7_c) + (var_r5 * 2)));
+                    var_sb = *((u16 *)(h1 + (var_r5 * 2)));
                 }
             }
             if (var_sb != 0) {

@@ -165,10 +165,10 @@ extern "C" u32 sub_main_0012A898(u8 **arg0, u8 *arg1, s32 arg2, s32 arg3, s32 ar
     u32 saved1 = data_006173B8;
     sub_main_00134F10(M2C_FIELD(*arg0_c, u32 *, 4));
     sub_main_00134F44(M2C_FIELD(*arg0_c, u32 *, 8));
-    s32 arg5_c = arg5;
-    s32 arg5_c_c = arg5_c;
+    arg5 = arg5;
     s32 arg3_in = arg3;
     u8 *data = AllocFor(M2C_FIELD(arg1, s32 *, 4), arg2_in, arg3_in);
+    s32 arg5_c_c = arg5;
     M2C_FIELD(entry, u8 **, 0) = data;
     ReadInto(arg2_in, arg3_in, data);
     sub_main_0014D17C(entry, arg1, M2C_FIELD(entry, u8 **, 0), arg5_c_c);
@@ -177,11 +177,10 @@ extern "C" u32 sub_main_0012A898(u8 **arg0, u8 *arg1, s32 arg2, s32 arg3, s32 ar
             if (i < 8 && data_0066EC58[i] != 0) {
                 {
                     const u32 *data = SlotData(i);
-                    u32 size = data_0066EC58[i];
                     if (i < 8) {
                         u8 *flags = entry + i;
                         if (M2C_FIELD(flags, u8 *, 0x18) == 0) {
-                            M2C_FIELD(entry + i * 4, s32 *, 0x20) = sub_main_00149E58(M2C_FIELD(entry, s32 *, 0x14), data, size);
+                            M2C_FIELD(entry + i * 4, s32 *, 0x20) = sub_main_00149E58(M2C_FIELD(entry, s32 *, 0x14), data, data_0066EC58[i]);
                             M2C_FIELD(flags, u8 *, 0x18) = 1;
                         }
                     }

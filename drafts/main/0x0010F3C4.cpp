@@ -56,9 +56,12 @@ extern "C" s32 sub_main_0010F3C4(Unk_sub_0010F3C4 *self, s32 timeout, u32 flags)
             {
                 Unk_ScopedMutex_0017E9BC guard(self->m_b8);
                 if (self->m_124 != 0) {
-                    { Unk_Node_0010F3C4 * *g_120 = &self->m_120; u32 next = Remain((*g_120)->m_8->m_10);
-                    wait = k6_clamp0(wait, next); }
-}
+                    {
+                        Unk_Node_0010F3C4 * *g_120 = &self->m_120;
+                        u32 next = Remain((*g_120)->m_8->m_10);
+                        wait = k6_clamp0(wait, next);
+                    }
+                }
             }
             sub_main_001232A4(&self->m_10, wait, &message, 1);
         } while (Remain(deadline) != 0);
@@ -71,5 +74,6 @@ extern "C" s32 sub_main_0010F3C4(Unk_sub_0010F3C4 *self, s32 timeout, u32 flags)
     if (Remain(deadline) != 0) {
         sub_main_0011981C(self, &deadline);
     }
-    return result;
+    s32 h0 = result;
+    return h0;
 }

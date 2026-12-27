@@ -34,7 +34,6 @@ static __forceinline void AddPlace(Vec3 *places, Unk_sub_main_0045E874_Used &use
 extern "C" void sub_main_0045E874(Unk_sub_main_0045E874_Arg0 *self, s32 kind,
                                   const Unk_sub_main_0045E874_Place *place0,
                                   const Unk_sub_main_0045E874_Place *place1) {
-    s32 kind_c = kind;
     Vec3 places[2];
     Unk_sub_main_0046D94C_Arg0 record0;
     Unk_sub_main_0046D94C_Arg0 record1;
@@ -45,16 +44,21 @@ extern "C" void sub_main_0045E874(Unk_sub_main_0045E874_Arg0 *self, s32 kind,
     if (place1 != 0 && place1->m_0 != 0) {
         AddPlace(places, used, place1->m_pos.x, place1->m_pos.y, place1->m_pos.z);
     }
-    if (kind_c == 0 || kind_c == 1 || kind_c == 3 || kind_c == 5 || kind_c == 6 || kind_c == 7 || kind_c == 8 || kind_c == 9 || kind_c == 0xA || kind_c == 0xC || kind_c == 0xD || kind_c == 0x10 || kind_c == 0x11 || kind_c == 0x15 || kind_c == 0x17 || kind_c == 0x18 || kind_c == 0x19) {
-        if (!((s8)used.m_first > 0 || (s8)used.m_first < 0)) {
+    bool h2 = kind == 0 || kind == 1 || kind == 3 || kind == 5 || kind == 6 || kind == 7 || kind == 8 || kind == 9 || kind == 0xA || kind == 0xC || kind == 0xD;
+    s8 h0 = (s8)used.m_first;
+    if (h2 || kind == 0x10 || kind == 0x11 || kind == 0x15 || kind == 0x17 || kind == 0x18 || kind == 0x19) {
+        if (!((s8)used.m_first > 0 || h0 < 0)) {
         } else {
-            sub_main_0045E480(self, kind_c, &places[0]);
+            sub_main_0045E480(self, kind, &places[0]);
         }
-    } else if (kind_c == 0x12) {
+    } else if (kind == 0x12) {
         bool moved = false;
-        LoadRecord(&record0, &self->m_38c);
-        LoadRecord(&record1, &self->m_394);
-        if ((s8)used.m_first != 0 && sub_main_0046D94C(&record0, &places[0]) == 0 && sub_main_0046D94C(&record1, &places[0]) == 0) {
+        Unk_sub_main_0045E874_Src * h4 = &self->m_38c;
+        LoadRecord(&record0, h4);
+        Unk_sub_main_0045E874_Src * h5 = &self->m_394;
+        LoadRecord(&record1, h5);
+        s8 h1 = (s8)used.m_first;
+        if (h1 != 0 && sub_main_0046D94C(&record0, &places[0]) == 0 && sub_main_0046D94C(&record1, &places[0]) == 0) {
             sub_main_0045E480(self, 0x12, &places[0]);
             moved = true;
         }

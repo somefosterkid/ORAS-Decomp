@@ -25,6 +25,7 @@ static __forceinline bool IsWaterPos(s32 y, s32 x) {
 }
 
 extern "C" void sub_DllUSGymWater_000019F8(Unk_DllUSGymWater_vtable_00003310 *self) {
+    Unk_DllUSGymWater_vtable_00003310 * self_in;
     Unk_DllUSGymWater_Mtx4C mtx;
     u8 *works = self->m_8->m_60->m_1c->m_gameData->m_13140;
     self->m_84 = 0;
@@ -41,9 +42,9 @@ extern "C" void sub_DllUSGymWater_000019F8(Unk_DllUSGymWater_vtable_00003310 *se
                 for (s32 y = 0; y < floor->height; y++) {
                     for (s32 x = 0; x < floor->width; x++) {
                         if (IsWaterPos(floor->y + y, floor->x + x)) {
-                            floor->m_c[y * floor->width + x].state = 1;
+                            floor->m_c[floor->width * y + x].state = 1;
                         } else {
-                            floor->m_c[y * floor->width + x].state = 0;
+                            floor->m_c[floor->width * y + x].state = 0;
                             sub_DllUSGymWater_00001904(self, count, 0.0f);
                             count++;
                         }
@@ -61,7 +62,7 @@ extern "C" void sub_DllUSGymWater_000019F8(Unk_DllUSGymWater_vtable_00003310 *se
                         f32 px = (f32)floor->m_14[j].x;
                         f32 pz = (f32)floor->m_14[j].z;
                         f32 py_in = py_in_2;
-                        Unk_DllUSGymWater_vtable_00003310 * self_in = self;
+                        self_in = self;
                         xform.m_4 = px * 18.0f;
                         xform.m_8 = py_in;
                         xform.m_c = pz * 18.0f;

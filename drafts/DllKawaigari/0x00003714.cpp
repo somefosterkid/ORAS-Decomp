@@ -91,24 +91,22 @@ extern u32 data_DllKawaigari_000F1BEC;
 extern "C" s32 sub_DllKawaigari_00003714(void) {
     s32 temp_r0;
     s32 temp_r0_2;
-    u8 *var_r0_3;
     s32 var_r0;
     s32 var_r0_2;
     s32 var_r1;
     s32 var_r1_2;
-    s32 var_r1_3;
-    s32 var_r2;
     u32 temp_r3;
-    s32 var_ip;
-    u8 temp_r6_2;
+    s32 var_r2;
+    u32 temp_r6_2;
     s32 *temp_r6;
     u8 *temp_r7;
-    u8 *temp_r8;
+    u8 *var_r0_3;
     u32 p = data_DllKawaigari_000F1BEC;
     if (p == 0) {
         return -1;
+    } else {
+        temp_r3 = p + 4;
     }
-    temp_r3 = p + 4;
     if (temp_r3 != 0) {
         var_r0 = 0;
         var_r1 = 0;
@@ -117,42 +115,58 @@ extern "C" s32 sub_DllKawaigari_00003714(void) {
             *(s32 * *)(temp_r3 + (var_r0 * 4)) = (s32 *)((u8 *)(&data_DllKawaigari_000A7AE0) + (var_r0 * 0x640));
             temp_r0 = var_r0 + 1;
             *(s32 * *)(temp_r3 + (temp_r0 * 4)) = (s32 *)((u8 *)(&data_DllKawaigari_000A7AE0) + (temp_r0 * 0x640));
-            var_r0 = temp_r0 + 1;
+            u32 h3 = temp_r0 + 1;
+            var_r0 = h3;
         } while (var_r1 < 0x28);
+        s32 h5 = 0;
         var_r0_2 = 0;
-        var_r1_2 = 0;
-        do {
+        s8 h9 = (s8)h5;
+        var_r1_2 = h9;
+        for (;;) {
+            var_r1_2 += 2;
             u32 temp_r3_in = temp_r3;
             temp_r0_2 = var_r0_2 + 1;
             temp_r7 = (u8 *) (temp_r3_in + (temp_r0_2 * 4));
-            var_r1_2 += 2;
             s32 temp_r0_2_in = temp_r0_2;
             u8 * val = (u8 *)(&data_DllKawaigari_000A6E60);
-            temp_r6 = (s32 *)(val + (temp_r0_2_in * 0x50));
+            u8 * h7 = val + (temp_r0_2_in * 0x50);
+            temp_r6 = (s32 *)(h7);
+            u32 h8 = temp_r3_in + (var_r0_2 * 4);
             {
-                u8 **at_0 = &M2C_FIELD((temp_r3_in + (var_r0_2 * 4)), u8 **, 0xA0);
-                *at_0 = (u8 *) ((s32 *)((u8 *)(&data_DllKawaigari_000A6E60) + (var_r0_2 * 0x50)));
+                u8 **at_0 = &M2C_FIELD((h8), u8 **, 0xA0);
+                u8 * h4 = (u8 *) ((s32 *)((u8 *)(&data_DllKawaigari_000A6E60) + (var_r0_2 * 0x50)));
+                *at_0 = h4;
             }
             var_r0_2 = temp_r0_2_in + 1;
+            u8 * h10 = temp_r7;
             {
-                u8 **at_0 = &M2C_FIELD(temp_r7, u8 **, 0xA0);
+                u8 **at_0 = &M2C_FIELD(h10, u8 **, 0xA0);
                 *at_0 = (u8 *) (temp_r6);
             }
-        } while (var_r1_2 < 0x28);
-        var_ip = 0;
+            if (var_r1_2 >= 0x28) {
+                break;
+            }
+        }
+        s32 var_ip = 0;
         do {
-            var_r1_3 = 0;
+            s32 var_r1_3 = 0;
             var_r2 = 0x28;
             var_r0_3 = (u8 *)((s32 *)((u8 *)(&data_DllKawaigari_000A6820) + (var_ip * 0x28)));
             do {
-                temp_r6_2 = *var_r0_3;
+                u8 h2 = *var_r0_3;
+                u8 h6 = h2;
+                temp_r6_2 = h6;
                 var_r0_3 += 1;
-                temp_r8 = (u8 *) (temp_r3 + (var_ip * 0x50) + (var_r1_3 * 2) + 0x100);
+                u32 h1 = temp_r3 + (var_ip * 0x50);
+                s32 h11 = h1 + (var_r1_3 * 2) + 0x100;
+                s32 h12 = h11;
+                u8 *temp_r8 = (u8 *) (h12);
                 var_r2 -= 1;
                 var_r1_3 += 1;
+                u8 * h0 = temp_r8;
                 {
-                    s16 *at_0 = &M2C_FIELD(temp_r8, s16 *, 0x40);
-                    *at_0 = (s16) (temp_r6_2 * 4);
+                    s16 *at_2 = &M2C_FIELD(h0, s16 *, 0x40);
+                    *at_2 = (s16) (temp_r6_2 * 4);
                 }
             } while (var_r2 != 0);
             var_ip += 1;

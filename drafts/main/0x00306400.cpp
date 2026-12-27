@@ -36,7 +36,7 @@ struct Owner {
 extern "C" bool sub_main_00540D28(Handle *, int);
 
 // Move the temporary into dst (swapping through a copy), as the game does.
-static inline void SwapIn(Handle *dst, Handle *tmp)
+static inline void SwapIn(Handle *dst, Handle *const &tmp)
 {
     if (dst != tmp) {
         Handle t = *tmp;
@@ -86,12 +86,8 @@ extern "C" void sub_main_00306400(Owner *param_1, uint param_2, uint param_3) {
     u32 param_2_t = (u32)param_2;
     uint v;
     Handle tmp;
-    if (param_2 != 0) {
-        uint arg1_1 = param_2;
-        uint arg1_2 = param_3;
-        Step1(param_1, arg1_1, arg1_2, param_2_t, tmp);
-        param_1->m_flag59 = 1;
-    } else {
+    switch (param_2) {
+    case 0:
         tmp.m_obj = 0;
         tmp.m_begin = 0;
         tmp.m_end = 0;
@@ -99,5 +95,11 @@ extern "C" void sub_main_00306400(Owner *param_1, uint param_2, uint param_3) {
         tmp.m_flag = 0;
         SwapIn(&param_1->m_handle, &tmp);
         Finish(&tmp);
+        return;
+    default:
+        uint arg1_1 = param_2;
+        uint arg1_2 = param_3;
+        Step1(param_1, arg1_1, arg1_2, param_2_t, tmp);
     }
+    param_1->m_flag59 = 1;
 }

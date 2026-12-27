@@ -53,7 +53,8 @@ extern "C" u32 sub_main_0031F574(Unk_0031F574_Owner *owner, Unk_0031F574_Source 
                         Unk_0031F574_Source * source_in_2 = source;
                         Unk_0031F574_Source * source_in = source_in_2;
                         s32 index = source_in->m_30->m_30.Find(material->m_d4[j]);
-                        if (index == 0xffff) {
+                        s32 h1 = 0xffff;
+                        if (index == h1) {
                             result |= 0x80000020;
                         } else {
                             material->m_8c[j] = source_in_2->m_30->m_30.m_0[index]->Find(material->m_ec[j]);
@@ -70,11 +71,12 @@ extern "C" u32 sub_main_0031F574(Unk_0031F574_Owner *owner, Unk_0031F574_Source 
                 Unk_0031F574_Tex **slot = slots[i];
                 if (*slot == 0 && item->m_1c[i] != 0) {
                     s32 index = source->m_30->m_24.Find(item->m_1c[i]);
-                    if (index == 0xffff) {
+                    s32 h0 = 0xffff;
+                    if (index == h0) {
                         result |= 0x80000008;
                     } else {
-                        count++;
                         *slot = source->m_30->m_24.m_0[index];
+                        count++;
                     }
                 }
                 Unk_0031F574_Tex ** slot_in = slot;

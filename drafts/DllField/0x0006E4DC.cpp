@@ -15,18 +15,20 @@ extern "C" void sub_DllField_0006E4DC(int param_1, int param_2, int param_3) {
     sub_DllField_0006EA5C(param_1, 1, param_2_s, 0, 1);
     sub_DllField_0006E9B8(param_1, param_2 != 0, 0);
     int self_c = param_1;
-    switch (param_2) {
+    int h1 = param_2;
+    switch (h1) {
     case 0:
     case 1:
     case 7:
-    case 0xc: {
-        int h = 0x14;
-        if (sub_DllField_000016F0(*(undefined4 *)(self_c + 0xa0), h) != 0) {
-            sub_DllField_00003990(*(undefined4 *)(self_c + 0xa0), h);
+    case 0xc:
+        {
+            int h = 0x14;
+            if (sub_DllField_000016F0(*(undefined4 *)(self_c + 0xa0), h) != 0) {
+                sub_DllField_00003990(*(undefined4 *)(self_c + 0xa0), h);
+            }
+            sub_DllField_0006EA5C(self_c, 1, 0x13, 0, 1);
+            break;
         }
-        sub_DllField_0006EA5C(self_c, 1, 0x13, 0, 1);
-        break;
-    }
     case 2:
     case 3:
     case 4:
@@ -39,25 +41,33 @@ extern "C" void sub_DllField_0006E4DC(int param_1, int param_2, int param_3) {
     case 0xd:
     case 0xe:
     case 0xf:
-    case 0x10: {
-        int h = 0x13;
-        if (sub_DllField_000016F0(*(undefined4 *)(self_c + 0xa0), h) != 0) {
-            sub_DllField_00003990(*(undefined4 *)(self_c + 0xa0), h);
+    case 0x10:
+        {
+            int h = 0x13;
+            int h3 = h;
+            if (sub_DllField_000016F0(*(undefined4 *)(self_c + 0xa0), h) != 0) {
+                h3 = h3;
+                sub_DllField_00003990(*(undefined4 *)(self_c + 0xa0), h3);
+            }
+            sub_DllField_0006EA5C(self_c, 1, 0x14, 0, 1);
+            break;
         }
-        sub_DllField_0006EA5C(self_c, 1, 0x14, 0, 1);
-        break;
-    }
     default:
         break;
     }
-    sub_DllField_0006E8A8(param_1, param_2);
-    sub_DllField_0006E67C(param_1, param_2);
+    sub_DllField_0006E8A8(param_1, h1);
+    int h2 = h1;
+    sub_DllField_0006E67C(param_1, h2);
+    bool h4 = h1 != 0 && param_3 != 0;
     int val = 1;
-    if (param_2 != 0 && param_3 != 0) {
+    if (h4) {
         sub_DllField_0006EA5C(param_1, 0, 0x14, 0, 1);
     } else {
         sub_DllField_0006EA5C(param_1, 0, 0x15, 0, 1);
-        if (param_2 == 0) val = 0;
+        if (h1 == 0) {
+            val = 0;
+        }
     }
-    *(undefined1 *)(param_1 + 0x28c) = (undefined1)val;
+    int h0 = param_1;
+    *(undefined1 *)(h0 + 0x28c) = (undefined1)val;
 }

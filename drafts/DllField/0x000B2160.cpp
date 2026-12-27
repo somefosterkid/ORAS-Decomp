@@ -30,7 +30,7 @@ extern "C" int * sub_DllField_000B2160(undefined4 param_1,u8 *param_2,undefined4
     undefined4 uVar2;
     int iVar3;
     undefined4 *puVar4;
-    s8 uVar5;
+    s16 uVar5;
     int iVar6;
     int iVar3_c;
     piVar1 = (int *)sub_DllField_00071524(param_1);
@@ -59,19 +59,20 @@ extern "C" int * sub_DllField_000B2160(undefined4 param_1,u8 *param_2,undefined4
     if (puVar4 != (undefined4 *)0x0) {
         undefined4 uVar2_in = uVar2;
         uVar5 = *(undefined4 *)(piVar1[1] + 8);
-        puVar4[1] = *(undefined4 *)(piVar1[1] + 4);
+        puVar4[1] = *(undefined4 *)((u16)piVar1[1] + 4);
         *puVar4 = uVar2_in;
         puVar4[2] = uVar5;
         puVar4[3] = 0;
         puVar4[4] = 0;
         puVar4[5] = 0;
         puVar4[6] = 0;
+        undefined4 * h0 = (undefined4 *)(iVar6 + (int)puVar4);
         puVar4[7] = 0;
         puVar4[8] = 0;
         puVar4[9] = 0;
         puVar4[10] = 0;
         puVar4[0xb] = 0;
-        *(undefined4 *)(iVar6 + (int)puVar4) = 0;
+        *h0 = 0;
     }
     piVar1[0x174] = (int)puVar4;
     puVar4[5] = param_5;

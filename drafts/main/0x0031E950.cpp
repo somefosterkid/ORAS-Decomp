@@ -88,6 +88,7 @@ extern "C" s32 sub_main_002DC010(Vec3 *out, const Vec3 *a, const Vec3 *b);
 extern "C" s32 sub_main_0031F22C(Vec3 *, Vec3 *);
 
 
+static __forceinline s32 Call1(Vec3 * const &a0, Vec3 * const &a1) { return sub_main_0031F22C(a0, a1); }
 extern "C" void sub_main_0031E950(u8 *arg0, u8 *arg1, u8 *arg2) {
     f32 vs6;
     Vec3 sp0;
@@ -95,34 +96,35 @@ extern "C" void sub_main_0031E950(u8 *arg0, u8 *arg1, u8 *arg2) {
     Vec3 sp24;
     f32 temp_s2;
     f32 temp_s2_2;
-    f32 temp_s2_3;
     f32 temp_s3;
     f32 temp_s4;
     u8 *temp_r4;
+    f32 vs1;
     temp_s2 = M2C_FIELD(arg2, f32 *, 4);
     temp_s3 = M2C_FIELD(arg2, f32 *, 0x14);
     u8 *arg2_20 = arg2 + 0x20;
     temp_s4 = M2C_FIELD(arg2_20, f32 *, 0x4);
     u8 * arg1_in = arg1;
     {
+        f32 v_8 = M2C_FIELD(arg1_in, f32 *, 8);
         f32 fma0 = M2C_FIELD(arg1_in, f32 *, 0x24) * temp_s3;
         f32 temp_s3_in = temp_s3;
-        f32 v_8 = M2C_FIELD(arg1_in, f32 *, 8);
-        M2C_FIELD(&sp24, Vec3 *, 0).Set((M2C_FIELD(arg1_in, f32 *, 0) * temp_s2) + (fma0) + (v_8 * temp_s4), (f32) ((M2C_FIELD(arg1_in, f32 *, 0x10) * temp_s2) + (M2C_FIELD(arg1_in, f32 *, 0x14) * temp_s3_in) + (M2C_FIELD((arg1_in + 0x8), f32 *, 4) * temp_s4)), (f32) ((M2C_FIELD(arg1_in, f32 *, 0x20) * temp_s2) + (M2C_FIELD(((u8 *) (arg1_in + 0x20)), f32 *, 4) * temp_s3_in) + (M2C_FIELD(((u8 *) (arg1_in + 0x10)), f32 *, 8) * temp_s4)));
+        f32 h0 = M2C_FIELD(((u8 *) (arg1_in + 0x20)), f32 *, 4);
+        M2C_FIELD(&sp24, Vec3 *, 0).Set((M2C_FIELD(arg1_in, f32 *, 0) * temp_s2) + (fma0) + (v_8 * temp_s4), (f32) ((M2C_FIELD(arg1_in, f32 *, 0x10) * temp_s2) + (M2C_FIELD(arg1_in, f32 *, 0x14) * temp_s3_in) + (M2C_FIELD((arg1_in + 0x8), f32 *, 4) * temp_s4)), (f32) ((M2C_FIELD(arg1_in, f32 *, 0x20) * temp_s2) + (h0 * temp_s3_in) + (M2C_FIELD(((u8 *) (arg1_in + 0x10)), f32 *, 8) * temp_s4)));
     }
-    sp10.z = -M2C_FIELD(arg0, f32 *, 0x2C);
+    f32 h1 = -M2C_FIELD(arg0, f32 *, 0x2C);
+    sp10.z = h1;
     M2C_FIELD(&sp10, f32 *, 0) = -M2C_FIELD(arg0, f32 *, 0xC);
     f32 v_1C_2 = M2C_FIELD(arg0, f32 *, 0x1C);
     M2C_FIELD(&sp10, f32 *, 4) = (f32) -v_1C_2;
-    if (!(sub_main_0031F22C(&sp10, &sp10) != 0)) {
+    if (!(Call1(&sp10, &sp10) != 0)) {
         sp10.x = 0.0f;
         M2C_FIELD(&sp10.y, f32 *, 0) = 0.0f;
         M2C_FIELD(&sp10.y, f32 *, 4) = 1.0f;
     }
     sub_main_002DC010(&sp0, &sp24, &sp10);
     if (!(sub_main_0031F22C(&sp0, &sp0) != 0)) {
-        f32 temp_s0;
-        temp_s0 = -sp10.x;
+        f32 temp_s0 = -sp10.x;
         sp0.x = sp10.z;
         sp0.y = 0.0f;
         sp0.z = temp_s0;
@@ -130,23 +132,26 @@ extern "C" void sub_main_0031E950(u8 *arg0, u8 *arg1, u8 *arg2) {
         if (temp_s2_2 == 0.0f) {
             goto block_6;
         }
-        temp_s2_3 = 1.0f / sqrtf(temp_s2_2);
+        f32 rcp = 1.0f / sqrtf(temp_s2_2);
+        f32 temp_s2_3 = 1.0f * rcp;
         sp0.x = sp10.z * temp_s2_3;
         sp0.z = temp_s0 * temp_s2_3;
     }
     sub_main_002DC010(&sp24, &sp10, &sp0);
     goto block_7;
 block_6:
+    ;
     sp0.x = 1.0f;
     sp0.z = 0.0f;
     sp24.y = 0.0f;
     sp24.z = -sp10.y;
 block_7:
+    ;
     f32 vs0 = sp10.x;
     f32 vs2 = sp0.x;
     f32 vs3 = (f32) M2C_FIELD(&sp24, f32 *, 0);
-    f32 vs1 = sp0.y;
-    temp_r4 = arg0 + 0x20;
+    temp_r4 = arg0 + 0x2c;
+    vs1 = sp0.y;
     f32 vs4 = (f32) M2C_FIELD(&sp24, f32 *, 4);
     M2C_FIELD((arg0 + 0x14), f32 *, 4) = sp10.y;
     M2C_FIELD(arg0, f32 *, 0x20) = sp0.z;
@@ -156,7 +161,10 @@ block_7:
     M2C_FIELD(arg0, f32 *, 0x10) = vs1;
     M2C_FIELD(arg0, f32 *, 0) = vs2;
     M2C_FIELD(arg0, f32 *, 4) = vs3;
-    M2C_FIELD(arg0, f32 *, 0x14) = vs4;
+    {
+        f32 *at = &M2C_FIELD(arg0, f32 *, 0x14);
+        *at = vs4;
+    }
     M2C_FIELD(temp_r4, f32 *, 4) = vs5;
     M2C_FIELD(temp_r4, f32 *, 8) = vs6;
     return;

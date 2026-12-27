@@ -19,9 +19,8 @@ static __forceinline void AddParty(Unk_DllBattle_000328C0_Party *party, s32 &hpM
     void *mon;
     for (u32 i = 0, n = Count(party); i < n; i++) {
         mon = sub_DllBattle_00061A04(party, (u8)i);
-        void * mon_in = mon;
-        hpMax += sub_DllBattle_0007A934(mon_in, 0xE);
-        hp += sub_DllBattle_0007A934(mon_in, 0xD);
+        hpMax += sub_DllBattle_0007A934(mon, 0xE);
+        hp += sub_DllBattle_0007A934(mon, 0xD);
     }
 }
 
@@ -32,16 +31,24 @@ static __forceinline s32 Min(s32 a, s32 b)
 
 extern "C" s32 sub_DllBattle_000328C0(Unk_DllBattle_000328C0 *self)
 {
+    Unk_DllBattle_000328C0 * h1 = self;
     s32 hp[2] = {0, 0};
+    s32 h0_0;
+    Unk_DllBattle_000328C0 * h0_1 = self;
     s32 hpMax[2] = {0, 0};
     AddParty(self->m_0->vf17(), hpMax[0], hp[0]);
     AddParty(self->m_0->vf19(0), hpMax[1], hp[1]);
     if (self->m_0->vf32() != 4) {
         AddParty(self->m_0->vf18(), hpMax[0], hp[0]);
     }
-    if (self->m_0->vf29() != 0) {
-        AddParty(self->m_0->vf19(1), hpMax[1], hp[1]);
+    if (h1->m_0->vf29() == 0) {
+    } else {
+        Unk_DllBattle_000328C0 * h0 = h0_1;
+        Unk_DllBattle_000328C0 * h2 = h0;
+        AddParty(h2->m_0->vf19(1), hpMax[1], hp[1]);
     }
     s32 a = sub_DllBattle_00000A58(hp[0] * 100, hpMax[0]);
-    return 5 - Min(a, sub_DllBattle_00000A58(hp[1] * 100, hpMax[1])) / 20;
+    h0_0 = hp[1];
+    s32 h3 = h0_0 * 100;
+    return 5 - Min(a, sub_DllBattle_00000A58(h3, hpMax[1])) / 20;
 }

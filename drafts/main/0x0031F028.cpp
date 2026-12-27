@@ -83,18 +83,17 @@ template <class T, class U> static inline T M2C_bitcast(U x) { return sizeof(T) 
 
 
 
-extern "C" void sub_main_0031F028(u8 *arg0, u8 *arg1, u8 *arg2) {
+extern "C" void sub_main_0031F028(u8 * arg0, u8 * arg1, u8 * arg2) {
     u8 *arg2_c = arg2;
     f32 temp_s0;
     f32 temp_s0_2;
-    f32 temp_s0_3;
     f32 temp_s1;
     f32 temp_s2;
     f32 temp_s3_2;
     f32 var_s0;
     f32 var_s1;
     temp_s0 = M2C_FIELD(arg2_c, f32 *, 0x14);
-    temp_s2 = M2C_FIELD(arg2_c, f32 *, 0x24);
+    { f32 *g_24 = &M2C_FIELD(arg2_c, f32 *, 0x24); temp_s2 = (*g_24);
     u8 *arg1_4 = arg1 + 0x4;
     u8 *arg1_s = arg1;
     temp_s1 = (M2C_FIELD(arg1_s, f32 *, 0) * M2C_FIELD(arg2_c, f32 *, 4)) + (M2C_FIELD(arg1_4, f32 *, 0x0) * temp_s0) + (M2C_FIELD((arg1_4), f32 *, 4) * temp_s2);
@@ -107,20 +106,22 @@ extern "C" void sub_main_0031F028(u8 *arg0, u8 *arg1, u8 *arg2) {
     if (temp_s0_2 == 0.0f) {
         var_s1 = 0.0f;
         var_s0 = 1.0f;
-        M2C_FIELD(arg0, f32 *, 0x14) = var_s0;
     } else {
-        temp_s0_3 = 1.0f / sqrtf(temp_s0_2);
+        f32 temp_s0_3 = 1.0f / sqrtf(temp_s0_2);
         var_s1 = temp_s1 * temp_s0_3;
         var_s0 = temp_s3_2_in * temp_s0_3;
-        M2C_FIELD(arg0, f32 *, 0x14) = var_s0;
     }
-M2C_FIELD(arg0, f32 *, 0) = var_s0;
-    M2C_FIELD(arg0, f32 *, 4) = var_s1;
+    M2C_FIELD(arg0, f32 *, 0) = var_s0;
+    M2C_FIELD(arg0, f32 *, 0x14) = var_s0;
+    {
+        f32 *at = &M2C_FIELD(arg0, f32 *, 4);
+        *at = var_s1;
+    }
     u8 * arg0_in = arg0;
     M2C_FIELD(arg0_in, f32 *, 0x28) = 1.0f;
     M2C_FIELD(arg0_in, f32 *, 8) = 0.0f;
     M2C_FIELD(arg0_in, f32 *, 0x18) = 0.0f;
     M2C_FIELD(arg0_in, f32 *, 0x20) = 0.0f;
     M2C_FIELD(arg0_in, f32 *, 0x24) = 0.0f;
-M2C_FIELD(arg0_in, f32 *, 0x10) = (f32) -var_s1;
+    M2C_FIELD(arg0_in, f32 *, 0x10) = (f32) -var_s1; }
 }

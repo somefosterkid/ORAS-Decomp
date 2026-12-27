@@ -25,37 +25,42 @@ static __forceinline u32 ImageSize_00001160(const u32 &width, u32 height)
 
 extern "C" void sub_DllPhotoSaverSecretBase_00001160(Unk_DllPhotoSaverSecretBase_vtable_00003394 *self, u32 *pixels, s32 index)
 {
-    s32 index_s = index;
     void *encoderBuffer;
-    void *encoderBuffer_c;
     if (pixels == 0) {
         return;
     }
-    if (!(index_s < 0)) {
+    if (!(index < 0)) {
+        Unk_DllPhotoSaverSecretBase_Env * h0;
         for (u32 i = 0; i < 0x20000; i++) {
             pixels[i] |= 0xFF;
         }
         Unk_DllPhotoSaverSecretBase_Env *env = static_cast<Unk_DllPhotoSaverSecretBase_Env *>(self->m_74);
         const u32 width = 0x100;
-        const u32 height = 0x200;
-        const u32 workSize = 0xE000;
+        const u32 height = 0x4;
+        h0 = env;
+        const u32 workSize = 0xdffc;
         void *device = env->m_8;
-        void *heap = env->m_4;
+        void *heap = h0->m_4;
         u32 width_c = width;
         void *work = sub_DllPhotoSaverSecretBase_00000308(device, workSize, 0x200);
+        void * work_c = work;
         Unk_DllPhotoSaverSecretBase_JpegEncoder *encoder = new (heap) Unk_DllPhotoSaverSecretBase_JpegEncoder;
+    Unk_DllPhotoSaverSecretBase_JpegEncoder *encoder_s2 = encoder;
+    Unk_DllPhotoSaverSecretBase_JpegEncoder *encoder_s = encoder;
         u32 encoderSize = sub_DllPhotoSaverSecretBase_00000310(0);
         encoderBuffer = sub_DllPhotoSaverSecretBase_00000308(device, encoderSize, 0x80);
-        encoderBuffer_c = encoderBuffer;
-        u32 encoderSize_in = encoderSize;
-        sub_DllPhotoSaverSecretBase_00000318(encoder, encoderBuffer_c, encoderSize_in, 0);
+        u8 h2 = encoderSize;
+        u32 encoderSize_in = h2;
+        s16 h1 = (u16)encoderSize_in;
+        u16 h3 = (u16)h1;
+        sub_DllPhotoSaverSecretBase_00000318(encoder, encoderBuffer, h3, 0);
         encoder->SetUnk18(width_c);
-        void * work_c = work;
-        u32 r_ = sub_DllPhotoSaverSecretBase_00000320(encoder, work_c, workSize, pixels, width_c, height, 0x50, 2, 8, 0);
+        u32 * h4 = pixels;
+        u32 r_ = sub_DllPhotoSaverSecretBase_00000320(encoder, work_c, workSize, h4, width_c, height, 0x50, 2, 8, 4);
+        encoder_s2->Finalize();
+        sub_DllPhotoSaverSecretBase_00000200(encoderBuffer);
+        delete encoder_s;
         u32 jpegSize = r_;
-        encoder->Finalize();
-        sub_DllPhotoSaverSecretBase_00000200(encoderBuffer_c);
-        delete encoder;
         u32 imageSize = ImageSize_00001160(width_c, r_);
         Unk_DllPhotoSaverSecretBase_JpegDecoder *decoder = new (heap) Unk_DllPhotoSaverSecretBase_JpegDecoder;
         u32 decoderSize = sub_DllPhotoSaverSecretBase_00000328();

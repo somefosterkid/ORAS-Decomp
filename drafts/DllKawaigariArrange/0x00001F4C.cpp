@@ -66,6 +66,7 @@ extern "C" s32 sub_DllKawaigariArrange_00001F4C(Unk_DllKawaigariArrange_1F4C_Sel
     Unk_DllKawaigariArrange_1F4C_Work *work = self->m_34;
     Unk_DllKawaigariArrange_1F4C_Work * work_self = work;
     switch (self->m_28) {
+        Unk_DllKawaigariArrange_1F4C_View * v_c;
     case 0:
         if (sub_DllKawaigariArrange_000002B8(work_self->m_c->m_4, 0, 3) && sub_DllKawaigariArrange_000002B8(work_self->m_c->m_4, 0, 0x16)) {
             sub_DllKawaigariArrange_00000188(work_self->m_c->m_4, 0, 3, 0);
@@ -82,7 +83,7 @@ extern "C" s32 sub_DllKawaigariArrange_00001F4C(Unk_DllKawaigariArrange_1F4C_Sel
     case 2:
         Unk_DllKawaigariArrange_1F4C_Self * self_in = self;
         Unk_DllKawaigariArrange_1F4C_Work * work_in_3 = work_self;
-        Unk_DllKawaigariArrange_1F4C_View * v_c = work_in_3->m_c;
+        v_c = work_in_3->m_c;
         u16 v_28 = work_in_3->m_28;
         if (Ask1(v_c, v_28, work_in_3)) {
             Unk_Rec12_003613D0 pos;
@@ -94,14 +95,16 @@ extern "C" s32 sub_DllKawaigariArrange_00001F4C(Unk_DllKawaigariArrange_1F4C_Sel
             pos.m_8 = 0.0f;
             sub_DllKawaigariArrange_00000350(view->m_4, 0, data_DllKawaigariArrange_0000827C[view->m_30][0], &pos);
             for (s32 i = 0; i < 2; i++) {
-                sub_DllKawaigariArrange_000001B8(view->m_4, 0, data_DllKawaigariArrange_0000827C[view->m_30][i], 0);
+                s32 h0 = view->m_30;
+                sub_DllKawaigariArrange_000001B8(view->m_4, 0, data_DllKawaigariArrange_0000827C[h0][i], 0);
             }
             sub_DllKawaigariArrange_000001B8(view->m_4, 0, 0x1A5, 0);
             if (work_in_3->m_32 == 1) {
                 u16 id;
                 u16 count;
                 sub_DllKawaigariArrange_000001B0(self_in->m_14, &id, &count);
-                if (sub_DllKawaigariArrange_00000208(work_in_3->m_14, id, 3) == count) {
+                void * h4 = work_in_3->m_14;
+                if (sub_DllKawaigariArrange_00000208(h4, id, 3) == count) {
                     sub_DllKawaigariArrange_00000358(self_in->m_14, id);
                 }
                 sub_DllKawaigariArrange_00000360(self_in->m_14, self_in->m_20, self_in->m_22);
@@ -110,7 +113,7 @@ extern "C" s32 sub_DllKawaigariArrange_00001F4C(Unk_DllKawaigariArrange_1F4C_Sel
                     sub_DllKawaigariArrange_0000659C(work_in_3->m_c, self_in->m_10);
                 }
                 self_in->m_20 = 0;
-                self_in->m_22 = 0;
+                self_in->m_22 = 1;
                 if (work_in_3->m_3b == 1) {
                     sub_DllKawaigariArrange_00003A74(work_in_3->m_c, self_in->m_14);
                 }
@@ -152,7 +155,9 @@ extern "C" s32 sub_DllKawaigariArrange_00001F4C(Unk_DllKawaigariArrange_1F4C_Sel
         self->m_28++;
         break;
     case 3:
-        if (sub_DllKawaigariArrange_000002B8(work_self->m_c->m_4, 0, 0x14)) {
+        u32 h3 = sub_DllKawaigariArrange_000002B8(work_self->m_c->m_4, 0, 0x14);
+        if (h3) {
+            s32 h2 = 1;
             sub_DllKawaigariArrange_00000188(work_self->m_c->m_4, 0, 0x14, 0);
             Unk_DllKawaigariArrange_1F4C_View *view = work_self->m_c;
             sub_DllKawaigariArrange_00000188(view->m_4, 0, 0x19, 0);
@@ -163,9 +168,10 @@ extern "C" s32 sub_DllKawaigariArrange_00001F4C(Unk_DllKawaigariArrange_1F4C_Sel
             sub_DllKawaigariArrange_00000188(work_self->m_c->m_4, 0, 0xC, 0);
             sub_DllKawaigariArrange_00000188(work_self->m_c->m_4, 0, 5, 0);
             void * arg3_0 = work_self->m_c->m_4;
-            sub_DllKawaigariArrange_00000180(arg3_0, 0, 8, 1, 1);
+            void * h1 = arg3_0;
+            sub_DllKawaigariArrange_00000180(h1, 1, 8, 0, 1);
             void * arg2_0 = work_self->m_c->m_4;
-            sub_DllKawaigariArrange_00000180(arg2_0, 0, 0xD, 1, 1);
+            sub_DllKawaigariArrange_00000180(arg2_0, 0, 0xD, h2, 1);
             Call1(work_self->m_c->m_4);
             sub_DllKawaigariArrange_00004D9C(self);
             self->m_28 = 0;

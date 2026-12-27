@@ -19,10 +19,11 @@ extern "C" void sub_main_0056B920(Unk_Finder_0056B920 *self, Unk_Filter_0056B920
     sub_main_0056B3D8(&arr);
     for (const Unk_Pair_004E56B0 *it = filter_s.m_4->m_10; it != filter_s.m_4->m_14; it++) {
         Unk_Entry_0056B920 *entry = sub_004E5624(self->m_0, it);
-        if (entry == 0) {
+        Unk_Entry_0056B920 * h0 = entry;
+        if (h0 == 0) {
             continue;
         }
-        const Unk_Record_0056B920 *record = entry->GetRecord();
+        const Unk_Record_0056B920 *record = h0->GetRecord();
         const s64 &time = record->m_14;
         if (time < *filter.m_8 || *filter.m_c < time) {
             continue;
@@ -40,7 +41,7 @@ extern "C" void sub_main_0056B920(Unk_Finder_0056B920 *self, Unk_Filter_0056B920
             continue;
         }
         if (filter.m_20 != 0) {
-            s32 n = sub_main_004E62A0(sub_main_004E600C(entry));
+            s32 n = sub_main_004E62A0(sub_main_004E600C(h0));
             if (filter.m_18 > n || n > filter.m_1c) {
                 continue;
             }

@@ -42,24 +42,25 @@ extern "C" void sub_DllPokeList_00008450(Unk_DllPokeList_this_000035F0 *self)
             Pokemon *obj = static_cast<Pokemon *>(party->Get(i));
             if (party->m_68 == 0) {
                 continue;
+            } else {
+                u8 *ref = party->m_68->m_8;
+                s32 a = sub_DllPokeList_00000514(obj);
+                if (Same1(a, ref)) {
+                    continue;
+                }
+                u32 b = sub_DllPokeList_000004FC(obj);
+                if (b != sub_DllPokeList_000003C4(ref, 0xE)) {
+                    continue;
+                }
+                if (static_cast<Unk_DllPokeList_party_00008450 *>(self_self->m_1C)->m_28.m_1 <= static_cast<Unk_DllPokeList_party_00008450 *>(self_self->m_1C)->Count()) {
+                    party->Remove((u8)party->m_50[0]);
+                }
+                party->Add(i);
+                break;
             }
-            u8 *ref = party->m_68->m_8;
-            u32 a = sub_DllPokeList_00000514(obj);
-            if (Same1(a, ref)) {
-                continue;
-            }
-            u32 b = sub_DllPokeList_000004FC(obj);
-            if (b != sub_DllPokeList_000003C4(ref, 0xE)) {
-                continue;
-            }
-            Unk_DllPokeList_party_00008450 *cur = static_cast<Unk_DllPokeList_party_00008450 *>(self_self->m_1C);
-            if (cur->m_28.m_1 <= cur->Count()) {
-                party->Remove((u8)party->m_50[0]);
-            }
-            party->Add(i);
-            break;
         }
     }
     Step1(self, party);
-    sub_DllPokeList_000088B0(static_cast<Unk_DllPokeList_flow_000088B0_A0 *>(self_self->m_24));
+    Unk_DllPokeList_flow_000088B0_A0 * h0_1 = static_cast<Unk_DllPokeList_flow_000088B0_A0 *>(self_self->m_24);
+    sub_DllPokeList_000088B0(h0_1);
 }

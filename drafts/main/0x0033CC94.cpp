@@ -104,6 +104,7 @@ static __forceinline void Step1(Vec3 &sp0, Unk_Rec8_00363198 &rec_28, Vec3 &sp38
     }
 }
 static __forceinline f32 * Call1(Unk_main_LytHolder * a0, s32 a1, const s32 &a2) { return sub_main_004C680C(a0, a1, a2); }
+//! 0x0033CC94 sub_main_0033CC94
 extern "C" void sub_main_0033CC94(u8 *arg0, Unk_sub_004C8C24_Arg0 *arg1, u32 arg2) {
     Unk_sub_004C8C24_Arg0 *arg1_c = arg1;
     Vec3 sp0;
@@ -167,7 +168,7 @@ extern "C" void sub_main_0033CC94(u8 *arg0, Unk_sub_004C8C24_Arg0 *arg1, u32 arg
             {
                 sp38 = sp0;
                 f32 k = 0.5f;
-                sp38.x = sp0.x - rec_28.m_0 * k + width * k + 10.0f;
+                sp38.x = sp0.x - rec_28.m_0 * k + k * width + 10.0f;
                 {
                     Unk_main_V3 * val_2 = (Unk_main_V3 *) &sp38.x;
                     u8 * arg5_0 = arg0_in_s;

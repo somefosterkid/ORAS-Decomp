@@ -106,6 +106,8 @@ extern "C" void sub_DllField_00078CF8(u8 *arg0, s32 arg1) {
         if (var_r4 != 0) {
 loop_4:
             temp_r0_2 = M2C_FIELD(var_r4, s8 *, 8);
+            u8 * h2 = arg0;
+            s32 h3 = M2C_FIELD(var_r4, s32 *, 0);
             if (!((s32) temp_r0_2 >= 0x18)) {
                 if ((s32) temp_r0_2 < 0) {
                     goto block_19;
@@ -116,7 +118,7 @@ loop_4:
                     goto block_19;
                 }
                 s32 *at1 = &M2C_FIELD(temp_r1_s8C, s32 *, 0x0);
-                if (*at1 != M2C_FIELD(var_r4, s32 *, 0)) {
+                if (*at1 != h3) {
                     goto block_19;
                 }
                 temp_r7 = temp_r1 + 0x8C;
@@ -133,7 +135,7 @@ loop_4:
                 }
                 M2C_FIELD(temp_r7, u8 **, 0xC) = 0;
                 M2C_FIELD(temp_r7, u8 **, 0x10) = 0;
-                sub_DllField_00004080(M2C_FIELD(arg0, s32 *, 0x278), *at1, 0xC);
+                sub_DllField_00004080(M2C_FIELD(h2, s32 *, 0x278), *at1, 0xC);
                 *at1 = 0;
                 M2C_FIELD(temp_r7, s32 *, 4) = 0;
                 {
@@ -161,10 +163,12 @@ block_19:
         }
         var_r4_2 = 0;
         do {
+            s32 h0 = 0x14;
             if (!(var_r4_2 >= 5)) {
+                u8 h1 = M2C_FIELD((temp_r0 + var_r4_2), u8 *, 0);
                 s16 ahead_2 = M2C_FIELD((temp_r0 + (var_r4_2 * 2)), s16 *, 4);
                 temp_r1_3 = arg0 + (var_r4_2 * 0x1C);
-                M2C_FIELD(temp_r1_3, s32 *, 0) = (s32) M2C_FIELD((temp_r0 + var_r4_2), u8 *, 0);
+                M2C_FIELD(temp_r1_3, s32 *, 0) = (s32) h1;
                 M2C_FIELD(temp_r1_3, f32 *, 4) = 1.0f;
                 s16 ahead = ahead_2;
                 {
@@ -173,7 +177,7 @@ block_19:
                     rt_3[1] = 1.0f;
                 }
                 M2C_FIELD(temp_r1_3, f32 *, 0x10) = 0.0f;
-                M2C_FIELD(temp_r1_3, f32 *, 0x14) = (f32) ahead;
+                M2C_FIELD(temp_r1_3, f32 *, h0) = (f32) ahead;
                 M2C_FIELD(temp_r1_3, f32 *, 0x18) = 0.0f;
             } else {
                 sub_DllField_00000330(0, 0, 0);

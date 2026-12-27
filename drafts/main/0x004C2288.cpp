@@ -82,22 +82,22 @@ typedef s64 M2C_UNK64;
 
 
 extern "C" f32 sub_main_004C2288(u8 *arg0) {
-    s32 var_ip;
-    s32 var_r0;
     s32 var_r1;
     s32 var_r3;
     int kHeld3 = 3;
-
+    s32 var_ip;
+    s32 h3 = M2C_FIELD(arg0, s32 *, 4);
     var_ip = 0;
-    var_r0 = 0;
+    s32 var_r0 = 0;
     var_r1 = 0;
     var_r3 = 4;
 loop_1:
-    if (!(M2C_FIELD(arg0, s32 *, 4) & (1 << var_r1))) {
+    u32 h1 = h3 & (1 << var_r1);
+    if (!(h1)) {
         goto block_4;
     }
     var_r0 += 1;
-    if (var_r1 != kHeld3) {
+    if (kHeld3 != var_r1) {
         goto block_4;
     }
     var_ip = 1;
@@ -107,14 +107,20 @@ block_4:
     if (var_r3 != 0) {
         goto loop_1;
     }
-    if (var_ip == 0) {
+    s32 h6 = var_ip;
+    if (h6 == 0) {
         goto block_8;
     }
-    if (var_r0 == 0) {
+    bool h0 = var_r0;
+    if (h0 == 0) {
         goto block_8;
     }
     f32 *words = (f32 *)(arg0 + 4);
-    return words[var_r0];
+    f32 * h5 = words;
+    f32 * h4 = h5;
+    f32 h2 = h4[var_r0];
+    return h2;
 block_8:
-    return 1.0f;
+    f32 h8 = 1.0f;
+    return h8;
 }

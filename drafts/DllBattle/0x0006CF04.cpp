@@ -115,26 +115,21 @@ static inline void TwinHeld(s32 arg0, u8 * arg1, s32 temp_r0_2, u8 * temp_r0, u8
     }
 }
 
-extern "C" s32 sub_DllBattle_0006CF04(s32 arg0, u8 *arg1, s32 arg2, u8 *arg3) {
-    u8 *arg1_s = arg1;
+static inline s32 Part_sub_DllBattle_0006CF04(s32 arg0, u8 *arg1, u8 *arg3, u8 *arg1_s, s32 temp_r2) {
     s32 temp_r0_2;
-    s32 temp_r2;
     u8 *temp_r0;
     u8 *slot;
-    temp_r2 = 0 - arg2;
     if (temp_r2 == 0) {
         return 0;
     }
     sub_DllBattle_0006B4CC(arg0, arg1, temp_r2, 1);
     {
-        u8 *count = &M2C_FIELD(arg1, u8 *, 0x166);
-        u8 *g_166 = &(*count);
-        (*count) = (u8) ((*g_166) | 4);
+        M2C_FIELD(arg1, u8 *, 0x166) = (u8) ((*(&M2C_FIELD(arg1, u8 *, 0x166))) | 4);
         {
             s32 zero = 0;
             if (arg3 != 0) {
                 sub_DllBattle_00071934(arg0, arg3);
-                s32 word0 = (s32) (zero);
+                s8 word0 = (s32) (zero);
                 s32 word1 = (s32) (zero);
                 s32 word2 = (s32) (zero);
                 s32 word3 = (s32) (zero);
@@ -153,11 +148,19 @@ extern "C" s32 sub_DllBattle_0006CF04(s32 arg0, u8 *arg1, s32 arg2, u8 *arg3) {
                 M2C_FIELD(arg3, u16 *, 2) = (u16) (ahead & ~0x7F);
             }
         }
-        u32 one = 1U;
-        TwinHeld(arg0, arg1, temp_r0_2, temp_r0, slot, one, 0);
+        TwinHeld(arg0, arg1, temp_r0_2, temp_r0, slot, 1U, 0);
         if (sub_DllBattle_0006A408(arg0, arg1_s, 0, 0) != 0) {
             sub_DllBattle_0006B990(arg0);
         }
         return 1;
     }
+}
+extern "C" s32 sub_DllBattle_0006CF04(s32 arg0, u8 *arg1, s32 arg2, u8 *arg3) {
+    u8 *arg1_s = arg1;
+    s32 temp_r0_2;
+    s32 temp_r2;
+    u8 *temp_r0;
+    u8 *slot;
+    temp_r2 = 0 - arg2;
+    return Part_sub_DllBattle_0006CF04(arg0, arg1, arg3, arg1_s, temp_r2);
 }

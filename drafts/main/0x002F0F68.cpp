@@ -71,11 +71,14 @@ extern "C" s32 sub_main_002F0F68(Unk_main_Holder_002F0F68 *self, Unk_main_Alloc_
     s32 result = 0;
     Unk_main_Copy_002F0F68 *d = static_cast<Unk_main_Copy_002F0F68 *>(alloc->Alloc(sizeof(Unk_main_Copy_002F0F68), 4));
     if (d != 0) {
-        CopyBody(*d, *self->m_8);
+        Unk_main_Copy_002F0F68** p_811 = &self->m_8;
+        Unk_main_Copy_002F0F68 * h0_1 = (*p_811);
+        CopyBody(*d, *h0_1);
     }
-    self->m_148 = d;
-    const Unk_main_Copy_002F0F68 *s = self->m_8;
-    Copy8(self->m_14c, s->m_30);
-    self->m_16c = s->m_50;
+    Unk_main_Holder_002F0F68 * h0_0 = self;
+    h0_0->m_148 = d;
+    const Unk_main_Copy_002F0F68 *s = h0_0->m_8;
+    Copy8(h0_0->m_14c, s->m_30);
+    h0_0->m_16c = s->m_50;
     return result;
 }

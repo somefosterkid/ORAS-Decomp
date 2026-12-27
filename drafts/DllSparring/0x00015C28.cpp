@@ -52,7 +52,8 @@ obj1 -> m_B8 = Div ( sqrtf ( y_1 * y_1 + ( x_1 * x_1 ) + z_1 * rhs ) * 3.5f , 31
 }
 static __forceinline void Part2(Unk_DllSparring_this_00015C28 *obj2, f32 x_2, f32 y_2, f32 z_2) { obj2 -> m_B8 = Div ( sqrtf ( x_2 * x_2 + y_2 * y_2 + z_2 * z_2 ) * 7.5f , 31.875f ) ; }
 extern "C" s32 sub_DllSparring_00015C28(Unk_DllSparring_this_00015C28 *self, Unk_DllSparring_Arg_00015C28 *arg) {
-    Unk_DllSparring_Arg_00015C28 *arg_c = arg;
+    Unk_DllSparring_Arg_00015C28 * h3 = arg;
+    Unk_DllSparring_Arg_00015C28 *arg_c = h3;
     Unk_DllSparring_Env_00015C28 *env = arg_c->m_C;
     Unk_DllSparring_Part_00015C28 &part = self->m_100;
     self->m_BC -= self->m_B8;
@@ -67,9 +68,10 @@ extern "C" s32 sub_DllSparring_00015C28(Unk_DllSparring_this_00015C28 *self, Unk
             if (self->m_C4) {
                 if (!(++self->m_CC & 3)) {
                     s32 kind = data_DllSparring_0001847C.m_54 == 0 ? 3 : 4;
-                    if (IsOver(env->m_4, kind)) {
-                        s32 found = sub_DllSparring_0000D9CC(env->m_4, kind, 0);
-                        void *obj = sub_DllSparring_0000AF50(&env->m_4->m_0, kind, found);
+                    s32 h0 = kind;
+                    if (IsOver(env->m_4, h0)) {
+                        Unk_DllSparring_Stock * h1 = env->m_4;
+                        void *obj = sub_DllSparring_0000AF50(&env->m_4->m_0, h0, sub_DllSparring_0000D9CC(h1, h0, 0));
                         if (obj) {
                             Vec3Ret pos = self->vf14();
                             Vec4 color;
@@ -105,9 +107,11 @@ extern "C" s32 sub_DllSparring_00015C28(Unk_DllSparring_this_00015C28 *self, Unk
                         if (self->m_18 + self->m_24 < -50.0f) {
                             Vec3 axis;
                             axis.Set(0.0f, 1.0f, 0.0f);
+                            Vec3 * h2 = &self->m_40;
                             Mtx34 mtx;
-                            sub_DllSparring_0000A0D8(&mtx, &axis, (f32)(self->m_10 >= 0.0f ? 30 : -30) * (256.0f / 360.0f));
-                            sub_DllSparring_000006B0(&self->m_40, &mtx, &self->m_40);
+                            f32 h5 = (f32)(self->m_10 >= 0.0f ? 30 : -30);
+                            sub_DllSparring_0000A0D8(&mtx, &axis, h5 * (256.0f / 360.0f));
+                            sub_DllSparring_000006B0(h2, &mtx, &self->m_40);
                             env->m_C->Clear(self->m_54);
                             Part2(self, self->m_40.x, self->m_40.y, self->m_40.z);
                             state = 3;
@@ -126,7 +130,8 @@ extern "C" s32 sub_DllSparring_00015C28(Unk_DllSparring_this_00015C28 *self, Unk
             break;
         }
     case 2:
-        if (self->m_4D) {
+        s8 h4 = self->m_4D;
+        if (h4) {
             PlayHitSe(part, self);
             env->m_C->Clear(self->m_54);
             self->m_4D = 0;

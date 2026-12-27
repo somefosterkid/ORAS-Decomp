@@ -15,7 +15,7 @@ extern "C" void sub_DllField_0008F6EC(FieldMoveQuery *query, Unk_DllField_000976
 extern "C" void sub_DllField_00000DC0(FieldMoveActor *actor, FieldMoveQuery *query);
 extern "C" void sub_DllField_0008A7D8(FieldMoveQuery *query, s32 *x, s32 *y);
 extern "C" void sub_DllField_00001FA8(Unk_DllField_000976A8_Size *size, Unk_DllField_000976A8_Pos *pos, Unk_DllField_000976A8_Origin *origin, Unk_DllField_000976A8_Pos *start);
-extern "C" void sub_DllField_00000330(u32 a, u32 b, u32 c);
+extern "C" void sub_DllField_00000330(s8 a, u32 b, u32 c);
 extern "C" u8 *sub_DllField_000004B0(u32 size, Unk_DllField_000976A8_Heap *heap);
 extern "C" void sub_DllField_00001FC0(Unk_DllField_Sys48Item *item, FieldMoveQuery *query, Unk_DllField_000976A8_Size *size, Unk_DllField_000976A8_Pos *start, s32 actor, void *data, u8 *work);
 extern "C" void *sub_DllField_000001F8(u32 size, Unk_DllField_000976A8_Heap *heap);
@@ -40,6 +40,8 @@ static __forceinline s32 Request(Unk_DllField_000976A8_Work *work, s32 actor, s3
 
 extern "C" s32 sub_DllField_000976A8(void *amx, const Unk_DllField_000976A8_Params *params)
 {
+    s32 h1;
+    s32 h0;
     f32 ox = params->m_3;
     f32 oy = params->m_5;
     f32 cell = params->m_6;
@@ -53,6 +55,7 @@ extern "C" s32 sub_DllField_000976A8(void *amx, const Unk_DllField_000976A8_Para
     Unk_DllField_000976A8_Grid *grid = map->m_7c;
     Unk_DllField_000976A8_Heap *heap = sub_DllField_00000278(8);
     FieldMoveActor *actor = sub_DllField_000022B8(item, actorId);
+    s32 h2 = 0;
     if (actor) {
         FieldMoveQuery query;
         sub_DllField_0008F6EC(&query, grid, map);
@@ -69,17 +72,20 @@ extern "C" s32 sub_DllField_000976A8(void *amx, const Unk_DllField_000976A8_Para
         u32 i = 0;
         {
             if (!heap->vf6()) {
-                sub_DllField_00000330(0, 0, 0);
+                sub_DllField_00000330(h2, 0, 0);
             }
         }
         u8 *route = sub_DllField_000004B0(size.x.i * size.y.i, heap);
         u8 *buf = sub_DllField_000004B0(size.x.i * size.y.i, heap);
         {
             if (!heap->vf6()) {
-                sub_DllField_00000330(0, 0, 0);
+                h1 = 0;
+                sub_DllField_00000330((s8)h1, h1, h1);
             }
         }
-        sub_DllField_00001FC0(item, &query, &size, &start, actorId, work->m_18->m_14, buf);
+        u8 * h5 = buf;
+        Unk_DllField_000976A8_Work * h6 = work;
+        sub_DllField_00001FC0(item, &query, &size, &start, actorId, h6->m_18->m_14, h5);
         {
             if (!heap->vf6()) {
                 sub_DllField_00000330(0, 0, 0);
@@ -89,11 +95,14 @@ extern "C" s32 sub_DllField_000976A8(void *amx, const Unk_DllField_000976A8_Para
         Unk_DllField_000976A8_Search *search = mem ? sub_DllField_00002ED0(mem, heap, size.x.i, size.y.i) : 0;
         sub_DllField_00001FC8(search, size, start, pos, origin, buf);
         {
+            s32 h3 = 0;
             if (!heap->vf6()) {
-                sub_DllField_00000330(0, 0, 0);
+                h0 = 0;
+                sub_DllField_00000330(h3, h0, 0);
             }
         }
-        s32 result = sub_DllField_00001FD8(search);
+        Unk_DllField_000976A8_Search * h4 = search;
+        s32 result = sub_DllField_00001FD8(h4);
         if (result) {
             Unk_DllField_000976A8_Node *node = search->m_34;
             do {

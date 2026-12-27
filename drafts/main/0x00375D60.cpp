@@ -34,12 +34,16 @@ extern "C" void sub_main_00375D60(u8 *arg0, u8 *arg1) {
                     FloatPair v = p->v;
                     SortRec *q = p;
                     SortRec *prev = p - 1;
-                    while (key < prev->key) {
-                        *q = *prev;
-                        q = prev;
-                        --prev;
+                    if (key < prev->key) {
+                        do {
+                            *q = *prev;
+                            q = prev;
+                            --prev;
+                        } while (key < prev->key);
+                        q->key = key;
+                    } else {
+                        q->key = key;
                     }
-                    q->key = key;
                     q->v = v;
                     ++p;
                 } while (p != last);

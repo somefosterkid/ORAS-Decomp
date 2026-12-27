@@ -100,6 +100,10 @@ extern "C" s32 sub_DllLangSelect_00000438(u8 *);
 
 extern s32 data_DllLangSelect_000020D8;
 
+static inline void Part_LangSelect_00001198_body(u8 *arg0, int kHeld1) {
+    sub_DllLangSelect_00000248(2, 0, 8, 0);
+    M2C_FIELD(arg0, s32 *, 0x14) = kHeld1;
+}
 static s32 sub_DllLangSelect_00001198_body(u8 *arg0) {
     s32 temp_r0;
     s32 temp_r0_c;
@@ -108,74 +112,79 @@ static s32 sub_DllLangSelect_00001198_body(u8 *arg0) {
     u8 **temp_r5;
     u8 *temp_r0_3;
     u8 *var_r4;
-
     temp_r5 = M2C_FIELD(arg0, u8 ***, 0x18);
     temp_r0 = sub_DllLangSelect_00000250(M2C_FIELD(arg0, s32 *, 4));
     temp_r0_c = temp_r0;
     temp_r1 = M2C_FIELD(temp_r5, s32 *, 0x18);
-    int kHeld1 = 1;
     if (!(temp_r1 == 0)) {
-      if (temp_r1 != kHeld1) goto block_27;
-      goto block_4;
+        if (temp_r1 != 1) {
+            goto block_27;
+        } else {
+            goto block_4;
+        }
     }
     sub_DllLangSelect_00000258(temp_r0_c, M2C_FIELD(arg0, s32 *, 0x20));
     M2C_FIELD(temp_r5, s32 *, 0x18) = (s32) (M2C_FIELD(temp_r5, s32 *, 0x18) + 1);
     goto block_27;
-block_4:
+block_4:;
     if (!(sub_DllLangSelect_00000260() == 0)) {
-      M2C_FIELD(temp_r5, s32 *, 0x18) = 0;
-      goto block_7;
+        M2C_FIELD(temp_r5, s32 *, 0x18) = 0;
+        goto block_7;
     }
     goto block_27;
-block_7:
+block_7:;
     sub_DllLangSelect_00000250(M2C_FIELD(arg0, s32 *, 4));
     temp_r0_2 = sub_DllLangSelect_00000268();
     if (temp_r0_2 < 0xAU) {
-      switch (temp_r0_2) {
-      case 8: goto sw0_8;
-      case 1: goto sw0_1;
-      case 2: goto sw0_2;
-      case 3: goto sw0_3;
-      case 4: goto sw0_4;
-      case 5: goto sw0_5;
-      case 6: goto sw0_6;
-      case 7: goto sw0_7;
-      case 9: goto sw0_9;
-      case 0: goto sw0_0;
-      }
+        switch (temp_r0_2) {
+        case 8:
+            goto sw0_8;
+        case 1:
+        case 2:
+            break;
+        case 4:
+            goto sw0_4;
+        case 3:
+            goto sw0_3;
+        case 5:
+        case 6:
+            goto sw0_6;
+        case 7:
+            goto sw0_7;
+        case 9:
+            goto sw0_9;
+        case 0:
+            goto sw0_0;
+        }
     }
     goto block_22;
-sw0_8:
+sw0_8:;
     var_r4 = *M2C_FIELD(arg0, u8 ***, 0x18);
     sub_DllLangSelect_00000188(M2C_FIELD(var_r4, s32 *, 4), 0, 3, M2C_FIELD(&data_DllLangSelect_000020D8, s32 *, 0x20), 0);
-block_21:
+block_21:;
     M2C_FIELD(var_r4, s8 *, 0x18) = 0;
     return 7;
-sw0_1:
-sw0_2:
-block_22:
+block_22:;
     sub_DllLangSelect_00000180(0, 0, 0);
-sw0_3:
-sw0_4:
-sw0_5:
-sw0_6:
-sw0_7:
-sw0_9:
+sw0_3:;
+sw0_4:;
+sw0_6:;
+sw0_7:;
+sw0_9:;
     var_r4 = *M2C_FIELD(arg0, u8 ***, 0x18);
     sub_DllLangSelect_00000188(M2C_FIELD(var_r4, s32 *, 4), 0, 3, M2C_FIELD(&data_DllLangSelect_000020D8, s32 *, 0x14), 0);
     goto block_21;
-sw0_0:
+sw0_0:;
     temp_r0_3 = M2C_FIELD(arg0, u8 **, 0);
     if (!(M2C_FIELD(temp_r0_3, u8 *, 1) == 0)) {
-      sub_DllLangSelect_00000438(arg0);
-      return 9;
+        sub_DllLangSelect_00000438(arg0);
+        return 9;
     }
     M2C_FIELD(temp_r0_3, u8 *, 3) = (u8) M2C_FIELD(temp_r0_3, u8 *, 0);
     M2C_FIELD(arg0, s32 *, 0x10) = 0xB;
-    sub_DllLangSelect_00000248(2, 0, 8, 0);
-    M2C_FIELD(arg0, s32 *, 0x14) = kHeld1;
+    Part_LangSelect_00001198_body(arg0, 1);
     return 2;
-block_27:
+block_27:;
     return 6;
 }
 

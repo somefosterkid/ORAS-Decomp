@@ -109,22 +109,26 @@ static __forceinline void Step1(u8 *table, u8 *recs, u8 *link) {
 extern "C" void sub_DllUSSecretBase_00007F34(Unk_DllUSSecretBase_Obj8 *self) {
     u8 *table = M2C_FIELD(self, u8 **, 0x1C);
     u8 * table_in = table;
+    s8 h0 = 0;
     u32 kept = 0;
     for (u32 i = 0; i < 3; i++) {
         u8 *ent = M2C_FIELD(table_in + i * 4, u8 **, 0x18);
         u32 val = M2C_FIELD(ent, u32 *, 8);
         u8 *cells = M2C_FIELD(ent, u8 **, 0);
-        if (M2C_FIELD(ent, u32 *, 4) * val != 0) {
-            u32 var = M2C_FIELD(ent, u32 *, 8) & M2C_FIELD(ent, u32 *, 4) & 1;
+        u8 * h4 = ent;
+        if (M2C_FIELD(h4, u32 *, 4) * val != 0) {
             u32 idx = 0;
+            u32 var = M2C_FIELD(h4, u32 *, 8) & M2C_FIELD(h4, u32 *, 4) & 1;
+            u8 * h5 = cells;
             if (var == 1) {
-                M2C_FIELD(cells, u32 *, 0) = kept;
+                M2C_FIELD(h5, u32 *, 0) = (u8)kept;
             }
             if (var == 1) {
                 idx = 1;
             }
-            while (M2C_FIELD(ent, u32 *, 4) * M2C_FIELD(ent, u32 *, 8) > var) {
-                M2C_FIELD(cells + idx * 8, u32 *, 0) = 0;
+            while (M2C_FIELD(h4, u32 *, 4) * M2C_FIELD(h4, u32 *, 8) > var) {
+                s32 h3 = h0;
+                M2C_FIELD(h5 + idx * 8, u32 *, 0) = (s8)h3;
                 var += 2;
                 idx++;
             }
@@ -132,7 +136,8 @@ extern "C" void sub_DllUSSecretBase_00007F34(Unk_DllUSSecretBase_Obj8 *self) {
     }
     u8 *recs = M2C_FIELD(self, u8 **, 4);
     for (u32 j = 0; j < self->Get8(); j++, recs += 8) {
-        u8 *link = M2C_FIELD(recs, u8 **, 4);
-        Step1(table, recs, link);
+        u8 * h2 = recs;
+        u8 *link = M2C_FIELD(h2, u8 **, 4);
+        Step1(table, h2, link);
     }
 }

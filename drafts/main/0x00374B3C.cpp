@@ -56,6 +56,8 @@ extern "C" void sub_main_00374B3C(u8 *param_1,u8 *param_2,u8 *param_3)
     f32 is_s22;
     f32 is_s23;
     int kHeld34 = 0x34;
+    u8 * h1 = param_1;
+    u8 * h2 = param_1;
     if (((*(uint *)(param_1 + 0x44) & 1) == 0) && (*(int *)(param_1 + 0x3c) != 0)) {
         piVar5 = *(int **)(param_2 + 4);
         int kHeld34 = 0x34;
@@ -78,13 +80,16 @@ extern "C" void sub_main_00374B3C(u8 *param_1,u8 *param_2,u8 *param_3)
         *(f32 *)(param_1 + 0x18) = is_s19;
         *(f32 *)(param_1 + 0x1c) = is_s20;
         *(f32 *)(param_1 + 0x20) = is_s21;
+        u8 * h4 = h1 + 0xc;
+        u8 * h0 = param_1 + 0xc;
         *(f32 *)(param_1 + 0x24) = is_s22;
         int iVar2_c = iVar2;
         *(f32 *)(param_1 + 0x28) = is_s23;
+        int * h3 = (int *)(h0);
         *(undefined4 *)(param_1 + 0x2c) = 0;
-        Step1(iVar6, iVar8, ((int *)(param_1 + 0xc)), param_1);
-        ((int *)(param_1 + 0xc))[7] = 0;
-        *(undefined4 *)(param_1 + 0x38) = 0;
+        Step1(iVar6, iVar8, ((int *)(h4)), h1);
+        (h3)[7] = 0;
+        *(undefined4 *)(h2 + 0x38) = 0;
         if (*(int *)(iVar6 + 0x38) == 0) {
             *(undefined4 *)(param_1 + 0x24) = 0;
         } else {

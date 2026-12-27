@@ -49,33 +49,49 @@ static __forceinline void Step1(Unk_DllSangoZukan_vtable_00030B40 *p) {
         const Unk_ZukanLinkList *t = c->m_34;
         Unk_ZukanLinkMsg *slot = t->Msg();
         u32 text = data_DllSangoZukan_0002CD80[p->m_copy5c[7]];
-        sub_DllSangoZukan_00000408(c->m_target->m_54, p->m_30, 0x69, slot, text);
+        {
+            s32 arg1_2 = 0x69;
+            sub_DllSangoZukan_00000408(c->m_target->m_54, p->m_30, arg1_2, slot, text);
+        }
     }
 }
 extern "C" void sub_DllSangoZukan_00018B30(Unk_DllSangoZukan_vtable_00030B40 *p)
 {
+    Unk_DllSangoZukan_vtable_00030B40 * h3 = p;
+    Unk_DllSangoZukan_vtable_00030B40 * h5 = h3;
     {
-        Unk_ZukanLink *c = p->m_ctx;
+        void** p_5410;
+        Unk_ZukanLink *c = h5->m_ctx;
         const Unk_ZukanLinkList *t = c->m_34;
         Unk_ZukanLinkMsg *slot = t->Msg();
-        u32 text = data_DllSangoZukan_0002CD30[p->m_copy5c[0]];
+        u32 text = data_DllSangoZukan_0002CD30[h3->m_copy5c[0]];
         Unk_ZukanLinkMsg *slot_in = slot;
-        void** p_5410 = &c->m_target->m_54;
-        sub_DllSangoZukan_00000408((*p_5410), p->m_30, 0x29, slot_in, text);
+        Unk_ZukanLinkTarget * h1 = c->m_target;
+        p_5410 = &h1->m_54;
+        u32 h4 = text;
+        sub_DllSangoZukan_00000408((*p_5410), h3->m_30, 0x29, slot_in, h4);
     }
-    if (p->m_copy5c[1] == 0x32) {
+    if (h3->m_copy5c[1] == 0x32) {
         {
-            Unk_ZukanLink *c = p->m_ctx;
+            Unk_ZukanLinkMsg *slot_in_2;
+            void * h0 = h3->m_30;
+            Unk_ZukanLink *c = h3->m_ctx;
+            u32 text = 0x37;
             const Unk_ZukanLinkList *t = c->m_34;
             Unk_ZukanLinkMsg *slot = t->Msg();
-            Unk_ZukanLinkMsg *slot_in_2 = slot;
-            u32 text = 0x37;
-            sub_DllSangoZukan_00000408(c->m_target->m_54, p->m_30, 0x21, slot_in_2, text);
+            slot_in_2 = slot;
+            sub_DllSangoZukan_00000408(c->m_target->m_54, h0, 0x21, slot_in_2, text);
         }
     } else {
-        Unk_ZukanLink *c = p->m_ctx;
-        void *slot = c->m_34->m_d0;
-        sub_DllSangoZukan_00000408(c->m_target->m_54, p->m_30, 0x21, slot, p->m_copy5c[1]);
+        Unk_DllSangoZukan_vtable_00030B40 * h6 = h3;
+        Unk_DllSangoZukan_vtable_00030B40 * h9 = h3;
+        Unk_ZukanSearchOption h7 = h9->m_copy5c;
+        Unk_ZukanLink *c = h6->m_ctx;
+        Unk_ZukanLinkList * h8 = c->m_34;
+        void *slot = h8->m_d0;
+        Unk_ZukanLinkTarget * h2 = c->m_target;
+        h2 = h2;
+        sub_DllSangoZukan_00000408(h2->m_54, h9->m_30, 0x21, slot, h7[1]);
     }
-    Step1(p);
+    Step1(h3);
 }

@@ -10,6 +10,7 @@ extern "C" s64 sub_main_0012FBDC(Unk_Time64 *t);
 extern "C" void sub_main_001EBAEC(Unk_main_RecordSet_001EAC2C *self, u32 index);
 typedef long long s64;
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
+//! 0x001EAC2C sub_main_001EAC2C
 extern "C" s32 sub_main_001EAC2C(Unk_main_RecordSet_001EAC2C *self, const Unk_main_Record_001EAC2C *src) {
     u8 *self_t = (u8 *)self;
     s32 i;
@@ -58,10 +59,10 @@ loop_21:
         if (self->Kind(i) == 2 || self->Kind(i) == 3 || self->Kind(i) == 4) {
             Unk_Time64 time;
             sub_main_0017CA44(&time, self->Record(i).m_2 % 100 + 2000, self->Record(i).m_3, self->Record(i).m_4, self->Record(i).m_5, self->Record(i).m_6, 0, 0);
-            value = sub_main_0012FBDC(&time);
-            id = self->Record(i).m_0;
-              const s64 &jt = value;
-            if (jt < best || (value == best && bestId > id)) {
+            { s64 rc = sub_main_0012FBDC(&time); value = rc; }
+            Unk_main_RecordSet_001EAC2C * self_t45 = self;
+            id = self_t45->Record(i).m_0;
+            if (value < best || (best == value && bestId > id)) {
                 best = value;
                 bestId = id;
                 bestIndex = i;

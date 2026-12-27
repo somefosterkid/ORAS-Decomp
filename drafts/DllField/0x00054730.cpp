@@ -1,5 +1,6 @@
 //@flags: fpregNoai
 //! DllField:0x00054730 sub_DllField_00054730
+#include "Vec3Op.h"
 #include "types.h"
 #include "Vec3.h"
 #include <math.h>
@@ -106,10 +107,10 @@ extern "C" s32 sub_DllField_00054730(Unk_F54730Self *self, const Unk_F54730Args 
     } else {
         Vec3 pos;
         Unk_F54730Target *target;
-        if (actor == -1) {
-            target = ctx->m_90->m_10;
-        } else {
+        if (actor != -1) {
             target = sub_DllField_000022B8(sub_DllField_0008C078(sys->m_48), actor);
+        } else {
+            target = ctx->m_90->m_10;
         }
         if (target == 0) {
             return 0;
@@ -122,7 +123,8 @@ extern "C" s32 sub_DllField_00054730(Unk_F54730Self *self, const Unk_F54730Args 
         at.z += 50.0f;
         Vec3 dir = Normalize(Sub(at, pos));
         sub_DllField_00029138(obj, &cur);
-        Vec3 dest = Add(cur, Scale(dir, dist));
+        Vec3Op dest;
+        dest = Add(cur, Scale(dir, dist));
         Unk_F54730Pair pair(1.0f, 0.3f);
         sub_DllField_0002C2B8(&obj->m_34c, &dest, 0, &pair);
     }

@@ -42,14 +42,16 @@ extern "C" void sub_main_003FA4A0(Unk_main_003FA4A0 *self)
     if (actor != 0) {
         for (s32 i = 0; i < 2; i++) {
             Unk_main_003FA4A0_Track *t = &self->m_a30[i];
-            if (t->m_4 != 0xE) {
+            if (t->m_4 == 0xE) {
+            } else {
                 if (t->m_0 != actor) {
                     t->m_0 = actor;
                     t->m_8 = 0;
                 }
                 if (t->m_8 == 0 && t->m_0 != 0) {
                     t->m_8 = sub_main_0019C7F8(t->m_0, t->m_4);
-                    if (t->m_8 != 0) {
+                    if (t->m_8 == 0) {
+                    } else {
                         Vec3 base;
                         Vec3 node;
                         Unk_main_003FA4A0_Track * t_in = t;
@@ -61,7 +63,9 @@ extern "C" void sub_main_003FA4A0(Unk_main_003FA4A0 *self)
                                 for (;;) {
                                     t_in->m_14[j] = __fabsf(node.y - base.y);
                                     j++;
-                                    if (!(j < 3)) break;
+                                    if (!(j < 3)) {
+                                        break;
+                                    }
                                 }
                             }
                         }
@@ -87,24 +91,27 @@ extern "C" void sub_main_003FA4A0(Unk_main_003FA4A0 *self)
             if (t->m_C != 0) {
                 t->m_C = 0;
                 Unk_main_003FA4A0_Track * t_in_2 = t;
-                if (t_in_2->m_8 != 0 && t_in_2->m_0 != 0) {
-                    Vec3 pos;
-                    u32 attr;
-                    Unk_Rec56_0019C2C8 twinVec[2];
-                    sub_main_0019C808(t_in_2->m_0, t_in_2->m_8, &pos);
-                    Make(&twinVec[0], self->m_8bc);
-                    sub_main_0019C350(&twinVec[0], &pos);
-                    sub_main_004DCD68(self, &twinVec[0], &attr);
-                    if (IsKind(attr >> 24)) {
-                        if (!IsKind(self->m_148 >> 24)) {
-                            Unk_Rec56_0019C2C8 to;
-                            sub_main_0019C2E8(&twinVec[1], self->m_8bc->m_7c, self->m_8bc);
-                            Make(&to, self->m_8bc);
-                            Unk_Rec56_0019C2C8 *from_at = &twinVec[1];
-                            sub_main_0019C3F0(from_at, &self->m_bc, 1);
-                            if (sub_main_0019C400(from_at, &to) && sub_main_0019C408(&to) && sub_main_0019C810(&twinVec[0], &to)) {
-                                continue;
-                            }
+                if (t_in_2->m_8 == 0 || t_in_2->m_0 == 0) {
+                    continue;
+                }
+                Vec3 pos;
+                u32 attr;
+                Unk_Rec56_0019C2C8 twinVec[2];
+                sub_main_0019C808(t_in_2->m_0, t_in_2->m_8, &pos);
+                Make(&twinVec[0], self->m_8bc);
+                sub_main_0019C350(&twinVec[0], &pos);
+                sub_main_004DCD68(self, &twinVec[0], &attr);
+                if (IsKind(attr >> 24)) {
+                    if (IsKind(self->m_148 >> 24)) {
+                        sub_main_003F9914(self, data_00581C16[i], 5);
+                    } else {
+                        Unk_Rec56_0019C2C8 to;
+                        sub_main_0019C2E8(&twinVec[1], self->m_8bc->m_7c, self->m_8bc);
+                        Make(&to, self->m_8bc);
+                        Unk_Rec56_0019C2C8 *from_at = &twinVec[1];
+                        sub_main_0019C3F0(from_at, &self->m_bc, 1);
+                        if (sub_main_0019C400(from_at, &to) && sub_main_0019C408(&to) && sub_main_0019C810(&twinVec[0], &to)) {
+                            continue;
                         }
                         sub_main_003F9914(self, data_00581C16[i], 5);
                     }

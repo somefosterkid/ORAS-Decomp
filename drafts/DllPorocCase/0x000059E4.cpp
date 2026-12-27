@@ -11,16 +11,8 @@ extern "C" int sub_DllPorocCase_000006B4(int, int, int);
 extern "C" int sub_DllPorocCase_000007FC(...);
 extern "C" int sub_DllPorocCase_00000804(int, int);
 //! DllPorocCase:0x000059E4 sub_DllPorocCase_000059E4
-extern "C" void sub_DllPorocCase_000059E4(u8 *param_1)
-{
-    u8 k61 = 0xffffffff;
-    u8 * param_1_t94 = param_1;
-    int k45 = k61;
-    int iVar1;
-    u8* param_1_c65 = param_1_t94;
-    u8*param_1_c = param_1_c65;
+static __forceinline uint Step1(int &iVar1, u8 *param_1_c) {
     uint uVar3;
-    undefined4 *puVar2;
     uVar3 = 0;
     if (*(int *)(param_1_c + 0x88) != 0) {
         for (; uVar3 < *(uint *)(param_1_c + 0x88); uVar3 += 1) {
@@ -33,9 +25,23 @@ extern "C" void sub_DllPorocCase_000059E4(u8 *param_1)
             }
         }
     }
-    puVar2 = *(undefined4 **)(param_1_c + 0x8c);
+    return uVar3;
+}
+extern "C" void sub_DllPorocCase_000059E4(u8 *param_1)
+{
+    u8 k61 = 0xffffffff;
+    u8 * param_1_t94 = param_1;
+    int k45 = k61;
+    int iVar1;
+    u8* param_1_c65 = param_1_t94;
+    u8*param_1_c = param_1_c65;
+    uint uVar3 = Step1(iVar1, param_1_c);
+    undefined4 *puVar2 = *(undefined4 **)(param_1_c + 0x8c);
     uint a_55 = uVar3;
-    { int c23_0 = *(int *)(param_1_c + 0x78); sub_DllPorocCase_000007FC (*(undefined4 *)(param_1_c + 0x10),*(undefined4 *)(c23_0 + 4),a_55, *(undefined4 *)(param_1_c + 0x7c),*puVar2,puVar2[2],puVar2[3],puVar2[4],puVar2[5], 0xffffffff,0xffffffff,param_1_c); }
+    {
+        int c23_0 = *(int *)(param_1_c + 0x78);
+        sub_DllPorocCase_000007FC (*(undefined4 *)(param_1_c + 0x10),*(undefined4 *)(c23_0 + 4),a_55, *(undefined4 *)(param_1_c + 0x7c),*puVar2,puVar2[2],puVar2[3],puVar2[4],puVar2[5], 0xffffffff,0xffffffff,param_1_c);
+    }
     sub_DllPorocCase_000006B4(*(undefined4 *)(param_1_c + 0x10),uVar3,0x60001);
     iVar1 = uVar3 + 1;
     puVar2 = *(undefined4 **)(param_1_c + 0x90);
@@ -59,6 +65,5 @@ extern "C" void sub_DllPorocCase_000059E4(u8 *param_1)
         sub_DllPorocCase_000006B4(*(undefined4 *)(param_1_c + 0x10),iVar1_in,0x60003);
     }
     sub_DllPorocCase_00000804(*(undefined4 *)(param_1_c + 0x10),1);
-    return;
 }
 

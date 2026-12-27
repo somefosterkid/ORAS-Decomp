@@ -90,6 +90,7 @@ extern "C" void sub_main_005483B4(const nw_Curve<nw_CurveKeyF>* p, nw_CurveSegme
     if (k == 0) {
         k = &p->m_keys[(u32)(p->m_invDuration * ((f32)(p->m_count - 1) * t))];
     }
+    nw_CurveSegment<nw_CurveKeyF>* h0 = seg;
     if (mirrored) {
         if (k->m_frame >= frame) {
             do {
@@ -103,8 +104,8 @@ extern "C" void sub_main_005483B4(const nw_Curve<nw_CurveKeyF>* p, nw_CurveSegme
         }
         const nw_CurveKeyF* n = k - 1;
         f32 t0 = p->m_startFrame - KeyFrame(p, k);
-        f32 t1 = p->m_startFrame - KeyFrame(p, n);
         t0 += base;
+        f32 t1 = p->m_startFrame - KeyFrame(p, n);
         t1 += base;
         seg->m_key = n;
         switch (p->m_interp) {
@@ -129,19 +130,20 @@ extern "C" void sub_main_005483B4(const nw_Curve<nw_CurveKeyF>* p, nw_CurveSegme
             } while (k->m_frame <= frame);
             --k;
         }
-        const nw_CurveKeyF* n = k + 1;
-        f32 t0 = KeyFrame(p, k) + p->m_startFrame + base;
+        const nw_CurveKeyF * h0_1 = k;
+        f32 t0 = KeyFrame(p, h0_1) + p->m_startFrame + base;
+        const nw_CurveKeyF* n = h0_1 + 1;
         f32 t1 = KeyFrame(p, n) + p->m_startFrame + base;
         seg->m_key = n;
         switch (p->m_interp) {
         case 0:
-            SetStep(seg, t0, t1, KeyValue(p, k));
+            SetStep(h0, t0, t1, KeyValue(p, h0_1));
             break;
         case 1:
-            SetLinear(seg, t0, t1, KeyValue(p, k), KeyValue(p, n));
+            SetLinear(seg, t0, t1, KeyValue(p, h0_1), KeyValue(p, n));
             break;
         case 2:
-            SetCubic(t0, seg, t1, KeyValue(p, k), KeyValue(p, n), 0.0f, 0.0f);
+            SetCubic(t0, seg, t1, KeyValue(p, h0_1), KeyValue(p, n), 0.0f, 0.0f);
             break;
         }
     }

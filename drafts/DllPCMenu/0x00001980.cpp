@@ -136,23 +136,23 @@ static __forceinline const s32 & Step1(Unk_DllPCMenu_this_00001980 * &self, s32 
     SetPair(self, c4, var_r4);
     return key;
 }
+static inline void Part_sub_DllPCMenu_00001980(Unk_DllPCMenu_this_00001980 *self, u32 var_r4_2) {
+    if ((s32) var_r4_2 >= 5) {
+        return;
+    }
+    for (;;) {
+        sub_DllPCMenu_00000378(self->m_1C, (u8) var_r4_2, 0);
+        var_r4_2 += 1;
+        if (!((s32) var_r4_2 < 5)) {
+            return;
+        }
+    }
+}
 extern "C" void sub_DllPCMenu_00001980(Unk_DllPCMenu_this_00001980 *self, s32 arg1, u8 *arg2, s32 arg3, Unk_main_vtable_005E1930 *arg4) {
-    
-    
     s32 *var_r0;
     s32 *var_r0_2;
-    
-    
-    
-    
-    
     u32 var_r4_2;
-    
-    
-    
     {
-        
-        
         void * temp_r0 = self->m_18;
         u8 * var_r6 = arg2;
         s32 var_r4 = arg3;
@@ -186,8 +186,6 @@ extern "C" void sub_DllPCMenu_00001980(Unk_DllPCMenu_this_00001980 *self, s32 ar
                 }
             }
         }
-        
-        
         sub_DllPCMenu_00002778(self, ((s32) self->unk_20), (Unk_main_vtable_005E1930 *) (self->m_70), arg4, key);
         var_r4_2 = self->m_70;
         f32 *pos = &self->m_48;
@@ -197,14 +195,5 @@ extern "C" void sub_DllPCMenu_00001980(Unk_DllPCMenu_this_00001980 *self, s32 ar
         }
         self->m_1C = (u32) var_r0_3;
     }
-    if ((s32) var_r4_2 >= 5) {
-        return;
-    }
-    for (;;) {
-        sub_DllPCMenu_00000378(self->m_1C, (u8) var_r4_2, 0);
-        var_r4_2 += 1;
-        if (!((s32) var_r4_2 < 5)) {
-            return;
-        }
-    }
+    Part_sub_DllPCMenu_00001980(self, var_r4_2);
 }

@@ -23,27 +23,29 @@ extern const s32 *data_005D47C0[];
 
 extern "C" undefined8 sub_main_00411FE0(s32 arg0, int param_1, undefined4 param_2, undefined1 *param_3)
 {
-  undefined1 * param_3_l = param_3;
-  int param_1_l = param_1;
+    undefined1 * param_3_l = param_3;
+    int param_1_l = param_1;
     u32 kHeld0 = 0;
-    u32 kHeld0_in = kHeld0;
+    u32 h2 = kHeld0;
+    u32 kHeld0_in = h2;
     u64 result = kHeld0_in;
     StrStream o;
     u32 r;
     bool kHeld1 = true;
+    u32 * h1 = o.f;
     {
         undefined1 ok = kHeld1;
         o.str = 0;
-        o.f[0] = 0;
-        o.f[1] = 0;
-        o.f[2] = 0;
-        o.f[3] = 0;
+        h1[0] = 0;
+        h1[1] = 0;
+        h1[2] = 0;
+        h1[3] = 0;
         o.vptr = data_005D47C0[0];
         *(const s32 **)((u8 *)&o + o.vptr[-12]) = data_005D47C0[3];
-        o.f[2] = 0;
-        o.f[3] = 0;
-        o.f[0] = 0;
-        o.f[1] = 0;
+        h1[2] = 0;
+        h1[3] = 0;
+        h1[0] = 0;
+        h1[1] = 0;
         r = sub_main_00123FA8(&o.str, param_2, kHeld1);
         if (((s32) ((r) & 0x80000000) >= 0)) {
             r = sub_main_0013E878(&o.str, &result);
@@ -55,7 +57,8 @@ extern "C" undefined8 sub_main_00411FE0(s32 arg0, int param_1, undefined4 param_
                 o.str = 0;
             }
         }
-        if ((s32)r < 0) {
+        s32 h0 = (s32)r;
+        if (h0 < 0) {
             ok = 0;
             result = 0;
             if (param_1_l == 0) {
@@ -74,5 +77,6 @@ extern "C" undefined8 sub_main_00411FE0(s32 arg0, int param_1, undefined4 param_
         sub_main_0012403C(o.str & 0xfffffffeu);
         o.str = 0;
     }
-    return ret;
+    u64 h3 = ret;
+    return h3;
 }

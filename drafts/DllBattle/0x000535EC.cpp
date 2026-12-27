@@ -131,13 +131,13 @@ extern "C" void sub_DllBattle_000535EC(u8 *arg0, s32 arg1) {
     temp_r6 = M2C_FIELD(&data_DllBattle_00104AC8, s32 *, 4);
     sub_DllBattle_00000188(temp_r6, arg1, temp_r0);
     if (arg1 == 0x36) {
-        temp_r7 = *M2C_FIELD(arg0, s32 **, 0xDC);
+        { s32 rc = *M2C_FIELD(arg0, s32 **, 0xDC); temp_r7 = rc; }
         s32 temp_r6_in = temp_r6;
         temp_r0_2 = sub_DllBattle_00001618(arg0 + 4, 1);
         temp_r0_2_c = temp_r0_2;
         s32 r_ = sub_DllBattle_00000188(temp_r6_in, arg1, temp_r0_2_c);
         temp_r5 = M2C_FIELD(&data_DllBattle_00104AC8, FieldWorld **, 8);
-        sub_DllBattle_000001A0(temp_r5, 0, r_);
+        sub_DllBattle_000001A0(temp_r5, 0, temp_r7);
         sub_DllBattle_000015B8(temp_r5, 1, 0x175);
         sub_DllBattle_000001A8(temp_r5, temp_r0, temp_r0_2_c);
     } else if (arg1 == 0x54) {

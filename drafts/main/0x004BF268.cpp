@@ -83,24 +83,25 @@ typedef s64 M2C_UNK64;
 
 
 extern "C" f32 sub_main_004BF268(s32 *arg0) {
-    s32 var_ip;
     s32 var_r1;
     s32 var_r2;
-    s32 var_r5;
-  s32 * arg0_l = arg0;
-    s32 *arg0_l_s = arg0_l;
     int kHeld1 = 1;
-
+    var_r2 = 0;
+    s32 var_r5;
+    s32 var_ip;
+    s32 * arg0_l = arg0;
+    s32 *arg0_l_s = arg0_l;
     var_r5 = 0;
     var_r1 = 0;
-    var_r2 = 0;
     var_ip = 2;
 loop_1:
     if (!((1 << var_r2) & *arg0_l_s)) {
         goto block_4;
     }
     var_r1 += 1;
-    if (var_r2 != kHeld1) {
+    int h3 = kHeld1;
+    int h4 = h3;
+    if (var_r2 != h4) {
         goto block_4;
     }
     var_r5 = 1;
@@ -113,10 +114,15 @@ block_4:
     if (var_r5 == 0) {
         goto block_8;
     }
-    if (var_r1 == 0) {
+    s32 h1 = var_r1;
+    if (h1 == 0) {
         goto block_8;
     }
-    return *(arg0_l + (var_r1 * 4));
+    s32 h2 = var_r1;
+    s32 h5 = h2;
+    var_r1 = *(arg0_l + (h5 * 2));
+    return var_r1;
 block_8:
-    return 1.0f;
+    f32 h0 = 1.0f;
+    return h0;
 }

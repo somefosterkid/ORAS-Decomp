@@ -1,3 +1,4 @@
+//@flags: fpreg
 //! DllField:0x000B80AC sub_DllField_000B80AC
 #include "DllField/Unk_DllField_000B80AC.h"
 
@@ -28,10 +29,11 @@ extern "C" int sub_DllField_000B80AC(Unk_DllField_000B80AC* self, Unk_FieldUnitS
                     Unk_Key16_0016BD7C key;
                     key.m_0 = item->m_4;
                     if (sub_DllField_000006D8(&key, p) && self->m_4->v20(*p, item->m_0)) {
-                        if (kind_in == 0xf) {
+                        u32 h0 = kind_in;
+                        if (h0 == 0xf) {
                             Mark(found_c, i);
                             count++;
-                        } else if (kind_in == 0x10) {
+                        } else if (h0 == 0x10) {
                             if (sub_DllField_00005258(self->m_4, i)) {
                                 return -1;
                             }
@@ -50,7 +52,7 @@ extern "C" int sub_DllField_000B80AC(Unk_DllField_000B80AC* self, Unk_FieldUnitS
                     if (sub_DllField_000006D8(&key, p) && self->m_4->v20(*p, item->m_4)) {
                         {
                             if (found) {
-                                found[i + 1] = true;
+                                bool const &c0 = true; found[i + 1] = c0;
                             }
                         }
                         count++;

@@ -8,6 +8,7 @@ typedef Unk_FloatCurve<Key> Curve;
 extern "C" bool sub_main_0054703C(Unk_FloatSegment* segment, const Curve* curve, const Key* key, f32 offset, f32 frame);
 extern "C" bool sub_main_00543EEC(Unk_FloatSegment* segment, const Curve* curve, const Key* key, f32 offset, f32 frame);
 
+static __forceinline bool SameKey(const Key* a, const Key* b) { return a == b; }
 static __forceinline f32 FrameOf(const Key* k, f32 s) { return (f32)k->frame * s; }
 static __forceinline f32 ValueOf(const Key* k, f32 s, f32 o) { return (f32)k->value * s + o; }
 extern "C" bool sub_main_00544CB4(const Curve* curve, Unk_FloatSegment* segment, f32 frame) {
@@ -15,7 +16,7 @@ extern "C" bool sub_main_00544CB4(const Curve* curve, Unk_FloatSegment* segment,
     const Key* first = curve->First();
     s32 loop = segment->loop;
     u8 repeat;
-    if (key == curve->Last() || key == first) {
+    if (SameKey(curve->Last(), key) || SameKey(key, first)) {
         ++loop;
         segment->loop = loop;
         if (loop == 0) {

@@ -89,17 +89,26 @@ static __forceinline u8 GetKind(u8 *a) { return M2C_FIELD(M2C_FIELD(a, u8 **, 0x
 static __forceinline void Finish(u8 *a, u8 **p, u8 r) { SetState(a, 0); M2C_FIELD(a, u8 ***, 0xC) = p; M2C_FIELD(a, u8 *, 0x16) = r; }
 extern "C" void sub_DllBattle_000294F8(u8 *arg0) {
     u8 **obj = M2C_FIELD(arg0, u8 ***, 0xC);
-    if (obj == 0) return;
+    if (obj == 0) {
+        return;
+    }
     M2C_FIELD(*obj, s32 (**)(...), 0xC)(obj);
-    if (M2C_FIELD(arg0, Unk_DllBattle_Obj24 **, 0xC)->Get24() == 0) return;
+    if (M2C_FIELD(arg0, Unk_DllBattle_Obj24 **, 0xC)->Get24() == 0) {
+        return;
+    }
     obj = M2C_FIELD(arg0, u8 ***, 0xC);
-    if (obj != 0) M2C_FIELD(*obj, s32 (**)(u8 **, s32), 0x10)(obj, 0);
+    if (obj != 0) {
+        M2C_FIELD(*obj, s32 (**)(u8 **, s32), 0x10)(obj, 0);
+    }
     if (M2C_FIELD(arg0, u8 *, 0x14) == 1) {
         u8 kind = GetKind(arg0);
         u8 **next = 0;
-        switch (kind) {
-        case 0: Finish(arg0, next, 0); return;
-        case 1: Finish(arg0, next, 1); return;
+        if (kind == 0) {
+            Finish(arg0, next, 0);
+            return;
+        } else if (kind == 1) {
+            Finish(arg0, next, 1);
+            return;
         }
     }
     obj = M2C_FIELD(arg0, u8 ***, 0xC);

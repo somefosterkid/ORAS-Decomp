@@ -97,7 +97,8 @@ extern "C" undefined4 sub_DllSangoZukan_0002621C(u8 *param_1)
         } else {
             *(undefined1 *)(param_1_in + 0xe1) = 1;
         }
-        sub_DllSangoZukan_00000E00(iVar7,*(undefined4 *)(*(int *)(param_1_in + 0x5c) + 0x10));
+        s32 h0 = *(undefined4 *)(*(int *)(param_1_in + 0x5c) + 0x10);
+        sub_DllSangoZukan_00000E00(iVar7,h0);
     }
     TwinHeld(param_1_in, k19, iVar3, uVar5, 0);
     return 1;

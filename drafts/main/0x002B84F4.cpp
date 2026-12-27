@@ -1,3 +1,4 @@
+//@flags: fpreg
 //! 0x002B84F4 sub_main_002B84F4
 #include "types.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
@@ -118,7 +119,15 @@ static __forceinline Unk_main_struct_002B47AC * Step1(Unk_main_struct_002B47AC *
     }
     return temp_r0_c;
 }
-extern "C" u8 *sub_main_002B84F4(Unk_main_vtable_005DADA0 *self, u8 *arg1, s32 arg2, s32 arg3, s32 arg4, u32 arg5) {
+static inline Unk_main_struct_002B47AC *Conv66B4(Unk_main_struct_002B47AC *p) {
+    if (p != 0) p = (Unk_main_struct_002B47AC *) sub_main_002B66B4((Unk_main_struct_002B66B4 *) p);
+    return p;
+}
+static inline Unk_main_struct_002B47AC *Conv7550(Unk_main_struct_002B47AC *p) {
+    if (p != 0) p = (Unk_main_struct_002B47AC *) sub_main_002B7550((Unk_main_struct_002B7550 *) p);
+    return p;
+}
+extern "C" u8 *sub_main_002B84F4(Unk_main_vtable_005DADA0 *self, u8 *arg1, s32 arg2, s32 arg3, s32 **arg4, u32 arg5) {
     Unk_main_struct_002B47AC *sp0;
     Unk_main_struct_002B47AC *sp4;
     Unk_000D3AD8_002B83DC spC;
@@ -144,18 +153,8 @@ extern "C" u8 *sub_main_002B84F4(Unk_main_vtable_005DADA0 *self, u8 *arg1, s32 a
         var_r0_2 = (Unk_main_struct_002B47AC *) sub_main_002B4C74(h1);
     }
     sp4 = var_r0_2;
-    {
-        Unk_main_struct_002B47AC * rc = sub_main_002B829C(&spC, 2);
-        Unk_main_struct_002B47AC * h0 = rc;
-        var_r0_3 = h0;
-    }
-    Unk_main_struct_002B47AC * h6 = (Unk_main_struct_002B47AC *) sub_main_002B66B4((Unk_main_struct_002B66B4 *) var_r0_3);
-    if (var_r0_3 != 0) {
-        var_r0_3 = h6;
-    }
-    if ((var_r0_4 = sub_main_002B829C(&spC, 2)) != 0) {
-        var_r0_4 = (Unk_main_struct_002B47AC *) sub_main_002B7550((Unk_main_struct_002B7550 *) var_r0_4);
-    }
+    var_r0_3 = Conv66B4(sub_main_002B829C(&spC, 2));
+    var_r0_4 = Conv7550(sub_main_002B829C(&spC, 2));
     Unk_main_struct_002B47AC * var_r0_4_in = var_r0_4;
     temp_r0 = sub_main_002B829C(&spC, 1);
     temp_r0_c = Step1(temp_r0);
@@ -164,7 +163,7 @@ extern "C" u8 *sub_main_002B84F4(Unk_main_vtable_005DADA0 *self, u8 *arg1, s32 a
         if (sub_main_002B4954(sp4, sp0, ((s32 *)"")) != 0) {
             var_r4 = 0;
             while (var_r4 < arg5) {
-                if (!(M2C_FIELD((arg1 + (var_r4 * 4)), s32 *, 0) & (1 << self->m_1b)) && (sub_main_002B4954(sp4, sp0, M2C_FIELD((arg4 + (var_r4 * 4)), s32 **, 0)) == 1)) {
+                if (!(M2C_FIELD((arg1 + (var_r4 * 4)), s32 *, 0) & (1 << self->m_1b)) && (sub_main_002B4954(sp4, sp0, arg4[var_r4]) == 1)) {
                     u32 h2 = 1 << self->m_1b;
                     M2C_FIELD((arg1 + (var_r4 * 4)), s32 *, 0) = M2C_FIELD((arg1 + (var_r4 * 4)), s32 *, 0) | (h2);
                 }
@@ -178,12 +177,8 @@ extern "C" u8 *sub_main_002B84F4(Unk_main_vtable_005DADA0 *self, u8 *arg1, s32 a
                 while (var_r4_2 < arg5) {
                     s32 h7 = 0;
                     s32 h4 = var_r4_2 * 4;
-                    if (!(M2C_FIELD((arg1 + (h4)), s32 *, 0) & (1 << self->m_1b)) && (sub_main_002B35F4(temp_r0_c, (u8 *) &var_r0_4_c->m_4, M2C_FIELD((arg4 + (var_r4_2 * 4)), s32 *, h7)) != 0)) {
-                        {
-                            s32 *at_1 = &M2C_FIELD((arg1 + (var_r4_2 * 4)), s32 *, 0);
-                            s32 h5 = 1 << self->m_1b;
-                            *at_1 = M2C_FIELD((arg1 + (var_r4_2 * 4)), s32 *, 0) | (h5);
-                        }
+                    if (!(M2C_FIELD((arg1 + (h4)), s32 *, 0) & (1 << self->m_1b)) && (sub_main_002B35F4(temp_r0_c, (u8 *) &var_r0_4_c->m_4, arg4[var_r4_2]) != 0)) {
+                        M2C_FIELD((arg1 + (var_r4_2 * 4)), s32 *, 0) |= 1 << self->m_1b;
                     }
                     var_r4_2 += 1;
                 }

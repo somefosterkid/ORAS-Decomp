@@ -7,7 +7,7 @@ extern "C" s32 sub_DllField_0005D008(void *unused, Unk_DllField_EffectArgs *args
 {
     bool useSub = args->m_useSub4 != 0;
     s32 kind = args->m_kind8;
-    void *res = sub_DllField_00000200(8);
+    s32 res = sub_DllField_00000200(8);
     if (useSub) {
         res = sub_DllField_000029D8(8);
     }

@@ -113,6 +113,7 @@ extern "C" s32 sub_DllBattle_00063FB4(u8 *, s32);
 extern u8 data_DllBattle_00000000;
 extern s32 data_DllBattle_000DB110;
 
+static __forceinline u8 * Value1(u8 val_1, u8 held1_1) { u8 *r = ( u8 * ) ( & data_DllBattle_00000000 + ( val_1 * 0x1158 ) + ( held1_1 * 0x128 ) ); return r; }
 extern "C" void sub_DllBattle_0009B014(u8 *arg0, s32 arg1) {
     void *temp_r5;
     s32 temp_r5_2;
@@ -143,12 +144,16 @@ extern "C" void sub_DllBattle_0009B014(u8 *arg0, s32 arg1) {
     temp_r5 = M2C_FIELD(arg0, void **, 0xC);
     var_r0 = sub_DllBattle_000001E8(0x38, temp_r5);
     if (!(var_r0 == 0)) {
-        temp_r1 = (u8 *)(&data_DllBattle_00000000 + (M2C_FIELD(arg0, u8 *, 0xD6) * 0x1158) + (M2C_FIELD(arg0, u8 *, 0xD7) * 0x128));
+        u8 held1 = M2C_FIELD(arg0, u8 *, 0xD7);
+        temp_r1 = Value1(M2C_FIELD(arg0, u8 *, 0xD6), held1);
         var_r0 = sub_DllBattle_00001718(var_r0, temp_r1 + 0xE0, 9, temp_r5, (s32) *temp_r1, 1);
     }
     M2C_FIELD(arg0, u8 ***, 0xF0) = var_r0;
     sub_DllBattle_00000190();
-    { s32 rc = sub_DllBattle_00000200(); temp_r5_2 = rc; }
+    {
+        s32 rc = sub_DllBattle_00000200();
+        temp_r5_2 = rc;
+    }
     temp_r6 = M2C_FIELD(arg0, void **, 0xC);
     const s32 &k = 0x30;
     var_r0_2 = sub_DllBattle_000001E8(k, temp_r6);
@@ -277,10 +282,12 @@ sw0_14:
         sub_DllBattle_000015E8(arg0 + 4, M2C_FIELD(arg0, s32 *, 0xE4), 0x32);
         sub_DllBattle_000015E8(arg0 + 4, M2C_FIELD(arg0, s32 *, 0xE4), 0x34);
         temp_r0_7 = M2C_FIELD(arg0, u8 *, 0xD6);
-        if (temp_r0_7 == 0) {
+        switch (temp_r0_7) {
+        case 0:
             goto block_47;
-        }
-        if (temp_r0_7 != 1) {
+        case 1:
+            break;
+        default:
             goto block_55;
         }
     }

@@ -116,6 +116,36 @@ static __forceinline void Normalize(Vec3 *v)
     v->z = z * inv;
 }
 
+static inline void Part_dEventSkatePipe_00000DC0(Unk_DllFieldEventSkatePipe_action_0000189C *arg0) {
+    {
+        f32 c;
+        f32 s;
+        Vec3 axis;
+        Mtx33f rot;
+        Vec3 out;
+        Vec3 *axis_at = &axis;
+        u8 val = M2C_FIELD(arg0, u8 *, 0x3C);
+        s32 h0 = 0;
+        sub_DllFieldEventSkatePipe_000002A8(val, axis_at);
+        Normalize(axis_at);
+        Unk_DllFieldEventSkatePipe_action_0000189C * h2 = arg0;
+        Unk_DllFieldEventSkatePipe_action_0000189C * arg0_in_2 = h2;
+        f32 k = 0.8975979f;
+        sub_DllFieldEventSkatePipe_000002D0(&s, &c, (f32)M2C_FIELD(arg0_in_2, s32 *, 0x34) * (k * 40.743664f));
+        rot.m[h0][h0] = c;
+        rot.m[h0][1] = 0.0f;
+        rot.m[h0][2] = s;
+        rot.m[1][h0] = 0.0f;
+        rot.m[1][1] = 1.0f;
+        rot.m[1][2] = 0.0f;
+        rot.m[2][h0] = -s;
+        rot.m[2][1] = 0.0f;
+        rot.m[2][2] = c;
+        Mtx33f *rot_at = &rot;
+        sub_DllFieldEventSkatePipe_000002D8(&out, rot_at, axis_at);
+        sub_DllFieldEventSkatePipe_000002E0(M2C_FIELD(arg0_in_2, s32 *, 0x20), &out);
+    }
+}
 extern "C" void sub_DllFieldEventSkatePipe_00000DC0(Unk_DllFieldEventSkatePipe_action_0000189C *arg0)
 {
     s32 pos = sub_DllFieldEventSkatePipe_00000238(M2C_FIELD(arg0, s32 *, 0x20));
@@ -137,8 +167,10 @@ extern "C" void sub_DllFieldEventSkatePipe_00000DC0(Unk_DllFieldEventSkatePipe_a
     {
         FieldMoveQuery query;
         u32 attr;
-        
-        { u8 *map_1 = M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x18), u8 **, 0x10C); sub_DllFieldEventSkatePipe_00000190(&query, M2C_FIELD(map_1, FieldMoveGrid **, 0x7C), map_1); }
+        {
+            u8 *map_1 = M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x18), u8 **, 0x10C);
+            sub_DllFieldEventSkatePipe_00000190(&query, M2C_FIELD(map_1, FieldMoveGrid **, 0x7C), map_1);
+        }
         sub_DllFieldEventSkatePipe_000001C0(M2C_FIELD(arg0, s32 *, 0x20), M2C_FIELD(arg0, u8 *, 0x3C), &query, 1);
         sub_DllFieldEventSkatePipe_000001E8(M2C_FIELD(arg0, s32 *, 0x20), &query, &attr);
         if (sub_DllFieldEventSkatePipe_00000180(M2C_FIELD(arg0, s32 *, 0x20)) != 0 && sub_DllFieldEventSkatePipe_00000208(attr) != 0) {
@@ -152,30 +184,5 @@ extern "C" void sub_DllFieldEventSkatePipe_00000DC0(Unk_DllFieldEventSkatePipe_a
     arg0->m_3e.b = M2C_FIELD(arg0, u8 *, 0x3C);
     arg0->m_3e.c = 1;
     SendCmd(arg0, arg0->m_3e);
-    {
-        f32 c;
-        f32 s;
-        Vec3 axis;
-        Mtx33f rot;
-        Vec3 out;
-        Vec3 *axis_at = &axis;
-        u8 val = M2C_FIELD(arg0, u8 *, 0x3C);
-        sub_DllFieldEventSkatePipe_000002A8(val, axis_at);
-        Normalize(axis_at);
-        Unk_DllFieldEventSkatePipe_action_0000189C * arg0_in_2 = arg0;
-        f32 k = 0.8975979f;
-        sub_DllFieldEventSkatePipe_000002D0(&s, &c, (f32)M2C_FIELD(arg0_in_2, s32 *, 0x34) * k * 40.743664f);
-        rot.m[0][0] = c;
-        rot.m[0][1] = 0.0f;
-        rot.m[0][2] = s;
-        rot.m[1][0] = 0.0f;
-        rot.m[1][1] = 1.0f;
-        rot.m[1][2] = 0.0f;
-        rot.m[2][0] = -s;
-        rot.m[2][1] = 0.0f;
-        rot.m[2][2] = c;
-        Mtx33f *rot_at = &rot;
-        sub_DllFieldEventSkatePipe_000002D8(&out, rot_at, axis_at);
-        sub_DllFieldEventSkatePipe_000002E0(M2C_FIELD(arg0_in_2, s32 *, 0x20), &out);
-    }
+    Part_dEventSkatePipe_00000DC0(arg0);
 }

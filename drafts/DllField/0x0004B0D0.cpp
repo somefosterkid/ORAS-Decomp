@@ -1,4 +1,3 @@
-//@flags: O2
 //! DllField:0x0004B0D0 sub_DllField_0004B0D0
 #include "types.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
@@ -95,6 +94,7 @@ extern "C" s32 sub_DllField_000835C4(Mtx33f *, FieldEventState *, f32);
 
 extern s32 data_005A573C;
 
+static __forceinline f32 Value1(f32 temp_s1_1, f32 val_1) { f32 r = temp_s1_1 / val_1; return r; }
 extern "C" s32 sub_DllField_0004B0D0(FieldEventState *self, s32 arg1) {
     Mtx33f sp0;
     Vec3 sp24;
@@ -103,18 +103,20 @@ extern "C" s32 sub_DllField_0004B0D0(FieldEventState *self, s32 arg1) {
     s32 temp_r0;
     void *temp_r1;
     temp_r4 = &self->m_step;
-    f32 k = 1.0f;
-    temp_s1 = M2C_FIELD(self, f32 *, 0x3C) + k;
+    f32 held1 = M2C_FIELD(self, f32 *, 0x3C);
+    temp_s1 = held1 + 1.0f;
     M2C_FIELD(self, f32 *, 0x3C) = temp_s1;
-    sub_DllField_000835C4(&sp0, ((FieldEventState *) &M2C_FIELD(self, u8 *, 0x28)), M2C_FIELD(self, f32 *, 0x34) * (temp_s1 / M2C_FIELD(self, f32 *, 0x38)));
+    f32 h0 = Value1(temp_s1, M2C_FIELD(self, f32 *, 0x38));
+    sub_DllField_000835C4(&sp0, ((FieldEventState *) &M2C_FIELD(self, u8 *, 0x28)), M2C_FIELD(self, f32 *, 0x34) * (h0));
     sub_DllField_00000B80(&sp24, &sp0, (Vec3 *) temp_r4);
     sub_DllField_00001F88(self->m_0, &sp24);
     if (M2C_FIELD(temp_r4, f32 *, 0x2C) >= (M2C_FIELD(temp_r4, f32 *, 0x28) - 0.0001f)) {
         sub_DllField_00001FE8(self->m_0, ((FieldEventStep *) &M2C_FIELD(temp_r4, u8 *, 0xC)));
+        s32 h1 = (s32) data_005A573C;
         temp_r1 = self->m_0;
-        M2C_FIELD(temp_r1, s32 *, 0x8B0) = (s32) data_005A573C;
-        M2C_FIELD(temp_r1, s32 *, 0x8AC) = (s32) data_005A573C;
-        M2C_FIELD(temp_r1, s32 *, 0x8A8) = (s32) data_005A573C;
+        M2C_FIELD(temp_r1, s32 *, 0x8B0) = h1;
+        M2C_FIELD(temp_r1, s32 *, 0x8AC) = h1;
+        M2C_FIELD(temp_r1, s32 *, 0x8A8) = h1;
         temp_r0 = self->m_c;
         if (!((s32) (temp_r0 + 1) < 0)) {
             self->m_c = temp_r0 + 1;

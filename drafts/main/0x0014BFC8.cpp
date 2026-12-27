@@ -106,13 +106,13 @@ extern "C" s32 sub_main_00167F74(u8 *, int, s32);
 
 static __forceinline void Part1(u8 val_1, u8 *arg1_1, s32 val_2) { if ( val_1 == 0 ) { sub_main_00167F74 ( arg1_1 , 1 , val_2 ) ; } }
 extern "C" void sub_main_0014BFC8(u8 *arg0, u8 *arg1) {
+    u8 * h5 = arg0;
     s32 *temp_r0_6;
     s32 *temp_r0_8;
     s32 *var_ip;
     u16 temp_r7;
     u16 temp_r7_2;
     u16 temp_r7_2_c;
-    u32 temp_r0_10;
     u32 temp_r1_2;
     u32 temp_r2;
     u32 temp_r2_2;
@@ -240,8 +240,10 @@ sw2_0:
         Part1(M2C_FIELD(arg0, u8 *, 0x47), arg1, M2C_FIELD(arg0, s32 *, 0x4C));
         goto block_79;
 sw2_4:
+        u8 * h3 = arg0;
+        u8 * h10 = h5;
         if (!(M2C_FIELD(arg0, u8 *, 0x48) == 1)) {
-            if (M2C_FIELD(arg0, u8 *, 0x44) == 0) {
+            if (M2C_FIELD(h10, u8 *, 0x44) == 0) {
                 goto block_72;
             }
         } else {
@@ -251,8 +253,9 @@ sw2_4:
             if (M2C_FIELD(arg0, u8 *, 0x47) != 0) {
                 goto block_114;
             }
-            if (M2C_FIELD(arg0, u8 *, 0x44) != 0) {
-                sub_main_00167F38(arg0, arg1);
+            u8 * h6 = arg1;
+            if (M2C_FIELD(h3, u8 *, 0x44) != 0) {
+                sub_main_00167F38(h3, h6);
                 goto block_112;
             }
             sub_main_00167F74(arg1, 1, M2C_FIELD(arg0, s32 *, 0x4C));
@@ -269,7 +272,8 @@ sw2_3:
                 }
                 goto block_113;
             }
-            if (M2C_FIELD(arg0, u8 *, 0x44) == 0) {
+            u8 h7 = M2C_FIELD(arg0, u8 *, 0x44);
+            if (h7 == 0) {
                 goto block_72;
             }
         }
@@ -279,7 +283,8 @@ block_72:
         sub_main_0014BC80(arg0, arg1, 1);
         goto block_112;
 block_73:
-        sub_main_00167F38(arg0, arg1);
+        u8 * h15 = arg0;
+        sub_main_00167F38(h15, arg1);
         if (M2C_FIELD(arg0, u8 *, 0x48) == 2) {
             goto block_2;
         }
@@ -331,11 +336,14 @@ block_89:
     var_ip = M2C_FIELD(arg0, s32 **, 0x5C);
     if (M2C_FIELD(var_ip, u8 *, 4) == 0) {
         temp_r1 = M2C_FIELD(arg1, u8 **, 0x178);
-        temp_r0_7 = M2C_FIELD(temp_r1, u8 **, 8);
+        u8 * h9 = temp_r1;
+        temp_r0_7 = M2C_FIELD(h9, u8 **, 8);
         temp_r2 = M2C_FIELD(temp_r1, u32 *, 0x28);
         temp_r7 = M2C_FIELD(temp_r0_7, u16 *, 4);
+        u8 * h1 = temp_r0_7;
         if (!((u32) temp_r7 <= temp_r2)) {
-            var_r3 = M2C_FIELD(temp_r0_7, u8 * *, 0) + (temp_r2 << 6);
+            u8 * h17 = M2C_FIELD(h1, u8 * *, 0) + (temp_r2 << 6);
+            var_r3 = h17;
             if (M2C_FIELD(var_r3, u8 *, 4) != 0) {
                 goto block_93;
             }
@@ -343,7 +351,9 @@ block_89:
         var_r3 = 0;
 block_93:
         temp_r1_2 = M2C_FIELD(temp_r1, u32 *, 0x30);
-        if (!((u32) temp_r7 <= temp_r1_2)) {
+        s32 h0 = (u32) temp_r7;
+        s32 h8 = h0;
+        if (!(h8 <= temp_r1_2)) {
             var_r0 = M2C_FIELD(temp_r0_7, u8 * *, 0) + (temp_r1_2 << 6);
             if (M2C_FIELD(var_r0, u8 *, 4) != 0) {
                 goto block_111;
@@ -362,11 +372,13 @@ sw2_12:
 block_99:
             goto block_112;
         }
-        if (!(M2C_FIELD(arg0, u8 *, 0x48) != 1)) {
+        u8 h4 = M2C_FIELD(arg0, u8 *, 0x48);
+        u8 * h2 = arg0;
+        if (!(h4 != 1)) {
             if (M2C_FIELD(arg0, u8 *, 0x45) == 0) {
                 goto block_105;
             }
-            if (M2C_FIELD(arg0, u8 *, 0x47) != 0) {
+            if (M2C_FIELD(h2, u8 *, 0x47) != 0) {
                 goto block_105;
             }
             if (M2C_FIELD(arg0, u8 *, 0x44) == 0) {
@@ -380,19 +392,24 @@ block_105:
             goto block_112;
         }
         temp_r0_9 = M2C_FIELD(arg1, u8 **, 0x178);
-        temp_r1_3 = M2C_FIELD(temp_r0_9, u8 **, 8);
-        temp_r2_2 = M2C_FIELD(temp_r0_9, u32 *, 0x28);
+        u8 * h13 = temp_r0_9;
+        temp_r1_3 = M2C_FIELD(h13, u8 **, 8);
+        u8 * h14 = h13;
+        u32 h11 = M2C_FIELD(h14, u32 *, 0x28);
+        temp_r2_2 = h11;
         temp_r7_2 = M2C_FIELD(temp_r1_3, u16 *, 4);
         temp_r7_2_c = temp_r7_2;
         if (!((u32) temp_r7_2_c <= temp_r2_2)) {
-            var_r3 = M2C_FIELD(temp_r1_3, u8 * *, 0) + (temp_r2_2 << 6);
+            u32 h12 = temp_r2_2 << 6;
+            u8 * h16 = temp_r1_3;
+            var_r3 = M2C_FIELD(h16, u8 * *, 0) + (h12);
             if (M2C_FIELD(var_r3, u8 *, 4) != 0) {
                 goto block_109;
             }
         }
         var_r3 = 0;
 block_109:
-        temp_r0_10 = M2C_FIELD(temp_r0_9, u32 *, 0x30);
+        u32 temp_r0_10 = M2C_FIELD(h14, u32 *, 0x30);
         if ((u32) temp_r7_2_c <= temp_r0_10) {
             goto block_95;
         }

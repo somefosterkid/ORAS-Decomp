@@ -151,8 +151,8 @@ block_12:
     goto block_14;
 block_13:
     {
-        s8 *at = &M2C_FIELD(sub_main_004C9138(M2C_FIELD(obj, u8 **, 0xC), M2C_FIELD(temp_r8, u32 *, 8)), s8 *, 0xB4);
-        *at = 0xFF;
+        s8 *at = &M2C_FIELD(sub_main_004C9138(M2C_FIELD(obj, u8 **, 0xC), (s8)M2C_FIELD(temp_r8, u32 *, 8)), s8 *, 0xB4);
+        *at = 0x0;
     }
     const s8 &c = 0;
     M2C_FIELD(sub_main_004C9138(M2C_FIELD(obj, u8 **, 0xC), (u32) temp_r8->m_4), s8 *, 0xB4) = 0;

@@ -95,6 +95,7 @@ extern "C" s32 sub_DllUSSecretBase_00007B34(u16 *, u8 *);
 extern s32 sub_DllUSSecretBase_00000938;
 
 extern "C" s32 sub_DllUSSecretBase_00010120(u8 *arg0, u8 *arg1) {
+    u8 *arg0_s = arg0;
     s32 sp2;
     u32 sp4;
     u32 sp6;
@@ -106,7 +107,7 @@ extern "C" s32 sub_DllUSSecretBase_00010120(u8 *arg0, u8 *arg1) {
     u32 sp198;
     s32 sp19C;
     f32 temp_s16;
-    s32 var_r0;
+    bool var_r0;
     u16 temp_r8;
     u16 var_r5;
     u32 var_r4;
@@ -114,7 +115,7 @@ extern "C" s32 sub_DllUSSecretBase_00010120(u8 *arg0, u8 *arg1) {
     u8 *temp_r7;
     u8 *temp_r7_2;
     u8 *temp_sb;
-    temp_sb = M2C_FIELD(arg0, u8 **, 4);
+    temp_sb = M2C_FIELD(arg0_s, u8 **, 4);
     {
         u16 sp0;
         sub_DllUSSecretBase_00007B34(&sp0, temp_sb + 0x3A);
@@ -126,24 +127,30 @@ extern "C" s32 sub_DllUSSecretBase_00010120(u8 *arg0, u8 *arg1) {
     s32 val = 1;
     sp198 = sp4 + (var_r5 - val);
     s32 val_2 = 1;
+    s32 h7 = 1;
     sp190 = sp6 + (sp2 - val_2);
-    var_r0 = sub_DllUSSecretBase_0000702C(M2C_FIELD(arg0, u8 **, 0x1C), var_r5, sp2, &twinVec[1]);
+    u8 * h6 = M2C_FIELD(arg0, u8 **, 0x1C);
+    var_r0 = sub_DllUSSecretBase_0000702C(h6, var_r5, sp2, &twinVec[h7]);
     if (var_r0 != 0) {
         temp_s16 = twinVec[1];
-        for (; (u32) var_r5 <= sp198; var_r5 += 1) {
-            for (var_r4 = sp18C; var_r4 <= sp190; var_r4 += 1) {
+        for (; (u32) var_r5 <= (s8)sp198; var_r5 += 1) {
+            for (var_r4 = sp18C; var_r4 <= (s8)sp190; var_r4 += 1) {
 loop_2:
 loop_3:
-                if (temp_r8 != 0x35) {
+                u16 h1 = temp_r8;
+                u16 h0 = h1;
+                if (h0 != 0x35) {
                     temp_r7 = M2C_FIELD(arg0, u8 **, 0x1C);
+                    s32 h8 = 0;
                     sub_DllUSSecretBase_00000458(&sp8, &sub_DllUSSecretBase_00000938, 0x18, 0x10);
                     sub_DllUSSecretBase_0000712C(temp_r7, var_r5, var_r4, &sp19C);
                     var_r0 = sub_DllUSSecretBase_00000460(M2C_FIELD(temp_r7, s32 *, 0x24), &sp19C, &sp8, 0);
                     if (var_r0 == 0) {
                         return var_r0;
                     }
+                    f32 h3 = twinVec[h8];
                     twinVec[1] = twinVec[0];
-                    if (temp_s16 != twinVec[0]) {
+                    if (temp_s16 != h3) {
                         return 0;
                     }
                 }
@@ -151,11 +158,15 @@ loop_3:
                 sub_DllUSSecretBase_00000458(sp8, &sub_DllUSSecretBase_00000938, 0x18, 0x10);
                 sub_DllUSSecretBase_0000712C(temp_r7_2, var_r5, var_r4, &sp19C);
                 var_r0 = sub_DllUSSecretBase_00000460(M2C_FIELD(temp_r7_2, s32 *, 0x24), &sp19C, &sp8, 1);
+                u8 h5 = var_r4;
                 if (var_r0 != 0) {
                     if (sub_DllUSSecretBase_00000918(M2C_FIELD(temp_sb, u16 *, 4)) != 0) {
                         temp_r0 = M2C_FIELD(arg0, u8 **, 0x1C);
+                        u8 h9 = h5;
+                        u32 h2 = h9;
                         if (((u32) M2C_FIELD(temp_r0, u32 *, 4) > (u32) var_r5) && ((u32) M2C_FIELD(temp_r0, u32 *, 8) > var_r4)) {
-                            if ((M2C_FIELD(temp_r0, s32 *, 0x10) == var_r5) && (M2C_FIELD(temp_r0, s32 *, 0x14) == var_r4)) {
+                            u32 h4 = h2;
+                            if ((M2C_FIELD(temp_r0, s32 *, 0x10) == var_r5) && (M2C_FIELD(temp_r0, s32 *, 0x14) == h4)) {
                                 goto block_20;
                             }
                             goto block_19;

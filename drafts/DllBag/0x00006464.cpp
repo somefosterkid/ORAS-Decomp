@@ -24,9 +24,10 @@ extern "C" undefined4 sub_DllBag_00006464(int param_1,undefined4 param_2) {
     int *piVar2;
     undefined4 uVar3;
     int *piVar4;
-    piVar2 = (int *)(param_1 + 8);
+    s32 h2 = param_1 + 8;
+    piVar2 = (int *)(h2);
     piVar4 = *(int **)(param_1 + 0x58);
-    iVar1 = sub_DllBag_000005D8(*(int *)(param_1 + 8) + 4);
+    iVar1 = sub_DllBag_000005D8(*(int *)(h2) + 4);
     bool kHeld1 = true;
     if (iVar1 == 0) {
         {
@@ -42,12 +43,13 @@ extern "C" undefined4 sub_DllBag_00006464(int param_1,undefined4 param_2) {
         undefined2 const &c0 = 0;
         *(undefined2 *)(*piVar2 + 0x42) = c0;
         iVar1 = *piVar4;
+        s32 h1 = iVar1 + 8;
         uVar3 = *(undefined4 *)(*piVar2 + 0x28);
         bool kHeld1_in_2 = kHeld1;
         const int &k1 = kHeld1_in_2;
         undefined1 const &c1 = kHeld1;
         *(undefined1 *)(iVar1 + 0x14) = c1;
-        sub_DllBag_000002F8(*(undefined4 *)(iVar1 + 8),k1,0);
+        sub_DllBag_000002F8(*(undefined4 *)(h1),k1,0);
         sub_DllBag_000005E0(*(undefined4 *)(iVar1 + 8),0,uVar3);
         sub_DllBag_000001D0(*(undefined4 *)(iVar1 + 8),kHeld1,param_2, 1);
         const int &k2E = 0x2e;
@@ -60,7 +62,8 @@ extern "C" undefined4 sub_DllBag_00006464(int param_1,undefined4 param_2) {
         iVar1 = *piVar4;
         uVar3 = *(undefined4 *)(*piVar2 + 0x28);
         undefined1 const &c2 = kHeld1;
-        *(undefined1 *)(iVar1 + 0x14) = c2;
+        undefined1 * h3 = (undefined1 *)(iVar1 + 0x14);
+        *h3 = c2;
         bool kHeld1_in = kHeld1;
         {
             int k0 = kHeld1_in;
@@ -82,7 +85,8 @@ extern "C" undefined4 sub_DllBag_00006464(int param_1,undefined4 param_2) {
     sub_DllBag_000001E8(*(undefined4 *)(*piVar4_s + 8),2,3,0);
     *(undefined4 *)(param_1 + 0x44) = uVar3;
     bool const &c3 = true;
-    *(bool *)(*(int *)(param_1 + 0x58) + 0x2c) = c3;
+    s32 h0 = *(int *)(param_1 + 0x58) + 0x2c;
+    *(bool *)(h0) = c3;
     int kHeld4 = 4;
-    return kHeld4;
+    return (u8)kHeld4;
 }

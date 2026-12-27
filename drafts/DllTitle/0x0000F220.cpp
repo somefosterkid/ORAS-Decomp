@@ -135,10 +135,11 @@ extern "C" bool sub_DllTitle_0000F220(MoLive::StreamBuffer *buffer, u32 index, c
             if (!ReserveData(buffer, table->m_infos[i].m_size)) {
                 return false;
             }
-            if (!(table->m_infos[i].m_8 > buffer->m_1C.m_capacity)) {
+            bool h0_0 = table->m_infos[i].m_8;
+            if (!(h0_0 > buffer->m_1C.m_capacity)) {
             } else {
                 MoLive::Buffer<MoLive::PacketPtr> tmp(buffer->m_1C.m_alloc);
-                if (!tmp.Allocate(table->m_infos[i].m_8)) {
+                if (!tmp.Allocate(h0_0)) {
                     tmp.Free();
                     return false;
                 }
@@ -157,7 +158,8 @@ extern "C" bool sub_DllTitle_0000F220(MoLive::StreamBuffer *buffer, u32 index, c
                     return false;
                 }
             }
-            if (!Reserve(buffer->m_2C, table->m_infos[i].m_C)) {
+            u32 h0_1 = table->m_infos[i].m_C;
+            if (!Reserve(buffer->m_2C, h0_1)) {
                 return false;
             }
             if (!Reserve(buffer->m_54, table->m_infos[i].m_10)) {

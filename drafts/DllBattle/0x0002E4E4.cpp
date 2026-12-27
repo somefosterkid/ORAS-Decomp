@@ -108,37 +108,42 @@ extern "C" void sub_DllBattle_0002E4E4(s32 arg0, u8 *arg1, s32 *arg2, s32 *arg3,
     u32 sl = 0;
     *arg2 = 0;
     *arg3 = 0;
-    do {
-        u8 who = (u8) sl;
+    for (;;) {
         if (Has(arg1, sl)) {
-                if ((s32) (sl & 1) == arg4) {
-                    s32 clients = M2C_FIELD(arg1, s32 *, 8);
-                    u8 *rec;
-                    u8 *list;
-                    u8 count;
-                    u8 count_c;
-                    u32 i;
-                    if (sl >= 4U) {
-                        sub_DllBattle_000003A8(0, 0, 0);
-                    }
+            if ((s32) (sl & 1) == arg4) {
+                s32 clients = M2C_FIELD(arg1, s32 *, 8);
+                u8 *rec;
+                u8 *list;
+                u8 count;
+                u8 count_c;
+                u32 i;
+                if (sl >= 4U) {
+                    sub_DllBattle_000003A8(0, 0, 0);
                     rec = (u8 *) (clients + (sl * 0x1C));
                     list = rec + 4;
-                    count = M2C_FIELD(rec, u8 *, 0x1C);
-                    count_c = count;
-                    u8 * list_in = list;
-                    for (i = 0; i < (u32) count_c; i += 1) {
-                        s32 val;
-                        if ((u32) M2C_FIELD(list_in, u8 *, 0x18) > (u32) (u8) i) {
-                            val = M2C_FIELD((list_in + ((u8) i * 4)), s32 *, 0);
-                        } else {
-                            val = 0;
-                        }
-                        sum += sub_DllBattle_0007A934(val, 0xE);
-                        *arg2 += sub_DllBattle_0007A934(val, 0xD);
-                    }
+                } else {
+                    rec = (u8 *) (clients + (sl * 0x1C));
+                    list = rec + 4;
                 }
+                count = M2C_FIELD(rec, u8 *, 0x1C);
+                count_c = count;
+                u8 * list_in = list;
+                for (i = 0; i < (u32) count_c; i += 1) {
+                    s32 val;
+                    if ((u32) M2C_FIELD(list_in, u8 *, 0x18) > (u32) (u8) i) {
+                        val = M2C_FIELD((list_in + ((u8) i * 4)), s32 *, 0);
+                    } else {
+                        val = 0;
+                    }
+                    sum += sub_DllBattle_0007A934(val, 0xE);
+                    *arg2 += sub_DllBattle_0007A934(val, 0xD);
+                }
+            }
         }
         sl += 1;
-    } while (sl < 4U);
+        if (sl >= 4U) {
+            break;
+        }
+    }
     *arg3 = sub_DllBattle_00000420(*arg2 * 0x64, sum);
 }

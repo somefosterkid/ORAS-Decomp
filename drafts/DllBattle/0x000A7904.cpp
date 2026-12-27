@@ -125,10 +125,11 @@ extern "C" void sub_DllBattle_000A7904(Unk_DllBattle_000A7904_Reader *reader, s3
         out[4] = sub_DllBattle_00052744(reader);
         break;
     case 0x15:
+        u32 * h1 = out;
         {
             u32 first = sub_DllBattle_00052744(reader);
             u32 second = sub_DllBattle_00052744(reader);
-            sub_DllBattle_000517D0(first & 0xff, 5, 3, out, 0);
+            sub_DllBattle_000517D0(first & 0xff, 5, 3, h1, 0);
             sub_DllBattle_000517D0(second & 0xff, 7, 1, out, 2);
             out[4] = sub_DllBattle_00052744(reader);
         }
@@ -138,7 +139,8 @@ extern "C" void sub_DllBattle_000A7904(Unk_DllBattle_000A7904_Reader *reader, s3
             u32 value = ReadU8(reader);
             out[0] = (value >> 5) & 7;
             out[1] = (value >> 1) & 1;
-            out[2] = value & 1;
+            u32 * h0 = out;
+            h0[2] = value & 1;
             out[3] = (value >> 2) & 7;
             out[4] = sub_DllBattle_00052744(reader);
         }

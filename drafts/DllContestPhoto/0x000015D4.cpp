@@ -131,7 +131,7 @@ extern "C" u8 *sub_DllContestPhoto_000015D4(u8 *arg0, u8 *arg1, s32 arg2, s32 ar
     u8 *var_r1;
     temp_r0 = sub_DllContestPhoto_000005D8(arg0_c, arg1, 0, 0);
     M2C_FIELD(temp_r0, s32 **, 0) = &data_DllContestPhoto_00003360;
-    sub_DllContestPhoto_000005E0(temp_r0, arg0_c, 1);
+    sub_DllContestPhoto_000005E0(temp_r0, arg1, 1);
     temp_r0_2 = sub_DllContestPhoto_00000410(0x7C, M2C_FIELD(arg1, void **, 4));
     Part1(temp_r0_2, arg2, arg1, arg3, temp_r0);
     var_r0 = sub_DllContestPhoto_00000410(0x94, M2C_FIELD(arg1, void **, 4));

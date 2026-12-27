@@ -1,7 +1,7 @@
 //! DllBattle:0x00041B1C sub_DllBattle_00041B1C
 #include "types.h"
 #include "Unk_DllBattle_vtable_000E57E0.h"
-#include "DllBattle/Unk_DllBattle_struct_00005E64_A1.h"
+#include "DllBattle/Unk_DllBattle_PokeParam.h"
 #include "DllBattle/SmallOwned.h"
 #include "DllField/Unk_DllField_vtable_0010A2F4.h"
 #include "Vec3.h"
@@ -19,7 +19,7 @@ extern "C" void sub_DllBattle_000626F0(...);
 extern "C" undefined4 sub_DllBattle_00041B1C(Unk_DllBattle_vtable_000E57E0 *param_1) {
     int *param_1_t;
     Unk_DllBattle_Gfx **ppUVar1;
-    Unk_DllBattle_struct_00005E64_A1 *pUVar2;
+    Unk_DllBattle_PokeParam *pUVar2;
     s32 pvVar3;
     int iVar4;
     s32 *ppvVar5;

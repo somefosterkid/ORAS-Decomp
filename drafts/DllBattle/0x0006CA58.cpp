@@ -194,43 +194,47 @@ extern "C" u32 sub_DllBattle_0006CA58(s32 arg0, BtlActOrderWork *work, const Btl
         if (data != 0) {
             u8 pos = 0;
             u8 num = input->m_num[client];
-            for (u8 i = 0; i < num; i++, count++) {
-                BtlActOrderRecord *record = &records[count];
-                BtlActOrderAction *action = &record->m_action;
-                action->m_raw = GetAction(input, client, i);
-                if (action->m_change.m_cmd == 3 && action->m_change.m_flag) {
-                    break;
-                }
-                switch (action->m_fight.m_cmd) {
-                case 6:
-                    {
-                        dir = action->m_kind6.m_dir;
-                        if (dir == 1) {
-                            pos = 1;
-                        } else if (dir != 2) {
-                            pos = 0;
-                        } else {
-                            pos = 2;
-                        }
-                        record->m_mon = data->m_party->Get(pos);
-                        moved = true;
+            u8 i = 0;
+            if (i < num) {
+                do {
+                    BtlActOrderRecord *record = &records[count];
+                    BtlActOrderAction *action = &record->m_action;
+                    action->m_raw = GetAction(input, client, i);
+                    if (action->m_change.m_cmd == 3 && action->m_change.m_flag) {
                         break;
                     }
-                case 8:
-                    record->m_mon = data->m_party->Get(action->m_kind8.m_index);
-                    break;
-                case 3:
-                    record->m_mon = data->m_party->Get(action->m_change.m_pos);
-                    pos++;
-                    break;
-                default:
-                    record->m_mon = data->m_party->Get(pos);
-                    pos++;
-                    break;
-                }
-                record->m_0d = 0;
-                record->m_0e = 0;
-                record->m_client = client;
+                    switch (action->m_fight.m_cmd) {
+                    case 6:
+                        {
+                            dir = action->m_kind6.m_dir;
+                            if (dir == 1) {
+                                pos = 1;
+                            } else if (dir != 2) {
+                                pos = 0;
+                            } else {
+                                pos = 2;
+                            }
+                            record->m_mon = data->m_party->Get(pos);
+                            moved = true;
+                            break;
+                        }
+                    case 8:
+                        record->m_mon = data->m_party->Get(action->m_kind8.m_index);
+                        break;
+                    case 3:
+                        record->m_mon = data->m_party->Get(action->m_change.m_pos);
+                        pos++;
+                        break;
+                    default:
+                        record->m_mon = data->m_party->Get(pos);
+                        pos++;
+                        break;
+                    }
+                    record->m_0d = 0;
+                    record->m_0e = 0;
+                    record->m_client = client;
+                    i++, count++;
+                } while (i < num);
             }
         }
     }
@@ -289,13 +293,17 @@ extern "C" u32 sub_DllBattle_0006CA58(s32 arg0, BtlActOrderWork *work, const Btl
         records[i].m_priority = priority;
     }
     sub_DllBattle_0006B010(work, records, count);
-    if (!moved) {
+    bool h2 = moved;
+    if (!h2) {
         for (u8 i = 0; i < count; i++) {
             BtlActOrderRecord *record = &records[i];
+            Unk_DllBattle_Bits_00070FD0 * h3 = state;
             if (record->m_action.m_fight.m_cmd == 1 || record->m_action.m_fight.m_cmd == 5) {
-                u32 saved = sub_DllBattle_00070FD0(state);
+                u32 saved = sub_DllBattle_00070FD0(h3);
                 u32 special = GetSpecialPriority(work, record->m_mon);
-                record->m_priority = (record->m_priority & 0xffff1fff) | ((special & 7) << 13);
+                u32 h1 = special;
+                s32 h0 = h1 & 7;
+                record->m_priority = (record->m_priority & 0xffff1fff) | ((h0) << 13);
                 state->m_raw = saved;
             }
         }

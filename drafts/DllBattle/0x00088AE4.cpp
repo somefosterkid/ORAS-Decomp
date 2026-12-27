@@ -8,12 +8,12 @@
 
 void Unk_DllBattle_ArgReader::argSpawnOne(Unk_DllBattle_FxObj* o) {
     s32 target;
-    u32 id;
     u32 a;
     Unk_DllBattle_FxEntity*e;
-    char name[0x14] = {0};
-    float pos[3];
+    char name[0x20] = {0};
+    __align(8) float pos[3];
     float turn[3];
+    u32 id;
     sub_003C4E88(this, &id, 1);
     sub_003C4E88(this, (u32*)&target, 1);
     sub_003C4FC4(this, name, 0x10, 1);
@@ -26,7 +26,7 @@ void Unk_DllBattle_ArgReader::argSpawnOne(Unk_DllBattle_FxObj* o) {
     turn[1] *= 0.017453292f;
     turn[2] *= 0.017453292f;
     e = o->actorAt(id, 0);
-    switch (target) {
+    switch ((s16)target) {
     case -1:
         e->vf43(0, 0);
         break;
@@ -40,6 +40,5 @@ void Unk_DllBattle_ArgReader::argSpawnOne(Unk_DllBattle_FxObj* o) {
         e->vf43(o->m_350[target][0], name);
         break;
     }
-    float *pos_at = pos;
-    e->vf45(pos_at, turn, a);
+    e->vf45(pos, turn, a);
 }

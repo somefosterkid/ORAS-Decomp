@@ -6,7 +6,7 @@
 #include "DllBattle/Unk_DllBattle_0001011C.h"
 extern "C" s32 sub_DllBattle_00076EF4(Unk_DllBattle_0001011C_Obj *obj, Unk_DllBattle_0001011C_History *history, s32 a2, u32 a3);
 extern "C" u32 sub_DllBattle_000003E0(void *rng, u32 max);
-extern "C" void sub_DllBattle_0007ACEC(Unk_DllBattle_0001011C_Record *out, const Unk_DllBattle_0001011C_Packed *src);
+
 extern "C" s32 sub_DllBattle_000762EC(Unk_DllBattle_0001011C_Obj *obj, u32 a1, Unk_DllBattle_PokeParam *poke);
 extern "C" s32 sub_DllBattle_00000498(Unk_main_vtable_005DE89C *core);
 
@@ -17,7 +17,7 @@ static __forceinline bool GetRecord(const Unk_DllBattle_0001011C_History *histor
     }
     u8 num = history->m_202[turn];
     if (num > no) {
-        sub_DllBattle_0007ACEC(out, &history->m_172[turn][((u8) (num - no - 1))]);
+        sub_DllBattle_0007ACEC(reinterpret_cast<Unk_DllBattle_0001011C_Packed *>(out), &history->m_172[turn][((u8) (num - no - 1))]);
         return true;
     }
     return false;

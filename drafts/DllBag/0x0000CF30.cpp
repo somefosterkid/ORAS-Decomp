@@ -16,7 +16,7 @@ extern "C" s32 sub_DllBag_00000608(Unk_sub_003B7B64_Arg0 *data);
 extern "C" void sub_DllBag_00000468(Unk_sub_003B7B64_Arg0 *data);
 extern "C" s32 sub_DllBag_00000428(DllBagPouch *pouch, u32 id, u32 count, void *p);
 
-static __forceinline s32 Step1(DllBagScene2B48Self *self, DllBagScene2B48Ctx *ctx, u32 id, s32 r) {
+static __forceinline s32 Step1(DllBagScene2B48Self * const &self, DllBagScene2B48Ctx *ctx, u32 id, s32 r) {
     if (r == 2) {
         return 0;
     }

@@ -36,7 +36,7 @@ static __forceinline s32 Unk_FindNode_004ED480(const Unk_TriMesh_004EE128<Vec4> 
     return -1;
 }
 
-static __forceinline s32 Unk_Pow_004ED480(s32 base, u32 exp)
+static __forceinline u32 Unk_Pow_004ED480(s32 base, u32 exp)
 {
     u32 exp_s2 = exp;
     u32 exp_s = exp;
@@ -54,18 +54,21 @@ static __forceinline s32 Unk_Pow_004ED480(s32 base, u32 exp)
     return r;
 }
 
-extern "C" void sub_main_004ED480(Unk_TriCell_004EE128 *out, const Unk_TriMesh_004EE128<Vec4> *mesh,
-                                  const Unk_Box4_004ECDB8 *box)
-{
-    const Unk_Box4_004ECDB8 *box_c = box;
-    int kHeld0 = 0;
-    s32 base = kHeld0;
-    s32 cur = kHeld0;
+static inline void Part_sub_main_004ED480(Unk_TriCell_004EE128 *out, const Unk_TriMesh_004EE128<Vec4> *mesh, const Unk_Box4_004ECDB8 *box_c, s32 base, s32 cur) {
     for (s32 level = 1; level < (s32)mesh->m_0; level++) {
-        s32 num = mesh->m_10;
-        s32 found = Unk_FindNode_004ED480(mesh, box_c, cur * num + base, num);
-        cur = found - base;
+        u8 num = mesh->m_10;
+        cur = (Unk_FindNode_004ED480(mesh, box_c, cur * num + base, num)) - base;
         base += Unk_Pow_004ED480(num, level);
     }
     *out = mesh->cells[cur];
+}
+extern "C" void sub_main_004ED480(Unk_TriCell_004EE128 *out, const Unk_TriMesh_004EE128<Vec4> *mesh,
+                                  const Unk_Box4_004ECDB8 *box)
+{
+  Unk_TriCell_004EE128 * out_l = out;
+    
+    int kHeld0 = 0;
+    s32 base = kHeld0;
+    s32 cur = kHeld0;
+    Part_sub_main_004ED480(out_l, mesh, box, base, cur);
 }

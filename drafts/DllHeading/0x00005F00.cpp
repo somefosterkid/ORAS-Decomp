@@ -1,186 +1,68 @@
 //@flags: fpreg
-//! DllHeading:0x00005F00 sub_DllHeading_00005F00
+//! DllHeading:0x00005F00 _ZN30Unk_DllHeading_vtable_000152A0C1EP20Unk_main_LytUtil_Res
 #include "types.h"
-#include "Unk_Rec8_DllHeading_00000250.h"
-#include "Unk_Rec52_DllHeading_00000190.h"
-//m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
-typedef long long s64;
-typedef unsigned long long u64;
-/*
- * This header contains macros emitted by m2c in "valid syntax" mode,
- * which can be enabled by passing `--valid-syntax` on the command line.
- *
- * In this mode, unhandled types and expressions are emitted as macros so
- * that the output is compilable without human intervention.
- */
+#include "Unk_main_vtable_005DD6F8.h"
+#include "HeapNew.h"
+#include "Unk_main_Rec005A45B0.h"
+#include "RewardRow.h"
+#include "DllHeading/Unk_DllHeading_vtable_000152A0.h"
 
+extern "C" s32 sub_DllHeading_00000198(void*, u32, Unk_main_vtable_005DD6F8*, int, int, int);
+extern "C" void sub_DllHeading_000001A0(void*, s32, int);
+extern "C" Unk_0014D580* sub_DllHeading_000001A8(void*, s32, int, const void*, int, int, const void*, int, int, int);
+extern "C" void sub_DllHeading_000001B0(Unk_0014D580*, int);
+extern "C" void sub_DllHeading_000001B8(Unk_0014D580*, f32);
+extern "C" u32 sub_DllHeading_000001C8(void*, int);
+extern "C" void sub_DllHeading_000001D0(Unk_0014D580*, u32, Unk_main_Pair371E20*);
+extern "C" void sub_DllHeading_00000248(Unk_main_Pair371E20*, int, const void*, const void*);
+extern "C" void* sub_DllHeading_00000258(Unk_main_Pair371E20*);
+extern "C" void sub_DllHeading_00000260(void*, const Unk_main_Rec005A45B0*);
+extern "C" void sub_DllHeading_00000268(Unk_0014D580*, u32, u32, u32, RewardRowPair);
+extern "C" void sub_DllHeading_000052B0(Unk_DllHeading_vtable_000152A0*);
+extern "C" const u32 data_DllHeading_0000B018[];
+extern "C" const RewardRow data_DllHeading_00014D98;
+extern "C" const u8 data_DllHeading_00017FE4[];
+extern "C" const u8 data_DllHeading_00014D78[];
+extern "C" const u8 data_DllHeading_00000180[];
 
+static inline void SetEntry(Unk_0014D580* const& handle, u8 entry, u8 name, u32 a3, RewardRowPair pair)
+{
+    sub_DllHeading_00000268(handle, entry, data_DllHeading_0000B018[name], a3, pair);
+}
 
+static inline void ApplyParam(Unk_main_Pair371E20* const& pair)
+{
+    Unk_main_Rec005A45B0 param = data_005A45B0;
+    param.m_3c = 1;
+    param.m_3e = 5;
+    param.m_40 = 0;
+    param.m_47 = 1;
+    param.m_48 = 0;
+    sub_DllHeading_00000260(sub_DllHeading_00000258(pair), &param);
+}
 
-/* Unknown types */
-typedef s32 M2C_UNK;
-typedef s8  M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-typedef s64 M2C_UNK64;
-
-/* Unknown field access, like `*(type_ptr) &expr->unk_offset` */
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-
-/* Bitwise (reinterpret) cast */
-template <class T, class U> static inline T M2C_bitcast(U x) { return sizeof(T) == sizeof(U) ? *(T *)&x : (T)x; }
-#define M2C_BITWISE(type, expr) (M2C_bitcast<type>(expr))
-
-/* Unaligned reads */
-#define M2C_LWL(expr) (expr)
-#define M2C_FIRST3BYTES(expr) (expr)
-#define M2C_UNALIGNED32(expr) (expr)
-
-/* Unhandled instructions */
-#define M2C_ERROR(desc) (0)
-#define M2C_TRAP_IF(cond) (0)
-#define M2C_BREAK() (0)
-#define M2C_SYNC() (0)
-#define M2C_DCACHE_CLEAN(addr) (0)
-#define M2C_DCACHE_INVALIDATE(addr) (0)
-#define M2C_DCACHE_CLEAN_INVALIDATE(addr) (0)
-#define M2C_DCACHE_BLOCK_SETZERO(addr) (0)
-#define M2C_DCACHE_BLOCK_SETZERO_LOCKED(addr) (0)
-#define M2C_ICACHE_INVALIDATE(addr) (0)
-#define M2C_PREFETCH(addr) (0)
-#define M2C_PREFETCH_STORE(addr) (0)
-
-#define GLUE_F64(a, b) (0.0)
-#define MULT_HI(a, b) ((s32) (((s64) (s32) (a) * (s32) (b)) >> 32))
-#define MULTU_HI(a, b) ((u32) (((u64) (u32) (a) * (u32) (b)) >> 32))
-#define DMULT_HI(a, b) (0)
-#define DMULTU_HI(a, b) (0)
-#define CLZ(x) ((u32) __clz((u32) (x)))
-#define REVERSE_BITS(x) (0)
-#define ROTATE_RIGHT(x, shift) M2C_ror((u32) (x), (u32) (shift))
-#define ARM_RRX(x, carry) ((u32) (((u32) (x) >> 1) | ((u32) (carry) << 31)))
-#define BSWAP32(x) ((u32) __rev((u32) (x)))
-#define BSWAP16(x) ((s16) M2C_rev16((u32) (x)))
-#define BSWAP16X2(x) M2C_rev16((u32) (x))
-
-/* Carry/overflow bits from partially-implemented instructions */
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-
-/* Memcpy patterns */
-#define M2C_MEMCPY_ALIGNED memcpy
-#define M2C_MEMCPY_UNALIGNED memcpy
-#define M2C_STRUCT_COPY memcpy
-
-/* Sh2 control register loads/stores */
-#define M2C_LOAD_SR() (0)
-#define M2C_LOAD_GBR() (0)
-#define M2C_LOAD_VBR() (0)
-#define M2C_STORE_SR(a)
-#define M2C_STORE_GBR(a)
-#define M2C_STORE_VBR(a)
-
-#define M2C_CMP_STR(a, b) (0)
-#define M2C_TAS_B(a) (0)
-
-
-extern "C" s32 sub_DllHeading_00000180(s32);
-extern "C" s32 sub_DllHeading_00000190(s32 *, s32, int, int);
-extern "C" s32 sub_DllHeading_00000198(s32, s32, s32 *, int);
-extern "C" s32 sub_DllHeading_000001A0(s32, s32, int);
-extern "C" s32 sub_DllHeading_000001A8(...);
-extern "C" s32 sub_DllHeading_000001B0(s32, int);
-extern "C" s32 sub_DllHeading_000001B8(s32, f32);
-extern "C" s32 sub_DllHeading_000001C0(void* obj);
-extern "C" s32 sub_DllHeading_000001C8(s32, int);
-extern "C" s32 sub_DllHeading_000001D0(s32, s32, s32);
-extern "C" s32 sub_DllHeading_00000248(...);
-extern "C" s32 sub_DllHeading_00000250(void* dst, const void* src, u32 size);
-extern "C" s32 sub_DllHeading_00000258(s32);
-extern "C" s32 sub_DllHeading_00000260(...);
-extern "C" s32 sub_DllHeading_00000268(...);
-extern "C" s32 sub_DllHeading_000003D0(u32 size, void* heap);
-extern "C" s32 sub_DllHeading_000004D0(void);
-extern "C" s32 sub_DllHeading_000052B0(u8 *);
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-extern s32 data_005A45B0;
-extern s32 data_DllHeading_00000180;
-extern s32 data_DllHeading_0000B018;
-extern s32 data_DllHeading_00014D78;
-extern s32 data_DllHeading_00014D98;
-extern s32 data_DllHeading_000152A0;
-extern s32 data_DllHeading_00017FE4;
-
-static __forceinline void Piece1(s32 v1_1, const u8 &v2_1, u8 v3_1, s32 v4_1) { sub_DllHeading_00000268( v1_1 , v2_1 , *(&data_DllHeading_0000B018 + v3_1), v4_1 ); }
-extern "C" u8 *sub_DllHeading_00005F00(s32 arg0, u8 *arg1) {
-    Unk_Rec8_DllHeading_00000250 rec_0;
-    s32 twinVec[2];
-    u8 *temp_r4 = (u8 *) (sub_DllHeading_00000180(arg0 + 4) - 4);
-    M2C_FIELD(temp_r4, s32 **, 0) = &data_DllHeading_000152A0;
-    M2C_FIELD(temp_r4, s8 *, 0xC) = ((bool) true);
-    u8 *base1 = temp_r4 + 0x10;
-    M2C_FIELD(base1, s32 *, 0) = -1;
-    M2C_FIELD(base1, u8 **, 4) = arg1;
-    M2C_FIELD(base1, s32 *, 8) = 0;
-    M2C_FIELD(temp_r4, s32 *, 0x1C) = 0;
-    M2C_FIELD(temp_r4, s32 *, 0x20) = 0;
-    M2C_FIELD(temp_r4, s8 *, 0x24) = 0;
-    M2C_FIELD(temp_r4, s32 *, 0x28) = 0;
-    s32 temp_r6 = M2C_FIELD(arg1, s32 *, 0x18);
-    s32 temp_r5 = M2C_FIELD(arg1, s32 *, 0xC);
-    u8 *temp_r4_in = temp_r4;
-    s32 arg2_1 = M2C_FIELD(arg1, s32 *, 0);
-    sub_DllHeading_00000190((s32 *)&twinVec, M2C_FIELD(arg1, s32 *, 0), 0x11, 1);
-    rec_0.m_4 = 0;
-    rec_0.m_0 = 1;
-    s32 temp_r0 = sub_DllHeading_00000198(temp_r6, temp_r5, &twinVec[1], 5);
-    M2C_FIELD(temp_r4_in, s32 *, 0x1C) = temp_r0;
-    sub_DllHeading_000001A0(temp_r6, temp_r0, 0x10000);
-    
-    M2C_FIELD(&twinVec[0], s32 **, 0) = &data_DllHeading_00017FE4;
-    M2C_FIELD(&twinVec[0], s32 *, 4) = 0;
-    rec_0.m_0 = 2;
-    rec_0.m_4 = 0x36;
-    s32 temp_r0_2 = sub_DllHeading_000001A8(temp_r6, M2C_FIELD(temp_r4_in, s32 *, 0x1C), 2, &data_DllHeading_0000B018);
-    M2C_FIELD(temp_r4_in, s32 *, 0x18) = temp_r0_2;
-    sub_DllHeading_000001B0(temp_r0_2, 0);
-    sub_DllHeading_000001B8(M2C_FIELD(temp_r4_in, s32 *, 0x18), 2.0f);
-    sub_DllHeading_000001C0((s32 *)&twinVec);
-    u8 *temp_r0_3 = M2C_FIELD(temp_r4_in, u8 **, 0x14);
-    void *temp_r5_2 = M2C_FIELD(temp_r0_3, void **, 0);
-    s32 v_18 = M2C_FIELD(temp_r0_3, s32 *, 0x18);
-    s32 temp_r6_2 = sub_DllHeading_000001C8(v_18, 1);
-    s32 var_r0 = sub_DllHeading_000003D0(0x1D4, temp_r5_2);
-    if (var_r0 != 0) {
-        var_r0 = sub_DllHeading_000004D0();
+Unk_DllHeading_vtable_000152A0::Unk_DllHeading_vtable_000152A0(Unk_main_LytUtil_Res* res)
+    : m_c(1), m_10(-1), m_14(res), m_18(0), m_1c(0), m_20(0), m_24(0), m_28(0)
+{
+    Unk_main_Heap* heap = m_14->m_0;
+    u32 model = m_14->m_c;
+    void* sys = m_14->Sys();
+    {
+        Unk_main_vtable_005DD6F8 arc(heap, 0x11, 1);
+        m_1c = sub_DllHeading_00000198(sys, model, &arc, 5, 1, 0);
+        sub_DllHeading_000001A0(sys, m_1c, 0x10000);
+        m_18 = sub_DllHeading_000001A8(sys, m_1c, 2, data_DllHeading_0000B018, 2, 0x36, data_DllHeading_00017FE4, 0, 0, 0);
+        sub_DllHeading_000001B0(m_18, 0);
+        sub_DllHeading_000001B8(m_18, 2.0f);
     }
-    M2C_FIELD(temp_r4_in, s32 *, 0x20) = var_r0;
-    sub_DllHeading_00000248(var_r0, 0, &data_DllHeading_00014D78, &data_DllHeading_00000180);
-    sub_DllHeading_00000250(&rec_0.m_0, &data_005A45B0, 0x4C);
-    sub_DllHeading_00000260(sub_DllHeading_00000258(M2C_FIELD(temp_r4_in, s32 *, 0x20)), &rec_0.m_0);
-    sub_DllHeading_000001D0(M2C_FIELD(temp_r4_in, s32 *, 0x18), temp_r6_2, M2C_FIELD(temp_r4_in, s32 *, 0x20));
-    s32 first1 = M2C_FIELD(&data_DllHeading_00014D98, s32 *, 8);
-    s32 first2 = M2C_FIELD(&data_DllHeading_00014D98, s32 *, 0xC);
-    rec_0.m_0 = first1;
-    rec_0.m_4 = first2;
-    Piece1(M2C_FIELD(temp_r4_in, s32 *, 0x18), M2C_FIELD(&data_DllHeading_00014D98, u8 *, 0), M2C_FIELD(&data_DllHeading_00014D98, u8 *, 1), M2C_FIELD(&data_DllHeading_00014D98, s32 *, 4));
-    sub_DllHeading_000052B0(temp_r4_in);
-    return temp_r4_in;
+    void* sys2 = m_14->Sys();
+    Unk_main_Heap* heap2 = m_14->m_0;
+    u32 screen = sub_DllHeading_000001C8(sys2, 1);
+    m_20 = new (heap2) Unk_main_Pair371E20;
+    sub_DllHeading_00000248(m_20, 0, data_DllHeading_00014D78, data_DllHeading_00000180);
+    ApplyParam(m_20);
+    sub_DllHeading_000001D0(m_18, screen, m_20);
+    const RewardRow& row = data_DllHeading_00014D98;
+    SetEntry(m_18, row.m_0, row.m_1, row.m_4, row.m_8);
+    sub_DllHeading_000052B0(this);
 }

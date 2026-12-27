@@ -21,6 +21,12 @@ extern Unk_KgPet data_DllKawaigari_0000006C;
 extern Unk_KgPet data_DllKawaigari_00000674;
 extern Unk_DllKawaigari_EyeOrigin data_DllKawaigari_000E8694;
 
+static inline void Part_ub_DllKawaigari_000133AC(Unk_KgPet *left) {
+    left->m_4f2 = -1;
+    left->m_4f0 = -1;
+    left->m_4f1 = -1;
+    left->m_4f3 = -1;
+}
 extern "C" s32 sub_DllKawaigari_000133AC(const Unk_DllKawaigari_EyeImageEx *frame, Unk_DllKawaigari_EyePair *out, s32 *leftScore, s32 *rightScore) {
     Unk_KgPet *left;
     Unk_KgPet *right;
@@ -64,10 +70,7 @@ extern "C" s32 sub_DllKawaigari_000133AC(const Unk_DllKawaigari_EyeImageEx *fram
     if (result < 0) {
         return result;
     }
-    left->m_4f2 = -1;
-    left->m_4f0 = -1;
-    left->m_4f1 = -1;
-    left->m_4f3 = -1;
+    Part_ub_DllKawaigari_000133AC(left);
     left->m_4f4 = -1;
     if (sub_DllKawaigari_00020600(&data_DllKawaigari_00000000, &data_DllKawaigari_00000024, 0x13, 0x13, left) >= 0) {
         sub_DllKawaigari_000203C4(&data_DllKawaigari_00000000, &data_DllKawaigari_00000048, &data_DllKawaigari_00000024, 0x13, 0x13, left);

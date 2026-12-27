@@ -15,7 +15,7 @@ extern "C" void sub_main_002F0BB8(undefined4 *param_1)
     u8 flag = *((u8 *)param_1 + 0x59);
     *param_1_c = ((int)data_005DB58C);
     if (flag == 0 && param_1_c[0x17] != 0) {
-        (**(code **)(*(int *)param_1_c[1] + 0xc))((int *)param_1_c[1], param_1_c[0x17]);
+        (**(code **)(* ( u8 * * )param_1_c[1] + 0xc))((int *)param_1_c[1], param_1_c[0x17]);
     }
     undefined4 *pr = param_1_c + 0x19;
     undefined4 w1a = pr[1];

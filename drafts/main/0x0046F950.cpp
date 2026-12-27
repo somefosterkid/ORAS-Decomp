@@ -88,7 +88,7 @@ extern "C" s32 sub_main_004CD208(s32, s32, s32 *);
 extern "C" s32 sub_main_004CD484(...);
 extern "C" s32 sub_00126174(...);
 
-static __forceinline s32 HeightScale(s32 h)
+static __forceinline s32 HeightScale(const s32 &h)
 {
     return (s32)((1.0f / sub_main_001911E8((f32)h * 0.01f, 0.43f)) * (f32)h);
 }
@@ -191,7 +191,8 @@ extern "C" void sub_main_0046F950(u8 *arg0) {
             M2C_FIELD(arg0_s, u8 *, 0x3F4) = 2;
         }
         M2C_FIELD(arg0_s, u8 *, 0x337) = 1;
-        M2C_FIELD(arg0_s, f32 *, 0x3F0) = (f32)(u32)M2C_FIELD(arg0_s, s32 *, 0x278) / (f32)(u32)M2C_FIELD(arg0_s, s32 *, 0x3EC);
+        u32 h0 = (u32)M2C_FIELD(arg0_s, s32 *, 0x278);
+        M2C_FIELD(arg0_s, f32 *, 0x3F0) = (f32)h0 / (f32)(u32)M2C_FIELD(arg0_s, s32 *, 0x3EC);
     }
     M2C_FIELD(arg0_s, u8 *, 0x3F4) = (u8)M2C_FIELD(arg0_s, s32 *, 0x27C);
 }

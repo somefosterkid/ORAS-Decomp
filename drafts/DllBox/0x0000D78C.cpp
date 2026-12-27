@@ -1,3 +1,4 @@
+//@flags: fpreg
 //! DllBox:0x0000D78C sub_DllBox_0000D78C
 #include "types.h"
 #include "DllBox/Unk_DllBoxMenuStep_D78C.h"
@@ -43,8 +44,8 @@ static __forceinline s32 Wait(Unk_DllBoxD78C_Menu *menu, s32 next, Unk_DllBoxD78
 }
 
 static __forceinline void Call1(const s32 &a0, s32 a1, s32 a2, s32 a3) { sub_DllBox_000001D0(a0, a1, a2, a3); }
-static __forceinline void Call2(const s32 &a0, s32 a1, s32 a2, s32 a3) { sub_DllBox_000001D0(a0, a1, a2, a3); }
-extern "C" s32 sub_DllBox_0000D78C(Unk_DllBoxD78C_Menu *menu, u32 step)
+static __forceinline void Call2(const s32 &a0, s32 a1, u16 a2, s32 a3) { sub_DllBox_000001D0(a0, a1, a2, a3); }
+extern "C" s8 sub_DllBox_0000D78C(Unk_DllBoxD78C_Menu *menu, u32 step)
 {
     Unk_DllBoxD78C_Cursor *cursor = &menu->m_04;
     Unk_DllBoxD78C_View *view = menu->m_50;
@@ -60,13 +61,17 @@ extern "C" s32 sub_DllBox_0000D78C(Unk_DllBoxD78C_Menu *menu, u32 step)
         return Wait(menu, 0x20, menu->m_50);
     case 2:
         sub_DllBox_00010FFC(view->m_00, view->m_08, cursor->m_1e, 0);
-        if (sub_DllBox_00012CCC(&view->m_504, 1 << (cursor->m_1e - 0x1e))) {
-            return Wait(menu, 0x25, menu->m_50);
+        s32 h0 = 1 << (cursor->m_1e - 0x1e);
+        s32 h2 = sub_DllBox_00012CCC(&view->m_504, h0);
+        if (h2) {
+            s32 h4 = 0x25;
+            return Wait(menu, h4, menu->m_50);
         }
-        s32 kept1 = 0x6000C;
-        Call1(kept1, 0, -1, 0);
+        h0 = 0x6000C;
+        Call1(h0, 0, -1, 0);
         ReleaseAll(view->m_00);
-        sub_DllBox_0000FFF0(view->m_00, 0, 0, -1);
+        Unk_DllBoxUiCtx * h1 = view->m_00;
+        sub_DllBox_0000FFF0(h1, 0, 0, -1);
         sub_DllBox_00011A14(view->m_00, 0x13, &menu->m_54, view->m_520, 0);
         menu->m_40 = 0x20;
         s32 done = 4;
@@ -79,20 +84,22 @@ extern "C" s32 sub_DllBox_0000D78C(Unk_DllBoxD78C_Menu *menu, u32 step)
         menu->m_44 = 1;
         return 2;
     case 4:
+        Unk_DllBoxD78C_Cursor * h3 = cursor;
         if (sub_DllBox_00001AE4(menu)) {
             sub_DllBox_00010C3C(view->m_00, data_DllBox_00020020, 2, &menu->m_54);
             sub_DllBox_000118B4(menu, 0x30, 1);
-            s32 arg1_2 = cursor->m_20;
-            sub_DllBox_000132B4(&menu->m_50->m_504, menu->m_50->m_520, arg1_2, cursor->m_1e);
+            s32 arg1_2 = h3->m_20;
+            { Unk_DllBoxD78C_View * *g_50 = &menu->m_50; sub_DllBox_000132B4(&menu->m_50->m_504, (*g_50)->m_520, arg1_2, h3->m_1e);
             u8 kind = sub_DllBox_00000460(view->m_520);
-            view->m_537 = kind;
-            sub_DllBox_00011990(view->m_00, 1, kind);
+            u8 h6 = kind;
+            view->m_537 = h6;
+            sub_DllBox_00011990(view->m_00, 1, h6);
             Unk_DllBoxSlot *slot = view->m_04;
             sub_DllBox_000122D0(menu, 1, 0, sub_DllBox_00012334(slot, sub_DllBox_000001E0(slot->m_1c)));
             sub_DllBox_00011A14(view->m_00, 0x18, &menu->m_54, 0, 0);
-            return 0x5b;
-        }
-        Call2(kept1, 0, -1, 0);
+            return 0x5b; }
+}
+        Call2(h0, 0, -4, 0);
         s32 kept = 4;
         menu->m_40 = 0x5d;
         return kept;

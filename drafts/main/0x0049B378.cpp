@@ -85,8 +85,8 @@ static inline bool FindTint(const Unk_main_DressUpPartTable *table, u16 id, s16 
         s8 recordValue = record->m_4;
         const s16 *kinds = reinterpret_cast<const s16 *>(record->m_5);
         s16 files[3];
-        files[0] = kinds[0];
         files[1] = kinds[1];
+        files[0] = kinds[0];
         files[2] = kinds[2];
         s16 recordColour = record->m_2;
         if (recordId == id && (record->m_2) == colour && files[index] != -1) {
@@ -237,7 +237,11 @@ extern "C" void sub_main_0049B378(Unk_main_vtable_005E1BAC *self, Unk_main_vtabl
         s16 n = first.m_0;
         if (n != count) {
             s32 kept = 0;
-            sub_0014EA9C(0, 0, kept);
+            {
+                s32 arg1_1 = 0;
+                s32 arg1_0 = 0;
+                sub_0014EA9C(arg1_0, arg1_1, kept);
+            }
         } else {
             for (s16 i = 0; i < n; i++) {
                 s16 model;
@@ -258,7 +262,12 @@ extern "C" void sub_main_0049B378(Unk_main_vtable_005E1BAC *self, Unk_main_vtabl
         RangeIds(table, table->m_24, id, a4, &first);
         s16 n = first.m_0;
         if (n != count) {
-            sub_0014EA9C(0, 0, 0);
+            {
+                s32 arg1_2 = 0;
+                s32 arg1_1 = 0;
+                s32 arg1_0 = 0;
+                sub_0014EA9C(arg1_0, arg1_1, arg1_2);
+            }
         } else {
             for (s16 i = 0; i < n; i++) {
                 s16 model;
@@ -330,7 +339,8 @@ extern "C" void sub_main_0049B378(Unk_main_vtable_005E1BAC *self, Unk_main_vtabl
                     }
                     s16 value;
                     s16 file;
-                    if (FindTint(table, id, self->m_12AC.m_4[14 + j], i, &value, &file)) {
+                    s32 h0 = FindTint(table, id, self->m_12AC.m_4[14 + j], i, &value, &file);
+                    if (h0) {
                         {
                             void **r0 = &self->m_1DF4[j].m_0[i];
                             void **r1 = &self->m_1DF4[j].m_20[i];

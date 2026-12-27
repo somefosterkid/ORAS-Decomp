@@ -17,9 +17,12 @@ static __forceinline void AddUnique(Unk_DllBattle_IdList_6BD08 *list, u8 value) 
 }
 
 extern "C" bool sub_DllBattle_0006BD08(Unk_DllBattle_Self_6BD08 *self, Unk_DllBattle_Out_6BD08 *out) {
+    u32 h6;
+    s32 h1;
+    Unk_DllBattle_Out_6BD08 * h3 = out;
     u8 hits[10];
     int changed = 0;
-    out->m_count = 0;
+    h3->m_count = 0;
     for (u8 side = 0; side < 4; side++) {
         u32 found = 0;
         for (u32 i = 0; i < 10; i++) {
@@ -27,14 +30,28 @@ extern "C" bool sub_DllBattle_0006BD08(Unk_DllBattle_Self_6BD08 *self, Unk_DllBa
                 hits[found++] = i;
             }
         }
-        u8 n = found;
+        u32 h0 = found;
+        h6 = h0;
+        u8 n = (s16)h6;
         if (n != 0) {
-            for (u8 k = 0; k < n; k++) {
-                AddUnique(self->m_list, hits[k]);
+            u8 k = 0;
+            if (k < n) {
+                do {
+                    h1 = hits[k];
+                    Unk_DllBattle_IdList_6BD08 * h4 = self->m_list;
+                    u32 h2 = h1;
+                    AddUnique(h4, h2);
+                    k++;
+                } while (k < n);
             }
             out->m_sides[out->m_count++] = side;
             changed = 1;
         }
     }
-    if (changed != 0) return 1; return 0;
+    s32 h7 = 0;
+    s32 h5 = 1;
+    if (changed != h7) {
+        return h5;
+    }
+    return h7;
 }

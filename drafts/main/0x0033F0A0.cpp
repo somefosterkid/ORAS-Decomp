@@ -11,6 +11,11 @@ extern "C" int sub_main_0033DD4C(int, int, int, int);
 extern "C" void sub_main_0033E87C(int param_1,int param_2,undefined4 param_3,undefined4 param_4, undefined4 param_5);
 extern "C" undefined8 sub_main_00361A10(void* a, u32 b, u32 c, u32 d);
 extern "C" void sub_main_00363334(int param_1,int param_2,uint param_3,int param_4);
+static inline void Part_sub_main_0033F0A0(u8 *param_1, int iVar2) {
+    if (iVar2 == 0 || param_1 == 0) {
+        return;
+    }
+}
 extern "C" void sub_main_0033F0A0(u8 *param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
 {
     undefined4 uVar1;
@@ -18,7 +23,8 @@ extern "C" void sub_main_0033F0A0(u8 *param_1,undefined4 param_2,undefined4 para
     if ((iVar2 = *(int *)(param_1 + 0x24)) != 0) {
         param_1 = *(u8 * *)(iVar2 + 4);
     }
-    if (iVar2 != 0 && param_1 != 0) {
+    if (iVar2 == 0 && param_1 != 0) {
+    } else if (param_1 != 0) {
         *(undefined1 *)(param_1 + 0x2d) = 0;
         iVar2 = *(int *)(iVar2 + 4);
         uVar1 = 1;
@@ -43,6 +49,6 @@ extern "C" void sub_main_0033F0A0(u8 *param_1,undefined4 param_2,undefined4 para
         s32 val = 0;
         sub_main_0033E87C(iVar2,0,*(undefined4 *)(iVar2 + 0x94),0,val);
     }
-    return;
+    Part_sub_main_0033F0A0(param_1, iVar2);
 }
 

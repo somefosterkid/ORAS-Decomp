@@ -110,7 +110,8 @@ extern "C" s32 sub_DllUSSecretBase_00007C38(s32 arg0, u8 *arg1) {
     } else {
         kind = sub_DllUSSecretBase_00000338(M2C_FIELD(first, u16 *, 4));
     }
-    switch (kind) {
+    u32 h0 = kind;
+    switch (h0) {
     case 0:
         sub_DllUSSecretBase_00007B48(arg0, arg1, 0, objs, &count);
         if (count != 0) {

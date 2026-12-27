@@ -18,32 +18,32 @@ extern "C" void sub_main_003BDE84(Unk_NodeDriver3BD *self, f32 (Unk_NodeDriver3B
     Unk_Mtx34 mtx;
     Vec3 *nz;
     Unk_DrivenNode3BD *node;
-    Unk_Mtx34 *mtx_at_2;
-    Unk_Mtx34 * mtx_at_in;
-    Unk_Mtx34 * arg1_0;
-    Unk_Mtx34 *mtx_at;
+    
+    
+    
+    
     mtx = self->m_08->m_B4->m_30;
     const Vec3 rot = self->m_08->m_88;
-    mtx_at = &mtx;
-    arg1_0 = mtx_at;
-    Unk_SinCosPair rz;
+    Unk_Mtx34 * mtx_at = &mtx;
+    Unk_Mtx34 * arg1_0 = mtx_at;
+    f32 sz, cz;
     Unk_Mtx34 * mtx_at_in_2 = mtx_at;
-    sub_main_00164584(&rz.s, &rz.c, rot.z * 40.743664f);
-    mtx_at_in = mtx_at_in_2;
-    sub_main_003A8C88(arg1_0, rz);
+    sub_main_00164584(&sz, &cz, rot.z * 40.743664f);
+    Unk_Mtx34 * mtx_at_in = mtx_at_in_2;
+    sub_main_003A8C88(arg1_0, sz, cz);
     Unk_SinCosPair ry;
-    const Vec3 rot_in1 = rot;
-    Call1((f32 *) (&ry.s), (f32 *) (&ry.c), rot_in1.y * 40.743664f);
+    
+    Call1((f32 *) (&ry.s), (f32 *) (&ry.c), rot.y * 40.743664f);
     Unk_SinCosPair arg2_1 = ry;
     sub_main_003A8C24(mtx_at_in, arg2_1);
     {
         Unk_SinCosPair rx;
-        sub_main_00164584(&rx.s, &rx.c, rot_in1.x * 40.743664f);
+        sub_main_00164584(&rx.s, &rx.c, rot.x * 40.743664f);
         Unk_Mtx34 *mtx_at_in1 = mtx_at_in;
         sub_main_003A8BC0(mtx_at_in1, rx);
     }
     (self->*apply)(&mtx, (self->*get)(self->m_0C) * self->m_1C);
-    mtx_at_2 = &mtx;
+    Unk_Mtx34 * mtx_at_2 = &mtx;
     sub_main_0054EB24(&self->m_08->m_30, mtx_at_2);
     const Unk_DrivenNode3BD *parent = self->m_08->m_B4;
     inv.w[0][0] = parent->m_30.w[0][0];

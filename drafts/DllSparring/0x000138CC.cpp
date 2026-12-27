@@ -114,7 +114,7 @@ found:
                 }
                 self->m_state = 4;
             }
-            sub_DllSparring_0000CF5C(ctx->m_gauges, gauge, self->m_hp, param->m_maxHp, self);
+            sub_DllSparring_0000CF5C(reinterpret_cast<SparringHpGaugeTable *>(ctx->m_gauges), gauge, self->m_hp, param->m_maxHp, self);
         }
     }
 }

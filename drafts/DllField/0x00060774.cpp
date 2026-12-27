@@ -68,18 +68,21 @@ extern "C" undefined4 sub_DllField_00060774(undefined4 param_1,u8 *param_2)
     int iVar2;
     undefined4 uVar3;
     undefined4 uVar4;
+    s32 h0 = M2C_FIELD(param_2, s32 *, 4);
     f32 temp_s16;
     s32 temp_r5;
     u8 temp_r4;
-    temp_r5 = M2C_FIELD(param_2, s32 *, 4);
+    temp_r5 = h0;
     temp_s16 = M2C_FIELD(param_2, f32 *, 0xC);
-    temp_r4 = (u8) M2C_FIELD(param_2, s32 *, 8);
+    temp_r4 = (s8) M2C_FIELD(param_2, s32 *, 8);
     iVar2 = sub_DllField_00001048();
     {
-        s32 ha = M2C_FIELD((M2C_FIELD(M2C_FIELD(iVar2, u8 **, 0xC), u8 **, 0x48)), s32 *, 0x108);
+        u8 * h1_1 = M2C_FIELD(M2C_FIELD(iVar2, u8 **, 0xC), u8 **, 0x48);
+        s32 ha = M2C_FIELD((h1_1), s32 *, 0x108);
         s32 arg1_0 = ha;
-        s32 arg2_0 = arg1_0;
-        Piece1(arg2_0, temp_r5, temp_r4, temp_s16, M2C_FIELD(iVar2, s32 **, 0x1C));
+        arg1_0 = arg1_0;
+        ha = temp_r5;
+        Piece1(arg1_0, ha, temp_r4, temp_s16, M2C_FIELD(iVar2, s32 **, 0x1C));
     }
     return 0;
 }

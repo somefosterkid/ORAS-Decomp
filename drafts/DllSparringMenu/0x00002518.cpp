@@ -106,12 +106,23 @@ static inline void TwinHeld(s32 temp_r8, u8 * arg0_in, int kHeld)
     }
 }
 
+static inline void Part_DllSparringMenu_00002518(u8 *arg0, void *temp_fp, u8 **temp_r6, s32 *temp_r5) {
+    s32 temp_sl;
+    if ((u8) M2C_FIELD(temp_r5, s8 *, 1) != 0) {
+        int k1 = 1;
+        int kb5 = 0xB5;
+        temp_sl = M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x18), s32 *, 0x20);
+        const s32 &k = 3;
+        sub_DllSparringMenu_00000488(M2C_FIELD(arg0, s32 *, 0x10), k1, temp_sl, 0, sub_DllSparringMenu_000001C0(sub_DllSparringMenu_000001B8(M2C_FIELD(*M2C_FIELD(arg0, u8 ***, 0x28), s32 *, 4), k), kb5), 0, 0, 0);
+    }
+    sub_DllSparringMenu_00000490(temp_fp, M2C_FIELD(arg0, s32 *, 0xC), M2C_FIELD(temp_r5, s32 *, 4) + 0x83);
+    M2C_FIELD(*temp_r6, s32 (**)(u8 **, s32), 0x10)(temp_r6, M2C_FIELD(arg0, s32 *, 0xC));
+}
 extern "C" void sub_DllSparringMenu_00002518(u8 *arg0, s32 arg1) {
     void *temp_fp;
     s32 temp_r3;
     s32 temp_r3_2;
     s32 temp_r8;
-    s32 temp_sl;
     u8 **temp_r6;
     u8 *temp_r0;
     s32 *temp_r5;
@@ -127,15 +138,7 @@ extern "C" void sub_DllSparringMenu_00002518(u8 *arg0, s32 arg1) {
         TwinHeld(temp_r8, arg0, 133);
     }
     sub_DllSparringMenu_00000200(temp_fp, 3, 0xAB, M2C_FIELD(temp_r5, s8 *, 1));
-    if ((u8) M2C_FIELD(temp_r5, s8 *, 1) != 0) {
-        int k1 = 1;
-        int kb5 = 0xB5;
-        temp_sl = M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x18), s32 *, 0x20);
-        const s32 &k = 3;
-        sub_DllSparringMenu_00000488(M2C_FIELD(arg0, s32 *, 0x10), k1, temp_sl, 0, sub_DllSparringMenu_000001C0(sub_DllSparringMenu_000001B8(M2C_FIELD(*M2C_FIELD(arg0, u8 ***, 0x28), s32 *, 4), k), kb5), 0, 0, 0);
-    }
-    sub_DllSparringMenu_00000490(temp_fp, M2C_FIELD(arg0, s32 *, 0xC), M2C_FIELD(temp_r5, s32 *, 4) + 0x83);
-    M2C_FIELD(*temp_r6, s32 (**)(u8 **, s32), 0x10)(temp_r6, M2C_FIELD(arg0, s32 *, 0xC));
+    Part_DllSparringMenu_00002518(arg0, temp_fp, temp_r6, temp_r5);
     sub_DllSparringMenu_00000200(temp_fp, 3, 0xA1, M2C_FIELD(temp_r5, s8 *, 8));
     temp_r3 = M2C_FIELD(temp_r5, s32 *, 0xC);
     if ((temp_r3 == 0) || ((s32) M2C_FIELD(arg0, s32 *, 0x50) < 2)) {

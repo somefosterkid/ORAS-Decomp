@@ -112,7 +112,7 @@ extern "C" s32 sub_main_004D3C84(s32, int);
 
 
 
-extern "C" s32 sub_main_0046DC98(s32 arg0, s32 arg1, u8 arg2, s32 arg3) {
+extern "C" s32 sub_main_0046DC98(s32 arg1, u8 arg2, s32 arg0, s32 arg3) {
     u32 sp0;
     s32 sp4;
     s32 temp_r0;
@@ -288,8 +288,8 @@ block_55:
                 goto block_63;
             }
 loop_58:
-            if (!(sub_main_004D2914(arg0) <= var_r5)) {
-                temp_r7 = sub_main_001531F8(arg0, var_r5);
+            if (!(sub_main_004D2914(arg1) <= var_r5)) {
+                temp_r7 = sub_main_001531F8(arg1, var_r5);
                 if (sub_main_0014FFDC(arg1, (u8)var_r5) <= temp_r7) {
                     goto block_62;
                 }
@@ -304,9 +304,9 @@ block_62:
                 goto loop_58;
             }
 block_63:
-            temp_fp = (u8) sub_main_004D2A2C(arg0, 0);
+            temp_fp = (u8) sub_main_004D2A2C(arg1, 0);
             {
-                u32 rc = sub_main_004D2A2C(arg0, 1);
+                u32 rc = sub_main_004D2A2C(arg1, 1);
                 temp_r0_2 = rc;
             }
             sp0 = temp_r0_2;

@@ -50,6 +50,8 @@ template <class T, class U> static inline T M2C_bitcast(U x) { return sizeof(T) 
 #define M2C_PREFETCH(addr) (0)
 #define M2C_PREFETCH_STORE(addr) (0)
 
+static inline u32 M2C_ror(u32 x, u32 s) { return (x >> (s & 31)) | (x << ((32 - s) & 31)); }
+static inline u32 M2C_rev16(u32 x) { return ((x >> 8) & 0x00FF00FFU) | ((x << 8) & 0xFF00FF00U); }
 #define GLUE_F64(a, b) (0.0)
 #define MULT_HI(a, b) ((s32) (((s64) (s32) (a) * (s32) (b)) >> 32))
 #define MULTU_HI(a, b) ((u32) (((u64) (u32) (a) * (u32) (b)) >> 32))
@@ -105,25 +107,31 @@ static __forceinline u8 Step1(u8 arg2, u16 *twinVec, u8 &var_r2) {
     return var_r1;
 }
 extern "C" s32 sub_main_003CDB58(u8 *arg0, s32 *arg1, s8 arg2) {
-    u8 *arg0_s = arg0;
+    s8 h0 = arg2;
     u16 sp10;
     u16 twinVec[3];
     Vec3 sp28;
-    s32 temp_r7;
+    s8 temp_r7;
     s32 var_r0;
+    u16 * h5 = &twinVec[2];
     u32 temp_r0;
     u32 var_r3;
+    u16 * h4;
     u8 var_r1;
     u8 var_r2;
-    sub_main_0019C330(arg1, &twinVec[2]);
-    temp_r7 = *arg1;
+    s32 * h13 = arg1;
+    sub_main_0019C330(h13, h5);
+    temp_r7 = *h13;
     if (arg0 == 0) {
-        sub_00126174(0, 0, 0);
+        s32 h10 = 0;
+        sub_00126174(0, 0, h10);
     }
     sp10 = 1;
     twinVec[1] = 0;
     twinVec[0] = 0;
-    if (M2C_FIELD(arg0_s, u16 *, 6) == 0) {
+    u8 * h7 = arg0;
+    s32 h6 = M2C_FIELD(h7, u16 *, 6);
+    if (h6 == 0) {
         goto block_5;
     }
     if (twinVec[2] != 1) {
@@ -132,12 +140,19 @@ block_5:
         if (twinVec[2] != 0) {
             goto block_8;
         }
-        sub_main_003CE2CC(arg0_s, (s32 *) &sp28, &twinVec[1], &sp10, &twinVec[0]);
+        u8 * h2 = arg0;
+        u16 * h8 = &twinVec[1];
+        h4 = h8;
+        sub_main_003CE2CC(h2, (s32 *) &sp28, h4, &sp10, &twinVec[0]);
     } else {
-        sub_main_003CE448(arg0_s, (int)(&twinVec[2] + 4), &twinVec[1], &sp10, &twinVec[0], temp_r7);
+        s8 h11 = 4;
+        u16 * h12 = &twinVec[1];
+        u8 * h9 = arg0;
+        sub_main_003CE448(h9, (int)(&twinVec[2] + h11), h12, &sp10, &twinVec[0], temp_r7);
     }
 block_8:
-    var_r1 = Step1(arg2, twinVec, var_r2);
+    s8 h1 = h0;
+    var_r1 = Step1(h1, twinVec, var_r2);
     var_r0 = 0;
     var_r3 = 0;
 loop_12:

@@ -92,11 +92,11 @@ extern "C" s32 sub_main_00392098(u8 *, u8 *, s32, u8 *, s32, f32);
 
 //softfp-evidence: 0x0038A9E8 loads its float argument from the caller stack (vldr s16, [sp, #0x30])
 extern "C" __softfp void sub_main_0038A9E8(u8 *arg0, u8 *arg1, u32 arg2, s32 arg3, f32 arg4) {
-  u8 * arg0_l = arg0;
-  u8 * arg1_l = arg1;
-  u32 arg2_l = arg2;
-  s32 arg3_l = arg3;
-  f32 arg4_l = arg4;
+    u8 * arg0_l = arg0;
+    u8 * arg1_l = arg1;
+    u32 arg2_l = arg2;
+    s32 arg3_l = arg3;
+    f32 arg4_l = arg4;
     u8 *arg0_c = arg0_l;
     struct { s32 sp8; s32 spC; } spf_8;
     f32 var_s0;
@@ -104,17 +104,14 @@ extern "C" __softfp void sub_main_0038A9E8(u8 *arg0, u8 *arg1, u32 arg2, s32 arg
     u32 var_r0;
     u8 *temp_r0;
     u8 *temp_r0_2;
-    u8 *temp_r1;
     u8 *temp_r1_2;
-    u8 *temp_r2;
     u8 *var_r3;
     u8 *var_r8;
-
     temp_r0 = M2C_FIELD(arg0_c, u8 **, 0x4C);
     if (temp_r0 != 0) {
         if (M2C_FIELD(temp_r0, s32 *, 0xC) != 0) {
             sub_main_0038C070(arg0_c, arg3_l, M2C_FIELD(temp_r0, s32 *, 8), &spf_8.sp8, &spf_8.spC);
-            temp_r1 = M2C_FIELD(arg1_l, u8 **, 0x178);
+            u8 *temp_r1 = M2C_FIELD(arg1_l, u8 **, 0x178);
             if (arg2_l >= 3U) {
                 var_r0 = -1U;
             } else {
@@ -132,8 +129,10 @@ extern "C" __softfp void sub_main_0038A9E8(u8 *arg0, u8 *arg1, u32 arg2, s32 arg
             sub_main_00392098(arg0_c, arg1_l, arg3_l, var_r8, M2C_FIELD(M2C_FIELD(arg0_c, u8 **, 0x4C), s32 *, 8), arg4_l);
             u8 *ptr0 = M2C_FIELD(arg0_c, u8 **, 0x4C);
             sub_main_0038CFE0(arg0_c, arg3_l, M2C_FIELD(ptr0, s32 *, 8), spf_8.sp8, spf_8.spC);
+            temp_r0_2 = M2C_FIELD(arg1_l, u8 **, 0x178);
+        } else {
+            temp_r0_2 = M2C_FIELD(arg1_l, u8 **, 0x178);
         }
-        temp_r0_2 = M2C_FIELD(arg1_l, u8 **, 0x178);
         if ((arg2_l >= 3U) || (temp_r1_2 = M2C_FIELD(temp_r0_2, u8 **, 8), temp_r0_3 = M2C_FIELD((temp_r0_2 + (arg2_l * 4)), u32 *, 0x28), (temp_r0_3 >= (u32) M2C_FIELD(temp_r1_2, u16 *, 4))) || (var_r3 = M2C_FIELD(temp_r1_2, u8 * *, 0) + (temp_r0_3 << 6), (M2C_FIELD(var_r3, u8 *, 4) == 0))) {
             var_r3 = 0;
         }

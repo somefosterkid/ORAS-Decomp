@@ -120,11 +120,7 @@ extern "C" void sub_main_0036E250(u8 *arg0) {
             }
             if ((u32) (M2C_FIELD(arg0_c61, s32 *, 0xC) - 1) > var_r5) {
                 do {
-                    temp_r0_2 = var_r5 * 5;
-                    var_r5 += 1;
-                    temp_r2 = (u8 *) ((temp_r0_2 * 4) + 0x14 + M2C_FIELD(arg0_c61, s32 *, 8));
-                    temp_r0_3 = (u8 *) (M2C_FIELD(arg0_c61, s32 *, 8) + (temp_r0_2 * 4));
-                    CopyBlockTo<f32, 5>((f32 *) &M2C_FIELD(temp_r0_3, f32 *, 0), (const f32 *) &M2C_FIELD(temp_r2, f32 *, 0));
+                    { temp_r0_2 = var_r5 * 5; var_r5 += 1; u8 *s = temp_r0_2 * 4 + 0x14 + M2C_FIELD(arg0_c61, u8 **, 8); u8 *b = M2C_FIELD(arg0_c61, u8 **, 8); u8 *d = temp_r0_2 * 4 + b; CopyBlockTo<f32, 5>((f32 *)d, (const f32 *)s); }
                 } while ((u32) (M2C_FIELD(arg0_c61, s32 *, 0xC) - 1) > var_r5);
             }
             var_r0 = M2C_FIELD(arg0_c61, s32 *, 0xC) - 1;

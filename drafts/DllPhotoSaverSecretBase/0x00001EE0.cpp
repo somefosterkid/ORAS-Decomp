@@ -122,27 +122,26 @@ static inline void TwinHeld(s32 *sp8, int kHeld)
 }
 
 extern "C" void sub_DllPhotoSaverSecretBase_00001EE0(s32 arg0, s32 arg1, s32 arg2) {
+    s32 arg1_c32;
     s32 sp8[6];
     
-    
-    s32 temp_r5_3;
-    
-    
-    
-    
-
-    if (!(M2C_FIELD(((s32 *)((u8 *)(&data_DllPhotoSaverSecretBase_0000552C) - 0xC)), s32 *, 0) & 1) && (sub_DllPhotoSaverSecretBase_000003C8((s32 *)((u8 *)(&data_DllPhotoSaverSecretBase_0000552C) - 0xC)) != 0)) {
-        M2C_FIELD(&data_DllPhotoSaverSecretBase_0000552C, s32 *, 8) = 0;
-        sub_DllPhotoSaverSecretBase_000003D0((s32 *)((u8 *)(&data_DllPhotoSaverSecretBase_0000552C) - 0xC));
+    if (M2C_FIELD(((s32 *)((u8 *)(&data_DllPhotoSaverSecretBase_0000552C) - 0xC)), s32 *, 0) & 1) {
+        TwinHeld(sp8, 8);
+    } else {
+        if (sub_DllPhotoSaverSecretBase_000003C8((s32 *)((u8 *)(&data_DllPhotoSaverSecretBase_0000552C) - 0xC)) != 0) {
+            M2C_FIELD(&data_DllPhotoSaverSecretBase_0000552C, s32 *, 8) = 0;
+            sub_DllPhotoSaverSecretBase_000003D0((s32 *)((u8 *)(&data_DllPhotoSaverSecretBase_0000552C) - 0xC));
+        }
+        TwinHeld(sp8, 8);
     }
-    TwinHeld(sp8, 8);
-    int const &c0 = 0x3B; sp8[2] = c0;
+    int const &c0 = 0x3B;
+    sp8[2] = c0;
     sp8[3] = 1;
     sp8[4] = 0;
     M2C_FIELD(sp8, s32 * *, 0) = &data_DllPhotoSaverSecretBase_00003048;
     sp8[1] = 1;
-    s32 a_11 = arg0;
-    sub_DllPhotoSaverSecretBase_000003D8(a_11, arg1, arg2, 1, &data_DllPhotoSaverSecretBase_0000552C, 1);
+    arg1_c32 = arg1;
+    sub_DllPhotoSaverSecretBase_000003D8(arg0, arg1_c32, arg2, 1, &data_DllPhotoSaverSecretBase_0000552C, 1);
     sub_DllPhotoSaverSecretBase_00000460(&sp8[0], *M2C_FIELD(sub_DllPhotoSaverSecretBase_000002C8(), s32 **, 0x1C) + 0x20400);
     s32 temp_r5 = sub_DllPhotoSaverSecretBase_00000468(&sp8[0]);
     sub_DllPhotoSaverSecretBase_00000470(sub_DllPhotoSaverSecretBase_00000218(arg0), 5, temp_r5, 6, 1, 1);
@@ -150,7 +149,7 @@ extern "C" void sub_DllPhotoSaverSecretBase_00001EE0(s32 arg0, s32 arg1, s32 arg
     s32 temp_ret = sub_DllPhotoSaverSecretBase_00000478(arg0 + 0x78);
     s32 temp_r5_2 = temp_ret + ((((s32) (temp_ret) / 100)) * -0x64);
     sub_DllPhotoSaverSecretBase_00000470(sub_DllPhotoSaverSecretBase_00000218(arg0), 0, temp_r5_2, 2, 2, 1);
-    { s32 rc = sub_DllPhotoSaverSecretBase_00000480(arg0 + 0x78); temp_r5_3 = rc; }
+    s32 temp_r5_3 = sub_DllPhotoSaverSecretBase_00000480(arg0 + 0x78);
     sub_DllPhotoSaverSecretBase_00000470(sub_DllPhotoSaverSecretBase_00000218(arg0), 1, temp_r5_3, 2, 0, 1);
     s32 temp_r5_4 = sub_DllPhotoSaverSecretBase_00000488(arg0 + 0x78);
     sub_DllPhotoSaverSecretBase_00000470(sub_DllPhotoSaverSecretBase_00000218(arg0), 2, temp_r5_4, 2, 0, 1);

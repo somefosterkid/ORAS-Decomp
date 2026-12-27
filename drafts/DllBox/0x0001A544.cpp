@@ -1,3 +1,4 @@
+//@flags: fpreg
 //! DllBox:0x0001A544 sub_DllBox_0001A544
 #include "types.h"
 #include "Vec3.h"
@@ -38,75 +39,83 @@ extern "C" void sub_DllBox_0001A544(Unk_DllBox_0001A544_Owner *self, Unk_DllBoxD
     u32 col;
     u32 index;
     s32 j;
-  s32 extra_l = extra;
-    { u8 *g_4f5 = &grid->m_4F5; s32 kind = (*g_4f5);
-    u32 base = grid->m_4F4;
-    if (kind == 0xFE) {
-        base += 0x1E;
-    } else if (kind == 0xFD) {
-        kind = 0xFF;
+    s32 extra_l = extra;
+    {
+        u8 *g_4f5 = &grid->m_4F5;
+        s32 h1 = *g_4f5;
+        s32 kind = (h1);
+        u32 base = grid->m_4F4;
+        if ((s16)kind == 0xFE) {
+            base += 0x2e;
+        } else if (kind == 0xFD) {
+            kind = 0xFF;
+        }
+        {
+            u8 *g_4f6 = &grid->m_4F6;
+            u32 cols = (*g_4f6);
+            Unk_DllBox_0001A544_Grid * grid_in = grid;
+            u32 rows = grid->m_4F7;
+            u32 base_in = base;
+            if (base_in >= 0x1E) {
+                panes = sub_DllBox_00012938(grid_in, 3);
+                mask = 0;
+                count = (u16)sub_DllBox_000001B0(dispatch->m_00);
+                for (i = 0; i < count; i++) {
+                    mask |= 1 << i;
+                }
+                for (row = 0; row < rows; row++) {
+                    for (col = 0; col < cols; col++) {
+                        index = base_in + row * 2 + col;
+                        sub_DllBox_000132B4(dispatch, sink, kind, index);
+                        if (sub_DllBox_00000180(sink) == 0) {
+                            mask &= 0xFFFF ^ (1 << (index - 0x1E));
+                        }
+                    }
+                }
+                for (i = 0; (s32)(i) < (s32)(count); i++) {
+                    if (mask & (1 << i)) {
+                        for (j = 0; j < i; j++) {
+                            if (mask & (1 << j)) {
+                                continue;
+                            }
+                            s32 h0 = 1 << i;
+                            Show(self, record, panes, 2, i, j + 0x1E, 0);
+                            mask = (mask ^ (h0)) | (1 << j);
+                            break;
+                        }
+                    }
+                }
+            } else if (kind == 0xFF && extra_l == 0xFF) {
+                Unk_DllBox_0001A544_Pane * h3 = sub_DllBox_00012938(grid_in, 0);
+                mask = 0;
+                count = (u16)sub_DllBox_000003D8(dispatch->m_08, sink);
+                for (i = 0; i < count; i++) {
+                    mask |= (s16)(1 << i);
+                }
+                for (row = 0; row < rows; row++) {
+                    for (col = 0; col < cols; col++) {
+                        index = base_in + row * 2 + col;
+                        sub_DllBox_000132B4(dispatch, sink, kind, index);
+                        if (sub_DllBox_00000180(sink) == 0) {
+                            mask &= 0xFFFF ^ (1 << index);
+                        }
+                    }
+                }
+                for (i = 0; (s32)(i) < (s32)(count); i++) {
+                    if (mask & (1 << i)) {
+                        for (j = 0; j < i; j++) {
+                            if (mask & (1 << j)) {
+                                continue;
+                            } else {
+                                mask = (u8)((mask ^ (1 << i)) | (1 << j));
+                                Show(self, record, h3, 1, i, j, 1);
+                            }
+                            record++;
+                            break;
+                        }
+                    }
+                }
+            }
+        }
     }
-    { u8 *g_4f6 = &grid->m_4F6; u32 cols = (*g_4f6);
-    Unk_DllBox_0001A544_Grid * grid_in = grid;
-    u32 rows = grid->m_4F7;
-    u32 base_in = base;
-    if (base_in >= 0x1E) {
-        panes = sub_DllBox_00012938(grid_in, 3);
-        mask = 0;
-        count = (u16)sub_DllBox_000001B0(dispatch->m_00);
-        for (i = 0; i < count; i++) {
-            mask |= 1 << i;
-        }
-        for (row = 0; row < rows; row++) {
-            for (col = 0; col < cols; col++) {
-                index = base_in + row * 2 + col;
-                sub_DllBox_000132B4(dispatch, sink, kind, index);
-                if (sub_DllBox_00000180(sink) == 0) {
-                    mask &= 0xFFFF ^ (1 << (index - 0x1E));
-                }
-            }
-        }
-        for (i = 0; (s32)(i) < (s32)(count); i++) {
-            if (mask & (1 << i)) {
-                for (j = 0; j < i; j++) {
-                    if (mask & (1 << j)) {
-                        continue;
-                    }
-                    Show(self, record, panes, 2, i, j + 0x1E, 0);
-                    mask = (mask ^ (1 << i)) | (1 << j);
-                    break;
-                }
-            }
-        }
-    } else if (kind == 0xFF && extra_l == 0xFF) {
-        panes = sub_DllBox_00012938(grid_in, 0);
-        mask = 0;
-        count = (u16)sub_DllBox_000003D8(dispatch->m_08, sink);
-        for (i = 0; i < count; i++) {
-            mask |= 1 << i;
-        }
-        for (row = 0; row < rows; row++) {
-            for (col = 0; col < cols; col++) {
-                index = base_in + row * 2 + col;
-                sub_DllBox_000132B4(dispatch, sink, kind, index);
-                if (sub_DllBox_00000180(sink) == 0) {
-                    mask &= 0xFFFF ^ (1 << index);
-                }
-            }
-        }
-        for (i = 0; (s32)(i) < (s32)(count); i++) {
-            if (mask & (1 << i)) {
-                for (j = 0; j < i; j++) {
-                    if (mask & (1 << j)) {
-                        continue;
-                    }
-                    mask = (mask ^ (1 << i)) | (1 << j);
-                    Show(self, record, panes, 1, i, j, 1);
-                    record++;
-                    break;
-                }
-            }
-        }
-    } }
-}
 }

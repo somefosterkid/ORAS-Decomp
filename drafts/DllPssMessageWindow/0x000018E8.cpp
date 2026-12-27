@@ -21,14 +21,17 @@ extern "C" undefined4 sub_DllPssMessageWindow_000018E8(u8 *param_1)
         ret = 1;
     } else {
         if (*(char *)(iVar2 + 0x90) == '\0') {
-            if (*(int *)(iVar2 + 0x84) != 5) {
+            s32 h1 = 1;
+            int * h2 = (int *)((u8)iVar2 + 0x84);
+            if (*h2 != 5) {
                 return 0;
             }
-            return 1;
+            return h1;
         }
         if (*(char *)(iVar2 + 0x90) != '\0') {
             ret = 0;
-            if (*(int *)(iVar2 + 0x84) == 0) {
+            s32 h0 = 0x84;
+            if (*(int *)(iVar2 + h0) == 0) {
                 if (*(char *)(iVar2 + 0x91) != '\0') {
                     return 1;
                 }

@@ -4,7 +4,7 @@
 #include "DllBattle/sub_DllBattle_0007A934.h"
 #include "DllBattle/Unk_DllBattle_000D2104.h"
 #include "DllBattle/Unk_DllBattle_0006783C.h"
-#include "DllBattle/Unk_DllBattle_struct_00005E64_A1.h"
+#include "DllBattle/Unk_DllBattle_PokeParam.h"
 
 // kept for its caller
 namespace u_0007A934 {
@@ -95,11 +95,11 @@ static inline u32 M2C_rev16(u32 x) { return ((x >> 8) & 0x00FF00FFU) | ((x << 8)
 extern "C" extern void sub_DllBattle_000003A8(u32 a, u32 b, u32 c);
 extern "C" u32 sub_DllBattle_00000420(...);
 extern "C" u32 sub_DllBattle_0006783C(Unk_DllBattle_0006783C *, u32);
-extern "C" u32 sub_DllBattle_0007A8BC(Unk_DllBattle_struct_00005E64_A1 *self, u32);
+extern "C" u32 sub_DllBattle_0007A8BC(Unk_DllBattle_PokeParam *self, u32);
 
 extern u8 data_DllBattle_000DC410[];
 
-extern "C" u32 sub_DllBattle_0007A934(Unk_DllBattle_struct_00005E64_A1 *self, u32 arg1) {
+extern "C" u32 sub_DllBattle_0007A934(Unk_DllBattle_PokeParam *self, u32 arg1) {
     const u8 *temp_r1_l;
     u16 arg2_0;
     u16 var_r0;
@@ -227,8 +227,9 @@ static __forceinline bool IsActive(const Unk_DllBattle_000D2104 *self, u32 id) {
 }
 
 extern "C" u32 sub_DllBattle_000D2104(Unk_DllBattle_000D2104 *self, u32 id) {
+    Unk_DllBattle_000D2104 * h0 = self;
     u32 id_c = id;
-    Unk_DllBattle_000D2104 * arg1_0 = self;
+    Unk_DllBattle_000D2104 * arg1_0 = h0;
     u32 arg2_1 = id_c;
     if (id_c >= 0x26) {
         sub_DllBattle_000003A8(0, 0, 0);
@@ -238,22 +239,22 @@ extern "C" u32 sub_DllBattle_000D2104(Unk_DllBattle_000D2104 *self, u32 id) {
         switch (id_c) {
         case 5:
             {
-                cond = self->m_1c[5];
-                if ((cond & 7) == 1 && (cond & 0x1f8) == 0x78) {
-                    u32 frac = Fraction(self, 4);
-                    return Fraction(self, 4) * self->m_b9;
+                cond = h0->m_1c[5];
+                if ((cond & 7) == 1 && ((u16)cond & 0x1f8) == 0x78) {
+                    u32 frac = Fraction(h0, 4);
+                    return Fraction(h0, 4) * h0->m_b9;
                 }
-                return Fraction(self, 3);
+                return Fraction(h0, 3);
             }
         case 4:
-            return Fraction(self, 3);
+            return Fraction(h0, 3);
         case 9:
-            if (IsActive(self, 2)) {
-                return Fraction(self, 2);
+            if (IsActive(h0, 2)) {
+                return Fraction(h0, 2);
             }
             break;
         case 10:
-            return Fraction(self, 2);
+            return Fraction(h0, 2);
         }
     }
     return 0;

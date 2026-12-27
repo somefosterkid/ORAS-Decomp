@@ -10,6 +10,19 @@ typedef u8 byte; typedef u16 ushort; typedef u32 uint; typedef u32 ulong; typede
 typedef int code(...);   // a function Ghidra could not type: called with whatever the call passes
 typedef unsigned long long ulonglong; typedef long long longlong; typedef unsigned long long undefined8;
 
+static __forceinline int * Value1(u8 *param_1_c84_1) { int *r = ( int * ) ( param_1_c84_1 + 0x520 ); return r; }
+static __forceinline int Step1(int *at_9, int iVar3, u8 *param_1_c84) {
+    {
+        iVar3 = (*(char *)(param_1_c84 + 0x4f3) < '\0') ? *(int *)(param_1_c84 + 0x514) : (*(int *)(param_1_c84 + 0x514) + *(int *)(param_1_c84 + 0x518)) / 2;
+        {
+            at_9 = Value1(param_1_c84);
+            *at_9 = iVar3;
+        }
+        *(undefined4 *)(param_1_c84 + 0x554) = *(undefined4 *)(param_1_c84 + 0x524);
+        *(int *)(param_1_c84 + 0x558) = iVar3 + 4;
+    }
+    return iVar3;
+}
 extern "C" undefined4 sub_DllKawaigari_00011AC0(u8 *param_1,u8 *param_2) {
     u8 *param_1_c84_in;
     s32 v5e4;
@@ -67,34 +80,25 @@ extern "C" undefined4 sub_DllKawaigari_00011AC0(u8 *param_1,u8 *param_2) {
     }
 bf_back42:
     ;
-    if (cVar1 < '\0') {
-        goto bf_late52;
-    }
-    {
-        *(undefined4 *)(param_2_c + 0x520) = *(undefined4 *)(param_2_c + 0x5b0);
-        *(undefined4 *)(param_2_c + 0x554) = *(undefined4 *)(param_2_c + 0x5cc);
-        *(undefined4 *)(param_2_c + 0x558) = *(undefined4 *)(param_2_c + 0x5e4);
-    }
-bf_back52:
-    ;
-    return 0;
-bf_late42:
-    {
-        iVar3 = (*(char *)(param_1_c84 + 0x4f3) < '\0') ? *(int *)(param_1_c84 + 0x514) : (*(int *)(param_1_c84 + 0x514) + *(int *)(param_1_c84 + 0x518)) / 2;
+    if (cVar1 >= '\0') {
         {
-            at_9 = (int *)(param_1_c84 + 0x520);
-            *at_9 = iVar3;
+            *(undefined4 *)(param_2_c + 0x520) = *(undefined4 *)(param_2_c + 0x5b0);
+            *(undefined4 *)(param_2_c + 0x554) = *(undefined4 *)(param_2_c + 0x5cc);
+            *(undefined4 *)(param_2_c + 0x558) = *(undefined4 *)(param_2_c + 0x5e4);
         }
-        *(undefined4 *)(param_1_c84 + 0x554) = *(undefined4 *)(param_1_c84 + 0x524);
-        *(int *)(param_1_c84 + 0x558) = iVar3 + 4;
+bf_back52:
+        ;
+        return 0;
+bf_late42:
+        ;
+        iVar3 = Step1(at_9, iVar3, param_1_c84);
+        goto bf_back42;
     }
-    goto bf_back42;
-bf_late52:
     {
-        if (*(char *)(param_2_c + 0x4f3) < '\0') {
-            iVar3 = *(int *)(param_2_c + 0x514);
-        } else {
+        if (!(*(char *)(param_2_c + 0x4f3) < '\0')) {
             iVar3 = (*(int *)(param_2_c + 0x514) + *(int *)(param_2_c + 0x518)) / 2;
+        } else {
+            iVar3 = *(int *)(param_2_c + 0x514);
         }
         {
             at_7 = (int *)(param_2_c + 0x520);

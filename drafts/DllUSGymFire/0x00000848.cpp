@@ -65,9 +65,8 @@ static __forceinline void ResetEnv(Unk_Gym848Sys *sys)
     }
 }
 
-static __forceinline Unk_Gym848Slot *GetSlot(Unk_Gym848Work *w, s32 g, s32 i)
-{
-    return i < 12 ? &w->m_3c[g][i] : 0;
+static __forceinline Unk_Gym848Slot *GetSlot(Unk_Gym848Work *const &w, const s32 &i) {
+    return i < 12 ? &w->m_3c[2][i] : 0;
 }
 
 static __forceinline void Call1(Unk_Gym848Out * const &a0, u32 a1, Unk_Gym848Sub * a2, Unk_Gym848Place * a3) { sub_DllUSGymFire_00000260(a0, a1, a2, a3); }
@@ -96,14 +95,15 @@ extern "C" s32 sub_DllUSGymFire_00000848(Unk_Gym848Self *self)
         if (sub_DllUSGymFire_00000198(sys)) {
             sub_DllUSGymFire_000001C8(0xA0177, 0, -1, 0);
             s32 i = self->m_20;
+            Unk_Gym848Work * h1 = self->m_1c;
             if (i < 12) {
-                Unk_Gym848Slot *s = &self->m_1c->m_3c[0][i];
+                Unk_Gym848Slot *s = &h1->m_3c[0][i];
                 if (s) {
                     s->m_0->v12(1);
                     s->m_0->v35(0, 1.0f);
                     s->m_0->v33(0, 0.0f);
                 }
-                t = &self->m_1c->m_3c[3][i];
+                t = &h1->m_3c[3][i];
                 if (t) {
                     t->m_0->v12(0);
                 }
@@ -116,7 +116,8 @@ extern "C" s32 sub_DllUSGymFire_00000848(Unk_Gym848Self *self)
             sub_DllUSGymFire_000001C0(model, 0x1000000);
         }
         if (self->m_20 < 12) {
-            Unk_Gym848Slot *s = &self->m_1c->m_3c[0][self->m_20];
+            Unk_Gym848Work * h6 = self->m_1c;
+            Unk_Gym848Slot *s = &h6->m_3c[0][self->m_20];
             Unk_Gym848Out out;
             if (s && s->m_0->v3d(0)) {
                 sub_DllUSGymFire_000001C0(model, 0x800);
@@ -129,9 +130,10 @@ extern "C" s32 sub_DllUSGymFire_00000848(Unk_Gym848Self *self)
                 Unk_Gym848Vec * arg1_1 = &pos;
                 sub_DllUSGymFire_00000258(model, arg1_1);
                 pos.y -= 216.0f;
+                f32 h4 = pos.x;
                 Unk_Gym848Place place;
                 place.m_0 = 0;
-                place.m_4.x = pos.x;
+                place.m_4.x = h4;
                 place.m_4.y = pos.y;
                 Part1(&place.m_4, pos.z, &place.m_14);
                 place.m_14.y = 0.0f;
@@ -139,13 +141,13 @@ extern "C" s32 sub_DllUSGymFire_00000848(Unk_Gym848Self *self)
                 place.m_20.x = 0.0f;
                 place.m_20.y = 1.0f;
                 place.m_20.z = 0.0f;
-                Unk_Gym848Sub *sub = self->m_18->m_10c;
-                Call1(&out, sub->m_7c, sub, &place);
+                Call1(&out, ((Unk_Gym848Sub *) (self->m_18->m_10c))->m_7c, ((Unk_Gym848Sub *) (self->m_18->m_10c)), &place);
                 sub_DllUSGymFire_00000268(model, &out);
                 sub_DllUSGymFire_00000270(model);
                 sub_DllUSGymFire_00000200(model)->m_29e = 1;
                 sub_DllUSGymFire_000001A8(sys, sub_DllUSGymFire_000001A0(9));
-                sub_DllUSGymFire_000001B0(model, 0, 0, 0.0f);
+                f32 h3 = 0.0f;
+                sub_DllUSGymFire_000001B0(model, 0, 0, h3);
                 sub_DllUSGymFire_000001C8(0xA000D, 0, -1, 0);
                 self->m_30++;
             }
@@ -159,22 +161,25 @@ extern "C" s32 sub_DllUSGymFire_00000848(Unk_Gym848Self *self)
         break;
     case 5:
         if (sub_DllUSGymFire_000001D8()) {
+            Unk_Gym848Work * h2 = self->m_1c;
             if (self->m_20 < 12) {
-                Unk_Gym848Slot *s = &self->m_1c->m_3c[0][self->m_20];
+                Unk_Gym848Slot *s = &h2->m_3c[0][self->m_20];
                 if (s) {
+                    s32 h0 = 1;
                     s->m_0->v33(0, 0.0f);
                     s->m_0->v35(0, 0.0f);
-                    s->m_0->v12(1);
+                    s->m_0->v12(h0);
                 }
             }
             sub_DllUSGymFire_00000278(&sub_DllUSGymFire_00000230(self->m_18)->m_aa0->m_1a4, 0);
             sub_DllUSGymFire_000001E0(model, 0x20000);
             sub_DllUSGymFire_00000280(model, 0x800000);
-            sub_DllUSGymFire_00000228(sub_DllUSGymFire_00000200(model), 1);
+            Unk_Gym848Model * h5 = model;
+            sub_DllUSGymFire_00000228(sub_DllUSGymFire_00000200(h5), 1);
             sub_DllUSGymFire_000001E0(model, 0x800);
             sub_DllUSGymFire_000001E0(model, 0x2000000);
             sub_DllUSGymFire_000001E0(model, 0x1000000);
-            sub_DllUSGymFire_00000F4C(self->m_1c, GetSlot(self->m_1c, 2, self->m_20));
+            sub_DllUSGymFire_00000F4C(self->m_1c, GetSlot(self->m_1c, self->m_20));
             self->m_30++;
         }
         break;

@@ -113,7 +113,7 @@ extern "C" void sub_main_00334BF0(u8 *arg0, u8 *arg1)
         temp_s23 = M2C_FIELD(arg1_14, f32 *, 0x4) * ((f32)M2C_FIELD(arg1_in, u8 *, 0xD) * 0.007874016f * val);
         var_r0 = (M2C_FIELD(arg1_in, u8 *, 0xE) <= 1U) ? (s32)M2C_FIELD(arg1_in, u8 *, 0xE) - 0x3F : (s32)M2C_FIELD(arg1_in, u8 *, 0xE) - 0x40;
         temp_s24 = M2C_FIELD(arg0, f32 *, 0x18) * M2C_FIELD(arg0, f32 *, 0xF4);
-        u8 v_F8 = M2C_FIELD(arg0, u8 *, 0xF8);
+        u8 v_F8 = M2C_FIELD(arg0, u8 *, 0x15);
         f32 val_2 = M2C_FIELD(arg1_in, f32 *, 0x1C);
         temp_s16 = val_2 + (M2C_FIELD(arg0, f32 *, 0x1C) + ((f32)var_r0 * 0.015873017f));
         if ((u32)M2C_FIELD(arg1_in, u8 *, 0xF) <= 0x3FU) {
@@ -128,7 +128,7 @@ extern "C" void sub_main_00334BF0(u8 *arg0, u8 *arg1)
         if (temp_r0_3 != -1) {
             var_r8 = temp_r0_3;
         }
-        var_s17 = (f32)M2C_FIELD(arg1_in, u8 *, 0x15) * 0.007874016f;
+        var_s17 = (f32)M2C_FIELD(arg1_in, u8 *, 0xf8) * 0.007874016f;
         if (temp_r0_3 != -1) {
             var_s17 = M2C_FIELD(arg0, f32 *, 0x28);
         }

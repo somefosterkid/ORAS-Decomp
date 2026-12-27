@@ -194,7 +194,6 @@ static __forceinline void Mtx34Slerp(Mtx34 *out, const Mtx34 *a, const Mtx34 *b,
 
 extern "C" void sub_DllSkyTrip_000046E4(Unk_DllSkyTrip_Flyer *self)
 {
-                Mtx34 *pLocal;
     if (!self->m_79[0] && !self->m_79[1]) {
         return;
     }
@@ -213,24 +212,27 @@ extern "C" void sub_DllSkyTrip_000046E4(Unk_DllSkyTrip_Flyer *self)
     f32 rate = (1.0f - sub_DllSkyTrip_000002C8(NW_MATH_RAD_TO_FIDX((f32)self->m_7c / (f32)self->m_80 * data_005A5730))) * 0.5f;
     for (u32 i = 0; i < 2; i++) {
         if (self->m_79[i]) {
+            s32 num;
             UsGymModel *model = self->m_b4[i];
             const Mtx34 *from = self->m_134[i];
-            s32 num = model->GetNodeNum();
+            num = model->GetNodeNum();
             Mtx34 world;
             Mtx34 *pWorld = &world;
             model->GetWorldMtx(pWorld);
             Mtx34 inv;
             sub_DllSkyTrip_00000310(&inv, pWorld);
-            for (s32 j = 0; j < num; j++) {
+            s32 j = 0;
+            while (j < num) {
                 const Mtx34 &src = from[j];
                 Mtx34 local;
-                pLocal = &local;
+                Mtx34 *pLocal = &local;
                 sub_DllSkyTrip_00000358(pLocal, model->GetNodeMtx(j));
                 sub_DllSkyTrip_00000318(pLocal, &inv, pLocal);
                 Mtx34 res;
                 Mtx34Slerp(&res, &src, pLocal, rate);
                 sub_DllSkyTrip_00000318(&res, &world, &res);
                 model->SetNodeMtx(j, &res);
+                j++;
             }
         }
     }

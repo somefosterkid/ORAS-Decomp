@@ -45,7 +45,8 @@ static __forceinline bool Ask1(s32 hit) {
 extern "C" void sub_DllKawaigariArrange_00005EC8(Vec3 *pos, Unk_DllKawaigariArrange_Obj_00005EC8 *self, void *slots, u32 anim, u32 index)
 {
     u32 *id = sub_DllKawaigariArrange_00004E28(self->m_2c, self->m_30);
-    sub_DllKawaigariArrange_00000430(pos, self->m_4, 0, *id);
+    void * h1 = self->m_4;
+    sub_DllKawaigariArrange_00000430(pos, h1, 0, *id);
     sub_DllKawaigariArrange_000001A0(self->m_4, 0, *id);
     pos->y -= 2.0f;
     if (pos->y > 80.0f) {
@@ -53,6 +54,7 @@ extern "C" void sub_DllKawaigariArrange_00005EC8(Vec3 *pos, Unk_DllKawaigariArra
     } else {
         pos->y = pos->y > -100.0f ? pos->y : -100.0f;
     }
+    pos = pos;
     if (pos->x > 160.0f) {
         pos->x = 160.0f;
     } else {
@@ -63,7 +65,7 @@ extern "C" void sub_DllKawaigariArrange_00005EC8(Vec3 *pos, Unk_DllKawaigariArra
     s32 r = sub_DllKawaigariArrange_000004E0(self->m_8, 0, anim, 1);
     if (r == 0 || r == 1 || r == 2 || r == 3) {
         u32 i;
-        for (i = 0; i < 3; i++) {
+        for (i = 0; i < 30; i++) {
             s32 hit = sub_DllKawaigariArrange_00000200(self->m_4, 0, data_DllKawaigariArrange_00008424[i], px, py, 0);
             if (hit == 0 && i == 0) {
                 hit = sub_DllKawaigariArrange_00000200(self->m_4, 0, data_DllKawaigariArrange_00008424[i], px, (u16)(py - 1), 0);

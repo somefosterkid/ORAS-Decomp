@@ -84,6 +84,7 @@ typedef s64 M2C_UNK64;
 extern "C" s32 sub_00126174(...);
 
 extern "C" void sub_main_00347A70(u8 *arg0) {
+    u8 * h6 = arg0;
     s32 uninit_r7;
     s32 var_r7;
     u32 temp_r6;
@@ -93,17 +94,23 @@ loop_0:
     s32 kHeld0 = 0;
     M2C_FIELD(arg0, s8 *, 0x30) = kHeld0;
     var_r4 = 0;
-    if ((temp_r6 = M2C_FIELD(arg0, s32 *, 0x14) * M2C_FIELD(arg0, s32 *, 0x18)) > kHeld0) {
+    s32 h4 = M2C_FIELD(arg0, s32 *, 0x14);
+    u32 h5 = M2C_FIELD(h6, s32 *, 0x18);
+    if ((temp_r6 = h5 * h4) > kHeld0) {
         M2C_FIELD(arg0, s32 *, 0x2C) = 0;
         var_r7 = 0x18;
     }
     M2C_FIELD(arg0, s8 *, 0x33) = kHeld0;
     if (temp_r6 > kHeld0) {
 loop_3:
-        if ((u32) (M2C_FIELD(arg0, s32 *, 0x14) * M2C_FIELD(arg0, s32 *, 0x18)) <= var_r4) {
-            sub_00126174(0, 0, 0);
+        s32 h0 = M2C_FIELD(arg0, s32 *, 0x14);
+        u32 h3 = M2C_FIELD(arg0, s32 *, 0x18);
+        if ((u32) (h0 * h3) <= var_r4) {
+            s32 h7 = (u16)0;
+            sub_00126174((s8)0, (s16)h7, 0);
         }
-        if (*(s32 *)(M2C_FIELD(arg0, s32 *, 0x20) + (var_r7 + (var_r4 * 0x1C))) == 0) {
+        u32 h1 = var_r4 * 0x1C;
+        if (*(s32 *)((var_r7 + (h1)) + M2C_FIELD(arg0, s32 *, 0x20)) == 0) {
             var_r4 += 1;
             if (var_r4 < temp_r6) {
                 goto loop_3;

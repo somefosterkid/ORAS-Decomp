@@ -1,53 +1,53 @@
+//@flags: fpreg
 //! 0x0054787C sub_main_0054787C
 #include "Unk_FloatCurve.h"
-#include "types.h"
 
 typedef Unk_CurveKeyHermite48 Key;
+typedef Unk_FloatCurve<Key> Curve;
 
-extern "C" bool sub_main_0054787C(Unk_FloatSegment* segment, const Unk_FloatCurve<Key>* curve, const Key* key, f32 offset,                               f32 frame) {
-    const Unk_FloatCurve<Unk_CurveKeyHermite48>*curve_t = (const Unk_FloatCurve<Unk_CurveKeyHermite48>*)curve;
-    const Unk_CurveKeyHermite48*key_t = (const Unk_CurveKeyHermite48*)key;
-    const Key*next;
-    f32 start;
-    f32 end;
-    f32 v0;
-    f32 v1;
-    f32 m0;
-    f32 m1;
-    next = key + 1;
-    start = Unk_MoveFrame(key_t->Frame(curve_t), offset, curve_t->startFrame);
-    end = Unk_MoveFrame(next->Frame(curve), offset, curve->startFrame);
+static __forceinline f32 ValueOf(const Key* k, f32 s, f32 o) { return (f32)(u32)(k->valueLow + (k->valueHigh << 8)) * s + o; }
+
+static __forceinline void SetLinear(Unk_FloatSegment* segment, f32 start, f32 end, f32 v0, f32 v1) {
+    segment->startFrame = start;
+    segment->endFrame = end;
+    Unk_FloatSegment* segment_in_2 = segment;
+    segment_in_2->coef[0] = v0;
+    segment_in_2->coef[1] = (v1 - v0) / (end - start);
+    Unk_FloatSegment* segment_in = segment_in_2;
+    segment_in->coef[2] = 0.0f;
+    segment_in_2->coef[3] = 0.0f;
+}
+
+static __forceinline void SetHermite(Unk_FloatSegment* segment, f32 start, f32 v0, f32 end, f32 v1, f32 m0, f32 m1) {
+    segment->startFrame = start;
+    segment->endFrame = end;
+    segment->coef[0] = v0;
+    segment->coef[1] = m0;
+    f32 difference = v0 - v1;
+    f32 length = end - start;
+    f32 inverse = 1.0f / length;
+    segment->coef[2] = (-2.0f * length * m0 - 3.0f * difference - length * m1) * (inverse * inverse);
+    segment->coef[3] = (2.0f * difference + length * m0 + length * m1) * (inverse * inverse * inverse);
+}
+
+extern "C" bool sub_main_0054787C(Unk_FloatSegment* segment, const Curve* curve, const Key* key, f32 offset, f32 frame) {
+    const Key* next = key + 1;
+    f32 start = Unk_MoveFrame(key->Frame(curve), offset, curve->startFrame);
+    f32 end = Unk_MoveFrame(next->Frame(curve), offset, curve->startFrame);
     if (frame < start || end <= frame) {
         return false;
     }
     segment->key = next;
     switch (curve->interpolation) {
     case 0:
-        {
-            v0 = key_t->Value(curve_t);
-            segment->startFrame = start;
-            segment->coef[1] = 0.0f;
-            segment->coef[2] = 0.0f;
-            segment->coef[3] = 0.0f;
-            segment->endFrame = end;
-            segment->coef[0] = v0;
+        segment->Set(start, end, ValueOf(key, curve->valueScale, curve->valueOffset), 0.0f, 0.0f, 0.0f);
         break;
-        }
     case 1:
-        {
-            v0 = key->Value(curve);
-            segment->Set(start, end, v0, (next->Value(curve) - v0) / (end - start), 0.0f, 0.0f);
-            break;
-        }
+        SetLinear(segment, start, end, ValueOf(key, curve->valueScale, curve->valueOffset), ValueOf(next, curve->valueScale, curve->valueOffset));
+        break;
     case 2:
-        {
-            v0 = key_t->Value(curve_t);
-            v1 = next->Value(curve);
-            m0 = key->OutSlope();
-            m1 = next->InSlope();
-            segment->SetHermite(start, end, v0, v1, m0, m1);
-            break;
-        }
+        SetHermite(segment, start, ValueOf(key, curve->valueScale, curve->valueOffset), end, ValueOf(next, curve->valueScale, curve->valueOffset), key->OutSlope(), next->InSlope());
+        break;
     }
     return true;
 }

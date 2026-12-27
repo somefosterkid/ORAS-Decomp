@@ -59,8 +59,9 @@ extern "C" s32 sub_DllBattle_000239B4(Unk_DllBattle_TypeChangeCtx *self, Unk_Dll
             }
             if (arg->m_07 == 0) {
                 u16 types = arg->m_types;
-                if ((types & 0x1F) == ((types >> 5) & 0x1F) && (types & 0x7C00) == 0x4800 && types != before) {
-                    sub_DllBattle_0007132C(self->m_0c, 0x6A, 0x383, arg_s->m_slot, types & 0x1F, 0xFFFF0000);
+                if ((types & 0x1F) == ((types >> 5) & 0x1F) && ((s8)types & 0x7C00) == 0x4800 && types != before) {
+                    u32 h0 = types & 0x1F;
+                    sub_DllBattle_0007132C(self->m_0c, 0x6A, 0x383, arg_s->m_slot, h0, 0xFFFF0000);
                 } else if (arg_s->m_08 != 0) {
                     sub_DllBattle_0007132C(self->m_0c, 0x69, 0x4A, 0xFFFF0000);
                 }

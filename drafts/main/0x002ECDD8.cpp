@@ -44,7 +44,7 @@ static __forceinline bool Ask1(Unk_SceneNodeList nodes) {
 extern "C" void sub_main_002ECDD8(Unk_SceneNodeList *list) {
     nw::gfx::ParticleSet *set;
     Unk_SceneNodeList nodes = *list;
-    while (!Ask1(nodes)) {
+    do {
         Unk_main_vtable_005DB6A0 *node = *nodes.m_Begin;
         switch (*((u32 *) (static_cast<u32 *>(node->m_8)))) {
         case 0x40000112:
@@ -84,5 +84,5 @@ extern "C" void sub_main_002ECDD8(Unk_SceneNodeList *list) {
             }
         }
         ++nodes.m_Begin;
-    }
+    } while (!Ask1(nodes));
 }

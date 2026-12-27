@@ -20,11 +20,15 @@ extern "C" s32 sub_main_0035B914(Unk_main_RowLayout *self, s32 *ids, s32 sel, f3
         ids[i] = i;
     }
     for (u32 i = 0; i < self->m_c - 1; i++) {
+        Unk_main_RowEntry * h2 = self->m_8;
         Vec3 top;
-        sub_main_004C64BC(&top, self, self->m_8[ids[i]].m_0);
+        sub_main_004C64BC(&top, self, h2[ids[i]].m_0);
         for (u32 j = i + 1; j < self->m_c; j++) {
+            s32 h1 = ids[j];
+            Unk_main_RowEntry * h0 = self->m_8;
             Vec3 cur;
-            sub_main_004C64BC(&cur, self, self->m_8[ids[j]].m_0);
+            Unk_main_RowEntry * h4 = h0;
+            sub_main_004C64BC(&cur, self, h4[h1].m_0);
             if (top.y < cur.y) {
                 SwapIds(ids[i], ids[j]);
                 top = cur;
@@ -34,13 +38,18 @@ extern "C" s32 sub_main_0035B914(Unk_main_RowLayout *self, s32 *ids, s32 sel, f3
     if (sel == -1) {
         Vec3 top;
         sub_main_004C64BC(&top, self, self->m_8[0].m_0);
+        u32 h3 = self->m_c;
         sel = 0;
         Vec3 pos;
-        for (u32 i = 1; i < self->m_c; i++) {
-            sub_main_004C64BC(&pos, self, self->m_8[i].m_0);
-            if (fabsf(top.y - self->m_20) > fabsf(pos.y - self->m_20)) {
-                sel = i;
-                top.x = pos.x;
+        s16 i = 1;
+        if (i < h3) {
+            for (; i < self->m_c; i++) {
+                sub_main_004C64BC(&pos, self, self->m_8[i].m_0);
+                f32 h5 = pos.y;
+                if (fabsf(top.y - self->m_20) > fabsf(h5 - self->m_20)) {
+                    sel = i;
+                    top.x = pos.x;
+                }
             }
         }
     }

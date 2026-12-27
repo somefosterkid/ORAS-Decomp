@@ -35,10 +35,10 @@ extern "C" Unk_DllField_000AB354_Info *sub_DllField_000AB354(Unk_DllField_000AB3
     void *h = self->m_10->m_d0;
     sub_DllField_00073D18(self, h, 0, arg->m_10, arg->m_2d);
     sub_DllField_00001030(h, 1, info->m_0, 5, 0, 1);
-    sub_DllField_00002C88(h, 2, info->m_1e);
+    sub_DllField_00002C88(reinterpret_cast<Unk_DllField_MsgFont_00054308 *>(h), 2, info->m_1e);
     Unk_DllField_000AB354_Self * r_ = SetName(h, 3, info->m_3e, info->m_20, self);
     sub_DllField_00073D18(self, h, 4, info->m_4, info->m_3f);
-    sub_DllField_00002C88(h, 5, info->m_3a);
+    sub_DllField_00002C88(reinterpret_cast<Unk_DllField_MsgFont_00054308 *>(h), 5, info->m_3a);
     if (info->m_3c != 0) {
         sub_DllField_00002BE0(h, 6, info->m_3c, 1);
     }

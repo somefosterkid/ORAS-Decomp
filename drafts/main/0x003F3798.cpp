@@ -84,10 +84,10 @@ template <class T, class U> static inline T M2C_bitcast(U x) { return sizeof(T) 
 
 
 extern "C" s32 sub_main_003F3798(u32 arg0) {
-    u32 temp_r1;
+    s16 temp_r1;
     u32 var_r2;
     u32 t3;
-    s8 r0v;
+    s16 r0v;
     temp_r1 = arg0 >> 0x18;
     var_r2 = 1;
     if (temp_r1 == 0x20) {
@@ -97,9 +97,11 @@ extern "C" s32 sub_main_003F3798(u32 arg0) {
         return 1;
     }
     switch (temp_r1) {
-        default:
+    default:
         if (!(temp_r1 == 0x27)) {
-            if (temp_r1 != 0x1F) goto block_12;
+            if (temp_r1 != 0x1F) {
+                goto block_12;
+            }
         }
         break;
 block_12:
@@ -110,16 +112,23 @@ block_12:
                 var_r2 = t3;
             }
         }
+        u32 h0 = temp_r1;
         if (!(var_r2 & 2)) {
             r0v = temp_r1;
-            if (temp_r1 == 0x27) break;
-            if (temp_r1 == 0x1F) break;
-            if (r0v == 9) break;
+            if (h0 == 0x27) {
+                break;
+            }
+            if (temp_r1 == 0x1F) {
+                break;
+            }
+            if (r0v == 9) {
+                break;
+            }
             return 0;
         }
         break;
-        case 0x23:
-        case 0x22:
+    case 0x23:
+    case 0x22:
         break;
     }
     return 1;

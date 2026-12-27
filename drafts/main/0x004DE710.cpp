@@ -88,8 +88,13 @@ extern "C" s32 sub_00126174(s32 a, s32 b, s32 c);
 extern "C" s32 sub_main_0012FE90(void* a, u32 b);
 
 
+//! 0x004DE710 sub_main_004DE710
 extern "C" s32 sub_main_004DE710(u8 *arg0) {
-    u8 * arg0_l = arg0;
+    u8* arg0_c12 = arg0;
+    u8* arg0_c94 = arg0_c12;
+    u8*arg0_c = arg0_c94;
+    u8* arg0_c2 = arg0_c;
+    u8 * arg0_l = arg0_c2;
     u8 *arg0_s = arg0_l;
     void *temp_r4;
     u16 temp_r0;
@@ -140,7 +145,9 @@ extern "C" s32 sub_main_004DE710(u8 *arg0) {
 block_30:
         {
             void * rc = (void *) (*M2C_FIELD(M2C_FIELD(arg0_s, u8 **, 0x89C), s32 **, 4) + 0x13140);
-            temp_r4 = rc;
+            void * rc_t12 = rc;
+            void * rc_t12_t18 = rc_t12;
+            temp_r4 = rc_t12_t18;
         }
         temp_r0_2 = M2C_FIELD(arg0_s, u16 *, 0x18);
         if ((u32) temp_r0_2 < 0x1388U) {

@@ -71,22 +71,31 @@ extern "C" int sub_main_0031404C(Unk_main_vtable_005DBC74 *param_1,int *param_2)
     if (iVar6 == 6) {
         return (int)param_1;
     }
+    int kHeld0 = 0;
+    s32 h4 = kHeld0;
     if (iVar6 == 7) {
         pvVar5 = param_1->m_170;
-        if (pvVar5 == (void *)param_1->m_174) {
+        void * h0 = (void *)param_1->m_174;
+        int * h2 = (int *)(iVar1 + 0x1c);
+        int h1 = *h2;
+        if (pvVar5 == h0) {
             piVar2 = (int *)(*(int *)(param_1->unk_5 + 3) + 0xb8);
             iVar6 = *piVar2;
             pvVar5 = (void *)((Unk_RelPtr *)(piVar2))->Get();
         }
-        piVar2 = (int *)((int)pvVar5 + *(int *)(iVar1 + 0x1c) * 4);
+        void * h3 = pvVar5;
+        s16 h7 = (u16)h1;
+        piVar2 = (int *)((int)h3 + (u8)h7 * 4);
         iVar1 = *piVar2;
-        if (iVar1 == 0) {
-            return 0;
+        int h6 = iVar1;
+        if (h6 == h4) {
+            return (s16)h4;
         }
-        return iVar1 + (int)piVar2;
+        s32 h5 = h6 + (int)piVar2;
+        return h5;
     }
     if (iVar6 != 8) {
-        return 0;
+        return kHeld0;
     }
     iVar6 = Step1(param_1, iVar1, pUVar3, puVar4, iVar7, ua_r5, iStack_18);
     return iVar6;

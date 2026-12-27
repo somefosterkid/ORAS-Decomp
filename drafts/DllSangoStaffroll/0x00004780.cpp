@@ -84,6 +84,7 @@ extern "C" void sub_DllSangoStaffroll_00004780(Roll *self) {
                 self->m_60 = obj;
                 LoadData(self);
                 config = self->m_20;
+                Roll * h1 = self;
                 if (self->m_20->m_0 == 0) {
                     if (self->m_20->m_4 == 0) {
                         self->m_68 = 0x2B2;
@@ -91,9 +92,9 @@ extern "C" void sub_DllSangoStaffroll_00004780(Roll *self) {
                     self->m_seq.Next();
                 } else {
                     if (self->m_20->m_0 == 3) {
-                    self->m_6c = 0x2B3;
-                }
-                    self->m_seq.Next();
+                        self->m_6c = 0x2B3;
+                    }
+                    h1->m_seq.Next();
                 }
                 self->m_seq.m_cont = true;
                 break;
@@ -130,12 +131,13 @@ extern "C" void sub_DllSangoStaffroll_00004780(Roll *self) {
                 break;
             }
         case 5:
-              self->m_30->m_b7 = (u8)(self->m_30->m_b7 & 0xFE);
-              self->m_3c->m_b7 = (u8)(self->m_3c->m_b7 & 0xFE);
+            self->m_30->m_b7 = (u8)(self->m_30->m_b7 & 0xFE);
+            self->m_3c->m_b7 = (u8)(self->m_3c->m_b7 & 0xFE);
             self->m_seq.Next();
             self->m_seq.m_cont = false;
             break;
         case 6:
+            Roll * h0 = self;
             {
                 allocator = sub_DllSangoStaffroll_000003E0(self->m_1c);
                 for (i = 0; i < 20; i++) {
@@ -155,7 +157,7 @@ extern "C" void sub_DllSangoStaffroll_00004780(Roll *self) {
                     self->m_24 = 0;
                 }
                 self->m_3c = 0;
-                self->m_38 = 0;
+                h0->m_38 = 0;
                 self->m_30 = 0;
                 self->m_2c = 0;
                 self->m_28 = 0;

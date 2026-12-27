@@ -85,19 +85,32 @@ extern s32 data_DllKawaigari_0010CD64;
 
 //! DllKawaigari:0x00040C04 sub_DllKawaigari_00040C04
 extern "C" u8 sub_DllKawaigari_00040C04(void) {
-    u8 *obj = M2C_FIELD(&data_DllKawaigari_0010CD64, u8 **, 0x10);
-    if (obj[0x1E9] != 0) {
+    s32 h3;
+    u8 *p;
+    s32 h4;
+    u8 * h1 = M2C_FIELD(&data_DllKawaigari_0010CD64, u8 **, 0x10);
+    if (h1[0x1E9] != 0) {
+        u16 h6 = M2C_FIELD(h1, u16 *, 0x1E4);
         u8 *b = M2C_FIELD(&data_DllKawaigari_0010CD64, u8 **, 4);
-        u32 x = M2C_FIELD(obj, u16 *, 0x1E4);
-        u32 y = M2C_FIELD(obj, u16 *, 0x1E6);
-        u32 n = ((x << 8) + 0xC000) - y;
-        u32 off = 0x3BC + n * 4;
-        u8 *p = M2C_FIELD(b + M2C_FIELD(b, s32 *, 0x130) * 4, u8 **, 0x128) + off;
+        u32 y = M2C_FIELD(h1, u16 *, 0x1E6);
+        s32 h5 = 0x3BC;
+        u32 h2 = 8;
+        u32 h7 = M2C_FIELD(b, s32 *, 0x130);
+        s32 h9 = h6 << h2;
+        s32 h0 = h7 * 4;
+        u8 * h8 = M2C_FIELD(b + h0, u8 **, 0x128);
+        b = h8;
+        s32 h12 = h9;
+        u32 n = ((h12) + 0xC000) - (u16)y;
+        p = b + (h5 + n * 4);
         if (p[0] == 0xFF) {
-            u8 r = p[1];
-            u8 g = p[2];
-            if ((r == g) && (p[3] == g)) {
-                return r;
+            h3 = p[1];
+            h0 = p[2];
+            h4 = h3;
+            s32 h10 = (u8)h4;
+            if ((h10 == h0) && (p[2] == p[3])) {
+                u8 h11 = p[1];
+                return h11;
             }
         }
     }

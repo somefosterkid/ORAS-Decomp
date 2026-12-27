@@ -93,24 +93,23 @@ extern "C" s32 sub_DllBattle_0006B2AC(s32 *arg0, u8 *arg1, s32 *arg2) {
     s32 temp_r0_6;
     s32 var_r0;
     s32 var_r0_2;
-    s32 var_r0_4;
-    u8 temp_r0;
     u8 temp_r0_7;
+    s32 var_r0_4;
     u8 temp_r1;
     u8 temp_r1_2;
     u8 var_r0_3;
     u8 var_r6;
-    u8 *temp_r0_2;
     u8 *temp_r0_3;
     u8 *temp_r0_4;
     u8 *temp_r0_5;
     u8 *temp_r5;
     u8 *var_r5;
+    u8 *temp_r0_2;
     if (!(M2C_FIELD(arg1, u8 *, 2) == 0)) {
         var_r0 = 0;
         goto block_29;
     }
-    temp_r0 = M2C_FIELD(arg1, u8 *, 0);
+    u8 temp_r0 = M2C_FIELD(arg1, u8 *, 0);
     if (!((u32) temp_r0 >= 4U)) {
         temp_r0_2 = (u8 *) (*arg0_c + (temp_r0 * 0xC));
         {
@@ -157,7 +156,8 @@ block_17:
     goto block_31;
 block_18:
     if (!(M2C_FIELD(arg1, u8 *, 3) != 0)) {
-        var_r6 = M2C_FIELD(temp_r5, u8 *, 9);
+        u8 * h0 = temp_r5;
+        var_r6 = M2C_FIELD(h0, u8 *, 9);
         goto block_21;
     }
     var_r6 = 3;
@@ -166,10 +166,11 @@ block_21:
 loop_22:
         temp_r0_5 = M2C_FIELD(temp_r5, u8 **, 4);
         temp_r1_2 = M2C_FIELD(arg1, u8 *, 1);
-        if ((u32) M2C_FIELD(temp_r0_5, u8 *, 0x18) <= (u32) temp_r1_2) {
+        u8 h2 = temp_r1_2;
+        if ((u32) M2C_FIELD(temp_r0_5, u8 *, 0x18) <= (u32) h2) {
             goto block_30;
         }
-        temp_r0_6 = M2C_FIELD((temp_r0_5 + (temp_r1_2 * 4)), s32 *, 0);
+        temp_r0_6 = M2C_FIELD((temp_r0_5 + (h2 * 4)), s32 *, 0);
         if (temp_r0_6 == 0) {
             goto block_30;
         }
@@ -180,7 +181,8 @@ loop_22:
         var_r0_4 = 0;
 block_27:
         s32 teq;
-        if ((teq = (var_r0_4) ^ 1, teq == 0)) {
+        s32 h1 = (var_r0_4) ^ 1;
+        if ((teq = h1, teq == 0)) {
             goto block_30;
         }
         var_r0 = 1;
@@ -188,8 +190,7 @@ block_29:
         return var_r0;
 block_30:
         temp_r0_7 = M2C_FIELD(arg1, u8 *, 1) + 1;
-        u8 temp_r0_7_t18 = temp_r0_7;
-        M2C_FIELD(arg1, u8 *, 1) = temp_r0_7_t18;
+        M2C_FIELD(arg1, u8 *, 1) = temp_r0_7;
         if ((u32) temp_r0_7 < (u32) var_r6) {
             goto loop_22;
         }

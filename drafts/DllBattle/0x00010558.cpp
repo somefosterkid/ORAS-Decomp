@@ -82,13 +82,9 @@ typedef s64 M2C_UNK64;
 
 extern "C" s32 sub_DllBattle_000003A8(u32 a, u32 b, u32 c);
 
-//! DllBattle:0x00010558 sub_DllBattle_00010558
-extern "C" s32 sub_DllBattle_00010558(u8 *arg0, s32 arg1, u8 *arg2) {
-    int k98 = 0;
-    s32 temp_r1;
+static inline s32 Part_sub_DllBattle_00010558(u8 *arg2, u8 *temp_r4) {
     s32 temp_r3;
     s32 temp_ip;
-    s32 temp_r6;
     s32 temp_r1_2;
     s32 temp_r1_2_c;
     s32 var_r1;
@@ -96,16 +92,6 @@ extern "C" s32 sub_DllBattle_00010558(u8 *arg0, s32 arg1, u8 *arg2) {
     u32 var_r3_2;
     u8 *temp_r0;
     u8 *temp_r2;
-    u8 *temp_r4;
-    temp_r1 = M2C_FIELD(arg2, s32 *, 0);
-    temp_r6 = M2C_FIELD(arg0, s32 *, 8);
-    if ((u32) (u8) temp_r1 >= 0x18U) {
-        sub_DllBattle_000003A8(0, 0, 0);
-    }
-    temp_r4 = (u8 *) (temp_r6 + ((u8) temp_r1 * 4));
-    if (M2C_FIELD(temp_r4, u8 **, 0x84) == 0) {
-        sub_DllBattle_000003A8(0, 0, 0);
-    }
     temp_r1_2 = M2C_FIELD(arg2, s32 *, 4);
     temp_r1_2_c = temp_r1_2;
     {
@@ -126,7 +112,7 @@ extern "C" s32 sub_DllBattle_00010558(u8 *arg0, s32 arg1, u8 *arg2) {
                 }
                 if (temp_ip == 4) {
                     var_r3 = temp_r3 << 0x11;
-block_19:
+block_19:;
                     u32 var_r3_t37 = var_r3;
                     var_r3_2 = var_r3_t37 >> 0x1A;
                 } else {
@@ -148,4 +134,30 @@ block_19:
         } while ((u32) var_r1 < 0x26U);
     }
     return 1;
+}
+//! DllBattle:0x00010558 sub_DllBattle_00010558
+extern "C" s32 sub_DllBattle_00010558(u8 *arg0, s32 arg1, u8 *arg2) {
+    int k98 = 0;
+    s32 temp_r1;
+    s32 temp_r3;
+    s32 temp_ip;
+    s32 temp_r6;
+    s32 temp_r1_2;
+    s32 temp_r1_2_c;
+    s32 var_r1;
+    u32 var_r3;
+    u32 var_r3_2;
+    u8 *temp_r0;
+    u8 *temp_r2;
+    u8 *temp_r4;
+    { s32 arg3_2 = 0; temp_r1 = M2C_FIELD(arg2, s32 *, arg3_2); }
+    temp_r6 = M2C_FIELD(arg0, s32 *, 8);
+    if ((u32) (u8) temp_r1 >= 0x18U) {
+        sub_DllBattle_000003A8(0, 0, 0);
+    }
+    temp_r4 = (u8 *) (temp_r6 + ((u8) temp_r1 * 4));
+    if (M2C_FIELD(temp_r4, u8 **, 0x84) == 0) {
+        sub_DllBattle_000003A8(0, 0, 0);
+    }
+    return Part_sub_DllBattle_00010558(arg2, temp_r4);
 }

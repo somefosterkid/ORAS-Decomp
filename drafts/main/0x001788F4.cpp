@@ -36,7 +36,8 @@ static inline void SetValue(Unk_sub_main_00188828 *self, const s32 &value) {
 }
 
 extern "C" void sub_main_001788F4(const char *file, s32 line, s32 code, s32 subcode) {
+    s32 subcode_c = subcode;
     Unk_main_SlotTable *table = data_006124E0.m_164;
     SetValue(&table->m_ac, code);
-    SetValue(&table->m_108, subcode);
+    SetValue(&table->m_108, subcode_c);
 }

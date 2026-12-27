@@ -44,25 +44,27 @@ extern "C" void sub_main_003C5D10(Unk_Rec44_003C5D10 *image, Unk_Rec44_003C5D10 
     bool b;
     u32 al;
     u32 inv;
+    Unk_PixelDesc_003C5804 overDesc;
     s32 x;
     s32 y;
     Unk_PixelDesc_003C5804 imageDesc;
-    Unk_PixelDesc_003C5804 overDesc;
     sub_main_003C6348(image_c, over, &imageDesc, &overDesc);
     s32 h = Value1(image_c->m_10);
     for (x = image_c->m_C - 1, h = image_c->m_10 - 1; x >= 0; x--) {
         for (y = h; y >= 0; y--) {
             Unpack(Read(over, over->m_20 + y, over->m_1C + x), &orr, &og, &ob, &oa);
-            Unpack(Read(image_c, y, x), &cr, &cg, &cb, &ca);
+            u32 h1 = ob * oa;
+            s32 h0 = y;
+            Unpack(Read(image_c, h0, x), &cr, &cg, &cb, &ca);
             inv = 1 - oa;
-            b = ob * oa + cb * inv;
+            b = h1 + cb * inv;
             r = orr * oa + cr * inv;
             al = ca + oa;
             g = cg * inv + (og * oa);
             if (al > 1) {
                 al = 1;
             }
-            Write(image_c, x, y, Pack(r, g, b, al));
+            Write(image_c, x, y, Pack(r, g, b, (s8)al));
         }
     }
 }

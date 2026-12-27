@@ -1,6 +1,7 @@
 //@flags: fpreg
 //! DllWazaOmoidashi:0x000048AC sub_DllWazaOmoidashi_000048AC
 #include "types.h"
+#include "Vec3.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
@@ -175,19 +176,53 @@ extern int data_0000627C;
 extern undefined4 data_00008E80;
 extern int data_00004C28;
 static __forceinline void Piece1(u8 *temp_r0) { M2C_FIELD ( temp_r0 , u8 * * , 0x78 ) = ( u8 * ) ( ( s32 * ) ( ( u8 * ) ( & data_DllWazaOmoidashi_00006B78 ) + 0x68 ) ) ; u8 * temp_r0_68 = temp_r0 + 0x68 ; M2C_FIELD ( temp_r0_68 , u8 * * , 0xC ) = ( u8 * ) ( ( s32 * ) ( ( u8 * ) ( & data_DllWazaOmoidashi_00006B78 ) + 0x50 ) ) ; }
+static inline u8 * Part_llWazaOmoidashi_000048AC(u8 *arg1, s32 *temp_r0_4, void *temp_r6, s32 var_r0_2, u8 *temp_r0) {
+    s32 *temp_r0_6;
+    s32 temp_sb;
+    s32 var_r0_3;
+    s32 var_r0_4;
+    temp_sb = M2C_FIELD(temp_r0_4, s32 *, 0x10);
+    var_r0_3 = sub_DllWazaOmoidashi_000001B0(0x18, temp_r6);
+    if (var_r0_3 != 0) {
+        var_r0_3 = sub_DllWazaOmoidashi_00000458(var_r0_3, M2C_FIELD(temp_r0, s32 **, 0x84));
+    }
+    M2C_FIELD(temp_r0, s32 *, 0xA4) = var_r0_3;
+    sub_DllWazaOmoidashi_00000460(var_r0_3, temp_r6, temp_sb, 1);
+    if (!(data_DllWazaOmoidashi_00008D80 & 1) && (sub_DllWazaOmoidashi_000001E0(&data_DllWazaOmoidashi_00008D80) != 0)) {
+        M2C_FIELD(&data_DllWazaOmoidashi_00008E80, f32 *, 0) = 0.0f;
+        M2C_FIELD(&data_DllWazaOmoidashi_00008E80, f32 *, 4) = -290.0f;
+        {
+            f32 *at = &M2C_FIELD(&data_DllWazaOmoidashi_00008E80, f32 *, 8);
+            *at = 0.0f;
+        }
+        M2C_FIELD(&data_DllWazaOmoidashi_00008E80, f32 *, 0xC) = 1.0f;
+        M2C_FIELD(&data_DllWazaOmoidashi_00008E80, f32 *, 0xC) = 1.0f;
+        M2C_FIELD(&data_DllWazaOmoidashi_00008E80, Vec3 *, 0x14).Set(0.0f, 0.0f, 0.0f);
+        sub_DllWazaOmoidashi_000001E8();
+    }
+    s32 r_ = sub_DllWazaOmoidashi_00000468(M2C_FIELD(temp_r0, s32 *, 0xA4), &data_DllWazaOmoidashi_00008E80, 0);
+    sub_DllWazaOmoidashi_00000470(M2C_FIELD(temp_r0, s32 *, 0xA4), 0);
+    sub_DllWazaOmoidashi_00004278(temp_r0, arg1, sub_DllWazaOmoidashi_00000478(M2C_FIELD(temp_r0, M2C_UNK32 *, 0x88)));
+    var_r0_4 = sub_DllWazaOmoidashi_000001B0(0xC, M2C_FIELD(M2C_FIELD(temp_r0, s32 **, 0x80), void **, 4));
+    if (var_r0_4 != 0) {
+        temp_r0_6 = M2C_FIELD(temp_r0, s32 **, 0x80);
+        var_r0_2 = sub_DllWazaOmoidashi_00000480(var_r0_4, M2C_FIELD(temp_r0_6, s32 *, 4), M2C_FIELD(temp_r0_6, s32 *, 8), M2C_FIELD(temp_r0, s32 *, 0x18), M2C_FIELD(temp_r0, s32 *, 0x58), M2C_FIELD(temp_r0, s32 **, 0x84), &data_0066EC9C, 0, 1, 0xA0, -0xA, 0, 0, 0);
+    }
+    M2C_FIELD(temp_r0, s32 *, 0x9C) = var_r0_4;
+    sub_DllWazaOmoidashi_00000488(var_r0_4, 0);
+    sub_DllWazaOmoidashi_00000490(M2C_FIELD(temp_r0, s32 *, 0x5C), M2C_FIELD(temp_r0, s32 *, 0x18), 0, &data_DllWazaOmoidashi_00006080, M2C_FIELD(temp_r0, s32 **, 0x80), (s32 *)1);
+    sub_DllWazaOmoidashi_00000498(M2C_FIELD(temp_r0, s32 *, 0x5C), M2C_FIELD(temp_r0, s32 *, 0x58), 1, 0, &data_DllWazaOmoidashi_00006088, M2C_FIELD(temp_r0, s32 **, 0x80), 0);
+    sub_DllWazaOmoidashi_000004A0(M2C_FIELD(temp_r0, s32 *, 0x5C), temp_r0 + 0x7C);
+    return temp_r0;
+}
 extern "C" u8 *sub_DllWazaOmoidashi_000048AC(s32 arg0, u8 *arg1, s32 arg2, s32 arg3, f32 arg4) {
     s32 *temp_r0_4;
-    s32 *temp_r0_6;
     s32 temp_r0_2;
     s32 temp_r0_3;
     void *temp_r6;
-    s32 temp_sb;
     s32 var_r0;
     s32 var_r0_2;
-    s32 var_r0_3;
-    s32 var_r0_4;
     u8 *temp_r0;
-    s32 *temp_r0_5;
     s32 arg2_in = arg2;
     {
         s32 arg5_2 = 0;
@@ -240,40 +275,5 @@ extern "C" u8 *sub_DllWazaOmoidashi_000048AC(s32 arg0, u8 *arg1, s32 arg2, s32 a
     sub_DllWazaOmoidashi_00000200(temp_r0, M2C_FIELD(temp_r0, s32 *, 0x90));
     temp_r0_4 = M2C_FIELD(temp_r0, s32 **, 0x80);
     temp_r6 = M2C_FIELD(temp_r0_4, void **, 4);
-    temp_sb = M2C_FIELD(temp_r0_4, s32 *, 0x10);
-    var_r0_3 = sub_DllWazaOmoidashi_000001B0(0x18, temp_r6);
-    if (var_r0_3 != 0) {
-        var_r0_3 = sub_DllWazaOmoidashi_00000458(var_r0_3, M2C_FIELD(temp_r0, s32 **, 0x84));
-    }
-    M2C_FIELD(temp_r0, s32 *, 0xA4) = var_r0_3;
-    sub_DllWazaOmoidashi_00000460(var_r0_3, temp_r6, temp_sb, 1);
-    if (!(data_DllWazaOmoidashi_00008D80 & 1) && (sub_DllWazaOmoidashi_000001E0(&data_DllWazaOmoidashi_00008D80) != 0)) {
-        M2C_FIELD(&data_DllWazaOmoidashi_00008E80, f32 *, 0) = 0.0f;
-        M2C_FIELD(&data_DllWazaOmoidashi_00008E80, f32 *, 4) = -290.0f;
-        {
-            f32 *at = &M2C_FIELD(&data_DllWazaOmoidashi_00008E80, f32 *, 8);
-            *at = 0.0f;
-        }
-        M2C_FIELD(&data_DllWazaOmoidashi_00008E80, f32 *, 0xC) = 1.0f;
-        M2C_FIELD(&data_DllWazaOmoidashi_00008E80, f32 *, 0x10) = 1.0f;
-        temp_r0_5 = (s32 *)((u8 *)(&data_DllWazaOmoidashi_00008E80) + 0x14);
-        M2C_FIELD(&data_DllWazaOmoidashi_00008E80, f32 *, 0x14) = 0.0f;
-        M2C_FIELD(temp_r0_5, f32 *, 4) = 0.0f;
-        M2C_FIELD(temp_r0_5, f32 *, 8) = 0.0f;
-        sub_DllWazaOmoidashi_000001E8();
-    }
-    s32 r_ = sub_DllWazaOmoidashi_00000468(M2C_FIELD(temp_r0, s32 *, 0xA4), &data_DllWazaOmoidashi_00008E80, 0);
-    sub_DllWazaOmoidashi_00000470(M2C_FIELD(temp_r0, s32 *, 0xA4), 0);
-    sub_DllWazaOmoidashi_00004278(temp_r0, arg1, sub_DllWazaOmoidashi_00000478(M2C_FIELD(temp_r0, M2C_UNK32 *, 0x88)));
-    var_r0_4 = sub_DllWazaOmoidashi_000001B0(0xC, M2C_FIELD(M2C_FIELD(temp_r0, s32 **, 0x80), void **, 4));
-    if (var_r0_4 != 0) {
-        temp_r0_6 = M2C_FIELD(temp_r0, s32 **, 0x80);
-        var_r0_2 = sub_DllWazaOmoidashi_00000480(var_r0_4, M2C_FIELD(temp_r0_6, s32 *, 4), M2C_FIELD(temp_r0_6, s32 *, 8), M2C_FIELD(temp_r0, s32 *, 0x18), M2C_FIELD(temp_r0, s32 *, 0x58), M2C_FIELD(temp_r0, s32 **, 0x84), &data_0066EC9C, 0, 1, 0xA0, -0xA, 0, 0, 0);
-    }
-    M2C_FIELD(temp_r0, s32 *, 0x9C) = var_r0_4;
-    sub_DllWazaOmoidashi_00000488(var_r0_4, 0);
-    sub_DllWazaOmoidashi_00000490(M2C_FIELD(temp_r0, s32 *, 0x5C), M2C_FIELD(temp_r0, s32 *, 0x18), 0, &data_DllWazaOmoidashi_00006080, M2C_FIELD(temp_r0, s32 **, 0x80), (s32 *)1);
-    sub_DllWazaOmoidashi_00000498(M2C_FIELD(temp_r0, s32 *, 0x5C), M2C_FIELD(temp_r0, s32 *, 0x58), 1, 0, &data_DllWazaOmoidashi_00006088, M2C_FIELD(temp_r0, s32 **, 0x80), 0);
-    sub_DllWazaOmoidashi_000004A0(M2C_FIELD(temp_r0, s32 *, 0x5C), temp_r0 + 0x7C);
-    return temp_r0;
+    return Part_llWazaOmoidashi_000048AC(arg1, temp_r0_4, temp_r6, var_r0_2, temp_r0);
 }

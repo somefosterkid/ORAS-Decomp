@@ -33,7 +33,7 @@ static __forceinline Unk_DllBattle_000051BC_Group *GetGroup(Unk_DllBattle_000051
     return &party->m_4[id];
 }
 
-static __forceinline int FindMember(const Unk_DllBattle_000051BC_Group *group, u8 id) {
+static __forceinline int FindMember(const Unk_DllBattle_000051BC_Group * const &group, u8 id) {
     int n = group->m_18;
     for (int i = 0; i < n; i++) {
         if (group->m_0[i]->m_19 == id) {
@@ -43,7 +43,7 @@ static __forceinline int FindMember(const Unk_DllBattle_000051BC_Group *group, u
     return -1;
 }
 
-static __forceinline void SetRecFlag(Unk_Rec36_DllBattle_0007A180 *rec, u8 value) {
+static __forceinline void SetRecFlag(Unk_Rec36_DllBattle_0007A180 * const &rec, u8 value) {
     rec->m_2 = value;
 }
 

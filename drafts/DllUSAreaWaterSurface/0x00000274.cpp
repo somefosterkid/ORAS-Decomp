@@ -115,7 +115,8 @@ extern "C" void sub_DllUSAreaWaterSurface_00000274(u8 *arg0) {
             if (t > 0.0f) {
                 f32 x = t - 0.014f;
                 M2C_FIELD(arg0_in, f32 *, 0x38) = x;
-                if (x <= 0.0f) {
+                if (!(x <= 0.0f)) {
+                } else {
                     x = 0.0f;
                 }
                 M2C_FIELD(arg0_in, f32 *, 0x38) = x;
@@ -126,15 +127,16 @@ extern "C" void sub_DllUSAreaWaterSurface_00000274(u8 *arg0) {
         s32 r = sub_DllUSAreaWaterSurface_00000180(0, 100.0f, k);
         if (!((r != 3) && (r != 4) && (r != 9))) {
             f32 t = M2C_FIELD(arg0, f32 *, 0x3C);
-            if (t < 1.0f) {
-                f32 x = t + 0.014f;
-                M2C_FIELD(arg0, f32 *, 0x3C) = x;
-                if (x > 1.0f) {
-                    x = 1.0f;
-                }
-                M2C_FIELD(arg0, f32 *, 0x3C) = x;
-                sub_DllUSAreaWaterSurface_000006F0(arg0, M2C_FIELD(arg0, s32 *, 0x34), k);
+            if (!(t < 1.0f)) {
+                return;
             }
+            f32 x = t + 0.014f;
+            M2C_FIELD(arg0, f32 *, 0x3C) = x;
+            if (x > 1.0f) {
+                x = 1.0f;
+            }
+            M2C_FIELD(arg0, f32 *, 0x3C) = x;
+            sub_DllUSAreaWaterSurface_000006F0(arg0, M2C_FIELD(arg0, s32 *, 0x34), k);
         } else {
             f32 x = 0.0f;
             f32 t = M2C_FIELD(arg0, f32 *, 0x3C);

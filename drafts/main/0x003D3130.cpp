@@ -34,7 +34,8 @@ static __forceinline void FindEntry(Unk_Rec56_0019C2E8 *rec, f32 height, u16 id,
 }
 
 extern "C" u16 sub_main_003D3130(Unk_sub_003D3130_Obj *self, u32 kind) {
-    u16 id = self->m_F0;
+    Unk_sub_003D3130_Obj * h0_0 = self;
+    u16 id = h0_0->m_F0;
     Unk_sub_003D3130_Actor *actor = sub_main_0019C360(self)->m_0C;
     if (kind == 9) {
         u8 value;
@@ -46,7 +47,8 @@ extern "C" u16 sub_main_003D3130(Unk_sub_003D3130_Obj *self, u32 kind) {
     Unk_sub_003D3130_Actor *actor_s = actor;
     sub_main_004DC8D4(actor_s, kind, &rec, 1);
     u16 result;
-    Unk_sub_003D3130_Actor * actor_in = actor_s;
+    Unk_sub_003D3130_Actor * h0_1 = actor_s;
+    Unk_sub_003D3130_Actor * actor_in = h0_1;
     FindEntry(&rec, actor_in->m_118, id, &result);
     return result;
 }

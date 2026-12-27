@@ -60,9 +60,12 @@ extern "C" void sub_DllTownmap_0000AEBC(int param_1,int param_2,uint param_3)
         uint uVar1;
         if (IsIndexValid(0, iVar3)) {
             do {
-                puVar4 = (undefined2 *)sub_DllTownmap_000003B8(*(undefined4 *)(param_1_c + 0x80),uVar7);
-                if ((iVar3 = sub_DllTownmap_00000648(*(undefined4 *)(param_1_c + 0x80),puVar4)) != 0) {
-                    puVar5 = (undefined4 *)sub_DllTownmap_00000650(*(undefined4 *)(param_1_c + 0x80),uVar7);
+                int h4 = param_1_c;
+                puVar4 = (undefined2 *)sub_DllTownmap_000003B8(*(undefined4 *)(h4 + 0x80),uVar7);
+                s32 h8 = param_1_c + 0x80;
+                uint h1 = uVar7;
+                if ((iVar3 = sub_DllTownmap_00000648(*(undefined4 *)(h8),puVar4)) != 0) {
+                    puVar5 = (undefined4 *)sub_DllTownmap_00000650(*(undefined4 *)(param_1_c + 0x80),h1);
                     iVar3 = sub_DllTownmap_00000258(*(undefined4 *)(param_1_c + 0x80),*puVar4);
                     uVar8 = 0;
                     while (uVar8 < param_3) {
@@ -71,12 +74,18 @@ extern "C" void sub_DllTownmap_0000AEBC(int param_1,int param_2,uint param_3)
                         }
                         puVar4 = (undefined2 *)(param_2 + uVar8 * 8);
                         int param_1_c_t60 = param_1_c;
+                        uint h7 = uVar8;
                         if ((iVar6 = sub_DllTownmap_00000258(*(undefined4 *)(param_1_c_t60 + 0x80),puVar4[1])) == iVar3) {
-                            uVar1 = 1 << (uVar8 & 0x1f);
-                            if ((puVar2[uVar8 >> 5] & uVar1) == 0) {
-                                puVar2[uVar8 >> 5] = uVar1 | puVar2[uVar8 >> 5];
-                                *(undefined2 *)(param_1_c + *(int *)(param_1_c + 0x6f0) * 0x10 + 0xb8) = *puVar4;
-                                *(undefined2 *)(param_1_c + *piVar9 * 0x10 + 0xba) = puVar4[2];
+                            s32 h0 = 1 << (uVar8 & 0x1f);
+                            uVar1 = h0;
+                            if ((puVar2[h7 >> 5] & uVar1) == 0) {
+                                s32 h9 = h7 >> 5;
+                                puVar2[h9] = uVar1 | puVar2[h7 >> 5];
+                                int h3 = param_1_c;
+                                s32 h10 = *(int *)(h3 + 0x6f0) * 0x10;
+                                *(undefined2 *)(h3 + h10 + 0xb8) = *puVar4;
+                                int h5 = *piVar9;
+                                *(undefined2 *)(param_1_c + h5 * 0x10 + 0xba) = puVar4[2];
                                 *(uint *)(param_1_c + *piVar9 * 0x10 + 0xbc) = (uint)*(byte *)(puVar4 + 3);
                                 *(int *)(param_1_c + *piVar9 * 0x10 + 0xb0) = iVar3;
                                 *(undefined4 *)(param_1_c + *piVar9 * 0x10 + 0xb4) = *puVar5;
@@ -96,12 +105,13 @@ extern "C" void sub_DllTownmap_0000AEBC(int param_1,int param_2,uint param_3)
     uVar7 = 0;
     for (;;) {
         undefined4 uVar10;
-        if (!(uVar7 < *(uint *)(param_1_c + 0x6f0))) {
+        int h6 = param_1_c;
+        if (!(uVar7 < *(uint *)(h6 + 0x6f0))) {
             break;
         }
-          iVar6 = param_1_c + uVar7 * 0x10;
+        iVar6 = param_1_c + uVar7 * 0x10;
         uVar7 = uVar7 + 1;
-          iVar3 = *(int *)(iVar6 + 0xb4);
+        iVar3 = *(int *)(iVar6 + 0xb4);
         uVar8 = uVar7;
         if (uVar7 < *(uint *)(param_1_c + 0x6f0)) {
             do {
@@ -125,7 +135,8 @@ extern "C" void sub_DllTownmap_0000AEBC(int param_1,int param_2,uint param_3)
                     *(undefined4 *)(iVar13 + 0xbc) = uVar12;
                     uVar10 = puVar2[1];
                     uVar11 = puVar2[2];
-                    uVar12 = puVar2[3];
+                    s32 h2 = puVar2[3];
+                    uVar12 = h2;
                     *(undefined4 *)(iVar6 + 0xb0) = *puVar2;
                     *(undefined4 *)(iVar6 + 0xb4) = uVar10;
                     *(undefined4 *)(iVar6 + 0xb8) = uVar11;

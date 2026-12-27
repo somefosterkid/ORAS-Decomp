@@ -204,7 +204,7 @@ loop_14:
             if (var_ip != 0) {
                 goto loop_14;
             }
-            M2C_FIELD(arg0, s32 *, 0xA0) = (s32) (M2C_FIELD((temp_r0_4 + 0x38), s32 *, 0x64) + (var_r1 + var_r2));
+            M2C_FIELD(arg0, s32 *, 0xA0) = (s32) (M2C_FIELD((temp_r0_4 + 0x0), s32 *, 0x64) + (var_r1 + var_r2));
             if ((u32) (sub_DllPuzzle_00000A18(*M2C_FIELD(arg0, s32 **, 0x40) + 8) + M2C_FIELD(arg0, s32 *, 0xA0)) <= 0x64U) {
                 goto block_17;
             }

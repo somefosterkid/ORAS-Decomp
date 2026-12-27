@@ -160,6 +160,7 @@ block_11:
         if (arg1 == 2) {
             goto block_32;
         }
+        s32 h1 = 0;
         if (arg1 == 3) {
             temp_r5 = M2C_FIELD(((u8 *)arg0), u8 **, 0xB0);
             sub_DllPorocCase_0000062C(temp_r5, 0);
@@ -197,7 +198,7 @@ block_25:
                 if (temp_r0_2 == 0) {
                     goto block_30;
                 }
-                Call2(temp_r0_2, 0);
+                Call2(temp_r0_2, h1);
             }
 block_30:
             M2C_FIELD(((u8 *)arg0), s32 *, 0xE0) = 0;
@@ -213,7 +214,8 @@ block_32:
     sub_DllPorocCase_00000594(sub_DllPorocCase_000004DC(((u8 *)arg0)), 0, 0x12C, 0);
     temp_r5_3 = M2C_FIELD(((u8 *)arg0), u8 **, 0xB0);
     if (temp_r5_3 != 0) {
-        sub_DllPorocCase_0000062C(temp_r5_3, 0);
+        s32 h0 = 0;
+        sub_DllPorocCase_0000062C(temp_r5_3, h0);
         temp_r0_3 = M2C_FIELD(temp_r5_3, s32 *, 0xBC);
         if (temp_r0_3 == 0) {
             goto block_37;

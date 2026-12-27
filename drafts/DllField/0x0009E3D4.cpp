@@ -227,7 +227,8 @@ loop_19:
         }
     } else {
         var_r4_4 = 0;
-        if ((s32) M2C_FIELD(arg0_c, s32 *, 0x8C) <= 0) {
+        s32 h0 = (s32) M2C_FIELD(arg0_c, s32 *, 0x8C) <= 0;
+        if (h0) {
             goto block_18;
         }
         do {

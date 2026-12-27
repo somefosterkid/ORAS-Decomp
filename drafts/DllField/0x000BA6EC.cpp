@@ -344,5 +344,5 @@ block_70:
 }
 
 extern "C" s32 sub_DllField_000BA6EC(u8 *arg0) {
-    return sub_DllField_000BA6EC_body(arg0, 2);
+    return sub_DllField_000BA6EC_body(arg0, 0);
 }

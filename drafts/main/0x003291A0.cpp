@@ -11,7 +11,7 @@ extern "C" void sub_main_00328E5C(nw::lyt::Material *self, u32 num);
 namespace nw {
 namespace lyt {
 
-static inline ColorRgba MakeColor(u8 r, u8 g, u8 b, u8 a) {
+static inline ColorRgba MakeColor(u8 g, u8 r, u8 b, u8 a) {
     ColorRgba c;
     c.r = r;
     c.g = g;
@@ -48,7 +48,7 @@ Material::Material(const res::Material &res, const ResBlockSet &set, bool shallo
     }
     for (int i = 0; i < 7; ++i) {
         const u8 *p = res.colors[i];
-        const ColorRgba c = MakeColor(p[0], p[1], p[2], p[3]);
+        const ColorRgba c = MakeColor(p[1], p[0], p[2], p[3]);
         m_colors[i] = c;
     }
     u32 offset = sizeof(res::Material);
@@ -93,7 +93,7 @@ Material::Material(const res::Material &res, const ResBlockSet &set, bool shallo
             sub_main_00325A64(&texMap);
             texMap.SetWrapMode(resTexMap.GetWarpModeS(), resTexMap.GetWarpModeT());
             sub_main_00325A64(&texMap);
-            texMap.SetFilter(Field(resTexMap.flagsS, 2, 3), Field(resTexMap.flagsT, 2, 3));
+            texMap.SetFilter((s16)Field(resTexMap.flagsS, 2, 3), Field(resTexMap.flagsT, 2, 3));
             sub_main_00325A64(&texMap);
             ++dstIdx;
         }

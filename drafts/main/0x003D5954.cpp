@@ -21,7 +21,7 @@ extern "C" void sub_main_003F7640(void *obj, u32 a, u32 b, u32 c);
 extern "C" u32 sub_main_003F7728(void *obj, u32 id);
 extern "C" void sub_main_003FF474(void *obj);
 extern "C" s32 sub_main_003FF7B4(void *obj);
-extern "C" void sub_main_003FF89C(void *obj, s32 a, s32 b, u32 id);
+extern "C" void sub_main_003FF89C(void *obj, s32 a, s32 b, u16 id);
 extern "C" u32 sub_main_00402D54(Unk_main_struct_00402D54 *obj);
 extern "C" s32 sub_main_00402FCC(Unk_main_struct_00402D54 *obj, u8 id, u32 a, u32 b);
 extern "C" void sub_main_00404D98(void *obj);

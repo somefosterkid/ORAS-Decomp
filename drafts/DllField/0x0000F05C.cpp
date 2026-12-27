@@ -30,14 +30,15 @@ extern "C" Unk_DllField_List7 *sub_DllField_000007D0(Unk_main_vtable_005D66D0 *a
 extern "C" Unk_DllField_Box sub_DllField_000005A0(Unk_DllField_ActorD4 &a0);
 extern "C" u32 sub_DllField_000005B0(Unk_DllField_ActorD4 &a0);
 extern "C" u32 sub_DllField_000005F0(Unk_DllField_ActorD4 &a0);
-extern "C" void sub_DllField_0000A0A4(Unk_DllField_Zone7 *zone, Unk_DllField_Box *box, u32 a2, u32 a3, s32 a4, s32 a5);
+extern "C" void sub_DllField_0000A0A4(Unk_DllField_Zone7 *zone, Unk_DllField_Box *box, u32 a2, u16 a3, s32 a4, s32 a5);
 
 static __forceinline void StartZone(Unk_DllField_Zone7 *zone, Unk_DllField_vtable_00106CE0 *self, u16 kind, u8 index) {
-    zone->m_owner = self;
-    zone->m_08 = sub_DllField_00000228(self);
-    zone->m_28 = 0;
-    zone->m_391a = kind;
-    zone->m_391c = index;
+    Unk_DllField_Zone7 * zone_in = zone;
+    zone_in->m_owner = self;
+    zone_in->m_08 = sub_DllField_00000228(self);
+    zone_in->m_391a = kind;
+    zone_in->m_28 = 0;
+    zone_in->m_391c = index;
 }
 
 static __forceinline void WalkActors(Unk_DllField_Zone7 *zz, Unk_main_vtable_005D66D0 *mgr, u8 idx) {
@@ -87,53 +88,88 @@ static __forceinline u32 Step1(u32 j, Unk_DllField_Zone7 *zone_in) {
     }
     return j;
 }
-extern "C" void sub_DllField_0000F05C(Unk_DllField_vtable_00106CE0 *self, Unk_main_vtable_005D66D0 *arg1, Unk_DllField_ZoneHolder *arg2) {
+extern "C" void sub_DllField_0000F05C(Unk_DllField_vtable_00106CE0 * self, Unk_main_vtable_005D66D0 * arg1, Unk_DllField_ZoneHolder * arg2) {
+    Unk_DllField_Zone7 *zone_in;
     u32 i;
     u32 j;
     u32 k;
     u32 n;
+    void * h0;
     for (i = 0; i < 3; i++) {
-        if (self->m_78 && self->m_79 != i) {
-            continue;
-        }
-        Unk_DllField_Zone7 *zone = 0;
-        void *mem = sub_DllField_000001F8(0x3948, arg2->m_4);
-        if (mem) {
-            zone = sub_DllField_0000D2EC(mem, arg2, self->m_7c, self->m_98, self->m_10, arg1, i, self->m_80, self->m_78);
-        }
-        Unk_DllField_Zone7 *zone_in = zone;
-        Unk_DllField_Zone7 * zone_in_self = zone_in;
-        self->m_zones[i] = zone_in_self;
-        u16 kind = data_DllField_000FD074[i];
-        StartZone(zone_in_self, self, kind, i);
-        j = Step1(j, zone_in);
-        MakePanel(zone_in_self);
-        Unk_DllField_Zone7 *z = self->m_zones[i];
-        for (k = 0; k < 100; k++) {
-            Unk_DllField_Slot7 &slot = z->m_slots[k];
-            slot.m_2c = 0;
-            slot.m_38 &= ~0x30000000;
-        }
-        for (n = 0; n < 3; n++) {
-            sub_DllField_00000498(z->m_08, z->m_28, data_DllField_000FD738[n], 0);
-        }
-        u8 idx = i;
-        data_DllField_0014244C.m_00 = 0;
-        data_DllField_0014244C.m_02 = 0;
+        u32 h3 = i;
+        u32 h2 = h3;
         {
-            Unk_DllField_Zone7 *zz = self->m_zones[i];
-    if (!sub_DllField_000007C8(arg1, idx)) {
-        Unk_DllField_List7 *list = sub_DllField_000007D0(arg1, idx);
-        if (list) {
-            for (Unk_DllField_Link7 *node = list->m_head.m_next; nw::ut::LinkIter<Unk_DllField_Link7>(node) != nw::ut::LinkIter<Unk_DllField_Link7>(&list->m_head); node = node->m_next) {
-                Unk_DllField_ActorD4 &actor = static_cast<Unk_DllField_ActorD4 &>(*node);
-                Unk_DllField_Box box;
-                box = sub_DllField_000005A0(actor);
-                u32 flags = sub_DllField_000005B0(actor);
-                sub_DllField_0000A0A4(zz, &box, sub_DllField_000005F0(actor), flags, 0, 1);
+            u8 *g_78 = &self->m_78;
+            if (self->m_78 && self->m_79 != h2) {
+                continue;
             }
-        }
-    }
+            void *mem = sub_DllField_000001F8(0x3948, arg2->m_4);
+            {
+                Unk_DllField_Zone7 *zone = 0;
+                if (mem) {
+                    h0 = mem;
+                    {
+                        u8 *g_78 = &self->m_78;
+                        zone = sub_DllField_0000D2EC(h0, arg2, self->m_7c, self->m_98, self->m_10, arg1, i, self->m_80, (*g_78));
+                    }
+                }
+                zone_in = zone;
+            }
+            Unk_DllField_Zone7 * zone_in_self = zone_in;
+            self->m_zones[i] = zone_in_self;
+            u16 kind = data_DllField_000FD074[i];
+            Unk_DllField_Zone7 * h1 = zone_in_self;
+            StartZone(h1, self, kind, (s8)i);
+            j = Step1(j, zone_in);
+            {
+                Unk_DllField_ZoneHolder *holder = zone_in_self->m_holder;
+                Unk_DllField_PanelDesc desc;
+                if (zone_in_self->m_state.m_38ea) {
+                    desc = data_DllField_000FD46C.m_2d8;
+                } else {
+                    s16 y = zone_in_self->m_391a + 0x1e;
+                    desc = data_DllField_000FD46C.m_2ec;
+                    desc.m_4.m_a = y;
+                }
+                void *sys = sub_DllField_000002A8();
+                void *panel = sub_DllField_000001F8(0x30, holder->m_4);
+                void *panel_r = panel != 0 ? sub_DllField_000007B8(panel, holder->m_4, sub_DllField_00000360(sys), zone_in_self->m_24, &desc, 0, 0, 0) : 0;
+                zone_in_self->m_20 = (Unk_WazaOmoidashiList *) panel_r;
+                sub_DllField_000007C0(panel_r, 1);
+            }
+            Unk_DllField_Zone7 *z = self->m_zones[i];
+            for (k = 0; k < 100; k++) {
+                Unk_DllField_Slot7 &slot = z->m_slots[k];
+                slot.m_2c = 0;
+                slot.m_38 &= ~0x30000000;
+            }
+            for (n = 0; n < 3; n++) {
+                u32 h4 = z->m_28;
+                sub_DllField_00000498(z->m_08, h4, data_DllField_000FD738[n], 0);
+            }
+            u8 idx = i;
+            data_DllField_0014244C.m_00 = 0;
+            data_DllField_0014244C.m_02 = 0;
+            {
+                Unk_DllField_Zone7 *zz = self->m_zones[i];
+                Unk_main_vtable_005D66D0 * h5 = arg1;
+                if (!sub_DllField_000007C8(h5, idx)) {
+                    Unk_DllField_List7 *list = sub_DllField_000007D0(h5, idx);
+                    if (list) {
+                        for (Unk_DllField_Link7 *node = list->m_head.m_next; nw::ut::LinkIter<Unk_DllField_Link7>(node) != nw::ut::LinkIter<Unk_DllField_Link7>(&list->m_head); node = node->m_next) {
+                            u32 flags;
+                            Unk_DllField_ActorD4 &actor = static_cast<Unk_DllField_ActorD4 &>(*node);
+                            Unk_DllField_Box box;
+                            box = sub_DllField_000005A0(actor);
+                            Unk_DllField_Zone7 * zz_in = zz;
+                            flags = sub_DllField_000005B0(actor);
+                            const s32 &k_2 = 1;
+                            
+                            sub_DllField_0000A0A4(zz_in, &box, sub_DllField_000005F0(actor), (u16)flags, 0, k_2);
+                        }
+                    }
+                }
+            }
         }
     }
     self->m_90 = 0;

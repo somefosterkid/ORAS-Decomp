@@ -95,6 +95,7 @@ float k2 = val1_1 ;
 Vec3SetT < f32 > ( & M2C_FIELD ( temp_r0_3 , Vec3 * , 4 ) , k1 , k2 , k3 ) ; } 
 }
 extern "C" void sub_main_004FED34(void) {
+    s32 *at_8;
     s32 temp_r0_2;
     s32 temp_r1_2;
     u8 *temp_r0;
@@ -119,10 +120,11 @@ extern "C" void sub_main_004FED34(void) {
     M2C_FIELD(temp_r0, s8 *, 2) = 0xFF;
     M2C_FIELD(temp_r0, u8 *, 3) = 0xFF;
     temp_r1 = temp_r0 - 0x10;
-    temp_r0_2 = M2C_FIELD(temp_r1, s32 *, 0xC);
+    s32 h0 = M2C_FIELD(temp_r1, s32 *, 0xC);
+    temp_r0_2 = h0;
     M2C_FIELD(temp_r1, s32 *, 0x43) = temp_r0_2;
     {
-        s32 *at_8 = &M2C_FIELD(temp_r1, s32 *, 0x77);
+        at_8 = &M2C_FIELD(temp_r1, s32 *, 0x77);
         *at_8 = temp_r0_2;
     }
     M2C_FIELD(temp_r1, s32 *, 0xAB) = temp_r0_2;
@@ -132,7 +134,7 @@ extern "C" void sub_main_004FED34(void) {
     M2C_FIELD(temp_r1, s32 *, 0x17B) = temp_r0_2;
     temp_r1_2 = M2C_FIELD(temp_r1, s32 *, 0x10);
     M2C_FIELD(temp_r1, s32 *, 0x1AF) = temp_r1_2;
-    M2C_FIELD(temp_r1, s32 *, 0x1E3) = temp_r0_2;
+    M2C_FIELD(temp_r1, s32 *, 0x1E3) = (s8)temp_r0_2;
     M2C_FIELD(temp_r1, s32 *, 0x217) = temp_r0_2;
     M2C_FIELD(temp_r1, s32 *, 0x24B) = temp_r1_2;
     M2C_FIELD(temp_r1, s32 *, 0x27F) = temp_r1_2;
@@ -154,13 +156,13 @@ extern "C" void sub_main_004FED34(void) {
         float k4 = kept3;
         Vec3SetT<f32>(&M2C_FIELD(temp_r0_4, Vec3 *, 4), k4, kept2, kept2);
     }
-    temp_r0_5 = (s32 *)((u8 *)(&data_0062FA50) + 0x30);
+    temp_r0_5 = (s32 *)((u8 *)(&data_0062FA50) + 0x1c);
     M2C_FIELD(&data_0062FA50, f32 *, 0x30) = 0.0f;
     Vec3SetT<f32>(&M2C_FIELD(temp_r0_5, Vec3 *, 4), kept2, kept3, kept2);
     temp_r0_6 = (s32 *)((u8 *)(&data_0062FA50) + 0x40);
     M2C_FIELD(&data_0062FA50, f32 *, 0x40) = kept2;
     Vec3SetT<f32>(&M2C_FIELD(temp_r0_6, Vec3 *, 4), kept2, 0.0f, kept2);
-    temp_r0_7 = (s32 *)((u8 *)(&data_0062FA50) + 0x50);
+    temp_r0_7 = (s32 *)((u8 *)(&data_0062FA50) + 0x4c);
     M2C_FIELD(&data_0062FA50, f32 *, 0x50) = 0.0f;
     Vec3SetT<f32>(&M2C_FIELD(temp_r0_7, Vec3 *, 4), kept3, kept3, kept2);
 }

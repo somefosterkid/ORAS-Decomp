@@ -14,6 +14,7 @@ static inline bool HasEnding(u32 length, const u16 *const &name, const u16 *endi
 
 //! 0x00412418 sub_main_00412418
 extern "C" void sub_main_00412418(Unk_FileEntryList_00412418 *list, u8 archive, const u16 *path, u32 kinds) {
+    Unk_FileEntryList_00412418 * list_in;
     s32 kept = 4;
     list->Truncate(0);
     Unk_FileFinder_00417354 finder;
@@ -57,7 +58,7 @@ extern "C" void sub_main_00412418(Unk_FileEntryList_00412418 *list, u8 archive, 
                                     }
                                 }
                                 if (p == list->m_14) {
-                                    Unk_FileEntryList_00412418 * list_in = list;
+                                    list_in = list;
                                     list_in->PushBack(Unk_FileEntry_00412418(number, kind));
                                 }
                                 break;

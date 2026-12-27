@@ -48,7 +48,8 @@ extern "C" s32 sub_main_00359D48(Unk_main_RowLayout *o) {
     }
     const u32 *slow = data_0057A6F0[0];
     const u32 *fast = data_0057A6F0[1];
-    if (Period(o, slow, fast) == o->m_6f) {
+    const u32 * h0 = fast;
+    if (Period(o, slow, h0) == o->m_6f) {
         sub_main_0035BB68(o);
         o->m_1c += o->m_6e;
         o->m_68 = o->m_1c;
@@ -62,7 +63,8 @@ extern "C" s32 sub_main_00359D48(Unk_main_RowLayout *o) {
         CountStep(o);
         return 0;
     }
-    if (o->m_6f == 0) {
+    s8 h1 = o->m_6f;
+    if (h1 == 0) {
         sub_main_00359AE8(o, o->m_18);
     }
     Scroll(o, o->m_6e, slow, fast);

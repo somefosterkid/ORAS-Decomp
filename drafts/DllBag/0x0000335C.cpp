@@ -61,8 +61,8 @@ extern "C" s32 sub_DllBag_0000335C(Unk_sub_DllBag_0000335C_Arg0 *self) {
             if (sub_DllBag_000004C0(sub->m_C, 0x10, 0) || sub_DllBag_000004C0(sub->m_C, 0x20, 0) || sub_DllBag_00000250(sub->m_10)) {
                 sub_DllBag_00000268(0x60000, 0, -1, 0);
                 for (u32 i = 0; i < 6; i++) {
-                    work->m_C8[i] = sub_DllBag_00000448(work->m_58, i);
-                }
+                    { void * *g_58 = &work->m_58; work->m_C8[i] = sub_DllBag_00000448((*g_58), i); }
+}
                 sub_DllBag_00012328(work->m_0, work->m_C8, 1, 1, &self->m_5C);
                 work->m_C6++;
             }
@@ -87,17 +87,19 @@ extern "C" s32 sub_DllBag_0000335C(Unk_sub_DllBag_0000335C_Arg0 *self) {
                 return 0xF;
             case 0:
                 sub_DllBag_00009158(work->m_0, 0xA, work->m_58, work->m_D8, 0, &self->m_5C);
-                return ChangeState(self, 0x1F);
+                s32 h0 = 0x1F;
+                return ChangeState(self, (s8)h0);
             case 1:
                 work->m_104 = work->m_D8;
                 sub_DllBag_00009158(work->m_0, 3, work->m_58, work->m_D8, 0, &self->m_5C);
+                s32 h1 = 0x1B;
                 work->m_128 = 3;
-                return ChangeState(self, 0x1B);
+                return ChangeState(self, (s8)h1);
             case 2:
                 break;
             case 3:
                 {
-s32 out0;
+                    s32 out0;
                     s32 out1;
                     sub_DllBag_000004D0(work->m_DC, part->m_4, work->m_130->m_4);
                     void * arg1_2 = part->m_0->m_2C;
@@ -105,12 +107,15 @@ s32 out0;
                     if (sub_DllBag_000004D8(work->m_58, work->m_DC, arg1_2, &out0, arg1_4)) {
                         UseItem(self, work->m_4C);
                         sub_DllBag_0000F648(self, 0);
-                        { s32 *g_44 = &self->m_44; (*g_44) = 0x26;
-                        self->m_4C = 0;
-                        sub_DllBag_00000270(2, 0, 8, 0);
-                        self->m_48 = 1;
-                        return 2; }
+                        {
+                            s32 h2 = 1;
+                            { s32 *g_44 = &self->m_44; (*&(*g_44)) = 0x26;
+                            self->m_4C = 0;
+                            sub_DllBag_00000270(2, 0, 8, 0);
+                            self->m_48 = h2;
+                            return 2; }
 }
+                    }
                     if (UseItem(self, work->m_4C)) {
                         return 0xF;
                     }

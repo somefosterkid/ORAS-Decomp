@@ -94,28 +94,30 @@ static __forceinline void Call1(Unk_StreamBuf * const &a0, s16 * const &a1, cons
 extern "C" s32 sub_main_002034E8(u8 *arg0, u16 *arg1, u32 arg2) {
     s16 sp0;
     u8 * arg0_l = arg0;
-    u16 * arg1_l = arg1;
-    u32 arg2_l = arg2;
     s32 kept = -1;
     s32 (*temp_r1_2)();
     s32 (*temp_r1_3)();
+    u32 arg2_l = arg2;
     s16 *temp_r4;
-    s32 *temp_r0;
     s16 *temp_r0_2;
     s32 temp_r0_3;
     s16 *temp_r0_3_p;
+    arg1 = arg1;
     s32 var_r5;
     u16 *var_r0;
-    s16 temp_r1;
+    s32 temp_r1;
     u32 var_r7;
-    var_r7 = arg2_l;
-    if (arg1_l != 0) {
-        u16 * arg1_in = arg1_l;
+    arg2 = arg2_l;
+    var_r7 = arg2;
+    s32 *temp_r0;
+    if (arg1 != 0) {
+        s32 h1 = 0;
+        u16 * arg1_in = arg1;
         u8 * arg0_in = arg0_l;
-        var_r0 = arg1_l;
         if (var_r7 > 0x10000U) {
             var_r7 = 0x10000;
         }
+        var_r0 = arg1;
         var_r5 = 1;
         if (*arg1_in != 0) {
             do {
@@ -128,22 +130,26 @@ extern "C" s32 sub_main_002034E8(u8 *arg0, u16 *arg1, u32 arg2) {
                     var_r5 += 3;
                 }
                 var_r0 = (u16 *)((u8 *)(var_r0) + 2);
-            } while (*var_r0 != 0);
+            } while ((u8)*var_r0 != 0);
         }
-        temp_r0 = _Z12sub_00184910j(var_r5 + 4);
+        s32 h4 = var_r5;
+        temp_r0 = _Z12sub_00184910j(h4 + 4, var_r0);
         temp_r4 = (s16 *)((s32 *)((u8 *)(temp_r0) + 4));
-        *temp_r0 = var_r5;
-        sub_main_001882B8(arg1_in, temp_r4, var_r5);
-        s32 var_r5_in = var_r5;
         u32 var_r7_in = var_r7;
-        u32 rhs = (u32) (var_r5_in - 1);
+        s32 h5 = var_r5;
+        *temp_r0 = h5;
+        sub_main_001882B8(arg1_in, temp_r4, h5);
+        s32 var_r5_in = h5;
+        u32 h2 = var_r5_in - 1;
+        u32 rhs = (u32) (h2);
         s32 ret;
         {
             s8 *at_0 = (s8 *)temp_r4 + var_r5_in - 1;
             *at_0 = 0;
         }
-        u32 val = (u32) (var_r7_in - 1);
-        if (val < rhs) {
+        arg2 = (u32) (var_r7_in - h1);
+        s16 * h3 = temp_r4;
+        if (arg2 < rhs) {
             M2C_FIELD(arg0_in, s8 *, 4) = 1;
             if ((temp_r4 != 0) && (temp_r0_2 = (s16 *)((u8 *)(temp_r4) - 4), (temp_r0_2 != 0))) {
                 temp_r1_2 = *(s32 (**)())((s16 *)((u8 *)(temp_r0_2) - 8));
@@ -157,11 +163,12 @@ extern "C" s32 sub_main_002034E8(u8 *arg0, u16 *arg1, u32 arg2) {
         } else {
             sp0 = (s16) var_r5_in;
             Call1(M2C_FIELD(arg0_in, Unk_StreamBuf **, 8), &sp0, 2, kept);
-            Piece1(arg0_in, temp_r4, var_r5_in);
+            Piece1(arg0_in, h3, var_r5_in);
             if (temp_r4 != 0) {
                 temp_r0_3_p = (s16 *)((u8 *)(temp_r4) - 4);
+                s16 * h0 = temp_r0_3_p;
                 if (temp_r0_3_p != 0) {
-                    temp_r1_3 = *(s32 (**)())((u8 *)temp_r0_3_p - 8);
+                    temp_r1_3 = *(s32 (**)())((u8 *)h0 - 8);
                     if (temp_r1_3 != 0) {
                         temp_r1_3();
                     } else {

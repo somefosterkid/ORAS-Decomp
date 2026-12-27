@@ -41,10 +41,9 @@ static __forceinline void StartFade(Unk_DllField_9E060 *self, f32 value)
     Unk_DllField_9E060_Fade fade;
     fade.m_0 = 0x1E;
     {
-        f32 arg1_2 = 1.0f;
         f32 arg1_1 = 1.0f;
         f32 arg1_0 = 1.0f;
-        fade.m_4 = Vec3Init(arg1_0, arg1_1, arg1_2);
+        fade.m_4 = Vec3Init(arg1_0, arg1_1, 1.0f);
     }
     fade.m_10 = value;
     fade.m_14 = 0x30000;
@@ -57,7 +56,8 @@ static __forceinline void StartFade(Unk_DllField_9E060 *self, f32 value)
 static __forceinline void Piece1(Unk_DllField_9E060 *self, Unk_DllField_9E060_Setup1d4 setup, Unk_main_Heap *heap) { void * view = self -> m_100 -> m_5c ; setup . m_24 = view ; self -> m_1d4 = new ( heap ) Unk_DllField_9E060_Part1d4 ; }
 extern "C" s32 sub_DllField_0009DBB8(Unk_DllField_9E060 *self, s32 state)
 {
-    Unk_DllField_9E060_Info *info = self->m_60->m_1c;
+    Unk_DllField_9E060_Owner * h3 = self->m_60;
+    Unk_DllField_9E060_Info *info = h3->m_1c;
     Unk_DllField_9E060_Model *model = info->m_28;
     switch (state) {
     case 0:
@@ -69,11 +69,16 @@ extern "C" s32 sub_DllField_0009DBB8(Unk_DllField_9E060 *self, s32 state)
                 self->m_140 = src->u.pos;
             } else {
                 u32 cell = src->u.m_cell >> 16;
+                u32 h4 = cell & 0xff;
+                f32 h9 = self->m_110;
                 f32 x = (f32)(cell >> 8);
-                f32 z = (f32)(cell & 0xff);
-                self->m_140.x = self->m_110 * x + self->m_110 * 0.5f;
+                f32 z = (f32)(h4);
+                f32 h10 = h9 * z;
+                f32 h2 = x;
+                f32 h1 = self->m_110 * h2;
+                self->m_140.x = h1 + h9 * 0.5f;
                 self->m_140.y = 0.0f;
-                self->m_140.z = self->m_110 * z + self->m_110 * 0.5f;
+                self->m_140.z = h10 + 0.5f * h9;
             }
             self->m_164 = new (self->m_4) Unk_DllField_0001B3E4(self);
             s32 value = sub_DllField_00004BF0(model);
@@ -81,22 +86,23 @@ extern "C" s32 sub_DllField_0009DBB8(Unk_DllField_9E060 *self, s32 state)
             u8 dir = entrance->m_6;
             sub_DllField_00001D50(self->m_164->m_c, dir);
             self->m_1f8 = self->m_164;
-            self->m_104 = new (self->m_4) Unk_DllField_9E060_Part104(self);
+            Unk_DllField_9E060 * h6 = self;
+            h6->m_104 = new (h6->m_4) Unk_DllField_9E060_Part104(h6);
             void *arg = self->m_60->m_1c->m_18c;
             Unk_DllField_9E060_Setup1d4 setup;
             setup.m_4 = 0;
             setup.m_8 = 0;
             setup.m_c = self->m_100->m_34;
-            setup.m_10 = sub_DllField_000004F0(self->m_60);
-            Unk_main_Heap *heap = self->m_4;
-            setup.m_14 = self->m_164;
             Unk_DllField_9E060 * self_in = self;
+            setup.m_10 = sub_DllField_000004F0(self->m_60);
+            setup.m_14 = self->m_164;
             setup.m_18 = self->m_60->m_1c->m_20;
             setup.m_1c = self_in->m_10c;
-            setup.m_20 = self->m_104;
-            setup.m_28 = self->m_60;
-            Piece1(self, setup, heap);
-            sub_DllField_00098078(self->m_1d4, self->m_4, self->m_10, arg, setup);
+            Unk_DllField_9E060_Setup1d4 h7 = setup;
+            h7.m_20 = self->m_104;
+            h7.m_28 = self->m_60;
+            Piece1(self, h7, self->m_4);
+            sub_DllField_00098078(self->m_1d4, self->m_4, self->m_10, arg, h7);
             self->m_178 = self->m_60->m_28;
             StartFade(self, sub_DllField_00004BF8(self->m_60->m_1c->m_10));
             void *loader = self->m_60->m_54;
@@ -110,24 +116,25 @@ extern "C" s32 sub_DllField_0009DBB8(Unk_DllField_9E060 *self, s32 state)
         state = 2;
         break;
     case 2:
+        Unk_DllField_9E060 * h8 = self;
         {
-            void *loader = self->m_60->m_54;
-            sub_DllField_00004C18(self->m_178);
+            void *loader = h8->m_60->m_54;
+            sub_DllField_00004C18(h8->m_178);
             sub_DllField_00004C20(loader);
-            if (sub_DllField_00004C28(self->m_178) && sub_DllField_00004C30(loader) && sub_DllField_00099470(self->m_1d4)) {
+            if (sub_DllField_00004C28(h8->m_178) && sub_DllField_00004C30(loader) && sub_DllField_00099470(h8->m_1d4)) {
                 sub_DllField_00004A88(loader, info->m_20, model->m_c);
                 u32 *flags = &info->m_0->m_eb0;
-                sub_DllField_0001EED0(self->m_1cc, self->m_24, self->m_2c, self->m_ec, self->m_60->m_2c, flags);
-                sub_DllField_0001EE30(self->m_1cc, self->m_100->m_34, 0, 4);
-                sub_DllField_0009BD2C(self);
-                sub_DllField_0009CED4(self);
+                sub_DllField_0001EED0(h8->m_1cc, h8->m_24, h8->m_2c, h8->m_ec, h8->m_60->m_2c, flags);
+                sub_DllField_0001EE30(h8->m_1cc, h8->m_100->m_34, 0, 4);
+                sub_DllField_0009BD2C(h8);
+                sub_DllField_0009CED4(h8);
                 state = 3;
             }
             break;
         }
     default:
         state = 3;
-        break;
     }
-    return state;
+    s32 h0 = state;
+    return h0;
 }

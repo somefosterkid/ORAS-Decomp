@@ -7,10 +7,12 @@ extern "C" nw::gfx::LightSetObject *sub_main_003171E0(const nw::gfx::LightSetObj
     using nw::gfx::LightSetObject;
     using nw::gfx::Light;
     void *memory = allocator->Alloc(sizeof(LightSetObject), 4);
-    LightSetObject *lightSet = new (memory) LightSetObject(allocator, 0);
+    nw::os::IAllocator * h0_0 = allocator;
+    LightSetObject *lightSet = new (memory) LightSetObject(h0_0, 0);
     if (description->IsFixed()) {
+        s32 h0_1 = 4;
         const u32 size = sizeof(Light *) * description->lightCount;
-        Light **elements = static_cast<Light **>(allocator->Alloc(size, 4));
+        Light **elements = static_cast<Light **>(allocator->Alloc(size, h0_1));
         lightSet->m_VertexLights = nw::ut::AllocMoveArray<Light *>(elements, description->lightCount, allocator);
     } else {
         lightSet->m_VertexLights = nw::ut::AllocMoveArray<Light *>(allocator);

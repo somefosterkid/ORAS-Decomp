@@ -84,56 +84,58 @@ extern "C" void *sub_main_0012BB30(void *heap, s32 size, s32 align, s32 flag);
 extern "C" void sub_main_00170414(u8 *p);
 extern "C" u8 data_006173F0[];
 
+static inline s32 HeaderSize(u8 *arc) {
+    u8 **question = sub_main_00128DB4(arc, M2C_FIELD(arc, u8 ***, 4));
+    s32 pos = M2C_FIELD(*question, s32 (**)(u8 **), 0x20)(question);
+    if (question != 0) {
+        M2C_FIELD(*question, void (**)(u8 **), 4)(question);
+    }
+    s32 size = 0;
+    sub_main_001288DC(arc, pos, 4, &size, 0);
+    return size;
+}
 extern "C" void sub_main_00128B7C(u8 *arg0, u8 **arg1) {
-    s32 sp4;
     u8 **obj;
     u8 **obj2;
-    u8 **first;
     u8 **temp_r8;
     void *fp;
     void *arr;
     s32 (*elems)[3];
-    s32 n;
     u32 count;
     u32 i;
     if (sub_main_00124394(arg0 + 0x6C) != 0) {
         obj = M2C_FIELD(arg0, u8 ***, 4);
         temp_r8 = M2C_FIELD(*obj, u8 **(**)(u8 **), 0x34)(obj);
-        first = sub_main_00128DB4(arg0, M2C_FIELD(arg0, u8 ***, 4));
-        n = M2C_FIELD(*first, s32 (**)(u8 **), 0x20)(first);
-        if (first != 0) {
-            M2C_FIELD(*first, void (**)(u8 **), 4)(first);
-        }
-        sp4 = 0;
-        s32 r_ = sub_main_001288DC(arg0, n, 4, &sp4, 0);
-        u8 ** temp_r8_in = temp_r8;
-        u8 * arg0_in = arg0;
-        s32 arg3_1 = sp4;
-        fp = sub_main_0012BB30(temp_r8_in, arg3_1, M2C_FIELD(*temp_r8_in, s32 (**)(u8 **), 0x1C)(temp_r8_in), 1);
-        u8 ** arg1_in = arg1;
-        sub_main_001288DC(arg0_in, 0, sp4, fp, 0);
-        obj2 = sub_main_00128DB4(arg0_in, temp_r8);
+        s32 size = HeaderSize(arg0);
+        u8 ** h3 = temp_r8;
+        u8 ** temp_r8_in = h3;
+        fp = sub_main_0012BB30(temp_r8_in, size, M2C_FIELD(*temp_r8_in, s32 (**)(u8 **), 0x1C)(temp_r8_in), 1);
+        s32 size_in1 = size;
+        sub_main_001288DC(arg0, 0, size_in1, fp, 0);
+        obj2 = sub_main_00128DB4(arg0, h3);
         M2C_FIELD(*obj2, void (**)(u8 **, void *), 8)(obj2, fp);
-        if (M2C_FIELD(arg0_in, void **, 0x3C) != 0) {
-            operator delete(M2C_FIELD(arg0_in, void **, 0x3C));
-            M2C_FIELD(arg0_in, void **, 0x3C) = 0;
+        if (M2C_FIELD(arg0, void **, 0x3C) != 0) {
+            operator delete(M2C_FIELD(arg0, void **, 0x3C));
+            M2C_FIELD(arg0, void **, 0x3C) = 0;
         }
         count = M2C_FIELD(*obj2, u32 (**)(u8 **), 0xC)(obj2);
         s32 arg2_1 = count * sizeof(s32[3]);
-        arr = sub_main_0012BB30(arg1_in, arg2_1, M2C_FIELD(*arg1_in, s32 (**)(u8 **), 0x1C)(arg1_in), 1);
+        u8 ** h2 = arg1;
+        arr = sub_main_0012BB30(h2, arg2_1, M2C_FIELD(*h2, s32 (**)(u8 **), 0x1C)(h2), 1);
         elems = (s32 (*)[3])arr;
         for (i = 0; i < count; i++) {
             elems[i][0] = M2C_FIELD(*obj2, s32 (**)(u8 **, u32, s32), 0x10)(obj2, i, M2C_FIELD(data_006173F0, s32 *, 0x4C));
             elems[i][1] = M2C_FIELD(*obj2, s32 (**)(u8 **, u32, s32), 0x14)(obj2, i, M2C_FIELD(data_006173F0, s32 *, 0x4C));
-            elems[i][2] = M2C_FIELD(*obj2, s32 (**)(u8 **, u32, s32), 0x1C)(obj2, i, M2C_FIELD(data_006173F0, s32 *, 0x4C));
+            u32 h4 = M2C_FIELD(data_006173F0, s32 *, 0x4C);
+            elems[i][2] = M2C_FIELD(*obj2, s32 (**)(u8 **, u32, s32), 0x1C)(obj2, i, h4);
         }
-        M2C_FIELD(arg0_in, void **, 0x3C) = arr;
-        M2C_FIELD(arg0_in, s16 *, 0x34) = (s16)M2C_FIELD(*obj2, u32 (**)(u8 **), 0xC)(obj2);
-        M2C_FIELD(arg0_in, s32 *, 0x38) = M2C_FIELD(*obj2, s32 (**)(u8 **), 0x18)(obj2);
+        M2C_FIELD(arg0, void **, 0x3C) = arr;
+        M2C_FIELD(arg0, s16 *, 0x34) = (s16)M2C_FIELD(*obj2, u32 (**)(u8 **), 0xC)(obj2);
+        M2C_FIELD(arg0, s32 *, 0x38) = M2C_FIELD(*obj2, s32 (**)(u8 **), 0x18)(obj2);
         if (obj2 != 0) {
             M2C_FIELD(*obj2, void (**)(u8 **), 4)(obj2);
         }
         operator delete(fp);
-        sub_main_00170414(arg0_in + 0x4C);
+        sub_main_00170414(arg0 + 0x4C);
     }
 }

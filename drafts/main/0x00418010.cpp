@@ -27,7 +27,13 @@ extern "C" s32 sub_main_00418010(Unk_main_Obj_004183EC *self, u32 index, u8 *dst
     Unk_Block_002CD3C4 parts[2];
     Unk_Rec20_002CD2B4 entry;
     Unk_Rec48_002CD3C4 header;
-    if (!sub_main_002CD3C4(self->m_8, &header, self->m_1c.m_data, self->m_1c.m_size) || !header.m_22 || header.m_28 < 2) {
+    if (!sub_main_002CD3C4(self->m_8, &header, self->m_1c.m_data, self->m_1c.m_size)) {
+        return 0;
+    }
+    if (!header.m_22) {
+        return 0;
+    }
+    if (header.m_28 < 2) {
         return 0;
     }
     if (!sub_main_002CD2B4(&entry, &header, index)) {

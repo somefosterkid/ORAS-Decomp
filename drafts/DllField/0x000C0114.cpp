@@ -58,7 +58,7 @@ extern "C" s32 sub_DllField_000C0114(Unk_DllField_000C0114_Self *self)
     r_ = sub_DllField_000005C8(self->m_60);
     p = sub_DllField_000051B0();
     Unk_Key16_0016BD7C twinVec[2];
-    twinVec[1] = sub_DllField_000005A0(r_);
+    twinVec[1] = sub_DllField_000005A0(unit);
     Unk_Key16_0016BD7C pos;
     p_in_2 = p;
     pos = sub_DllField_000005A0(r_);

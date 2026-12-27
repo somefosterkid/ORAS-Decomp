@@ -16,6 +16,7 @@ void sub_main_0032A3C8(nw::lyt::Drawer *drawer, const nw::lyt::Vec2f *pos, const
 
 extern "C" void sub_main_00325EA0(const nw::lyt::WindowSizeView *self, nw::lyt::Drawer *drawer, const nw::lyt::Vec2f *basePt,
                                   const nw::lyt::WindowFrame *frames, const nw::lyt::WindowFrameSize *fs, u32 alpha) {
+    nw::lyt::DrawerState *state;
     const f32 x = basePt->x;
     const f32 y = basePt->y;
     nw::lyt::WindowFrameQuad quads[8];
@@ -62,9 +63,9 @@ extern "C" void sub_main_00325EA0(const nw::lyt::WindowSizeView *self, nw::lyt::
     quads[7].pos.y = y_in - h + bt_in;
     quads[7].size.x = w - l - r_in;
     quads[7].size.y = bt_in;
-    const u32 *part = data_005B10AC.m_part;
     const u32 *flip = data_005B10AC.m_flip;
-    nw::lyt::DrawerState *state = drawer->m_state;
+    const u32 *part = data_005B10AC.m_part;
+    state = drawer->m_state;
     for (int i = 0; i < 8; i++) {
         const nw::lyt::WindowFrame &frame = frames[i];
         nw::lyt::Material *mat = frame.m_material;

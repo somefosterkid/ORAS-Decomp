@@ -93,8 +93,10 @@ static __forceinline f32 GetHeight(Vec3 *normal, f32 x, f32 z) {
     Unk_003C05D0_HeightMgr *mgr = M2C_FIELD(&data_005F5014, Unk_003C05D0_HeightMgr **, 0xC);
     Unk_003C05D0_HeightSource *source = mgr->m_8;
     if (source != 0) {
+        Vec3 * normal_in = normal;
         f32 height;
-        if (source->vf_00(&height, normal, x, z)) {
+        Unk_003C05D0_HeightSource * source_in = source;
+        if (source_in->vf_00(&height, normal_in, x, z)) {
             return height;
         } else {
             return data_005A430C;
@@ -118,12 +120,11 @@ static __forceinline void SetState(Unk_003C05D0_Entry *const &entry, s32 state) 
 extern "C" void sub_main_003C05D0(Unk_003C05D0 *self) {
     s32 count;
     Unk_003C05D0_Entry *entry;
-    f32 minHeight;
-    f32 maxHeight;
     s32 i;
-    Unk_003C05D0_Node *node;
-    Unk_003C05D0_Node *end;
     Vec3 *endNormal;
+    Unk_003C05D0_Node *node;
+    f32 maxHeight;
+    Unk_003C05D0_Node *end;
     f32 nodeY;
     f32 height;
     f32 endHeight;
@@ -140,8 +141,8 @@ extern "C" void sub_main_003C05D0(Unk_003C05D0 *self) {
     if (count == 0) {
         return;
     }
+    f32 minHeight = 100000.0f;
     entry = self->m_44;
-    minHeight = 100000.0f;
     maxHeight = -100000.0f;
     for (i = 0; i < count; i++, entry++) {
         if (entry->m_5c & 0x80) {
@@ -159,7 +160,8 @@ extern "C" void sub_main_003C05D0(Unk_003C05D0 *self) {
                 SetState(entry, 0);
                 continue;
             }
-            endHeight = GetHeight(endNormal, end->m_30.m[0][3], end->m_30.m[2][3]);
+            Unk_003C05D0_Node * h4 = end;
+            endHeight = GetHeight(endNormal, h4->m_30.m[0][3], h4->m_30.m[2][3]);
             if (endHeight == data_005A430C) {
                 SetState(entry, 0);
                 continue;
@@ -172,8 +174,10 @@ extern "C" void sub_main_003C05D0(Unk_003C05D0 *self) {
                 root = self->m_40;
                 offset = root->m_0.m[1][3];
                 for (n = node; n != root; n = parent, parent = parent->m_b4) {
+                    s32 h2 = 0;
                     Vec3 pos;
-                    sub_main_004CFFF4(&parent->m_30.m[0][0], &pos.x, n->m_b0);
+                    f32 * arg1_1 = &pos.x;
+                    sub_main_004CFFF4(&parent->m_30.m[h2][h2], arg1_1, n->m_b0);
                     offset += pos.y;
                 }
                 endOffset = end->m_30.m[1][3] - node->m_30.m[1][3] + offset;
@@ -187,17 +191,20 @@ extern "C" void sub_main_003C05D0(Unk_003C05D0 *self) {
                 if (height < minHeight) {
                     minHeight = MinF(height, minHeight);
                 }
-                if (maxHeight < height) {
-                    maxHeight = height;
+                f32 h3 = height;
+                if (maxHeight < h3) {
+                    maxHeight = h3;
                 }
                 endY = endHeight + endOffset;
                 SetState(entry, 2);
-                entry->SetHeights(y, endY);
+                f32 h0 = y;
+                entry->SetHeights(h0, endY);
             } else {
                 y = height + offset;
-                t = M2C_FIELD(entry, u8 *, 0x5D);
+                s8 h1 = M2C_FIELD(entry, u8 *, 0x5D);
+                t = h1;
                 if (nodeY - y < 1.0f) {
-                    endY = endHeight + endOffset;
+                    endY = endOffset + endHeight;
                     SetState(entry, 1);
                     entry->SetHeights(y, endY);
                 } else {

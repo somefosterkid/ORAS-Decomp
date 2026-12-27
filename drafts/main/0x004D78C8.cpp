@@ -20,17 +20,32 @@ public:
     virtual void Query(f32 *outA, s32 *outB, u8 id, f32 y, f32 x, u8 flag);
 };
 extern "C" void sub_main_004D78C8(Unk_4D78C8_Obj *self, Unk_4D78C8_Arg *arg, s32 *b, f32 *a) {
+    Unk_4D78C8_Arg * h12 = arg;
+    a = a;
     f32 val;
     s32 idx;
     u32 id;
-    f32 *a_l = a;
-    Unk_4D78C8_Arg *arg_l = arg;
+    Unk_4D78C8_Arg *arg_l = h12;
     Unk_4D78C8_Obj *self_s = self;
-    id = arg_l->id & 0xff;
+    id = (s8)(arg_l->id & 0xf3);
+    f32 * h10 = a;
+    f32 h0 = arg_l->y;
     {
-        u32 id_in = id;
-        self->Query(&val, &idx, id_in, arg_l->y, arg_l->x, 1);
+        id = id;
+        Unk_4D78C8_Obj * h13 = self;
+        f32 h14 = arg_l->x;
+        h13->Query(&val, &idx, id, h0, h14, 1);
     }
     f32 val_t77 = val;
-    self_s->Query(a_l, b, 1, val_t77 < 0.0f ? -9.0f : 9.0f, 9.0f, arg_l->id);
+    f32 h4 = val_t77 < 0.0f ? -9.0f : 9.0f;
+    f32 h1 = 9.0f;
+    b = b;
+    s32 * h2 = b;
+    f32 * h15 = h10;
+    u32 h8 = (u8)arg_l->id;
+    f32 * h9 = h15;
+    Unk_4D78C8_Obj * h7 = self_s;
+    f32 * h3 = h9;
+    h9 = h3;
+    h7->Query(h9, h2, 1, h4, h1, h8);
 }

@@ -14,7 +14,7 @@ void *sub_DllSecretBaseQR_00000270(u32 size, Unk_sub_main_004F2D98_Arg1 *heap, u
 void sub_DllSecretBaseQR_00000278(void *dst, u32 size);
 void sub_DllSecretBaseQR_00000280(SecretBaseQRSource *dst);
 void sub_DllSecretBaseQR_00000290(void *dst, const void *src, u32 size);
-void *sub_DllSecretBaseQR_00000298(u32 heap, u32 size, u32 align);
+void *sub_DllSecretBaseQR_00000298(Unk_main_Heap *heap, u32 size, u32 align);
 void sub_DllSecretBaseQR_000002A0(void *dst, const SecretBaseQRRecord *src, u32 size);
 Unk_main_vtable_005D4860 *sub_DllSecretBaseQR_000002A8(void *p);
 u32 sub_DllSecretBaseQR_000002B0(u32 size, s32 a, s32 b);

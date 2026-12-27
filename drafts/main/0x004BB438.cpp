@@ -92,7 +92,7 @@ static inline void AddChunk(s32 *total, s32 *rec, s32 count, s32 size) {
 }
 
 static inline void AddChunkChecked(s32 *total, s32 *rec, s32 count, s32 size, s32 pad) {
-    s32 bytes;
+    s8 bytes;
     if (count == 0 || size == 0) {
         bytes = 0;
         count = 0;
@@ -130,14 +130,16 @@ extern "C" void sub_main_004BB438(u8 *arg0, s32 *arg1, s32 *arg2) {
     arg1[1] = 0;
     arg1[2] = 0;
     arg1[3] = 0;
+    s32 h0_0 = 0;
     arg1[4] = 0;
     arg1[5] = 0;
     stride = 0x12;
     u8 * arg0_in = arg0;
     stride += *arg2_t * 7 * 2;
     stride = (stride + 0x11) & ~3;
-    AddChunk(&arg1[0], &arg1[6], M2C_FIELD(arg0_in, u16 *, 0x38), 0x154);
-    AddArrayChecked(arg1_t, 1, 1, arg0_t->m_num38, stride * 8, 0xF);
+    AddChunk(&arg1[h0_0], &arg1[6], M2C_FIELD(arg0_in, u16 *, 0x38), 0x154);
+    u16 h0_1 = arg0_t->m_num38;
+    AddArrayChecked(arg1_t, 1, 1, h0_1, stride * 8, 0xF);
     {
         s32 *total;
         rec = &arg1[10];

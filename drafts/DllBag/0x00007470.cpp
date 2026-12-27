@@ -37,7 +37,8 @@ extern "C" s32 sub_DllBag_00007470(Unk_DllBag_D9E8_This *self, s16 id, s32 arg) 
         }
         sub_DllBag_0000C824(self, id);
         win->m_0->m_40 = id;
-        win->m_0->m_42 = 0;
+        Unk_DllBag_D9E8_Mode * h0 = win->m_0;
+        h0->m_42 = 0;
         self->m_44 = 0x4d;
         self->m_4c = 0;
         sub_DllBag_00000270(2, 0, 8, 0);

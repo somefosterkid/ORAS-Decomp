@@ -78,13 +78,15 @@ extern "C" undefined4 sub_main_003883A8(u8 *param_1,int param_2,int param_3,uint
             }
             if ((s32)uVar4 < (s32)(uVar7 - 1)) {
                 do {
+                    undefined4 * h5 = (undefined4 *)(*(int *)(iVar13 + 0xc) + uVar4 * 0x10);
                     puVar9 = (undefined4 *)(*(int *)(iVar13 + 0xc) + uVar4 * 0x10 + 0x10);
                     uVar11 = puVar9[1];
                     uVar12 = puVar9[2];
-                    puVar3 = (undefined4 *)(*(int *)(iVar13 + 0xc) + uVar4 * 0x10);
+                    puVar3 = h5;
                     uVar8 = *puVar9;
                     uVar11 = puVar9[1];
-                    uVar12 = puVar9[2];
+                    undefined4 h2 = puVar9[2];
+                    uVar12 = h2;
                     uVar4 = uVar4 + 1;
                     puVar3[3] = puVar9[3];
                     *puVar3 = uVar8;
@@ -113,11 +115,12 @@ extern "C" undefined4 sub_main_003883A8(u8 *param_1,int param_2,int param_3,uint
                         bVar1 = false;
                         break;
                     }
+                    s32 h4 = iVar2 + 0x14;
                     *(undefined4 *)(iVar13 + uVar6 * 0x10) = *(undefined4 *)(iVar13 + uVar6 * 0x10 + 0x10) ;
-                    iVar13 = uVar6 * 0x10 + 0x18;
+                    iVar13 = uVar6 * 0x10 + 4;
                     int iVar2_in_2 = iVar2;
-                    uVar4 = *(uint *)(*(int *)(iVar2_in_2 + 0x14) + uVar6 * 0x10 + 0x18);
-                    *(uint *)(*(int *)(iVar2 + 0x14) + iVar13) = uVar4;
+                    uVar4 = *(uint *)(*(int *)(iVar2_in_2 + 0x14) + uVar6 * 0x10 + 4);
+                    *(uint *)(*(int *)(h4) + iVar13) = uVar4;
                     if (uVar4 != kHeld0) {
                         uVar4 = uVar4 & 1;
                         if (uVar4 == 1) {
@@ -126,7 +129,8 @@ extern "C" undefined4 sub_main_003883A8(u8 *param_1,int param_2,int param_3,uint
                             uVar8 = puVar9[1];
                             uVar11 = puVar9[2];
                             uVar12 = puVar9[3];
-                            *puVar3 = *puVar9;
+                            undefined4 h1 = *puVar9;
+                            *puVar3 = h1;
                             puVar3[1] = uVar8;
                             puVar3[2] = uVar11;
                             puVar3[3] = uVar12;
@@ -137,10 +141,11 @@ extern "C" undefined4 sub_main_003883A8(u8 *param_1,int param_2,int param_3,uint
                             do {
                                 uint uVar4_t53 = uVar4;
                                 int iVar14_t99 = iVar14;
+                                int h0 = *(int *)(iVar2 + 0x14);
                                 puVar9 = (undefined4 *)(*(int *)(*(int *)(iVar2 + 0x14) + iVar5) + uVar4_t53 * 0x10) ;
                                 uVar8 = puVar9[1];
                                 uVar11 = puVar9[2];
-                                puVar3 = (undefined4 *) (*(int *)(*(int *)(iVar2 + 0x14) + iVar14_t99) + uVar4 * 0x10);
+                                puVar3 = (undefined4 *) (*(int *)(h0 + iVar14_t99) + uVar4 * 0x10);
                                 uVar12 = puVar9[3];
                                 iVar10 = uVar4 * 0x10 + 0x10;
                                 uVar4 = uVar4 + 2;
@@ -170,7 +175,7 @@ extern "C" undefined4 sub_main_003883A8(u8 *param_1,int param_2,int param_3,uint
             iVar13 = uVar6_in_2 * 0x10 + 8;
             int iVar2_in = iVar2;
             uVar4 = *(uint *)(*(int *)(iVar2_in + 0x14) + iVar13);
-            int iVar13_in = iVar13;
+            param_3 = iVar13;
             if (uVar4 != kHeld0) {
                 uVar4 = uVar4 & 1;
                 if (uVar4 == 1) {
@@ -181,7 +186,7 @@ extern "C" undefined4 sub_main_003883A8(u8 *param_1,int param_2,int param_3,uint
                     }
                 }
                 uVar7 = (uint)(uVar4 == 1);
-                if (uVar4 < *(uint *)(*(int *)(iVar2_in + 0x14) + iVar13_in)) {
+                if (uVar4 < *(uint *)(*(int *)(iVar2_in + 0x14) + param_3)) {
                     iVar5 = uVar6_in_2 * 0x10 + 0xc;
                     do {
                         iVar14 = uVar7 + 1;
@@ -192,11 +197,11 @@ extern "C" undefined4 sub_main_003883A8(u8 *param_1,int param_2,int param_3,uint
                         uVar7 = uVar7 + 1;
                         undefined4 const &c4 = kHeld0;
                         *(undefined4 *)(*(int *)(*(int *)(iVar2_in + 0x14) + iVar5) + iVar14 * 0x10) = c4;
-                    } while (uVar4 < *(uint *)(*(int *)(iVar2_in + 0x14) + iVar13_in));
+                    } while (uVar4 < *(uint *)(*(int *)(iVar2_in + 0x14) + param_3));
                 }
             }
             undefined4 const &c5 = kHeld0;
-            *(undefined4 *)(*(int *)(iVar2_in + 0x14) + iVar13_in) = c5;
+            *(undefined4 *)(*(int *)(iVar2_in + 0x14) + param_3) = c5;
             if (bVar1) {
                 *(int *)(iVar2_in + 0x10) = *(int *)(iVar2_in + 0x10) + -1;
             }
@@ -212,7 +217,8 @@ extern "C" undefined4 sub_main_003883A8(u8 *param_1,int param_2,int param_3,uint
         uVar6 = kHeld0;
         bVar15 = *(int *)(iVar2 + 0x10) != kHeld0;
         if (bVar15) {
-            param_4 = (uint *)(iVar2 + 0x10);
+            int h3 = iVar2;
+            param_4 = (uint *)(h3 + 0x10);
         }
         if (bVar15) {
             do {

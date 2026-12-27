@@ -95,6 +95,10 @@ extern "C" s32 sub_DllPorocCase_00009208(s32, int);
 
 extern s32 data_DllPorocCase_0000F000;
 
+static __forceinline void SetD0(s32 *d, s32 z) {
+    s32 x = (&data_DllPorocCase_0000F000)[3], y = (&data_DllPorocCase_0000F000)[4];
+    d[0] = x; d[1] = y; d[2] = z;
+}
 extern "C" void sub_DllPorocCase_0000A828(Unk_DllPorocCase_vtable_00010ADC *arg0) {
     s16 temp_r0;
     u32 temp_r0_2;
@@ -141,11 +145,7 @@ block_13:
         goto block_15;
     }
     (*(s8 *)&arg0->m_11d) = 1;
-    s32 first1 = (s32) M2C_FIELD(&data_DllPorocCase_0000F000, s32 *, 0xC);
-    s32 first2 = (s32) M2C_FIELD(&data_DllPorocCase_0000F000, s32 *, 0x10);
-    M2C_FIELD(((u8 *)arg0), s32 *, 0xD0) = first1;
-    M2C_FIELD(((u8 *) (((u8 *)arg0) + 0xD0)), s32 *, 4) = first2;
-    M2C_FIELD(((u8 *) (((u8 *)arg0) + 0xD0)), s32 *, 8) = 0;
+    SetD0((s32 *)((u8 *)arg0 + 0xD0), 0);
 block_15:
     temp_r0_3 = (*(s32 *)&arg0->m_138);
     if (temp_r0_3 == 0) {
@@ -157,11 +157,7 @@ block_15:
             sub_DllPorocCase_00009208(temp_r0_4, 1);
         }
         sub_DllPorocCase_000080DC(((u8 *)arg0), 1);
-        s32 first1_2 = (s32) M2C_FIELD(&data_DllPorocCase_0000F000, s32 *, 0xC);
-        s32 first2_2 = (s32) M2C_FIELD(&data_DllPorocCase_0000F000, s32 *, 0x10);
-        M2C_FIELD(((u8 *)arg0), s32 *, 0xD0) = first1_2;
-        M2C_FIELD(((u8 *) (((u8 *)arg0) + 0xD0)), s32 *, 4) = first2_2;
-        M2C_FIELD(((u8 *) (((u8 *)arg0) + 0xD0)), s32 *, 8) = 0;
+        SetD0((s32 *)((u8 *)arg0 + 0xD0), 0);
     }
     return;
 }

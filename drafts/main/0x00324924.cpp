@@ -55,7 +55,8 @@ static inline u32 MixColor(Unk_TexEnvColor rgb, Unk_TexEnvColor alpha) {
 }
 
 static __forceinline void Piece1(u32 *out, const nw::lyt::Material *mat, s32 val1) { out [ 0 ] = MixColor ( PackColor ( mat -> m_colors [ 0 ] ) , PackColor ( mat -> m_colors [ 0 ] ) ) ; out [ 1 ] = val1 ; }
-extern "C" u32 *sub_main_00324924(const nw::lyt::Material * mat, void * self, u32 * out) {
+extern "C" u32 *sub_main_00324924(void *self, u32 *out, const nw::lyt::Material *mat) {
+    s32 h3 = 8;
     u32 bufferFlags = 0;
     const Unk_Table8_005B9CF4 sourceTable = data_005B9CF4.m_20;
     const Unk_Table8_005B9CF4 combineTable = data_005B9CF4.m_40;
@@ -71,22 +72,33 @@ extern "C" u32 *sub_main_00324924(const nw::lyt::Material * mat, void * self, u3
         Unk_TexEnvColor alphaColor = PackColor(mat->m_colors[(stage->m_8 & 0xf0) >> 4]);
         int index = 6 - count + i;
         if (i == 0 && !(HasSource4(stage->m_0) && HasSource4(stage->m_4))) {
-            for (int k = 1; k <= index; k++) {
-                *out++ = 0x0eef0eef;
-                *out++ = stageReg.m_value[k] | 0x804f0000;
-                *reinterpret_cast<Unk_Cmd_005B9CF4 *>(out) = data_005B9CF4.m_CC;
-                out += 4;
+            int k = 1;
+            if (k <= index) {
+                do {
+                    s32 h6 = 0x0eef0eef;
+                    *out++ = h6;
+                    *out++ = stageReg.m_value[k] | 0x804f0000;
+                    *reinterpret_cast<Unk_Cmd_005B9CF4 *>(out) = data_005B9CF4.m_CC;
+                    out += 4;
+                    k++;
+                } while (k <= index);
+                index = 0;
+            } else {
+                index = 0;
             }
-            index = 0;
         } else if (i - 1 <= 3) {
-            bufferFlags |= BufferBit(stage->m_0) << (index + 7) | BufferBit(stage->m_4) << (index + 11);
+            s8 h0 = BufferBit(stage->m_4);
+            bufferFlags |= (s16)(BufferBit(stage->m_0) << (index + 7) | (u8)h0 << (index + 11));
         }
         u32 color = MixColor(rgbColor, alphaColor);
         u32 header = stageReg.m_value[index] | 0x804f0000;
         u32 alpha = stage->m_4.raw;
         u32 rgb = stage->m_0.raw;
-        u32 source = Lookup(sourceTable.m_value, Bits<0, 4>(rgb)) | (Lookup(sourceTable.m_value, Bits<4, 4>(rgb)) << 4) | (Lookup(sourceTable.m_value, Bits<8, 4>(rgb)) << 8) | (Lookup(sourceTable.m_value, Bits<0, 4>(alpha)) << 16) | (Lookup(sourceTable.m_value, Bits<4, 4>(alpha)) << 20) | (Lookup(sourceTable.m_value, Bits<8, 4>(alpha)) << 24);
-        u32 operand = Lookup(operandRgbTable.m_value, Bits<12, 4>(rgb)) | (Lookup(operandRgbTable.m_value, Bits<16, 0x10>(rgb)) << 4) | (Lookup(operandRgbTable.m_value, Bits<20, 4>(rgb)) << 8) | (Lookup(operandAlphaTable.m_value, Bits<0x10, 4>(alpha)) << 12) | (Lookup(operandAlphaTable.m_value, Bits<16, 4>(alpha)) << 16) | (Lookup(operandAlphaTable.m_value, Bits<20, 4>(alpha)) << 20);
+        s32 h4 = 12;
+        s32 h5 = Lookup(sourceTable.m_value, Bits<0, 4>(rgb)) | (Lookup(sourceTable.m_value, Bits<4, 4>(rgb)) << 4) | (Lookup(sourceTable.m_value, Bits<8, 4>(rgb)) << 8) | (Lookup(sourceTable.m_value, Bits<0, 4>(alpha)) << 16) | (Lookup(sourceTable.m_value, Bits<4, 4>(alpha)) << 20);
+        u32 source = h5 | (Lookup(sourceTable.m_value, Bits<8, 4>(alpha)) << 24);
+        u32 h2 = Lookup(operandRgbTable.m_value, Bits<12, 4>(rgb)) | (Lookup(operandRgbTable.m_value, Bits<16, 0x10>(rgb)) << 4) | (Lookup(operandRgbTable.m_value, Bits<20, 4>(rgb)) << h3) | (Lookup(operandAlphaTable.m_value, Bits<0x10, 4>(alpha)) << h4) | (Lookup(operandAlphaTable.m_value, Bits<16, 4>(alpha)) << 16);
+        u32 operand = h2 | (Lookup(operandAlphaTable.m_value, Bits<20, 4>(alpha)) << 20);
         u32 combine = Lookup(combineTable.m_value, Bits<24, 4>(rgb)) | (Lookup(combineTable.m_value, Bits<24, 4>(alpha)) << 16);
         u32 scale = Lookup(scaleTable.m_value, Bits<28, 2>(rgb)) | (Lookup(scaleTable.m_value, Bits<28, 2>(alpha)) << 16);
         out[0] = source;
@@ -99,6 +111,7 @@ extern "C" u32 *sub_main_00324924(const nw::lyt::Material * mat, void * self, u3
     }
     Piece1(out, mat, 0x000f00fd);
     out[2] = bufferFlags;
+    u32 * h1 = out + 4;
     out[3] = 0x000200e0;
-    return out + 4;
+    return h1;
 }

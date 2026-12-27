@@ -57,10 +57,12 @@ extern "C" void sub_main_003A8E1C(Mtx34 *m, f32 *lens)
             Vec3 *c = &c1;
             f32 *len = &twinVec[1];
             *len = SQRT(c->x * c->x + c->y * c->y + c->z * c->z);
-            f32 inv = 1.0f / *len;
+            f32 h1 = 1.0f;
+            f32 h0 = c->z;
+            f32 inv = h1 / *len;
             c->x = c->x * inv;
             c->y = c->y * inv;
-            c->z = c->z * inv;
+            c->z = h0 * inv;
         }
         NormalizeColumn(&c2, &twinVec[0]);
         lens[0] = twinVec[2];

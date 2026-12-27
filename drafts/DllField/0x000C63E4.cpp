@@ -97,7 +97,7 @@ extern "C" void sub_DllField_000C63E4(Unk_DllField_vtable_0010A998 *self) {
     s32 idx;
     s32 x;
     s32 arg;
-    u32 color;
+    s8 color;
     u32 cnt;
     u8 **p;
     Unk_DllField_00001300_Obj *obj;
@@ -106,15 +106,16 @@ extern "C" void sub_DllField_000C63E4(Unk_DllField_vtable_0010A998 *self) {
     }
     sub_DllField_00073FD0(&pos, self, 0, 0xA0);
     sub_DllField_00073FD0(&rec, self, 0, 0x5B);
-    pos.y = rec.y;
     owner = M2C_FIELD(self, u8 **, 0x98);
+    pos.y = rec.y;
     sub_DllField_000735FC(sub_DllField_00001300(owner, 0x5B), &pos);
     i = 0;
     do {
         e = (u8 *)self + i * 32;
         if (M2C_FIELD(e, u8 *, 0x154) != 0) {
             color = 0xFFFFFFFF;
-            if (i != 0) {
+            s8 h0 = i != 0;
+            if (h0) {
                 if (sub_DllField_00003C00(M2C_FIELD(e, s32 *, 0x14C)) == 5) {
                     color = (color & 0x00FFFFFF) | 0x80000000;
                 }

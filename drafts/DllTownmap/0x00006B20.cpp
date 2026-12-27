@@ -63,7 +63,8 @@ extern "C" void sub_DllTownmap_00006B20(Unk_DllTownmap_Work_00006B20* self)
         sub_DllTownmap_000002D8(self->m_a0, self->m_a4->m_b4 == 1.0f ? 0xE : 0xF, 1);
     } else {
         self->m_e9 = 0;
-        sub_DllTownmap_00006A9C(self->m_a4);
+        Unk_DllTownmap_Work_00006B20* h0 = self;
+        sub_DllTownmap_00006A9C(h0->m_a4);
     }
     sub_DllTownmap_0000781C(self->m_a4, 1, 1, 1);
     sub_DllTownmap_00006CC8(self);

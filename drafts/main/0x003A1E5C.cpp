@@ -115,11 +115,8 @@ static inline void TwinHeld(u8 * temp_r1_2, u8 * temp_r1_3, int kHeld)
     }
 }
 
-extern "C" void sub_main_003A1E5C(u8 *arg0, s32 arg1, s32 arg2, s8 arg3) {
-    u8 * h10 = arg0;
+static inline void Part_sub_main_003A1E5C(u8 *arg0, s32 arg1, s8 arg3, u8 *h10, u8 *h1, s32 arg2_c, u8 **temp_r5) {
     f32 zero;
-    u8 * h1 = arg0;
-    s32 arg2_c = arg2;
     s32 *temp_r0;
     s32 *temp_r0_5;
     s32 *temp_r1;
@@ -127,14 +124,12 @@ extern "C" void sub_main_003A1E5C(u8 *arg0, s32 arg1, s32 arg2, s8 arg3) {
     s32 temp_r0_3;
     s32 var_r0;
     u32 var_r6;
-    u8 **temp_r5;
     u8 *temp_r0_4;
     u8 *temp_r0_6;
     u8 *temp_r0_7;
     u8 *temp_r1_2;
     u8 *temp_r1_3;
     u8 *temp_r5_2;
-    temp_r5 = M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x2C), u8 ***, 4);
     {
         s32 h8 = 1;
         u16 size_c = 8;
@@ -195,4 +190,12 @@ extern "C" void sub_main_003A1E5C(u8 *arg0, s32 arg1, s32 arg2, s8 arg3) {
     M2C_FIELD(h10, s8 *, 0x1C) = 1;
     M2C_FIELD(arg0, s32 *, 0x40) = 0;
     M2C_FIELD(arg0, s32 *, 0x44) = 0;
+}
+extern "C" void sub_main_003A1E5C(u8 *arg0, s32 arg1, s32 arg2, s8 arg3) {
+    u8 * h10 = arg0;
+    u8 * h1 = arg0;
+    s32 arg2_c = arg2;
+    u8 **temp_r5;
+    temp_r5 = M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x2C), u8 ***, 4);
+    Part_sub_main_003A1E5C(arg0, arg1, arg3, h10, h1, arg2_c, temp_r5);
 }

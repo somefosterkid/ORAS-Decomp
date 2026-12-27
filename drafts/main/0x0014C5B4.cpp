@@ -187,8 +187,8 @@ block_30:
         u8 * arg0_c = arg0;
         f32 e1 = M2C_FIELD(arg0_c, f32 *, 0x28);
         f32 e2 = M2C_FIELD(arg0_c, f32 *, 0x2C);
-        f32 e3 = M2C_FIELD(arg0_c, f32 *, 0x30);
         f32 b0 = M2C_FIELD(arg0_c, f32 *, 0x14);
+        f32 e3 = M2C_FIELD(arg0_c, f32 *, 0x30);
         f32 b1 = M2C_FIELD(arg0_c, f32 *, 0x18);
         f32 b2 = M2C_FIELD(arg0_c, f32 *, 0x1C);
         f32 t = (f32) cnt;

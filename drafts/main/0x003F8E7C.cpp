@@ -18,11 +18,11 @@ const Vec3 *sub_main_0045C1FC(Unk_FieldRockData *rock, s32 index);
 
 static __forceinline void Part1(Unk_BitFlag *const &obj1, field::mmodel::MoveModel *obj2, Unk_MoveModel_Probe &probe_1) { obj1-> bits |= 0x100u ; obj2 -> sub_64 = probe_1 ; }
 extern "C" void sub_main_003F8E7C(field::mmodel::MoveModel *self, const Unk_MoveModel_Arg3F8E7C *arg) {
+    Unk_MoveModel_Probe moved;
     field::mmodel::MoveModel *self_c = self;
     s32 index;
     {
         const Unk_MoveModel_Arg3F8E7C::Where &at = arg->u;
-        Unk_MoveModel_Probe moved;
         if (arg->m_24 == 0) {
             if (self_c->key_10 == 0x2009) {
                 Unk_FieldRockData *rock = &self_c->ptr_8b4->m_4->m_gameData->m_15400;
@@ -53,7 +53,6 @@ extern "C" void sub_main_003F8E7C(field::mmodel::MoveModel *self, const Unk_Move
                     pos.y = src->y * 18.0f;
                     pos.z = src->z * 18.0f;
                     pos.z += 9.0f;
-                    Unk_MoveModel_Probe moved;
                     sub_main_0012C4B8(&moved, &pos);
                     sub_main_003F1A58(self_c, &moved);
                     return;

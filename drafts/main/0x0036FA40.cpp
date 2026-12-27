@@ -78,8 +78,9 @@ extern "C" void sub_main_0036FA40(u8 *param_1)
         *(undefined1 *)(param_1_l + 0x54) = 1;
         *(undefined1 *)(param_1_l + 0x55) = 0;
         return;
+    } else {
+        Piece1(param_1_l, psVar4, sVar5);
     }
-    Piece1(param_1_l, psVar4, sVar5);
     *(undefined1 *)(param_1_l + 0x55) = 1;
     *(undefined4 *)(param_1_l + 0x5c) = *(undefined4 *)(param_1_l + 0x50);
     return;

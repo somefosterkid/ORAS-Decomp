@@ -21,6 +21,7 @@ extern "C" void sub_DllBattle_00068978(u32 arg0, u8 *arg1, s32 *arg2) {
     u32 result;
     u32 mn;
     u32 mx;
+    s32 h0 = 0x01FFFE00;
     u8 val;
     u8 extra;
     s32 kept = 0;
@@ -28,7 +29,7 @@ extern "C" void sub_DllBattle_00068978(u32 arg0, u8 *arg1, s32 *arg2) {
         if (!(kind == 2)) {
             if (!(kind == 3)) {
                 if (kind != 4) {
-                    goto done;
+                    return;
                 }
                 if (arg1 != 0) {
                     goto case_4_body;
@@ -36,7 +37,7 @@ extern "C" void sub_DllBattle_00068978(u32 arg0, u8 *arg1, s32 *arg2) {
                 goto case_4_null;
             }
             if (!(arg1 != 0)) {
-                sub_DllBattle_000003B8(0, kept, 0);
+                sub_DllBattle_000003B8(0, (s16)kept, 0);
             }
             result = 0x1F8 & (arg1[0x19] * 8);
             result |= 3;
@@ -44,8 +45,8 @@ extern "C" void sub_DllBattle_00068978(u32 arg0, u8 *arg1, s32 *arg2) {
             mn = lo;
             mx = hi;
             if (!(lo <= hi)) {
-                mn = hi;
                 mx = lo;
+                mn = hi;
             }
             int arg3_1 = (mx - mn) + 1;
             val = (u8) (sub_DllBattle_000003E0(data_DllBattle_001092B0[0x54 / 4], arg3_1) + mn);
@@ -55,12 +56,11 @@ extern "C" void sub_DllBattle_00068978(u32 arg0, u8 *arg1, s32 *arg2) {
         }
 store:
         *arg2_c = result;
-done:
         return;
     }
     result = 0x1F8 & (hi * 8);
     result |= 1;
-    result &= ~0x01FFFE00;
+    result &= ~h0;
     result |= lo << 9;
     goto store;
 case_4_null:

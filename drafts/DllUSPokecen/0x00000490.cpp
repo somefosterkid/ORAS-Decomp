@@ -86,7 +86,7 @@ template <class T, class U> static inline T M2C_bitcast(U x) { return sizeof(T) 
 extern "C" u8 *sub_DllUSPokecen_00000180(u8 *);
 extern "C" s32 sub_DllUSPokecen_00000188(void* p, void* obj, u32 a);
 extern "C" s32 sub_DllUSPokecen_00000190(void* p, void* obj, u32 a);
-extern "C" s32 sub_DllUSPokecen_000001B8(s32, int, s32, int, s32);
+extern "C" s32 sub_DllUSPokecen_000001B8(s32, int, s8, int, s32);
 extern "C" s32 sub_DllUSPokecen_000001C0(s32, s32, s32, int, u8 *);
 extern "C" s32 sub_DllUSPokecen_000001C8(...);
 extern "C" s32 sub_DllUSPokecen_000001D0(s32);
@@ -131,6 +131,26 @@ extern "C" s32 sub_DllUSPokecen_00000250(s32, int);
 
 extern s32 data_DllUSPokecen_00001000;
 
+static __forceinline void Step1(s32 *sp40) {
+    M2C_FIELD(&sp40[0], s32 *, 0) = M2C_FIELD(&data_DllUSPokecen_00001000, s32 *, 0xC);
+    s32 * h7 = (s32 *)((u8 *)(&data_DllUSPokecen_00001000) + 0xC);
+    {
+        s32 *at_8 = &M2C_FIELD(&sp40[0], s32 *, 28);
+        *at_8 = (s32) M2C_FIELD((h7), s32 *, 4);
+    }
+}
+static __forceinline void Step2(s32 * *sp30, s32 &sp1C, s32 *sp28, u8 *temp_r4, u8 *temp_r8, u8 *temp_sb) {
+    u8 *rc;
+    rc = temp_r8;
+    sp30[0] = &sp1C;
+    sp30[1] = &sp28[0];
+    M2C_FIELD(sp28, u8 * *, 0x4) = temp_sb;
+    {
+        u8 **rt_0 = &M2C_FIELD(&sp1C, u8 **, 0);
+        rt_0[0] = temp_r4;
+        rt_0[1] = rc;
+    }
+}
 extern "C" void sub_DllUSPokecen_00000490(u8 *arg0) {
     s32 *sp30[2];
     s32 sp38[2];
@@ -141,57 +161,57 @@ extern "C" void sub_DllUSPokecen_00000490(u8 *arg0) {
     s32 sp28[2];
     s32 sp48[2];
     s32 sp15;
-    s32 temp_r0_3;
     s32 temp_r0_6;
+    s32 temp_r0_3;
+    u8 **temp_r0_5;
     void *temp_r4_2;
-    s32 temp_r6;
     s32 temp_r7_2;
     s32 temp_r8_2;
+    s32 temp_r6;
     s32 var_r4;
+    u8 *temp_r0;
     u32 var_r4_2;
     u8 **temp_r0_4;
-    u8 **temp_r0_5;
-    u8 *temp_r0;
     u8 *temp_r0_2;
     u8 *temp_r4;
-    u8 *temp_r6_2;
     u8 *temp_r7;
+    u8 *temp_r6_2;
     u8 *temp_r8;
     u8 *temp_sb;
     u8 *temp_sl;
-    { u8 * rc = M2C_FIELD(arg0, u8 **, 8); temp_r0 = rc; }
+    u8 * rc;
+    {
+        rc = M2C_FIELD(arg0, u8 **, 8);
+        temp_r0 = rc;
+    }
     temp_r6 = M2C_FIELD(temp_r0, s32 *, 0x24);
-    sp10 = M2C_FIELD(temp_r0, s32 *, 0x2C);
-    sub_DllUSPokecen_000001B8(M2C_FIELD(arg0, s32 *, 0xC), 0, sp10, -1, temp_r6);
-    temp_r4 = arg0 + 0x2C;
+    s32 h3 = M2C_FIELD(temp_r0, s32 *, 0x2C);
+    sp10 = h3;
+    sub_DllUSPokecen_000001B8(M2C_FIELD(arg0, s32 *, 0xC), 0, (u16)sp10, -1, temp_r6);
+    u8 * h0 = arg0;
+    temp_r4 = h0 + 0x2C;
     sub_DllUSPokecen_000001C0(M2C_FIELD(arg0, s32 *, 0xC), sp10, temp_r6, 3, temp_r4);
     temp_r8 = arg0 + 0x138;
-    sub_DllUSPokecen_000001C0(M2C_FIELD(arg0, s32 *, 0xC), sp10, temp_r6, 2, temp_r8);
+    u8 * h6 = arg0;
+    sub_DllUSPokecen_000001C0(M2C_FIELD(h6, s32 *, 0xC), sp10, temp_r6, 2, temp_r8);
     temp_r7 = arg0 + 0xC8;
     sub_DllUSPokecen_000001C0(M2C_FIELD(arg0, s32 *, 0xC), sp10, temp_r6, 0, temp_r7);
     temp_sl = arg0 + 0x154;
     sub_DllUSPokecen_000001C0(M2C_FIELD(arg0, s32 *, 0xC), sp10, temp_r6, 6, temp_sl);
     temp_sb = arg0 + 0xE4;
     sub_DllUSPokecen_000001C0(M2C_FIELD(arg0, s32 *, 0xC), sp10, temp_r6, 4, temp_sb);
-    u8 * temp_r8_in = temp_r8;
-    sp30[0] = &sp1C;
-    sp30[1] = &sp28[0];
-    M2C_FIELD(sp28, u8 * *, 0x4) = temp_sb;
-    { u8 **rt_0 = &M2C_FIELD(&sp1C, u8 **, 0); rt_0[0] = temp_r4; rt_0[1] = temp_r8_in; }
+    Step2(sp30, sp1C, sp28, temp_r4, temp_r8, temp_sb);
     M2C_FIELD(&sp1C, u8 * *, 0x8) = temp_r7;
+    s32 h1 = (s32) M2C_FIELD(((s32 *)((u8 *)(&data_DllUSPokecen_00001000) + 4)), s32 *, 4);
     M2C_FIELD(&sp1C, u8 * *, 0xC) = temp_sl;
-    var_r4 = 0;
     {
         s32 *at = &M2C_FIELD(&sp38[0], s32 *, 0);
         *at = M2C_FIELD(&data_DllUSPokecen_00001000, s32 *, 4);
     }
-    M2C_FIELD(&sp38[0], s32 *, 4) = (s32) M2C_FIELD(((s32 *)((u8 *)(&data_DllUSPokecen_00001000) + 4)), s32 *, 4);
-    M2C_FIELD(&sp40[0], s32 *, 0) = M2C_FIELD(&data_DllUSPokecen_00001000, s32 *, 0xC);
-    {
-        s32 *at_8 = &M2C_FIELD(&sp40[0], s32 *, 4);
-        *at_8 = (s32) M2C_FIELD(((s32 *)((u8 *)(&data_DllUSPokecen_00001000) + 0xC)), s32 *, 4);
-    }
+    M2C_FIELD(&sp38[0], s32 *, 4) = h1;
+    Step1(sp40);
     CopyBlockTo<s32, 2>((s32 *) &sp48[0], (const s32 *) &M2C_FIELD(&data_DllUSPokecen_00001000, s32 *, 0x14));
+    var_r4 = 0;
     do {
         s32 * val = (s32 *) (&sp30[0])[var_r4];
         sub_DllUSPokecen_000001C8(M2C_FIELD(arg0, s32 *, 0xC), sp10, temp_r6, (&sp40[0])[var_r4], arg0 + ((&sp48[0])[var_r4] * 4) + 0x24, val, (s32) (&sp38[0])[var_r4], 0);
@@ -207,13 +227,15 @@ extern "C" void sub_DllUSPokecen_00000490(u8 *arg0) {
                 sub_DllUSPokecen_000001F0(temp_r0_3, 2);
             }
         } else if ((M2C_FIELD(arg0, s32 *, 0x18) == 0) && (sub_DllUSPokecen_000001F8(M2C_FIELD(temp_r6_2, s32 *, 0x28), (u8) M2C_FIELD(temp_r6_2, u16 *, 0x126)) == 0)) {
-            temp_r4_2 = M2C_FIELD(sub_DllUSPokecen_00000180(M2C_FIELD(arg0, u8 **, 8)), void **, 0x34);
+            void * h5 = M2C_FIELD(sub_DllUSPokecen_00000180(M2C_FIELD(arg0, u8 **, 8)), void **, 0x34);
+            temp_r4_2 = h5;
             sub_DllUSPokecen_00000188(temp_r4_2, M2C_FIELD(arg0, u8 ***, 0x24), 0);
             sub_DllUSPokecen_00000190(temp_r4_2, M2C_FIELD(arg0, u8 ***, 0x24), 9);
             var_r4_2 = 0;
             do {
                 temp_r0_4 = M2C_FIELD(arg0, u8 ***, 0x24);
-                M2C_FIELD(*temp_r0_4, s32 (**)(u8 **, u32, f32), 0xCC)(temp_r0_4, var_r4_2, 0.0f);
+                u8 ** h4 = temp_r0_4;
+                M2C_FIELD(*h4, s32 (**)(u8 **, u32, f32), 0xCC)(h4, var_r4_2, 0.0f);
                 temp_r0_5 = M2C_FIELD(arg0, u8 ***, 0x24);
                 M2C_FIELD(*temp_r0_5, s32 (**)(u8 **, u32, f32), 0xD4)(temp_r0_5, var_r4_2, 0.0f);
                 var_r4_2 += 1;
@@ -223,7 +245,8 @@ extern "C" void sub_DllUSPokecen_00000490(u8 *arg0) {
             sub_DllUSPokecen_00000210(&sp10, &sp14);
             sub_DllUSPokecen_00000218(&sp10);
             temp_r7_2 = M2C_FIELD(temp_r6_2, s32 *, 0x14);
-            temp_r0_6 = sub_DllUSPokecen_00000228(temp_r7_2, sub_DllUSPokecen_00000220(temp_r7_2));
+            s32 h2 = sub_DllUSPokecen_00000220(temp_r7_2);
+            temp_r0_6 = sub_DllUSPokecen_00000228(temp_r7_2, h2);
             if (temp_r0_6 != 0) {
                 sub_DllUSPokecen_00000238(sub_DllUSPokecen_00000230(temp_r0_6), sp14, sp15);
             } else {

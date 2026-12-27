@@ -43,9 +43,10 @@ static __forceinline void RunEntries(Unk_main_flow_003AD7E4_A0 *self, bool all)
     {
         for (s32 i = 0; i < self->m_58; i++) {
             Unk_Entry3BE *e = &self->m_54[i];
+    Unk_Entry3BE *e_s = e;
             if (all || e->m_18 == 0) {
-                (e->*e->m_fn)();
-                Joint *node = reinterpret_cast<Joint *>(reinterpret_cast<u8 *>(e->m_node) + self->m_4c);
+                (e->*e_s->m_fn)();
+                Joint *node = reinterpret_cast<Joint *>(reinterpret_cast<u8 *>(e_s->m_node) + self->m_4c);
                 sub_main_003AEB00(self, node, node->m_c6);
             }
         }
@@ -78,26 +79,31 @@ extern "C" void sub_main_003BE53C(Unk_main_flow_003AD7E4_A0 *self)
     COPY(*root, node->m_b4->m_30);
     sub_main_00195BF4(root, root, &self->m_8c);
     const Mtx34 *parent = root;
-    if (self->m_c5[0] == 0) {
+    u8 h2 = self->m_c5[0];
+    if (h2 == 0) {
         s32 i;
         for (i = 1, node++; count > i; i++, node++) {
+            s32 h1 = 0;
             Mtx34 *world = &node->m_30;
             Vec4 *row1 = &node->m_30r[1];
             Vec4 *row2 = &node->m_30r[2];
             Vec4 *prev = node->m_c8r;
-            prev[0] = node->m_30r[0];
+            prev[h1] = node->m_30r[0];
             prev[1] = *row1;
             prev[2] = *row2;
             Joint *up = node->m_b4;
-            parent = &up->m_30;
+            s32 h4 = 0;
             const Vec4 *from = up->m_30r;
-            node->m_30r[0] = from[0];
+            parent = &up->m_30;
+            node->m_30r[h4] = from[h4];
             *row1 = from[1];
             node->m_30r[2] = from[2];
             Vec3 t;
             sub_main_004CFFF4(world, &t, node->m_ac);
-            world->m[0][3] += t.x;
-            row1->w += t.y;
+            world->m[h4][3] += t.x;
+            f32 h0 = t.y;
+            f32 h6 = h0;
+            row1->w += h6;
             row2->w += t.z;
             RotateZYX(world, node->m_88);
             MoveTo(world, parent, node->m_b0);
@@ -119,10 +125,14 @@ extern "C" void sub_main_003BE53C(Unk_main_flow_003AD7E4_A0 *self)
         face = false;
     } else {
         face = true;
-        if (self->m_5c.m_18 != 0)
-            sub_main_003BF9BC(&self->m_5c, self->m_bc->m_78);
+        if (self->m_5c.m_18 != 0) {
+            Unk_Owner3BE * h3 = self->m_bc;
+            u8 * h5 = h3->m_78;
+            sub_main_003BF9BC(&self->m_5c, h5);
+        }
     }
-    if (self->m_58 != 0)
+    if (self->m_58 != 0) {
         RunEntries(self, !face);
+    }
     sub_main_003AE880(self);
 }

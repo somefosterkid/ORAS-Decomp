@@ -1,4 +1,3 @@
-//@flags: fpreg
 //! DllBattle:0x00020A30 sub_DllBattle_00020A30
 #include "types.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
@@ -86,71 +85,75 @@ extern "C" s32 sub_DllBattle_00071F78(s32, int, u8, int);
 
 
 extern "C" s32 sub_DllBattle_00020A30(u8 *arg0, u8 *arg1, u32 arg2, s32 arg3) {
-    u8 * arg1_l = arg1;
+    u8 * h6 = arg0;
     u8 *arg0_s = arg0;
     u8 *temp_r0;
+    u8 * h4 = arg1;
     s32 var_r0;
     u32 temp_r1;
-    u32 var_r0_2;
+    u8 * h0 = arg1 + 0x100;
     u8 temp_r3_2;
     u8 temp_r3;
-    u8 temp_ip;
+    u32 temp_ip;
     u8 temp_r6;
+    u8 * h2 = h0 + 0x69;
     u8 *temp_r0_2;
-    /* Flowgraph is not reducible, falling back to gotos-only mode. */
-    temp_r0 = arg1_l + 0x100 + 0x69;
+    temp_r0 = h2;
     temp_r1 = arg2 >> 3;
     temp_ip = *(temp_r0 + temp_r1);
     {
         u32 arg2_in = arg2;
         temp_r3 = 1 << (arg2_in & 7);
     }
-    if (temp_r3 & temp_ip) {
+    if (temp_ip & temp_r3) {
         goto block_2;
     }
     var_r0 = 0;
-    goto block_13;
-block_2:
-    temp_r6 = M2C_FIELD(arg1_l, u8 *, 0x19);
-    *(temp_r0 + (u8)temp_r1) = temp_ip & ~temp_r3;
-    sub_DllBattle_00071F78(M2C_FIELD(arg0, s32 *, 0xC), 0x1C, M2C_FIELD(arg1_l, u8 *, 0x19), arg2);
-    if (!(M2C_FIELD(arg1_l, s32 *, 0x84) & 7)) {
-        goto block_4;
-    }
-    sub_DllBattle_0006F304(arg0, arg1_l, 0x1A, 0);
-block_4:
-    sub_DllBattle_00071F78(M2C_FIELD(arg0, s32 *, 0xC), 0x38, temp_r6, 0U);
-    if (arg3 != 0) {
-        goto block_12;
-    }
-    var_r0_2 = 0;
-    temp_r3_2 = M2C_FIELD(arg0, u8 *, 0x108C);
-    if ((u32) temp_r3_2 <= 0U) {
-        goto block_12;
-    }
-    goto loop_8;
-block_7:
-    if (1 == 0) {
-        goto block_9;
-    }
-loop_8:
-    if ((M2C_FIELD((arg1 + (var_r0_2 * 0x10)), s32 *, 0x10C0) & 0xF) == 8) {
-        goto block_14;
-    }
-block_9:
-    if (M2C_FIELD(M2C_FIELD((arg0_s + (var_r0_2 * 0x10)), u8 **, 0x10BC), u8 *, 0x19) != temp_r6) {
-        goto block_14;
-    }
-    temp_r0_2 = arg0_s + (var_r0_2 * 0x10) + 0x1000 + 0xBC;
-    if (temp_r0_2 == 0) {
-        goto block_12;
-    }
-    M2C_FIELD(temp_r0_2, s8 *, 0xD) = 1;
-block_12:
-    var_r0 = 1;
-block_13:
     return var_r0;
-block_14:
+block_2:;
+    temp_r6 = M2C_FIELD(arg1, u8 *, 0x19);
+    u16 h3 = temp_r1;
+    u16 h10 = ~temp_r3;
+    u8 h5 = (s8)h3;
+    *(temp_r0 + h5) = temp_ip & h10;
+    sub_DllBattle_00071F78(M2C_FIELD(h6, s32 *, 0xC), 0x1C, M2C_FIELD(arg1, u8 *, 0x19), arg2);
+    if (!(M2C_FIELD(arg1, s32 *, 0x84) & 7)) {
+    } else {
+        sub_DllBattle_0006F304(arg0, arg1, 0x1A, 0);
+    }
+    sub_DllBattle_00071F78(M2C_FIELD(arg0, s32 *, 0xC), 0x38, temp_r6, 0U);
+    u32 h1 = 0U;
+    bool h9 = arg3 != 0;
+    s32 h7 = 1;
+    if (h9) {
+        var_r0 = 1;
+        return var_r0;
+    }
+    u32 var_r0_2 = 0;
+    temp_r3_2 = M2C_FIELD(arg0, u8 *, 0x108C);
+    if (!((u32) temp_r3_2 <= h1)) {
+        goto loop_8;
+block_7:;
+        if (h7 == 0) {
+            goto block_9;
+        }
+loop_8:;
+        if ((M2C_FIELD((h4 + (var_r0_2 * 0x10)), s32 *, 0x10C0) & 0xF) == 8) {
+            goto block_14;
+        }
+block_9:;
+        if (M2C_FIELD(M2C_FIELD((arg0_s + (var_r0_2 * 0x10)), u8 **, 0x10BC), u8 *, 0x19) != temp_r6) {
+            goto block_14;
+        }
+        temp_r0_2 = arg0_s + (var_r0_2 * 0x10) + 0x1000 + 0xBC;
+        if (temp_r0_2 != 0) {
+            M2C_FIELD(temp_r0_2, s8 *, 0xD) = 1;
+        }
+    }
+block_12:;
+    var_r0 = 1;
+    return var_r0;
+block_14:;
     var_r0_2 += 1;
     if ((u32) temp_r3_2 > var_r0_2) {
         goto block_7;

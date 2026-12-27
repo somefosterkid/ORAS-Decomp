@@ -206,7 +206,8 @@ sw0_3:
                 }
             } else {
                 sub_DllField_00068FC0(self, M2C_FIELD(self->m_2c, u16 *, 4));
-                self->m_28 += 1;
+                Unk_DllField_flow_000688D4_A0 * h0 = self;
+                h0->m_28 += 1;
                 goto block_35;
             }
             if (!(sub_DllField_00001260(self->m_4, M2C_FIELD(self->m_2c, u16 *, 4)) == 0)) {
@@ -215,7 +216,7 @@ sw0_3:
                 goto block_47;
             }
 block_35:
-            var_r1 = kept1;
+            var_r1 = (s16)kept1;
 block_36:
             self->m_24 = var_r1;
             goto block_56;

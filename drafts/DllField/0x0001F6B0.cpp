@@ -84,7 +84,8 @@ extern "C" void sub_DllField_0001F6B0(u8 *param_1)
         if (!(iVar2 == 0)) {
             piVar7 = (int *)sub_DllField_00000290(iVar2,0x80,uStack_e028[1]);
         } else {
-            piVar7 = (int *)0x0;
+            int * h6 = (int *)0x0;
+            piVar7 = h6;
         }
         iVar2 = sub_DllField_000001F8(0x10,uStack_e028[1]);
         if (!(iVar2 == 0)) {
@@ -133,6 +134,7 @@ extern "C" void sub_DllField_0001F6B0(u8 *param_1)
                 iVar2 = sub_DllField_000001F8(0x28,uStack_e028[1]);
                 iVar2 = (!(iVar2 == 0)) ? sub_DllField_00000210(iVar2,1,0x40,uStack_e028[1]) : 0;
                 iVar11 = sub_DllField_00001228(twinVec);
+                int h1 = iVar2;
                 if (!(iVar11 == 0)) {
                     sub_DllField_000002B8(piVar12,1,piVar9);
                 } else {
@@ -140,26 +142,31 @@ extern "C" void sub_DllField_0001F6B0(u8 *param_1)
                 }
                 uStack_e028[0] = 7;
                 sub_DllField_00001230(param_1, iVar2, uStack_e028[1], 0);
-                sub_DllField_00001238(iVar2,piVar6,piVar9);
+                sub_DllField_00001238(h1,piVar6,piVar9);
                 iVar5 = *(int *)(iVar5 + 0x168);
                 uVar4 = sub_DllField_00001240(piVar6);
                 if (0x3c < uVar4) {
                     sub_DllField_00000330(0, 0, 0);
                 }
                 int * piVar9_c = piVar9;
-                uVar4 = sub_DllField_00001240(piVar6);
+                int * h7 = piVar6;
+                uVar4 = sub_DllField_00001240(h7);
                 if (0x3c < uVar4) {
                     sub_DllField_00000330(0, 0, 0);
                 }
-                sub_DllField_00001248(*(undefined4 *)(iVar5 + 0x1c),piVar6);
-                *(undefined1 *)(iVar5 + 0x20) = 0;
-                *(undefined1 *)(iVar5 + 0x21) = 1;
-                iVar11 = sub_DllField_000011B0(*(undefined4 *)(iVar5 + 0x18));
+                sub_DllField_00001248(*(undefined4 *)(iVar5 + 0x1c),h7);
+                int h2 = iVar5;
+                s32 h3 = h2 + 0x18;
+                undefined1 * h0 = (undefined1 *)(h2 + 0x20);
+                *h0 = 0;
+                *(undefined1 *)(h2 + 0x21) = 1;
+                iVar11 = sub_DllField_000011B0(*(undefined4 *)(h3));
                 if (iVar11 != 0) {
-                    sub_DllField_000011B8(*(undefined4 *)(iVar5 + 0x18),1, 1);
-                    sub_DllField_000011C0(*(undefined4 *)(iVar5 + 0x18),1, 1);
+                    s32 h5 = 1;
+                    sub_DllField_000011B8(*(undefined4 *)(h2 + 0x18),h5, 1);
+                    sub_DllField_000011C0(*(undefined4 *)(h2 + 0x18),1, 1);
                 }
-                *(undefined1 *)(iVar5 + 0x20) = 1;
+                *(undefined1 *)(h2 + 0x20) = 1;
                 if (iVar2 != 0) {
                     _ZN15FieldPlainOwnedD1Ev(iVar2);
                     _ZdlPv();
@@ -167,11 +174,11 @@ extern "C" void sub_DllField_0001F6B0(u8 *param_1)
                 if (piVar12 != (int *)0x0) {
                     (**(code **)(*piVar12 + 4))(piVar12);
                 }
-                if (piVar6 != (int *)0x0) {
-                    (**(code **)(*piVar6 + 4))(piVar6);
-                }
                 if (piVar9_c != (int *)0x0) {
                     (**(code **)(*piVar9_c + 4))(piVar9_c);
+                }
+                if (h7 != (int *)0x0) {
+                    (**(code **)(*h7 + 4))(h7);
                 }
             }
             sub_DllField_00001250(twinVec);
@@ -181,7 +188,8 @@ extern "C" void sub_DllField_0001F6B0(u8 *param_1)
             if (0x3c < uVar4) {
                 sub_DllField_00000330(0, 0, 0);
             }
-            sub_DllField_00001248(*(undefined4 *)(iVar2 + 0x1c),piVar7);
+            undefined4 h4 = *(undefined4 *)(iVar2 + 0x1c);
+            sub_DllField_00001248(h4,piVar7);
             *(undefined1 *)(iVar2 + 0x21) = 1;
             *(undefined1 *)(iVar2 + 0x20) = 0;
             iVar5 = sub_DllField_000011B0((*(undefined4 *)(iVar2 + 0x18)));

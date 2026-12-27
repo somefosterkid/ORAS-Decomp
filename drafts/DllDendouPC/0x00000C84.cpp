@@ -109,11 +109,12 @@ extern "C" void sub_DllDendouPC_00000C84(u8 *arg0) {
     u8 **temp_r5;
     u8 **temp_r5_c;
     u8 *temp_r0_2;
+    s32 * h0 = &in.y;
     u8 *temp_r6;
     temp_r5 = M2C_FIELD(arg0_c, u8 ***, 0x28);
     temp_r5_c = temp_r5;
     u8 * arg1_0 = arg0_c;
-    sub_DllDendouPC_00000258(M2C_FIELD(arg1_0, s32 *, 0x10), M2C_FIELD(arg0_c, s16 *, 0x16), &in.x, &in.y, &in.z);
+    sub_DllDendouPC_00000258(M2C_FIELD(arg1_0, s32 *, 0x10), M2C_FIELD(arg0_c, s16 *, 0x16), &in.x, h0, &in.z);
     sub_DllDendouPC_00001BE0(*temp_r5_c, sub_DllDendouPC_00000260(M2C_FIELD(arg0_c, s32 *, 0x10), M2C_FIELD(arg0_c, s16 *, 0x16)));
     temp_r6 = *temp_r5_c;
     Unk_DendouPCPoint pos = in;

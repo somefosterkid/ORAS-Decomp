@@ -12,7 +12,7 @@ extern "C" s32 sub_DllBox_00000350(void *a0, s32 a1, s32 a2, s32 a3, s32 a4);
 extern "C" s32 sub_DllBox_00000360(u32 box);
 extern "C" s32 sub_DllBox_00000368(u32 box, u16 *tray, u16 *slot);
 extern "C" u32 sub_DllBox_00000358(void *a0);
-extern "C" void sub_DllBox_000132B4(Unk_DllBoxDispatch *dispatch, Unk_DllBoxSink *sink, s32 a2, u32 a3);
+extern "C" void sub_DllBox_000132B4(Unk_DllBoxDispatch *dispatch, Unk_DllBoxSink *sink, s32 a2, u8 a3);
 extern "C" s32 sub_DllBox_00000180(Unk_DllBoxSink *sink);
 extern "C" void sub_DllBox_000177F0(Unk_DllBox153C8Menu *self, s32 a1, u32 index);
 extern "C" void sub_DllBox_000122D0(Unk_DllBox153C8Menu *self, u32 a1, u32 a2, u32 a3);
@@ -91,8 +91,9 @@ extern "C" s32 sub_DllBox_000153C8(Unk_DllBox153C8Menu *self)
     case 7:
         {
             Unk_DllBox153C8Ctx *ctx = view->m_0;
-            sub_DllBox_00000348(ctx->m_4, 2, 0x75, 0);
-            sub_DllBox_00000350(ctx->m_4, 2, 0x75, 1, 1);
+            Unk_DllBox153C8Ctx * h0 = ctx;
+            sub_DllBox_00000348(h0->m_4, 2, 0x75, 0);
+            sub_DllBox_00000350(h0->m_4, 2, 0x75, 1, 1);
         }
     case 8:
         sub_DllBox_00010FFC(view->m_0, view->m_8, state->m_1e, 0);
@@ -136,8 +137,8 @@ extern "C" s32 sub_DllBox_000153C8(Unk_DllBox153C8Menu *self)
         {
             {
                 s32 kind = KindOf(sub_DllBox_000001E0(view->m_4->m_1c));
-    view->m_560 = kind;
-    sub_DllBox_000001D0(kind == 1 ? 0x60003 : 0x60001, 0, -1, 0);
+                view->m_560 = kind;
+                sub_DllBox_000001D0(kind == 1 ? 0x60003 : 0x60001, 0, -1, 0);
             }
             Unk_DllBox153C8Slot *slot = view->m_4;
             u32 text = sub_DllBox_00012334(slot, sub_DllBox_000001E0(slot->m_1c));

@@ -77,21 +77,22 @@ extern "C" s32 sub_main_001EE02C(Self *self) {
                 return 1;
             }
             Update(work, &self->m_e130);
-            if (self->m_e130 == 0) {
-                if (self->m_8 < 100) {
-                    self->m_10[self->m_8] = self->m_338;
-                    self->m_8++;
-                }
-                next = self->m_360;
-                const s32 &k = 0xF;
-                if (sub_main_0036D55C(next->m_0, self->m_350, k, self->m_db0c, self->m_35c, 0xC80)) {
-                    sub_00126174(3, data_00581BCC);
-                    sub_main_0033A2A8(2);
-                    next->m_42c = 1;
-                    s32 ret = 1;
-                    self->m_354 = 7;
-                    return ret;
-                }
+            if (self->m_e130 != 0) {
+                break;
+            }
+            if (self->m_8 < 100) {
+                self->m_10[self->m_8] = self->m_338;
+                self->m_8++;
+            }
+            next = self->m_360;
+            const s32 &k = 0xF;
+            if (sub_main_0036D55C(next->m_0, self->m_350, k, self->m_db0c, self->m_35c, 0xC80)) {
+                sub_00126174(3, data_00581BCC);
+                sub_main_0033A2A8(2);
+                next->m_42c = 1;
+                s32 ret = 1;
+                self->m_354 = 7;
+                return ret;
             }
             break;
         }
@@ -102,7 +103,8 @@ extern "C" s32 sub_main_001EE02C(Self *self) {
                 return 1;
             }
             Update(work, &self->m_e130);
-            if (self->m_e130 != 0) {
+            bool h0 = self->m_e130 != 0;
+            if (h0) {
                 self->m_354 = 8;
                 if (self->m_e130 == 3) {
                     if (sub_main_001ED8AC(self, &self->m_330)) {
@@ -115,7 +117,8 @@ extern "C" s32 sub_main_001EE02C(Self *self) {
             break;
         }
     case 7:
-        if (!sub_main_0010EADC(self->m_360, &self->m_e130)) {
+        if (sub_main_0010EADC(self->m_360, &self->m_e130)) {
+        } else {
             return 1;
         }
         if (self->m_e130 == 0) {
@@ -132,11 +135,11 @@ extern "C" s32 sub_main_001EE02C(Self *self) {
             }
             {
                 u8 *out = &self->m_e130;
-    *out = work->m_e = work->m_0->m_442;
-    sub_main_0011C448(2);
-    if (sub_main_00117FF0(*out)) {
-        GetValue(work->m_0);
-    }
+                *out = work->m_e = work->m_0->m_442;
+                sub_main_0011C448(2);
+                if (sub_main_00117FF0(*out)) {
+                    GetValue(work->m_0);
+                }
             }
             if (self->m_e130 == 0) {
                 Unk_main_struct_001EE02C * self_t_in = self_t;
@@ -150,10 +153,11 @@ extern "C" s32 sub_main_001EE02C(Self *self) {
             break;
         }
     default:
-        if (self->m_354 != 8 && self->m_354 != 0) {
+        if (self->m_354 == 8 || self->m_354 == 0) {
+            break;
+        } else {
             self->m_354 = 9;
         }
-        break;
     }
     return 0;
 }

@@ -138,7 +138,7 @@ extern "C" void sub_DllBattle_00055CBC(Unk_DllBattle_ObjD8 *arg0) {
     if (var_r4 == 0xA) {
         var_r0 = (u8 *)(&data_DllBattle_000DA404);
     } else {
-            var_r0 = (Row(arg0_in) + (var_r4 * 0x18) + 8);
+        var_r0 = (Row(arg0_in) + ((s8)var_r4 * 0x18) + 8);
     }
     if (*var_r0 == 0) {
         var_r4 = *(Row(arg0_in));
@@ -149,7 +149,7 @@ extern "C" void sub_DllBattle_00055CBC(Unk_DllBattle_ObjD8 *arg0) {
     if (var_r4 == 0xA) {
         var_r0_2 = (s32 *)(&data_DllBattle_000DA404);
     } else {
-        var_r0_2 = ((s32 *)(Row(arg0_in) + (var_r4 * 0x18) + 8));
+        var_r0_2 = ((s32 *)(Row(arg0_in) + ((s8)var_r4 * 0x18) + 8));
     }
     sub_DllBattle_000584D4(M2C_FIELD(arg0_in, s32 *, 0xE4), M2C_FIELD(var_r0_2, s32 *, 4));
 }

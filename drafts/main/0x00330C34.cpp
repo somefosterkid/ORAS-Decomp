@@ -39,14 +39,15 @@ extern "C" u32 sub_main_001529D8(void *, u32);
 extern "C" s32 sub_main_001671A0(Unk_main_Owner *, u32, u32, u32, u32);
 
 extern "C" u32 sub_main_00330C34(Unk_main_Owner *self, s32 unused, u32 arg) {
-  Unk_main_Owner * self_l = self;
-  s32 unused_l = unused;
-  u32 arg_l = arg;
+    Unk_main_Owner * self_l = self;
+    s32 unused_l = unused;
+    u32 arg_l = arg;
     u32 arg_in_3 = arg_l;
     Unk_main_Owner *self_c = self_l;
     Unk_main_Cursor cursor;
     if (unused_l == 0) {
-        return 0;
+        s32 h0 = 0;
+        return h0;
     }
     sub_main_0014A53C(&cursor);
     Unk_main_Pair8List *list = sub_main_00152B90(&cursor);
@@ -65,16 +66,19 @@ extern "C" u32 sub_main_00330C34(Unk_main_Owner *self, s32 unused, u32 arg) {
             if (sub_main_0016AEAC((*p_0432), key, &r) == 0) {
                 return 0;
             }
+            u32 h3 = arg_in_3;
             if (r.found != 0) {
+                s32 h5 = 0;
                 
-                if (sub_main_001671A0(self_c, key, value, arg_in_3, 0) == 0) {
+                u32 h4 = arg_in_3;
+                if (sub_main_001671A0(self_c, key, value, h4, 0) == h5) {
                     return 0;
                 }
             } else {
+                u32 h2 = key;
                 const int &k0 = 0;
-                
-                u32 arg_in = arg_in_3;
-                u32 obj = sub_main_001529D8((*(&self_c->m_04)), key);
+                u32 arg_in = h3;
+                u32 obj = sub_main_001529D8((*(&self_c->m_04)), h2);
                 if (sub_main_0014ABC8(self_c, obj, arg_in, k0, 1) == 0) {
                     return 0;
                 }

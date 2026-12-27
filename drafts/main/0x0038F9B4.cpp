@@ -185,7 +185,7 @@ extern "C" s32 sub_main_0038F9B4(u8 *arg0, u8 *arg1, u8 *arg2) {
     temp_ip_4 = M2C_FIELD((temp_r3 + 4), u8 **, 4);
     if (var_r0_4 != temp_ip_4) {
         do {
-            temp_r2 = M2C_FIELD(arg1, u32 *, 8);
+            temp_r2 = M2C_FIELD(arg2, u32 *, 8);
             { u32 *at = &M2C_FIELD(arg1, u32 *, 8); *at  = (u32) (temp_r2 + 0x10);
              }if (temp_r2 != 0) {
                 M2C_FIELD(temp_r2, f32 *, 8) = (f32) M2C_FIELD(var_r0_4, f32 *, 8);

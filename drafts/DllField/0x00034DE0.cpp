@@ -85,6 +85,7 @@ template <class T, class U> static inline T M2C_bitcast(U x) { return sizeof(T) 
 extern s32 data_DllField_000F30D4;
 
 extern "C" s32 sub_DllField_00034DE0(u8 *arg0, u32 arg1, s32 arg2) {
+    u8 * h1 = arg0;
     s32 var_r0;
     s32 var_r1;
     s32 var_r2;
@@ -110,8 +111,9 @@ extern "C" s32 sub_DllField_00034DE0(u8 *arg0, u32 arg1, s32 arg2) {
         var_ip = rc;
     }
     temp_r3 = M2C_FIELD(temp_r4, s8 *, 0);
+    bool h3 = var_ip == 0;
     temp_r3_c = temp_r3;
-    if (var_ip == 0) {
+    if (h3) {
         goto loop_4;
     }
     if (var_ip == 1) {
@@ -170,7 +172,8 @@ block_20:
         if (temp_r3_c == 0) {
             goto block_39;
         }
-        var_r1_2 = temp_r3_c & 1;
+        s8 h2 = temp_r3_c;
+        var_r1_2 = h2 & 1;
         {
             s32 val = 0xC;
             temp_r5 = M2C_FIELD((&data_DllField_000F30D4 + (arg1 * val)), u8 *, 3);
@@ -197,7 +200,7 @@ block_28:
             goto block_34;
 block_32:
             var_r2 = var_r1_2 * 3;
-            var_r0 = M2C_FIELD((M2C_FIELD(arg0, s32 *, 0x18) + (temp_r5 * 4)), s32 *, 0);
+            var_r0 = M2C_FIELD((M2C_FIELD(h1, s32 *, 0x18) + (temp_r5 * 4)), s32 *, 0);
 block_33:
             var_r1 = var_r2 + (var_r1_2 * 0x10);
             goto block_13;
@@ -211,7 +214,8 @@ block_34:
             }
             goto block_38;
 block_37:
-            return M2C_FIELD((M2C_FIELD(arg0, s32 *, 0x18) + (temp_r5 * 4)), s32 *, 0) + ((var_r1_2 * 0x4C) + 0x4C);
+            s32 h0 = M2C_FIELD((M2C_FIELD(arg0, s32 *, 0x18) + (temp_r5 * 4)), s32 *, 0) + ((var_r1_2 * 0x4C) + 0x4C);
+            return h0;
 block_38:
             continue;
         }

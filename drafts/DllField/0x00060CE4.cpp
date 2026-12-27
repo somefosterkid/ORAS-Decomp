@@ -133,44 +133,46 @@ extern "C" s32 sub_DllField_00060CE4(s32 arg0, u8 *arg1) {
     s32 temp_sl;
     u16 temp_r6;
     u8 *temp_r5;
-
     if ((temp_r6 = (u16) M2C_FIELD(arg1, s32 *, 4)) == rc_k) {
         sub_DllField_00000330(0, 0, 0);
-    } else {
-        temp_r5 = M2C_FIELD(sub_DllField_00001048(), u8 **, 0xC);
-        temp_r4 = M2C_FIELD(temp_r5, s32 **, 0x1C);
-        temp_sl = *temp_r4 + 0x20400;
-        if (sub_DllField_00002858(temp_r6) != 0) {
-            sub_DllField_000033F8((s32 *)&rec_3F8, temp_sl, temp_r6);
-            if (sub_DllField_00003488((s32 *)&rec_3F8, sp0) != 0) {
-                sub_DllField_00003490(&sp400, *temp_r4 + 0x3400 + 0x18);
-                sub_DllField_00003498(&sp400, sp0);
-                sub_DllField_000034A0(&sp400);
-            } else {
-                s32 kept = 0;
-sub_DllField_00000330(kept, kept, kept);
-            }
-            sub_DllField_00003408((s32 *)&rec_3F8);
-        }
-        sub_DllField_000033F8((s32 *)&rec_3F0, temp_sl, temp_r6);
-        if (sub_DllField_00003400((s32 *)&rec_3F0) != 0) {
-            s32 kept_2 = 0;
-sub_DllField_00000420(kept_2, kept_2, kept_2);
-        }
-        sub_DllField_00003430((s32 *)&rec_3F0, 8, 0);
-        if (f8 != 0) {
-            sub_DllField_000034A8(sp8);
-            sub_DllField_000034B0((s32 *)&rec_3F0, sp8);
-            if (sub_DllField_000034B8(temp_sl, sp8, sp0) != 0) {
-                sub_DllField_000034C0(temp_sl, sp0[0]);
-            }
-            sub_DllField_00003430((s32 *)&rec_3F0, 9, 0);
-            sub_DllField_000033D0(sp8);
-        }
-        sub_DllField_000034C8(temp_sl, temp_r6);
-        sub_DllField_0008D878(M2C_FIELD(M2C_FIELD(temp_r5, u8 **, 0x48), s32 *, 0x1F0), temp_r5);
-        sub_DllField_000034D0(temp_r4, rc_k);
-        sub_DllField_00003408((s32 *)&rec_3F0);
+        return 0;
     }
+    temp_r5 = M2C_FIELD(sub_DllField_00001048(), u8 **, 0xC);
+    temp_r4 = M2C_FIELD(temp_r5, s32 **, 0x1C);
+    temp_sl = *temp_r4 + 0x20400;
+    if (sub_DllField_00002858(temp_r6) == 0) {
+    } else {
+        sub_DllField_000033F8((s32 *)&rec_3F8, temp_sl, temp_r6);
+        if (sub_DllField_00003488((s32 *)&rec_3F8, sp0) != 0) {
+            sub_DllField_00003490(&sp400, *temp_r4 + 0x3400 + 0x18);
+            sub_DllField_00003498(&sp400, sp0);
+            sub_DllField_000034A0(&sp400);
+        } else {
+            s32 kept = 0;
+            sub_DllField_00000330(kept, kept, kept);
+        }
+        sub_DllField_00003408((s32 *)&rec_3F8);
+    }
+    sub_DllField_000033F8((s32 *)&rec_3F0, temp_sl, temp_r6);
+    if (sub_DllField_00003400((s32 *)&rec_3F0) != 0) {
+        s32 kept_2 = 0;
+        sub_DllField_00000420(kept_2, kept_2, kept_2);
+        sub_DllField_00003430((s32 *)&rec_3F0, 8, 0);
+    } else {
+        sub_DllField_00003430((s32 *)&rec_3F0, 8, 0);
+    }
+    if (f8 != 0) {
+        sub_DllField_000034A8(sp8);
+        sub_DllField_000034B0((s32 *)&rec_3F0, sp8);
+        if (sub_DllField_000034B8(temp_sl, sp8, sp0) != 0) {
+            sub_DllField_000034C0(temp_sl, sp0[0]);
+        }
+        sub_DllField_00003430((s32 *)&rec_3F0, 9, 0);
+        sub_DllField_000033D0(sp8);
+    }
+    sub_DllField_000034C8(temp_sl, temp_r6);
+    sub_DllField_0008D878(M2C_FIELD(M2C_FIELD(temp_r5, u8 **, 0x48), s32 *, 0x1F0), temp_r5);
+    sub_DllField_000034D0(temp_r4, rc_k);
+    sub_DllField_00003408((s32 *)&rec_3F0);
     return 0;
 }

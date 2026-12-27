@@ -53,19 +53,22 @@ static inline s32 FieldSlide_Turn(FieldSlide *self, const FieldSlideHit *in, Fie
 }
 
 extern "C" s32 sub_DllField_000E7E70(FieldSlide *self, const FieldSlideHit *in, FieldSlideHit *out) {
+    FieldSlide * h0_1 = self;
+    const FieldSlideHit * h0_2 = in;
     s32 result = 0;
-    switch (self->m_14) {
+    switch (h0_1->m_14) {
     case 0:
-        return FieldSlide_Stand(self, in, out);
+        return FieldSlide_Stand(h0_1, in, out);
         break;
     case 1:
     case 4:
-        result = FieldSlide_Go(self, in, out);
+        result = FieldSlide_Go(h0_1, in, out);
         break;
     case 2:
     case 3:
-        return FieldSlide_Turn(self, in, out);
+        return FieldSlide_Turn(h0_1, h0_2, out);
         break;
     }
-    return result;
+    s32 h0_0 = result;
+    return h0_0;
 }

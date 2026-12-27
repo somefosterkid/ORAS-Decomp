@@ -48,11 +48,16 @@ static inline void Update(Unk_USAreaBridge_Self *self, const s32 &x, const s32 &
 extern "C" s32 sub_DllUSAreaBridge_00001E80(Unk_USAreaBridge_Self *self, s32 keepFrame)
 {
     Vec3 pos;
-    sub_DllUSAreaBridge_000001F8(sub_DllUSAreaBridge_000001F0(self->m_4)->m_c, &pos);
+    Unk_USAreaBridge_Self * h4 = self;
+    Unk_USAreaBridge_Self * h2 = h4;
+    void * h0 = sub_DllUSAreaBridge_000001F0(h2->m_4)->m_c;
+    void * h1 = h0;
+    sub_DllUSAreaBridge_000001F8(h1, &pos);
     s32 x = ToGrid(pos.x);
     s32 y = ToGrid(pos.y);
     s32 z = ToGrid(pos.z);
     s32 minY = 105 / 18;
     Update(self, x, minY, y, z, keepFrame);
-    return 0;
+    s32 h3 = 0;
+    return h3;
 }

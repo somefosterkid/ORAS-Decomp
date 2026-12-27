@@ -80,12 +80,14 @@ extern "C" s32 sub_DllSparring_0001450C(Unk_DllSparring_DigitView *self, Unk_Dll
     pos.y += t.y;
     pos.z += t.z;
     self->m_b0->SetTranslate(pos);
-    if (scene->m_dc != 0) {
+    s8 h0_0 = scene->m_dc;
+    f32 h0_1 = 0.1f;
+    if (h0_0 != 0) {
         Vec3Ret scale = self->m_b0->GetScale();
         if (scale.x < 0.5f) {
             scale.x += 0.1f;
-            scale.y += 0.1f;
-            scale.z += 0.1f;
+            scale.y += h0_1;
+            scale.z += h0_1;
         }
         self->m_b0->SetScale(scale);
     }

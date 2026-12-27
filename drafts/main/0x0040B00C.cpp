@@ -125,7 +125,7 @@ LAB_0040ad40:
                         if (sub_main_001F43EC() == 0) {
                             iVar3 = 8;
                         } else {
-                            if ((sub_main_001F43EC() != 0) && (iVar4 = (**(code **)(*piVar2 + 0x10))(piVar2), iVar4 == 0)) {
+                            if ((sub_main_001F43EC() != 0) && (iVar4 = (**(code **)( * ( u8 * * ) piVar2 + 0x10))(piVar2), iVar4 == 0)) {
                                 iVar3 = 0xe;
                             }
                         }

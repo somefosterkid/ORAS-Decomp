@@ -98,13 +98,14 @@ extern "C" s32 sub_main_004E6F30(s32);
 
 
 extern "C" u8 sub_main_00439BFC(u8 *arg0, s32 arg1, s32 arg2) {
+    s32 h0 = arg1;
     s32 sp0;
     u8 var_r0;
     u8 v_B = M2C_FIELD(arg0, u8 *, 0xB);
     var_r0 = v_B;
     if (var_r0 != 0) {
         if (sub_main_004E6F30(M2C_FIELD(arg0, s32 *, 0x34)) != 0) {
-            s32 arg2_in = arg2;
+            s32 arg2_in = arg1;
             if (sub_main_0042F5A0(0x98) >= 0x100U) {
                 sub_00126174(0, 0, 0);
                 var_r0 = 0;
@@ -114,7 +115,7 @@ extern "C" u8 sub_main_00439BFC(u8 *arg0, s32 arg1, s32 arg2) {
             const s32 &k = 0x98;
             sub_main_0042F764(&sp0, sub_00126174(arg2_in), k, r_);
             sub_main_00102A06(arg0 + 0x38, &sp0, 0x100);
-            return sub_main_0015029C(M2C_FIELD(arg0, s32 *, 0x34), arg1, ((s32 *)L"PssPersonalData"), arg0 + 0x38);
+            return sub_main_0015029C(M2C_FIELD(arg0, s32 *, 0x34), h0, ((s32 *)L"PssPersonalData"), arg0 + 0x38);
         }
 block_4:
         var_r0 = 0;

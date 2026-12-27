@@ -48,8 +48,7 @@ extern "C" s32 sub_main_003F3014(Unk_sub_main_003F3014_Self *self) {
         Unk_sub_main_003F3014_Self *self_in_s = self_in;
         sub_main_0019C2C8(&end, self_in->m_8A0->m_7C, self_in->m_8A0);
         s32 found = Find(self_in, &it, &end, &index);
-        f32 range = data_005A4310;
-        if (sub_main_003EAA9C(self_in->m_BC, self_in->m_90, range, range)) {
+        if (sub_main_003EAA9C(self_in->m_BC, self_in->m_90, data_005A4310, data_005A4310)) {
             if (found) {
                 self_in->m_14C = index;
             }

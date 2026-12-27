@@ -86,19 +86,22 @@ extern "C" s32 sub_main_003024B4(s32, u8);
 
 extern s32 data_005F4F14;
 
-extern "C" void sub_main_003421F0(u8 *arg0, s32 arg1, s8 arg2, s8 arg3) {
+extern "C" void sub_main_003421F0(u8 *arg0, s32 arg1, s8 arg2, u16 arg3) {
+    s8 h0 = arg2;
     u8 *temp_r0;
     u8 *temp_r0_2;
     u8 *temp_r0_2_c;
     u8 *temp_r1;
     u8 *var_r0;
     u8 *var_r4;
-
     temp_r1 = M2C_FIELD(arg0, u8 **, 0x38);
     var_r0 = M2C_FIELD(temp_r1, u8 **, 4);
     if (var_r0 != (temp_r1 + 4)) {
         do {
-            { s8 *at_0 = &M2C_FIELD(var_r0, s8 *, -2); *at_0 = 0; }
+            {
+                s8 *at_0 = &M2C_FIELD(var_r0, s8 *, -2);
+                *at_0 = 0;
+            }
             var_r0 = M2C_FIELD(var_r0, u8 **, 0);
         } while (var_r0 != (M2C_FIELD(arg0, u8 **, 0x38) + 4));
     }
@@ -106,14 +109,17 @@ extern "C" void sub_main_003421F0(u8 *arg0, s32 arg1, s8 arg2, s8 arg3) {
     var_r4 = M2C_FIELD(temp_r0, u8 **, 4);
     if (var_r4 != (temp_r0 + 4)) {
 loop_5:
-        if ((sub_main_003024B4(M2C_FIELD(&data_005F4F14, s32 *, 4), M2C_FIELD(M2C_FIELD(var_r4, u8 **, -0x18), s32 (**)(u8 *), 0x1C)(var_r4 - 0x18)) == 0) && (temp_r0_2 = var_r4 - 0x18, (M2C_FIELD(var_r4, u8 *, 8) == arg1))) {
-            M2C_FIELD(temp_r0_2, s8 *, 0x21) = arg2;
-temp_r0_2_c = temp_r0_2;
+        u8 * h1 = var_r4 - 0x18;
+        arg1 = arg1;
+        if ((sub_main_003024B4(M2C_FIELD(&data_005F4F14, s32 *, 4), M2C_FIELD(M2C_FIELD(var_r4, u8 **, -0x18), s32 (**)(u8 *), 0x1C)(h1)) == 0) && (temp_r0_2 = var_r4 - 0x18, (M2C_FIELD(var_r4, u8 *, 8) == arg1))) {
+            M2C_FIELD(temp_r0_2, s8 *, 0x21) = h0;
+            temp_r0_2_c = temp_r0_2;
             M2C_FIELD(temp_r0_2_c, s8 *, 0x22) = arg3;
             M2C_FIELD(temp_r0_2_c, s8 *, 0x16) = 1;
         } else {
+            u8 * h2 = M2C_FIELD(arg0, u8 **, 0x38);
             var_r4 = M2C_FIELD(var_r4, u8 **, 0);
-            if (var_r4 == (M2C_FIELD(arg0, u8 **, 0x38) + 4)) {
+            if (var_r4 == (h2 + 4)) {
                 return;
             }
             goto loop_5;

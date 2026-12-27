@@ -28,8 +28,8 @@ static __forceinline void InitState(Unk_main_BlendState *s) {
     s->m_2c.Set(0.3f, 0.3f, 0.3f);
     SetColor(&s->m_38, 1.0f, 1.0f, 1.0f, 1.0f);
     s->m_48 = 0;
-    s->m_4c = 0.0f;
     s->m_50 = 0.0f;
+    s->m_4c = 0.0f;
 }
 extern "C" void sub_DllTitle_0001365C(Unk_DllTitle_struct_0001365C *self) {
     s32 i;

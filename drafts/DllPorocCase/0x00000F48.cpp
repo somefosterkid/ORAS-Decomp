@@ -110,19 +110,22 @@ extern "C" u8 sub_DllPorocCase_00000F48(s32 arg0, u8 *arg1, s32 arg2) {
     u8 var_r8;
     u8 var_sb;
     u8 *var_r0;
-    var_sb = 0;
     var_r6 = 0;
     var_r8 = 0;
     var_sl = 0;
     TwinHeld(sp0, 0);
+    var_sb = 0;
     sp0[1] = 0;
-    if (!((s32)((s64) arg2) <= (s32)0)) {
+    s32 h4 = (s32)((s64) arg2);
+    s32 * h1 = &sp0[0];
+    if (!(h4 <= (s32)0)) {
 loop_1:
-        temp_r0 = sub_DllPorocCase_000096C4(arg2, M2C_FIELD((arg1 + (var_sl * 4)), s32 *, 0)) + ((u8 *) &sp0[0]);
+        temp_r0 = sub_DllPorocCase_000096C4(arg2, M2C_FIELD((arg1 + (var_sl * 4)), s32 *, 0)) + ((u8 *) h1);
         temp_r1 = *temp_r0;
         var_sl += 1;
         *temp_r0 = temp_r1 + 1;
-        if (arg2 > var_sl) {
+        s32 h2 = var_sl;
+        if (arg2 > h2) {
             goto loop_1;
         }
     }
@@ -148,7 +151,7 @@ loop_7:
         var_r6 = var_r1;
     }
     temp_r3_2 = M2C_FIELD(var_r0, s8 *, 2);
-    if (temp_r3_2 == var_sb) {
+    if (var_sb == temp_r3_2) {
         var_r8 += 1;
     }
     if (!((s32) temp_r3_2 <= (s32) var_sb)) {
@@ -169,7 +172,8 @@ loop_7:
         if (arg2 == 3) {
             goto block_26;
         }
-        if (arg2 == 4) {
+        s32 h0 = arg2;
+        if (h0 == 4) {
             goto block_32;
         }
         sub_DllPorocCase_0000018C(0, 0, 0);
@@ -207,13 +211,15 @@ block_32:
         goto block_21;
     }
     if (var_sb == 2) {
-        if (var_r8 != 2) {
+        u8 h3 = var_r8;
+        if (h3 != 2) {
             goto block_37;
         }
     } else {
 block_37:
         goto block_21;
     }
-    var_r6 = sub_DllPorocCase_000096C4(arg0, M2C_FIELD((arg1 + (sub_DllPorocCase_00000194(4) * 4)), s32 *, 0));
+    u32 h5 = sub_DllPorocCase_00000194(4);
+    var_r6 = sub_DllPorocCase_000096C4(arg0, M2C_FIELD((arg1 + (h5 * 4)), s32 *, 0));
     goto block_21;
 }

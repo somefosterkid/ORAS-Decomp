@@ -18,7 +18,7 @@ extern int data_000031C8;
 extern int data_000031CC;
 extern int data_DllSangoIntro_000081D8;
 extern int data_DllSangoIntro_0000817C;
-static __forceinline void Piece1(u8 *param_1) { * ( int * ) ( param_1 + 0x30 ) = * ( int * ) ( param_1 + 0x30 ) + 1 ; }
+static __forceinline void Piece1(u8 *param_1) { * ( int * ) ( param_1 + 0x34 ) = * ( int * ) ( param_1 + 0x30 ) + 1 ; }
 static __forceinline void Piece2(int iVar2, undefined4 uVar4, s32 val1) { ( * * ( code * * ) ( * * ( int * * ) ( * ( int * ) ( iVar2 + 8 ) + 0x1c ) + 0xc ) ) ( * ( int * * ) ( * ( int * ) ( iVar2 + 8 ) + 0x1c ) ) ; undefined4 uVar4_in = uVar4 ; const s32 & k_3 = val1 ; sub_DllSangoIntro_000036DC ( iVar2 , uVar4_in , k_3 ) ; }
 extern "C" void sub_DllSangoIntro_00002E34(u8 *param_1)
 {

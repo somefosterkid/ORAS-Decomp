@@ -68,11 +68,12 @@ extern "C" undefined4 sub_DllContest_00000B6C(u8 *param_1)
 {
     int iVar1;
     undefined4 *puVar2;
+    undefined4 * * h0 = (undefined4 * *)(*(int *)(param_1 + 4) + 0x1c);
     int *piVar3;
     undefined4 uVar4;
     undefined4 *iVar5;
     u8 *temp_r6;
-    iVar5 = *(undefined4 * *)(*(int *)(param_1 + 4) + 0x1c);
+    iVar5 = *h0;
     switch ((*(int *)(param_1 + 8))) {
     case 0:
         {

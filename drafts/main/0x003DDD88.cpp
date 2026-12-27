@@ -101,7 +101,6 @@ extern s32 data_005DF084;
 extern "C" u8 *sub_main_003DDD88(s32 arg0, s32 arg1) {
     s32 arg1_l = arg1;
     s32 arg0_l = arg0;
-    
     s32 var_r0;
     s32 var_r4;
     u8 *temp_r0;
@@ -118,9 +117,10 @@ extern "C" u8 *sub_main_003DDD88(s32 arg0, s32 arg1) {
     M2C_FIELD(temp_r0, s8 *, 0x2B) = 0;
     M2C_FIELD(temp_r0, s8 *, 0x2C) = 0;
     u8 *part = temp_r0 + 0xC8;
+    u8 * h0 = temp_r0 + 0xD0;
     M2C_FIELD(part, s64 *, 0x0) = 0;
     M2C_FIELD(part, s64 *, 0x8) = 0;
-    M2C_FIELD((temp_r0 + 0xD0), s32 *, 4) = 0;
+    M2C_FIELD((h0), s32 *, 4) = 0;
     M2C_FIELD(temp_r0, s32 *, 0xF8) = 0;
     M2C_FIELD(temp_r0, s32 *, 0xFC) = 0;
     M2C_FIELD(temp_r0, s32 *, 0x18) = arg1_in;

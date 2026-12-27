@@ -11,7 +11,7 @@ extern "C" void sub_DllStrInput_00000480(s32 a0, s32 a1, s32 a2, s32 a3);
 extern "C" s32 sub_DllStrInput_00004900(Unk_StrInputCommit *self) {
     Unk_StrInputCommit_Input *in = &self->m_04;
     in->m_00->m_1c = 0;
-    u8 blank = in->IsBlank();
+    u16 blank = in->IsBlank();
     Unk_StrInputCommit_State *st = in->m_00;
     st->m_1d = blank;
     Unk_StrInputCommit_State *ss = in->m_00;
@@ -22,10 +22,13 @@ extern "C" s32 sub_DllStrInput_00004900(Unk_StrInputCommit *self) {
                 in->m_00->m_1c = 1;
             }
         }
+        Unk_StrInputCommit_State * h1_1 = in->m_00;
         if (in->m_00->m_14 != 0) {
-            if (sub_DllStrInput_000003A8(sub_DllStrInput_00000350(in->m_00->m_14), in->m_24) == 0) {
-                sub_DllStrInput_00000478(in->m_00->m_14, in->m_24);
-                int const &c0 = 1; in->m_00->m_1c = c0;
+            if (sub_DllStrInput_000003A8(sub_DllStrInput_00000350(h1_1->m_14), in->m_24) == 0) {
+                Unk_StrInputCommit_Input * h0 = in;
+                sub_DllStrInput_00000478(h0->m_00->m_14, h0->m_24);
+                int const &c0 = 1;
+                h0->m_00->m_1c = c0;
             }
         }
     }

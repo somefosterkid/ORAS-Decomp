@@ -49,20 +49,18 @@ static inline void TwinHeld(char * pcVar1, int iVar2, undefined4 uVar3, u8 iVar4
     } else {
         uVar3 = 5;
     }
-    *(undefined4 *)(iVar4 + 0x20) = uVar3;
+    { undefined4 *at_0 = (undefined4 *)(iVar4 + 0x20); *at_0 = uVar3; }
 }
 
 static __forceinline int Step1(int iVar2) { if ( iVar2 != 0 ) { sub_DllKawaigari_00000A50 ( 0 ) ; } iVar2 = ( ( int ) data_DllKawaigari_0010CD64 ) ; sub_DllKawaigari_00000A58 ( * ( undefined4 * ) ( * ( int * ) ( ( ( int ) data_DllKawaigari_0010CD64 ) + 4 ) + 0xf8 ) , * ( undefined4 * ) ( * ( int * ) ( ( ( int ) data_DllKawaigari_0010CD64 ) + 4 ) + 0x14 ) ) ; return iVar2; }
 extern "C" undefined4 sub_DllKawaigari_0003F05C(u8 *param_1)
 {
-    
     char *pcVar1;
     int iVar2;
     undefined4 uVar3;
     u8 iVar4;
     int iVar5;
     int *piVar6;
-    uint *puVar7;
     uint uVar8;
     undefined4 *puVar9;
     int iVar10;
@@ -80,6 +78,7 @@ extern "C" undefined4 sub_DllKawaigari_0003F05C(u8 *param_1)
     sub_DllKawaigari_00000A78();
     sub_DllKawaigari_00000A70();
     piVar12 = *(int **)(*(int *)(iVar2 + 0x48) + 0x24);
+    int * h4 = piVar12;
     if (piVar12 != (int *)0x0) {
         sub_DllKawaigari_000009D0(piVar12);
         sub_DllKawaigari_0001F784(piVar12[0xd8]);
@@ -116,7 +115,7 @@ extern "C" undefined4 sub_DllKawaigari_0003F05C(u8 *param_1)
             }
         }
         if (piVar12 != (int *)0x0) {
-            (**(code **)(*piVar12 + 4))(piVar12);
+            (**(code **)(*h4 + 4))(h4);
         }
     }
     _ZdlPv(*(undefined4 *)(iVar2 + 0xc));
@@ -127,8 +126,10 @@ extern "C" undefined4 sub_DllKawaigari_0003F05C(u8 *param_1)
         iVar4 = *(int *)(sb0 + 0x10);
         piVar12 = *(int **)(sb0 + 0x8);
         if (iVar4 != 0) {
-            uVar3 = sub_DllKawaigari_00000A88(*(undefined4 *)(iVar4 + 0x18));
-            uVar3 = sub_DllKawaigari_00000A90(*(undefined4 *)(iVar4 + 0x18),uVar3);
+            u8 h5 = iVar4;
+            uVar3 = sub_DllKawaigari_00000A88(*(undefined4 *)(h5 + 0x18));
+            s32 h0 = *(undefined4 *)(h5 + 0x2c);
+            uVar3 = sub_DllKawaigari_00000A90(h0,uVar3);
             iVar5 = sub_DllKawaigari_000005B8();
             iVar13 = **(int **)(iVar5 + 0x1c) + 0x129a0;
             piVar6 = (int *)sub_DllKawaigari_00000328(piVar12,"p_LoveAmount");
@@ -139,7 +140,7 @@ extern "C" undefined4 sub_DllKawaigari_0003F05C(u8 *param_1)
                 iVar10 = *piVar6;
             }
             sub_DllKawaigari_00000AA0(uVar3,iVar13,iVar10 - iVar5);
-            puVar7 = (uint *)sub_DllKawaigari_00000328(piVar12,"p_Playable");
+            uint * puVar7 = (uint *)sub_DllKawaigari_00000328(piVar12,"p_Playable");
             if (puVar7 != (uint *)0x0) {
                 uVar8 = *puVar7;
             } else {
@@ -154,13 +155,17 @@ extern "C" undefined4 sub_DllKawaigari_0003F05C(u8 *param_1)
             }
             sub_DllKawaigari_00000AB0(uVar3,uVar11);
             if (*pcVar1 != '\0') {
-                iVar5 = *(int *)(sb0 + 0x14);
+                u8 * h9 = sb0 + 0x14;
+                int h7 = *(int *)(h9);
+                iVar5 = h7;
                 iVar13 = *(int *)(iVar5 + 0x60);
                 *data_005F63E7 = iVar13;
                 *data_005F63E8 = *(undefined4 *)(iVar5 + iVar13 * 4 + 100);
             }
         }
-        if (*(int *)(sb0 + 0x2C) != 0) {
+        u8 * h6 = sb0 + 0x2C;
+        int * h8 = (int *)(h6);
+        if (*h8 != 0) {
             sub_DllKawaigari_00043B9C();
             _ZdlPv();
         }
@@ -178,11 +183,14 @@ extern "C" undefined4 sub_DllKawaigari_0003F05C(u8 *param_1)
     }
     puVar9 = *(undefined4 **)(iVar2 + 4);
     sub_DllKawaigari_0003C8F0(puVar9);
+    s32 h2 = iVar2 + 4;
     piVar12 = (int *)*puVar9;
+    undefined4 h3 = *(undefined4 *)(h2);
     piVar6 = (int *)puVar9[1];
-    _ZdlPv(*(undefined4 *)(iVar2 + 4));
+    _ZdlPv(h3);
     *(undefined4 *)(iVar2 + 4) = 0;
-    iVar5 = piVar12[1];
+    int * h1 = piVar12;
+    iVar5 = h1[1];
     iVar2 = piVar6[1];
     if (piVar6 != (int *)0x0) {
         (**(code **)(*piVar6 + 4))(piVar6);

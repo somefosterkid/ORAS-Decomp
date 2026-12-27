@@ -180,7 +180,7 @@ extern "C" void sub_DllSangoZukan_00012F28(Unk_DllSangoZukan_struct_00013D7C *se
                 SetImage(self->m_18->m_38, self->m_38, k_3, k_4, k_5);
                 ShowPane(self->m_38, 0x10, false);
             }
-            sub_DllSangoZukan_00000408(self->m_18->m_1c->m_54, self->m_38, 0x14, GetMsg(self->m_18->m_34, 0, ((u8)self->m_5f2[self->m_60e].m_2)), 0xa);
+            sub_DllSangoZukan_00000408(self->m_18->m_1c->m_54, self->m_38, 0xa, GetMsg(self->m_18->m_34, 0, ((u8)self->m_5f2[self->m_60e].m_2)), 0xa);
             ShowPane(self->m_38, 0x18, true);
             if (caught) {
                 sub_DllSangoZukan_00000408(self->m_18->m_1c->m_54, self->m_38, 0x18, GetMsg(self->m_18->m_34, 2, ((u8)self->m_5f2[self->m_60e].m_2)), self->m_6c);

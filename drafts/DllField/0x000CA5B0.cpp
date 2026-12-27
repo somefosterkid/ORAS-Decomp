@@ -170,7 +170,7 @@ extern "C" s32 sub_DllField_000CA5B0(Unk_DllField_000CA5B0 *self) {
             ClearFlags(self);
             sub_DllField_000B2C20(&self->m_48->m_e0);
             self->m_a0 = 0x1f;
-            return 0x26;
+            return 0x1f;
         }
         if (self->m_b4 & 0x10000000) {
             sub_DllField_00003B18(self->m_7c);

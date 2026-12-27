@@ -81,8 +81,8 @@ extern "C" void sub_DllPorocCase_000068D4(Unk_DllPorocCase_Case68D4 *self, const
                 sub_DllPorocCase_000006F4(0x60068, 0, -1, 0);
             }
             if (prev_l <= 35.0f && next > 35.0f) {
-                sub_DllPorocCase_000006F4(0x60069, 0, -1, 0);
-            }
+                { s32 k0 = -1; sub_DllPorocCase_000006F4(0x60069, 0, k0, 0);
+             }}
             if (prev_l <= 160.0f && next > 160.0f) {
                 sub_DllPorocCase_000008A4(0x60069, 0, -1);
             }

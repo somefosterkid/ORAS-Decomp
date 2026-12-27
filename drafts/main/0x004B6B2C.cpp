@@ -101,10 +101,10 @@ extern "C" s32 sub_main_004B6B2C(u8 *arg1, u8 *arg2, u8 *arg3, u8 *arg4, u8 *arg
     u8 * arg5_l = arg5;
     u8 * arg4_l = arg4;
     u8 * arg1_in = arg1;
-    u8 * arg3_l = arg3;
     u8 * arg2_l = arg2;
     u8 * arg1_l = arg1_in;
     s32 twinVec[3];
+    u8 * arg3_l = arg3;
     f32 temp_r0;
     {
         s32 temp_r0_2;
@@ -165,9 +165,10 @@ extern "C" s32 sub_main_004B6B2C(u8 *arg1, u8 *arg2, u8 *arg3, u8 *arg4, u8 *arg
                 sub_main_0053FF90(arg1_l, arg1_l, arg3_l);
             }
         } else {
+            s32 h1 = M2C_FIELD(arg3_l, s32 *, 0x1C);
             if (temp_r2_in != 0) {
                 twinVec[0] = M2C_FIELD(arg3_l, s32 *, 0xC);
-                twinVec[1] = M2C_FIELD(arg3_l, s32 *, 0x1C);
+                twinVec[1] = h1;
                 twinVec[2] = M2C_FIELD(arg3_l, s32 *, 0x2C);
                 M2C_FIELD(arg1_l, f32 *, 0) = (f32) (M2C_FIELD(var_r1, f32 *, 0) * M2C_FIELD(arg5_l, f32 *, 0x30));
                 M2C_FIELD(arg1_l, f32 *, 0x10) = (f32) (M2C_FIELD(var_r1, f32 *, 0x10) * M2C_FIELD(arg5_l, f32 *, 0x30));
@@ -191,9 +192,10 @@ extern "C" s32 sub_main_004B6B2C(u8 *arg1, u8 *arg2, u8 *arg3, u8 *arg4, u8 *arg
             sub_main_00195F84(arg1_l, var_r1, &twinVec[0]);
         }
         temp_r0_2 = 0x200 & ~M2C_FIELD(arg4_l, s32 *, 0x3C);
+        u8 * h0 = arg3_l;
         if (temp_r0_2 != 0) {
             M2C_FIELD(arg2_l, f32 *, 0) = (f32) (M2C_FIELD(arg4_l, f32 *, 0x30) * M2C_FIELD(arg3_l, f32 *, 0x30));
-            M2C_FIELD(arg2_l, f32 *, 4) = (f32) (M2C_FIELD(arg4_l, f32 *, 0x34) * M2C_FIELD(arg3_l, f32 *, 0x34));
+            M2C_FIELD(arg2_l, f32 *, 4) = (f32) (M2C_FIELD(arg4_l, f32 *, 0x34) * M2C_FIELD(h0, f32 *, 0x34));
             M2C_FIELD(arg2_l, f32 *, 8) = (f32) (M2C_FIELD(arg4_l, f32 *, 0x38) * M2C_FIELD(arg3_l, f32 *, 0x38));
             return temp_r0_2;
         }

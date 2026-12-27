@@ -32,17 +32,18 @@ static inline f32 ClampF(f32 x, f32 lo, f32 hi)
 
 extern "C" void sub_main_004E2084(MoveModelBase *self, const Vec3 *moveDir, Vec3 *outStep, Vec3 *outDir, Vec3 *outZero, Vec3 *outCopy)
 {
-    
     Vec3 pos;
+    f32 nz;
     MoveModelBase *self_c = self;
     if (!self_c->flags_04.IsOn(26)) {
         pos = self_c->vec_1c;
     } else {
         Vec3 *p = &pos;
-        *p = self_c->vec_1c;
-        if (self_c->unk_e8 == 1) {
+        MoveModelBase * h8 = self_c;
+        *p = h8->vec_1c;
+        if (h8->unk_e8 == 1) {
             Mtx33f rot;
-            sub_003EF460(self_c, &rot);
+            sub_003EF460(h8, &rot);
             sub_00195BC0(p, &rot, p);
         }
     }
@@ -51,15 +52,22 @@ extern "C" void sub_main_004E2084(MoveModelBase *self, const Vec3 *moveDir, Vec3
     sub_004E324C(self_c, &pos, &dir, outStep);
     if (outDir != 0) {
         Vec3 v = self_c->vec_864;
-        f32 len = sqrtf(v.x * v.x + v.y * v.y + v.z * v.z);
+        f32 h6 = v.x;
+        f32 h9 = v.z * v.z;
+        f32 len = sqrtf((v.x * h6) + (h9) + (v.y * v.y));
         if (!(len > 0.0f)) {
             v.x = 0.0f;
             v.y = 0.0f;
             v.z = 0.0f;
         } else {
+            f32 h4 = 0.2f;
             sub_001484D4(&v.x, &v.x);
-            f32 d = v.x * dir.x + v.y * dir.y + v.z * dir.z;
-            { f32 arg1_1 = -1.0f; f32 a_97 = d; d = ClampF(a_97, arg1_1, 1.0f); }
+            f32 d = dir.x * v.x + v.y * dir.y + v.z * dir.z;
+            {
+                f32 arg1_1 = -1.0f;
+                f32 a_97 = d;
+                d = ClampF(a_97, arg1_1, 1.0f);
+            }
             Vec3 axis;
             sub_002DC010(&axis, &v, &dir);
             if (sqrtf(axis.x * axis.x + axis.y * axis.y + axis.z * axis.z) != 0.0f) {
@@ -71,22 +79,27 @@ extern "C" void sub_main_004E2084(MoveModelBase *self, const Vec3 *moveDir, Vec3
             }
             f32 nx = -axis.x;
             f32 ny = -axis.y;
-            f32 nz = -axis.z;
+            nz = -axis.z;
             axis.x = nx;
             axis.y = ny;
             axis.z = nz;
             f32 angle = sub_004F34B0(d) * 40.743664f;
             Mtx34 rot;
             if (angle < 1.0f) {
-                { f32 arg1_2 = 0.0f; sub_002DB22C(&rot, &axis, arg1_2); }
+                {
+                    f32 arg1_2 = 0.0f;
+                    sub_002DB22C(&rot, &axis, arg1_2);
+                }
             } else {
-                sub_002DB22C(&rot, &axis, angle * 0.5f);
+                f32 h2 = 0.5f;
+                sub_002DB22C(&rot, &axis, h2 * angle);
             }
             sub_001452D4(&v.x, &rot.m[0][0], &v.x);
             sub_001484D4(&v.x, &v.x);
-            v.x *= ((f32) (len - 0.2f));
+            f32 h7 = len - 0.2f;
+            v.x *= ((f32) (h7));
             v.y *= ((f32) (len - 0.2f));
-            v.z *= ((f32) (len - 0.2f));
+            v.z *= ((f32) (len - h4));
         }
         outDir->x = v.x;
         outDir->y = v.y;
@@ -96,12 +109,14 @@ extern "C" void sub_main_004E2084(MoveModelBase *self, const Vec3 *moveDir, Vec3
         }
         if (self_c->unk_e8 == 0) {
             f32 fx = self_c->f_108;
-            fx = fx >= 0.0f ? fx : -fx;
+            s8 h1 = fx >= 0.0f;
+            fx = h1 ? fx : -fx;
             if (fx - 0.6f >= 0.1f) {
                 f32 x = outDir->x;
                 f32 ax = AbsF(x);
                 if (ax > 0.0f) {
-                    outDir->x = x * 0.6896551f;
+                    f32 h5 = x;
+                    outDir->x = h5 * 0.6896551f;
                 }
             }
             f32 fz = self_c->f_110;
@@ -116,8 +131,10 @@ extern "C" void sub_main_004E2084(MoveModelBase *self, const Vec3 *moveDir, Vec3
         }
     }
     if (outZero != 0) {
-        outZero->x = 0.0f;
+        f32 h3 = 0.0f;
+        Vec3 * h0 = outZero;
+        h0->x = 0.0f;
         outZero->y = 0.0f;
-        outZero->z = 0.0f;
+        outZero->z = h3;
     }
 }

@@ -82,6 +82,10 @@ static __forceinline u16 Step2(Unk_main_struct_001EF3B4 *self) {
     left = self->m_typed[self->m_count - 1];
     return left;
 }
+static inline void Part_sub_main_001EF3B4(Unk_main_struct_001EF3B4 *self, u16 *done, u16 *open, u16 joined) {
+    *done = self->m_before[self->m_count - 2];
+    *open = joined;
+}
 extern "C" void sub_main_001EF3B4(Unk_main_struct_001EF3B4 *self, u16 before, u16 typed, u16 *done, u16 *open, u16 *moved) {
     u16 left = 0;
     u16 joined = 0;
@@ -139,8 +143,7 @@ extern "C" void sub_main_001EF3B4(Unk_main_struct_001EF3B4 *self, u16 before, u1
         *moved = 0;
         return;
     }
-    *done = self->m_before[self->m_count - 2];
-    *open = joined;
+    Part_sub_main_001EF3B4(self, done, open, joined);
     *moved = left;
     return;
 }

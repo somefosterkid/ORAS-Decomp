@@ -25,9 +25,7 @@ extern "C" void sub_DllHologramMail_00000A30(Obj *, s32, s32, s32, s32);
 extern "C" void sub_DllHologramMail_00000A38(Obj *, s32, s32, s32, s32);
 extern "C" void sub_DllHologramMail_00000A40(Obj *, s32, s32, s32);
 
-static __forceinline void Part1(Unk_DllHologramMail_00006DC8_Arg0 *obj1, const s32 &i_1) {
-  Unk_DllHologramMail_00006DC8_Arg0 *obj1_s = obj1;
- sub_DllHologramMail_00000A30 ( obj1 -> m_0 , i_1 , 2 , 0 , 0xf ) ; sub_DllHologramMail_00000A38 ( obj1 -> m_0 , i_1 , 2 , 0 , 6 ) ; sub_DllHologramMail_00000A30 ( obj1_s -> m_0 , i_1 , 2 , 1 , 0xe ) ; }
+static __forceinline void Part1(Unk_DllHologramMail_00006DC8_Arg0 *obj1, const s32 &i_1) { sub_DllHologramMail_00000A30 ( obj1 -> m_0 , i_1 , 2 , 0 , 0xf ) ; sub_DllHologramMail_00000A38 ( obj1 -> m_0 , i_1 , 2 , 0 , 6 ) ; sub_DllHologramMail_00000A30 ( obj1 -> m_0 , i_1 , 2 , 1 , 0xe ) ; }
 extern "C" void sub_DllHologramMail_00006DC8(Unk_DllHologramMail_00006DC8_Arg0 *arg0, s32 arg1)
 {
     for (s32 i = 0; i < sub_DllHologramMail_000009B8(arg0->m_0); i++) {
@@ -71,23 +69,24 @@ extern "C" void sub_DllHologramMail_00006DC8(Unk_DllHologramMail_00006DC8_Arg0 *
         sub_DllHologramMail_00000A20(arg0_in->m_0, i, 3, 2, 0);
         sub_DllHologramMail_00000A40(arg0_in->m_0, i, 3, 3);
         sub_DllHologramMail_00000A10(arg0_in->m_0, i, 4, 4);
-        sub_DllHologramMail_00000A18(arg0_in->m_0, i, 4, 0, 0xf);
-        sub_DllHologramMail_00000A20(arg0_in->m_0, i, 4, 0, 0);
-        sub_DllHologramMail_00000A18(arg0_in->m_0, i, 4, 1, 0xd);
-        sub_DllHologramMail_00000A20(arg0_in->m_0, i, 4, 1, 0);
-        sub_DllHologramMail_00000A18(arg0_in->m_0, i, 4, 2, 0xe);
-        sub_DllHologramMail_00000A20(arg0_in->m_0, i, 4, 2, 4);
-        sub_DllHologramMail_00000A40(arg0_in->m_0, i, 4, 4);
-        sub_DllHologramMail_00000A10(arg0_in->m_0, i, 5, 8);
-        sub_DllHologramMail_00000A18(arg0_in->m_0, i, 5, 0, 0);
-        sub_DllHologramMail_00000A20(arg0_in->m_0, i, 5, 0, 4);
-        sub_DllHologramMail_00000A18(arg0_in->m_0, i, 5, 1, 4);
-        sub_DllHologramMail_00000A20(arg0_in->m_0, i, 5, 1, 0);
-        sub_DllHologramMail_00000A18(arg0_in->m_0, i, 5, 2, 0xf);
-        sub_DllHologramMail_00000A20(arg0_in->m_0, i, 5, 2, 0);
-        sub_DllHologramMail_00000A28(arg0_in->m_0, i, 5, 0);
-        sub_DllHologramMail_00000A30(arg0_in->m_0, i, 5, 0, 3);
-        sub_DllHologramMail_00000A38(arg0_in->m_0, i, 5, 0, 0);
-        sub_DllHologramMail_00000A40(arg0_in->m_0, i, 5, 3);
+        Unk_DllHologramMail_00006DC8_Arg0 * h0 = arg0_in;
+        sub_DllHologramMail_00000A18(h0->m_0, i, 4, 0, 0xf);
+        sub_DllHologramMail_00000A20(h0->m_0, i, 4, 0, 0);
+        sub_DllHologramMail_00000A18(h0->m_0, i, 4, 1, 0xd);
+        sub_DllHologramMail_00000A20(h0->m_0, i, 4, 1, 0);
+        sub_DllHologramMail_00000A18(h0->m_0, i, 4, 2, 0xe);
+        sub_DllHologramMail_00000A20(h0->m_0, i, 4, 2, 4);
+        sub_DllHologramMail_00000A40(h0->m_0, i, 4, 4);
+        sub_DllHologramMail_00000A10(h0->m_0, i, 5, 8);
+        sub_DllHologramMail_00000A18(h0->m_0, i, 5, 0, 0);
+        sub_DllHologramMail_00000A20(h0->m_0, i, 5, 0, 4);
+        sub_DllHologramMail_00000A18(h0->m_0, i, 5, 1, 4);
+        sub_DllHologramMail_00000A20(h0->m_0, i, 5, 1, 0);
+        sub_DllHologramMail_00000A18(h0->m_0, i, 5, 2, 0xf);
+        sub_DllHologramMail_00000A20(h0->m_0, i, 5, 2, 0);
+        sub_DllHologramMail_00000A28(h0->m_0, i, 5, 0);
+        sub_DllHologramMail_00000A30(h0->m_0, i, 5, 0, 3);
+        sub_DllHologramMail_00000A38(h0->m_0, i, 5, 0, 0);
+        sub_DllHologramMail_00000A40(h0->m_0, i, 5, 3);
     }
 }

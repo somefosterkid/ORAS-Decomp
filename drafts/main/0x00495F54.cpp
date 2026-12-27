@@ -54,77 +54,90 @@ static __forceinline void SetFlags(Unk_sub_00495F54_Model *model, u8 value) {
 }
 
 extern "C" void sub_main_00495F54(Unk_sub_00495F54_Self *self, Unk_sub_00495F54_Res *res, Unk_sub_00495F54_Model *model) {
+    Unk_sub_00495F54_Self * h4;
+  Unk_sub_00495F54_Model * model_l = model;
+  Unk_sub_00495F54_Self * self_l = self;
+    Unk_sub_00495F54_Self * h11 = self_l;
+    Unk_sub_00495F54_Model * h3 = self_l->m_9e8;
+    Unk_sub_00495F54_Res * h2;
+    Unk_sub_00495F54_Entry * arg2_1;
     Unk_sub_00495F54_Source *source = 0;
-    if (self->m_9e8 != 0) {
+    if (h3 != 0) {
         sub_00126174(0, 0, 0);
-        self->vf18();
+        h11->vf18();
     }
-    Unk_sub_00495F54_Model * model_c = model;
-    self->m_9e8 = model_c;
-    if (self->m_6c != 0) {
+    Unk_sub_00495F54_Model * model_c = model_l;
+    self_l->m_9e8 = model_c;
+    if (self_l->m_6c != 0) {
         if (model_c == 0) {
             return;
         }
-        sub_main_003BF060(model_c, self->m_6c);
+        sub_main_003BF060(model_c, self_l->m_6c);
     }
-    if (self->m_9e8 == 0) {
+    if (self_l->m_9e8 == 0) {
         return;
     }
-    if (self->m_1c != 0) {
-        source = GetSource(data_0062F818->m_3c, self->m_20);
+    if (self_l->m_1c != 0) {
+        source = GetSource(data_0062F818->m_3c, self_l->m_20);
         if (source->vf5() >= 0) {
-            res = source->m_c;
+            Unk_sub_00495F54_Source * h9 = source;
+            res = h9->m_c;
         }
-    } else if (self->m_14 >= 0) {
-        Unk_sub_00495F54_Res * v_c = self->m_c;
+    } else if (self_l->m_14 >= 0) {
+        Unk_sub_00495F54_Res * v_c = self_l->m_c;
         res = v_c;
     }
     if (res == 0) {
         return;
     }
+    bool made = false;
     void *first = 0;
     void *second = 0;
-    bool made = false;
-    Unk_sub_00495F54_Res * res_in = res;
+    Unk_sub_00495F54_Source * h7 = source;
     if (source != 0) {
-        first = source->m_21c4.m_0;
+        first = h7->m_21c4.m_0;
         second = source->m_21c4.m_4;
     }
-    if (first != 0 && self->m_1d0 != 0) {
+    Unk_sub_00495F54_Res * h5 = res;
+    void * h1 = self_l->m_1d0;
+    Unk_sub_00495F54_Self * h10 = self_l;
+    if (first != 0 && h1 != 0) {
         Unk_sub_00495F54_Entry *entry;
-        if (self->m_4 == 1 && self->m_5 == 0 && self->m_2c == 0x26) {
-            entry = FindEntry(self->m_9e8, data_005F4180[1]);
+        if (self_l->m_4 == 1 && self_l->m_5 == 0 && self_l->m_2c == 0x26) {
+            Unk_sub_00495F54_Self * h8 = h10;
+            entry = FindEntry(h8->m_9e8, data_005F4180[1]);
         } else {
-            entry = FindEntry(self->m_9e8, data_005F4180[0]);
+            entry = FindEntry(self_l->m_9e8, data_005F4180[0]);
         }
-        Unk_sub_00495F54_Entry * arg2_1 = entry;
-        Unk_sub_00495F54_Model * arg1_0 = self->m_9e8;
-        void * arg1_3 = res_in->m_4;
-        Unk_sub_00495F54_Node *node = sub_main_003C37B0(arg1_0, arg2_1, first, arg1_3, self->m_1d0);
-        self->m_9ec = node;
+        arg2_1 = entry;
+        h2 = h5;
+        Unk_sub_00495F54_Node *node = sub_main_003C37B0(self_l->m_9e8, arg2_1, first, h2->m_4, h1);
+        self_l->m_9ec = node;
         sub_main_003BF748(node->m_5c, 1, 0);
         made = true;
     }
+    Unk_sub_00495F54_Self * h0 = self_l;
     if (second != 0) {
-        void *heap = self->m_480;
+        void *heap = self_l->m_480;
         if (heap == 0) {
-            heap = self->m_3d4;
+            heap = self_l->m_3d4;
         }
         if (heap != 0) {
-            const char *name2 = data_005F4180[2];
-            Unk_sub_00495F54_Entry *entry = FindEntry(self->m_9e8, name2);
-            self->m_9f0 = sub_main_003C37B0(self->m_9e8, entry, second, res_in->m_4, heap);
+            h4 = h0;
+            Unk_sub_00495F54_Entry *entry = FindEntry(h4->m_9e8, data_005F4180[2]);
+            self_l->m_9f0 = sub_main_003C37B0(self_l->m_9e8, entry, second, res->m_4, heap);
             made = true;
         }
     }
     if (made) {
-        if (self->m_4 != 0) {
-            SetAll(self->m_9e8, 0);
-            SetFlags(self->m_9e8, 1);
+        s32 h6 = self_l->m_4;
+        if (h6 != 0) {
+            SetAll(self_l->m_9e8, 0);
+            SetFlags(self_l->m_9e8, 1);
         } else {
-            sub_main_003BF748(self->m_9e8->m_e0->m_5c, 5, 0);
-            SetAll(self->m_9e8, 1);
-            SetFlags(self->m_9e8, 0);
+            sub_main_003BF748(self_l->m_9e8->m_e0->m_5c, 5, 0);
+            SetAll(self_l->m_9e8, 1);
+            SetFlags(self_l->m_9e8, 0);
         }
     }
 }

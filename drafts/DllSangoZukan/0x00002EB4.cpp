@@ -17,6 +17,8 @@ static __forceinline void Piece1(u8 *param_1, s32 val1) { * ( undefined4 * ) ( p
 static __forceinline void Piece2(u8 *param_1) { * ( bool * ) ( * ( int * ) ( param_1 + 0x18 ) + 100 ) = * ( int * ) ( param_1 + 0x40 ) != 0 ; }
 extern "C" void sub_DllSangoZukan_00002EB4(u8 *param_1)
 {
+    s32 h8 = 0;
+    u8 * h4 = param_1;
     int iVar1;
     if (*(int *)(param_1 + 0x38) == 0) {
         if (*(int *)(param_1 + 0x44) == 1) {
@@ -35,14 +37,17 @@ extern "C" void sub_DllSangoZukan_00002EB4(u8 *param_1)
         return;
     }
     if (*(int *)(param_1 + 0x44) == 1) {
-        iVar1 = *(int *)(*(int *)(*(int *)(param_1 + 0x18) + 0x40) + 0x60);
+        int * h1 = (int *)(*(int *)(*(int *)(param_1 + 0x18) + 0x40) + 0x60);
+        iVar1 = *h1;
         switch (iVar1) {
         case 0:
         case 3:
+            s32 h5 = *(int *)(param_1 + 0x18) + 0x58;
             {
-                *(undefined4 *)(*(int *)(param_1 + 0x18) + 0x58) = 1;
+                *(undefined4 *)(h5) = 1;
                 Piece2(param_1);
-                *(undefined4 *)(param_1 + 0x34) = 0;
+                u8 * h9 = param_1;
+                *(undefined4 *)(h9 + 0x34) = h8;
                 u8 *param_1_34 = param_1 + 0x34;
                 *(undefined4 *)(param_1_34 + 0x4) = 0;
                 *(undefined4 *)(param_1_34 + 0x8) = 0;
@@ -53,10 +58,15 @@ extern "C" void sub_DllSangoZukan_00002EB4(u8 *param_1)
     } else {
         iVar1 = sub_DllSangoZukan_00000300(*(u32 *)((u8 *)param_1 + 0x44), *(u32 *)((u8 *)param_1 + 0x38));
         if (iVar1 != 0) {
-            *(undefined4 *)(*(int *)(param_1 + 0x18) + 0x58) = 5;
-            *(undefined4 *)(*(int *)(param_1 + 0x18) + 0x5c) = *(undefined4 *)(param_1 + 0x48);
-            Piece1(param_1, 0);
-            *(undefined4 *)(param_1 + 0x3c) = 0;
+            u8 * h2 = param_1 + 0x18;
+            int * h7 = (int *)(h2);
+            undefined4 * h0 = (undefined4 *)(param_1 + 0x48);
+            int * h6 = (int *)(param_1 + 0x18);
+            *(undefined4 *)(*h7 + 0x58) = 5;
+            *(undefined4 *)(*h6 + 0x5c) = *h0;
+            u8 * h3 = h4;
+            Piece1(h3, 0);
+            *(undefined4 *)(h3 + 0x3c) = 0;
         }
     }
     return;

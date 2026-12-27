@@ -41,9 +41,13 @@ static __forceinline u32 FitScale(const nw::font::TextWriter *writer, const u16 
 }
 
 extern "C" u32 sub_main_0041A3E4(s32 unused, const u16 *str, nw::font::TextWriter **writer) {
+    nw::font::TextWriter ** h0 = writer;
     f32 scale = sub_main_004C41B0(*writer);
     const u16 * arg1_0 = str;
-    f32 limit = (f32)((u32)((f32)sub_main_0014E004(arg1_0, 0) * scale) >> 8);
+    u32 h1 = (u32)((f32)sub_main_0014E004(arg1_0, 0) * scale);
+    scale = (f32)(h1 >> 8);
     str = sub_main_0014E040(str);
-    return FitScale(*writer, str, limit);
+    f32 h2 = scale;
+    nw::font::TextWriter * h3 = *h0;
+    return FitScale(h3, str, h2);
 }

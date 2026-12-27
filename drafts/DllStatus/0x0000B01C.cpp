@@ -38,9 +38,10 @@ extern "C" void sub_DllStatus_0000B01C(u8 *param_1)
         {
             iVar5 = *(int *)(param_1 + 0x74);
             *(undefined4 *)(iVar5 + 0x14) = *(undefined4 *)(param_1 + 0x38);
+            s32 h0 = iVar5 + 0xc;
             uVar6 = *(undefined4 *)(param_1 + 0x34);
             puVar3 = data_DllStatus_00010000;
-            *(undefined4 *)(iVar5 + 0xc) = uVar6;
+            *(undefined4 *)(h0) = uVar6;
             uVar6 = puVar3[1];
             *(undefined4 *)(iVar5 + 0x18) = *puVar3;
             *(undefined4 *)(iVar5 + 0x1c) = uVar6;

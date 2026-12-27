@@ -103,7 +103,10 @@ extern "C" void sub_DllUSSecretBase_00006E00(u8 *arg0, u32 arg1, u32 arg2, s32 *
     u8 temp_r0_3;
     u8 var_r0;
     u16 sp0[5];
-    temp_r0 = M2C_FIELD(arg0, u8 *, 0x18);
+    f32 h9;
+    u8 * h10 = arg0;
+    s8 h6 = M2C_FIELD(h10, u8 *, 0x18);
+    temp_r0 = h6;
     if (!((u32) temp_r0 >= 8U)) {
         var_r0 = M2C_FIELD((data_DllUSSecretBase_0001100E + temp_r0), u8 *, 0);
     } else {
@@ -135,7 +138,9 @@ block_5:
 sw0_0:
 sw0_2:
 sw0_3:
-    if (sub_DllUSSecretBase_00000440(M2C_FIELD(arg0, u16 *, 4)) == 0) {
+    s32 h5 = M2C_FIELD(arg0, u16 *, 4);
+    s32 h2 = h5;
+    if (sub_DllUSSecretBase_00000440(h2) == 0) {
         goto block_19;
     }
     goto block_17;
@@ -143,19 +148,27 @@ sw0_4:
 sw0_5:
 sw0_6:
 sw0_7:
-    if (sub_DllUSSecretBase_00000448(M2C_FIELD(arg0, u16 *, 4)) == 0) {
+    s32 held1 = M2C_FIELD(arg0, u16 *, 4);
+    if (sub_DllUSSecretBase_00000448(held1) == 0) {
         goto block_19;
     }
 sw0_1:
 block_17:
     {
         sub_DllUSSecretBase_00000188(M2C_FIELD(arg0, u16 *, 4), sp0);
+        f32 h4 = (f32) sp0[4];
+        s32 h0 = 0;
+        f32 h3 = (f32) sp0[0];
+        h9 = (f32) M2C_FIELD(arg0, u16 *, 0x34);
         temp_r0_2 = M2C_FIELD(arg0, u8 *, 0x18);
+        f32 h1 = h9 + (h3 * 0.5f);
+        h3 = (f32) M2C_FIELD(arg0, u16 *, 0x36);
         {
-            temp_s17 = ((f32) arg1 - ((f32) M2C_FIELD(arg0, u16 *, 0x34) + ((f32) sp0[0] * 0.5f))) + 0.5f;
-            temp_s16 = ((f32) arg2 - ((f32) M2C_FIELD(arg0, u16 *, 0x36) + ((f32) sp0[4] * 0.5f))) + 0.5f;
+            temp_s17 = ((f32) arg1 - (h1)) + 0.5f;
+            temp_s16 = ((f32) arg2 - (h3 + (h4 * 0.5f))) + 0.5f;
         }
-        if (!((u32) temp_r0_2 < 8U)) {
+        u32 h7 = (u32) temp_r0_2;
+        if (!(h7 < 8U)) {
             sub_DllUSSecretBase_000001B0(0, 0, 0);
             goto block_26;
 block_19:
@@ -164,8 +177,8 @@ block_19:
             *arg4 = 0;
             return;
         }
-        temp_r0_3 = M2C_FIELD((data_DllUSSecretBase_0001100E + temp_r0_2), u8 *, 0);
-        if (!(temp_r0_3 != 0)) {
+        temp_r0_3 = M2C_FIELD((data_DllUSSecretBase_0001100E + temp_r0_2), u8 *, h0);
+        if (!(temp_r0_3 != h0)) {
             var_s0 = -temp_s17;
             var_s1 = -temp_s16;
         } else {
@@ -184,8 +197,9 @@ block_26:
             var_s1 = temp_s16;
         }
 block_27:
-        *arg3 = (s32) ((var_s0 + ((f32) sp0[0] * 0.5f)) - 0.5f);
+        *arg3 = (s32) ((var_s0 + ((f32) sp0[h0] * 0.5f)) - 0.5f);
     }
-    *arg4 = (s32) ((var_s1 + ((f32) sp0[4] * 0.5f)) - 0.5f);
+    f32 h8 = (var_s1 + ((f32) sp0[4] * 0.5f)) - 0.5f;
+    *arg4 = (s32) (h8);
     return;
 }

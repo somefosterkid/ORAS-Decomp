@@ -1,29 +1,29 @@
+//@flags: fpreg
 //! DllBattle:0x000B5124 sub_DllBattle_000B5124
 #include "types.h"
 #include "DllBattle/Unk_DllBattle_NodeList.h"
-#include "DllBattle/Unk_DllBattle_struct_00005E64_A1.h"
+#include "DllBattle/Unk_DllBattle_PokeParam.h"
 #include "DllBattle/BtlIdQueryTbl.h"
+#include "DllBattle/Unk_DllBattle_PokeParam.h"
+extern "C" u8 sub_DllBattle_0007CA20(const void *);
 extern "C" Unk_DllBattle_Node *sub_DllBattle_00050EFC(u32, u32, u32, u32, u32, s32, u32);
-extern "C" u32 sub_DllBattle_0007A8BC(Unk_DllBattle_struct_00005E64_A1 *self, u32);
-
-//! DllBattle:0x000B5124 sub_DllBattle_000B5124
-extern "C" Unk_DllBattle_Node *sub_DllBattle_000B5124(Unk_DllBattle_struct_00005E64_A1 *self, s32 arg1, s32 arg2) {
-    
-    Unk_DllBattle_struct_00005E64_A1* self_c59 = self;
-    u32 id = self_c59->m_12;
-    if (id == 0) {
-        return 0;
-    }
-    u32 id_in = id;
-    u32 key = id_in;
-    const BtlIdQuery *tbl = data_DllBattle_000DDA04;
+extern "C" u32 sub_DllBattle_0007A8BC(Unk_DllBattle_PokeParam *self, u32);
+static __forceinline Unk_DllBattle_Node *Ask(Unk_DllBattle_PokeParam *self, u32 id) {
     for (u32 i = 0; i < 0xB8; i++) {
-        if (tbl[i].m_id == id_in) {
-            u16 v = (u16)sub_DllBattle_0007A8BC(self_c59, 0xC);
-            u8 b = self_c59->m_19;
+        if (data_DllBattle_000DDA04[i].m_id == id) {
             u32 out;
-            return sub_DllBattle_00050EFC(5, (u16)key, 6, v, b, (data_DllBattle_000DDA04[i].m_query(&out)), (u16)out);
+            u16 v = sub_DllBattle_0007A8BC(self, 0xC);
+            u8 b = sub_DllBattle_0007CA20(self);
+            s32 q = data_DllBattle_000DDA04[i].m_query(&out);
+            return sub_DllBattle_00050EFC(5, (u16)id, 6, v, b, q, (u16)out);
         }
     }
     return 0;
+}
+extern "C" Unk_DllBattle_Node *sub_DllBattle_000B5124(Unk_DllBattle_PokeParam *self, s32 arg1, s32 arg2) {
+    u32 id = self->GetM12();
+    if (id == 0) {
+        return 0;
+    }
+    return Ask(self, id);
 }

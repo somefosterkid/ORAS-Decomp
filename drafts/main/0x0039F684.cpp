@@ -1,4 +1,4 @@
-//@flags: fpreg
+//@flags: fpregO2
 //! 0x0039F684 sub_main_0039F684
 #include "types.h"
 #include "Unk_main_vtable_005DE1A0.h"
@@ -28,15 +28,18 @@ static __forceinline void StoreThenFlag(Unk_main_Tween *p, f32 value) {
     }
 }
 
+//! 0x0039F684 sub_main_0039F684
 extern "C" void sub_main_0039F684(Unk_main_vtable_005DE1A0 *self, f32 t) {
-    switch (self->m_state) {
+    Unk_main_vtable_005DE1A0* self_c33 = self;
+    u8* p_state30 = &self_c33->m_state;
+    switch ((*p_state30)) {
     case 1: {
-        Unk_main_Tween *p = Cast(self->m_owner, &data_0062B140);
+        Unk_main_Tween *p = Cast(self_c33->m_owner, &data_0062B140);
         StoreThenFlag(p, t);
         break;
     }
     case 2: {
-        Unk_main_Tween *p = Cast(self->m_owner, &data_0062AFD4);
+        Unk_main_Tween *p = Cast(self_c33->m_owner, &data_0062AFD4);
         StoreThenFlag(p, t);
         break;
     }

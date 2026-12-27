@@ -101,14 +101,18 @@ extern "C" void sub_DllUSGymFighting_00000918(u8 *arg0) {
     s32 sp38 = 0;
     s32 sp3C = 0;
     u8 *dev = M2C_FIELD(arg0_in, u8 **, 8);
-    { u8 *map_1 = M2C_FIELD(dev, u8 **, 0x10C); sub_DllUSGymFighting_000001F0(sp0, M2C_FIELD(map_1, s32 *, 0x7C), map_1); }
+    {
+        u8 *map_1 = M2C_FIELD(dev, u8 **, 0x10C);
+        sub_DllUSGymFighting_000001F0(sp0, M2C_FIELD(map_1, s32 *, 0x7C), map_1);
+    }
     u8 *ret = sub_DllUSGymFighting_000001F8(M2C_FIELD(arg0_in, u8 **, 8));
     sub_DllUSGymFighting_00000200(M2C_FIELD(ret, s32 *, 0xC), sp0);
     sub_DllUSGymFighting_00000208(sp0, &sp38, &sp3C);
     if (w1 == sp38 && w2 == sp3C) {
         return;
     }
-    u32 idx = ((u32)w0 >> 8) & 0xFF;
+    s32 h0 = (u32)w0;
+    u32 idx = (h0 >> 8) & 0xFF;
     if (idx != 3) {
         u8 **elem = M2C_FIELD(arg0_in + idx * 4, u8 ***, 0x124);
         u8 *cfg2 = M2C_FIELD(arg0_in, u8 **, 0x10);

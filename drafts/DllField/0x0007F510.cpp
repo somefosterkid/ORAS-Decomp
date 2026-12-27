@@ -40,9 +40,13 @@ extern "C" s32 sub_DllField_0007F510(Unk_DllField_PlaceObject_0007F510 *obj, s16
         pos.z += 9.0f;
         Unk_DllField_PlaceFrame_0007F510 frame;
         frame.m_0 = 0;
-        frame.m_pos.x = pos.x;
-        frame.m_pos.y = pos.y;
-        frame.m_pos.z = pos.z;
+        f32 x_v = pos.x;
+        f32 y_v = pos.y;
+        f32 z_v = pos.z;
+        frame.m_pos.x = x_v;
+        frame.m_pos.y = y_v;
+        Vec3 copy = frame.m_pos;
+        copy.z = z_v;
         frame.m_front = Vec3Init(0.0f, 0.0f, 1.0f);
         frame.m_up = Vec3Init(0.0f, 1.0f, 0.0f);
         Unk_DllField_PlaceSetup_0007F510 setup;

@@ -24,9 +24,9 @@ u32 Unk_sub_0031F9F0_Arg0::Setup(Unk_RelocInfo *info, const Unk_RelocBases *base
     if (header->m_40 & 2) {
         result |= 0x80000008;
     }
-    u32 h0_1 = result;
-    if (static_cast<s32>(h0_1 & 0x80000000) < 0) {
-        return h0_1;
+    result = result;
+    if (static_cast<s32>(result & 0x80000000) < 0) {
+        return result;
     }
     Unk_sub_0031F9F0_Memory work(bases->m_base[6], header->m_workSize);
     Unk_sub_0031F9F0_Memory commandWork(bases->m_24 != 0 ? bases->m_24 : bases->m_base[7], header->m_commandWorkSize);
@@ -35,7 +35,9 @@ u32 Unk_sub_0031F9F0_Arg0::Setup(Unk_RelocInfo *info, const Unk_RelocBases *base
     const Unk_RelocResult addresses = Relocate(entries, count, bases, header, &work);
     Unk_RelocResult h0_0 = addresses;
     if (h0_0.IsError()) {
-        return h0_0.m_flags | h0_1;
+        s8 h0 = (s8)result;
+        Unk_RelocResult h1_1 = h0_0;
+        return h1_1.m_flags | (u8)h0;
     }
     m_bases = *bases;
     m_addresses = h0_0.m_start;
@@ -51,5 +53,5 @@ u32 Unk_sub_0031F9F0_Arg0::Setup(Unk_RelocInfo *info, const Unk_RelocBases *base
     }
     Unk_RelocInfo *header_s = header;
     header_s->m_40 |= 2;
-    return h0_1;
+    return result;
 }

@@ -101,14 +101,16 @@ extern "C" void sub_DllBattle_0001333C(u8 *arg0, s32 arg1, u8 *arg2) {
                 *var_r1 = *var_r2;
                 var_r1 += 1;
                 var_r2 += 1;
-                if (((u8) (*var_r2)) != 0) {
-                    if (!(var_r3 < lim - 1)) {
+                u8 h0 = (u8) (*var_r2);
+                if ((h0) != 0) {
+                    u32 h1 = lim - 1;
+                    if (!(var_r3 < h1)) {
                         var_hi = 0;
                     } else {
                         var_hi = 1;
                     }
                 } else {
-                    var_hi = (u32) ((u8) (*var_r2)) > 0U;
+                    var_hi = (u32) (h0) > 0U;
                 }
             } while (var_hi);
         }

@@ -28,13 +28,16 @@ static __forceinline void InitFrame(Unk_Vec3Frame* p, const Vec3& key)
     sub_main_0012C4B8(p, &key);
 }
 
+static inline void Part_sub_main_0012C578(Unk_MoveModelInit12C578*self) {
+    self->m_8a8 = self->m_8ac = self->m_8b0 = data_005A573C;
+    self->m_89c = 0;
+    self->m_8a0 = 0;
+}
 extern "C" void sub_main_0012C578(Unk_MoveModelInit12C578* self)
 {
     s32 i;
     Release(self);
-    self->m_8a8 = self->m_8ac = self->m_8b0 = data_005A573C;
-    self->m_89c = 0;
-    self->m_8a0 = 0;
+    Part_sub_main_0012C578(self);
     self->m_4 = 0;
     self->m_8 = 0;
     self->m_c[0] = 0;

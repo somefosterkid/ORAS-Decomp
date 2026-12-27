@@ -82,7 +82,7 @@ extern "C" undefined4 * sub_main_0040AC9C(undefined4 *param_1,undefined4 param_2
     M2C_FIELD(param_1, s8 *, 0x78) = 0;
     sub_main_0014643C(uStack_30);
     param_1[8] = uStack_30[0];
-    param_1[9] = uStack_2c;
+    param_1[9] = (s8)uStack_2c;
     sub_main_0040B314(param_1 + 0xe);
     *param_1 = data_005DF6B8;
     *(undefined1 *)((int)param_1 + 0x79) = 1;

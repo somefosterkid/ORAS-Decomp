@@ -1,3 +1,4 @@
+//@flags: fpreg
 //! DllPorocCase:0x00003144 sub_DllPorocCase_00003144
 #include "types.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
@@ -100,16 +101,24 @@ extern "C" s32 sub_DllPorocCase_000090F8(...);
 extern s32 data_DllPorocCase_0000F1FC;
 
 extern "C" void sub_DllPorocCase_00003144(u8 *arg0, s32 arg1, s32 arg2) {
-
+    u16 h1;
+    s32 h4 = arg1;
     if (M2C_FIELD((M2C_FIELD(arg0, u8 **, 0x80)), u8 *, 0x300) != arg2) {
+        s32 h3 = 0;
+        h1 = M2C_FIELD(((M2C_FIELD(arg0, u8 **, 0x80)) + (arg2 * 6)), u16 *, 0);
+        s32 h5 = 2;
         u16 temp_r7;
+        s32 h6 = 4;
         u16 temp_r6;
-        temp_r7 = M2C_FIELD(((M2C_FIELD(arg0, u8 **, 0x80)) + (arg2 * 6)), u16 *, 0);
-        temp_r6 = M2C_FIELD(((M2C_FIELD(arg0, u8 **, 0x80)) + ((arg2 * 6) + 2)), u16 *, 0);
-        sub_DllPorocCase_00000594(sub_DllPorocCase_000004DC(arg0), 0, M2C_FIELD(((s32 *)((u8 *)(&data_DllPorocCase_0000F1FC) + (arg1 * 4))), s32 *, 0), 1);
+        u16 h2 = M2C_FIELD(((M2C_FIELD(arg0, u8 **, 0x80)) + ((arg2 * 6) + h5)), u16 *, 0);
+        h1 = h1;
+        temp_r7 = h1;
+        temp_r6 = h2;
+        sub_DllPorocCase_00000594(sub_DllPorocCase_000004DC(arg0), 0, M2C_FIELD(((s32 *)((u8 *)(&data_DllPorocCase_0000F1FC) + (h4 * h6))), s32 *, 0), 1);
         sub_DllPorocCase_000004DC(arg0);
-        sub_DllPorocCase_0000059C(sub_DllPorocCase_00000584(), 0, temp_r6, 3, 0, 1);
-        sub_DllPorocCase_00000224(arg0, 0, M2C_FIELD(((s32 *)((u8 *)(&data_DllPorocCase_0000F1FC) + (arg1 * 4))), s32 *, 0), 8);
-        sub_DllPorocCase_000090F8(M2C_FIELD(arg0, s32 *, 0x88), temp_r7, sub_DllPorocCase_00000574(sub_DllPorocCase_00000504(arg0, 0), ((s32 (*)[6])((u8 *)(&data_DllPorocCase_0000F1FC) - 0x120))[arg1][1]), 0, 0);
+        sub_DllPorocCase_0000059C(sub_DllPorocCase_00000584(), h3, temp_r6, 3, 0, 1);
+        u8 * h0 = arg0;
+        sub_DllPorocCase_00000224(h0, 0, M2C_FIELD(((s32 *)((u8 *)(&data_DllPorocCase_0000F1FC) + (h4 * 4))), s32 *, 0), 8);
+        sub_DllPorocCase_000090F8(M2C_FIELD(h0, s32 *, 0x88), temp_r7, sub_DllPorocCase_00000574(sub_DllPorocCase_00000504(h0, 0), ((s32 (*)[6])((u8 *)(&data_DllPorocCase_0000F1FC) - 0x120))[h4][1]), 0, 0);
     }
 }

@@ -84,7 +84,7 @@ template <class T, class U> static inline T M2C_bitcast(U x) { return sizeof(T) 
 
 
 extern "C" u8 *sub_DllWazaOmoidashi_000001B0(u32 size, void* heap);
-extern "C" s32 sub_DllWazaOmoidashi_00000238(u32 a, u32 b, u32 c);
+extern "C" s32 sub_DllWazaOmoidashi_00000238(u32 a, u16 b, u32 c);
 extern "C" void *sub_DllWazaOmoidashi_000003E8(void);
 extern "C" s32 sub_DllWazaOmoidashi_00000568(void* allocation);
 extern "C" s32 sub_DllWazaOmoidashi_00000648(void* owner);
@@ -120,8 +120,9 @@ static __forceinline void Step1(u8 *arg0, s8 var_r5, u8 var_r6, u8 *temp_r0_3) {
 }
 extern "C" s32 sub_DllWazaOmoidashi_00003EB0(u8 *arg0) {
     s32 temp_r5;
-    s8 var_r5;
+    u8 var_r5;
     u8 temp_r0;
+    u8 *temp_r0_5_c;
     u8 temp_r1;
     u8 var_r0_3;
     u8 var_r6;
@@ -130,7 +131,6 @@ extern "C" s32 sub_DllWazaOmoidashi_00003EB0(u8 *arg0) {
     u8 *temp_r0_4;
     u8 *temp_r0_4_c;
     u8 *temp_r0_5;
-    u8 *temp_r0_5_c;
     u8 *temp_r5_2;
     u8 *var_r0;
     u8 *var_r0_2;
@@ -159,12 +159,14 @@ extern "C" s32 sub_DllWazaOmoidashi_00003EB0(u8 *arg0) {
         goto block_43;
     case 2:
         temp_r0_2 = M2C_FIELD(arg0, u8 **, 0x28);
+        bool h3 = !(temp_r0_2 != 0);
         var_r6 = 0;
-        if (!(temp_r0_2 != 0)) {
+        if (h3) {
             var_r5 = 0;
             goto block_21;
         }
-        if (!(M2C_FIELD(temp_r0_2, u8 *, 0) == 0)) {
+        u8 h1 = M2C_FIELD(temp_r0_2, u8 *, 0);
+        if (!(h1 == 0)) {
             {
                 u8 rc = M2C_FIELD(temp_r0_2, u8 *, 1);
                 var_r6 = rc;
@@ -199,7 +201,8 @@ block_21:
         temp_r1 = M2C_FIELD(temp_r0_4_c, u8 *, 0x10);
         if (temp_r1 == 0) {
             M2C_FIELD(arg0, u8 *, 0x20) = 4U;
-            M2C_FIELD(arg0, u16 *, 0x34) = (u16) M2C_FIELD(temp_r0_4_c, u16 *, 0x12);
+            temp_r0_2 = arg0;
+            M2C_FIELD(temp_r0_2, u16 *, 0x34) = (u16) M2C_FIELD(temp_r0_4_c, u16 *, 0x12);
         } else {
             switch (temp_r1) {
             case 1:
@@ -233,8 +236,9 @@ block_36:
     case 4:
         if (!(M2C_FIELD(arg0, u8 **, 0x28) == 0)) {
             s32 kept = 0;
-            sub_DllWazaOmoidashi_00000238(kept, kept, kept);
-        }
+            u8 h4 = (u8)kept;
+            { s8 ld0 = (s8)h4; sub_DllWazaOmoidashi_00000238(ld0, kept, h4);
+         }}
         const s32 &k = 2;
         temp_r0_5 = sub_DllWazaOmoidashi_00000670(M2C_FIELD(arg0, s32 *, 0x2C), k);
         temp_r0_5_c = temp_r0_5;

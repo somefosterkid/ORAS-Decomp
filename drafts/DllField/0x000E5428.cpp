@@ -45,7 +45,8 @@ extern "C" u8 *sub_DllField_000E5428(s32 arg0, u8 *arg1, void *arg2, s32 arg3) {
     } else {
         kind = 0;
     }
-    void * arg2_c = arg2;
+    void * h0 = arg2;
+    void * arg2_c = h0;
     u8 *res = sub_DllField_0007E090(arg0, arg3_c, kind, info);
     if (res == 0) {
         return res;

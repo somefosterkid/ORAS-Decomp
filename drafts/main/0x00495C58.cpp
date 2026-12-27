@@ -63,14 +63,26 @@ s32 Unk_main_vtable_005E1940::sub_00495B54(s32 index) {
 
 //! code.bin:0x00495C58 sub_00495C58
 s32 Unk_main_vtable_005E1940::sub_00495C58(s32 id, s32 nth) {
+    s32 h0;
+    s32 h5;
+    nth = nth;
     Unk_main_vtable_005E1940* t_ = this;
     Unk_main_005E17F0_Info* info = GetInfo(t_);
-    s16 count = 0;
     s32 result = -1;
+    s16 count = 0;
+    id = id;
     for (s16 i = 0; i < 0xe6; i++) {
-        if (info->m_count10 && info->m_records14) {
-            if (info->m_records14[i].m_id0 == id) {
-                if (count == nth) {
+        s32 h4 = info->m_count10;
+        if (h4 && info->m_records14) {
+            s32 h3;
+            Unk_main_005E17F0_Info * h2 = info;
+            Unk_main_005E17F0_Record * h7 = h2->m_records14;
+            s32 h6 = id;
+            h3 = h6;
+            if (h7[i].m_id0 == h3) {
+                h5 = nth;
+                h0 = h5;
+                if (h0 == count) {
                     result = i;
                     break;
                 }
@@ -78,5 +90,6 @@ s32 Unk_main_vtable_005E1940::sub_00495C58(s32 id, s32 nth) {
             }
         }
     }
-    return result;
+    s32 h1 = result;
+    return h1;
 }

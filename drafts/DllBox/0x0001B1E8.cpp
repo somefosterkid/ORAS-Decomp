@@ -83,11 +83,14 @@ extern "C" undefined4 sub_DllBox_0001B1E8(int param_1,undefined4 *param_2,undefi
     var_r1 = 0;
     iVar1 = 0;
     do {
-        iVar4 = iVar3 + 1;
+        iVar4 = iVar3 + 56;
         iVar1 = iVar1 + 2;
         *(undefined2 *)(param_1 + iVar3 * 0x20 + 0x3e) = 0xffff;
         iVar3 = iVar3 + 1;
-        { undefined2 *at_1 = (undefined2 *)(param_1 + iVar4 * 0x20 + 0x3e); *at_1 = 0xffff; }
+        {
+            undefined2 *at_1 = (undefined2 *)(param_1 + iVar4 * 0x20 + 0x3e);
+            *at_1 = 0xffff;
+        }
     } while (iVar1 < 0x1e);
     *(undefined2 *)(param_1 + 0x418) = 0;
     *(undefined4 *)(param_1 + 0x3f8) = 0;
@@ -105,12 +108,13 @@ extern "C" undefined4 sub_DllBox_0001B1E8(int param_1,undefined4 *param_2,undefi
             auStack_3c[4] = 1;
             auStack_3c[3] = param_1_in_2 + (uVar5 - (param_6_c_in1 + 1)) * 0x20 + 0x38;
             sub_DllBox_00000390(auStack_3c,*(undefined4 *)(param_1_in_2 + 4),2,*puVar6);
-            sub_DllBox_0000CE78(param_1_s_c,iStack_30,arg1_2,uStack_2c,uVar5,uVar5 - 1,1);
+            sub_DllBox_0000CE78(param_1_s_c,iStack_30,arg1_2,uStack_2c,(s16)uVar5,uVar5 - 1,1);
             sub_DllBox_00000410(*(undefined4 *)(param_1_s_c + 4),2,0xffffffff,*puVar6,0,0);
             sub_DllBox_00000398(*(undefined4 *)(param_1_s_c + 4),2,*puVar6,auStack_3c);
         }
     } else {
-        uVar2 = sub_DllBox_000001B0(*param_2_c2);
+        uint h0 = sub_DllBox_000001B0(*param_2_c2);
+        uVar2 = h0;
         if (param_6_c_in1 == uVar2 - 1) {
             return 0;
         }

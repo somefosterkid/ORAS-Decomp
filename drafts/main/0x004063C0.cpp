@@ -86,20 +86,14 @@ static inline u32 M2C_rev16(u32 x) { return ((x >> 8) & 0x00FF00FFU) | ((x << 8)
 
 
 static __forceinline void Part1(u8 *obj1, f32 temp_s1_1, f32 temp_s0_c_1, u8 *obj2, f32 temp_s2_1) { M2C_FIELD ( obj1 , f32 * , 4 ) = ( f32 ) ( temp_s1_1 * temp_s0_c_1 ) ; M2C_FIELD ( obj2 , f32 * , 8 ) = ( f32 ) ( temp_s2_1 * temp_s0_c_1 ) ; }
-extern "C" void sub_main_004063C0(u8 *arg0, u8 *arg1, u8 *arg2, u8 *arg3) {
-    f32 temp_s0;
+static __forceinline f32 Value1(f32 val_1, f32 temp_s4_1) { f32 r = val_1 / temp_s4_1; return r; }
+static inline void Part_sub_main_004063C0(u8 *arg0, u8 *const &arg1, u8 *arg2, u8 *arg3, f32 temp_s1, f32 temp_s2, f32 temp_s3) {
     f32 temp_s0_c;
-    f32 temp_s1;
-    f32 temp_s2;
-    f32 temp_s3;
     f32 temp_s3_2;
     f32 temp_s4;
-    temp_s3 = M2C_FIELD(arg1, f32 *, 0) - M2C_FIELD(arg2, f32 *, 0);
-    temp_s2 = M2C_FIELD(arg1, f32 *, 4) - M2C_FIELD(arg2, f32 *, 4);
-    temp_s1 = M2C_FIELD(arg1, f32 *, 8) - M2C_FIELD(arg2, f32 *, 8);
     temp_s4 = sqrtf((temp_s3 * temp_s3) + (temp_s2 * temp_s2) + (temp_s1 * temp_s1));
     if (!(!(temp_s4 > 0.0f))) {
-        temp_s0 = M2C_FIELD(arg0, f32 *, 0x10) / temp_s4;
+        f32 temp_s0 = Value1(M2C_FIELD(arg0, f32 *, 0x10), temp_s4);
         temp_s0_c = temp_s0;
         temp_s3_2 = temp_s3 * temp_s0_c;
         M2C_FIELD(arg1, f32 *, 0) = temp_s3_2;
@@ -111,4 +105,16 @@ extern "C" void sub_main_004063C0(u8 *arg0, u8 *arg1, u8 *arg2, u8 *arg3) {
         M2C_FIELD(arg1, Vec3 *, 0x0) = M2C_FIELD(arg3, Vec3 *, 0x0);
         return;
     }
+}
+extern "C" void sub_main_004063C0(u8 *arg0, u8 *arg1, u8 *arg2, u8 *arg3) {
+    f32 temp_s0_c;
+    f32 temp_s1;
+    f32 temp_s2;
+    f32 temp_s3;
+    f32 temp_s3_2;
+    f32 temp_s4;
+    temp_s3 = M2C_FIELD(arg1, f32 *, 0) - M2C_FIELD(arg2, f32 *, 0);
+    temp_s2 = M2C_FIELD(arg1, f32 *, 4) - M2C_FIELD(arg2, f32 *, 4);
+    temp_s1 = M2C_FIELD(arg1, f32 *, 8) - M2C_FIELD(arg2, f32 *, 8);
+    Part_sub_main_004063C0(arg0, arg1, arg2, arg3, temp_s1, temp_s2, temp_s3);
 }

@@ -87,7 +87,8 @@ static __forceinline u32 Value1(u32 val_7, s32 val_3_1) { return ( ( ( ( val_7 >
 extern "C" void sub_DllField_00092C34(u8 *arg0, s32 arg2, s32 arg3, s32 arg1)
 {
     u8 *hdr = arg0 + 0x3920;
-    if (ihget_llField_00092C34_0_c(arg0) != 0) {
+    s8 h0 = ihget_llField_00092C34_0_c(arg0);
+    if ((u8)h0 != 0) {
         u32 val = (u32) M2C_FIELD(&data_DllField_000FD06C, s32 *, 4);
         if (M2C_FIELD(hdr, u32 *, 0) != 0) {
             u8 *cur = hdr + 4;

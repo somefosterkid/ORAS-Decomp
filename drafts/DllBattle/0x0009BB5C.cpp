@@ -15,9 +15,9 @@ extern "C" __softfp Btl_TargetSelectView<float> *sub_DllBattle_0009BB5C(Btl_Targ
     const Btl_TargetSelectEntry *entries;
     u32 i;
     void * sys_in = sys;
-    s32 x_in = x;
+    x = x;
     int a2_in = a2;
-    self = static_cast<Btl_TargetSelectView<float> *>( sub_DllBattle_00057FA8(self, sys_in, 0x31, 0x3500, a2_in, 0x32, 0xd9000, x_in, y));
+    self = static_cast<Btl_TargetSelectView<float> *>( sub_DllBattle_00057FA8(self, sys_in, 0x31, 0x3500, a2_in, 0x82, 0xd9000, x, y));
     self->m_d4.Init();
     const void *handle_in = handle;
     self->m_d9 = 3;

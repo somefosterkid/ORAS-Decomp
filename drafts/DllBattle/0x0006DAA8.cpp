@@ -83,7 +83,7 @@ template <class T, class U> static inline T M2C_bitcast(U x) { return sizeof(T) 
 #define M2C_TAS_B(a) (0)
 
 
-extern "C" s32 sub_DllBattle_000003A8(u32 a, u32 b, u32 c);
+extern "C" s32 sub_DllBattle_000003A8(u16 a, u32 b, u32 c);
 extern "C" s32 sub_DllBattle_00070FD0(u8 *);
 extern "C" s32 sub_DllBattle_0007126C(int, u8);
 extern "C" s32 sub_DllBattle_000715CC(...);
@@ -105,22 +105,27 @@ static inline void sub_DllBattle_0006DAA8_Apply(u8 *const &arg0, u8 *const &mon)
 
 extern "C" void sub_DllBattle_0006DAA8(u8 *arg0, u32 arg1, u32 arg2, u32 arg3) {
     u32 arg3_c32;
-    u8 *var_r5;
-    u8 *var_r6;
     u32 arg1_l = arg1;
     u8 * arg0_l = arg0;
     s32 temp_r6 = M2C_FIELD(arg0_l, s32 *, 8);
     if (arg1_l >= 4U) {
-        sub_DllBattle_000003A8(0, 0, 0);
+        s32 h0 = 0;
+        s8 h3 = (s16)h0;
+        sub_DllBattle_000003A8(h3, (u16)h0, h0);
     }
+    u32 h4 = arg2;
+    u32 h2 = h4;
+    u8 *var_r5;
+    u8 *var_r6;
     u8 * temp_r0 = (u8 *) (temp_r6 + (arg1_l * 0x1C) + 4);
     u8 temp_r1 = M2C_FIELD(temp_r0, u8 *, 0x18);
-    if ((u32) temp_r1 > arg2) {
-        var_r5 = M2C_FIELD((temp_r0 + (arg2 * 4)), u8 **, 0);
+    if ((u32) temp_r1 > h2) {
+        var_r5 = M2C_FIELD((temp_r0 + (h2 * 4)), u8 **, 0);
     } else {
         var_r5 = 0;
     }
-    arg3_c32 = arg3;
+    u32 h1 = arg3;
+    arg3_c32 = h1;
     if ((u32) temp_r1 > arg3_c32) {
         var_r6 = M2C_FIELD((temp_r0 + (arg3_c32 * 4)), u8 **, 0);
     } else {

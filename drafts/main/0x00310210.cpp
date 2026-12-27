@@ -1,3 +1,4 @@
+#include "nw_ut_Flag_g6t897.h"
 //@flags: fpregO2
 //! 0x00310210 sub_00310210
 #include "Unk_ResRefBind.h"
@@ -16,7 +17,7 @@ Unk_ResBindResult sub_00310210(Unk_ResReference *ref, Unk_ResRefFile *file) {
     nw::gfx::ResSceneObjectData *found = Lookup(dic_p, path);
     if (found != 0) {
         ok = true;
-        Unk_ResReference *next = (found->m_TypeInfo & 0x80000001) == 0x80000001 ? static_cast<Unk_ResReference *>(found) : 0;
+        Unk_ResReference *next = nw::ut::CheckFlag<u32>(found->m_TypeInfo, 0x80000001U) ? static_cast<Unk_ResReference *>(found) : 0;
         if (next != 0) {
             Unk_ResBindResult result;
             result = sub_00310210(next, file_c);

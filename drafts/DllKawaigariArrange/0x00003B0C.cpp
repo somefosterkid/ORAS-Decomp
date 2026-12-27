@@ -19,32 +19,28 @@ extern "C" int sub_DllKawaigariArrange_000049A4(int, int);
 extern "C" void sub_DllKawaigariArrange_00003B0C(Unk_DllKawaigariArrange_flow_00003A74_A0 *param_1,undefined4 param_2,int param_3,undefined4 param_4)
 {
     int iVar1;
-    undefined4* puVar6;
     uint uVar5;
-    undefined4 uVar3;
     int iVar2;
-    int iVar2_c;
-    undefined4 uVar7;
     iVar1 = sub_DllKawaigariArrange_000049A4((*(undefined4 *)&param_1->m_2c),param_4);
     uVar5 = param_3 * 0xf;
     for (uint uVar4 = 0; uVar4 < 0xf; uVar4 = uVar4 + 1, uVar5 = uVar5 + 1) {
-        puVar6 = (undefined4 *)(iVar1 + uVar4 * 8);
         Unk_DllKawaigariArrange_flow_00003A74_A0 *param_1_in1 = param_1;
-        sub_DllKawaigariArrange_000001B8((*(undefined4 *)&param_1_in1->m_4),0,puVar6[1], 0);
-        if (!((uVar5 < 100) && (iVar2 = sub_DllKawaigariArrange_00000250(param_2,uVar5), iVar2 != 0))) {
-            sub_DllKawaigariArrange_000001B8((*(undefined4 *)&param_1_in1->m_4),0,*puVar6, 0);
+        sub_DllKawaigariArrange_000001B8((*(undefined4 *)&param_1_in1->m_4),0,((undefined4 *)(iVar1 + uVar4 * 8))[1], 0);
+        undefined4 *puVar6_in1 = ((undefined4 *)(iVar1 + uVar4 * 8));
+        Unk_DllKawaigariArrange_flow_00003A74_A0 *param_1_in1_in1 = param_1_in1;
+        if (uVar5 >= 100 || !(iVar2 = sub_DllKawaigariArrange_00000250(param_2,uVar5), iVar2 != 0)) {
+            sub_DllKawaigariArrange_000001B8((*(undefined4 *)&param_1_in1_in1->m_4),0,*puVar6_in1, 0);
         } else {
-            iVar2_c = iVar2;
-            uVar7 = *puVar6;
-            uVar3 = sub_DllKawaigariArrange_00000300((*(undefined4 *)&param_1_in1->m_4), 0);
+            int iVar2_c = iVar2;
+            undefined4 uVar7 = *puVar6_in1;
+            undefined4 uVar3 = sub_DllKawaigariArrange_00000300((*(undefined4 *)&param_1_in1_in1->m_4), 0);
             iVar2_c = iVar2;
             uVar3 = sub_DllKawaigariArrange_00000320(uVar3,uVar7);
             undefined4 uVar3_t12 = uVar3;
-            sub_DllKawaigariArrange_00000480(param_1_in1->m_124,iVar2_c + -1,uVar3_t12,0,0);
-            sub_DllKawaigariArrange_000001B8((*(undefined4 *)&param_1_in1->m_4),0,*puVar6,1);
-            sub_DllKawaigariArrange_00000488((*(undefined4 *)&param_1_in1->m_4),0,*puVar6,0xff);
+            sub_DllKawaigariArrange_00000480(param_1_in1_in1->m_124,iVar2_c + -1,uVar3_t12,0,0);
+            sub_DllKawaigariArrange_000001B8((*(undefined4 *)&param_1_in1_in1->m_4),0,*puVar6_in1,1);
+            sub_DllKawaigariArrange_00000488((*(undefined4 *)&param_1_in1_in1->m_4),0,*puVar6_in1,0xff);
         }
     }
-    return;
 }
 

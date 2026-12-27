@@ -61,8 +61,7 @@ extern "C" void sub_DllTitle_00013B7C(Unk_DllTitle_StreamPlayer13B7C *self) {
                 do {
                     u32 played = sub_DllTitle_00000258(GetSlotSize(slots_in, count, voice), channels);
                     u32 size_in = size;
-                    u32 played_in = played;
-                    u32 space = size_in - (written - played_in);
+                    u32 space = size_in - (written - played);
                     u32 at = pos;
                     if (tail < bytes) {
                         at = 0;
@@ -78,14 +77,17 @@ extern "C" void sub_DllTitle_00013B7C(Unk_DllTitle_StreamPlayer13B7C *self) {
                         *dst++ = self->m_74[i];
                         *dst++ = self->m_78[i];
                     }
+                    do {
+                        length = self->m_8->m_c * 0x800;
+                    } while (sub_DllTitle_00012FC8(self->m_c, buffer, length) == 0);
                 } else {
                     for (i = 0; i < 0x400; i++) {
                         *dst++ = self->m_74[i];
                     }
+                    do {
+                        length = self->m_8->m_c * 0x800;
+                    } while (sub_DllTitle_00012FC8(self->m_c, buffer, length) == 0);
                 }
-                do {
-                    length = self->m_8->m_c * 0x800;
-                } while (sub_DllTitle_00012FC8(self->m_c, buffer, length) == 0);
                 self->m_18 += length;
                 self->m_20 = (u32)(buffer - self->m_10) + length;
                 sub_DllTitle_00000180(&self->m_80);

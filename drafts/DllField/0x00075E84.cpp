@@ -102,40 +102,40 @@ extern "C" void sub_DllField_00075E84(u8 *arg0, u8 *arg1) {
         if (!((M2C_FIELD(temp_r0, s8 *, 0xE54) == -1) || (M2C_FIELD(temp_r0, u8 *, 0xFC8) != 1))) {
             temp_r0_2 = sub_DllField_00000C30(M2C_FIELD(arg0, s32 *, 0xC));
             switch (temp_r0_2) {
-            case 6:
+            case 0:
                 if (*arg1 == 1) {
                     goto block_34;
-                case 5:
+                case 1:
                     if (*arg1 == 0) {
                         goto block_34;
                     }
                         goto block_33;
-                case 7:
+                case 2:
                     if (*arg1 == 3) {
                         goto block_34;
                     }
                         goto block_33;
-                case 3:
+                case 5:
                     if (*arg1 == 2) {
                         goto block_34;
                     }
                         goto block_33;
-                case 4:
+                case 3:
                     if (*arg1 == 7) {
                         goto block_34;
                     }
                         goto block_33;
-                case 2:
+                case 7:
                     if (*arg1 == 4) {
                         goto block_34;
                     }
                         goto block_33;
-                case 1:
+                case 4:
                     if (*arg1 == 6) {
                         goto block_34;
                     }
                         goto block_33;
-                case 0:
+                case 6:
                     if (*arg1 != 5) {
                         goto block_33;
                     }

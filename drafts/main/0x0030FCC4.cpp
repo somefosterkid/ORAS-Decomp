@@ -49,6 +49,7 @@ Unk_Res0030FCC4 *second = 0;
     }
     return result;
 }
-extern "C" s32 sub_main_0030FCC4(Unk_Allocator0030FCC4 *alloc, Unk_Res0030FCC4 *src) {
-    return Step1(alloc, src);
+extern "C" s16 sub_main_0030FCC4(Unk_Allocator0030FCC4 *alloc, Unk_Res0030FCC4 *src) {
+    Unk_Res0030FCC4 * h0 = src;
+    return Step1(alloc, h0);
 }

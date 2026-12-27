@@ -150,7 +150,7 @@ extern "C" void sub_DllField_000D7870(Unk_DllField_this_0006895C *self, s32 arg1
     Unk_DllField_this_0006895C *self_c = self;
     s32 sp0;
     s32 sp4;
-    s32 sp8;
+    bool sp8;
     s32 spC;
     s32 sp10;
     __align(8) Unk_Rec20_DllField_00000290 rec_20;
@@ -172,6 +172,7 @@ extern "C" void sub_DllField_000D7870(Unk_DllField_this_0006895C *self, s32 arg1
     s32 var_r4_3;
     s32 var_r7;
     u32 var_r1;
+    u32 h0 = self_c->m_18;
     u32 var_r1_2;
     u32 var_r6;
     u32 var_r6_2;
@@ -179,7 +180,7 @@ extern "C" void sub_DllField_000D7870(Unk_DllField_this_0006895C *self, s32 arg1
     u8 *temp_r0_5;
     u8 *temp_r0_6;
     /* Flowgraph is not reducible, falling back to gotos-only mode. */
-    spC = sub_DllField_00003970(self_c->m_18);
+    spC = sub_DllField_00003970(h0);
     var_r7 = 0;
     if (!(!(!IsIndexValid(0, sub_DllField_00000B28(self_c->m_18))))) {
         goto block_68;

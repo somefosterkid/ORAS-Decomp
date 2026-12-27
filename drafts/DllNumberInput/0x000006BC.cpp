@@ -130,10 +130,11 @@ block_9:
             M2C_FIELD(arg0, u16 *, 0x58) = 0U;
         }
         sub_DllNumberInput_000001A8(M2C_FIELD(*temp_r5, void **, 4), 0, 0xF6, 0);
+        s32 h0 = M2C_FIELD(*temp_r5, s32 *, 4);
         sp0[0] = 0;
         s32* p_data_DllNumberInput_000020009 = &data_DllNumberInput_00002000;
         s32* p_data_DllNumberInput_0000200050 = &(*p_data_DllNumberInput_000020009);
-        sub_DllNumberInput_000001B0(M2C_FIELD(*temp_r5, s32 *, 4), 1, 0x11F, M2C_FIELD((((s32 *)((u8 *)&(*p_data_DllNumberInput_0000200050) + (M2C_FIELD(M2C_FIELD(arg0, u8 **, 0), u16 *, 4) * 4)))), s32 *, 0));
+        sub_DllNumberInput_000001B0(h0, 1, 0x11F, M2C_FIELD((((s32 *)((u8 *)&(*p_data_DllNumberInput_0000200050) + (M2C_FIELD(M2C_FIELD(arg0, u8 **, 0), u16 *, 4) * 4)))), s32 *, 0));
         M2C_FIELD(sp0, f32 *, 0) = 0.0f;
         M2C_FIELD(sp0, f32 *, 0x4) = 0.0f;
         M2C_FIELD(sp8, f32 *, 0) = 0.0f;

@@ -119,7 +119,7 @@ block_10:
     if (var_r2 < 4) goto loop_3;
 block_11:
     var_r0 = sub_main_004157B8(arg0 + 4, 0);
-    if (var_r0 == 0) goto block_16;
+    if (var_r0 == 0) return var_r0;
     var_r0 = sub_main_00415C90(arg0 + 0xC, 0);
     if (var_r0 == 0) goto block_16;
 block_13:

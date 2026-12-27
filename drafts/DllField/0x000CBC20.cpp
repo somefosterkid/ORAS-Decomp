@@ -4,7 +4,7 @@
 #include "DllField/Unk_DllField_00001300_Obj.h"
 #include "DllField/Unk_DllField_000CBC20_Obj.h"
 
-extern "C" s32 sub_DllField_00003A00(void* a0, s32 a1, s32 a2);
+extern "C" s32 sub_DllField_00003A00(void* a0, s32 a1, u16 a2);
 extern "C" void sub_DllField_0006D3FC(Unk_DllField_000CBC20_Obj* self, s32 a1);
 extern "C" s32 data_DllField_000FAB38[];
 
@@ -19,7 +19,7 @@ static __forceinline void ShiftX(Vec3& pos, const Vec3& src, f32 offset) {
 }
 
 extern "C" s32 sub_DllField_000CBC20(Unk_DllField_000CBC20_Obj* self) {
-  Unk_DllField_000CBC20_Obj* self_l = self;
+    Unk_DllField_000CBC20_Obj* self_l = self;
     s32 result = 1;
     f32 offset = (f32)(-self_l->m_c1) * 64.0f;
     for (s32 i = 1; i <= 3; i++) {
@@ -35,7 +35,8 @@ extern "C" s32 sub_DllField_000CBC20(Unk_DllField_000CBC20_Obj* self) {
             } else if (i == 1) {
                 sub_DllField_00003A00(self_l->m_7c, 0x11, 0);
             } else if (i == 2) {
-                sub_DllField_00003A00(self_l->m_7c, 0x13, 0);
+                s32 h0 = 0;
+                sub_DllField_00003A00(self_l->m_7c, 0x13, h0);
             }
             result = 0;
         }

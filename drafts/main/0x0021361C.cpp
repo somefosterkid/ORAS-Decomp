@@ -1,5 +1,6 @@
 //! 0x0021361C sub_main_0021361C
 #include "types.h"
+#include "InlineAtomic.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
@@ -91,11 +92,12 @@ extern "C" s32 sub_main_0052B818(s32 * *, s32 *);
 extern s32 data_005D4B90;
 
 static __forceinline s32 Call1(s32 ** const &a0, s32 * const &a1) { return sub_main_0052B818(a0, a1); }
-extern "C" s32 sub_main_0021361C(u8 *arg1) {
+extern "C" s32 sub_main_0021361C(u8 * arg1, s32 unused0) {
+    s32 h1;
     u8 *temp_r1;
     u8 *temp_r0_2_c;
     u8 *temp_r0_2;
-    u32 temp_r0;
+    s16 temp_r0;
     s32 var_r0;
     s32 *at_4;
     s32 sp18;
@@ -104,20 +106,22 @@ extern "C" s32 sub_main_0021361C(u8 *arg1) {
     u8 *sp8;
     s32 *sp0[2];
     u8 sp10;
+    s32 h0;
+    s32 * h5;
     temp_r1 = M2C_FIELD(arg1, u8 **, 0xD8);
     if (!((u32) M2C_FIELD(temp_r1, u32 *, 0x10) < 0xCU)) {
         sp0[0] = &data_005D4B90;
         sp8 = temp_r1;
-        while (0 != 0) {
-            M2C_FIELD(temp_r1, s32 *, 4) = (s32) (M2C_FIELD(temp_r1, s32 *, 4) + 1);
-        }
+        AtomicAdd(&M2C_FIELD(temp_r1, s32 *, 4), 1);
         {
             s8 *at_1 = &M2C_FIELD(sp0, s8 *, 4);
             *at_1 = 0;
         }
         spC = 0;
         u8 * sp8_in = sp8;
-        if (sub_main_0017D6A0(sp0, &sp10) != 0) {
+        bool h4 = sub_main_0017D6A0(sp0, &sp10) != 0;
+        u8 * h9 = sp8_in;
+        if (h4) {
             u8 sp14;
             M2C_FIELD(arg1, u8 *, 0xBC) = sp10;
             if (sub_main_0017D6A0(sp0, &sp14) != 0) {
@@ -126,24 +130,34 @@ extern "C" s32 sub_main_0021361C(u8 *arg1) {
                     *at_2 = sp14;
                 }
                 temp_r0 = spC + 2;
-                if (temp_r0 <= (u32) M2C_FIELD(sp8_in, u32 *, 0x10)) {
+                s32 h3 = (u32) M2C_FIELD(h9, u32 *, 0x10);
+                s16 h10 = (u16)h3;
+                if ((u8)temp_r0 <= h10) {
                     spC = temp_r0;
                     if (sub_main_0052B818(sp0, &sp18) != 0) {
                         M2C_FIELD(arg1, s32 *, 0xC0) = sp18;
                         if (Call1(sp0, &sp1C) != 0) {
                             M2C_FIELD(arg1, s32 *, 0xC4) = sp1C;
-                            temp_r0_2 = M2C_FIELD(arg1, u8 **, 0xD8);
-                            temp_r0_2_c = temp_r0_2;
+                            { u8 * *g_d8 = &M2C_FIELD(arg1, u8 **, 0xD8); u8 * h8 = (*g_d8);
+                            temp_r0_2 = h8;
+                            h8 = temp_r0_2;
+                            temp_r0_2_c = h8;
                             s32 val = M2C_FIELD(temp_r0_2_c, s32 *, 0x18);
+                            s32 h7 = val;
+                            s32 h6 = h7;
+                            h1 = h6 - 0xC;
+                            u8 * h2 = temp_r0_2_c + 0x10;
+                            h5 = &M2C_FIELD(temp_r0_2_c, s32 *, 0x10);
                             {
-                                at_4 = &M2C_FIELD(temp_r0_2_c, s32 *, 0x10);
-                                *at_4 = (s32) ((val - 0xC) + M2C_FIELD(temp_r0_2_c, s32 *, 0x10));
+                                at_4 = h5;
+                                h0 = (h1) + M2C_FIELD(temp_r0_2_c, s32 *, 0x10);
+                                *at_4 = (s32) (h0);
                             }
-                            M2C_FIELD((temp_r0_2_c + 0x10), s32 *, 8) = 0xC;
+                            M2C_FIELD((h2), s32 *, 8) = 0xC;
                             sub_main_00170C48(sp0);
                             var_r0 = 1;
-                            return var_r0;
-                        }
+                            return var_r0; }
+}
                     }
                     /* Duplicate return node #13. Try simplifying control flow for better match */
                     sub_main_00170C48(sp0);

@@ -49,8 +49,8 @@ extern "C" void sub_main_00404FE4(Unk_main_00404FE4_Owner *self, void *heap, s32
     setup.m_1c = 6;
     setup.m_24 = 0x80;
     setup.m_40 = 0x200;
-    setup.m_28 = &setup.m_40;
     setup.m_44 = 1;
+    setup.m_28 = &setup.m_40;
     setup.m_entryCount = 8;
     InitFirst(data_00630324[0], 0x80, 7);
     for (u32 i = 1; i < 8; i++) {

@@ -3,9 +3,9 @@
 #include "main/Unk_BoxStorage.h"
 #include "nw_ut_Flag_g6t897.h"
 #include "main/sub_main_0014EA9C.h"
-extern "C" void sub_main_0011F074(u32 a, u32 b, u32 c);
-extern "C" s32 sub_main_004D3024(Unk_main_vtable_005DE8D4 *, s32);
-extern "C" s32 sub_main_004D3078(Unk_main_vtable_005DE8D4 *);
+#include "main/Unk_main_00479E58.h"
+#include "main/Unk_main_PlayData.h"
+#include "main/sub_main_004D3078.h"
 static __forceinline void CheckIndex(u32 box, u32 slot)
 {
     if (box >= 31) {

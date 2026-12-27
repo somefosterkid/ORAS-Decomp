@@ -101,7 +101,8 @@ extern "C" u16 sub_DllBattle_00006F18(Unk_DllBattle_TrainerItems *self, const Un
                 if (sub_DllBattle_000003C0(data_DllBattle_001092B0.m_items, self->m_items[i], 0x2b)) {
                     u32 hp = sub_DllBattle_0007A934(mon, 0xd);
                     u32 quarter = sub_DllBattle_0007A934(mon, 0xe) / 4;
-                    if (quarter >= hp) {
+                    u32 h0 = hp;
+                    if (quarter >= h0) {
                         rank[i] = ItemRank(self->m_items[i]);
                     }
                 } else if (IsCureUseful(mon, self->m_items[i])) {

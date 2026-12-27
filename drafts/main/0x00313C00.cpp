@@ -49,32 +49,35 @@ extern "C" Result sub_main_00313C00(Model *model, nw::os::IAllocator *allocator)
                 if (nw::ut::CheckFlag<u32>(model->m_ShareFlags, 1)) {
                     break;
                 }
-            case 3: {
-                SizeDescription description;
-                description.m_00 = true;
-                AnimGroup *group = CreateAnimGroup(data, description, allocator, model);
-                if (group == 0) {
-                    result.SetFailure();
-                }
-                if (IsFailureCode(result.m_Code)) {
-                    return result;
-                }
-                switch (type) {
-                case 2:
-                    sub_main_0031397C(model, group);
-                    binding->m_AnimGroups.m_Elements[i] = group;
-                    model->m_MaterialAnimGroupIndex = i;
-                    model->m_MaterialAnimGroup = group;
+            case 3:
+                Model * h0_0 = model;
+                {
+                    SizeDescription description;
+                    description.m_00 = true;
+                    AnimGroup *group = CreateAnimGroup(data, description, allocator, model);
+                    if (group == 0) {
+                        result.SetFailure();
+                    }
+                    if (IsFailureCode(result.m_Code)) {
+                        return result;
+                    }
+                    switch (type) {
+                    case 2:
+                        sub_main_0031397C(model, group);
+                        binding->m_AnimGroups.m_Elements[i] = group;
+                        model->m_MaterialAnimGroupIndex = i;
+                        AnimGroup * h0_1 = group;
+                        model->m_MaterialAnimGroup = h0_1;
+                        break;
+                    case 3:
+                        sub_main_00313DE8(h0_0, group);
+                        binding->m_AnimGroups.m_Elements[i] = group;
+                        model->m_VisibilityAnimGroupIndex = i;
+                        model->m_VisibilityAnimGroup = group;
+                        break;
+                    }
                     break;
-                case 3:
-                    sub_main_00313DE8(model, group);
-                    binding->m_AnimGroups.m_Elements[i] = group;
-                    model->m_VisibilityAnimGroupIndex = i;
-                    model->m_VisibilityAnimGroup = group;
-                    break;
                 }
-                break;
-            }
             }
         }
     }

@@ -113,9 +113,12 @@ static __forceinline void SetRot(Unk_USP608_Node *node, const Mtx34 &src)
     node_in->m_E4 &= ~4u;
 }
 
+//! DllUSPassage:0x00000608 sub_DllUSPassage_00000608
 extern "C" void sub_DllUSPassage_00000608(Unk_USP608_Self *self) {
+    Unk_USP608_Self * h0 = self;
     f32 ox;
-    Unk_main_vtable_005DDA9C *obj = sub_DllUSPassage_000001A4(self->m_8)->m_AA4;
+    void* v_874 = self->m_8;
+    Unk_main_vtable_005DDA9C *obj = sub_DllUSPassage_000001A4(v_874)->m_AA4;
     {
         f32 k;
         Vec3 target;
@@ -129,12 +132,12 @@ extern "C" void sub_DllUSPassage_00000608(Unk_USP608_Self *self) {
         Vec3 dir = VecNormalized(d);
         {
             k = self->m_70;
-            ox = dir.x * k;
             f32 oy = dir.y * k;
+            ox = dir.x * k;
             f32 oz = dir.z * k;
             Vec3Init p(pos.x + ox, pos.y + oy, pos.z + oz);
-            if (self->m_20) {
-                sub_DllUSPassage_000001BC(self->m_20, &p);
+            if (h0->m_20) {
+                sub_DllUSPassage_000001BC(h0->m_20, &p);
             }
         }
         {
@@ -143,8 +146,9 @@ extern "C" void sub_DllUSPassage_00000608(Unk_USP608_Self *self) {
             Vec3 s = VecSum(pos, o);
             Vec3 p;
             p.x = s.x;
+            f32 h1 = s.z;
             p.y = s.y;
-            p.z = s.z;
+            p.z = h1;
             if (self->m_24) {
                 sub_DllUSPassage_000001BC(self->m_24, &p);
             }

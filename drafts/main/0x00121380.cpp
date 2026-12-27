@@ -32,12 +32,11 @@ extern "C" void sub_main_00121380(Unk_Obj121380 *self) {
     sub_main_001399F0(&src);
     sub_main_0012B724(&src);
     d->m_0 = 0x20110911;
-    Unk_Src121380 *src_at = &src;
-    Unk_FillHead121380(&self->m_8, src_at);
-    self->m_8.m_10 = sub_main_0012FB7C(src_at);
+    Unk_FillHead121380(&self->m_8, &src);
+    self->m_8.m_10 = sub_main_0012FB7C(&src);
     Unk_Data121380 *d_in2 = d;
     s32 kept1 = 0;
-    d_in2->m_18 = Unk_Words121380_18(sub_main_0012FBDC(src_at), kept1);
+    d_in2->m_18 = Unk_Words121380_18(sub_main_0012FBDC(&src), kept1);
     d_in2->m_24.Set(kept1, kept1);
     u64 v;
     sub_main_0011871C(&v);

@@ -1,4 +1,4 @@
-//@flags: fpregO2
+//@flags: fpreg
 //! 0x00355C34 sub_main_00355C34
 #include "types.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
@@ -49,8 +49,6 @@ template <class T, class U> static inline T M2C_bitcast(U x) { return sizeof(T) 
 #define M2C_PREFETCH(addr) (0)
 #define M2C_PREFETCH_STORE(addr) (0)
 
-static inline u32 M2C_ror(u32 x, u32 s) { return (x >> (s & 31)) | (x << ((32 - s) & 31)); }
-static inline u32 M2C_rev16(u32 x) { return ((x >> 8) & 0x00FF00FFU) | ((x << 8) & 0xFF00FF00U); }
 #define GLUE_F64(a, b) (0.0)
 #define MULT_HI(a, b) ((s32) (((s64) (s32) (a) * (s32) (b)) >> 32))
 #define MULTU_HI(a, b) ((u32) (((u64) (u32) (a) * (u32) (b)) >> 32))
@@ -83,6 +81,7 @@ static inline u32 M2C_rev16(u32 x) { return ((x >> 8) & 0x00FF00FFU) | ((x << 8)
 
 #define M2C_CMP_STR(a, b) (0)
 #define M2C_TAS_B(a) (0)
+extern "C" u8 ** sub_main_00361EB4(const void *);
 
 
 extern "C" s32 sub_00126174(s32 a, s32 b, s32 c);
@@ -97,12 +96,9 @@ extern "C" s32 sub_main_004C810C(s32, int);
 
 
 
-static __forceinline void Part1(u8 *obj1, u32 sp4_1) { if ( ! ( ( u32 ) ( M2C_FIELD ( obj1 , s32 * , 0x14 ) * M2C_FIELD ( obj1 , s32 * , 0x18 ) ) <= sp4_1 ) ) { M2C_FIELD ( obj1 , u32 * , 0x2C ) = sp4_1 ; } }
-static inline void TwinHeld(int kHeld)
-{
-        sub_00126174(kHeld, kHeld, kHeld);
-}
-
+static __forceinline void Part1(u8 *obj1, u32 sp4_1) {
+  u32 sp4_1_s = sp4_1;
+ if ( ! ( ( u32 ) ( M2C_FIELD ( obj1 , s32 * , 0x14 ) * M2C_FIELD ( obj1 , s32 * , 0x18 ) ) <= sp4_1 ) ) { M2C_FIELD ( obj1 , u32 * , 0x2C ) = sp4_1_s ; } }
 extern "C" u8 **sub_main_00355C34(u8 *arg0) {
     u8 *sp0;
     u32 sp4;
@@ -129,8 +125,8 @@ extern "C" u8 **sub_main_00355C34(u8 *arg0) {
         sp4 = 0;
         sub_main_004C5D84(M2C_FIELD(arg0, u8 ***, 8), temp_r0, (s32 *)(&sp0), &sp4);
         u8 * ahead = M2C_FIELD(arg0, u8 **, 0xC);
-        M2C_FIELD(M2C_FIELD(arg0, u8 **, 0xC), s8 *, 0x31) = kHeld1;
-        if ((temp_r1 = ahead) != sp0) {
+        { u8 * c26_0 = M2C_FIELD(arg0, u8 **, 0xC); M2C_FIELD(c26_0, s8 *, 0x31) = kHeld1; }
+        if ((temp_r1 = M2C_FIELD(arg0, u8 **, 0xC)) != sp0) {
             goto block_14;
         }
         Part1(temp_r1, sp4);
@@ -140,7 +136,22 @@ extern "C" u8 **sub_main_00355C34(u8 *arg0) {
             sub_00126174(0, 0, 0);
         }
         if (M2C_FIELD((M2C_FIELD(temp_r5, s32 *, 0x20) + ((temp_r6 * 0x1C) + 0x18)), s32 *, 0) == 0) {
-            goto block_10;
+            s8 kept = 1;
+            { u8 * c38_0 = M2C_FIELD(arg0, u8 **, 0xC); M2C_FIELD(c38_0, s8 *, 0x30) = kept; }
+            temp_r5_2 = M2C_FIELD(arg0, u8 **, 0xC);
+            temp_r6_2 = M2C_FIELD(temp_r5_2, u32 *, 0x2C);
+            if (!((u32) (M2C_FIELD(temp_r5_2, s32 *, 0x14) * M2C_FIELD(temp_r5_2, s32 *, 0x18)) > temp_r6_2)) {
+                sub_00126174(0, 0, 0);
+            }
+            if (M2C_FIELD((M2C_FIELD(temp_r5_2, s32 *, 0x20) + ((temp_r6_2 * 0x1C) + 0xD)), u8 *, 0) != 0) {
+                temp_r0_5 = M2C_FIELD(arg0, u8 ***, 8);
+                sub_main_0044FC88(M2C_FIELD(*temp_r0_5, s32 (**)(u8 **), 0x10)(temp_r0_5), 0, -1, 0);
+                return (u8 **)1;
+            } else {
+                temp_r0_3 = sub_main_00361EB4(arg0);
+            }
+            sub_main_0044FC88(M2C_FIELD(*temp_r0_3, s32 (**)(u8 **), 0xC)(temp_r0_3), 0, -1, 0);
+            return (u8 **)1;
         }
         sub_main_00355E28(arg0);
         temp_r0_2 = M2C_FIELD(arg0, u8 ***, 8);
@@ -148,20 +159,8 @@ extern "C" u8 **sub_main_00355C34(u8 *arg0) {
         var_r0 = (u8 **)1;
     }
     return var_r0;
-block_10:
-    M2C_FIELD(M2C_FIELD(arg0, u8 **, 0xC), s8 *, 0x30) = 1;
-    temp_r5_2 = M2C_FIELD(arg0, u8 **, 0xC);
-    temp_r6_2 = M2C_FIELD(temp_r5_2, u32 *, 0x2C);
-    if (!((u32) (M2C_FIELD(temp_r5_2, s32 *, 0x14) * M2C_FIELD(temp_r5_2, s32 *, 0x18)) > temp_r6_2)) {
-        TwinHeld(0);
-    }
-    if (M2C_FIELD((M2C_FIELD(temp_r5_2, s32 *, 0x20) + ((temp_r6_2 * 0x1C) + 0xD)), u8 *, 0) != 0) {
-        goto block_18;
-    }
-    temp_r0_3 = M2C_FIELD(arg0, u8 ***, 8);
-    sub_main_0044FC88(M2C_FIELD(*temp_r0_3, s32 (**)(u8 **), 0xC)(temp_r0_3), 0, -1, 0);
-    return (u8 **)1;
 block_14:
+    ;
     temp_r0_4 = M2C_FIELD(temp_r1, u8 **, 0x34);
     if (temp_r0_4 != sp0) {
         goto block_19;
@@ -170,18 +169,21 @@ block_14:
         M2C_FIELD(temp_r1, s8 *, 0x33) = 0;
         M2C_FIELD(arg0, u8 **, 0xC) = temp_r0_4;
         M2C_FIELD(temp_r0_4, s8 *, 0x30) = 0;
-        M2C_FIELD(M2C_FIELD(arg0, u8 **, 0xC), s8 *, 0x32) = 0;
-        M2C_FIELD(arg0, s8 *, 0x25) = 1;
-        temp_r1_2 = M2C_FIELD(temp_r1, u32 *, 0x38);
+        { u8 * c70_0 = M2C_FIELD(arg0, u8 **, 0xC); M2C_FIELD(c70_0, s8 *, 0x32) = 0; }
+        u32 ahead_2 = M2C_FIELD(temp_r1, u32 *, 0x38);
+        { s8 *at_3 = &M2C_FIELD(arg0, s8 *, 0x25); *at_3 = 1; }
+        temp_r1_2 = ahead_2;
         if ((u32) (M2C_FIELD(temp_r0_4, s32 *, 0x14) * M2C_FIELD(temp_r0_4, s32 *, 0x18)) <= temp_r1_2) {
             goto block_18;
         }
         M2C_FIELD(temp_r0_4, u32 *, 0x2C) = temp_r1_2;
     }
 block_18:
+    ;
     temp_r0_5 = M2C_FIELD(arg0, u8 ***, 8);
     sub_main_0044FC88(M2C_FIELD(*temp_r0_5, s32 (**)(u8 **), 0x10)(temp_r0_5), 0, -1, 0);
     return (u8 **)1;
 block_19:
+    ;
     return 0;
 }

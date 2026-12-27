@@ -12,13 +12,14 @@ static __forceinline bool IsNear(f32 a, f32 b) {
 extern "C" s32 sub_main_004CA3D4(Unk_main_004CA3D4 *self) {
     s32 result = 0;
     if (self->m_1C != 0) {
-        f32 value = self->m_28;
-        if (((f32) (self->m_30)) > 0.0f) {
-            result = IsNear(value, self->m_38) ? 1 : 0;
+        bool h1 = ((f32) (self->m_30)) > 0.0f;
+        f32 h0 = *&self->m_34;
+        if (h1) {
+            result = IsNear(self->m_28, self->m_38) ? 1 : 0;
         } else if (((f32) (self->m_30)) < 0.0f) {
-            f32* p_345 = &self->m_34;
-            result = IsNear(value, (*p_345)) ? 1 : 0;
-        } else if (IsNear(value, self->m_34) || IsNear(value, self->m_38)) {
+            f32 h2 = h0;
+            result = IsNear(self->m_28, (h2)) ? 1 : 0;
+        } else if (IsNear(self->m_28, self->m_34) || IsNear(self->m_28, self->m_38)) {
             result = 1;
         }
     }

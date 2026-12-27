@@ -133,12 +133,13 @@ extern "C" void sub_main_00441164(u8 *arg0, s32 arg1, s32 arg2) {
                         s32 *g_4 = &M2C_FIELD(ptr0, s32 *, 4);
                         s32 ha = (*g_4);
                         u8 * arg0_in = arg0;
-                        sub_main_003A44C4(M2C_FIELD(arg0_in, s32 *, 0x34) + (*g_48), M2C_FIELD(arg0_in, s32 *, 0x38), ha, col, temp_s16);
+                        sub_main_003A44C4(M2C_FIELD(arg0_in, s32 *, 0x34) + (*g_48), M2C_FIELD(arg0_in, s32 *, 0x38), (s8)ha, col, temp_s16);
                     }
                 }
                 s32 temp_r0_3 = M2C_FIELD(arg0, s32 *, 0x4C);
                 if (temp_r0_3 != 0) {
-                    M2C_FIELD(arg0, s32 *, 0x4C) = (s32) (temp_r0_3 - 1);
+                    u8 * h0 = arg0;
+                    M2C_FIELD(h0, s32 *, 0x4C) = (s32) (temp_r0_3 - 1);
                     s32 var_r0 = (s32) sub_main_003A36D8(M2C_FIELD(ptr0, s32 *, 4), 0);
                     if (var_r0 <= (M2C_FIELD(arg0, s32 *, 0x44))) {
                         var_r0 = (M2C_FIELD(arg0, s32 *, 0x44));

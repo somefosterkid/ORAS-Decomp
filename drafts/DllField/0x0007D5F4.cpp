@@ -459,7 +459,7 @@ block_102:
 block_103:
     sp0 = argA;
     sp8 = (u8 *) (sp44);
-    sub_DllField_000E5728(sp3C, arg8, temp_fp_2_c, temp_r6_2);
+    sub_DllField_000E5728((u16)sp3C, arg8, temp_fp_2_c, temp_r6_2);
     var_r0 = 1;
     return var_r0;
 }

@@ -27,7 +27,8 @@ extern "C" undefined4 sub_main_00388760(int *param_1, int param_2, undefined4 *p
         if (!(iVar5 = (int)((ulonglong) ((longlong)((int)0x2AAAAAAB) * (longlong)(*(int *)(iVar4 + 8) - *(int *)(iVar4 + 4)) ) >> 0x20), param_2 < (iVar5 >> 3) - (iVar5 >> 0x1f))) {
             return 0;
         }
-        undefined4 *puVar6 = (undefined4 *)(*(int *)(iVar4 + 4) + param_2 * 0x30);
+        int h0 = *(int *)(iVar4 + 4);
+        undefined4 *puVar6 = (undefined4 *)(h0 + param_2 * 0x30);
         undefined4 uVar7 = puVar6[1];
         uVar8 = puVar6[2];
         uVar9 = puVar6[3];
@@ -47,7 +48,8 @@ extern "C" undefined4 sub_main_00388760(int *param_1, int param_2, undefined4 *p
         undefined4 *param_3_s = param_3;
         uVar8 = param_3_s[9];
         uVar9 = param_3_s[10];
-        puVar6[0xb] = param_3_s[0xb];
+        s32 h1 = param_3_s[0xb];
+        puVar6[0xb] = h1;
         puVar6[8] = uVar7;
         puVar6[9] = uVar8;
         s32 ret = 1;

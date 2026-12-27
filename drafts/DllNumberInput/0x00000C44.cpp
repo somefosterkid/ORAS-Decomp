@@ -13,7 +13,7 @@ extern "C" u16 *sub_DllNumberInput_00000190(int);
 extern "C" int sub_DllNumberInput_000001B0(int, int, int, int, int);
 extern "C" int sub_DllNumberInput_00000208(int, int, int);
 extern int data_DllNumberInput_00002008;
-extern "C" undefined2 sub_DllNumberInput_00000C44(s32 arg0, int *param_1)
+extern "C" undefined2 sub_DllNumberInput_00000C44(int * param_1)
 {
     int *param_1_c = param_1;
     u16 sVar1;
@@ -28,19 +28,23 @@ extern "C" undefined2 sub_DllNumberInput_00000C44(s32 arg0, int *param_1)
     uint uVar10;
     uint uStack_2c;
     piVar9 = (int *)param_1_c[0x17];
+    bool h5 = *(u16 *)(*param_1_c + 0x10) != 0;
     uVar2 = 0;
-    if (*(u16 *)(*param_1_c + 0x10) != 0) {
+    if (h5) {
+        int * h3 = param_1_c;
         if (*(u16 *)(*param_1_c + 2) == 0) {
             iVar7 = 0;
             do {
                 iVar6 = *piVar9;
-                sVar1 = *(u16 *)(*param_1_c + iVar7 * 2 + 0x10);
-                uVar3 = sub_DllNumberInput_00000180(*(undefined4 *)(iVar6 + 4),0);
+                undefined4 h1 = *(undefined4 *)(iVar6 + 4);
+                sVar1 = *(u16 *)(*h3 + iVar7 * 2 + 0x10);
+                uVar3 = sub_DllNumberInput_00000180(h1,0);
                 uVar10 = 0;
                 do {
                     sub_DllNumberInput_00000188(*(undefined4 *)(iVar6 + 4),uVar3,uVar10 + 2);
-                    psVar4 = (u16 *)sub_DllNumberInput_00000190(uVar3);
-                    if (*psVar4 == sVar1) {
+                    { u16 * rc = (u16 *)sub_DllNumberInput_00000190(uVar3); psVar4 = rc; }
+                    u16 h6 = *psVar4;
+                    if (h6 == sVar1) {
                         goto LAB_00000dc8;
                     }
                     uVar10 = uVar10 + 1;
@@ -51,8 +55,9 @@ LAB_00000dc8:
                 param_1_c[iVar7 + 6] = uVar10;
                 iVar6 = data_DllNumberInput_00002008;
                 uVar3 = *(undefined4 *)(iVar6 + iVar7 * 4);
+                int h0 = *piVar9;
                 if (uVar10 == 0xffffffff) {
-                    sub_DllNumberInput_000001B0(*(undefined4 *)(*piVar9 + 4),0,uVar3,0x28,0);
+                    sub_DllNumberInput_000001B0(*(undefined4 *)(h0 + 4),0,uVar3,0x28,0);
                 } else {
                     sub_DllNumberInput_000001B0(*(undefined4 *)(*piVar9 + 4),0,uVar3,uVar10 + 2,0);
                     iVar7 = iVar7 + 1;
@@ -68,7 +73,7 @@ LAB_00000dc8:
                     uVar8 = 0;
                     do {
                         sub_DllNumberInput_00000188(*(undefined4 *)(iVar6 + 4),uVar3,uVar8 + 2);
-                        psVar4 = (u16 *)sub_DllNumberInput_00000190(uVar3);
+                        { u16 * rc = (u16 *)sub_DllNumberInput_00000190(uVar3); psVar4 = rc; }
                         if (*psVar4 == sVar1) {
                             goto LAB_00000e88;
                         }
@@ -77,9 +82,10 @@ LAB_00000dc8:
                     sub_DllNumberInput_00000208(0,0,0);
                     uVar8 = 0;
 LAB_00000e88:
+                    s32 h7 = iVar7 * 4;
                     param_1_c[iVar7 + 6] = uVar8;
                     uint uVar8_in = uVar8;
-                    uVar3 = *(undefined4 *)(data_DllNumberInput_00002008 + iVar7 * 4);
+                    uVar3 = *(undefined4 *)(data_DllNumberInput_00002008 + h7);
                     if (uVar8_in == 0xffffffff) {
                         sub_DllNumberInput_000001B0(*(undefined4 *)(*piVar9 + 4),0,uVar3,0x28,0);
                     } else {
@@ -90,19 +96,19 @@ LAB_00000e88:
                 } while (uVar10 < 4);
                 uStack_2c = uStack_2c + 1;
             } while (uStack_2c < 4);
-            uVar2 = 1;
         } else {
             uVar10 = 0;
             do {
                 uVar8 = 0;
                 do {
-                    iVar7 = *piVar9;
+                    int h2 = *piVar9;
+                    iVar7 = h2;
                     sVar1 = *(u16 *)(*param_1_c + uVar10 * 10 + uVar8 * 2 + 0x10);
                     uVar3 = sub_DllNumberInput_00000180(*(undefined4 *)(iVar7 + 4),0);
                     uVar5 = 0;
                     do {
                         sub_DllNumberInput_00000188(*(undefined4 *)(iVar7 + 4),uVar3,uVar5 + 2);
-                        psVar4 = (u16 *)sub_DllNumberInput_00000190(uVar3);
+                        { u16 * rc = (u16 *)sub_DllNumberInput_00000190(uVar3); psVar4 = rc; }
                         if (*psVar4 == sVar1) {
                             goto LAB_00000d00;
                         }
@@ -112,19 +118,21 @@ LAB_00000e88:
                     uVar5 = 0;
 LAB_00000d00:
                     iVar7 = uVar8 + uVar10 * 4;
-                    param_1_c[iVar7 + 6] = uVar5;
+                    param_1_c[iVar7 + 6] = (s16)uVar5;
                     uVar3 = *(undefined4 *)(data_DllNumberInput_00002008 + iVar7 * 4);
-                    if (uVar5 == 0xffffffff) {
-                        sub_DllNumberInput_000001B0(*(undefined4 *)(*piVar9 + 4),0,uVar3,0x28,0);
+                    bool h8 = uVar5 == 0xffffffff;
+                    int h4 = h2;
+                    if (h8) {
+                        sub_DllNumberInput_000001B0(*(undefined4 *)(h2 + 4),0,uVar3,0x28,0);
                     } else {
-                        sub_DllNumberInput_000001B0(*(undefined4 *)(*piVar9 + 4),0,uVar3,uVar5 + 2,0);
+                        sub_DllNumberInput_000001B0(*(undefined4 *)(h4 + 4),0,uVar3,uVar5 + 2,0);
                     }
                     uVar8 = uVar8 + 1;
                 } while (uVar8 < 4);
                 uVar10 = uVar10 + 1;
             } while (uVar10 < 4);
-            uVar2 = 1;
         }
+        uVar2 = 1;
     }
     return uVar2;
 }

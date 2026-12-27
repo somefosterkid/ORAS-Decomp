@@ -315,7 +315,8 @@ extern "C" s32 sub_DllBox_00013D0C(Unk_DllBoxMenu *self) {
                 }
                 if (fits && Fits(r, kind, held)) {
                     sub_DllBox_000001D0(0x60009, 0, -1, 0);
-                    sub_DllBox_0001145C(view->m_00, &c->m_24, 0, 1, kept, kept);
+                    s32 h0 = kept;
+                    sub_DllBox_0001145C(view->m_00, &c->m_24, 0, 1, h0, h0);
                     view->m_528 = tray;
                     view->m_52a = pos;
                     sub_DllBox_0000E160(&view->m_held);

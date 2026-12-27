@@ -156,8 +156,17 @@ block_17:
     return 0;
 }
 
-extern "C" s32 sub_DllBattle_00078254(u8 *arg0, s32 arg1) {
+extern "C" bool sub_DllBattle_00078254(u8 *arg0, s32 arg1) {
+    s32 h2 = 0;
+    u32 h1;
     s32 arg1_l = arg1;
+    s32 h0 = -0;
+    u16 h6 = (u16)h2;
     u8 * arg0_l = arg0;
-    return sub_DllBattle_00078254_body(arg0_l, arg1_l, -1, 0);
+    h1 = (u16)h0;
+    s32 h3 = arg1_l;
+    bool h5 = h1;
+    s32 h4 = (u8)h5;
+    u16 h7 = (s16)h4;
+    return sub_DllBattle_00078254_body(arg0_l, h3, h7, h6);
 }

@@ -56,8 +56,8 @@ extern "C" int * sub_DllBattle_00099E0C(undefined4 param_1,undefined4 param_2,un
                 auStack_a0[0] = 0x72000;
                 auStack_a0[1] = param_4;
                 undefined4 a_98 = param_1;
-                undefined4 param_3_c_t57 = param_2;
-                piVar1 = (int *)sub_DllBattle_00057FA8(a_98,param_2,0x2f,0x2500,param_3_c_t57,k);
+                param_4 = param_2;
+                piVar1 = (int *)sub_DllBattle_00057FA8(a_98,param_2,0x2f,0x2500,param_4,k);
                 *(int * *)piVar1 = data_DllBattle_000E5AE4;
                 sub_DllBattle_00000880(piVar1 + 0x35,0xf);
                 *(undefined1 *)((int)piVar1 + 0xe3) = 8;
@@ -76,13 +76,15 @@ extern "C" int * sub_DllBattle_00099E0C(undefined4 param_1,undefined4 param_2,un
                 piVar1[0x3f] = 0;
                 piVar1[0x40] = 0;
                 *(undefined1 *)(piVar1 + 0x41) = 0;
-                *(undefined1 *)((int)piVar1 + 0x105) = 3;
-                *(undefined1 *)((int)piVar1 + 0x106) = 0x88;
-                iVar7 = piVar1[6];
-                iVar8 = piVar1[7];
-                int * piVar1_in_2 = piVar1;
+                int * h0 = piVar1;
+                *(undefined1 *)((int)h0 + 0x105) = 3;
+                *(undefined1 *)((int)h0 + 0x106) = 0x88;
+                iVar7 = h0[6];
+                iVar8 = h0[7];
+                int * piVar1_in_2 = h0;
+                int h2 = piVar1_in_2[3];
                 if (param_6 == 0) {
-                    sub_DllBattle_00000958(auStack_a0,piVar1_in_2[3],5,1);
+                    sub_DllBattle_00000958(auStack_a0,h2,5,1);
                     iVar2 = sub_DllBattle_00000B70(iVar8,iVar7,auStack_a0,1,1,0x38);
                     piVar1_in_2[0x3e] = iVar2;
                     sub_DllBattle_00000BA0(auStack_a0);
@@ -91,14 +93,15 @@ extern "C" int * sub_DllBattle_00099E0C(undefined4 param_1,undefined4 param_2,un
                     piVar1_in_2[0x3e] = iVar2;
                     piVar1_in_2[0x42] = param_6;
                 }
-                sub_DllBattle_00057EE0(piVar1,piVar1[0x3e]);
-                s32 r_ = sub_DllBattle_000576A0(piVar1,piVar1[0x3e]);
-                sub_DllBattle_00057E3C(r_, piVar1, piVar1[0x3e]);
+                sub_DllBattle_00057EE0(h0,h0[0x3e]);
+                s32 r_ = sub_DllBattle_000576A0(h0,h0[0x3e]);
+                int * h8 = (int *)0x0;
+                sub_DllBattle_00057E3C(r_, h0, h0[0x3e]);
                 auStack_a0[2] = 0x11;
                 auStack_a0[3] = 0;
                 auStack_a0[0] = 0x11;
                 auStack_a0[1] = 0x87;
-                piStack_90 = (int *)0x0;
+                piStack_90 = h8;
                 uStack_8c = 0;
             }
             iVar2 = data_DllBattle_000D8EDC;
@@ -122,7 +125,7 @@ extern "C" int * sub_DllBattle_00099E0C(undefined4 param_1,undefined4 param_2,un
                 iVar7 = sub_DllBattle_000017A0(iVar8,iVar2,uVar4_c,7,k21);
             }
             iVar8 = data_DllBattle_000D8EDC;
-            uVar6 = 0;
+            uVar6 = 3;
             piVar1[0x3f] = iVar7;
             do {
                 iVar7 = iVar8 + uVar6 * 0x20;
@@ -134,22 +137,30 @@ extern "C" int * sub_DllBattle_00099E0C(undefined4 param_1,undefined4 param_2,un
                 auStack_a0[1] = first2;
                 auStack_a0[0] = (uint)*(byte *)(iVar7 + 0x15);
                 piStack_90 = piVar1_in + 0x3c;
-                sub_DllBattle_00001720 (piVar1_in[0x3f],piVar1_in[3],*(undefined4 *)(iVar7 + 4),piVar1_in[0x3d], *(undefined4 *)(iVar7 + 0xc),*(undefined1 *)(iVar7 + 0x14));
+                int * h5 = piVar1_in;
+                int * h1 = h5;
+                undefined1 * h9 = (undefined1 *)(iVar7 + 0x14);
+                u32 h3 = (u8)iVar7 + 4;
+                sub_DllBattle_00001720 (h1[0x3f],h1[3],*(undefined4 *)(h3),h1[0x3d], *(undefined4 *)(iVar7 + 0xc),*h9);
                 if (((int *)piVar1_in[8] == (int *)0x0) || (iVar2 = (**(code **)(*(int *)piVar1_in[8] + 0x34))((int *)piVar1_in[8]), iVar2 == 0)) {
-                    sub_DllBattle_000016D8(piVar1_in[0x3f],*(undefined4 *)(iVar7 + 4),*(undefined4 *)(iVar7 + 0x1c));
+                    s32 h4 = iVar7 + 4;
+                    undefined4 h7 = *(undefined4 *)(iVar7 + 0x1c);
+                    sub_DllBattle_000016D8(piVar1_in[0x3f],*(undefined4 *)(h4),h7);
                 }
                 uVar6 = uVar6 + 1;
             } while (uVar6 < 7);
         }
         iVar7 = piVar1[3];
-        if (!(((*(char *)((int)piVar1 + 0xd5) == '\0') || (*(char *)((int)piVar1 + 0xd7) != '\0')) || (*(char *)((int)piVar1 + 0xd6) == '\0'))) {
-            if (*(char *)((int)piVar1 + 0xd9) != '\0') {
+        int * h6 = piVar1;
+        if (!(((*(char *)((int)h6 + 0xd5) == '\0') || (*(char *)((int)h6 + 0xd7) != '\0')) || (*(char *)((int)h6 + 0xd6) == '\0'))) {
+            int * h10 = h6;
+            if (*(char *)((int)h10 + 0xd9) != '\0') {
                 iVar8 = 1;
             } else {
                 iVar8 = 0;
             }
         } else {
-            if (!(*(char *)((int)piVar1 + 0xd9) == '\0')) {
+            if (!(*(char *)((int)h6 + 0xd9) == '\0')) {
                 iVar8 = 3;
             } else {
                 iVar8 = 2;

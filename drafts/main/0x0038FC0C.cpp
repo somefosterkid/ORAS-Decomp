@@ -154,13 +154,14 @@ extern "C" void _ZN10Unk_KeyMap5ApplyEP15Unk_KeyMapEntryhi(u8 *arg0, u8 *arg1, s
     u8 *temp_r1_5;
     u8 *temp_r2;
     u8 *temp_r2_2;
+    s32 h3 = arg3 << 5;
     u8 *temp_r2_3;
     u8 *temp_r4;
     u8 *temp_r7;
     u8 *temp_r7_2;
     /* Flowgraph is not reducible, falling back to gotos-only mode. */
     temp_r0 = arg2 - 6;
-    temp_r7 = M2C_FIELD(arg0, u8 * *, 0x24) + (arg3 << 5);
+    temp_r7 = M2C_FIELD(arg0, u8 * *, 0x24) + (h3);
     temp_r4 = M2C_FIELD(temp_r7, u8 **, 0);
     temp_r7_2 = temp_r7 + 4;
     switch (temp_r0) {
@@ -238,7 +239,7 @@ block_23:
         }
 block_30:
         M2C_FIELD(temp_r4, s32 *, 4) = 1;
-        M2C_FIELD(temp_r4, s32 *, 8) = 0xF1;
+        M2C_FIELD(temp_r4, s32 *, 8) = 0x0;
 block_31:
         M2C_FIELD(M2C_FIELD(arg1, u8 **, 0), s32 *, 0x24) = 0;
         sub_main_0054E3D8(M2C_FIELD(temp_r7, s32 *, 4), arg1);
@@ -280,8 +281,8 @@ loop_38:
             goto block_54;
         }
     } else {
-        var_r0_3 = *(s32 * *)var_r0_3;
-        if (var_r0_3 != 0) {
+        s32 * h4 = *(s32 * *)var_r0_3;
+        if (h4 != 0) {
             goto loop_38;
         }
         goto block_54;
@@ -291,7 +292,9 @@ block_44:
         }
     }
     if (!(temp_r1_2 <= var_r0_4)) {
-        var_r3_2 = M2C_FIELD((M2C_FIELD(M2C_FIELD(temp_r2_2, u8 **, 4), s32 *, 0xAC) + (var_r0_4 * 4)), u8 ***, 0);
+        s32 h2 = var_r0_4 * 4;
+        s32 h5 = M2C_FIELD(M2C_FIELD(temp_r2_2, u8 **, 4), s32 *, 0xAC);
+        var_r3_2 = M2C_FIELD((h5 + (h2)), u8 ***, 0);
     } else {
 block_47:
         var_r3_2 = 0;
@@ -305,7 +308,7 @@ block_47:
         }
 block_54:
         M2C_FIELD(temp_r4, s32 *, 4) = 1;
-        M2C_FIELD(temp_r4, s32 *, 8) = 0xF1;
+        M2C_FIELD(temp_r4, s32 *, 8) = 0x0;
 block_55:
         M2C_FIELD(M2C_FIELD(arg1, u8 **, 0), s32 *, 0x24) = 0;
         sub_main_0054E688(M2C_FIELD(temp_r7_2, s32 *, 4), arg1);
@@ -374,7 +377,7 @@ block_71:
         }
 block_78:
         M2C_FIELD(temp_r4, s32 *, 4) = 1;
-        M2C_FIELD(temp_r4, s32 *, 8) = 0xF1;
+        M2C_FIELD(temp_r4, s32 *, 8) = 0x0;
 block_79:
         M2C_FIELD(M2C_FIELD(arg1, u8 **, 0), s32 *, 0x24) = 0;
         sub_main_0054E688(M2C_FIELD(temp_r7_2, s32 *, 8), arg1);
@@ -503,14 +506,16 @@ block_119:
     }
     if (var_r3_5 == temp_r0_26) {
         if (var_r0_10 != -1) {
-            var_gt_5 = (!(var_r0_10 < 0)) ? temp_r2_5 > var_r0_10 : var_r0_10 > 0;
+            s32 h1 = temp_r2_5;
+            var_gt_5 = (!(var_r0_10 < 0)) ? h1 > var_r0_10 : var_r0_10 > 0;
             if (var_gt_5) {
-                M2C_FIELD((M2C_FIELD(M2C_FIELD(temp_r1_5, u8 **, 4), s32 *, 0xAC) + (var_r0_10 * 4)), s32 *, 0) = 0;
+                u8 * h0 = temp_r1_5;
+                M2C_FIELD((M2C_FIELD(M2C_FIELD(h0, u8 **, 4), s32 *, 0xAC) + (var_r0_10 * 4)), s32 *, 0) = 0;
             }
         }
 block_126:
         M2C_FIELD(temp_r4, s32 *, 4) = 1;
-        M2C_FIELD(temp_r4, s32 *, 8) = 0xF1;
+        M2C_FIELD(temp_r4, s32 *, 8) = 0x0;
 block_127:
         M2C_FIELD(M2C_FIELD(arg1, u8 **, 0), s32 *, 0x24) = 0;
         sub_main_0054E3D8(M2C_FIELD(temp_r7_2, s32 *, 0x10), arg1);

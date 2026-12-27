@@ -103,7 +103,7 @@ extern "C" s32 sub_DllBox_000132B4(...);
 extern "C" s32 sub_DllBox_0001A484(Unk_DllBoxPane *);
 
 // Reads the touch position of the box into *x / *y; returns 0 when there is none.
-static inline u8 ReadTouchPos(u8 *obj, u16 *x, u16 *y) {
+static inline u8 ReadTouchPos(u8 * const &obj, u16 *x, u16 *y) {
     u8 *h = M2C_FIELD(obj, u8 **, 4);
     if (sub_DllBox_000003B8(M2C_FIELD(h, s32 *, 0x14)) == 0) {
         return 0;
@@ -185,8 +185,7 @@ extern "C" s32 sub_DllBox_00009FB0(u8 *arg0) {
             { u16 *g_20 = &M2C_FIELD(temp_r5, u16 *, 0x20); *at_6 = (s8) (*g_20); }
 }
         {
-            u8 *at_7 = &M2C_FIELD(temp_r4, u8 *, 0x531);
-            *at_7 = (u8) M2C_FIELD(temp_r5, u8 *, 0x1E);
+            *(&M2C_FIELD(temp_r4, u8 *, 0x531)) = (u8) M2C_FIELD(temp_r5, u8 *, 0x1E);
         }
         sub_DllBox_0000E880(M2C_FIELD(temp_r4, Unk_DllBoxPane **, 0));
         {

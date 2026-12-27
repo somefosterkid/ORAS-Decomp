@@ -87,7 +87,7 @@ extern "C" s32 sub_main_001007A4(s32 *, s32);
 extern "C" u32 sub_main_00123FA8(u8 * *, s32 *, int);
 extern "C" s32 sub_main_0012403C(...);
 extern "C" s32 sub_main_00125140(u32, u32, u32);
-extern "C" s32 sub_main_0012BB30(...);
+extern "C" bool sub_main_0012BB30(...);
 extern "C" u32 sub_main_00132C40(...);
 extern "C" u32 sub_main_0013E878(u8 * *, s32 *);
 extern "C" s32 sub_main_00146078(void);
@@ -109,7 +109,7 @@ extern "C" s32 sub_main_00304C02(s32 *);
 extern s32 data_005D4970;
 
 extern "C" s32 sub_main_003A926C(s32 arg0, u8 **arg1, s32 *arg2, s32 arg3) {
-    s32 r_;
+    u8 r_;
     s32 *sp338_at;
     s32 sp0[0x80 / 4];
     u8 *sp100;
@@ -123,27 +123,30 @@ extern "C" s32 sub_main_003A926C(s32 arg0, u8 **arg1, s32 *arg2, s32 arg3) {
     u32 temp_r0_3;
     u32 temp_r0_4;
     u32 temp_r0_5;
-    u32 temp_r1;
-    u32 temp_r1_c;
-    u32 temp_r1_2;
     u32 temp_r1_2_c;
-    u32 temp_r1_3;
     u32 temp_r1_3_c;
-    u32 temp_r2;
+    u32 temp_r1;
     u32 temp_r2_2;
+    u32 temp_r1_c;
+    s32 h0 = 0;
+    u32 temp_r1_2;
     u32 temp_r2_3;
     u8 **temp_r8;
-    sub_main_003016E0(&sp0[0], 0x80, arg2);
+    s32 * h3 = &sp0[h0];
+    u32 temp_r2;
+    sub_main_003016E0(h3, 0x80, arg2);
+    u32 temp_r1_3;
     sp0[0] = M2C_FIELD("...", s32 *, 0);
     M2C_FIELD(sp0, u16 *, 0x4) = M2C_FIELD("...", u16 *, 4);
     sub_main_001007A4(&sp0[0], arg0);
     sp100 = M2C_FIELD(&data_005D4970, u8 **, 4);
     var_r5 = (u8 *)&twinVec[0];
+    s32 h2 = M2C_FIELD(M2C_FIELD(&data_005D4970, u8 **, 4), s32 *, -0x30);
     var_r6 = (u8 *)&sp0[0];
-    M2C_FIELD((&sp100 + M2C_FIELD(M2C_FIELD(&data_005D4970, u8 **, 4), s32 *, -0x30)), s32 *, 0) = M2C_FIELD(&data_005D4970, s32 *, 8);
-    sp104[0] = 0;
+    M2C_FIELD((&sp100 + (u8)h2), s32 *, 0) = M2C_FIELD(&data_005D4970, s32 *, 8);
     sp338[0] = 0;
     sp338[1] = 0;
+    sp104[0] = 0;
     sp338_at = sp338;
     sub_main_00304C02(sp338_at);
     for (;;) {
@@ -155,7 +158,10 @@ extern "C" s32 sub_main_003A926C(s32 arg0, u8 **arg1, s32 *arg2, s32 arg3) {
             break;
         }
     }
-    { s16 *at_2 = &M2C_FIELD(var_r5, s16 *, 0); *at_2 = 0; }
+    {
+        s16 *at_2 = &M2C_FIELD(var_r5, s16 *, 0);
+        *at_2 = 0;
+    }
     M2C_FIELD(sp104, s32 *, 0xC) = 0;
     {
         s32 *at = &M2C_FIELD(sp104, s32 *, 8);
@@ -164,16 +170,22 @@ extern "C" s32 sub_main_003A926C(s32 arg0, u8 **arg1, s32 *arg2, s32 arg3) {
     temp_r0_3 = sub_main_00123FA8(&sp104[0], &twinVec[0], 1);
     if ((s32)(temp_r0_3 & 0x80000000) < 0) {
         temp_r1 = __current_pc();
+        u32 h1 = temp_r0_3 >> 0x1F;
         temp_r1_c = temp_r1;
-        temp_r2 = temp_r0_3 >> 0x1F;
+        temp_r2 = h1;
         if (temp_r2 != 0) {
-            sub_main_00125140(temp_r0_3, temp_r1_c, temp_r2);
+            sub_main_00125140(temp_r0_3, temp_r1_c, (s16)temp_r2);
         }
     }
     temp_r8 = &sp104[0] - 4;
     *temp_r8 = M2C_FIELD(&data_005D4970, u8 **, 0);
-    { s32 *at_4 = &M2C_FIELD((temp_r8 + M2C_FIELD(M2C_FIELD(&data_005D4970, u8 **, 0), s32 *, -0x30)), s32 *, 0); *at_4 = M2C_FIELD(&data_005D4970, s32 *, 0xC); }
-    temp_r0_4 = sub_main_0013E878(&sp104[0], &twinVec[0]);
+    s32 h6 = 0;
+    {
+        s32 h5 = M2C_FIELD(&data_005D4970, s32 *, 0xC);
+        s32 *at_4 = &M2C_FIELD((temp_r8 + M2C_FIELD(M2C_FIELD(&data_005D4970, u8 **, 0), s32 *, -0x30)), s32 *, h6);
+        *at_4 = h5;
+    }
+    { u32 rc = sub_main_0013E878(&sp104[0], &twinVec[0]); temp_r0_4 = rc; }
     temp_r1_2 = __current_pc();
     temp_r1_2_c = temp_r1_2;
     temp_r2_2 = temp_r0_4 >> 0x1F;
@@ -189,15 +201,16 @@ extern "C" s32 sub_main_003A926C(s32 arg0, u8 **arg1, s32 *arg2, s32 arg3) {
     if (temp_r2_3 != 0) {
         sub_main_00125140(temp_r0_5, temp_r1_3_c, temp_r2_3);
     }
+    s32 h4 = (s32) sp104[0];
     if ((s32) sp104[0] & ~1) {
-        if ((s32) sp104[0] & 1) {
+        if (h4 & 1) {
             sub_main_00146078();
         }
         sub_main_0012403C((s32) sp104[0] & ~1);
         sp104[0] = 0;
     }
     if (arg2 != 0) {
-        *arg2 = twinVec[1];
+        *arg2 = twinVec[128];
     }
     if ((s32) sp104[0] & ~1) {
         if ((s32) sp104[0] & 1) {

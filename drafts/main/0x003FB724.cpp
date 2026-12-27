@@ -144,11 +144,13 @@ extern "C" s32 sub_main_003FB724(s32 arg0, u8 *arg1) {
     }
     sub_main_00108D40(temp_r8, var_r5);
     sub_main_0050630C(M2C_FIELD(temp_r7, s32 *, 0x34) + 4, 0xC);
-    temp_r1 = *var_r5;
+    s32 ** h1 = var_r5;
+    temp_r1 = *h1;
+    s32 ** h0 = h1;
     if (var_r6 != 0) {
         M2C_FIELD(temp_r1, s32 (**)(), 0x1C)();
     } else {
-        M2C_FIELD(temp_r1, s32 (**)(s32 **, s32, s32), 0x18)(var_r5, 0, 0);
+        M2C_FIELD(temp_r1, s32 (**)(s32 **, s32, s32, s32), 0x18)(h0, 0, 0, 0);
     }
     sub_main_0050630C(M2C_FIELD(temp_r4, s32 *, 0x34) + 4, 0xC);
     return 0;

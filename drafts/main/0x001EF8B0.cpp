@@ -2,7 +2,7 @@
 //! 0x001EF8B0 Unk_1EF894::sub_001EF8B0
 #include "main/Unk_1EF894.h"
 
-void sub_003CBD8C(u32, u32, u32);
+void sub_003CBD8C(s8, u8, u32);
 void sub_001EF3B4(Unk_1EF894*, u32, u32, u16*, u16*, u16*);
 
 static __forceinline bool Step1(u16 id) {
@@ -13,6 +13,8 @@ static __forceinline bool Step1(u16 id) {
     return kHeld1;
 }
 bool Unk_1EF894::sub_001EF8B0(u16 id, u16* out, s32 flag) {
+    s32 kept;
+    s32 h0;
     if (m_00 == 0) {
         sub_003CBD8C(0, 0, 0);
     }
@@ -32,7 +34,7 @@ bool Unk_1EF894::sub_001EF8B0(u16 id, u16* out, s32 flag) {
             u16 n = m_1c;
             u16 av = a;
             if (n >= 6) {
-                s32 kept = 0;
+                kept = 0;
                 sub_003CBD8C(kept, kept, kept);
             }
             m_04[n] = av;
@@ -41,6 +43,7 @@ bool Unk_1EF894::sub_001EF8B0(u16 id, u16* out, s32 flag) {
             *out = 0;
             break;
         } else if (flag == 0) {
+            h0 = 1;
             if (c == 0) {
                 m_04[0] = b;
                 m_10[0] = id;
@@ -50,8 +53,8 @@ bool Unk_1EF894::sub_001EF8B0(u16 id, u16* out, s32 flag) {
             } else {
                 m_04[0] = c;
                 m_10[0] = c;
-                m_04[1] = b;
-                m_10[1] = id;
+                m_04[h0] = b;
+                m_10[h0] = id;
                 m_1c = 2;
                 *out = a;
             }

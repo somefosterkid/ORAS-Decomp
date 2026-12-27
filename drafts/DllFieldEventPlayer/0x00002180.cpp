@@ -60,10 +60,10 @@ static __forceinline void Send(Unk_P2180_Self *self, u16 id, Unk_P2180_Field *fi
 extern "C" s32 sub_DllFieldEventPlayer_00002180(Unk_P2180_Self *self, Unk_P2180_Field *field, void *arg2, void *arg3, Unk_P2180_Heap *heap) {
     Unk_P2180_Vec38 v0;
     u32 attr;
-    u32 x;
     u32 y;
     u32 dir;
     u32 row;
+    u32 x;
     u32 a;
     u32 b;
     u8 far;
@@ -73,14 +73,14 @@ extern "C" s32 sub_DllFieldEventPlayer_00002180(Unk_P2180_Self *self, Unk_P2180_
     Unk_P2180_Field *field_in_2;
     Unk_P2180_Field *field_in;
     u32 i;
-    Unk_P2180_Vec38 v1;
     Unk_P2180_Vec38 v2;
     Unk_P2180_Vec38 v3;
+    Unk_P2180_Vec38 v8;
+    Unk_P2180_Vec38 v6;
     Unk_P2180_Vec38 v4;
     Unk_P2180_Vec38 v5;
-    Unk_P2180_Vec38 v6;
+    Unk_P2180_Vec38 v1;
     Unk_P2180_Vec38 v7;
-    Unk_P2180_Vec38 v8;
     u8 state[8];
     sub_DllFieldEventPlayer_00000220(&v0, heap->m_7c, heap);
     sub_DllFieldEventPlayer_00000220(&v1, heap->m_7c, heap);
@@ -131,6 +131,7 @@ extern "C" s32 sub_DllFieldEventPlayer_00002180(Unk_P2180_Self *self, Unk_P2180_
     sub_DllFieldEventPlayer_00000378(field, y);
     row = self->m_138 == 6;
     if (dir >= 4) {
+        s32 h0 = 0;
         switch (dir) {
         case 4:
             if (!Both(state, data_DllFieldEventPlayer_00004008[row][0], 2)) {
@@ -152,7 +153,7 @@ extern "C" s32 sub_DllFieldEventPlayer_00002180(Unk_P2180_Self *self, Unk_P2180_
             if (!Both(state, data_DllFieldEventPlayer_00004008[row][1], 2)) {
                 dir = 1;
             }
-            if (!Both(state, data_DllFieldEventPlayer_00004008[row][2], 0)) {
+            if (!Both(state, data_DllFieldEventPlayer_00004008[row][2], h0)) {
                 dir = 2;
             }
             break;

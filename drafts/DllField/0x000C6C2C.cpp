@@ -60,25 +60,29 @@ static inline void SetStep(Unk_DllField_000C8FF4 *self, s32 a, s32 b) { self->m_
 // the training bags: shows the twelve pictures, waits for a touch
 extern "C" s32 sub_DllField_000C6C2C(Unk_DllField_000C8FF4 *self)
 {
+    int done = 1;
     switch (self->m_128.m_4) {
-    case 0: {
-        s32 n = sub_DllField_000056E0(self->m_ec);
-        for (s32 i = 0; i < 12; i++) {
-            sub_DllField_0007412C(self, 0, data_DllField_000FA530[i + 6], i < n ? 1 : 0);
-            if (i < n) {
-                sub_DllField_00071C38(self, 0, data_DllField_000FA530[i + 6], 1, sub_DllField_000056E8(self->m_ec, i) + 1);
+    case 0:
+        {
+            s32 n = sub_DllField_000056E0(self->m_ec);
+            for (s32 i = 0; i < 12; i++) {
+                sub_DllField_0007412C(self, 0, data_DllField_000FA530[i + 6], i < n ? 1 : 0);
+                if (i < n) {
+                    sub_DllField_00071C38(self, 0, data_DllField_000FA530[i + 6], 1, sub_DllField_000056E8(self->m_ec, i) + 1);
+                }
             }
+            sub_DllField_0007412C(self, 0, 0x60, 0);
+            sub_DllField_0006EA5C(self, 0, 0xa, 0, 1);
+            sub_DllField_0006EA5C(self, 0, 0xd, 0, 1);
+            sub_DllField_0006EA5C(self, 1, 0x14, 0, 1);
+            sub_DllField_000004C0(self->m_c0, 0x13, 0x60003);
+            self->m_128.m_4++;
+            done = 0;
+            break;
         }
-        sub_DllField_0007412C(self, 0, 0x60, 0);
-        sub_DllField_0006EA5C(self, 0, 0xa, 0, 1);
-        sub_DllField_0006EA5C(self, 0, 0xd, 0, 1);
-        sub_DllField_0006EA5C(self, 1, 0x14, 0, 1);
-        sub_DllField_000004C0(self->m_c0, 0x13, 0x60003);
-        self->m_128.m_4++;
-        break;
-    }
     case 1:
         if (sub_DllField_00001260(self->m_98, 0xa)) {
+            done = 0;
             break;
         }
         self->m_128.m_4++;
@@ -94,18 +98,22 @@ extern "C" s32 sub_DllField_000C6C2C(Unk_DllField_000C8FF4 *self)
             }
             self->m_128.m_4 = 3;
             sub_DllField_0007412C(self, 1, 0x13d, 0);
-        } else {
-            self->m_128.m_4 = 5;
+            done = 0;
         }
+        done = 0;
         break;
     case 3:
         if (self->m_124 != 0) {
+            done = 0;
             break;
         }
-        if (sub_DllField_00000740(sub_DllField_00002268(sub_DllField_000004A8(self->m_8->m_14), 0))
-        || sub_DllField_00000310(sub_DllField_00000B20(sub_DllField_000004A8(self->m_8->m_14), 0), 0x30, 0)) {
+        if (sub_DllField_00000740(sub_DllField_00002268(sub_DllField_000004A8(self->m_8->m_14), 0)) || sub_DllField_00000310(sub_DllField_00000B20(sub_DllField_000004A8(self->m_8->m_14), 0), 0x30, 0)) {
             self->m_128.m_4 = 4;
+            done = 0;
+        } else {
+            done = 0;
         }
+        done = 0;
         break;
     case 4:
         ShowBagPicture(self);
@@ -113,53 +121,73 @@ extern "C" s32 sub_DllField_000C6C2C(Unk_DllField_000C8FF4 *self)
         sub_DllField_0006E9B8(self, 0, 1);
         SetButton(self, 0x12, true);
         SetButton(self, 0x14, true);
+        s32 h2 = 5;
         sub_DllField_0006EA5C(self, 1, 0x14, 0, 1);
         self->m_128.m_4 = 5;
-        return 5;
-    case 5: {
-        if (sub_DllField_00000310(sub_DllField_00000B20(sub_DllField_000004A8(self->m_8->m_14), 0), 0x20, 0)) {
-            sub_DllField_00000328(0x60003, 0, -1, 0);
-            self->m_138 = 0x13;
-            self->m_148 = 3;
-        }
-        s32 shut;
-        if (self->m_138 <= 5 && (shut = sub_DllField_00000B38(self->m_14c[self->m_138].m_0, 2) ^ 1, shut != 0) && self->m_148 == 3 && self->m_138 != 0 && self->m_14c[self->m_138].m_8 != 0) {
-            Unk_DllField_000C8FF4_Slot *slot = &self->m_14c[self->m_138];
-            sub_DllField_00000328(0x60001, 0, -1, 0);
-            sub_DllField_0006E29C(self->m_260, slot->m_0, 0, 6.0f);
-            sub_DllField_0006E1F0(self, slot->m_0, 0);
-            self->m_140 = slot->m_4;
-            self->m_128.m_4 = 7;
+        return h2;
+    case 5:
+        {
+            if (sub_DllField_00000310(sub_DllField_00000B20(sub_DllField_000004A8(self->m_8->m_14), 0), 0x20, 0)) {
+                sub_DllField_00000328(0x60003, 0, -1, 0);
+                self->m_138 = 0x13;
+                self->m_148 = 3;
+            }
+            s32 shut;
+            u32 h3 = self->m_138;
+            s32 h0 = 3;
+            if (h3 <= 5 && (shut = sub_DllField_00000B38(self->m_14c[self->m_138].m_0, 2) ^ 1, shut != 0) && self->m_148 == 3 && self->m_138 != 0 && self->m_14c[self->m_138].m_8 != 0) {
+                Unk_DllField_000C8FF4_Slot *slot = &self->m_14c[self->m_138];
+                s32 h4 = -1;
+                sub_DllField_00000328(0x60001, 0, h4, 0);
+                sub_DllField_0006E29C(self->m_260, slot->m_0, 0, 6.0f);
+                sub_DllField_0006E1F0(self, slot->m_0, 0);
+                self->m_140 = slot->m_4;
+                self->m_128.m_4 = 7;
+                done = 0;
+                break;
+            }
+            if (self->m_138 - 6 <= 0xb && self->m_148 == h0) {
+                sub_DllField_00000328(0x60001, 0, -1, 0);
+                self->m_144 = self->m_138 - 6;
+                SetStep(self, 4, 0);
+                done = 0;
+                break;
+            }
+            if (self->m_138 == 0x13 && self->m_148 == h0) {
+                sub_DllField_0006EA5C(self, 0, 0xb, 0, 1);
+                sub_DllField_0006EA5C(self, 0, 0xc, 0, 1);
+                self->m_128.m_4++;
+                done = 0;
+            } else {
+                done = 0;
+            }
+            done = 0;
             break;
         }
-        if (self->m_138 - 6 <= 0xb && self->m_148 == 3) {
-            sub_DllField_00000328(0x60001, 0, -1, 0);
-            self->m_144 = self->m_138 - 6;
-            SetStep(self, 4, 0);
-            break;
-        }
-        if (self->m_138 == 0x13 && self->m_148 == 3) {
-            sub_DllField_0006EA5C(self, 0, 0xb, 0, 1);
-            sub_DllField_0006EA5C(self, 0, 0xc, 0, 1);
-            self->m_128.m_4++;
-        }
-        break;
-    }
     case 6:
         if (!sub_DllField_00001260(self->m_98, 0xb)) {
-        sub_DllField_0006E4DC(self, 0, 1);
-        sub_DllField_0007412C(self, 0, 0x60, 1);
-        sub_DllField_000004C0(self->m_c0, 0x13, 0x60001);
-        SetButton(self, 0x12, false);
-        SetButton(self, 0x14, false);
-        SetStep(self, 0, 0);
-        return sub_DllField_0006E170(self, 1, -1, -1, -1, 1);
+            s32 h1 = 1;
+            sub_DllField_0006E4DC(self, 0, h1);
+            sub_DllField_0007412C(self, 0, 0x60, 1);
+            sub_DllField_000004C0(self->m_c0, 0x13, 0x60001);
+            SetButton(self, 0x12, false);
+            SetButton(self, 0x14, false);
+            SetStep(self, 0, 0);
+            return sub_DllField_0006E170(self, 1, -1, -1, -1, 1);
+        } else {
+            done = 0;
         }
+        done = 0;
         break;
     case 7:
         sub_DllField_0006DCAC(self, 1);
-        self->m_128.m_4 = 5;
         break;
+    default:
+        done = 0;
+        break;
+    }
+    if (done) {
+        self->m_128.m_4 = 5;
     }
     return 5;
 }

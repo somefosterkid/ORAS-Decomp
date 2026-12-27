@@ -88,17 +88,20 @@ static inline f32 ihget_ub_main_00349C40_2_c(u8 * p) { return M2C_FIELD(p, f32 *
 static inline f32 ihget_ub_main_00349C40_3_c(u8 * p) { return M2C_FIELD(p, f32 *, 0x94); }
 static inline f32 ihget_ub_main_00349C40_4_c(u8 * p) { return M2C_FIELD(p, f32 *, 0x98); }
 extern "C" void sub_main_00349C40(u8 *arg0, f32 arg_s0) {
+    u8 * h4 = arg0;
     f32 cur;
     f32 accel;
     if (ihget_ub_main_00349C40_0_c(arg0) != 0) {
         M2C_FIELD(arg0, f32 *, 0xC8) = 0.0f;
         M2C_FIELD(arg0, u8 *, 0xA9) = 0U;
-        M2C_FIELD(arg0, s8 *, 0xCC) = 0;
+        M2C_FIELD(h4, s8 *, 0xCC) = 0;
     }
+    f32 h5 = 0.0f;
     cur = ihget_ub_main_00349C40_1_c(arg0);
     f32 cur_s = cur;
-    accel = ihget_ub_main_00349C40_2_c(arg0);
-    if (ihget_ub_main_00349C40_3_c(arg0) > cur || ihget_ub_main_00349C40_4_c(arg0) < cur) {
+    u8 * h2 = arg0;
+    accel = ihget_ub_main_00349C40_2_c(h2);
+    if (ihget_ub_main_00349C40_3_c(arg0) > cur || M2C_FIELD(arg0, f32 *, 0x98) < cur) {
         f32 arg_s0_in = arg_s0;
         if (ihget_ub_main_00349C40_3_c(arg0) > cur) {
             if (arg_s0_in < 0.0f) {
@@ -112,15 +115,27 @@ extern "C" void sub_main_00349C40(u8 *arg0, f32 arg_s0) {
             }
         }
     }
-    if (arg_s0 > 0.0f) {
+    f32 h6 = h5;
+    if (arg_s0 > h6) {
         accel = -accel;
     }
+    arg_s0 = arg_s0;
+    f32 h7 = 0.5f;
+    f32 h13 = -arg_s0 / accel;
+    f32 h0 = (f32) ((u32) (h13));
+    f32 h3 = -arg_s0 / accel;
+    cur = h0;
+    u32 h1 = (u32) (h3);
+    f32 h11 = arg_s0 + ((f32) (h1) * (accel * h7));
     M2C_FIELD(arg0, f32 *, 0xC0) = accel;
-    M2C_FIELD(arg0, f32 *, 0xB4) = (f32) (cur_s + ((f32) ((u32) (-arg_s0 / accel)) * (arg_s0 + (accel * 0.5f * (f32) ((u32) (-arg_s0 / accel))))));
-    M2C_FIELD(arg0, f32 *, 0xB8) = cur_s;
-    M2C_FIELD(arg0, f32 *, 0xBC) = arg_s0;
-    M2C_FIELD(arg0, f32 *, 0xC8) = 0.0f;
-    M2C_FIELD(arg0, s32 *, 0xAC) = 0;
-    M2C_FIELD(arg0, u32 *, 0xB0) = ((u32) (-arg_s0 / accel));
-    M2C_FIELD(arg0, u8 *, 0xA9) = 1U;
+    f32 h9 = cur_s;
+    f32 h8 = (f32) (h9 + (cur * (h11)));
+    M2C_FIELD(arg0, f32 *, 0xB4) = h8;
+    M2C_FIELD(arg0, f32 *, 0xB8) = h9;
+    u8 * h12 = arg0;
+    M2C_FIELD(h12, f32 *, 0xBC) = arg_s0;
+    M2C_FIELD(h12, f32 *, 0xC8) = h6;
+    M2C_FIELD(h12, s32 *, 0xAC) = 0;
+    M2C_FIELD(h12, u32 *, 0xB0) = ((u32) (-arg_s0 / accel));
+    M2C_FIELD(h12, u8 *, 0xA9) = 1U;
 }

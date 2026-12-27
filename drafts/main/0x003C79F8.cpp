@@ -32,16 +32,16 @@ extern "C" s32 sub_main_003C79F8(void *a0, s32 a1, s32 a2) {
         return result;
     }
     u32 flag = (InfoOf(&data)->m_20 & 0x4000) >> 14;
-    if (flag != 0) {
-        if (IsKindA(a2)) {
-            return 0x10004;
-        }
+    if (flag == 0) {
+    } else if (!(IsKindA(a2))) {
         if (IsKindB(a2)) {
             return 0x100C2;
         }
         if (a2 == 1 || a2 == 2) {
             return 0x10003;
         }
+    } else {
+        return 0x10004;
     }
     if (a1 == 0x2D) {
         f32 value = (&self->m_8->m_10)->m_4;

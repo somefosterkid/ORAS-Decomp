@@ -102,7 +102,7 @@ extern "C" s32 sub_DllField_000BA1B4(Unk_DllField_vtable_0010ACCC *self, s32, s3
 
 
 
-static s32 sub_DllField_000BA4A8_body(Unk_DllField_vtable_0010ACCC *self, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, s32 arg9, s32 argA, u8 k0) {
+static s32 sub_DllField_000BA4A8_body(Unk_DllField_vtable_0010ACCC *self, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, const s32 &arg6, s32 arg7, s32 arg8, s32 arg9, s32 argA, u8 k0) {
     s32 temp_r0;
     s32 temp_r5;
     s32 temp_r6;
@@ -121,7 +121,7 @@ static s32 sub_DllField_000BA4A8_body(Unk_DllField_vtable_0010ACCC *self, s32 ar
     }
     sub_DllField_00003A78(1);
 block_4:
-    self->unk_54[0] = (u8) argA;
+    self->m_54 = (u8) argA;
     self->m_6c = M2C_FIELD(self->m_18, u8 **, 0x38);
     M2C_FIELD(self, s32 *, 0x58) = arg4;
     M2C_FIELD(self, s32 *, 0x60) = arg7;
@@ -204,5 +204,6 @@ block_15:
 }
 
 extern "C" s32 sub_DllField_000BA4A8(Unk_DllField_vtable_0010ACCC *self, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, s32 arg9, s32 argA) {
-    return sub_DllField_000BA4A8_body(self, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9, argA, 5);
+    Unk_DllField_vtable_0010ACCC * h0 = self;
+    return sub_DllField_000BA4A8_body(h0, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9, argA, 5);
 }

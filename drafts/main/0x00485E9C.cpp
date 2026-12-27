@@ -176,8 +176,9 @@ extern "C" void sub_main_00485E9C(Unk_main_flow_004852EC_A0 *self, Unk_CameraOwn
             scale = Ratio(size.y, halfH, scale);
             if (scaleX < scale) {
                 scale = scaleX;
+                f32 h0 = size.y;
                 if (self->m_2 == 0) {
-                    offsetY = size.y - halfH * scaleX;
+                    offsetY = h0 - halfH * scaleX;
                 }
             }
             model = static_cast<Unk_main_vtable_005E0EF0 *>(self->m_1c);

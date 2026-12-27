@@ -96,7 +96,7 @@ extern "C" s32 sub_main_004042A4(...);
 
 
 
-static inline void Part_sub_main_003EA43C(u8 *arg0, s32 arg1, u8 *arg2, s32 arg4, u8 *arg5) {
+static inline void Part_sub_main_003EA43C(u8 *arg0, const s32 &arg1, u8 *arg2, s32 arg4, u8 *arg5) {
     f32 sp0[4];
     f32 sp10;
     f32 sp18;
@@ -145,18 +145,20 @@ static inline void Part_sub_main_003EA43C(u8 *arg0, s32 arg1, u8 *arg2, s32 arg4
     }
 }
 extern "C" s32 sub_main_003EA43C(u8 *arg0, s32 arg1, u8 *arg2, s32 *arg3, s32 arg4, u8 *arg5) {
+    arg0 = arg0;
     f32 sp0[4];
     s32 sp20[2];
-    u8 temp_r5;
+    s32 temp_r5;
     if (*arg3 != 0) {
-        return sub_main_003EA2C8(arg0, arg2, arg3, 0);
+        return sub_main_003EA2C8(arg2, arg2, arg3, 0);
     }
     sub_main_003D612C(arg2, arg0);
     M2C_FIELD(arg2, s8 *, 0x40) = 1;
-    M2C_FIELD(arg2, s8 *, 0x3C) = 0;
-    M2C_FIELD(arg2, s8 *, 0x3F) = (s8) arg4;
-    Part_sub_main_003EA43C(arg0, arg1, arg2, arg4, arg5);
-    temp_r5 = M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x1C), u8 *, 0x30);
+    s8 const &c0 = 0; M2C_FIELD(arg2, s8 *, 0x3C) = c0;
+    u8 h0 = (s8) arg4;
+    M2C_FIELD(arg2, s8 *, 0x3F) = h0;
+    Part_sub_main_003EA43C(arg2, arg1, arg2, arg4, arg5);
+    temp_r5 = M2C_FIELD(M2C_FIELD(arg2, u8 **, 0x1C), u8 *, 0x30);
     if (!(temp_r5 == 0)) {
         {
             u8 *at_6 = &M2C_FIELD(arg2, u8 *, 0x43);
@@ -165,5 +167,5 @@ extern "C" s32 sub_main_003EA43C(u8 *arg0, s32 arg1, u8 *arg2, s32 *arg3, s32 ar
         M2C_FIELD(arg2, s8 *, 0x41) = 1;
         M2C_FIELD(arg2, s8 *, 0x44) = 0;
     }
-    return sub_main_003EA2C8(arg0, arg2, arg3, 0);
+    return sub_main_003EA2C8(arg2, arg2, arg3, 0);
 }

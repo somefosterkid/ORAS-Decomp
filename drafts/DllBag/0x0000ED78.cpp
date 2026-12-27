@@ -132,6 +132,7 @@ extern "C" s32 sub_DllBag_0000ED78(Unk_DllBag_vtable_00015C68 *self) {
     u16 item;
     app = self->m_8.m_0;
     work = self->m_58;
+    s32 h0 = 0;
     switch (work->m_128) {
     case 0:
         {
@@ -200,21 +201,21 @@ extern "C" s32 sub_DllBag_0000ED78(Unk_DllBag_vtable_00015C68 *self) {
         break;
     case 8:
         {
-if (M2C_FIELD(self, u32 *, 0x34) != 5) {
+            if (M2C_FIELD(self, u32 *, 0x34) != 5) {
                 sub_DllBag_0000BEFC(work->m_0, 1);
             } else {
                 sub_DllBag_0000C990(work->m_0, 0);
             }
-if (IsBusy(self->m_8.m_2c, self->m_8.m_0)) {
+            if (IsBusy(self->m_8.m_2c, self->m_8.m_0)) {
                 sub_DllBag_000001E0(work->m_0->m_58, 1);
             }
-            work->m_128 = 0;
+            work->m_128 = h0;
             mode = app->m_0;
             if (mode == 2) {
                 return 5;
             }
-            if (mode != 0 && mode != 5) {
-                item = work->m_114[0].m_4h.m_4;
+            if (mode != h0 && mode != 5) {
+                item = work->m_114[h0].m_4h.m_4;
                 if (item == 0x274 || item == 0x275) {
                     return 0x25;
                 }

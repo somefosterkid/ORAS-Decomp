@@ -29,103 +29,103 @@ extern "C" undefined4 sub_DllKawaigari_00004AD0(int *param_1,int *param_2,int pa
     }
     if (!(puVar10 != (undefined1 *)0x0 && param_3_c != 0)) {
         uVar3 = 0xffffffff;
+    } else if (!((param_1_c[1] == param_2[1]) && (param_1_c[2] == param_2[2]))) {
+        uVar3 = 0xffffffc8;
     } else {
-        if (!((param_1_c[1] == param_2[1]) && (param_1_c[2] == param_2[2]))) {
-            uVar3 = 0xffffffc8;
-        } else {
-            uVar14 = param_1_c[1];
-            uVar8 = param_1_c[2];
-            puVar6 = puVar10 + (uVar8 - 1) * uVar14;
-            if (0 < (int)uVar14) {
-                puVar7 = puVar6 - 1;
-                puVar11 = puVar10 - 1;
-                if ((uVar14 & 1) != 0) {
-                    *++puVar7 = 0;
-                    *++puVar11 = 0;
-                }
-                for (iVar12 = (int)uVar14 >> 1; iVar12 != 0; iVar12 = iVar12 + -1) {
-                    puVar7[1] = 0;
-                    puVar11[1] = 0;
-                    puVar7 = puVar7 + 2;
-                    *puVar7 = 0;
-                    puVar11 = puVar11 + 2;
-                    *puVar11 = 0;
-                }
+        uVar14 = param_1_c[1];
+        uVar8 = param_1_c[2];
+        puVar6 = puVar10 + (uVar8 - 1) * uVar14;
+        if (0 < (int)uVar14) {
+            puVar7 = puVar6 - 1;
+            puVar11 = puVar10 - 1;
+            if ((uVar14 & 1) != 0) {
+                *++puVar7 = 0;
+                *++puVar11 = 0;
             }
-            puVar10 = (undefined1 *)(*param_1_c + (uVar14 - 1));
-            if (0 < (int)uVar8) {
-                bool odd = (uVar8 & 1) != 0;
-                puVar10 = puVar10 - uVar14;
-                puVar6 = (undefined1 *)(*param_1_c - uVar14);
-                if (odd) {
-                    puVar6 = puVar6 + uVar14;
-                    puVar10 = puVar10 + uVar14;
-                    *puVar6 = 0;
-                    *puVar10 = 0;
-                }
-                if ((iVar12 = (int)uVar8 >> 1) != 0) {
-                    do {
-                        puVar6[uVar14] = 0;
-                        puVar6 = puVar6 + uVar14 * 2;
-                        puVar10[uVar14] = 0;
-                        *puVar6 = 0;
-                        puVar10 = puVar10 + uVar14 * 2;
-                        *puVar10 = 0;
-                        iVar12 = iVar12 + -1;
-                    } while (iVar12 != 0);
-                }
+            for (iVar12 = (int)uVar14 >> 1; iVar12 != 0; iVar12 = iVar12 + -1) {
+                puVar7[1] = 0;
+                puVar11[1] = 0;
+                puVar7 = puVar7 + 2;
+                *puVar7 = 0;
+                puVar11 = puVar11 + 2;
+                *puVar11 = 0;
             }
-            iVar12 = 0;
-            iVar13 = 0;
-            while (iVar13 < (int)(uVar8 - 2)) {
-                byte *src = (byte *)(*param_2 + iVar12 + uVar14 + 1);
-                puVar10 = (undefined1 *)(*param_1_c + iVar12 + uVar14 + 1);
-                if (0 < (int)(uVar14 - 2)) {
-                    byte *s = src - 2;
-                    puVar6 = puVar10 - 1;
-                    if ((uVar14 & 1) != 0) {
-                        int a = s[1];
-                        int b = s[3];
-                        iVar9 = a - b;
-                        s = s + 1;
-                        if (iVar9 < 0) {
-                            iVar9 = b - a;
-                        }
-                        if (0xff < iVar9) {
-                            iVar9 = 0xff;
-                        }
-                        *++puVar6 = (char)iVar9;
-                    }
-                    for (int n = (int)(uVar14 - 2) >> 1; n != 0; n = n + -1) {
-                        int a = s[1];
-                        int b = s[3];
-                        iVar9 = a - b;
-                        if (iVar9 < 0) {
-                            iVar9 = b - a;
-                        }
-                        if (0xff < iVar9) {
-                            iVar9 = 0xff;
-                        }
-                        puVar6[1] = (char)iVar9;
-                        int c = s[2];
-                        int e = s[4];
-                        iVar9 = c - e;
-                        s = s + 2;
-                        if (iVar9 < 0) {
-                            iVar9 = e - c;
-                        }
-                        if (0xff < iVar9) {
-                            iVar9 = 0xff;
-                        }
-                        puVar6 = puVar6 + 2;
-                        *puVar6 = (char)iVar9;
-                    }
-                }
-                iVar13 = iVar13 + 1;
-                iVar12 = iVar12 + uVar14;
-            }
-            return 0;
         }
+        puVar10 = (undefined1 *)(*param_1_c + (uVar14 - 1));
+        if (0 < (int)uVar8) {
+            bool odd = (uVar8 & 1) != 0;
+            puVar10 = puVar10 - uVar14;
+            puVar6 = (undefined1 *)(*param_1_c - uVar14);
+            if (odd) {
+                puVar6 = puVar6 + uVar14;
+                puVar10 = puVar10 + uVar14;
+                *puVar6 = 0;
+                *puVar10 = 0;
+            }
+            if ((iVar12 = (int)uVar8 >> 1) != 0) {
+                do {
+                    puVar6[uVar14] = 0;
+                    puVar6 = puVar6 + uVar14 * 2;
+                    puVar10[uVar14] = 0;
+                    *puVar6 = 0;
+                    puVar10 = puVar10 + uVar14 * 2;
+                    *puVar10 = 0;
+                    iVar12 = iVar12 + -1;
+                } while (iVar12 != 0);
+            }
+        }
+        iVar12 = 0;
+        iVar13 = 0;
+        while (iVar13 < (int)(uVar8 - 2)) {
+            byte *src = (byte *)(*param_2 + iVar12 + uVar14 + 1);
+            puVar10 = (undefined1 *)(*param_1_c + iVar12 + uVar14 + 1);
+            if (0 < (int)(uVar14 - 2)) {
+                byte *s = src - 2;
+                puVar6 = puVar10 - 1;
+                if ((uVar14 & 1) != 0) {
+                    int a = s[1];
+                    int b = s[3];
+                    iVar9 = a - b;
+                    s = s + 1;
+                    if (iVar9 < 0) {
+                        iVar9 = b - a;
+                    }
+                    if (0xff < iVar9) {
+                        iVar9 = 0xff;
+                    }
+                    *++puVar6 = (char)iVar9;
+                }
+                for (int n = (int)(uVar14 - 2) >> 1; n != 0; n = n + -1) {
+                    int a = s[1];
+                    int b = s[3];
+                    iVar9 = a - b;
+                    if (iVar9 < 0) {
+                        iVar9 = b - a;
+                    }
+                    if (0xff < iVar9) {
+                        iVar9 = 0xff;
+                    }
+                    puVar6[1] = (char)iVar9;
+                    int c = s[2];
+                    int e = s[4];
+                    iVar9 = c - e;
+                    s = s + 2;
+                    if (iVar9 < 0) {
+                        iVar9 = e - c;
+                    }
+                    if (0xff < iVar9) {
+                        iVar9 = 0xff;
+                        puVar6 = puVar6 + 2;
+                    } else {
+                        puVar6 = puVar6 + 2;
+                    }
+                    *puVar6 = (char)iVar9;
+                }
+            }
+            iVar13 = iVar13 + 1;
+            iVar12 = iVar12 + uVar14;
+        }
+        return 0;
     }
     return uVar3;
 }

@@ -60,7 +60,7 @@ static inline u32 M2C_rev16(u32 x) { return ((x >> 8) & 0x00FF00FFU) | ((x << 8)
 #define ROTATE_RIGHT(x, shift) M2C_ror((u32) (x), (u32) (shift))
 #define ARM_RRX(x, carry) ((u32) (((u32) (x) >> 1) | ((u32) (carry) << 31)))
 #define BSWAP32(x) ((u32) __rev((u32) (x)))
-#define BSWAP16(x) ((s16) M2C_rev16((u32) (x)))
+#define BSWAP16(x) ((u16) M2C_rev16((u32) (x)))
 #define BSWAP16X2(x) M2C_rev16((u32) (x))
 
 /* Carry/overflow bits from partially-implemented instructions */
@@ -94,18 +94,18 @@ extern "C" s32 sub_DllKawaigari_0003AD40(...);
 
 static __forceinline bool Op1(const s32 &a, const s32 &b) { return a > b; }
 extern "C" s32 sub_DllKawaigari_0003A510(u32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    s16 sp0[1];
+    u16 sp0[1];
+    s32 temp_r5_2;
     s32 temp_r0_2;
     s32 temp_r2_2;
     s32 temp_r5;
-    s32 temp_r5_2;
-    s32 var_ip;
     s32 var_r0;
     s32 var_r1;
     s32 var_r1_2;
     s32 var_r2;
     u16 temp_r0;
     u16 temp_r2;
+    u16 h8;
     sub_DllKawaigari_0003AD40((u16 (*)[]) &sp0[0], arg1, arg2, arg3);
     switch (arg0) {
     case 1:
@@ -137,18 +137,21 @@ sw0_2:
 sw0_3:
     return sub_DllKawaigari_0003A88C((u16 (*)[]) &sp0[0]);
 sw0_4:
-    var_ip = 0;
     var_r0 = 0;
     var_r1 = 0;
+    s32 var_ip = 0;
     for (;;) {
+        s32 h10 = 0xFF49;
         temp_r2 = (&sp0[0])[var_r1];
+        s32 h6 = 0xFF00;
         if (temp_r2 == 0) {
             goto block_29;
         }
-        temp_r5 = (temp_r2 - 0xFF00) - 0x49;
-        if (temp_r2 != 0xFF49) {
+        temp_r5 = (temp_r2 - h6) - 0x49;
+        if (temp_r2 != h10) {
             if (!(Op1((s32) temp_r2, 0xFF49))) {
-                temp_r2_2 = (temp_r2 - 0xFF00) - 0x41;
+                s32 h7 = (temp_r2 - 0xFF00) - 0x41;
+                temp_r2_2 = h7;
                 if (!(temp_r2_2 == 0)) {
                     if (temp_r2_2 == 4) {
                         goto block_21;
@@ -178,28 +181,35 @@ block_28:
         var_r1 += 1;
     }
 block_29:
-    if (!(var_r0 >= 3)) {
-        if (var_r0 == 2) {
+    s32 h2 = var_r0;
+    if (!(h2 >= 3)) {
+        s32 h5 = h2;
+        if (h5 == 2) {
             return 1;
         }
         return 0;
 sw0_5:
 sw0_7:
+        u16 * h0 = &sp0[0];
         var_r1_2 = 0;
         var_r2 = 0;
 loop_33:
-        temp_r0 = (&sp0[0])[var_r2];
-        if (temp_r0 != 0) {
-            if (!((u32) ((temp_r0 - 0xFF00) - 0x41) > 0x19U)) {
-                temp_r5_2 = (temp_r0 - 0xFF00) - 0x49;
-                if (temp_r0 == 0xFF49) {
+        temp_r0 = (h0)[var_r2];
+        h8 = temp_r0;
+        u16 h9 = h8;
+        if (h9 != 0) {
+            s32 h3 = 0xFF00;
+            if (!((u32) ((h9 - 0xFF00) - 0x41) > 0x19U)) {
+                temp_r5_2 = (h9 - 0xFF00) - 0x49;
+                s32 h1 = 0xFF49;
+                if (h9 == 0xFF49) {
                     goto block_44;
                 }
-                if (!((s32) temp_r0 > 0xFF49)) {
-                    temp_r0_2 = (temp_r0 - 0xFF00) - 0x41;
-                    s32 temp_r0_2_in = temp_r0_2;
-                    if (!(temp_r0_2_in == 0)) {
-                        if (temp_r0_2_in == 4) {
+                if (!((s32) h9 > h1)) {
+                    temp_r0_2 = (h9 - h3) - 0x41;
+                    h1 = temp_r0_2;
+                    if (!(h1 == 0)) {
+                        if (h1 == 4) {
                             goto block_40;
                         }
                         goto block_45;
@@ -219,16 +229,18 @@ block_45:
                 var_r2 += 1;
                 goto loop_33;
             }
-            if (!((u32) ((temp_r0 - 0x3000) - 0x130) <= 0x5FU)) {
-                if ((u32) ((temp_r0 - 0xA000) - 0x960) <= 0x1FU) {
+            if (!((u32) ((h9 - 0x3000) - 0x130) <= 0x5FU)) {
+                u16 h4 = h9;
+                if ((u32) ((h4 - 0xA000) - 0x960) <= 0x1FU) {
                     goto block_49;
                 }
             } else {
 block_49:
                 goto block_44;
             }
-            if (!((u32) (temp_r0 - 0xAC00) <= 0x2BAFU)) {
-                if ((u32) ((temp_r0 - 0xD000) - 0x7B0) <= 0x4FU) {
+            if (!((u32) (h9 - 0xAC00) <= 0x2BAFU)) {
+                s32 h11 = (h9 - 0xD000) - 0x7B0;
+                if ((u32) (h11) <= 0x4FU) {
                     goto block_53;
                 }
             } else {

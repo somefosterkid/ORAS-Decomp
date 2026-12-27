@@ -93,11 +93,12 @@ extern "C" s32 sub_main_003C0CB4(Unk_Self_003C0CB4 *self, s32 *table, s32 arg2, 
     dot = 1.0f;
     scale.y = 1.0f;
     scale.z = 1.0f;
-    sub_main_003C28C4(self, &pos, &rot, &scale);
+    Vec3 *rot_at = &rot;
+    sub_main_003C28C4(self, &pos, rot_at, &scale);
     sub_main_003BF748(self->m_5C, 1, 0);
     self->m_118 = root->m_00[1][3];
-    count = self->m_49;
     link = self->m_44;
+    count = self->m_49;
     for (s8 i = 0; i < count; i++) {
         link->m_5F = i;
         link->m_40 = 0;
@@ -117,7 +118,7 @@ extern "C" s32 sub_main_003C0CB4(Unk_Self_003C0CB4 *self, s32 *table, s32 arg2, 
         if (child) {
             v = child->m_B0;
             height = child->m_00[1][3];
-            length = sqrtf(v->x * v->x + v->y * v->y + v->z * v->z);
+            length = sqrtf((v->x * v->x) + ((v->y * v->y) + (v->z * v->z)));
         } else {
             height = link->m_18->m_00[1][3];
             length = data_005A430C;
@@ -133,5 +134,6 @@ extern "C" s32 sub_main_003C0CB4(Unk_Self_003C0CB4 *self, s32 *table, s32 arg2, 
         base->m_C5 = link->m_5C & 0x3F;
         link++;
     }
-    return 1;
+    s32 h0 = 1;
+    return h0;
 }

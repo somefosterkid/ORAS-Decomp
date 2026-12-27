@@ -97,7 +97,8 @@ extern "C" u32 sub_DllField_000526CC(void *vm, u32 *args) {
     Unk_Time64 now;
     sub_DllField_00000860(&now);
     sub_DllField_00000808(&now);
-    s64 elapsed = sub_DllField_00000818(&now) - TimerStart(work);
+    s64 h0 = sub_DllField_00000818(&now);
+    s64 elapsed = h0 - TimerStart(work);
     s64 limit = 0x7FFFFFFF;
     if (elapsed <= 0) {
         sub_DllField_00000828(&now);

@@ -68,7 +68,8 @@ extern "C" Mtx33f *sub_main_003EDC20(Unk_main_struct_003EDC20 *self, const Mtx33
     f32 sign;
     if (self->m_4.m[0][2] * target->m[0][2] + self->m_4.m[1][2] * target->m[1][2] + self->m_4.m[2][2] * target->m[2][2] < 0.999999f || self->m_4.m[0][1] * target->m[0][1] + self->m_4.m[1][1] * target->m[1][1] + self->m_4.m[2][1] * target->m[2][1] < 0.999999f) {
         f32 t = 1.0f;
-        if (((f32) (self->m_0 * rate)) <= t) {
+        if (!(((f32) (self->m_0 * rate)) <= t)) {
+        } else {
             t = ((f32) (self->m_0 * rate));
         }
         Vec4 q0;

@@ -104,7 +104,6 @@ static inline void TwinHeld(int kHeld)
 
 extern "C" void sub_DllPoke3Select_00002130(u8 *arg0, u8 *arg1) {
     M2C_UNK32 sp0;
-    f32 temp_s25;
     s32 sp8;
     s32 *var_r0;
     f32 temp_s16;
@@ -115,18 +114,16 @@ extern "C" void sub_DllPoke3Select_00002130(u8 *arg0, u8 *arg1) {
     f32 temp_s21;
     f32 temp_s22;
     f32 temp_s23;
-    f32 temp_s24;
     s32 *sp4;
-    f32 temp_s26;
+    s32 temp_sb;
     f32 temp_s27;
     f32 temp_s28;
-    f32 temp_s29;
     f32 temp_s30;
     f32 temp_s31;
+    f32 temp_s26;
     s32 temp_fp;
     s32 temp_r6_2;
     s32 temp_r6_2_c;
-    s32 temp_sb;
     s32 temp_sl;
     s32 var_r0_3;
     s32 var_r1;
@@ -183,7 +180,7 @@ block_12:
     temp_s18 = M2C_FIELD(var_r0_2, f32 *, 8);
     temp_r6_2 = M2C_FIELD(var_r0_2, s32 *, 0x28);
     temp_r6_2_c = temp_r6_2;
-    temp_s24 = M2C_FIELD(var_r0_2, f32 *, 0xC);
+    f32 temp_s24 = M2C_FIELD(var_r0_2, f32 *, 0xC);
     temp_s27 = M2C_FIELD(var_r0_2, f32 *, 0x18);
     temp_s28 = M2C_FIELD(var_r0_2, f32 *, 0x24);
     temp_s26 = M2C_FIELD(var_r0_2, f32 *, 0x2C);
@@ -195,8 +192,8 @@ block_12:
     temp_sb = M2C_FIELD(var_r0_2, s32 *, 0x34);
     temp_sl = M2C_FIELD(var_r0_2, s32 *, 0x40);
     temp_fp = M2C_FIELD(var_r0_2, s32 *, 0x3C);
-    temp_s25 = M2C_FIELD(var_r0_2, f32 *, 0x38);
-    temp_s29 = M2C_FIELD(var_r0_2, f32 *, 0x44);
+    f32 temp_s25 = M2C_FIELD(var_r0_2, f32 *, 0x28);
+    f32 temp_s29 = M2C_FIELD(var_r0_2, f32 *, 0x44);
     temp_r0_2 = var_r0_2 + 0x48;
     temp_s21 = M2C_FIELD(var_r0_2, f32 *, 0x48);
     temp_s22 = M2C_FIELD(temp_r0_2, f32 *, 4);
@@ -228,7 +225,7 @@ block_12:
         M2C_FIELD(temp_r0_5, s32 *, 0x30) = sp8;
         M2C_FIELD((temp_r0_5 + 0x30), s32 *, 4) = temp_sb;
         M2C_FIELD(temp_r0_5, f32 *, 0x38) = temp_s25;
-        M2C_FIELD(temp_r0_5, s32 *, 0x40) = temp_sl;
+        M2C_FIELD(temp_r0_5, s32 *, 0x40) = (s8)temp_sl;
         M2C_FIELD(temp_r0_5, s32 *, 0x3C) = temp_fp;
         M2C_FIELD(temp_r0_5, f32 *, 0x44) = temp_s29;
         M2C_FIELD(temp_r0_5, f32 *, 0x48) = temp_s21;
@@ -243,7 +240,7 @@ block_12:
         M2C_FIELD(temp_r0_6, s32 *, 0x70) = 0;
         M2C_FIELD(temp_r0_6, s32 *, 0x74) = 0;
         M2C_FIELD(temp_r0_6, s8 *, 0x7C) = 0;
-        var_r1_2 = sub_DllPoke3Select_000003FC(temp_r0_6 + 0x80, &sub_DllPoke3Select_0000063C, 0x3C, 3) - 0x80;
+        var_r1_2 = sub_DllPoke3Select_000003FC(temp_r0_6 + 0x80, &sub_DllPoke3Select_0000063C, 0x3C, 3) - 0x70;
         var_r0_3 = 0;
         do {
             temp_r2_2 = (u8 *) (var_r1_2 + (var_r0_3 * 0x3C) + 0xB4);

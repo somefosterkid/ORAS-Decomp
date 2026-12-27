@@ -144,9 +144,9 @@ static __forceinline s32 Step1(s32 var_r0_3) {
 }
 extern "C" s32 sub_DllPuzzle_000099A4(Unk_DllPuzzle_vtable_0000F530 *arg0) {
     s32 sp0;
-    f32 temp_s1;
     f32 temp_s2;
     f32 temp_s3;
+    f32 temp_s1;
     f32 temp_s4;
     f32 temp_s5;
     f32 temp_s6;
@@ -267,9 +267,9 @@ sw0_1:
     if (M2C_FIELD(M2C_FIELD(((u8 *)arg0), u8 **, 0xCC), u8 *, 0xCC) != 1) {
         goto block_52;
     }
-    var_r1 = 1;
     temp_r2 = M2C_FIELD(((u8 *)arg0), u8 **, 0xD0);
     u8 *temp_r2_40 = temp_r2 + 0x40;
+    var_r1 = 1;
     if (!(M2C_FIELD(temp_r2_40, u8 *, 0x18) != 0)) {
         var_r1 = 0;
     }
@@ -295,9 +295,9 @@ sw0_0:
             temp_r1_2 = (u8 *)((s32 *)((u8 *)(&sp0) + (var_r0_2 * 0x30)));
             temp_s1 = M2C_FIELD((temp_r2_2 + 0x38), f32 *, 4);
             temp_s2 = M2C_FIELD((temp_r2_2 + 0x38), f32 *, 8);
-            temp_s3 = M2C_FIELD((temp_r2_2 + 0x38), f32 *, 0xC);
             temp_s4 = M2C_FIELD((temp_r2_2 + 0x38), f32 *, 0x10);
             temp_s5 = M2C_FIELD((temp_r2_2 + 0x38), f32 *, 0x14);
+            temp_s3 = M2C_FIELD((temp_r2_2 + 0x38), f32 *, 0xC);
             temp_s6 = M2C_FIELD((temp_r2_2 + 0x38), f32 *, 0x18);
             temp_s7 = M2C_FIELD((temp_r2_2 + 0x38), f32 *, 0x1C);
             temp_r5_2 = temp_r2_2 + 0x5C;
@@ -333,7 +333,8 @@ block_58:
         var_r0 = 3;
         goto block_78;
 sw0_3:
-        if (sub_DllPuzzle_000007F0() == 0) {
+        u32 h0 = sub_DllPuzzle_000007F0();
+        if (h0 == 0) {
             goto block_91;
         }
         sub_DllPuzzle_000009E0(1.0f, 0);
@@ -418,7 +419,7 @@ block_86:
             sub_DllPuzzle_000009E0(0.3f, 0);
             sub_DllPuzzle_00000A08(0x3C);
             arg0->m_b9 = 1U;
-sw0_8: ;
+sw0_8:
         }
     }
 block_91:

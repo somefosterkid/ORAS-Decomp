@@ -22,7 +22,7 @@ extern "C" undefined4 * sub_DllSangoZukan_00001BB4(undefined4 *param_1,undefined
 {
     undefined4 *param_2_c2 = param_2;
     int param_4_c2 = param_4;
-    int param_4_c = param_4_c2;
+    int param_4_c = (u8)param_4_c2;
     undefined4 uVar1;
     int iVar2;
     undefined4 *iVar2_p;
@@ -76,7 +76,7 @@ extern "C" undefined4 * sub_DllSangoZukan_00001BB4(undefined4 *param_1,undefined
         } else {
             iVar2 = param_1[3];
             iVar6 = param_1[4];
-            if (iVar2 < 1) {
+            if ((s8)iVar2 < 1) {
                 iVar2 = 1;
             } else if (9 < iVar2) {
                 iVar2 = 9;
@@ -92,21 +92,23 @@ extern "C" undefined4 * sub_DllSangoZukan_00001BB4(undefined4 *param_1,undefined
             iVar4 = iVar2 * 0xB3353U;
             undefined4 * param_1_in = param_1;
             param_4_c = iVar6 * 0x271U * 8 + 0x80;
+            s32 h2 = iVar2 * 0x200;
             {
                 int iVar4_in = iVar4;
                 const u32 &k = 0x1E7U;
                 undefined4 uVar11_in = uVar11;
-                uVar1 = sub_DllSangoZukan_00000208 (uVar1,k,iVar2 * 0x200 + (0x38080U * iVar2) + 0x10000,0,0);
+                uVar1 = sub_DllSangoZukan_00000208 (uVar1,k,h2 + (0x38080U * iVar2) + 0x10000,0,0, 0);
                 const s32 &k_2 = 0x0;
                 const s32 &k_3 = 0;
                 const s32 &k_4 = 0;
-                uVar5 = sub_DllSangoZukan_00000208(uVar11_in,k_2,param_4_c + iVar4_in * 4 + 0x1080,0,k_4);
+                int h0 = iVar4_in;
+                uVar5 = sub_DllSangoZukan_00000208(uVar11_in,k_2,param_4_c + h0 * 4 + 0x1080,0,k_4);
             }
             param_1_in[0xd] = uVar5;
             param_1_in[0xc] = uVar1;
             param_1_in[3] = iVar2;
             param_1_in[4] = iVar6;
-            iVar2_p = sub_DllSangoZukan_00000210(0xc,param_1_in[0xc]);
+            iVar2_p = sub_DllSangoZukan_00000210(0xc,param_1_in[0x80]);
         }
         if (iVar2_p != 0) {
             uVar1 = sub_DllSangoZukan_00000218(iVar2_p,param_1[0xc]);
@@ -122,34 +124,35 @@ extern "C" undefined4 * sub_DllSangoZukan_00001BB4(undefined4 *param_1,undefined
         }
         iVar2 = data_DllSangoZukan_0002FF38;
         param_1[0xf] = uVar1;
+        s32 h1 = 0;
         sub_DllSangoZukan_0000191C(param_1,iVar2 + -0x30);
         uVar1 = Piece1(param_1, param_4_c);
         iVar6 = param_1[4];
         param_1[0x10] = uVar1;
         iVar2 = sub_DllSangoZukan_000001F8(iVar6 << 5,param_1[0xc]);
-        if (iVar2 != 0) {
+        if (iVar2 != h1) {
             uVar1 = sub_DllSangoZukan_00000200(iVar2,data_DllSangoZukan_00000FF8,0x20,iVar6);
             param_1[0x13] = uVar1;
         } else {
-            uVar1 = 0;
+            uVar1 = h1;
             param_1[0x13] = uVar1;
         }
-        iVar2 = 0;
-        if (0 < (int)param_1[4]) {
+        iVar2 = h1;
+        if (h1 < (int)param_1[4]) {
             do {
                 *(int *)(param_1[0x13] + iVar2 * 0x20 + 0x1c) = iVar2;
                 iVar6 = param_1[0x13] + iVar2 * 0x20;
                 iVar2 = iVar2 + 1;
-                *(undefined1 *)(iVar6 + 0x10) = 0;
-                *(undefined1 *)(iVar6 + 0x11) = 0;
+                *(undefined1 *)(iVar6 + 0x10) = h1;
+                *(undefined1 *)(iVar6 + 0x11) = h1;
             } while (iVar2 < (int)param_1[4]);
         }
         puVar3 = (undefined4 *)sub_DllSangoZukan_00000210(0x10,param_1[0xc]);
         if (puVar3 != (undefined4 *)0x0) {
             *(undefined4 * *)puVar3 = data_000312A8;
-            puVar3[1] = 0;
-            puVar3[2] = 0;
-            puVar3[3] = 0;
+            puVar3[1] = h1;
+            puVar3[2] = h1;
+            puVar3[3] = h1;
         }
         ((undefined4 * *)param_1)[0x14] = puVar3;
     }

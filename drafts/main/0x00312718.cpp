@@ -8,7 +8,8 @@
 static __forceinline void SetNull(void **slots, s32 i, void *value) { slots[i] = value; }
 extern "C" void sub_main_00312718(nw::gfx::ResBufferOwner *self) {
     using namespace nw::gfx;
-    ResBufferOwner owner = { BufferOwnerOrNull(self->m_Data) };
+    nw::gfx::ResBufferOwner * h5 = self;
+    ResBufferOwner owner = { BufferOwnerOrNull(h5->m_Data) };
     ResBufferOwnerData *data = owner.m_Data;
     if (data == 0) {
         return;
@@ -21,16 +22,19 @@ extern "C" void sub_main_00312718(nw::gfx::ResBufferOwner *self) {
         data->m_Buffer38Size = 0;
     }
     void *buffer40 = data->m_Buffer40;
+    ResBufferOwnerData * h6 = data;
     if (buffer40 != 0) {
-        data->m_Allocator->Free(buffer40);
-        data->m_Buffer40 = 0;
+        ResBufferOwnerData * h1 = data;
+        h1->m_Allocator->Free(buffer40);
+        h6->m_Buffer40 = 0;
     }
     ResPtr<ResBufferItemData> *it = data->m_Items.Ref().m_Data;
     ResPtr<ResBufferItemData> *end = it + data->m_ItemCount;
     for (; it != end; ++it) {
         ResBufferItemData *item = it->Handle().m_Data;
         if (item != 0) {
-            s32 count = item->m_PartCount;
+            ResBufferItemData * h2 = item;
+            s32 count = h2->m_PartCount;
             for (s32 i = 0; i < count; ++i) {
                 ResBufferPartData *part = item->m_Parts.Ref().m_Data[i].Ref().m_Data;
                 ResBufferPartData *part_s = part;
@@ -39,19 +43,24 @@ extern "C" void sub_main_00312718(nw::gfx::ResBufferOwner *self) {
             }
             item->m_74 = 0;
             ResBufferItemData * item_in = item;
-            void *buffer = item_in->m_Buffer;
+            ResBufferItemData * h7 = item_in;
+            void *buffer = h7->m_Buffer;
             if (buffer != 0) {
-                item_in->m_Owner.Ref().m_Data->m_Allocator->Free(buffer);
-                item_in->m_Buffer = 0;
-                item_in->m_BufferSize = 0;
+                h7->m_Owner.Ref().m_Data->m_Allocator->Free(buffer);
+                ResBufferItemData * h0 = h7;
+                h0->m_Buffer = 0;
+                h7->m_BufferSize = 0;
             }
         }
     }
-    ResBufferOwnerData * data_in = data;
-    for (s32 i = 0; i < data_in->m_SlotCount; ++i) {
-        if (data_in->m_Slots.Ref().m_Data[i] != 0) {
-            SetNull(data_in->m_Slots.Ref().m_Data, i, 0);
+    ResBufferOwnerData * h4 = data;
+    s32 i = 0;
+    while (i < h4->m_SlotCount) {
+        if (h4->m_Slots.Ref().m_Data[i] != 0) {
+            s32 h3 = i;
+            SetNull(h4->m_Slots.Ref().m_Data, h3, 0);
         }
+        ++i;
     }
-    data->m_Allocator = 0;
+    h4->m_Allocator = 0;
 }

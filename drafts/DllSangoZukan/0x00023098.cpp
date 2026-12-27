@@ -8,9 +8,11 @@ static __forceinline void Step1(Unk_DllSangoZukan_ScreenSelector * &self) {
     self->m_68 = 1;
 }
 extern "C" void sub_DllSangoZukan_00023098(Unk_DllSangoZukan_ScreenSelector *self) {
+    s32 h2 = self->m_64;
     void *c;
     void *mem;
-    switch (self->m_64) {
+    s32 h6 = h2;
+    switch (h6) {
     case 0:
         switch (self->m_d0) {
         case 0:
@@ -23,7 +25,8 @@ extern "C" void sub_DllSangoZukan_00023098(Unk_DllSangoZukan_ScreenSelector *sel
                 arg.m_8 = self->m_28;
                 arg.m_c = self->m_2c;
                 arg.m_10 = self->m_cc;
-                arg.m_14 = a;
+                void * h5 = a;
+                arg.m_14 = h5;
                 arg.m_18 = b;
                 mem = sub_DllSangoZukan_00000210(0x54, self->m_20);
                 if (mem) {
@@ -37,6 +40,7 @@ extern "C" void sub_DllSangoZukan_00023098(Unk_DllSangoZukan_ScreenSelector *sel
                 void *a = sub_DllSangoZukan_00000268(&self->m_98, 0);
                 void *b = sub_DllSangoZukan_00000D38(&self->m_98, 0);
                 void *c = sub_DllSangoZukan_00000268(&self->m_98, 6);
+                void * h3 = b;
                 void *d = sub_DllSangoZukan_00000D38(&self->m_98, 6);
                 Unk_DllSangoZukan_ScreenArg4Flag arg;
                 arg.m_0 = self->m_20;
@@ -45,7 +49,7 @@ extern "C" void sub_DllSangoZukan_00023098(Unk_DllSangoZukan_ScreenSelector *sel
                 arg.m_c = self->m_2c;
                 arg.m_10 = self->m_cc;
                 arg.m_14 = a;
-                arg.m_18 = b;
+                arg.m_18 = h3;
                 arg.m_1c = c;
                 arg.m_20 = d;
                 arg.m_24 = self->m_d4;
@@ -66,7 +70,8 @@ extern "C" void sub_DllSangoZukan_00023098(Unk_DllSangoZukan_ScreenSelector *sel
                 Unk_DllSangoZukan_ScreenArg4 arg;
                 arg.m_0 = self->m_20;
                 arg.m_4 = self->m_24;
-                arg.m_8 = self->m_28;
+                u32 h4 = self->m_28;
+                arg.m_8 = h4;
                 arg.m_c = self->m_2c;
                 arg.m_10 = self->m_cc;
                 arg.m_14 = a;
@@ -83,14 +88,16 @@ extern "C" void sub_DllSangoZukan_00023098(Unk_DllSangoZukan_ScreenSelector *sel
         case 3:
             {
                 void *a = sub_DllSangoZukan_00000268(&self->m_98, 3);
+                void * h1 = a;
                 void *b = sub_DllSangoZukan_00000D38(&self->m_98, 3);
                 Unk_DllSangoZukan_ScreenArg arg;
-                arg.m_0 = self->m_20;
+                Unk_ZukanScreenHost * h0 = self->m_20;
+                arg.m_0 = h0;
                 arg.m_4 = self->m_24;
                 arg.m_8 = self->m_28;
                 arg.m_c = self->m_2c;
                 arg.m_10 = self->m_cc;
-                arg.m_14 = a;
+                arg.m_14 = h1;
                 arg.m_18 = b;
                 void *mem = sub_DllSangoZukan_00000210(0x184, self->m_20);
                 if (mem) {

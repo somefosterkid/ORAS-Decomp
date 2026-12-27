@@ -2,6 +2,15 @@
 //! DllPorocCase:0x0000D8CC sub_DllPorocCase_0000D8CC
 #include "types.h"
 #include "DllPorocCase/Unk_DllPorocCase_vtable_00010C64.h"
+
+// whether entry i of n exists
+static __forceinline bool IsIndexValid(u32 i, u32 n) {
+    if (i >= n) {
+        return false;
+    }
+    return true;
+}
+
 extern "C" Unk_DllPorocCase_Global *sub_DllPorocCase_0000043C(void);
 extern "C" u32 sub_DllPorocCase_00000C94(u32 *, s32);
 extern "C" const u16 *sub_DllPorocCase_00000C9C(u32 *, s32, u32);
@@ -29,15 +38,20 @@ extern "C" void sub_DllPorocCase_0000D8CC(Unk_DllPorocCase_vtable_00010C64 *self
         entry->m_4 = Check(data_DllPorocCase_000150D4[0], entry);
     }
     u32 i = 0;
-    if (count != 0) {
+    if (IsIndexValid(0, count)) {
         Unk_DllPorocCase_Entry temp;
         Unk_DllPorocCase_Entry *tmp = &temp;
-        for (; i < count; i++) {
-            for (u32 j = i + 1; j < count; j++) {
-                Unk_DllPorocCase_Entry &a = self->m_entries[i];
-                Unk_DllPorocCase_Entry &b = self->m_entries[j];
-                if (b.m_0 < a.m_0) Swap(a, b, tmp);
-            }
+        if (i < count) {
+            do {
+                for (u32 j = i + 1; j < count; j++) {
+                    Unk_DllPorocCase_Entry &a = self->m_entries[i];
+                    Unk_DllPorocCase_Entry &b = self->m_entries[j];
+                    if (b.m_0 < a.m_0) {
+                        Swap(a, b, tmp);
+                    }
+                }
+                i++;
+            } while (i < count);
         }
     }
     self->m_8->m_124 = self->m_entries;

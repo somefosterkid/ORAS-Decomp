@@ -263,7 +263,9 @@ extern "C" s32 sub_DllField_000E7390(Unk_DllField_000E7390 *self, const Unk_DllF
         sub_DllField_00000C60(self->m_0C);
         return 0x1E;
     }
-    if (!(self->m_24 == 2 && self->m_695 != 0) && !sub_DllField_000038D8(sub_DllField_00000C00(self->m_0C))) {
+    bool h2 = self->m_24 == 2;
+    s32 h1 = self->m_695;
+    if (!(h2 && h1 != 0) && !sub_DllField_000038D8(sub_DllField_00000C00(self->m_0C))) {
         if ((self->m_14 == 2 && self->m_52 == 0 && !sub_DllField_00000DF0(self->m_0C)) || self->m_14 == 0 || (self->m_14 == 7 && self->m_50 < 3) || self->m_14 == 8 || self->m_18 == 0x1E) {
             u32 cur = sub_DllField_00000C30(self->m_0C);
             u32 dir = sub_DllField_00075C1C(src, self->m_0C);
@@ -284,7 +286,8 @@ extern "C" s32 sub_DllField_000E7390(Unk_DllField_000E7390 *self, const Unk_DllF
         }
     }
     Unk_DllField_MoveInputRec rec;
-    if (sub_DllField_00064C88(self, src, &rec)) {
+    Unk_DllField_000E7390 * h3 = self;
+    if (sub_DllField_00064C88(h3, src, &rec)) {
         *out = rec;
     }
     switch (self->m_14) {
@@ -322,7 +325,8 @@ extern "C" s32 sub_DllField_000E7390(Unk_DllField_000E7390 *self, const Unk_DllF
         result = Move9(self, &rec, out);
         break;
     case 13:
-        result = Move13(self, &rec, out);
+        Unk_DllField_MoveInputRec * h4 = out;
+        result = Move13(self, &rec, h4);
         break;
     case 14:
         result = Move14(self, &rec, out);

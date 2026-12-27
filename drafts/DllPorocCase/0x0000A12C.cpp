@@ -146,7 +146,7 @@ extern "C" void sub_DllPorocCase_0000A12C(u8 *arg0) {
                 sub_DllPorocCase_00000AC4(temp_r6);
             }
             var_r5 = *(s32 * *)var_r5;
-        } while (nw::ut::LinkIter<u8>((u8 *)var_r5) != nw::ut::LinkIter<u8>((arg0_c + 0x128)));
+        } while (nw::ut::LinkIter<u8>((arg0_c + 0x128)) != nw::ut::LinkIter<u8>((u8 *)var_r5));
     }
     u8 *arg0_128 = arg0_c + 0x128;
     var_r6 = M2C_FIELD(arg0_128, s32 **, 0x0);
@@ -184,6 +184,7 @@ block_31:
                     sub_DllPorocCase_00000634(M2C_FIELD(arg0_c, s32 *, 0x10), sub_DllPorocCase_0000089C(temp_r5), 0, M2C_FIELD(arg0_c, s32 *, 0x10));
                 }
             }
+            f32 h0 = 0.0f;
             if (sub_DllPorocCase_0000088C(temp_r5) != 0) {
                 temp_r8_2 = sub_DllPorocCase_0000089C(temp_r5);
                 temp_sl = sub_DllPorocCase_00000884(temp_r5);
@@ -195,7 +196,8 @@ block_31:
                     temp_s16 = (f32) ahead;
                 }
                 {
-                    f32 val = (f32) M2C_FIELD(arg0_c, s16 *, 0xDC);
+                    u8 * h1 = arg0_c;
+                    f32 val = (f32) M2C_FIELD(h1, s16 *, 0xDC);
                     temp_s17 = (f32) M2C_FIELD(temp_r0_4, s16 *, 2) + ((f32) M2C_FIELD(arg0_c, s16 *, 0xDC));
                 }
                 temp_r0_5 = sub_DllPorocCase_00000AD4(temp_r5);
@@ -218,7 +220,7 @@ block_31:
                 if (temp_r0_9 != 0) {
                     {
                         f32 *at_2 = &M2C_FIELD(temp_r0_9, f32 *, 0x30);
-                        *at_2 = 0.0f;
+                        *at_2 = h0;
                     }
                     M2C_FIELD(temp_r0_9, f32 *, 0x28) = temp_s16;
                     M2C_FIELD((temp_r0_9 + 0x28), f32 *, 4) = temp_s17;

@@ -90,62 +90,78 @@ static __forceinline u32 Estimate(const u8 *arg0, u16 n, f32 t) {
 }
 
 extern "C" f32 sub_main_0054B4E4(u8 *arg0, f32 arg_s0) {
+    u8 *last;
+    u8 * h0 = arg0;
     f32 temp_s0_2;
     f32 temp_s17;
-    f32 temp_s1;
     f32 temp_s4;
     f32 var_s0;
     f32 var_s1;
     f32 var_s2;
     u16 temp_r3;
+    f32 temp_s1;
     u32 *var_r0;
     u32 temp_r0_2;
     u32 temp_r1;
     u32 temp_s0;
     u8 *temp_r0;
     u8 *temp_r2;
-    { f32 *g_10 = &M2C_FIELD(arg0, f32 *, 0x10); temp_s17 = (*g_10);
-    temp_s0 = (u32) sub_main_004F42B0((arg_s0 / temp_s17) + 0.5f);
-    temp_r3 = M2C_FIELD(arg0, u16 *, 0);
-    var_r0 = (u32 *) (arg0 + 0x14);
-    temp_r2 = arg0 + (temp_r3 * 4);
-    if ((u32) M2C_FIELD(arg0, Unk_FrameKey12 *, 0x14).frame <= temp_s0) {
-        var_r0 = (u32 *) (temp_r2 + 0x10);
-        { Unk_FrameKey12 *g_10 = &M2C_FIELD(temp_r2, Unk_FrameKey12 *, 0x10); if (temp_s0 < (u32) (*g_10).frame) {
-            temp_r0 = arg0 + (Estimate(arg0, temp_r3, arg_s0) * 4);
-            var_r0 = (u32 *) (temp_r0 + 0x14);
-            if (temp_s0 < (u32) M2C_FIELD(temp_r0, Unk_FrameKey12 *, 0x14).frame) {
-                do {
-                    var_r0 = (u32 *)((u8 *)(var_r0) - 4);
-                } while (temp_s0 < (u32) ((Unk_FrameKey12 *)var_r0)->frame);
-            } else {
-                do {
-                    var_r0 = (u32 *)((u8 *)(var_r0) + 4);
-                } while (temp_s0 >= (u32) ((Unk_FrameKey12 *)var_r0)->frame);
-                var_r0 = (u32 *)((u8 *)(var_r0) - 4);
+    {
+        f32 *g_10 = &M2C_FIELD(arg0, f32 *, 0x10);
+        temp_s17 = (*g_10);
+        temp_s0 = (u32) sub_main_004F42B0((arg_s0 / temp_s17) + 0.5f);
+        temp_r3 = M2C_FIELD(arg0, u16 *, 0);
+        var_r0 = (u32 *) (arg0 + 0x14);
+        temp_r2 = h0 + (temp_r3 * 4);
+        if ((u32) M2C_FIELD(arg0, Unk_FrameKey12 *, 0x14).frame <= temp_s0) {
+            var_r0 = (u32 *) (temp_r2 + 0x10);
+            {
+                Unk_FrameKey12 *g_10 = &M2C_FIELD(temp_r2, Unk_FrameKey12 *, 0x10);
+                u32 h5 = temp_s0;
+                if (temp_s0 < (u32) (*g_10).frame) {
+                    temp_r0 = arg0 + (Estimate(arg0, temp_r3, arg_s0) * 4);
+                    bool h7 = h5 < (u32) M2C_FIELD(temp_r0, Unk_FrameKey12 *, 0x14).frame;
+                    var_r0 = (u32 *) (temp_r0 + 0x14);
+                    if (h7) {
+                        do {
+                            var_r0 = (u32 *)((u8 *)(var_r0) - 4);
+                        } while (h5 < (u32) ((Unk_FrameKey12 *)var_r0)->frame);
+                    } else {
+                        do {
+                            var_r0 = (u32 *)((u8 *)(var_r0) + 4);
+                        } while (h5 >= (u32) ((Unk_FrameKey12 *)var_r0)->frame);
+                        var_r0 = (u32 *)((u8 *)(var_r0) - 4);
+                    }
+                }
             }
-        } }
-}
-    u8 *last = temp_r2 + 0x10;
-    temp_r1 = M2C_FIELD(var_r0, u32 *, 0);
-    temp_s0_2 = (f32) ((u32) (temp_r1 << 0x14) >> 0x14) * temp_s17;
-    if (!((temp_s0_2 != arg_s0) && ((u8 *)var_r0 != last))) {
-        var_s2 = M2C_FIELD(arg0, f32 *, 8);
-        var_s1 = (f32) (temp_r1 >> 0xC);
-        int k56 = 0xC;
-        var_s0 = M2C_FIELD(arg0, f32 *, k56);
-    } else {
-        temp_r0_2 = M2C_FIELD(var_r0, u32 *, 4);
-        temp_s4 = M2C_FIELD(arg0, f32 *, 8);
-        {
-            f32 fma0 = temp_s17 * (f32) ((u32) (temp_r0_2 << 0x14) >> 0x14);
-            var_s2 = (arg_s0 - temp_s0_2) / ((fma0) - temp_s0_2);
         }
-        temp_s1 = M2C_FIELD(arg0, f32 *, 0xC);
-        f32 val_2 = (f32) (temp_r1 >> 0xC);
-        f32 val = (f32) (temp_r0_2 >> 0xC);
-        var_s1 = temp_s1 + (val * temp_s4);
-        var_s0 = (temp_s1 + (val_2 * temp_s4)) * (1.0f - var_s2);
+        last = temp_r2 + 0x10;
+        temp_r1 = M2C_FIELD(var_r0, u32 *, 0);
+        f32 h3 = (f32) ((u32) (temp_r1 << 0x14) >> 0x14) * temp_s17;
+        temp_s0_2 = h3;
+        if (!((temp_s0_2 != arg_s0) && ((u8 *)var_r0 != last))) {
+            var_s2 = M2C_FIELD(arg0, f32 *, 8);
+            var_s1 = (f32) (temp_r1 >> 0xC);
+            int k56 = 0xC;
+            var_s0 = M2C_FIELD(arg0, f32 *, k56);
+        } else {
+            temp_r0_2 = M2C_FIELD(var_r0, u32 *, 4);
+            temp_s4 = M2C_FIELD(arg0, f32 *, 8);
+            {
+                f32 h6 = (f32) ((u32) (temp_r0_2 << 0x14) >> 0x14);
+                f32 fma0 = temp_s17 * h6;
+                var_s2 = (arg_s0 - temp_s0_2) / ((fma0) - temp_s0_2);
+            }
+            temp_s1 = M2C_FIELD(arg0, f32 *, 0xC);
+            f32 val_2 = (f32) (temp_r1 >> 0xC);
+            f32 h4 = 1.0f - var_s2;
+            f32 h1 = (h4) * (temp_s1 + (val_2 * temp_s4));
+            h4 = (f32) (temp_r0_2 >> 0xC);
+            var_s1 = temp_s1 + (h4 * temp_s4);
+            var_s0 = h1;
+        }
+        f32 h2 = var_s2;
+        f32 h8 = var_s1;
+        return var_s0 + (h8 * h2);
     }
-    return var_s0 + (var_s1 * var_s2); }
 }

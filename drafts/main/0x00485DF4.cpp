@@ -1,5 +1,6 @@
 //@flags: fpreg
 //! 0x00485DF4 sub_main_00485DF4
+#include "Vec3Op.h"
 #include "types.h"
 
 // Ghidra's names for its types (an autoport draft: the types and offsets are its guesses)
@@ -83,6 +84,14 @@ typedef s64 M2C_UNK64;
 #define M2C_CMP_STR(a, b) (0)
 #define M2C_TAS_B(a) (0)
 #include "Vec3.h"
+
+static inline Vec3Op MakeVec3(f32 x, f32 y, f32 z) {
+    Vec3Copy r;
+    r.x = x;
+    r.y = y;
+    r.z = z;
+    return r;
+}
 extern "C" void sub_main_003F0848(Vec3 *dir, f32 pitch, f32 yaw);
 extern const Vec3 data_00672DA0;
 
@@ -92,25 +101,24 @@ extern "C" void sub_main_00485DF4(u8 *self, Vec3 *eye, Vec3 *target)
     f32 z = data_00672DA0.z;
     *target = data_00672DA0;
     u8 *obj = M2C_FIELD(self, u8 **, 0x1C);
-    if (obj) {
-        const Vec3 *v = &M2C_FIELD(self, Vec3 *, 0x7C);
-        z = M2C_FIELD(obj, f32 *, 0x230) + M2C_FIELD(obj, f32 *, 0x23C);
-        f32 nx = -v->x;
-        f32 ny = -v->y;
-        f32 nz = -v->z;
-        target->x = nx;
-        target->y = ny;
-        target->z = nz;
+    {
+        if (obj) {
+            const Vec3 *v = &M2C_FIELD(self, Vec3 *, 0x7C);
+            z = M2C_FIELD(obj, f32 *, 0x230) + M2C_FIELD(obj, f32 *, 0x23C);
+            f32 nx = -v->x;
+            f32 ny = -v->y;
+            *target = MakeVec3(nx, ny, (-v->z));
+        } else {
+        }
+        target->z = z;
     }
-    target->z = z;
     dist -= z;
-    Vec3 dir;
+    Vec3Op dir;
     sub_main_003F0848(&dir, M2C_FIELD(self, f32 *, 0x28), M2C_FIELD(self, f32 *, 0x2C));
     f32 dx = dir.x * dist;
     f32 dy = dir.y * dist;
     f32 dz = dir.z * dist;
     f32 x = target->x - dx;
     f32 y = target->y - dy;
-    f32 z2 = target->z - dz;
-    *eye = Vec3Init(x, y, z2);
+    *eye = Vec3Op(x, y, (target->z - dz));
 }

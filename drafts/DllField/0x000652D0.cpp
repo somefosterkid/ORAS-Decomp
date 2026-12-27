@@ -106,14 +106,19 @@ static inline s32 CellIndex(u8 *map, s32 y, s32 col) {
 }
 
 extern "C" s32 sub_DllField_000652D0(u8 *arg0, s32 arg1) {
+    u8 * h13 = arg0;
+    s32 h0;
+    u8 * h2 = h13;
     f32 pos[3];
-    sub_DllField_00000D98(M2C_FIELD(arg0, void **, 0xc), pos);
-    u8 *map = M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x34), u8 **, 0x10c), u8 **, 0xc4);
+    sub_DllField_00000D98(M2C_FIELD(h2, void **, 0xc), pos);
+    u8 *map = M2C_FIELD(M2C_FIELD(M2C_FIELD(h13, u8 **, 0x34), u8 **, 0x10c), u8 **, 0xc4);
+    f32 h1 = (f32)M2C_FIELD(map, s32 *, 0xc);
+    f32 h5 = pos[1];
     s32 x = (s32)(pos[0] * 0.055555556f);
     s32 z = (s32)(pos[2] * 0.055555556f);
-    s32 y = (s32)((pos[1] - (f32)M2C_FIELD(map, s32 *, 0xc)) * 0.055555556f);
-    s32 y2 = y;
-    s32 kind = sub_DllField_0001C544(sub_DllField_00000C30(M2C_FIELD(arg0, void **, 0xc)), arg1);
+    s32 h8 = (s32)((h5 - h1) * 0.055555556f);
+    s32 y2 = h8;
+    s32 kind = sub_DllField_0001C544(sub_DllField_00000C30(M2C_FIELD(h13, void **, 0xc)), arg1);
     if (IsUpA(kind) || IsUpB(kind)) {
         y2++;
     } else if (IsDownA(kind) || IsDownB(kind)) {
@@ -123,33 +128,37 @@ extern "C" s32 sub_DllField_000652D0(u8 *arg0, s32 arg1) {
     s32 a;
     s32 b;
     s32 c;
-    if ((M2C_FIELD(map, u8 *, 0)) == 0) {
+    s32 h3 = M2C_FIELD(map, u8 *, 0);
+    if ((h3) == 0) {
         col = x - M2C_FIELD(map, s32 *, 0x10);
-        a = CellIndex(map, y2, col);
+        s32 h12 = CellIndex(map, y2, col);
+        a = h12;
         col += sub_DllField_00000E18(arg1);
-        b = CellIndex(map, y, col);
+        b = CellIndex(map, h8, col);
         c = CellIndex(map, y2, col);
     } else if ((M2C_FIELD(map, u8 *, 0)) == 1) {
         col = z - M2C_FIELD(map, s32 *, 0x10);
         a = CellIndex(map, y2, col);
         col += sub_DllField_00000E20(arg1);
-        b = CellIndex(map, y, col);
+        b = CellIndex(map, h8, col);
         c = CellIndex(map, y2, col);
     } else if ((M2C_FIELD(map, u8 *, 0)) == 3) {
         col = M2C_FIELD(map, s32 *, 0x10) - z;
         a = CellIndex(map, y2, col);
         col -= sub_DllField_00000E20(arg1);
-        b = CellIndex(map, y, col);
-        c = CellIndex(map, y2, col);
+        b = CellIndex(map, h8, col);
+        s32 h4 = col;
+        c = CellIndex(map, y2, h4);
     } else if ((M2C_FIELD(map, u8 *, 0)) == 2) {
         col = M2C_FIELD(map, s32 *, 0x10) - x;
         a = CellIndex(map, y2, col);
         col -= sub_DllField_00000E18(arg1);
-        b = CellIndex(map, y, col);
         s32 arg2_1 = y2;
+        b = CellIndex(map, h8, col);
         c = CellIndex(map, arg2_1, col);
     } else {
-        sub_DllField_00000420(0, 0, 0);
+        h0 = 0;
+        sub_DllField_00000420(h0, h0, h0);
     }
     if (col < 0 || col >= M2C_FIELD(map, s32 *, 8)) {
         return 1;
@@ -159,9 +168,14 @@ extern "C" s32 sub_DllField_000652D0(u8 *arg0, s32 arg1) {
     }
     CheckIndex(map, a);
     CheckIndex(map, b);
-    CheckIndex(map, c);
-    u32 *cells = M2C_FIELD(map, u32 **, 0x14);
-    if ((cells[a] | cells[b] | cells[c]) != 0) {
+    u8 * h11 = map;
+    CheckIndex(h11, c);
+    u32 *cells = M2C_FIELD(h11, u32 **, 0x14);
+    s32 h7 = cells[a];
+    u32 h6 = cells[b];
+    s32 h10 = h7;
+    u32 h9 = h10 | h6 | cells[c];
+    if ((h9) != 0) {
         return 1;
     }
     return 0;

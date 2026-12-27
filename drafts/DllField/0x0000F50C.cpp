@@ -68,9 +68,7 @@ static inline void Setup(u8 *obj, int a, int b)
   sub_DllField_00000510(*(undefined4 *)(obj + 0x5c), a, b, 1, 1);
 }
 
-extern "C" void sub_DllField_0000F50C(u8 *param_1, int param_2, undefined4 param_3, undefined4 param_4)
-{
-  undefined1 uVar1;
+extern "C" void sub_DllField_0000F50C(u8 *param_1, int param_2, undefined4 param_3, undefined4 param_4) { u32 uVar1 ;
 
   if (param_1 == 0) {
     return;

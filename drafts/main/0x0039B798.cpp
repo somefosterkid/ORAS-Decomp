@@ -6,8 +6,9 @@
 #include "main/PicaCommandReader.h"
 
 extern "C" void sub_main_0039B798(Unk_DllField_vtable_001074DC *self, u32 param_2, u32 param_3, s32 param_4) {
+    Unk_DllField_vtable_001074DC * const &self_ref = self;
     u32 param_2_c = param_2;
-    Unk_ShaderBoolGroups &table = reinterpret_cast<Unk_ShaderBoolModel *>(self->m_28)->m_40;
+    Unk_ShaderBoolGroups &table = reinterpret_cast<Unk_ShaderBoolModel *>(self_ref->m_28)->m_40;
     for (u32 i = 0; table.m_groupCount > i; i++) {
         Unk_ShaderBoolGroup *groups = table.m_groups;
         Unk_ShaderBoolGroup &group = groups[i];

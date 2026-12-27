@@ -15,7 +15,7 @@ extern u32 data_DllField_000FD3A0[][10];
 extern u32 data_DllField_000FD5F8[][10];
 
 //! DllField:0x0000CF44 sub_DllField_0000CF44
-extern "C" undefined4 sub_DllField_0000CF44(float param_1,float param_2,u8 *param_3,u8 *param_4)
+extern "C" s32 sub_DllField_0000CF44(float param_1,float param_2,u8 *param_3,u8 *param_4)
 {
     f32 c15 = 15.0f;
     f32 c7 = 7.0f;

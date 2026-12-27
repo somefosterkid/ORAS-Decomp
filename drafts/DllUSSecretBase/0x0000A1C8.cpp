@@ -80,44 +80,21 @@ typedef s64 M2C_UNK64;
 extern "C" s32 sub_DllUSSecretBase_0000728C(void *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8);
 extern "C" void sub_DllUSSecretBase_000003B8(void *a0, s32 a1, s32 a2, s32 *a3);
 extern "C" void sub_DllUSSecretBase_00007214(const Unk_DllUSSecretBase_LayoutOwner *a0, u32 a1, u32 a2);
-extern "C" void sub_DllUSSecretBase_00000568(s32 *a0, const u8 *a1, s32 a2);
+extern "C" void sub_DllUSSecretBase_00000568(s32 *a0, const char *a1, s32 a2);
 extern "C" void sub_DllUSSecretBase_000004F8(Unk_DllUSSecretBase_Layout *a0, s32 a1, s32 a2);
 extern "C" void sub_DllUSSecretBase_00000500(Unk_DllUSSecretBase_Layout *a0, s32 *a1);
 extern "C" void sub_DllUSSecretBase_00000570(s32 *a0);
 extern "C" Unk_DllUSSecretBase_Layout *sub_DllUSSecretBase_000003A0(const Unk_DllUSSecretBase_LayoutOwner *a0);
 extern "C" int sub_DllUSSecretBase_000003D0(Unk_DllUSSecretBase_Layout *a0, s32 a1, s32 a2, u32 a3);
 
-static __forceinline s32 Step1(Unk_DllUSSecretBase_LayoutOwner *arg0, s32 zero) {
-    {
-        Unk_DllUSSecretBase_LayoutOwner * arg0_in = arg0;
-        sub_DllUSSecretBase_000003D0(sub_DllUSSecretBase_000003A0(arg0_in), 0, 0x88, zero);
-        Unk_DllUSSecretBase_LayoutOwner * arg0_in_2 = arg0;
-        s32 val = 1;
-        sub_DllUSSecretBase_000003D0(sub_DllUSSecretBase_000003A0(arg0_in_2), 0, 0x6B, val);
-    }
-    sub_DllUSSecretBase_000003D0(sub_DllUSSecretBase_000003A0(arg0), 0, 0x86, zero);
-    sub_DllUSSecretBase_000003D0(sub_DllUSSecretBase_000003A0(arg0), 0, 0x83, zero);
-    sub_DllUSSecretBase_000003D0(sub_DllUSSecretBase_000003A0(arg0), 0, 0x44, zero);
-    sub_DllUSSecretBase_000003D0(sub_DllUSSecretBase_000003A0(arg0), 0, 0xAB, zero);
-    sub_DllUSSecretBase_000003D0(sub_DllUSSecretBase_000003A0(arg0), 0, 0x5C, zero);
-    sub_DllUSSecretBase_000003D0(sub_DllUSSecretBase_000003A0(arg0), 0, 0x73, zero);
-    return sub_DllUSSecretBase_000003D0(sub_DllUSSecretBase_000003A0(arg0), 0, 0xB0, zero);
-}
-static __forceinline s32 Step2(Unk_DllUSSecretBase_LayoutOwner *arg0, s32 arg4) {
-    {
-        s8 *at_1 = &M2C_FIELD(arg0, s8 *, 0xC9);
-        *at_1 = (s8) arg4;
-    }
-    return Step1(arg0, 0);
-}
-extern "C" s32 sub_DllUSSecretBase_0000A1C8(Unk_DllUSSecretBase_LayoutOwner *arg0, s32 arg1, s32 *arg2, s32 arg3, s32 arg4) {
+extern "C" void sub_DllUSSecretBase_0000A1C8(Unk_DllUSSecretBase_LayoutOwner *arg0, s32 arg1, s32 *arg2, s32 arg3, s32 arg4) {
     M2C_FIELD(arg0, s32 *, 0x7C) = 3;
     sub_DllUSSecretBase_0000728C(arg0, arg1, 0, 0, 0, 0, 0, 0, 1);
     if (arg3 != 0) {
         s32 sp0[5];
         sub_DllUSSecretBase_000003B8(arg0, 0, 0x5A, arg2);
         sub_DllUSSecretBase_00007214(arg0, 1, 0);
-        sub_DllUSSecretBase_00000568(sp0,((const u8 *)""), M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x80), s32 *, 4));
+        sub_DllUSSecretBase_00000568(sp0,"", M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x80), s32 *, 4));
         sub_DllUSSecretBase_000004F8(arg0->m_5C, 1, 0);
         sub_DllUSSecretBase_00000500(arg0->m_5C, sp0);
         sub_DllUSSecretBase_00000570(sp0);
@@ -126,5 +103,26 @@ extern "C" s32 sub_DllUSSecretBase_0000A1C8(Unk_DllUSSecretBase_LayoutOwner *arg
         sub_DllUSSecretBase_00000500(arg0->m_5C, arg2);
         sub_DllUSSecretBase_00007214(arg0, 1, 1);
     }
-    return Step2(arg0, arg4);
+    M2C_FIELD(arg0, s8 *, 0xC9) = (s8) arg4;
+    {
+        const Unk_DllUSSecretBase_LayoutOwner *o = arg0;
+        s32 vis = 0;
+        sub_DllUSSecretBase_000003D0(sub_DllUSSecretBase_000003A0(o), 0, 0x88, vis);
+    }
+    {
+        const Unk_DllUSSecretBase_LayoutOwner *o = arg0;
+        s32 vis = 1;
+        sub_DllUSSecretBase_000003D0(sub_DllUSSecretBase_000003A0(o), 0, 0x6B, vis);
+    }
+    {
+        const Unk_DllUSSecretBase_LayoutOwner *o = arg0;
+        s32 vis = 0;
+        sub_DllUSSecretBase_000003D0(sub_DllUSSecretBase_000003A0(o), 0, 0x86, vis);
+        sub_DllUSSecretBase_000003D0(sub_DllUSSecretBase_000003A0(arg0), 0, 0x83, vis);
+        sub_DllUSSecretBase_000003D0(sub_DllUSSecretBase_000003A0(arg0), 0, 0x44, vis);
+        sub_DllUSSecretBase_000003D0(sub_DllUSSecretBase_000003A0(arg0), 0, 0xAB, vis);
+        sub_DllUSSecretBase_000003D0(sub_DllUSSecretBase_000003A0(arg0), 0, 0x5C, vis);
+        sub_DllUSSecretBase_000003D0(sub_DllUSSecretBase_000003A0(arg0), 0, 0x73, vis);
+        sub_DllUSSecretBase_000003D0(sub_DllUSSecretBase_000003A0(arg0), 0, 0xB0, vis);
+    }
 }

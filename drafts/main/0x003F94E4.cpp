@@ -115,7 +115,7 @@ static __forceinline bool Ask1(u8 temp_r6) {
     return false;
 }
 
-extern "C" u8 sub_main_003F94E4(s32 arg2, u8 *arg0, u32 arg1) {
+extern "C" u16 sub_main_003F94E4(s32 arg2, u8 *arg0, u32 arg1) {
     s32 var_r1;
     f32 temp_s0;
     s32 temp_r0_3;
@@ -149,10 +149,11 @@ block_6:
     if (temp_r0_2_c == 0) {
         goto block_16;
     }
+    u32 h1 = *(u32 *)((u8 *)arg0 + 0x4);
     if (nw::ut::CheckFlag<u32>(M2C_FIELD(arg0, s32 *, 4), 0x10U)) {
         goto block_29;
     }
-    sub_main_0019C7A0(temp_r0_2, *(u32 *)((u8 *)arg0 + 0x4));
+    sub_main_0019C7A0(temp_r0_2, h1);
 block_9:
     if (nw::ut::CheckFlag<u32>(M2C_FIELD(arg0, s32 *, 4), 0x02000000U)) {
         goto block_30;
@@ -172,8 +173,10 @@ block_14:
 block_15:
     sub_main_0019C7A8(temp_r0_2_c, 1);
 block_16:
+    s32 h3 = 0x84;
     temp_r0_4 = M2C_FIELD(arg0, u8 ***, 0xA18);
-    var_r1_2 = (u32) (M2C_FIELD(*temp_r0_4, s32 (**)(u8 **, u8 *), 0x10)(temp_r0_4, arg0 + 0x800 + 0x16C) >> 32);
+    s32 h4 = (u32) (M2C_FIELD(*temp_r0_4, s32 (**)(u8 **, u8 *), 0x10)(temp_r0_4, arg0 + 0x800 + 0x16C) >> 32);
+    var_r1_2 = h4;
     if (temp_r0_2_c == 0) {
         goto block_44;
     }
@@ -182,7 +185,7 @@ block_16:
     if (nw::ut::CheckFlag<u32>(M2C_FIELD(arg0, s32 *, 8), 0x8000U)) {
         goto block_37;
     }
-    temp_r1_2 = arg0 + 0x800 + 0x84;
+    temp_r1_2 = arg0 + 0x800 + h3;
     if (!(nw::ut::CheckFlag<u32>(M2C_FIELD((M2C_FIELD(arg0, s32 *, 0x8B4) + 0x3000), s32 *, 0x6B0), 8U))) {
         if (M2C_FIELD(temp_r1_2, u8 *, 6) == 0) {
             goto block_21;
@@ -232,11 +235,13 @@ block_34:
     sub_main_0019C7B8(temp_r0_2_c, 1);
 block_37:
     if (!((u32) (M2C_FIELD(arg0, u8 *, 0x59) - 0xB) > 3U)) {
-        if (((u32) M2C_FIELD(arg0, u32 *, 0x148) >> 0x18) == 0x41) {
+        s32 h2 = 0x0;
+        s32 h0 = 0x18;
+        if (((u32) M2C_FIELD(arg0, u32 *, 0x148) >> h0) == 0x41) {
             goto block_47;
         }
         M2C_UNK32 * arg2_1 = &sp0[0];
-        CopyBlockTo<M2C_UNK32, 4>((M2C_UNK32 *) &sp0[0], (const M2C_UNK32 *) &M2C_FIELD(data_0063084C, M2C_UNK32 *, 0x0));
+        CopyBlockTo<M2C_UNK32, 4>((M2C_UNK32 *) &sp0[0], (const M2C_UNK32 *) &M2C_FIELD(data_0063084C, M2C_UNK32 *, h2));
         sub_main_0019C7D0(temp_r0_2_c, arg2_1, 0.4f);
     }
 block_40:
@@ -260,7 +265,7 @@ block_44:
     if ((s32) var_r0 >= 0) {
         goto block_48;
     }
-    return sub_main_003F9B48(arg0);
+    return (u8)sub_main_003F9B48(arg0);
 block_47:
     int const &c0 = 0x3F800000;
     sp0[0] = c0;

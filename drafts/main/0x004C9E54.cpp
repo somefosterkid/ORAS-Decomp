@@ -15,31 +15,29 @@ static inline double ABS(double x) { return fabs(x); }
 //! 0x004C9E54 sub_main_004C9E54
 extern "C" undefined4 sub_main_004C9E54(int param_1,float *param_2)
 {
-  int k52 = 0;
-  int iVar2;
-  s32 param_1_c = param_1;
-  float * param_2_t68 = param_2;
-  float *pfVar1;
-  float*param_2_c = param_2_t68;
-  float fVar3;
-  float fVar4;
-  float fVar5;
-  
-  iVar2 = k52;
-  float param_2_t72 = *param_2_c;
-  float param_2_t72_t52 = param_2_t72;
-  fVar3 = (param_2_c[3] + param_2_t72_t52) * 0.5;
-  fVar4 = (param_2_c[1] + param_2_c[4]) * 0.5;
-  fVar5 = (param_2_c[2] + param_2_c[5]) * 0.5;
-  do {
-    pfVar1 = (float *)(param_1_c + iVar2 * 0x10);
-    if (pfVar1[1] * fVar4 + pfVar1[2] * fVar5 + pfVar1[3] + *pfVar1 * fVar3 <
-        -(ABS((param_2[3] - fVar3) * *pfVar1) + ABS((param_2[4] - fVar4) * pfVar1[1]) +
-         ABS((param_2[5] - fVar5) * pfVar1[2]))) {
-      return 1;
-    }
-    iVar2 = iVar2 + 1;
-  } while (iVar2 < 6);
-  return 0;
+    int k52 = 0;
+    int iVar2;
+    s32 param_1_c = param_1;
+    float * param_2_t68 = param_2;
+    float *pfVar1;
+    float*param_2_c = param_2_t68;
+    float fVar3;
+    float fVar4;
+    float fVar5;
+    float param_2_t72 = *param_2_c;
+    float param_2_t72_t52 = param_2_t72;
+    iVar2 = k52;
+    float * h0 = param_2_c;
+    fVar3 = (h0[3] + param_2_t72_t52) * 0.5;
+    fVar4 = (h0[1] + h0[4]) * 0.5;
+    fVar5 = (h0[2] + h0[5]) * 0.5;
+    do {
+        pfVar1 = (float *)(param_1_c + iVar2 * 0x10);
+        if (fVar4 * pfVar1[1] + pfVar1[2] * fVar5 + pfVar1[3] + *pfVar1 * fVar3 < -(ABS((param_2[3] - fVar3) * *pfVar1) + (ABS((param_2[4] - fVar4) * pfVar1[1]) + ABS((param_2[5] - fVar5) * pfVar1[2])))) {
+            return 1;
+        }
+        iVar2 = iVar2 + 1;
+    } while (iVar2 < 6);
+    return 0;
 }
 

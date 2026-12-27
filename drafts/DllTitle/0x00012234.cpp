@@ -51,8 +51,9 @@ extern "C" s32 sub_DllTitle_00012234(Unk_TitleTask14E28 *self)
             }
             sub_DllTitle_000001E0(500000);
         }
-        s64 ns = TickToNs(sub_DllTitle_00000320());
-        s64 us = DivideMagic(&ns, 0x20C49BA5E353F7CFLL, 7);
+        u64 h0 = sub_DllTitle_00000320();
+        s64 ns = TickToNs(h0);
+        s64 us = DivideMagic(&ns, 0x20C49BA5E353F7CFLL, 31);
         s64 delta = us - self->m_150;
         self->m_140 += delta;
         self->m_138 += delta;

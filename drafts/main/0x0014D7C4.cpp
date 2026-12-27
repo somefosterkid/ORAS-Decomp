@@ -41,8 +41,9 @@ extern "C" void sub_main_0014D7C4(Unk_0014D7C4_Self *self, s32 index, u32 side, 
             self->m_10->Unk_38(&self->m_14);
         }
         if (sub_main_0013F4A8(self, rec) != 0) {
+            u16 h0 = entry->m_1c2;
             if (entry->m_1d0 != 0) {
-                sub_main_0013F020(&entry->m_170, entry->m_1bc, entry->m_1be, entry->m_1c0, entry->m_1c2, src->m_10);
+                sub_main_0013F020(&entry->m_170, entry->m_1bc, entry->m_1be, entry->m_1c0, h0, src->m_10);
             } else {
                 f32 left, right, top, bottom;
                 Unk_0014D7C4_Target *target = &entry->m_170;

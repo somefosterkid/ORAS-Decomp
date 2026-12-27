@@ -84,9 +84,11 @@ extern "C" s32 sub_DllField_000C35E8(Unk_000C35E8_Work *work)
             if (sub_DllField_00005460(sub_DllField_000005C8(work->m_58))) {
                 Unk_000C35E8_MsgParam *param = static_cast<Unk_000C35E8_MsgParam *>(work->m_28);
                 Clear(param);
-                param->m_0 = work->m_2c;
+                s32 h0 = work->m_2c;
+                param->m_0 = h0;
                 param->m_4 = work->m_60;
-                int const &c0 = 0x151; param->m_c = c0;
+                int const &c0 = 0x151;
+                param->m_c = c0;
                 param->m_8 = work->m_64;
                 param->m_c = 0x151;
                 sub_DllField_00000810(1);

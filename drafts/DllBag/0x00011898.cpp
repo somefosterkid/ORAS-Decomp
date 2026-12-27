@@ -21,14 +21,16 @@ static __forceinline code * Step1(uint uVar2, code *pcVar4, bool bVar5, int para
 extern "C" undefined4 sub_DllBag_00011898(int param_1)
 {
     int iVar1;
-    uint uVar2;
-    undefined4 uVar3;
+    u16 uVar3;
     code *pcVar4;
     bool bVar5;
     int kHeld5 = 5;
     {
+        s32 h2 = 0;
         int sb0 = param_1 + 0x8;
-        bVar5 = *(int *)(*(int *)(sb0 + 0x0) + 0x24) != 0;
+        s32 h10 = sb0 + 0x0;
+        u32 h5 = *(int *)(*(int *)(h10) + 0x24);
+        bVar5 = h5 != 0;
         iVar1 = 0;
         if (bVar5) {
             iVar1 = *(int *)(sb0 + 0x38);
@@ -44,23 +46,32 @@ extern "C" undefined4 sub_DllBag_00011898(int param_1)
                 }
             }
             sub_DllBag_000090F0(param_1);
-            *(undefined2 *)(*(int *)(sb0 + 0x0) + 0x42) = 2;
+            int h1 = sb0;
+            int h9 = h1;
+            u32 h8 = *(int *)(h9 + 0x0);
+            *(undefined2 *)(h8 + 0x42) = 2;
             undefined4 const &c0 = 0x4d;
-            *(undefined4 *)(sb0 + 0x3C) = c0;
-            *(undefined4 *)(sb0 + 0x44) = 0;
-            *(undefined4 *)(sb0 + 0x38) = 1;
+            int h13 = h1;
+            undefined4 * h11 = (undefined4 *)(h13 + 0x3C);
+            *h11 = c0;
+            s32 h0 = h1 + 0x44;
+            *(undefined4 *)(h0) = 0;
+            *(undefined4 *)(h1 + 0x38) = 1;
         }
 LAB_0001190c:
         iVar1 = *(int *)(sb0 + 0x38) * 8;
         pcVar4 = (code *)(data_DllBag_0001503C + (iVar1));
-        uVar2 = *(uint *)(iVar1 + (data_DllBag_0001503C + 0x4));
-        
-        bVar5 = (uVar2 & 1) == 0;
+        uint uVar2 = *(uint *)(iVar1 + (data_DllBag_0001503C + 0x4));
+        bVar5 = (uVar2 & 1) == h2;
+        code * h3 = *(code **)pcVar4;
         if (bVar5) {
-            pcVar4 = *(code **)pcVar4;
+            pcVar4 = h3;
         }
-        pcVar4 = Step1(uVar2, pcVar4, bVar5, param_1);
-        iVar1 = (*pcVar4)();
+        int h4 = param_1;
+        pcVar4 = Step1(uVar2, pcVar4, bVar5, h4);
+        code * h7 = pcVar4;
+        code * h12 = h7;
+        iVar1 = (*h12)();
         *(int *)(sb0 + 0x38) = iVar1;
         if (iVar1 == 0x4d) {
             uVar3 = kHeld5;
@@ -73,10 +84,11 @@ LAB_0001190c:
         } else if (iVar1 == 0x2b) {
             uVar3 = 4;
         } else {
-            if (*(int **)(sb0 + 0x58) != (int *)0x0) {
-                sub_DllBag_0001332C(**(int **)(sb0 + 0x58));
+            s32 h6 = sb0 + 0x58;
+            if (*(int **)(h6) != (int *)0x0) {
+                sub_DllBag_0001332C(**(int **)(h6));
             }
-            uVar3 = 0;
+            uVar3 = h2;
         }
     }
     return uVar3;

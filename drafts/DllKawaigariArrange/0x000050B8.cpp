@@ -13,13 +13,15 @@ static __forceinline s16 Snap(s16 v)
     return v / 10 * 10;
 }
 
+//! DllKawaigariArrange:0x000050B8 sub_DllKawaigariArrange_000050B8
 extern "C" void sub_DllKawaigariArrange_000050B8(Unk_DllKawaigariArrange_flow_00003DF0_A0 *self, s16 x, s16 y)
 {
+    float k40 = 0.0f;
     x = Snap(x);
     y = Snap(y) + 2;
     Vec3 pos;
-    pos.z = 0.0f;
     pos.x = (f32)(x - 160);
+    pos.z = k40;
     pos.y = (f32)(120 - y);
     sub_DllKawaigariArrange_00000350(self->m_4, 0, data_DllKawaigariArrange_0000827C[self->m_30][0], &pos);
     pos.x += 2.0f;

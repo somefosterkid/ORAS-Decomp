@@ -95,7 +95,7 @@ static inline void SetIcon(Unk_DllPssIconSelect_this_000013AC *self, s32 id) {
     sub_DllPssIconSelect_000003D8(self->m_5C, 1, id, 1, 1);
 }
 
-extern "C" void sub_DllPssIconSelect_000014BC(s32 arg2, Unk_DllPssIconSelect_this_000013AC * self, s32 arg1) {
+extern "C" void sub_DllPssIconSelect_000014BC(Unk_DllPssIconSelect_this_000013AC *self, s32 arg1, s32 arg2) {
     u32 v = self->m_84;
     if (!(((u8) (self->m_78)) == 0)) {
         self->m_A2 = 1;
@@ -110,8 +110,8 @@ extern "C" void sub_DllPssIconSelect_000014BC(s32 arg2, Unk_DllPssIconSelect_thi
     }
     if (sub_DllPssIconSelect_00000198(v) != 0xF0) {
         sub_DllPssIconSelect_000003C8((u8 *) self->m_5C, 1U, 0x1DU, 0U);
-        sub_DllPssIconSelect_000003C8((u8 *) self->m_5C, 1U, 0x21U, 1U);
-        sub_DllPssIconSelect_000003C8((u8 *) self->m_5C, 1U, 0x72U, 0U);
+        { u32 k0 = 1U; u32 k1 = 0x21U; u32 k2 = 1U; sub_DllPssIconSelect_000003C8((u8 *) self->m_5C, k0, k1, k2);
+         }sub_DllPssIconSelect_000003C8((u8 *) self->m_5C, 1U, 0x72U, 0U);
         self->m_A0 = 0;
 block_5:
         self->m_A1 = 1;

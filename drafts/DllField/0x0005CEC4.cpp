@@ -107,12 +107,11 @@ extern s32 sub_DllField_00051AA0;
 #include "Pawn/amx.h"
 extern "C" s32 sub_DllField_0005CEC4(AMX *amx, const cell *params) {
     s32 sp0;
-    u16 temp_sl;
     s32 temp_r0_2;
     s32 temp_r5_2;
     s32 var_r8;
-    u16 temp_sb;
     s32 var_r1;
+    u16 temp_sl;
     u8 temp_r7;
     u8 temp_r7_c;
     u8 *temp_r0;
@@ -122,11 +121,12 @@ extern "C" s32 sub_DllField_0005CEC4(AMX *amx, const cell *params) {
     u8 *temp_r6_c;
     u8 *temp_r7_2;
     temp_sl = (u16) (params[2]);
-    temp_sb = (u16) (params[3]);
+    u16 temp_sb = (u16) (params[3]);
     temp_r7 = (u8) (params[1]);
     temp_r7_c = temp_r7;
     int kHeld0 = 0;
-    var_r8 = !((params[4]) != kHeld0) ? kHeld0 : 1;
+    int h1 = !((params[4]) != kHeld0) ? kHeld0 : 1;
+    var_r8 = h1;
     temp_r6 = M2C_FIELD(sub_DllField_00001048(), u8 **, 0xC);
     temp_r6_c = temp_r6;
     temp_r5 = M2C_FIELD(temp_r6_c, u8 **, 0x1C);
@@ -139,12 +139,13 @@ extern "C" s32 sub_DllField_0005CEC4(AMX *amx, const cell *params) {
     {
         int k0 = kHeld0;
         int k1 = 1;
-        sub_DllField_000011D0(&sp0, k0, k1);
+        sub_DllField_000011D0(&sp0, k0, k1, 0);
     }
     sub_DllField_000011D8(&sp0, M2C_FIELD(temp_r7_2, u16 *, 0xC));
     M2C_FIELD(temp_r0_c, s16 *, 2) = sub_DllField_000011E0(&sp0);
     sub_DllField_000011E8(&sp0);
-    M2C_FIELD(temp_r0_c, s32 *, 0x28) = (s32) (M2C_FIELD(temp_r5, s32 *, 0) + 0x12000 + 0x9A0);
+    u8 * h0 = temp_r5;
+    M2C_FIELD(temp_r0_c, s32 *, 0x28) = (s32) (M2C_FIELD(h0, s32 *, 0) + 0x12000 + 0x9A0);
     M2C_FIELD(temp_r0_c, s32 *, 0x2C) = (s32) M2C_FIELD(temp_r5, s32 *, 0x14);
     M2C_FIELD(temp_r0_c, s32 *, 0x30) = (s32) (M2C_FIELD(temp_r5, s32 *, 0) + 0x2D4);
     M2C_FIELD(temp_r0_c, s32 *, 0x34) = (s32) (M2C_FIELD(temp_r5, s32 *, 0) + 0xE80);

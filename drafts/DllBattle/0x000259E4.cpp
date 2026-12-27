@@ -97,7 +97,7 @@ extern "C" s32 sub_DllBattle_000716F0(u8 *, int);
 extern "C" s32 sub_DllBattle_00071748(int, int);
 extern "C" s32 sub_DllBattle_0007180C(int, u8);
 extern "C" s32 sub_DllBattle_000718D0(void);
-extern "C" s32 sub_DllBattle_0007A934(u8 *, int);
+extern "C" s32 sub_DllBattle_0007A934(u8 *, int, s32, s32);
 
 
 
@@ -118,20 +118,26 @@ extern "C" void sub_DllBattle_000259E4(u8 *arg0, u8 *arg1, s32 arg2, s32 arg3) {
     u8 sp4;
     s32 temp_r0;
     s32 temp_r0_c;
-    if (sub_DllBattle_0007A934(arg1, 0xD) != 0 && (temp_r0 = sub_DllBattle_0001E750(arg0_l, arg1_s, arg2_c, arg3_l, &sp4), (temp_r0 != 0))) {
+    s32 h0 = arg2_c;
+    if (sub_DllBattle_0007A934(arg1, 0xD, arg2, arg3) != 0 && (temp_r0 = sub_DllBattle_0001E750(arg0_l, arg1_s, h0, arg3_l, &sp4), (temp_r0 != 0))) {
         rec = (BtlEventLog *) (arg0_l + 0x433C);
         temp_r0_c = temp_r0;
-        rec_s = rec;
+        BtlEventLog * h5 = rec;
+        rec_s = h5;
         rec->kind = 2;
         rec->id = 0x17A;
         rec->count = 0;
         who = arg1_s[0x19];
-        if (rec->count < 8) {
-            rec->list[rec->count++] = who;
+        u8 h2 = who;
+        BtlEventLog * h4 = rec;
+        if (h4->count < 8) {
+            u8 h1 = h2;
+            h4->list[h4->count++] = h1;
         }
+        u8 * h3 = arg1_s;
         if (sp4 == 0) {
             sub_DllBattle_000718D0();
-            sub_DllBattle_0007180C(4, arg1_s[0x19]);
+            sub_DllBattle_0007180C(4, h3[0x19]);
             sub_DllBattle_00071748(0x53, 1);
             sub_DllBattle_000716F0(arg0_l, 0x89);
             if (sub_DllBattle_00071668(0x53) != 0) {
@@ -141,7 +147,7 @@ extern "C" void sub_DllBattle_000259E4(u8 *arg0, u8 *arg1, s32 arg2, s32 arg3) {
                 return;
             }
         }
-        sub_DllBattle_0006CF04(arg0_l, arg1_s, temp_r0_c, rec_s);
+        sub_DllBattle_0006CF04(arg0_l, h3, temp_r0_c, rec_s);
         return;
     }
     return;

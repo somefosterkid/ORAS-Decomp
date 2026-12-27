@@ -91,7 +91,7 @@ extern "C" s32 sub_DllField_00000C00(s32);
 extern "C" s32 sub_DllField_00000C30(s32);
 extern "C" s32 sub_DllField_00000E80(s32, int);
 extern "C" u32 sub_DllField_000021A0(s32);
-extern "C" s32 sub_DllField_00002EC8(s32, s32 *);
+extern "C" s32 sub_DllField_00002EC8(s32, Vec3 *);
 extern "C" s32 sub_DllField_000038B8(s32, Unk_Rec36_DllField_0008F998 *);
 extern "C" s32 sub_DllField_00064450(u8 *, u8 *, s32);
 extern "C" u32 sub_DllField_00075C1C(u8 *, s32);
@@ -112,7 +112,7 @@ extern s32 data_DllField_000F3318[8][8];
 extern "C" s32 sub_DllField_00064284(u8 *arg0, u8 *arg1, s32 arg2, s32 *arg3) {
     Unk_Rec36_DllField_0008F998 sp0;
     Vec3 sp24;
-    s32 sp30;
+    Vec3 sp30;
     s32 temp_r6;
     s32 temp_sb;
     s32 var_r0;

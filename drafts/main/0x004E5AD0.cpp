@@ -63,43 +63,48 @@ typedef s64 M2C_UNK64;
 #define M2C_CMP_STR(a, b) (0)
 #define M2C_TAS_B(a) (0)
 extern "C" uint sub_main_004E5AD0(u8 *param_1, undefined4 param_2) {
+    u8 * param_1_l = param_1;
+    undefined4 param_2_l = param_2;
     const int &k9 = 9;
-    undefined4 param_2_c = param_2;
     s32 k0 = k9;
     u8 iVar2;
     char cVar3;
     short *psVar5;
     undefined1 twinVec[40];
     short asStack_48 [10];
-    short asStack_34 [12];
-    sub_main_004E6B10(param_2_c,twinVec,k0);
-    int kHeld6 = 6;
-    uint uVar1 = sub_main_004E693C(param_2_c,(twinVec + 20),k0);
+    short asStack_34 [8];
+    sub_main_004E6B10(param_2_l,twinVec,k0);
+    uint uVar1 = sub_main_004E693C(param_2_l,(twinVec + 20),(s8)k0);
     uint uVar4 = 0xffffffff;
-    u8*param_1_c = param_1;
+    int kHeld6 = 6;
     do {
         do {
             uVar4 = uVar4 + 1;
             bool bVar7 = uVar4 == 0;
+            u8 * h6 = param_1_l;
             if ((int)uVar4 >= 0) {
-                uVar1 = *(uint *)(param_1_c + 0x10);
+                uVar1 = *(uint *)(h6 + 0x10);
                 bVar7 = uVar1 == uVar4;
             }
             if (bVar7 || ((int)uVar4 < 0 || (int)uVar1 < (int)uVar4)) {
                 return 0xffffffff;
             }
             {
-                int c30_0 = *(int *)(param_1_c + 0xc);
+                int c30_0 = *(int *)(param_1_l + 0xc);
                 uVar1 = *(uint *)(c30_0 + uVar4 * 0x24 + 0x1c) & 7;
             }
         } while ((1 << uVar1 & kHeld6) == 0);
+        s32 h0 = 8;
         if ((int)uVar4 < 0) {
             return 0xffffffff;
         }
-        int iVar6 = *(int *)(param_1_c + 0xc) + uVar4 * 0x24;
+        uint uVar4_in = uVar4;
+        int iVar6 = *(int *)(param_1_l + 0xc) + uVar4_in * 0x24;
         s32 var_r0 = 0;
         do {
-            cVar3 = *(char *)(iVar6 + 0x14 + iVar2);
+            s32 h4 = 0x14;
+            u32 h2 = iVar2 + (iVar6 + h4);
+            cVar3 = *(char *)(h2);
             if (cVar3 == 0) {
                 break;
             }
@@ -107,13 +112,17 @@ extern "C" uint sub_main_004E5AD0(u8 *param_1, undefined4 param_2) {
                 cVar3 = cVar3 + -0x20;
             }
             psVar5 = asStack_48 + iVar2;
-            iVar2 = iVar2 + 1;
-            *psVar5 = (short)cVar3;
-        } while (iVar2 < 8);
+            s32 h1 = iVar2 + 1;
+            iVar2 = h1;
+            char h3 = cVar3;
+            *psVar5 = (short)h3;
+        } while (iVar2 < h0);
         asStack_48[iVar2] = 0;
-        iVar2 = 0;
+        iVar2 = 8;
+        int h5 = (int)uVar4_in;
         do {
-            cVar3 = *(char *)(iVar6 + 0xc + iVar2);
+            s32 h7 = 0xc;
+            cVar3 = *(char *)(iVar6 + h7 + iVar2);
             if (cVar3 == 0) {
                 break;
             }
@@ -123,13 +132,13 @@ extern "C" uint sub_main_004E5AD0(u8 *param_1, undefined4 param_2) {
             psVar5 = asStack_34 + iVar2;
             iVar2 = iVar2 + 1;
             *psVar5 = (short)cVar3;
-        } while (iVar2 < 8);
+        } while (iVar2 < h0);
         asStack_34[iVar2] = 0;
         uVar1 = sub_main_0010046E(twinVec,asStack_48);
         if ((uVar1 == 0) && (uVar1 = sub_main_0010046E((twinVec + 20),asStack_34), uVar1 == 0)) {
-            return uVar4;
+            return uVar4_in;
         }
-        if ((int)uVar4 < 0) {
+        if (h5 < 0) {
             return 0xffffffff;
         }
     } while (true);

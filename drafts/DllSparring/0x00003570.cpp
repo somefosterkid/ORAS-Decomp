@@ -4,7 +4,7 @@
 #include "Vec3.h"
 #include "DllSparring/SparringIntroScene.h"
 extern "C" void sub_DllSparring_000001D0(u32 a, u32 b, u32 c);
-extern "C" void sub_DllSparring_00000210(SparIntroAnim *anim);
+extern "C" const f32 * sub_DllSparring_00000210(SparIntroAnim *anim);
 extern "C" void sub_DllSparring_00000218(SparIntroAnim *anim, const f32 *rate, const Vec3 *range);
 extern "C" void sub_DllSparring_00000220(void *target, void (*func)(), SparIntroWatch *watch);
 extern "C" void sub_DllSparring_00000238(u32 a, u32 b, u32 c);
@@ -57,9 +57,12 @@ static __forceinline s32 Sum(const SparIntroTally &t)
 
 static __forceinline void SetScale(Vec3 &v, const f32 &s)
 {
-    v.x = s;
-    v.y = s;
-    v.z = s;
+    f32 x_v = s;
+    f32 y_v = s;
+    f32 z_v = s;
+    v.x = x_v;
+    v.y = y_v;
+    v.z = z_v;
 }
 
 static __forceinline void SetGauge(SparIntroGaugeRef *ref, s32 i, s32 max)
@@ -99,32 +102,36 @@ extern "C" s32 sub_DllSparring_00003570(SparringIntroScene *self)
             void *owner = self->m_180;
             for (s32 i = 0; i < list->count; i++) {
                 s32 id = list->items[i].id;
+                s32 h3 = id;
                 if (id != -1) {
-                    sub_DllSparring_00015354(owner, GetResource(table, id));
+                    sub_DllSparring_00015354(owner, GetResource(table, h3));
                     list->items[i].id = -1;
                 }
             }
             sub_DllSparring_0000AF50(self->m_140, 1, 0)->v1c();
             for (s32 k = 0; k < 3; k++) {
-                if (sub_DllSparring_0000AEC4(self->m_140, 2, k)) {
+                { SparIntroBoard * *g_140 = &self->m_140; if (sub_DllSparring_0000AEC4((*g_140), 2, k)) {
                     RemoveActor(self->m_140, k);
-                }
-            }
+                } }
+}
             self->m_2a4 = 0;
             self->m_e4++;
             self->m_170->m_30 = self->m_e4;
             break;
         }
     case 1:
-        sub_DllSparring_0000D050(self, self->m_e4);
+        u32 h5 = self->m_e4;
+        sub_DllSparring_0000D050(self, h5);
         break;
     case 2:
         {
             SparIntroRecord *rec = GetRecord(self->m_160, self->m_e4);
-            SparIntroScreen *screen = self->m_18->screen;
+            SparIntroScreenRef * h10 = self->m_18;
+            SparIntroScreen *screen = h10->screen;
             sub_DllSparring_00000318(screen->layout, 0, rec->m_0);
             sub_DllSparring_000002F0(screen->layout, 0, 0xb2, 0x32);
             {
+                s32 h6 = 5;
                 SparIntroInfo info = { 0 };
                 SparIntroRecord * rec_in = rec;
                 s32 left = rec_in->m_2 - Sum(self->m_170->tally[self->m_e4]);
@@ -134,29 +141,33 @@ extern "C" s32 sub_DllSparring_00003570(SparringIntroScene *self)
                 SparIntroGaugeRef *ref = self->m_15c;
                 SparIntroGaugeRef * ref_in = ref;
                 ref_in->gauges->items[5].on = 1;
-                f32 width = (f32)sub_DllSparring_00000320(left, rec->m_2, ref->gauges->items[5].max);
+                SparIntroGauges * h4 = ref->gauges;
+                f32 width = (f32)sub_DllSparring_00000320(left, rec->m_2, h4->items[5].max);
                 ref->gauges->items[5].value = width;
-                ref->gauges->items[5].shown = width;
+                ref->gauges->items[h6].shown = width;
                 if (left > 0) {
                     SparIntroTask *task = new (self->m_124) SparIntroTask();
                     info.m_0 = rec->m_0;
                     info.m_2 = (u8)rec->m_e8;
-                    SparIntroRecord * rec_in_2 = rec;
-                    sub_DllSparring_0000D858(task, self->m_18->screen->m_c, self->m_18->screen->m_8->m_38, self->m_134, self->m_13c, &info, (u8)rec_in_2->m_bc, 1);
+                    SparIntroScreen * h9 = self->m_18->screen;
+                    sub_DllSparring_0000D858(task, h9->m_c, self->m_18->screen->m_8->m_38, self->m_134, self->m_13c, &info, (u8)rec->m_bc, 1);
                     {
                         SparIntroAnim *anim = task->m_10->m_1d4;
-                        sub_DllSparring_00000210(anim);
+                        const f32 * r_ = sub_DllSparring_00000210(anim);
                         rate = 1.0f;
-                        sub_DllSparring_00000218(anim, &rate, &Vec3Init(1.0f, 25.0f, 2.0f));
+                        sub_DllSparring_00000218(anim, r_, &Vec3Init(1.0f, 25.0f, 2.0f));
                     }
                     SparIntroActor *actor = sub_DllSparring_0000AF50(self->m_140, 1, 0);
                     actor->v14(task);
                     Vec3 pos;
                     f32 part0 = 0.0f;
                     f32 part1 = rec->m_e4;
-                    pos.x = part0;
-                    pos.y = rec->m_e4;
-                    pos.z = 0.0f;
+                    f32 x_v = part0;
+                    f32 y_v = rec->m_e4;
+                    f32 z_v = 0.0f;
+                    pos.x = x_v;
+                    pos.y = y_v;
+                    pos.z = z_v;
                     Vec3 scale;
                     SetScale(scale, rec->m_4);
                     actor->m_4 = 3;
@@ -165,21 +176,31 @@ extern "C" s32 sub_DllSparring_00003570(SparringIntroScene *self)
                     actor->v5c(scale);
                     actor->v98(1);
                     actor->v24(0, 1, -1, 1);
-                    actor->m_bc = rec->m_18;
+                    s32 h2 = rec->m_18;
+                    actor->m_bc = h2;
                     sub_DllSparring_0000D9CC(self->m_140, 1, self->m_e4);
                     self->m_100.task = task;
                     self->m_100.m_4 = self->m_168;
                     sub_DllSparring_00000220(task->v40(), data_DllSparring_0000601C, &self->m_100);
                 }
             }
-            if (rec->m_d6 != 0xffff) {
+            SparIntroRecord * h8 = rec;
+            if (h8->m_d6 != 0xffff) {
                 SparIntroRecord *partner = GetPartnerRecord(self->m_160, self->m_e4);
                 for (s32 k = 0; k < 3; k++) {
                     SparIntroActor *actor = sub_DllSparring_0000AF50(self->m_140, 2, k);
                     Vec3 scale;
-                    SetScale(scale, partner->m_4);
+                    {
+                        const f32 &s = partner->m_4;
+    f32 x_v = s;
+    f32 y_v = s;
+    f32 z_v = s;
+    scale.x = x_v;
+    scale.y = y_v;
+    scale.z = z_v;
+                    }
                     actor->v5c(scale);
-                    SetGauge(self->m_15c, k, 48);
+                    SetGauge(self->m_15c, k, 2064);
                 }
             }
             break;
@@ -204,22 +225,26 @@ extern "C" s32 sub_DllSparring_00003570(SparringIntroScene *self)
             self->m_f4 = 0.0f;
             SparIntroRecord *rec = GetRecord(self->m_160, self->m_e4);
             SparIntroScreen *screen = self->m_18->screen;
+            s32 h0 = self->m_fc;
             s32 max = rec->m_2;
-            sub_DllSparring_0000C378(screen, self->m_fc > max ? max : self->m_fc, 4, &data_DllSparring_00018614, &data_DllSparring_000186C4, 0);
+            u32 h1 = h0 > max ? max : self->m_fc;
+            sub_DllSparring_0000C378(screen, h1, 4, &data_DllSparring_00018614, &data_DllSparring_000186C4, 0);
             s32 max_in = max;
             sub_DllSparring_0000C378(screen, max_in, 4, &data_DllSparring_00018624, &data_DllSparring_000186D4, 0);
             sub_DllSparring_000002F0(screen->layout, 0, 0x11f, 0x6f);
         }
     default:
         {
+            s32 h7 = 2;
             SparIntroColor color;
             color.r = 0.0f;
             color.g = 0.0f;
             color.b = 0.0f;
             color.a = 1.0f;
-            sub_DllSparring_00000328(2, &color);
+            SparIntroColor *color_at = &color;
+            sub_DllSparring_00000328(h7, color_at);
             sub_DllSparring_00000330(2, 8);
-            self->m_c = 0xb;
+            self->m_c = 0x2b;
             return 4;
         }
     }

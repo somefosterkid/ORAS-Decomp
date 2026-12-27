@@ -33,10 +33,11 @@ extern "C" void sub_DllSparring_00005A5C(Unk_DllSparring_Self5A5C *self) {
     s32 b0 = sub_DllSparring_000003E8(0);
     f32 part;
     {
+        s32 b5;
         s32 b1 = sub_DllSparring_000003E8(1);
         s32 b2 = sub_DllSparring_000003E8(2);
         s32 b4 = sub_DllSparring_000003E8(4);
-        s32 b5 = sub_DllSparring_000003E8(5);
+        b5 = sub_DllSparring_000003E8(5);
         s32 b3 = sub_DllSparring_000003E8(3);
         s32 e0 = sub_DllSparring_000003F0(poke, 0);
         s32 e1 = sub_DllSparring_000003F0(poke, 1);
@@ -79,7 +80,8 @@ extern "C" void sub_DllSparring_00005A5C(Unk_DllSparring_Self5A5C *self) {
         sub_DllSparring_000002C0(self->m_18->m_0->m_4, 0, 0x1B, 0.0f);
         void *mem = sub_DllSparring_00000180(sizeof(Unk_DllSparring_File5A5C), self->m_10C);
         Unk_DllSparring_File5A5C *file = mem ? sub_DllSparring_000001A0(mem, self->m_10C, 0x82, 1) : 0;
-        Unk_DllSparring_Data5A5C *data = sub_DllSparring_00000408(self->m_10C, sub_DllSparring_00000400(file, species));
+        s32 h0 = sub_DllSparring_00000400(file, species);
+        Unk_DllSparring_Data5A5C *data = sub_DllSparring_00000408(self->m_10C, h0);
         sub_DllSparring_000001C8(file, species, data);
         s32 index = !(data->m_0 > form) ? 0 : form;
         if (species == 0x19 && form != 0) {

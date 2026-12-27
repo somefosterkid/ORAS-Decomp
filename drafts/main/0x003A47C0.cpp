@@ -146,12 +146,13 @@ block_13:
 block_14:
     sp4 = 0;
     s32 arg1_in1 = arg1;
+    s32 h0 = arg0 + 0x42;
     if (arg1_in1 == 0xFF) {
         goto block_19;
     }
     s32 *sp4_at_2 = &sp4;
     s32 arg4_0 = arg0 + 4;
-    sub_main_002B8EC8(arg4_0, sp4_at_2, arg1_in1, arg0 + 0x42);
+    sub_main_002B8EC8(arg4_0, sp4_at_2, arg1_in1, h0);
 block_16:
     if (sp4 <= 0) {
         goto block_20;

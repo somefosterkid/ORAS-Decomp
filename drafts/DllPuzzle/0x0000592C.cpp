@@ -101,24 +101,30 @@ extern "C" s32 sub_DllPuzzle_00000670(s32, int, int, s32);
 
 
 
+//! DllPuzzle:0x0000592C sub_DllPuzzle_0000592C
 extern "C" void sub_DllPuzzle_0000592C(u8 *arg0) {
-    f32 temp_s0;
+    u8* arg0_c63;
     s32 temp_sb;
+    f32 temp_s0;
+    
     s32 temp_sl;
     u32 var_r7;
     u8 var_r4;
     u8 *temp_r0;
     u8 *temp_r4;
     u8 *temp_r5;
-    if (M2C_FIELD(arg0, u8 *, 0xCE) == 0) {
-        temp_r0 = M2C_FIELD(arg0, u8 **, 4);
+    arg0_c63 = arg0;
+    if (M2C_FIELD(arg0_c63, u8 *, 0xCE) == 0) {
+        temp_r0 = M2C_FIELD(arg0_c63, u8 **, 4);
         var_r7 = 0;
         temp_sl = M2C_FIELD(temp_r0, s32 *, 0x30);
         temp_sb = M2C_FIELD((temp_r0 + 0x30), s32 *, 4);
         do {
             var_r4 = 0;
             do {
-                temp_r5 = arg0 + (var_r4 * 0x10);
+                u8 var_r4_t1 = var_r4;
+                u8 var_r4_t52 = var_r4_t1;
+                temp_r5 = arg0_c63 + (var_r4_t52 * 0x10);
                 if ((s32) M2C_FIELD(temp_r5, s32 *, 0x10) <= 0) {
                     temp_s0 = sub_DllPuzzle_00000650(M2C_FIELD(temp_r5, s32 *, 8));
                     if (!(temp_s0 < 0.0f) && (M2C_BITWISE(s32, temp_s0) <= 0x3C23D70A)) {

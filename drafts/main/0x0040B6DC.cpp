@@ -103,8 +103,7 @@ extern "C" void sub_main_00410C58(Unk_main_struct_0040BE94_A1 *obj, u32 value);
 extern "C" void sub_main_004E56B0(u8 *self, void *array, const Unk_main_struct_0040BE94_A1 *item);
 
 extern "C" s32 sub_main_0040B6DC(u8 *self, s32 index) {
-    u8 * self_in_2 = self;
-    Unk_main_slots_0040B6DC *self_t = (Unk_main_slots_0040B6DC *)self_in_2;
+    Unk_main_slots_0040B6DC *self_t = (Unk_main_slots_0040B6DC *)self;
     u32 index_t = (u32)index;
     s32 result;
     s32 value;
@@ -113,64 +112,75 @@ extern "C" s32 sub_main_0040B6DC(u8 *self, s32 index) {
     u32 tmp;
     u32 uval;
     u64 obj;
-    u8 * self_in = self_in_2;
+    u8 * self_in = self;
     M2C_FIELD(self_in, u8 *, 5) = 0;
+    s32 h4 = 0;
     {
-        u8 *sub = ((u8 *) (self_in_2 + index * 0x48)) + 8;
-        u8 * sub_in = sub;
-        if (sub_main_004E5EE8(sub_in) != 0) {
-            if (sub_main_004E5EE8(&self_t->m_8[index_t]) && self_t->m_6[index_t]) {
+        u8 *sub = ((u8 *) (self + index * 0x48)) + 8;
+        self_in = sub;
+        if (sub_main_004E5EE8(self_in) != 0) {
+            s32 h2 = sub_main_004E5EE8(&self_t->m_8[index_t]);
+            u8 * h0 = (u8 *) (self + index * 0x48);
+            if (h2 && self_t->m_6[index_t]) {
                 return -1;
             }
-            sub_main_0040B558(self_in_2, index);
+            sub_main_0040B558(self, index);
             value = sub_main_00413660(index);
-            result = sub_main_004101BC(sub_in, index, value);
-            sub_main_0041062C(sub_in);
-            if (M2C_FIELD(((u8 *) (self_in_2 + index * 0x48)), s32 *, 0x3c) != 0) {
+            result = sub_main_004101BC(self_in, index, value);
+            sub_main_0041062C(self_in);
+            if (M2C_FIELD((h0), s32 *, 0x3c) != 0) {
                 value = sub_main_00414EE0(index);
-                s32 r = sub_main_0040FEA0(sub_in, index, value);
-                if (r != 0) {
-                    result = r;
+                h2 = sub_main_0040FEA0(self_in, index, value);
+                if (h2 != 0) {
+                    result = h2;
                 }
             }
             if (result != 0) {
                 if (sub_main_00414704(index) != 0) {
-                    M2C_FIELD(self_in_2 + index, u8 *, 6) = 1;
+                    M2C_FIELD(self + index, u8 *, 6) = 1;
                     return -1;
                 }
                 return result;
             }
-            if (M2C_FIELD(((u8 *) (self_in_2 + index * 0x48)), s32 *, 0x3c) != 0) {
-                value = sub_main_0040C530(self_in_2, index);
+            u8 * h6 = self + index;
+            if (M2C_FIELD(((u8 *) (self + index * 0x48)), s32 *, 0x3c) != 0) {
+                u32 h9 = sub_main_0040C530(self, index);
+                value = h9;
                 if (value != 0) {
+                    u8 * h8 = h6;
                     if (value == 0xb) {
-                        M2C_FIELD(self_in_2 + index, u8 *, 6) = 1;
+                        M2C_FIELD(h8, u8 *, 6) = 1;
                     }
                     return value;
                 }
             }
-            count = M2C_FIELD(sub, s32 *, 0x10) - 0;
-            u8 *base = self_in_2 + 0x98;
+            count = M2C_FIELD(sub, s32 *, 0x10) - h4;
             s32 index_in = index;
-            u8 * base_in = base;
+            u8 *base = self + 0x98;
+            sub = base;
+            u8 * base_in = sub;
             for (i = 0; i < count; i++) {
                 Unk_main_struct_0040BE94_A1 obj;
-                u8 *rec = (u8 *)sub_main_004E600C(sub_main_004E5FAC(sub_in, i));
+                u8 *rec = (u8 *)sub_main_004E600C(sub_main_004E5FAC(self_in, i));
                 if (sub_main_004E6AF0(rec) != 0) {
                     sub_main_00410C78(&obj);
                     sub_main_00410BBC(&obj);
-                    sub_main_00410C28(&obj, index_in);
+                    s32 h5 = index_in;
+                    sub_main_00410C28(&obj, h5);
                     sub_main_00410C40(&obj, i);
                     value = sub_main_004E69E4(rec);
                     sub_main_00410BCC(&obj, value);
                     tmp = sub_main_004E6A90(rec);
+                    s32 h1 = 0x14;
                     sub_main_00410BE8(&obj, &tmp);
-                    uval = sub_main_004E5C38((const s64 *)(rec + 0x14));
+                    u8 * h7 = rec;
+                    uval = sub_main_004E5C38((const s64 *)(h7 + h1));
                     sub_main_00410C58(&obj, uval);
-                    sub_main_004E56B0(self_in_2, base_in, &obj);
+                    sub_main_004E56B0(self, base_in, &obj);
                 }
             }
-            return 0;
+            s32 h3 = 0;
+            return h3;
         }
     }
     return 0;

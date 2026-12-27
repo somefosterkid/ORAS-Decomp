@@ -19,7 +19,7 @@ extern "C" void sub_DllPokeList_000003EC(Obj *o);
 extern "C" void sub_DllPokeList_000003F4(void *a0);
 extern "C" s32 sub_DllPokeList_000003FC(void *a0);
 extern "C" s32 sub_DllPokeList_00000404(void *a0);
-extern "C" void sub_DllPokeList_0000040C(void *a0, s32 a1);
+extern "C" void sub_DllPokeList_0000040C(void *a0, u8 a1);
 extern "C" void sub_DllPokeList_00000414(u32 a0);
 extern "C" void sub_DllPokeList_00001DF0(Page *page, s32 slot);
 extern "C" void sub_DllPokeList_00001E94(Page *page, s32 slot);
@@ -43,7 +43,7 @@ static __forceinline u8 Count(const Page *page)
 }
 
 template <class T>
-static __forceinline void Reset(Cursor *m, const T *const &src)
+static __forceinline void Reset(Cursor * const &m, const T *const &src)
 {
     s32 step = 0;
     f32 vx = reinterpret_cast<const Vec *>(src)->x;
@@ -73,12 +73,14 @@ static __forceinline void Step2(Cursor *m, f32 x, Page * &page, const Unk_DllPok
 }
 extern "C" s32 sub_DllPokeList_00002518(Cursor *m)
 {
+    Cursor * h2 = m;
     Cursor *m_s = m;
     f32 x;
-    switch (m->m_44) {
+    switch (h2->m_44) {
     case 0:
+        Cursor * h4 = h2;
         {
-            Cursor * v_in = m;
+            Cursor * v_in = h4;
             Unk_DllPokeList_ListParam p = data_DllPokeList_000120B0;
             Cursor * arg1_0 = v_in;
             sub_DllPokeList_00008C88(arg1_0, &p);
@@ -95,10 +97,10 @@ extern "C" s32 sub_DllPokeList_00002518(Cursor *m)
         }
     case 1:
         {
-            sub_DllPokeList_000003F4(m->m_10);
-            if (sub_DllPokeList_000003FC(m->m_10) != 0) {
-                u8 cmd = sub_DllPokeList_00000404(m->m_10);
-                Page *page = m->m_1c;
+            sub_DllPokeList_000003F4(h2->m_10);
+            if (sub_DllPokeList_000003FC(h2->m_10) != 0) {
+                u8 cmd = sub_DllPokeList_00000404(h2->m_10);
+                Page *page = h2->m_1c;
                 u32 i = page->m_42;
                 if (i >= 8) {
                     sub_DllPokeList_00000264(0, 0, 0);
@@ -113,18 +115,19 @@ extern "C" s32 sub_DllPokeList_00002518(Cursor *m)
                 u8 slot = reinterpret_cast<const u8 (*)[2]>(&data_DllPokeList_00011348)[kind][1];
                 u8 n = Count(page);
                 const Unk_DllPokeList_2518_Info *info = &page->m_28;
-                const Unk_DllPokeList_2518_Info * info_self = info;
                 switch (cmd) {
                 case 0xe:
-                    if (info_self->m_02 <= n) {
+                    if (info->m_02 <= n) {
                         s32 kept_2 = 0;
-                        sub_DllPokeList_0000040C(m->m_24->m_3c->m_e4, kept_2);
-                        Reset(m, &data_DllPokeList_00011230);
+                        sub_DllPokeList_0000040C(h2->m_24->m_3c->m_e4, kept_2);
+                        Reset(h2, &data_DllPokeList_00011230);
                         return kept_2;
                     } else {
+                        s32 h7 = 1;
                         sub_DllPokeList_00001DF0(page, slot);
-                        sub_DllPokeList_000088B0(m->m_24);
-                        sub_DllPokeList_0000040C(m_s->m_24->m_3c->m_e4, 1);
+                        Cursor * h5 = h2;
+                        sub_DllPokeList_000088B0(h5->m_24);
+                        sub_DllPokeList_0000040C(m_s->m_24->m_3c->m_e4, h7);
                         Step2(m_s, x, page, info);
                     }
                     break;
@@ -135,7 +138,8 @@ extern "C" s32 sub_DllPokeList_00002518(Cursor *m)
                     sub_DllPokeList_00001E94(page, slot);
                     sub_DllPokeList_000088B0(m_s->m_24);
                 case 0x11:
-                    sub_DllPokeList_0000040C(m_s->m_24->m_3c->m_e4, 1);
+                    Cursor * h6 = m_s;
+                    sub_DllPokeList_0000040C(h6->m_24->m_3c->m_e4, 1);
                     Reset(m_s, &data_DllPokeList_000111F8);
                     break;
                 }

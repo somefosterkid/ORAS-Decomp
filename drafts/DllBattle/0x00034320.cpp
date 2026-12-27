@@ -1,5 +1,6 @@
 //@flags: fpreg
 //! DllBattle:0x00034320 sub_DllBattle_00034320
+#include "Vec3Op.h"
 #include "types.h"
 #include "Vec3.h"
 #include "MathTypes.h"
@@ -20,14 +21,14 @@ static __forceinline f32 RandHalf(const f32 &w)
     return (f32)sub_DllBattle_00000490((u32)((f32)(u32)w * 100.0f * 0.5f)) * 0.01f;
 }
 
-static __forceinline void SetXyz(Vec3 &v, f32 x, f32 y, f32 z)
+static __forceinline void SetXyz(Vec3Op &v, f32 x, f32 y, f32 z)
 {
     v.x = x;
     v.y = y;
     v.z = z;
 }
 
-static __forceinline void Scale(Vec3 &v, f32 t, const Vec3 &s)
+static __forceinline void Scale(Vec3Op &v, f32 t, const Vec3Op &s)
 {
     v.x *= t;
     v.y *= t;
@@ -39,14 +40,15 @@ static __forceinline void Scale(Vec3 &v, f32 t, const Vec3 &s)
 
 extern "C" void sub_DllBattle_00034320(Unk_DllBattle_this_00034320 *self, Unk_DllBattle_owner_00034320 *owner)
 {
-    Vec3 pos = *self->v08();
-    Vec3 off;
+    Vec3Op pos = *self->v08();
+    Vec3Op off;
     off.Set(0.0f, 0.0f, 0.0f);
-    Vec3 scale;
+    Vec3Op scale;
     self->v48(&scale);
     scale.x *= self->m_f8.x;
     scale.y *= self->m_f8.y;
-    scale.z *= self->m_f8.z;
+    Vec3Op copy = self->m_f8;
+    scale.z *= copy.z;
     const f32 t = (f32)(100 - sub_DllBattle_00000490(0x65 - self->m_108)) * 0.01f;
     switch (self->m_f0) {
     case 0:

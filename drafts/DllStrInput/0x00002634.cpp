@@ -271,5 +271,5 @@ block_49:
 
 extern "C" s32 sub_DllStrInput_00002634(u8 *arg0) {
     int kHeld1 = 1;
-    return sub_DllStrInput_00002634_body(arg0, kHeld1);
+    return sub_DllStrInput_00002634_body(arg0, (s8)kHeld1);
 }

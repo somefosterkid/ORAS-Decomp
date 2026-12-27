@@ -93,6 +93,7 @@ extern s32 data_DllPuzzle_0000ED34;
 extern "C" void sub_DllPuzzle_00007E08(PuzzleWidget *arg0) {
     PuzzleWidget *arg0_c2 = arg0;
     u8*arg0_c = ((u8 *)arg0_c2);
+    s32 *var_r0;
     s32 sp0[3];
     s32 var_ip;
     s32 var_r1;
@@ -101,16 +102,16 @@ extern "C" void sub_DllPuzzle_00007E08(PuzzleWidget *arg0) {
     s32 var_r4;
     s32 var_r7;
     s32 var_r5;
-    s32 *var_r0;
     u8 *temp_r7;
     u8 *temp_r8;
     var_ip = 0xC;
     {
+        u8 * h0_1 = arg0_c;
         {
             u8 * *g_c = &M2C_FIELD(arg0_c, u8 **, 0xC);
-            u8 *ptr0 = (*g_c);
+            arg0_c = (*g_c);
             u8 * val = (u8 *)&data_DllPuzzle_0000E0F4;
-            temp_r7 = (u8 *)(val + (*M2C_FIELD(ptr0, u8 **, 0x2C) * 0x310) + (M2C_FIELD(arg0_c, u8 *, 0x26) * 0x68));
+            temp_r7 = (u8 *)(val + (*M2C_FIELD(arg0_c, u8 **, 0x2C) * 0x310) + (M2C_FIELD(h0_1, u8 *, 0x26) * 0x68));
         }
     }
     u8 *temp_r7_38 = temp_r7 + 0x38;
@@ -126,16 +127,19 @@ extern "C" void sub_DllPuzzle_00007E08(PuzzleWidget *arg0) {
         var_r3 = var_r0[1];
         var_r2 += var_r0[0];
     } while (0 != (u32)var_ip);
-    var_r5 = 0;
     var_r7 = 0;
-    temp_r8 = (u8 *)((u8 *)&data_DllPuzzle_0000029C + ((var_r1 + var_r2 + M2C_FIELD((temp_r7_38), s32 *, 0x64)) * 0x48));
+    var_r5 = 0;
+    u8 * h0 = (u8 *)&data_DllPuzzle_0000029C;
+    u32 h0_0 = var_r1 + var_r2;
+    u32 h1 = h0_0 + M2C_FIELD((temp_r7_38), s32 *, 0x64);
+    temp_r8 = (u8 *)(h0 + ((h1) * 0x48));
     do {
         PuzzleWidget * arg0_in = arg0_c2;
         if ((var_r4 = M2C_FIELD(temp_r7_38, s32 *, var_r7 * 4)) != 0) {
             do {
                 s32 var_r5_in = var_r5;
-                *(Unk_main_V3 *)sp0 = *(const Unk_main_V3 *)(temp_r8 + (var_r5_in * 0xC) - 0x48);
                 PuzzleWidget *arg0_in_in1 = arg0_in;
+                *(Unk_main_V3 *)sp0 = *(const Unk_main_V3 *)(temp_r8 + (var_r5_in * 0xC) - 0x48);
                 sub_DllPuzzle_000003F0(((u8 *)arg0_in) + 4, arg0_in_in1->m_14, ((const u32 (*)[2])&data_DllPuzzle_0000ED34)[var_r4 + var_r7 * 2 - 1][0], sp0);
                 var_r4 -= 1;
                 var_r5 += 1;

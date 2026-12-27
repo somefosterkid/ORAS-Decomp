@@ -13,7 +13,7 @@ extern "C" void sub_DllField_000A34B4(u8 *, s32, s32);
 extern "C" void sub_DllField_00018ACC(u8 *param_1, s32 af_p1, s32 af_p2)
 {
   u8* param_1_c41;
-  undefined4 uVar2;
+  s32 uVar2;
   undefined4 uVar3;
   undefined4* puVar1;
   param_1_c41 = param_1;

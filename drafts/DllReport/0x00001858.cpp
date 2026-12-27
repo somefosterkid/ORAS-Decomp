@@ -84,7 +84,7 @@ typedef unsigned int undefined4;
 
 extern "C" s32 sub_DllReport_00000268(void* a, u32 b, u32 c, u32 d);
 extern "C" s32 sub_DllReport_00000418(s32, int, int);
-extern "C" s32 sub_DllReport_00000420(s32, int, s32);
+extern "C" s32 sub_DllReport_00000420(s8, int, s32);
 extern "C" s32 sub_DllReport_00000428(s32);
 extern "C" s32 sub_DllReport_00000430(...);
 extern "C" s32 sub_DllReport_00000438(u8 *, s32);
@@ -102,40 +102,50 @@ static inline void Show(u8 *arg0, const s32 &on) {
     sub_DllReport_00000418(M2C_FIELD(arg0, s32 *, 0x5C), on, 0);
 }
 extern "C" void sub_DllReport_00001858(s32 arg3, u8 * arg0, s32 arg2, u32 arg1) {
+    u8 * h5;
+    arg2 = arg2;
+    u8 * h4 = arg0;
+    u8 * h0 = arg0;
+    u8 * h6 = arg0;
+    bool h1;
     undefined4 arg1_t = (undefined4)arg1;
     switch (arg1_t) {
     case 0:
         M2C_FIELD(arg0, s8 *, 0x74) = 0;
-        sub_DllReport_00000418(M2C_FIELD(arg0, s32 *, 0x5C), 0, 0);
+        sub_DllReport_00000418(M2C_FIELD(h6, s32 *, 0x5C), 0, 0);
         sub_DllReport_000019E4(arg0, 0xF, arg2);
         break;
     case 1:
         M2C_FIELD(arg0, s8 *, 0x74) = 0;
         sub_DllReport_00000418(M2C_FIELD(arg0, s32 *, 0x5C), 0, 0);
-        sub_DllReport_000019E4(arg0, 0x17, arg2);
+        h4 = h4;
+        sub_DllReport_000019E4(h4, 0x17, arg2);
         break;
     case 3:
         M2C_FIELD(arg0, s8 *, 0x74) = 0;
-        sub_DllReport_00000418(M2C_FIELD(arg0, s32 *, 0x5C), 0, 0);
+        h5 = arg0;
+        sub_DllReport_00000418(M2C_FIELD(h5, s32 *, 0x5C), 0, 0);
         sub_DllReport_000019E4(arg0, 0x10, arg2);
         break;
     case 2:
         M2C_FIELD(arg0, s8 *, 0x74) = 0;
         sub_DllReport_00000418(M2C_FIELD(arg0, s32 *, 0x5C), 0, 0);
-        sub_DllReport_000019E4(arg0, 0x14, arg2);
+        h0 = h0;
+        sub_DllReport_000019E4(h0, 0x14, arg2);
         break;
     case 4:
         M2C_FIELD(arg0, s8 *, 0x74) = 0;
         sub_DllReport_00000418(M2C_FIELD(arg0, s32 *, 0x5C), 0, 0);
+        h1 = 1;
         sub_DllReport_00000420(M2C_FIELD(arg0, s32 *, 0x5C), 0, arg1);
         sub_DllReport_000019E4(arg0, 0x11, arg2);
         break;
     case 5:
-        Show(arg0, 1);
+        Show(arg0, h1);
         sub_DllReport_000019E4(arg0, 0x12, arg2);
         break;
     case 6:
-        Show(arg0, 1);
+        Show(arg0, h1);
         sub_DllReport_000019E4(arg0, 0x13, arg2);
         break;
     case 7:

@@ -48,21 +48,28 @@ extern "C" void sub_main_00349780(Unk_main_00349780 *self)
             int point = i * 8 + j;
             int vertex = i * 24 + j * 3;
             Unk_main_00349780 * self_in = self;
-            f32 t = Weight(self_in, color, low, j);
+            f32 h2 = color;
+            f32 t = Weight(self_in, h2, low, j);
             f32 arg1_4 = rate;
+            Vec3 h1 = self_in->m_a8[point];
             Unk_main_00349780 * arg3_1 = self_in;
-            Approach(self_in->m_294[vertex].pos, arg3_1->m_3c, self_in->m_a8[point], t, rate);
-            t = Weight(self_in, color, low, j + 1);
-            Unk_main_00349780 * arg2_1 = self_in;
-            Approach(self_in->m_294[vertex + 2].pos, arg2_1->m_3c, self_in->m_a8[point + 1], t, arg1_4);
+            Unk_main_00349780_Vertex * h4 = self_in->m_294;
+            Approach(self_in->m_294[vertex].pos, arg3_1->m_3c, h1, t, rate);
+            t = Weight(self_in, h2, low, j + 1);
+            Vec3 h6 = self_in->m_a8[point + 1];
+            Approach(h4[vertex + 2].pos, self_in->m_3c, h6, t, arg1_4);
             point = i * 8 + (8 - j);
             vertex = i * 24 + (8 - j) * 3 - 1;
-            int point_in = point;
+            Unk_main_00349780_Vertex * h3 = h4;
             t = Weight(self_in, next, low, j);
-            Approach(self_in->m_294[vertex].pos, self_in->m_3c, self_in->m_a8[point_in], t, rate);
+            Vec3 h7 = self_in->m_a8[point];
+            Vec3 h5 = self_in->m_3c;
+            Vec3 h8 = h7;
+            Approach(h3[vertex].pos, h5, h8, t, rate);
             t = Weight(self_in, next, low, j + 1);
-            Unk_main_00349780_Vertex *list1 = self_in->m_294;
-            Approach(list1[vertex - 2].pos, self_in->m_3c, self_in->m_a8[point_in - 1], t, rate);
+            Unk_main_00349780_Vertex *list1 = h3;
+            Unk_main_00349780_Vertex * h0 = list1;
+            Approach(h0[vertex - 2].pos, self_in->m_3c, self_in->m_a8[point - 1], t, rate);
         }
     }
 }

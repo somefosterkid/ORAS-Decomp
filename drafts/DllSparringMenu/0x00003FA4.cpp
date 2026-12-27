@@ -47,6 +47,9 @@ static __forceinline void Step1(Unk_DllSparringMenu_Flow *self) {
         }
 }
 extern "C" s32 sub_DllSparringMenu_00003FA4(Unk_DllSparringMenu_Flow *self) {
+    Unk_DllSparringMenu_Flow * h2 = self;
+    Unk_DllSparringMenu_Flow * h1 = self;
+    Unk_DllSparringMenu_Flow * h0 = self;
     Unk_DllSparringMenu_Screen *screen;
     void *msg;
     Unk_DllSparringMenu_Printer *printer;
@@ -59,6 +62,7 @@ extern "C" s32 sub_DllSparringMenu_00003FA4(Unk_DllSparringMenu_Flow *self) {
     msg = screen->m_4;
     printer = screen->m_1c;
     busy = screen->m_24;
+    s32 h3 = 2;
     switch (self->m_54) {
     case 0:
         if (!Call2(screen->m_4, 2, 1)) {
@@ -155,16 +159,16 @@ extern "C" s32 sub_DllSparringMenu_00003FA4(Unk_DllSparringMenu_Flow *self) {
         sub_DllSparringMenu_000037B8(self, 1);
         self->m_54++;
     case 13:
-        if (!sub_DllSparringMenu_000003C0(self->m_28->m_0->m_4, 3, 3)) {
+        if (!sub_DllSparringMenu_000003C0(h0->m_28->m_0->m_4, 3, 3)) {
             break;
         }
         ShowPane(self->m_28->m_0, 4, 1);
-        if (!(self->m_68 && self->m_69)) {
-            Say(self, msg, printer, 0xA5);
+        if (!(h1->m_68 && h1->m_69)) {
+            Say(h1, msg, printer, 0xA5);
             sub_DllSparringMenu_00000388(0x10006C, 0, -1, 0);
-            self->m_54++;
+            h1->m_54++;
         } else {
-            self->m_54 = 17;
+            h1->m_54 = 17;
         }
         break;
     case 15:
@@ -186,7 +190,7 @@ extern "C" s32 sub_DllSparringMenu_00003FA4(Unk_DllSparringMenu_Flow *self) {
         break;
     case 19:
         if (self->m_69) {
-            sub_DllSparringMenu_000002E8(msg, 0, self->m_6c, 1);
+            sub_DllSparringMenu_000002E8(msg, 0, h2->m_6c, 1);
             Say(self, msg, printer, 0xA4);
             self->m_54++;
         } else {
@@ -208,7 +212,8 @@ extern "C" s32 sub_DllSparringMenu_00003FA4(Unk_DllSparringMenu_Flow *self) {
             self->m_54 = 25;
         } else {
             ShowPane(screen, 4, 1);
-            Say(self, msg, printer, self->m_60);
+            void * h4 = msg;
+            Say(self, h4, printer, self->m_60);
             self->m_54++;
         }
         break;
@@ -217,11 +222,11 @@ extern "C" s32 sub_DllSparringMenu_00003FA4(Unk_DllSparringMenu_Flow *self) {
             sub_DllSparringMenu_00000350(self->m_4);
         }
         sub_DllSparringMenu_00000528(self->m_4, self->m_18->m_20);
-        self->m_18->m_1 = 2;
+        self->m_18->m_1 = h3;
         self->m_20 = 1;
         sub_DllSparringMenu_00000378(1, 0, 8, 0);
         self->m_24 = 1;
-        return 2;
+        return h3;
     case 14:
         if (sub_DllSparringMenu_00000518(0x10006C, -1)) {
             break;

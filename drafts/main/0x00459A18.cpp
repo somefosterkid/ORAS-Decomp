@@ -116,8 +116,8 @@ extern "C" u32 sub_main_00459A18(s32 arg0, s32 arg1) {
         var_r6 = kept1;
         do {
             s32 kept1_in1 = kept1;
-            var_r7 = kept1_in1;
             var_r4 = kept1_in1;
+            var_r7 = kept1_in1;
             do {
                 if (var_r6 >= 0x1F) {
                     sub_main_0011F074(0U, 0U, 0U);
@@ -144,7 +144,8 @@ extern "C" u32 sub_main_00459A18(s32 arg0, s32 arg1) {
         if (var_r6 >= (u32) var_r0) {
             if (var_r6 >= 0x17U) {
                 temp_r0_2 = M2C_FIELD(((u8 *) (arg0 + 0x34800)), u8 **, 0x2D4);
-                temp_r1 = (u32) (M2C_FIELD(temp_r0_2, u8 *, 0x441) & 0x80) >> 7;
+                u8 * h0 = temp_r0_2;
+                temp_r1 = (u32) (M2C_FIELD(h0, u8 *, 0x441) & 0x80) >> 7;
                 if (temp_r1 != 0) {
                     var_r1 = 0x1F;
                     M2C_FIELD(temp_r0_2, u8 *, 0x442) = var_r1;
@@ -166,7 +167,8 @@ extern "C" u32 sub_main_00459A18(s32 arg0, s32 arg1) {
             }
             {
                 u8 * c73_0 = M2C_FIELD(((u8 *) (arg0 + 0x34800)), u8 **, 0x2D4);
-                (*(&M2C_FIELD(c73_0, u8 *, 0x442))) = var_r1_2;
+                u8 * h1 = c73_0;
+                (*(&M2C_FIELD(h1, u8 *, 0x442))) = var_r1_2;
             }
             if (var_r6 >= 0xFU) {
                 return 0x17U;

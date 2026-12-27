@@ -123,7 +123,8 @@ extern "C" s32 sub_DllBattleVideoSave_0000054C(u8 *arg0) {
     }
     goto block_7;
 loop_3:
-    if (!(M2C_FIELD(((s32 *)((u8 *)(&data_DllBattleVideoSave_00003090) + (var_r4 * 0x1C))), s32 *, 0) != sub_DllBattleVideoSave_000001C8(M2C_FIELD(arg0, void **, 0x10)))) {
+    u32 h0 = sub_DllBattleVideoSave_000001C8(M2C_FIELD(arg0, void **, 0x10));
+    if (!(M2C_FIELD(((s32 *)((u8 *)(&data_DllBattleVideoSave_00003090) + (var_r4 * 0x1C))), s32 *, 0) != h0)) {
         M2C_FIELD(arg0, s32 *, 0x84) = var_r4;
     }
     var_r4 += 1;
@@ -144,7 +145,7 @@ block_11:
     if (!(sub_DllBattleVideoSave_000001E8(M2C_FIELD(arg0, s32 *, 0x24), 0x10, 0) == 0)) {
         sub_DllBattleVideoSave_000001F0(0x60001, 0, -1, 0);
         sub_DllBattleVideoSave_000001F8(M2C_FIELD(arg0, s32 *, 0x10), M2C_FIELD(((s32 *)((u8 *)(&data_DllBattleVideoSave_00003090) + (M2C_FIELD(arg0, s32 *, 0x84) * 0x1C))), s32 *, 0), -1);
-    sub_DllBattleVideoSave_00000200(M2C_FIELD(arg0, s32 *, 0x10), M2C_FIELD(((s32 *)((u8 *)(&data_DllBattleVideoSave_00003090) + (M2C_FIELD(arg0, s32 *, 0x84) * 0x1C))), s32 *, 0));
+        sub_DllBattleVideoSave_00000200(M2C_FIELD(arg0, s32 *, 0x10), M2C_FIELD(((s32 *)((u8 *)(&data_DllBattleVideoSave_00003090) + (M2C_FIELD(arg0, s32 *, 0x84) * 0x1C))), s32 *, 0));
     }
     if (sub_DllBattleVideoSave_000001E8(M2C_FIELD(arg0, s32 *, 0x24), 0x20, 0) == 0) {
         goto block_16;

@@ -104,18 +104,22 @@ static inline void ScaleChildren(u8 *obj, f32 k) {
 extern "C" s32 sub_DllKawaigari_00038FA8(u8 *arg0) {
     u8 state = M2C_FIELD(arg0, u8 *, 0xE);
     switch (state) {
-    case 0: {
-        s32 mtx[12];
-        sub_DllKawaigari_0001F938(mtx, 0, 0);
-        ScaleChildren(M2C_FIELD(arg0, u8 **, 4), 2.0f);
-          s32 e0 = mtx[3];
-          s32 e1 = mtx[7];
-          s32 e2 = mtx[11];
-          s32 v[3] = { e0, e1, e2 };
-        sub_DllKawaigari_00000338(M2C_FIELD(arg0, u8 **, 4), v, 0.15f);
-        M2C_FIELD(arg0, u8 *, 0xE) = 3U;
-        break;
-    }
+    case 0:
+        u8 * h0 = arg0;
+        {
+            s32 mtx[12];
+            u8 * h1 = arg0;
+            sub_DllKawaigari_0001F938(mtx, 0, 0);
+            ScaleChildren(M2C_FIELD(h1, u8 **, 4), 2.0f);
+            s32 e1 = mtx[7];
+            s32 e2 = mtx[11];
+            s32 e0 = mtx[3];
+            s32 v[3] = { e0, e1, e2 };
+            u8 * h2 = M2C_FIELD(h1, u8 **, 4);
+            sub_DllKawaigari_00000338(h2, v, 0.15f);
+            M2C_FIELD(h0, u8 *, 0xE) = 3U;
+            break;
+        }
     case 1:
         sub_DllKawaigari_00000330(M2C_FIELD(arg0, u8 **, 4), 0, 0.125f);
         ScaleChildren(M2C_FIELD(arg0, u8 **, 4), 0.5f);

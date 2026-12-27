@@ -163,7 +163,7 @@ extern "C" u8 *sub_main_00314884(u8 * arg2, s32 * arg1, u8 * arg0, u8 ** arg3) {
         var_r8 = 0;
     } else {
         s32 * var_r6_in = var_r6;
-        temp_r0_2 = _ZN14Unk_Obj17CBaseC1EP8Unk_HeapP12Unk_Block0D0j(temp_r0, arg3, var_r6_in, arg2);
+        temp_r0_2 = _ZN14Unk_Obj17CBaseC1EP8Unk_HeapP12Unk_Block0D0j(temp_r0, arg3, var_r6_in, arg0);
         M2C_FIELD(temp_r0_2, s32 **, 0) = &data_005DBC74;
         M2C_FIELD(temp_r0_2, s32 *, 0x148) = 0;
         M2C_FIELD(temp_r0_2, s32 *, 0x14C) = 0;
@@ -186,7 +186,8 @@ extern "C" u8 *sub_main_00314884(u8 * arg2, s32 * arg1, u8 * arg0, u8 ** arg3) {
         temp_r6 = temp_r0_4 + 0x18C;
         M2C_FIELD(temp_r0_4, s32 *, 0x188) = (s32) M2C_FIELD(arg2, s32 *, 0x10);
         if (!(data_0062F878 & 1) && (sub_main_003031FE(&data_0062F878) != 0)) {
-            (*count) = 1.0f;
+            f32 h0 = *count;
+            (h0) = 1.0f;
             M2C_FIELD(&data_006AD54C, f32 *, 4) = 0.0f;
             M2C_FIELD(&data_006AD54C, f32 *, 8) = 0.0f;
             M2C_FIELD(&data_006AD54C, f32 *, 0xC) = 0.0f;

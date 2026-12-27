@@ -137,13 +137,14 @@ extern "C" SceneNode *sub_main_004B2EB4(SceneBuilder *builder, MemorySizeCalcula
             description.m_MaxChildren = builder->m_MaxChildren;
             description.m_MaxCallbacks = builder->m_MaxCallbacks;
             description.m_MaxAnimObjects = builder->m_MaxAnimObjects;
-            description.m_WithAnimations = builder->m_WithAnimations;
+            bool* p_WithAnimations32 = &builder->m_WithAnimations;
+            description.m_WithAnimations = (*p_WithAnimations32);
             if (calculateSize) {
                 if (calculator != 0) {
                     AddSceneNode(calculator, resource, description);
                 }
             } else {
-                node = sub_main_0031D1C8(parent, resource, description, allocator);
+                { SceneNode * rc = sub_main_0031D1C8(parent, resource, description, allocator); node = rc; }
             }
             break;
         }
@@ -166,69 +167,70 @@ extern "C" SceneNode *sub_main_004B2EB4(SceneBuilder *builder, MemorySizeCalcula
         }
     case RES_MODEL:
         {
-            ModelDescription description;
+            ModelDescription description_2;
             SceneNode * parent_in = parent;
-            description.m_IsFixedSize = builder->m_IsFixedSize;
-            description.m_MaxChildren = builder->m_MaxChildren;
-            description.m_MaxCallbacks = builder->m_MaxCallbacks;
-            description.m_10 = builder->m_10;
-            description.m_14 = builder->m_14;
-            description.m_18 = builder->m_18;
-            description.m_WithAnimations = builder->m_WithAnimations;
-            description.m_MaxAnimObjects = builder->m_MaxAnimObjects;
+            description_2.m_IsFixedSize = builder->m_IsFixedSize;
+            description_2.m_MaxChildren = builder->m_MaxChildren;
+            description_2.m_MaxCallbacks = builder->m_MaxCallbacks;
+            description_2.m_10 = builder->m_10;
+            description_2.m_14 = builder->m_14;
+            description_2.m_18 = builder->m_18;
+            description_2.m_WithAnimations = builder->m_WithAnimations;
+            description_2.m_MaxAnimObjects = builder->m_MaxAnimObjects;
             if (calculateSize) {
                 if (calculator != 0) {
-                    AddModel(calculator, resource, description);
+                    AddModel(calculator, resource, description_2);
                 }
             } else {
                 IAllocator * arg2_3 = allocator;
-                node = sub_main_00314884(parent_in, resource, description, arg2_3);
+                node = sub_main_00314884(parent_in, resource, description_2, arg2_3);
             }
             break;
         }
     case RES_SKELETAL_MODEL:
         {
-            SkeletalModelDescription description;
-            description.m_IsFixedSize = builder->m_IsFixedSize;
-            description.m_MaxChildren = builder->m_MaxChildren;
-            description.m_MaxCallbacks = builder->m_MaxCallbacks;
-            description.m_10 = builder->m_10;
-            description.m_14 = builder->m_14;
-            description.m_18 = builder->m_18;
-            description.m_MaxAnimObjects = builder->m_MaxAnimObjects;
-            description.m_WithAnimations = builder->m_WithAnimations;
+            SkeletalModelDescription description_3;
+            description_3.m_IsFixedSize = builder->m_IsFixedSize;
+            description_3.m_MaxChildren = builder->m_MaxChildren;
+            s32 h2 = builder->m_MaxAnimObjects;
+            description_3.m_MaxCallbacks = builder->m_MaxCallbacks;
+            description_3.m_10 = builder->m_10;
+            description_3.m_14 = builder->m_14;
+            description_3.m_18 = builder->m_18;
+            description_3.m_MaxAnimObjects = h2;
+            description_3.m_WithAnimations = builder->m_WithAnimations;
             if (calculateSize) {
                 if (calculator != 0) {
-                    AddSkeletalModel(calculator, ResStaticCast<ResSkeletalModel>(resource), description);
+                    AddSkeletalModel(calculator, ResStaticCast<ResSkeletalModel>(resource), description_3);
                 }
             } else {
                 IAllocator * arg1_3 = allocator;
-                node = sub_main_002F6678(description, parent, resource, arg1_3);
+                node = sub_main_002F6678(description_3, parent, resource, arg1_3);
             }
             break;
         }
     case RES_PARTICLE_SET:
         {
             ResParticleSet particleSet = ResDynamicCast<ResParticleSet>(resource);
-            ParticleSetDescription description;
-            description.m_IsFixedSize = builder->m_IsFixedSize;
-            description.m_MaxChildren = builder->m_MaxChildren;
-            description.m_10 = builder->m_10;
-            description.m_14 = builder->m_14;
-            description.m_18 = builder->m_18;
-            description.m_MaxCallbacks = particleSet.Data()->NodesCount() + builder->m_ExtraEmitters;
-            description.m_MaxEmitters = particleSet.Data()->m_EmittersCount + builder->m_ExtraEmitters;
-            description.m_WithAnimations = builder->m_WithAnimations;
+            ParticleSetDescription description_4;
+            description_4.m_MaxChildren = builder->m_MaxChildren;
+            description_4.m_IsFixedSize = builder->m_IsFixedSize;
+            description_4.m_10 = builder->m_10;
+            description_4.m_14 = builder->m_14;
+            description_4.m_18 = builder->m_18;
+            description_4.m_MaxCallbacks = particleSet.Data()->NodesCount() + builder->m_ExtraEmitters;
+            description_4.m_MaxEmitters = particleSet.Data()->m_EmittersCount + builder->m_ExtraEmitters;
+            description_4.m_WithAnimations = builder->m_WithAnimations;
             if (calculateSize) {
                 MemorySizeCalculator * deviceCalculator_in = deviceCalculator;
                 if (calculator != 0) {
-                    sub_main_002F1DE4(calculator, particleSet, description);
+                    sub_main_002F1DE4(calculator, particleSet, description_4);
                 }
                 if (deviceCalculator_in != 0) {
-                    sub_main_002F23B0(deviceCalculator_in, particleSet, description);
+                    sub_main_002F23B0(deviceCalculator_in, particleSet, description_4);
                 }
             } else {
-                node = sub_main_002F24A0(parent, resource, description, allocator, deviceAllocator);
+                node = sub_main_002F24A0(parent, resource, description_4, allocator, deviceAllocator);
             }
             break;
         }
@@ -321,7 +323,8 @@ extern "C" SceneNode *sub_main_004B2EB4(SceneBuilder *builder, MemorySizeCalcula
             SceneNodeDescription description;
             description.m_IsFixedSize = builder->m_IsFixedSize;
             description.m_MaxChildren = builder->m_MaxChildren;
-            description.m_MaxCallbacks = builder->m_MaxCallbacks;
+            SceneBuilder * h0 = builder;
+            description.m_MaxCallbacks = h0->m_MaxCallbacks;
             description.m_WithAnimations = builder->m_WithAnimations;
             if (calculateSize) {
                 if (calculator != 0) {
@@ -340,12 +343,10 @@ extern "C" SceneNode *sub_main_004B2EB4(SceneBuilder *builder, MemorySizeCalcula
             description.m_MaxCallbacks = builder->m_MaxCallbacks;
             description.m_MaxAnimObjects = builder->m_MaxAnimObjects;
             description.m_WithAnimations = builder->m_WithAnimations;
-            if (calculateSize) {
-                if (calculator != 0) {
-                    sub_main_00316428(calculator, ResStaticCast<ResSceneNode>(resource), description);
-                }
-            } else {
+            if (!calculateSize) {
                 node = sub_main_003167E8(parent, resource, description, allocator);
+            } else if (calculator != 0) {
+                sub_main_00316428(calculator, ResStaticCast<ResSceneNode>(resource), description);
             }
             break;
         }

@@ -166,29 +166,30 @@ extern "C" s32 sub_DllBag_0000EA18(void *a0) {
     } else {
         mon = sub_DllBag_00000698(mem, self->m_5c.m_4);
     }
-    Unk_main_vtable_005DE89C* a_72 = mon;
-    sub_DllBag_000006A0((self->m_8).m_c, a_72);
+    sub_DllBag_000006A0((self->m_8).m_c, mon);
     s32 found = sub_DllBag_00000400(mon);
     delete mon;
+    s32 h1 = 0;
+    s32 h0 = 0;
     if (found != 0) {
     } else {
         s32 no = sub_DllBag_00000400(work->m_58);
         if (no == 0x284 || no == 0x283) {
-            if (sub_DllBag_00000470(work->m_58) == 0) {
-                return Refuse(self, (self->m_8), work->m_0, 2);
+            if (sub_DllBag_00000470(work->m_58) != 0) {
+                s8 prev = work->m_5e;
+                sub_DllBag_0000B43C(self, work->m_10c, 0);
+                sub_DllBag_00009C9C(self, work->m_4c, work->m_58);
+                sub_DllBag_0000B43C(self, prev, 0);
+                sub_DllBag_00009C9C(self, work->m_4c, work->m_58);
+                Unk_sub_DllBag_0000EA18_Work *cur = self->m_58;
+                sub_DllBag_0000BEFC(cur->m_0, 0);
+                sub_DllBag_000001E0(cur->m_0->m_58, 0);
+                s32 ret = 0x22;
+                cur->m_128 = h0;
+                return ret;
             }
-            s8 prev = work->m_5e;
-            sub_DllBag_0000B43C(self, work->m_10c, 0);
-            sub_DllBag_00009C9C(self, work->m_4c, work->m_58);
-            sub_DllBag_0000B43C(self, prev, 0);
-            sub_DllBag_00009C9C(self, work->m_4c, work->m_58);
-            Unk_sub_DllBag_0000EA18_Work *cur = self->m_58;
-            sub_DllBag_0000BEFC(cur->m_0, 0);
-            sub_DllBag_000001E0(cur->m_0->m_58, 0);
-            s32 ret = 0x22;
-            cur->m_128 = 0;
-            return ret;
+            return Refuse(self, (self->m_8), work->m_0, 2);
         }
     }
-    return Refuse(self, (self->m_8), work->m_0, 0);
+    return Refuse(self, (self->m_8), work->m_0, h1);
 }

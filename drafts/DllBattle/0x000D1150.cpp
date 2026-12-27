@@ -4,7 +4,7 @@
 #include "DllBattle/Unk_DllBattle_000D1150_Types.h"
 
 extern "C" u8 sub_DllBattle_000003A8(u32 a, u32 b, u32 c);
-extern "C" u32 sub_DllBattle_00000740(void *p);
+extern "C" bool sub_DllBattle_00000740(void *p);
 extern "C" u32 sub_DllBattle_000009B8(void *p);
 extern const u8 data_DllBattle_000DB25B[];
 
@@ -59,18 +59,24 @@ static __forceinline bool IsSameSide(u32 a, u32 b) {
 }
 
 extern "C" void sub_DllBattle_000D1150(Unk_DllBattle_000D1150_Ctx *ctx, Unk_DllBattle_000D1150_Poke *poke, Unk_DllBattle_000D1150_Src *src) {
-    if (ctx->m_10->m_0 != 3) {
+    u8 h3 = ctx->m_10->m_0;
+    if (h3 != 3) {
         return;
     }
     u32 pos = poke->m_19;
     u8 slot;
-    bool near = GetPosition(pos, ctx, &slot);
+    u32 h0 = pos;
+    bool near = GetPosition(h0, ctx, &slot);
     Unk_DllBattle_000D1150_Entry *entries = near ? ctx->m_10->m_18C : ctx->m_10->m_1C8;
-    entries[slot].m_0 = sub_DllBattle_00000740(poke->m_0);
-    entries[slot].m_2 = sub_DllBattle_000009B8(poke->m_0);
-    if (src != 0 && !IsSameSide(pos, src->m_0->m_19)) {
+    Unk_DllBattle_000D1150_Poke * h2 = poke;
+    u32 h5 = sub_DllBattle_00000740(h2->m_0);
+    entries[slot].m_0 = h5;
+    Unk_DllBattle_000D1150_Poke * h4 = h2;
+    entries[slot].m_2 = sub_DllBattle_000009B8(h4->m_0);
+    if (src != 0 && !IsSameSide(h0, src->m_0->m_19)) {
         entries[slot].m_6 = sub_DllBattle_00000740(src->m_0->m_0);
-        entries[slot].m_8 = sub_DllBattle_000009B8(src->m_0->m_0);
+        Unk_DllBattle_000D1150_Poke * h1 = src->m_0;
+        entries[slot].m_8 = sub_DllBattle_000009B8(h1->m_0);
         entries[slot].m_4 = src->m_4;
     } else {
         entries[slot].m_6 = 0;

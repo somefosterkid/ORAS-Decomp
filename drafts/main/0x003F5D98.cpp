@@ -11,18 +11,17 @@ typedef unsigned long long ulonglong; typedef long long longlong; typedef unsign
 extern "C" void sub_main_003F7018(...);
 extern "C" void sub_main_003FB3A0(...);
 //! 0x003F5D98 sub_main_003F5D98
+static __forceinline int Value1(u8 *param_1_c_s_1, uint uvar6_1) { int r = * ( int * ) ( param_1_c_s_1 + 0x369c ) + uvar6_1 * 0xab0; return r; }
 extern "C" void sub_main_003F5D98(u8 *param_1,int param_2)
 {
     u8 *param_1_c_s = param_1;
     undefined2 uVar1;
     int iVar2;
-    int iVar4;
-    int iVar5;
     uint uVar3;
     uint uVar6;
     uVar6 = 0;
-    while (uVar6 < *(ushort *)(param_1_c_s + 0x36a0)) {
-        iVar2 = *(int *)(param_1_c_s + 0x369c) + uVar6 * 0xab0;
+    for (; uVar6 < *(ushort *)(param_1_c_s + 0x36a0); uVar6 = uVar6 + 1) {
+        iVar2 = Value1(param_1_c_s, uVar6);
         uVar3 = *(uint *)(iVar2 + 4);
         {
             s32 teq;
@@ -35,20 +34,19 @@ extern "C" void sub_main_003F5D98(u8 *param_1,int param_2)
                 sub_main_003F7018(param_1,uVar1);
             }
         }
-        uVar6 = uVar6 + 1;
     }
     iVar2 = 0;
-    iVar4 = 0;
+    int iVar4 = 0;
     for (;;) {
-        iVar5 = iVar4 + 1;
+        int iVar5;
         iVar2 = iVar2 + 2;
         *(undefined4 *)(param_1_c_s + iVar4 * 0x1b4 + 0x1cc) = 0;
+        iVar5 = iVar4 + 1;
         iVar4 = iVar4 + 2;
         *(undefined4 *)(param_1 + iVar5 * 0x1b4 + 0x1cc) = 0;
         if (!(iVar2 < 0x20)) {
-            break;
+            return;
         }
     }
-    return;
 }
 

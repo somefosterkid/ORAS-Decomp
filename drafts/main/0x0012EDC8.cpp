@@ -1,3 +1,4 @@
+//@flags: fpreg
 //! 0x0012EDC8 sub_main_0012EDC8
 #include "types.h"
 #include <string.h>
@@ -37,15 +38,20 @@ extern "C" void sub_main_0012EDC8(Unk_main_0012EDC8 *out, const Unk_main_0016A82
     s16 d[2] = {rec.m_08_18, rec.m_08_21};
     out->m_00 = rec.m_00_6;
     out->m_02 = rec.m_00_8;
-    Unk_main_0012EDC8 * out_in = out;
     for (int i = 0; i < 13; i = (s16)(i + 1)) {
-        out_in->m_04[i] = Unpack(e[i], data_00580D70[i]);
+        out->m_04[i] = Unpack(e[i], data_00580D70[i]);
     }
     for (int i = 0; i < 6; i = (s16)(i + 1)) {
-        SetPair(out->m_2C[i], Unpack(a[i], data_00580D8A[i]), out->m_20[i], b[i]);
+        s16 held1 = data_00580D8A[i];
+        SetPair(out->m_2C[i], Unpack(a[i], held1), out->m_20[i], b[i]);
     }
-    for (int i = 0; i < 2; i = (s16)(i + 1)) {
+    int i = 0;
+    for (;;) {
+        if (i >= 2) {
+            break;
+        }
         out->m_38[i] = Previous(c[i]);
         out->m_3C[i] = d[i];
+        i = (s16)(i + 1);
     }
 }

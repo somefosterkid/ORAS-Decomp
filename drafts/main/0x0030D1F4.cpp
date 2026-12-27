@@ -118,16 +118,19 @@ extern "C" u8 *sub_main_0030D1F4(s32 arg0, u8 *arg1, u32 arg2) {
     u8 *var_r0_2;
     var_r5 = M2C_FIELD(arg1, u32 *, 8);
     temp_r1 = (arg2 >> 0x10) << 0x10;
+    u16 h0 = 0x02010000;
     if (var_r5 == 0) {
         var_r5 = (u32) (M2C_FIELD(arg1, s32 *, 4) * M2C_FIELD(arg1, s32 *, 0) * M2C_FIELD(arg1, s32 *, 0x14)) >> 3;
     }
     var_r0 = 0;
-    temp_r3 = temp_r1 - 0x02010000;
-    if (temp_r1 != 0x02010000) {
-        if (temp_r1 < 0x02010000) {
+    temp_r3 = (s16)(temp_r1 - (u16)h0);
+    if (temp_r1 != h0) {
+        if (temp_r1 < h0) {
             var_r0 = (u8 *) (temp_r1 - 0x01010000);
             if (var_r0 == 0) {
-                { s32 arg3_3 = 0x101; temp_r6 = M2C_FIELD(&data_00616D84, u8 *(**)(s32, s32, s32, u32), 0)(0x10000, arg3_3, arg0, var_r5); }
+                {
+                    temp_r6 = M2C_FIELD(&data_00616D84, u8 *(**)(s32, s32, s32, u32), 0)(0x10000, 0x101, arg0, var_r5);
+                }
                 u32 v_C = M2C_FIELD(arg1, u32 *, 0xC);
                 Part1(temp_r6, v_C, M2C_FIELD(arg1, u32 *, 0xC), arg1, var_r5);
                 var_r0 = (u8 *)0x10000;

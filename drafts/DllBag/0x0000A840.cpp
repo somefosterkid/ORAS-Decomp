@@ -182,5 +182,5 @@ static void sub_DllBag_0000A840_body(u8 *arg0, s32 arg1, u32 arg2, s32 arg3, s32
 
 extern "C" void sub_DllBag_0000A840(u8 *arg0, s32 arg1, u32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     s32 arg5_c = arg5;
-    sub_DllBag_0000A840_body(arg0, arg1, arg2, arg3, arg4, arg5_c, 88);
+    sub_DllBag_0000A840_body(arg0, (u8)arg1, arg2, arg3, arg4, arg5_c, 88);
 }

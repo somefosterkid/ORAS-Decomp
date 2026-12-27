@@ -25,10 +25,11 @@ extern "C" void sub_main_003805FC(Unk_sub_003805FC *self, ModelHeapRef *heap, s3
     self->m_14 = count;
     self->m_1c = source->m_8 != 0;
     s32 used = 0;
-    if (count <= 0) {
+    s32 h0 = count;
+    if (h0 <= 0) {
         return;
     }
-    s32 count_in = count;
+    s32 count_in = h0;
     void *program = material->m_8->m_24;
     Part1(self, heap->m_heap, count_in);
     Unk_sub_003805FC_Uniform *uniform;

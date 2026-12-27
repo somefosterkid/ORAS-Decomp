@@ -21,7 +21,8 @@ static __forceinline void SetPosition(nw::lyt::Pane *pane, const Vec3 &pos)
 
 static __forceinline f32 MeasureWidth(Unk_main_vtable_005DD24C *self, Unk_main_vtable_005DD064 *window)
 {
-    f32 width = window->m_place4.m_width;
+    Unk_main_vtable_005DD064 *window_s = window;
+    f32 width = window_s->m_place4.m_width;
     for (u32 i = 0, count = window->GetCellCount(); i < count; i++) {
         if (window->IsCellUsed(i)) {
             Unk_main_005DD064_Owned *text = window->GetText(i);
@@ -37,14 +38,15 @@ static __forceinline f32 MeasureWidth(Unk_main_vtable_005DD24C *self, Unk_main_v
 
 extern "C" void sub_main_003507FC(Unk_main_vtable_005DD24C *self, Unk_main_005DD24C_Button *button)
 {
+    f32 h1;
     Unk_main_vtable_005DD24C *self_c = self;
     f32 width = MeasureWidth(self_c, button->m_ref.m_window);
     nw::lyt::PaneSize size;
     nw::lyt::Pane *pane = self_c->GetButtonPane(button->m_id);
     if (pane) {
-        Unk_main_005DD24C_Button *beside = button->m_14;
-        Unk_main_vtable_005DD064 *place = button->m_ref.m_window;
         size.y = pane->m_height;
+        Unk_main_vtable_005DD064 *place = button->m_ref.m_window;
+        Unk_main_005DD24C_Button *beside = button->m_14;
         size.x = width;
         s32 rows = place->m_24;
         Vec3 pos;
@@ -54,13 +56,15 @@ extern "C" void sub_main_003507FC(Unk_main_vtable_005DD24C *self, Unk_main_005DD
         pane->SetVisible(true);
     }
     nw::lyt::Pane *back = self_c->vf14(button->m_id);
+    nw::lyt::Pane * h5 = back;
     if (back) {
-        SetSize(back, size.x, size.y);
+        SetSize(h5, size.x, size.y);
         back->SetVisible(true);
     }
     nw::lyt::TextBox *box = self_c->GetTextBox(button->m_id);
+    nw::lyt::TextBox * h0 = box;
     if (box) {
-        nw::lyt::Float2 text = { width - 20.0f, box->m_paneSize.y };
+        nw::lyt::Float2 text = { width - 20.0f, h0->m_paneSize.y };
         static_cast<nw::lyt::Float2 &>(box->m_paneSize) = text;
         box->SetVisible(true);
         sub_main_004195F4(box, button->m_ref.GetText(), -1);
@@ -71,16 +75,21 @@ extern "C" void sub_main_003507FC(Unk_main_vtable_005DD24C *self, Unk_main_005DD
         bool visible = button->m_ref.HasIcon();
         icon->SetVisible(visible);
         {
-            const Vec3 &pos = Vec3Init((8.0f - width) * 0.5f, 0.0f, kept1);
+            f32 h3 = 0.5f;
+            f32 h4 = 0.0f;
+            const Vec3 &pos = Vec3Init((8.0f - width) * h3, h4, kept1);
             icon->SetTranslate(&pos);
         }
     }
-    nw::lyt::Pane *mark = self_c->vf11(button->m_id);
-    if (mark) {
+    back = self_c->vf11(button->m_id);
+    f32 h2 = kept1;
+    if (back) {
         bool visible = button->m_ref.IsMarked();
-        f32 x = width * 0.5f - 30.0f;
-        Vec3Init pos(x, kept1, kept1);
-        mark->SetVisible(visible);
-        SetPosition(mark, pos);
+        f32 h6 = 0.5f;
+        h1 = width;
+        f32 x = h1 * h6 - 30.0f;
+        Vec3Init pos(x, h2, h2);
+        back->SetVisible(visible);
+        SetPosition(back, pos);
     }
 }

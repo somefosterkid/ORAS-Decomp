@@ -132,8 +132,8 @@ static inline void TwinHeld(Unk_DllField_struct_000099D8 * temp_r0_2, u8 * temp_
 
 extern "C" s32 *sub_DllField_0000F964(Unk_DllField_vtable_00106CE0 *self, Unk_DllField_vtable_00107604 *arg1, Unk_main_vtable_005E1930 *arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, s32 arg9, s32 argA) {
     s32 arg8_c = arg8;
-    Unk_DllField_vtable_00107604 *arg1_c = arg1;
     s32 arg5_c = arg5;
+    Unk_DllField_vtable_00107604 *arg1_c = arg1;
     Vec3 sp0;
     s32 var_r2;
     Unk_DllField_struct_000099D8 *temp_r0_2;
@@ -187,7 +187,7 @@ extern "C" s32 *sub_DllField_0000F964(Unk_DllField_vtable_00106CE0 *self, Unk_Dl
         M2C_FIELD(temp_r0_2, u8 **, 0xC) = var_r0;
         temp_r0_3 = sub_DllField_00000228(temp_r0);
         {
-    sub_DllField_00000498(temp_r0_3, M2C_FIELD(temp_r0_2, u32 *, 0x10), 0x3A0U, 0);
+            sub_DllField_00000498(temp_r0_3, M2C_FIELD(temp_r0_2, u32 *, 0x10), 0x3A0U, 0);
         }
         sub_DllField_00000498(temp_r0_3, M2C_FIELD(temp_r0_2, u32 *, 0x10), 0x3B1U, 0U);
         sub_DllField_0000F50C(temp_r0, argA);

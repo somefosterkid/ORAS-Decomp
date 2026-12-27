@@ -129,18 +129,17 @@ extern "C" void sub_DllKawaigari_0001DFAC(Unk_DllKawaigari_this_0001DFAC *arg0, 
     u8 *temp_r0_2;
     u8 *temp_r0_5;
     u8 *temp_r0_6;
-    s32 kept = 5;
-temp_r0 = M2C_FIELD(((u8 *)arg0_c), s32 ***, 0x1B8);
+    temp_r0 = M2C_FIELD(((u8 *)arg0_c), s32 ***, 0x1B8);
     if (!(temp_r0 == 0)) {
-        var_r5 = M2C_FIELD(temp_r0, s16 *, 0xC);
-        goto block_3;
+        { s16 rc = M2C_FIELD(temp_r0, s16 *, 0xC); var_r5 = rc; }
+    } else {
+        var_r5 = -1;
+        goto block_4;
     }
-    var_r5 = -1;
-    goto block_4;
-block_3:
     M2C_FIELD(M2C_FIELD(temp_r0, s32 **, 0), s32 (**)(s32 **), 4)(temp_r0);
 block_4:
-    temp_r0_2 = M2C_FIELD(((u8 *)arg0_c), u8 **, 0x1BC);
+    u8 * h8 = M2C_FIELD(((u8 *)arg0_c), u8 **, 0x1BC);
+    temp_r0_2 = h8;
     M2C_FIELD(((u8 *)arg0_c), s32 ***, 0x1B8) = 0;
     if (!(temp_r0_2 == 0)) {
         M2C_FIELD(temp_r0_2, s32 *, 0x88) = 0;
@@ -207,112 +206,109 @@ block_4:
 block_8:
     goto block_76;
 sw0_0:
-    if (sub_DllKawaigari_0001F2C8(((u8 *)arg0_c), arg2) == 0) {
-        goto block_77;
-    }
-    var_r0 = sub_DllKawaigari_00000290(0x10, temp_r7);
-    if (var_r0 == 0) {
-        goto block_59;
-    }
-    u8 * val = ((u8 *)arg0_c);
-    var_r0 = sub_DllKawaigari_0001F398(var_r0, val, 0);
-    *var_r0 = &data_DllKawaigari_000E1F34;
-    goto block_59;
+    u8 * h3 = (u8 *)arg0_c;
+    if (sub_DllKawaigari_0001F2C8(((u8 *)arg0_c), arg2) != 0) {
+        var_r0 = sub_DllKawaigari_00000290(0x10, temp_r7);
+        if (var_r0 != 0) {
+            u8 * val = (h3);
+            var_r0 = sub_DllKawaigari_0001F398(var_r0, val, 0);
+            *var_r0 = &data_DllKawaigari_000E1F34;
+            goto block_59;
 sw0_13:
-    var_r0 = sub_DllKawaigari_00000290(0x10, temp_r7);
-    if (var_r0 == 0) {
-        goto block_59;
-    }
-    var_r0 = sub_DllKawaigari_0001F398(var_r0, ((u8 *)arg0_c), 0);
-    M2C_FIELD(var_r0, s32 **, 0) = &data_DllKawaigari_000E1F94;
-    (*(s32 *)&arg0_c->m_DC) = (s32) M2C_FIELD(var_r0, s32 *, 8);
-    (*(s32 *)&arg0_c->m_140) = (s32) ((*(s32 *)&arg0_c->m_140) | 0x20);
-    M2C_FIELD(var_r0, s32 **, 0) = &data_DllKawaigari_000E214C;
-    goto block_59;
+            var_r0 = sub_DllKawaigari_00000290(0x10, temp_r7);
+            if (var_r0 != 0) {
+                var_r0 = sub_DllKawaigari_0001F398(var_r0, ((u8 *)arg0_c), 0);
+                s32 * h1 = (s32 *)&arg0_c->m_DC;
+                s32 * h4 = (s32 *)&arg0_c->m_140;
+                M2C_FIELD(var_r0, s32 **, 0) = &data_DllKawaigari_000E1F94;
+                (*h1) = (s32) M2C_FIELD(var_r0, s32 *, 8);
+                (*(s32 *)&arg0_c->m_140) = (s32) ((*h4) | 0x20);
+                M2C_FIELD(var_r0, s32 **, 0) = &data_DllKawaigari_000E214C;
+                goto block_59;
 sw0_14:
-    var_r0 = sub_DllKawaigari_00000290(0x38, temp_r7);
-    if (var_r0 == 0) {
-        goto block_59;
-    }
-    var_r0 = sub_DllKawaigari_0001F398(var_r0, ((u8 *)arg0_c), 0);
-    M2C_FIELD(var_r0, s32 **, 0) = &data_DllKawaigari_000E1F94;
-    (*(s32 *)&arg0_c->m_DC) = (s32) M2C_FIELD(var_r0, s32 *, 8);
-    (*(s32 *)&arg0_c->m_140) = (s32) ((*(s32 *)&arg0_c->m_140) | 0x20);
-    M2C_FIELD(var_r0, s32 **, 0) = &data_DllKawaigari_000E208C;
-    goto block_59;
+                var_r0 = sub_DllKawaigari_00000290(0x38, temp_r7);
+                if (var_r0 == 0) {
+                    goto block_59;
+                }
+                var_r0 = sub_DllKawaigari_0001F398(var_r0, ((u8 *)arg0_c), 0);
+                M2C_FIELD(var_r0, s32 **, 0) = &data_DllKawaigari_000E1F94;
+                (*(s32 *)&arg0_c->m_DC) = (s32) M2C_FIELD(var_r0, s32 *, 8);
+                (*(s32 *)&arg0_c->m_140) = (s32) ((*(s32 *)&arg0_c->m_140) | 0x20);
+                M2C_FIELD(var_r0, s32 **, 0) = &data_DllKawaigari_000E208C;
+                goto block_59;
 sw0_17:
 sw0_18:
 sw0_19:
-    var_r0 = sub_DllKawaigari_00000290(0xA0, temp_r7);
-    if (var_r0 == 0) {
-        goto block_59;
-    }
-    var_r0 = sub_DllKawaigari_00039930(var_r0, ((u8 *)arg0_c), arg1 + 5);
-    goto block_59;
+                var_r0 = sub_DllKawaigari_00000290(0xA0, temp_r7);
+                if (var_r0 == 0) {
+                    goto block_59;
+                }
+                var_r0 = sub_DllKawaigari_00039930(var_r0, ((u8 *)arg0_c), arg1 + 5);
+                goto block_59;
 sw0_15:
-    temp_r0_3 = sub_DllKawaigari_00000290(0x10, temp_r7);
-    if (temp_r0_3 == 0) {
-        goto block_53;
-    }
-    var_r7 = 0;
-    temp_r0_4 = sub_DllKawaigari_0001F398(temp_r0_3, ((u8 *)arg0_c), 0);
-    var_r5_2 = temp_r0_4;
-    M2C_FIELD(temp_r0_4, s32 **, 0) = &data_DllKawaigari_000E1F94;
-    (*(s32 *)&arg0_c->m_DC) = (s32) M2C_FIELD(temp_r0_4, s32 *, 8);
-    (*(s32 *)&arg0_c->m_140) = (s32) ((*(s32 *)&arg0_c->m_140) | 0x20);
-    M2C_FIELD(temp_r0_4, s32 **, 0) = &data_DllKawaigari_000E1F7C;
-    temp_r0_5 = M2C_FIELD(temp_r0_4, u8 **, 4);
-    if (!((M2C_FIELD(temp_r0_5, u16 *, 0x4A) - 2) == 0)) {
-        temp_r0_6 = temp_r0_5 + 4;
-if (!((M2C_FIELD(temp_r0_6, f32 *, 0x1c) - 1.0f) > M2C_FIELD(temp_r0_6, f32 *, 0x14))) {
-            goto block_52;
-        }
-    }
+                temp_r0_3 = sub_DllKawaigari_00000290(0x10, temp_r7);
+                if (temp_r0_3 != 0) {
+                    var_r7 = 0;
+                    temp_r0_4 = sub_DllKawaigari_0001F398(temp_r0_3, ((u8 *)arg0_c), 0);
+                    var_r5_2 = temp_r0_4;
+                    M2C_FIELD(temp_r0_4, s32 **, 0) = &data_DllKawaigari_000E1F94;
+                    (*(s32 *)&arg0_c->m_DC) = (s32) M2C_FIELD(temp_r0_4, s32 *, 8);
+                    (*(s32 *)&arg0_c->m_140) = (s32) ((*(s32 *)&arg0_c->m_140) | 0x20);
+                    M2C_FIELD(temp_r0_4, s32 **, 0) = &data_DllKawaigari_000E1F7C;
+                    temp_r0_5 = M2C_FIELD(temp_r0_4, u8 **, 4);
+                    if (!((M2C_FIELD(temp_r0_5, u16 *, 0x4A) - 2) == 0)) {
+                        temp_r0_6 = temp_r0_5 + 4;
+                        if (!((M2C_FIELD(temp_r0_6, f32 *, 0x1c) - 1.0f) > M2C_FIELD(temp_r0_6, f32 *, 0x14))) {
+                            goto block_52;
+                        }
+                    }
 block_49:
-    M2C_FIELD(((u8 *)arg0_c), s32 ***, 0x1B8) = var_r5_2;
-    goto block_77;
+                    M2C_FIELD(((u8 *)arg0_c), s32 ***, 0x1B8) = var_r5_2;
+                    goto block_77;
 sw0_16:
-    temp_r0_7 = sub_DllKawaigari_00000290(0x10, temp_r7);
-    if (temp_r0_7 == 0) {
-        goto block_53;
-    }
-    int kHeld19 = 0x19;
-    var_r7 = kHeld19;
-    temp_r0_8 = sub_DllKawaigari_0001F398(temp_r0_7, ((u8 *)arg0_c), 0);
-    var_r5_2 = temp_r0_8;
-    M2C_FIELD(temp_r0_8, s32 **, 0) = &data_DllKawaigari_000E1F94;
-    (*(s32 *)&arg0_c->m_DC) = (s32) M2C_FIELD(temp_r0_8, s32 *, 8);
-    (*(s32 *)&arg0_c->m_140) = (s32) ((*(s32 *)&arg0_c->m_140) | 0x20);
-    M2C_FIELD(temp_r0_8, s32 **, 0) = &data_DllKawaigari_000E1F7C;
+                    temp_r0_7 = sub_DllKawaigari_00000290(0x10, temp_r7);
+                    if (temp_r0_7 == 0) {
+                        goto block_53;
+                    }
+                    int kHeld19 = 0x19;
+                    var_r7 = kHeld19;
+                    temp_r0_8 = sub_DllKawaigari_0001F398(temp_r0_7, ((u8 *)arg0_c), 0);
+                    var_r5_2 = temp_r0_8;
+                    M2C_FIELD(temp_r0_8, s32 **, 0) = &data_DllKawaigari_000E1F94;
+                    (*(s32 *)&arg0_c->m_DC) = (s32) M2C_FIELD(temp_r0_8, s32 *, 8);
+                    (*(s32 *)&arg0_c->m_140) = (s32) ((*(s32 *)&arg0_c->m_140) | 0x20);
+                    M2C_FIELD(temp_r0_8, s32 **, 0) = &data_DllKawaigari_000E1F7C;
 block_52:
-    sub_DllKawaigari_0001F2C8(((u8 *)arg0_c), var_r7);
-    goto block_49;
+                    sub_DllKawaigari_0001F2C8(((u8 *)arg0_c), var_r7);
+                    goto block_49;
+                }
 block_53:
-    var_r5_2 = 0;
-    goto block_49;
+                var_r5_2 = 0;
+                goto block_49;
 sw0_20:
-    if (var_r5 == 0x14) {
-        goto block_77;
-    }
-    var_r0 = sub_DllKawaigari_00000290(0x2C, temp_r7);
-    if (!(var_r0 == 0)) {
-        goto block_58;
-    }
-    goto block_59;
-block_58:
-    var_r0 = sub_DllKawaigari_0003A108(var_r0, ((u8 *)arg0_c));
+                if (var_r5 == 0x14) {
+                    goto block_77;
+                }
+                void * h6 = temp_r7;
+                var_r0 = sub_DllKawaigari_00000290(0x2C, h6);
+                if (var_r0 == 0) {
+                    goto block_59;
+                }
+                var_r0 = sub_DllKawaigari_0003A108(var_r0, ((u8 *)arg0_c));
+            }
+        }
 block_59:
-    M2C_FIELD(((u8 *)arg0_c), s32 ***, 0x1B8) = var_r0;
-    goto block_77;
+        M2C_FIELD(((u8 *)arg0_c), s32 ***, 0x1B8) = var_r0;
+        goto block_77;
 sw0_27:
-    var_r0 = sub_DllKawaigari_00000290(0x14, temp_r7);
-    if (var_r0 == 0) {
+        var_r0 = sub_DllKawaigari_00000290(0x14, temp_r7);
+        if (var_r0 == 0) {
+            goto block_59;
+        }
+        u8 * val_2 = ((u8 *)arg0_c);
+        var_r0 = sub_DllKawaigari_0001F398(var_r0, val_2, 0);
+        *var_r0 = &data_DllKawaigari_000E1F1C;
         goto block_59;
-    }
-    u8 * val_2 = ((u8 *)arg0_c);
-    var_r0 = sub_DllKawaigari_0001F398(var_r0, val_2, 0);
-    *var_r0 = &data_DllKawaigari_000E1F1C;
-    goto block_59;
 sw0_1:
 sw0_2:
 sw0_3:
@@ -320,95 +316,100 @@ sw0_4:
 sw0_5:
 sw0_6:
 sw0_7:
-    var_r0 = sub_DllKawaigari_00000290(0x10, temp_r7);
-    if (var_r0 == 0) {
+        var_r0 = sub_DllKawaigari_00000290(0x10, temp_r7);
+        if (var_r0 == 0) {
+            goto block_59;
+        }
+        temp_r0_9 = sub_DllKawaigari_0001F398(var_r0, ((u8 *)arg0_c), 0);
+        *temp_r0_9 = &data_DllKawaigari_000E1F04;
+        sub_DllKawaigari_0001F2C8(((u8 *)arg0_c), 0);
+        var_r0 = temp_r0_9;
         goto block_59;
-    }
-    temp_r0_9 = sub_DllKawaigari_0001F398(var_r0, ((u8 *)arg0_c), 0);
-    *temp_r0_9 = &data_DllKawaigari_000E1F04;
-    sub_DllKawaigari_0001F2C8(((u8 *)arg0_c), 0);
-    var_r0 = temp_r0_9;
-    goto block_59;
 sw0_8:
-    var_r0 = sub_DllKawaigari_00000290(0x10, temp_r7);
-    if (var_r0 == 0) {
+        var_r0 = sub_DllKawaigari_00000290(0x10, temp_r7);
+        if (var_r0 == 0) {
+            goto block_59;
+        }
+        temp_r0_10 = sub_DllKawaigari_0001F398(var_r0, ((u8 *)arg0_c), 0);
+        *temp_r0_10 = &data_DllKawaigari_000E1FDC;
+        sub_DllKawaigari_0001F2C8(((u8 *)arg0_c), 5);
+        var_r0 = temp_r0_10;
         goto block_59;
-    }
-    temp_r0_10 = sub_DllKawaigari_0001F398(var_r0, ((u8 *)arg0_c), 0);
-    *temp_r0_10 = &data_DllKawaigari_000E1FDC;
-    sub_DllKawaigari_0001F2C8(((u8 *)arg0_c), kept);
-    var_r0 = temp_r0_10;
-    goto block_59;
 sw0_9:
-    var_r0 = sub_DllKawaigari_00000290(0x10, temp_r7);
-    if (var_r0 == 0) {
+        var_r0 = sub_DllKawaigari_00000290(0x10, temp_r7);
+        s32 h2 = 7;
+        if (var_r0 == 0) {
+            goto block_59;
+        }
+        temp_r0_11 = sub_DllKawaigari_0001F398(var_r0, ((u8 *)arg0_c), 0);
+        *temp_r0_11 = &data_DllKawaigari_000E1FDC;
+        sub_DllKawaigari_0001F2C8(((u8 *)arg0_c), h2);
+        var_r0 = temp_r0_11;
         goto block_59;
-    }
-    temp_r0_11 = sub_DllKawaigari_0001F398(var_r0, ((u8 *)arg0_c), 0);
-    *temp_r0_11 = &data_DllKawaigari_000E1FDC;
-    sub_DllKawaigari_0001F2C8(((u8 *)arg0_c), 7);
-    var_r0 = temp_r0_11;
-    goto block_59;
 sw0_21:
-    var_r0 = sub_DllKawaigari_00000290(0x24, temp_r7);
-    if (var_r0 == 0) {
+        var_r0 = sub_DllKawaigari_00000290(0x24, temp_r7);
+        if (var_r0 == 0) {
+            goto block_59;
+        }
+        u8 * val_3 = ((u8 *)arg0_c);
+        var_r0 = sub_DllKawaigari_0001F398(var_r0, val_3, 0);
+        *var_r0 = &data_DllKawaigari_000E2134;
         goto block_59;
-    }
-    u8 * val_3 = ((u8 *)arg0_c);
-    var_r0 = sub_DllKawaigari_0001F398(var_r0, val_3, 0);
-    *var_r0 = &data_DllKawaigari_000E2134;
-    goto block_59;
 sw0_23:
-    var_r0 = sub_DllKawaigari_00000290(0x18, temp_r7);
-    if (var_r0 == 0) {
+        var_r0 = sub_DllKawaigari_00000290(0x18, temp_r7);
+        if (var_r0 == 0) {
+            goto block_59;
+        }
+        temp_r0_12 = sub_DllKawaigari_0001F398(var_r0, ((u8 *)arg0_c), 0);
+        s32 * *count = &M2C_FIELD(temp_r0_12, s32 **, 0);
+        (*count) = &data_DllKawaigari_000E1F94;
+        u32 * h0 = &arg0_c->m_DC;
+        (*(s32 *)h0) = (s32) M2C_FIELD(temp_r0_12, s32 *, 8);
+        (*(s32 *)&arg0_c->m_140) = (s32) ((*(s32 *)&arg0_c->m_140) | 0x20);
+        (*count) = &data_DllKawaigari_000E1FC4;
+        M2C_FIELD(temp_r0_12, s32 *, 0x10) = 0;
+        M2C_FIELD(temp_r0_12, s32 *, 0x14) = 0;
+        sub_DllKawaigari_0001F2C8(((u8 *)arg0_c), 0);
+        var_r0 = temp_r0_12;
         goto block_59;
-    }
-    temp_r0_12 = sub_DllKawaigari_0001F398(var_r0, ((u8 *)arg0_c), 0);
-    s32 * *count = &M2C_FIELD(temp_r0_12, s32 **, 0);
-    (*count) = &data_DllKawaigari_000E1F94;
-    (*(s32 *)&arg0_c->m_DC) = (s32) M2C_FIELD(temp_r0_12, s32 *, 8);
-    (*(s32 *)&arg0_c->m_140) = (s32) ((*(s32 *)&arg0_c->m_140) | 0x20);
-    (*count) = &data_DllKawaigari_000E1FC4;
-    M2C_FIELD(temp_r0_12, s32 *, 0x10) = 0;
-    M2C_FIELD(temp_r0_12, s32 *, 0x14) = 0;
-    sub_DllKawaigari_0001F2C8(((u8 *)arg0_c), 0);
-    var_r0 = temp_r0_12;
-    goto block_59;
 sw0_22:
-    var_r0 = sub_DllKawaigari_00000290(0x10, temp_r7);
-    if (var_r0 == 0) {
+        var_r0 = sub_DllKawaigari_00000290(0x10, temp_r7);
+        if (var_r0 == 0) {
+            goto block_59;
+        }
+        temp_r0_13 = sub_DllKawaigari_0001F398(var_r0, ((u8 *)arg0_c), 0);
+        s32 ** temp_r0_13_in = temp_r0_13;
+        s32 * h7 = (s32 *)&arg0_c->m_DC;
+        M2C_FIELD(temp_r0_13_in, s32 **, 0) = &data_DllKawaigari_000E1F94;
+        (*h7) = (s32) M2C_FIELD(temp_r0_13, s32 *, 8);
+        (*(s32 *)&arg0_c->m_140) = (s32) ((*(s32 *)&arg0_c->m_140) | 0x20);
+        M2C_FIELD(temp_r0_13, s32 **, 0) = &data_DllKawaigari_000E20D4;
+        sub_DllKawaigari_0001F2C8(((u8 *)arg0_c), 0);
+        var_r0 = temp_r0_13;
+        arg0_c->m_128 = 16.0f;
         goto block_59;
-    }
-    temp_r0_13 = sub_DllKawaigari_0001F398(var_r0, ((u8 *)arg0_c), 0);
-    s32 ** temp_r0_13_in = temp_r0_13;
-    M2C_FIELD(temp_r0_13_in, s32 **, 0) = &data_DllKawaigari_000E1F94;
-    (*(s32 *)&arg0_c->m_DC) = (s32) M2C_FIELD(temp_r0_13, s32 *, 8);
-    (*(s32 *)&arg0_c->m_140) = (s32) ((*(s32 *)&arg0_c->m_140) | 0x20);
-    M2C_FIELD(temp_r0_13, s32 **, 0) = &data_DllKawaigari_000E20D4;
-    sub_DllKawaigari_0001F2C8(((u8 *)arg0_c), 0);
-    var_r0 = temp_r0_13;
-    arg0_c->m_128 = 16.0f;
-    goto block_59;
 sw0_24:
-    var_r0 = sub_DllKawaigari_00000290(0x10, temp_r7);
-    if (var_r0 == 0) {
+        var_r0 = sub_DllKawaigari_00000290(0x10, temp_r7);
+        if (var_r0 == 0) {
+            goto block_59;
+        }
+        temp_r0_14 = sub_DllKawaigari_0001F398(var_r0, ((u8 *)arg0_c), 0);
+        s32 ** temp_r0_14_in = temp_r0_14;
+        M2C_FIELD(temp_r0_14_in, s32 **, 0) = &data_DllKawaigari_000E1F94;
+        (*(s32 *)&arg0_c->m_DC) = (s32) M2C_FIELD(temp_r0_14, s32 *, 8);
+        (*(s32 *)&arg0_c->m_140) = (s32) ((*(s32 *)&arg0_c->m_140) | 0x20);
+        s32 ** h5 = temp_r0_14;
+        M2C_FIELD(h5, s32 **, 0) = &data_DllKawaigari_000E1FAC;
+        sub_DllKawaigari_0001F2C8(((u8 *)arg0_c), (u16)0x19);
+        var_r0 = temp_r0_14;
         goto block_59;
-    }
-    temp_r0_14 = sub_DllKawaigari_0001F398(var_r0, ((u8 *)arg0_c), 0);
-    s32 ** temp_r0_14_in = temp_r0_14;
-    M2C_FIELD(temp_r0_14_in, s32 **, 0) = &data_DllKawaigari_000E1F94;
-    (*(s32 *)&arg0_c->m_DC) = (s32) M2C_FIELD(temp_r0_14, s32 *, 8);
-    (*(s32 *)&arg0_c->m_140) = (s32) ((*(s32 *)&arg0_c->m_140) | 0x20);
-    M2C_FIELD(temp_r0_14, s32 **, 0) = &data_DllKawaigari_000E1FAC;
-    sub_DllKawaigari_0001F2C8(((u8 *)arg0_c), kHeld19);
-    var_r0 = temp_r0_14;
-    goto block_59;
 sw0_10:
 sw0_11:
 sw0_12:
 sw0_26:
 block_76:
-    sub_DllKawaigari_00000240(0, 0, 0);
+        sub_DllKawaigari_00000240(0, 0, 0);
+    }
 block_77:
     temp_r0_15 = M2C_FIELD(((u8 *)arg0_c), s32 ***, 0x1B8);
     if (!(temp_r0_15 == 0)) {

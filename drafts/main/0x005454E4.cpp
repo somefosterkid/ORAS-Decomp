@@ -12,6 +12,7 @@ static __forceinline f32 FrameOf(const Key *k) { return k->frame; }
 static __forceinline f32 ValueOf(const Key *k) { return k->value; }
 
 extern "C" bool sub_main_005454E4(const Curve *curve, Unk_FloatSegment *segment, f32 frame) {
+    Unk_FloatSegment * h0 = segment;
     const Unk_FloatCurve<Unk_CurveKeyUnified96> *curve_t = (const Unk_FloatCurve<Unk_CurveKeyUnified96> *)curve;
     const Key *key;
     s32 loop;
@@ -68,5 +69,5 @@ extern "C" bool sub_main_005454E4(const Curve *curve, Unk_FloatSegment *segment,
         }
         break;
     }
-    return sub_main_00547740(segment, curve, key, curve->Duration() * (f32)loop, frame);
+    return sub_main_00547740(h0, curve, key, curve->Duration() * (f32)loop, frame);
 }

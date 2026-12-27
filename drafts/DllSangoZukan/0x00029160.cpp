@@ -26,8 +26,15 @@ static inline void TwinHeld(Unk_Rec64_DllSangoZukan_00000EF0 listDesc, int kHeld
     listDesc.m_0[8] = kHeld;
 }
 
+static inline void TwinHeld(Unk_Rec100_DllSangoZukan_00000200 *elems, int kHeld)
+{
+    elems[0].m_60 = kHeld;
+}
+
 extern "C" void sub_DllSangoZukan_00029160(Unk_DllSangoZukan_struct_00029160 *self)
 {
+    Unk_DllSangoZukan_struct_00029160 * h2 = self;
+    Unk_DllSangoZukan_struct_00029160 * h1 = self;
     Unk_DllSangoZukan_struct_00029160_Anim anim;
     Unk_Rec57_DllSangoZukan_00000EE8 sizeDesc;
     Unk_Rec64_DllSangoZukan_00000EF0 listDesc;
@@ -51,29 +58,30 @@ extern "C" void sub_DllSangoZukan_00029160(Unk_DllSangoZukan_struct_00029160 *se
     void *made = sub_DllSangoZukan_00000210(0x6c, self->m_4);
     self->m_34 = made ? sub_DllSangoZukan_00000EE8(made, self->m_c, self->m_10, &sizeDesc) : 0;
     sub_DllSangoZukan_00000200(elems, sub_DllSangoZukan_000277D8, sizeof(elems[0]), 1);
-    elems[0].m_60 = 0x20;
+    TwinHeld(elems, 32);
     listDesc.m_0[0] = 0x100;
     listDesc.m_0[1] = 8;
     listDesc.m_0[2] = 8;
     listDesc.m_0[3] = 8;
     listDesc.m_0[4] = 4;
-    listDesc.m_0[5] = 0x100;
+    listDesc.m_0[5] = 0xd4;
     listDesc.m_0[6] = 8;
     listDesc.m_0[7] = 8;
     TwinHeld(listDesc, 8);
     listDesc.m_0[9] = 8;
-    listDesc.m_0[10] = 0;
+    listDesc.m_0[34] = 0;
     listDesc.m_0[11] = 0;
     listDesc.m_0[12] = 1;
     listDesc.m_38 = 0xf;
     listDesc.m_3C = 0;
     listDesc.m_34 = elems[0].m_0;
     void *list = sub_DllSangoZukan_00000210(0x54, self->m_4);
-    if (list) {
-        self->m_38 = sub_DllSangoZukan_00000EF0(list, self->m_10, &listDesc, self->m_c);
-        desc.m_0 = 2;
-    } else {
-        self->m_38 = 0;
+    {
+        if (list) {
+            h2->m_38 = sub_DllSangoZukan_00000EF0(list, h2->m_10, &listDesc, h2->m_c);
+        } else {
+            self->m_38 = 0;
+        }
         desc.m_0 = 2;
     }
     desc.m_4 = 0x200;
@@ -96,8 +104,9 @@ extern "C" void sub_DllSangoZukan_00029160(Unk_DllSangoZukan_struct_00029160 *se
     desc.m_44 = 4;
     void *a = sub_DllSangoZukan_000004E0(self->m_1c);
     void *b = sub_DllSangoZukan_000004E8(self->m_1c, 0);
+    void * h3 = a;
     {
-        void *res = sub_DllSangoZukan_000004F0(a, b);
+        void *res = sub_DllSangoZukan_000004F0(h3, b);
         desc.m_14 = 0x30000;
         desc.m_20 = sub_DllSangoZukan_00000EF8(res);
     }
@@ -105,11 +114,14 @@ extern "C" void sub_DllSangoZukan_00029160(Unk_DllSangoZukan_struct_00029160 *se
     desc.m_44 = 0;
     Unk_DllSangoZukan_struct_00029160_Desc *desc_at = &desc;
     sub_DllSangoZukan_00000F00(self->m_38, self->m_c, self->m_10, 4, desc_at, 0, 1);
-    sub_DllSangoZukan_00000F08(&anim);
+    Unk_DllSangoZukan_struct_00029160_Anim *anim_at = &anim;
+    Unk_DllSangoZukan_struct_00029160_Anim *anim_at_s = anim_at;
+    sub_DllSangoZukan_00000F08(anim_at);
     anim.m_0 = 5;
     anim.m_4 = 1;
     anim.m_8 = 5;
-    sub_DllSangoZukan_00000F10(self->m_38, self->m_c, self->m_10, &anim, self->m_1c, 0);
-    { f32 k0 = 0.4f; sub_DllSangoZukan_00000F18(self->m_38, 0.4f, k0, 0.4f, 0.0f);
+    sub_DllSangoZukan_00000F10(self->m_38, self->m_c, self->m_10, anim_at_s, self->m_1c, 0);
+    f32 h0 = 0.4f;
+    { f32 k0 = 0.4f; f32 k1 = 0.4f; f32 k2 = 0.0f; sub_DllSangoZukan_00000F18(h1->m_38, h0, k0, k1, k2);
      }self->m_74++;
 }

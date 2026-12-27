@@ -84,6 +84,13 @@ template <class T, class U> static inline T M2C_bitcast(U x) { return sizeof(T) 
 
 extern "C" s32 sub_0014EA9C(u32 a, u32 b, u32 c);
 
+static __forceinline bool Ask1(s32 temp_ip_2) {
+    if (temp_ip_2 == 0) {
+        return true;
+    }
+    return false;
+}
+
 extern "C" void sub_main_0046A83C(s32 arg0, s32 arg1, s32 arg2) {
     s32 temp_ip_2;
     s32 temp_r4;
@@ -105,15 +112,16 @@ extern "C" void sub_main_0046A83C(s32 arg0, s32 arg1, s32 arg2) {
         temp_ip = (u8 *) (arg0 + (var_r3 * 8));
         if (M2C_FIELD(temp_ip, s32 *, 0x101C) == 0) {
             temp_ip_2 = M2C_FIELD(temp_ip, s32 *, 0x1020);
-            if (temp_ip_2 & 1 && temp_ip_2 != 0) {
+            if (!(temp_ip_2 & 1) || Ask1(temp_ip_2)) {
                 break;
             }
+            var_r3 += 1;
         } else {
             var_r3 += 1;
-            if (var_r3 >= 0x10) {
-                sub_0014EA9C(0, 0, 0);
-                return;
-            }
+        }
+        if (var_r3 >= 0x10) {
+            sub_0014EA9C(0, 0, 0);
+            return;
         }
     }
     temp_r0 = (u8 *) (arg0 + (var_r3 * 8) + 0x1000);

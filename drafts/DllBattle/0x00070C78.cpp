@@ -3,7 +3,7 @@
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
-#include "DllBattle/Unk_DllBattle_struct_00005E64_A1.h"
+#include "DllBattle/Unk_DllBattle_PokeParam.h"
 #include "DllBattle/Unk_DllBattle_NodeList.h"
 
 // true if entry i exists
@@ -94,17 +94,17 @@ template <class T, class U> static inline T M2C_bitcast(U x) { return sizeof(T) 
 
 extern "C" u32 sub_DllBattle_000003E0(void *rng, u32 max);
 extern "C" s32 sub_DllBattle_00000420(int, u16);
-extern "C" s32 sub_DllBattle_0006DDDC(u8 *, Unk_DllBattle_struct_00005E64_A1 *, s32, int);
+extern "C" s32 sub_DllBattle_0006DDDC(u8 *, Unk_DllBattle_PokeParam *, s32, int);
 extern "C" s32 sub_DllBattle_000715CC(s32);
 extern "C" s32 sub_DllBattle_00071668(int);
 extern "C" s32 sub_DllBattle_000716F0(u8 *, int);
 extern "C" s32 sub_DllBattle_00071748(int, int);
 extern "C" s32 sub_DllBattle_0007180C(...);
 extern "C" s32 sub_DllBattle_000718D0(u32);
-extern "C" s32 sub_DllBattle_00075DB4(Unk_DllBattle_struct_00005E64_A1 *self, u32);
+extern "C" s32 sub_DllBattle_00075DB4(Unk_DllBattle_PokeParam *self, u32);
 extern "C" s32 sub_DllBattle_0007A770(...);
-extern "C" u32 sub_DllBattle_0007A8BC(Unk_DllBattle_struct_00005E64_A1 *self, u32);
-extern "C" u32 sub_DllBattle_0007A934(Unk_DllBattle_struct_00005E64_A1 *self, u32);
+extern "C" u32 sub_DllBattle_0007A8BC(Unk_DllBattle_PokeParam *self, u32);
+extern "C" u32 sub_DllBattle_0007A934(Unk_DllBattle_PokeParam *self, u32);
 extern "C" Unk_DllBattle_NodeMgr data_DllBattle_001092B0;
 
 
@@ -115,11 +115,12 @@ extern "C" Unk_DllBattle_NodeMgr data_DllBattle_001092B0;
 
 
 
-static s32 sub_DllBattle_00070C78_body(u8 *arg0, Unk_DllBattle_struct_00005E64_A1 *arg1, s32 arg2, s32 k0) {
+static s32 sub_DllBattle_00070C78_body(u8 *arg0, Unk_DllBattle_PokeParam *arg1, s32 arg2, s32 k0) {
+    Unk_DllBattle_PokeParam *arg1_s2 = arg1;
     u8 *arg0_c;
-    Unk_DllBattle_struct_00005E64_A1 *arg1_c;
+    Unk_DllBattle_PokeParam *arg1_c;
     u8 *temp_r0_3_20;
-    Unk_DllBattle_struct_00005E64_A1 *temp_r8;
+    Unk_DllBattle_PokeParam *temp_r8;
     s32 temp_r0_2;
     s32 var_r5;
     u16 temp_r1;
@@ -134,13 +135,14 @@ static s32 sub_DllBattle_00070C78_body(u8 *arg0, Unk_DllBattle_struct_00005E64_A
         if (sub_DllBattle_00075DB4(arg1, 7U) != 0) {
             var_r5 = 1;
         } else {
-            arg1_c = arg1;
+            Unk_DllBattle_PokeParam * arg1_in = arg1;
+            arg1_c = arg1_in;
             temp_r0 = sub_DllBattle_0007A934(arg1_c, 0xDU);
             if (temp_r0 == 0) {
                 var_r5 = 0;
             } else {
                 sub_DllBattle_000718D0(temp_r0);
-                sub_DllBattle_0007180C(2, arg1->m_19);
+                sub_DllBattle_0007180C(2, arg1_in->m_19);
                 const s32 &k = 0x53;
                 const s32 &k_2 = 0;
                 sub_DllBattle_00071748(k, k_2);
@@ -158,9 +160,9 @@ static s32 sub_DllBattle_00070C78_body(u8 *arg0, Unk_DllBattle_struct_00005E64_A
             temp_r0_3 = M2C_FIELD(arg0_c, u8 **, 8);
             temp_r0_3_20 = temp_r0_3 + 0x20;
             if (!(!IsIndexValid(0, (u32) M2C_FIELD((temp_r0_3_20), u8 *, 0x18)))) {
-                temp_r8 = M2C_FIELD(temp_r0_3_20, Unk_DllBattle_struct_00005E64_A1 **, 0x0);
+                temp_r8 = M2C_FIELD(temp_r0_3_20, Unk_DllBattle_PokeParam **, 0x0);
                 if (temp_r8 != 0) {
-                    temp_r6 = (u16) sub_DllBattle_0007A8BC(arg1, 0xCU);
+                    temp_r6 = (u16) sub_DllBattle_0007A8BC(arg1_s2, 0xCU);
                     temp_r1 = (u16) sub_DllBattle_0007A8BC(temp_r8, 0xCU);
                     if (!((u32) temp_r6 > (u32) temp_r1)) {
                         temp_r6_2 = ((s32) (sub_DllBattle_00000420(temp_r6 << 0xC, temp_r1) << 7) >> 0xC) + (M2C_FIELD(arg0_c, u8 *, 0x108F) * 0x1E);
@@ -172,10 +174,10 @@ static s32 sub_DllBattle_00070C78_body(u8 *arg0, Unk_DllBattle_struct_00005E64_A
             }
         }
     }
-    Unk_DllBattle_struct_00005E64_A1 *arg1_s = arg1;
-    return sub_DllBattle_0006DDDC(arg0_c, arg1_s, var_r5, 0);
+    return sub_DllBattle_0006DDDC(arg0_c, arg1_s2, var_r5, 0);
 }
 
-extern "C" s32 sub_DllBattle_00070C78(Unk_DllBattle_struct_00005E64_A1 * arg1, s32 arg2, u8 * arg0) {
-    return sub_DllBattle_00070C78_body(arg0, arg1, arg2, 0);
+extern "C" s32 sub_DllBattle_00070C78(Unk_DllBattle_PokeParam * arg1, s32 arg2, u8 * arg0) {
+    s32 h0 = arg2;
+    return sub_DllBattle_00070C78_body(arg0, arg1, h0, 0);
 }

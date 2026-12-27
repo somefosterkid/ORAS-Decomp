@@ -12,26 +12,29 @@ typedef unsigned long long ulonglong; typedef long long longlong; typedef unsign
 extern int *data_006172DC;
 extern "C" void sub_DllPuzzle_000067F0(u8 *param_1,int param_2,uint param_3)
 {
-  uint param_3_c78 = param_3;
-  int param_2_c47 = param_2;
-  int rp19_0;
-  int *piVar2;
-  int iVar4;
-  int iVar5;
-  
-  piVar2 = (int *)(**(code **)(**(int **)(param_1 + 0x44) + 0x24))(*(int **)(param_1 + 0x44));
-  
-  piVar2 = nw::ut::CheckedCast(piVar2, &data_006172DC);
-  iVar5 = *(int *)(*(int *)(piVar2[0x59] + param_2_c47 * 4) + 0x48);
-  rp19_0 = iVar5 + 0x288;
-  if (!(*(int *)(rp19_0) == 0)) {
-    iVar4 = rp19_0 + *(int *)(rp19_0);
-  }
-  else {
-    iVar4 = 0;
-  }
-  *(uint *)(iVar4 + 0x90) = *(uint *)(iVar4 + 0x90) & 0xfffffff0 | param_3_c78 & 0xf;
-  *(undefined4 *)(iVar5 + 0x2c8) = 0;
-  return;
+    int h2 = param_2;
+    h2 = h2;
+    int rp19_0;
+    int *piVar2;
+    int iVar4;
+    int iVar5;
+    uint param_3_c78 = param_3;
+    piVar2 = (int *)(**(code **)(**(int **)(param_1 + 0x44) + 0x24))(*(int **)(param_1 + 0x44));
+    piVar2 = nw::ut::CheckedCast(piVar2, &data_006172DC);
+    u32 h0 = param_3_c78 & 0xf;
+    iVar5 = *(int *)(*(int *)(piVar2[0x59] + h2 * 4) + 0x48);
+    rp19_0 = iVar5 + 0x288;
+    if (!(*(int *)(rp19_0) == 0)) {
+        rp19_0 = rp19_0;
+        int h3 = rp19_0;
+        iVar4 = h3 + *(int *)(h3);
+    } else {
+        iVar4 = 0;
+    }
+    s32 h1 = 0;
+    s32 h4 = iVar4 + 0x90;
+    *(uint *)(h4) = *(uint *)(h4) & 0xfffffff0 | h0;
+    *(undefined4 *)(iVar5 + 0x2c8) = h1;
+    return;
 }
 

@@ -86,6 +86,7 @@ static __forceinline f32 Wave(f32 w) {
 
 extern "C" void sub_main_0034903C(Unk_Ribbon_0034903C *self, s32 segment, const Vec3 &p0, const Vec3 &p1,
                                   const Vec3 &p2, const Vec3 &p3, const Vec4 &color0, const Vec4 &color1) {
+    f32 h1 = 2.0f;
     const Vec3 &pos = self->m_0[5];
     const Vec4 &tint = self->m_48[5];
     Vec3 dir;
@@ -95,9 +96,10 @@ extern "C" void sub_main_0034903C(Unk_Ribbon_0034903C *self, s32 segment, const 
         Vec3 tan;
         nw::math::VEC3Sub(&tan, &p3, &p1);
         nw::math::VEC3Normalize(&tan, &tan);
-        f32 t = ((p2.x - p0.x) * dir.y - (p1.y - p0.y) * dir.x) / (tan.y * dir.x - tan.x * dir.y);
+        f32 t = ((p1.x - p0.x) * dir.y - (p1.y - p0.y) * dir.x) / (tan.y * dir.x - dir.y * tan.x);
         nw::math::VEC3Scale(&tan, &tan, t);
         s32 base = segment * 8;
+        Unk_Ribbon_0034903C * h0 = self;
         {
             Vec3 mid;
             nw::math::VEC3Add(&mid, &p1, &tan);
@@ -109,11 +111,11 @@ extern "C" void sub_main_0034903C(Unk_Ribbon_0034903C *self, s32 segment, const 
                 u *= 0.25f;
                 f32 u_in = u;
                 f32 w = 1.0f - sub_main_001911E8(1.0f - u_in, 2.0f);
-                Lerp(self->m_points[base + 1 + i], p1, mid, w);
+                Lerp(h0->m_points[i + (base + 1)], p1, mid, w);
             }
             for (s32 i = 0; i < 3; i++) {
-                f32 w = sub_main_001911E8((i + 1) * 0.25f, 2.0f);
-                Lerp(self->m_points[base + 5 + i], mid, p2, w);
+                f32 w = sub_main_001911E8((i + 1) * 0.25f, h1);
+                Lerp(self->m_points[i + (base + 5)], mid, p2, w);
             }
         }
     }

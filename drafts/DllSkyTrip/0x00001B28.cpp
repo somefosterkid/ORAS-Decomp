@@ -36,25 +36,30 @@ extern "C" void sub_DllSkyTrip_00001B28(u8 *arg0) {
             M2C_FIELD(var_r4, SkyTripWords3 *, 0x2C) = M2C_FIELD(var_r4, SkyTripWords3 *, 0x20);
             temp_r0_2 = M2C_FIELD(var_r4, u8 **, 0x10);
             if (temp_r0_2 != 0) {
-                sub_DllSkyTrip_00000290(temp_r0_2, var_r4 + 0x20);
-                sub_DllSkyTrip_00000298(&sp0, &sp4, M2C_FIELD(var_r4, f32 *, 0x3C) * 40.743664f);
+                u8 * h3 = var_r4;
+                sub_DllSkyTrip_00000290(temp_r0_2, h3 + 0x20);
+                sub_DllSkyTrip_00000298(&sp0, &sp4, M2C_FIELD(h3, f32 *, 0x3C) * 40.743664f);
+                f32 h4 = 0.0f;
                 f32 vb = sp4;
-                temp_r0_3 = M2C_FIELD(var_r4, u8 **, 0x10);
+                temp_r0_3 = M2C_FIELD(h3, u8 **, 0x10);
                 f32 va = sp0;
                 M2C_FIELD(temp_r0_3, f32 *, 0x100) = vb;
-                M2C_FIELD(temp_r0_3, f32 *, 0x104) = 0.0f;
+                f32 h0 = 1.0f;
+                M2C_FIELD(temp_r0_3, f32 *, 0x104) = h4;
+                f32 h2 = -va;
                 M2C_FIELD(temp_r0_3, f32 *, 0x108) = va;
-                M2C_FIELD(temp_r0_3, f32 *, 0x10C) = 0.0f;
-                M2C_FIELD(temp_r0_3, f32 *, 0x110) = 0.0f;
-                M2C_FIELD((temp_r0_3 + 0x110), f32 *, 4) = 1.0f;
-                M2C_FIELD(temp_r0_3, f32 *, 0x118) = 0.0f;
-                M2C_FIELD(temp_r0_3, f32 *, 0x11C) = 0.0f;
-                M2C_FIELD(temp_r0_3, f32 *, 0x120) = (f32) -va;
-                M2C_FIELD(temp_r0_3, f32 *, 0x124) = 0.0f;
-                M2C_FIELD(temp_r0_3, f32 *, 0x128) = vb;
-                M2C_FIELD(temp_r0_3, f32 *, 0x12C) = 0.0f;
-                M2C_FIELD(temp_r0_3, s32 *, 0xE4) = (s32) (M2C_FIELD(temp_r0_3, s32 *, 0xE4) & ~4);
-                sub_DllSkyTrip_000002A0(M2C_FIELD(var_r4, u8 **, 0x10), var_r4 + 0x44);
+                u8 * h1 = temp_r0_3;
+                M2C_FIELD(h1, f32 *, 0x10C) = 0.0f;
+                M2C_FIELD(h1, f32 *, 0x110) = 0.0f;
+                M2C_FIELD((h1 + 0x110), f32 *, 4) = h0;
+                M2C_FIELD(h1, f32 *, 0x118) = 0.0f;
+                M2C_FIELD(h1, f32 *, 0x11C) = 0.0f;
+                M2C_FIELD(h1, f32 *, 0x120) = (f32) h2;
+                M2C_FIELD(h1, f32 *, 0x124) = 0.0f;
+                M2C_FIELD(h1, f32 *, 0x128) = vb;
+                M2C_FIELD(h1, f32 *, 0x12C) = 0.0f;
+                M2C_FIELD(h1, s32 *, 0xE4) = (s32) (M2C_FIELD(h1, s32 *, 0xE4) & ~4);
+                sub_DllSkyTrip_000002A0(M2C_FIELD(h3, u8 **, 0x10), h3 + 0x44);
             }
             temp_r0_4 = M2C_FIELD(var_r4, s32 *, 0x18);
             if (temp_r0_4 != 0) {

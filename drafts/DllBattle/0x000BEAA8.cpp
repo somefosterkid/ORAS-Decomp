@@ -21,44 +21,47 @@ extern "C" void sub_DllBattle_000BEAA8(undefined4 param_1,undefined4 param_2,uin
     uint uVar3;
     u8 *iVar4;
     int iVar5;
-    uint uVar6;
     u8 uVar7;
     int iVar8;
     u8 kept;
     uVar1 = sub_DllBattle_00071668(3);
-    if (uVar1 == param_3) {
-        uVar1 = 0;
-        iVar8 = 0;
-        undefined4 param_2_c = param_2;
-        do {
-            uVar7 = uVar1;
-            iVar2 = sub_DllBattle_0004F878(param_2_c,param_3);
-    kept = iVar2->Get18();
-            uVar3 = kept;
-            if (uVar7 < uVar3) {
-                uVar6 = 0;
-                while (uVar6 < uVar3) {
-                    Unk_DllBattle_Obj18 *iVar2_in = iVar2;
-                    iVar4 = sub_DllBattle_00061A04(iVar2_in,uVar6 & 0xff);
-                    if ((iVar4[0x19] == param_3) || ((iVar5 = sub_DllBattle_0005A35C(iVar4), iVar5 != 0 && (iVar5 = sub_DllBattle_0007399C(iVar4), iVar5 == 0)))) {
-                        if (uVar7 == 0) {
-                            if (iVar4 != 0) {
-                                iVar8 = iVar8 + 1;
-                            }
-                            break;
-                        }
-                        uVar7 = uVar7 - 1;
-                    }
-                    uVar6 = uVar6 + 1;
-                }
-            }
-            uVar1 = uVar1 + 1;
-        } while (uVar1 < 6);
-        if (iVar8 == 0) {
-            iVar8 = 1;
-        }
-        sub_DllBattle_0006B618(0x2b,iVar8);
-        *param_4 = uVar3;
+    if (uVar1 != param_3) {
+        return;
     }
-    return;
+    s32 h4 = 0;
+    s32 h1 = 0;
+    uVar1 = h4;
+    s32 h0 = 0;
+    iVar8 = h0;
+    undefined4 param_2_c = param_2;
+    do {
+        uVar7 = uVar1;
+        undefined4 h3 = param_2_c;
+        iVar2 = sub_DllBattle_0004F878(h3,param_3);
+        kept = iVar2->Get18();
+        uVar3 = kept;
+        uint h2 = uVar3;
+        if (uVar7 < h2) {
+            uint uVar6 = 0;
+            while (uVar6 < h2) {
+                iVar4 = sub_DllBattle_00061A04(iVar2,uVar6 & 0xff);
+                if ((iVar4[0x19] == param_3) || ((iVar5 = sub_DllBattle_0005A35C(iVar4), iVar5 != 0 && (iVar5 = sub_DllBattle_0007399C(iVar4), iVar5 == 0)))) {
+                    if (uVar7 == 0) {
+                        if (iVar4 != 0) {
+                            iVar8 = iVar8 + 1;
+                        }
+                        break;
+                    }
+                    uVar7 = uVar7 - 1;
+                }
+                uVar6 = uVar6 + 1;
+            }
+        }
+        uVar1 = uVar1 + 1;
+    } while (uVar1 < 6);
+    if (iVar8 == h1) {
+        iVar8 = 1;
+    }
+    sub_DllBattle_0006B618(0x2b,iVar8);
+    *param_4 = uVar3;
 }

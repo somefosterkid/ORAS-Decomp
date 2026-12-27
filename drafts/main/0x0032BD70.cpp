@@ -15,18 +15,25 @@ extern const Unk_main_Rtti data_006173E8;
 extern "C" Unk_main_StreamRef *sub_main_0032BD70(Unk_main_StreamRef *self, Unk_main_Owner **src)
 {
     self->m_obj = 0;
-    const Unk_main_Rtti *want = &data_006173E8;
     Unk_main_Owner *o;
-    if (src != 0 && (o = *src) != 0) {
+    s32 h0_0 = src != 0 && (o = *src) != 0;
+    const Unk_main_Rtti *want = &data_006173E8;
+    if (h0_0) {
         const Unk_main_Rtti *r = o->GetRtti();
         Unk_main_Stream *s = 0;
         do {
-            if (r == want) { s = static_cast<Unk_main_Stream *>(o); break; }
+            if (r == want) {
+                s = static_cast<Unk_main_Stream *>(o);
+                break;
+            }
             r = r->m_parent;
         } while (r != 0);
         if (s != 0) {
-            self->m_obj = s;
-            if (s->vf6()) self->m_obj->vf7();
+            Unk_main_StreamRef * h0 = self;
+            h0->m_obj = s;
+            if (s->vf6()) {
+                self->m_obj->vf7();
+            }
             self->m_obj->m_29e0 = self;
         }
     }

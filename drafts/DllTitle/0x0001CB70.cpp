@@ -97,7 +97,7 @@ extern "C" u8 data_DllTitle_00022D94;
 extern s32 data_DllTitle_0001F078;
 extern s32 data_DllTitle_0001F0B4;
 
-extern "C" s32 sub_DllTitle_0001CB70(Unk_DllTitle_this_0000E560 **arg0, s32 arg1, s32 arg2) {
+extern "C" s32 sub_DllTitle_0001CB70(Unk_DllTitle_this_0000E560 **arg0, s32 arg1, bool arg2) {
     Unk_DllTitle_this_0000E560 *temp_r0;
     Unk_DllTitle_this_0000E560 *temp_r0_2;
     Unk_DllTitle_this_0000E560 *var_r0_2;
@@ -112,7 +112,6 @@ extern "C" s32 sub_DllTitle_0001CB70(Unk_DllTitle_this_0000E560 **arg0, s32 arg1
             return var_r0;
         }
     } else {
-block_3:
         var_r0 = 0x12;
         return var_r0;
     }
@@ -136,7 +135,7 @@ block_3:
                 goto block_28;
             }
             M2C_FIELD((((Unk_DllTitle_this_0000E560 *) &M2C_FIELD(var_r0_2, u8 *, 0x1400))), s32 *, 0xC8) = arg1;
-            M2C_FIELD((temp_r0->m_4 + 0x1400), s32 *, 0xC4) = arg2;
+            M2C_FIELD((temp_r0->m_4 + 0x1400), s32 *, 0xC4) = (u8)arg2;
             temp_r0_3 = temp_r0->m_4;
             temp_ret = sub_DllTitle_0001ACC0((Unk_DllTitle_this_0000E560 *) temp_r0_3, temp_r0_3 + 0x14C0);
             var_r0 = (u32) temp_ret;
@@ -170,7 +169,7 @@ block_3:
             } else {
                 goto block_29;
             }
-            if (!(var_r0 != 0)) {
+            if (!((s16)var_r0 != 0)) {
                 var_r0 = 0;
                 return var_r0;
             }
@@ -180,28 +179,27 @@ block_3:
             }
             return 4;
         }
-block_26:
         M2C_FIELD(&data_DllTitle_00022D94, s32 (**)(u32), 8)((u32) temp_r0);
         var_r0 = 9;
-block_27:
         return var_r0;
-block_28:
+block_28:;
         M2C_FIELD(&data_DllTitle_00022D94, s32 (**)(u32), 8)(temp_r0->m_0);
         M2C_FIELD(&data_DllTitle_00022D94, s32 (**)(u32), 8)((u32) temp_r0);
         var_r0 = 9;
         return var_r0;
-block_29:
+block_29:;
         if (!(var_r0 != 3)) {
             var_r0 = 0x11;
-            return var_r0;
+            return (u16)var_r0;
         }
         if (!(var_r0 != 0x40)) {
             var_r0 = 1;
             return var_r0;
         }
         return 4;
-block_34:
-        if (!(var_r0 != 0x42)) {
+block_34:;
+        s32 h1 = var_r0 != 0x42;
+        if (!(h1)) {
             var_r0 = 5;
             return var_r0;
         }
@@ -215,32 +213,25 @@ block_34:
                 return 4;
             }
             return 0xE;
-block_40:
+block_40:;
             if (var_r0 >= 0x4C) {
                 return 4;
             }
             temp_r0_4 = var_r0 - 0x47;
-            switch (temp_r0_4) {
-            case 2:
+            if (temp_r0_4 == 2) {
                 goto sw0_2;
-            case 0:
+            } else if (temp_r0_4 == 0) {
                 return 0xE;
-            case 1:
+            } else if (temp_r0_4 == 1) {
                 goto sw0_1;
-            default:
+            } else {
                 return 4;
             }
-block_43:
-            return 4;
-sw0_2: ;
+sw0_2:;
         }
-block_48:
         return 0xE;
     }
-block_49:
     return 0xF;
-sw0_0:
-    return 0xE;
-sw0_1:
+sw0_1:;
     return 0xF;
 }

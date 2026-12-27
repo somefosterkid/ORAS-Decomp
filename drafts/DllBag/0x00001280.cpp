@@ -75,10 +75,12 @@ static __forceinline u32 FindEntry(Unk_DllBag_struct_000087AC *obj, u16 a, u16 b
 
 extern "C" s32 sub_DllBag_00001280(s32 arg0, Self *self)
 {
-    Block *fl = &self->m_8;
     Ctx *c = self->m_58;
-    if (c->m_4->m_24->m_88 == 0) {
-        switch (sub_DllBag_00000240(c->m_14)) {
+    Ctx * h0 = c;
+    Block *fl = &self->m_8;
+    if (h0->m_4->m_24->m_88 == 0) {
+        s32 h1 = sub_DllBag_00000240(h0->m_14);
+        switch (h1) {
         case 0:
             break;
         case 1:
@@ -86,19 +88,20 @@ extern "C" s32 sub_DllBag_00001280(s32 arg0, Self *self)
         case 3:
         case 4:
         case 5:
-            Hide(c->m_0);
+            Hide(h0->m_0);
             return 6;
         case 7:
             sub_DllBag_00000F98(self);
-            c->m_3a = 0;
-            return 0xc;
+            h0->m_3a = 0;
+            s32 h4 = 0xc;
+            return h4;
         case 9:
             sub_DllBag_0000B4B4(self);
-            Hide(c->m_0);
+            Hide(h0->m_0);
             return 0x2c;
         case 6:
         case 10:
-            Hide(c->m_0);
+            Hide(h0->m_0);
             return 6;
         case 8:
             sub_DllBag_00000218(0, 0, 0);
@@ -111,8 +114,8 @@ extern "C" s32 sub_DllBag_00001280(s32 arg0, Self *self)
         u16 *a_at = &a;
         sub_DllBag_00000258(self->m_58->m_4->m_10, a_at, &b);
         Ctx *d = self->m_58;
-        Ctx * d_in = d;
-        s32 i = FindEntry(d_in->m_0, a, b);
+        h0 = d;
+        s32 i = FindEntry(h0->m_0, a, b);
         Ctx * c_in = c;
         if (d->m_48 > (u32)i && i != -1) {
             sub_DllBag_00000268(0x60004, 0, -1, 0);
@@ -153,8 +156,10 @@ extern "C" s32 sub_DllBag_00001280(s32 arg0, Self *self)
         sub_DllBag_00000218(0, 0, 0);
         return 6;
     case 8:
+        Ctx * h3 = c;
         if (HasList(fl) != 0) {
-            Hide(c->m_0);
+            Ctx * h2 = c;
+            Hide(h2->m_0);
             Ctx *d = self->m_58;
             {
                 s32 count;
@@ -166,7 +171,7 @@ extern "C" s32 sub_DllBag_00001280(s32 arg0, Self *self)
             d->m_34 = 1;
             sub_DllBag_00000298(d->m_14, 1);
             sub_DllBag_0000C990(d->m_0, 0);
-            c->m_3a = 0;
+            h3->m_3a = 0;
             sub_DllBag_00000268(0x60001, 0, -1, 0);
             return 7;
         }
@@ -179,12 +184,13 @@ extern "C" s32 sub_DllBag_00001280(s32 arg0, Self *self)
         {
             Hide(c->m_0);
             Ctx *d = self->m_58;
+            state = (u8)state - 9;
             s32 i = 0;
             while (i < 11) {
                 d->m_60.words[i] = 0;
                 i++;
             }
-            d->m_60.b.m_0 = state - 9;
+            d->m_60.b.m_0 = state;
             d->m_60.b.m_1 = (&self->m_8)->m_34;
             return 8;
         }

@@ -64,9 +64,7 @@ typedef s64 M2C_UNK64;
 #define M2C_CMP_STR(a, b) (0)
 #define M2C_TAS_B(a) (0)
 extern s32 data_DllTownmap_0000EB14;
-extern "C" void sub_DllTownmap_00008354(Unk_DllTownmap_vtable_0000F3E0 *param_1,undefined4 param_2)
-{
-  undefined4 uVar1;
+extern "C" void sub_DllTownmap_00008354(Unk_DllTownmap_vtable_0000F3E0 *param_1,undefined4 param_2) { u32 uVar1 ;
   undefined4 uVar2;
   undefined4 uVar3;
   uint uVar4;

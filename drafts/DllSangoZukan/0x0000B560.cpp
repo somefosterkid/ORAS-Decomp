@@ -141,8 +141,7 @@ block_6:
             if (!(temp_r0_2 != 0x1C)) {
                 var_r0 = 1;
             } else {
-                s32 kept = 0;
-sub_DllSangoZukan_000002B0(kept, kept, kept);
+                sub_DllSangoZukan_000002B0(0, 0, 0);
 block_14:
                 s32 var_r4_in = var_r4;
                 var_r0 = var_r4_in - 1;
@@ -151,9 +150,10 @@ block_14:
                 }
             }
             temp_r1 = var_r0 / 3;
-            var_r4_2 = ((temp_r1 - (temp_r1 >> 0x1F)) * -3) + var_r0;
+            var_r4_2 = ((temp_r1 - ((u16)temp_r1 >> 0x1F)) * -3) + var_r0;
             if (!((s32) var_r4_2 >= 0)) {
-                sub_DllSangoZukan_000002B0(0, 0, 0);
+                s32 h1 = 0;
+                sub_DllSangoZukan_000002B0(h1, h1, h1);
             }
             if ((s32) var_r4_2 >= 3) {
                 goto block_34;
@@ -196,7 +196,8 @@ block_31:
             temp_r1_2 = var_r0_2 / 3;
             var_r4_2 = ((temp_r1_2 - (temp_r1_2 >> 0x1F)) * -3) + var_r0_2;
             if (!((s32) var_r4_2 >= 0)) {
-                sub_DllSangoZukan_000002B0(0, 0, 0);
+                s32 h0 = 0;
+                sub_DllSangoZukan_000002B0(h0, 0, 0);
             }
             if ((u32)((s32) var_r4_2) < (u32)3) {
                 goto block_19;
@@ -205,7 +206,7 @@ block_34:
             sub_DllSangoZukan_000002B0(0, 0, 0);
             goto block_19;
 loop_35:
-temp_r1_3 = *(u8 *)(temp_r6 + (var_r4_3 * 8));
+            temp_r1_3 = *(u8 *)(temp_r6 + (var_r4_3 * 8));
             if (!(temp_r1_3 == 0x1A)) {
                 if (temp_r1_3 == 0x1B) {
                     goto block_39;
@@ -217,7 +218,7 @@ temp_r1_3 = *(u8 *)(temp_r6 + (var_r4_3 * 8));
 block_39:
                 goto block_41;
             }
-              sub_DllSangoZukan_00000400(M2C_FIELD(arg0, s32 *, 0x10), sub_DllSangoZukan_00000748(arg0, temp_r1_3), 0);
+            sub_DllSangoZukan_00000400(M2C_FIELD(arg0, s32 *, 0x10), sub_DllSangoZukan_00000748(arg0, temp_r1_3), var_r4_3);
 block_41:
             var_r4_3 += 1;
             if (var_r4_3 < sp0) {

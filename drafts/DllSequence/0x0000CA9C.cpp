@@ -22,21 +22,26 @@ extern "C" void sub_DllSequence_0000CA9C(u8 *param_1)
         f32 vl7 = *(float *)(param_1 + 0x34);
         {
             f32 one = 1.0f;
-            fVar1 = (float)(int)(*(int *)(param_1 + 0x20) - *(int *)(param_1 + 0x1c));
+            int h0 = *(int *)(param_1 + 0x20);
+            fVar1 = (float)(int)(h0 - *(int *)(param_1 + 0x1c));
             fVar1 = one / fVar1;
         }
         f32 vl6_t82 = vl6;
         f32 vs0 = (vl6_t82 - vl7) * fVar1;
         f32 vs2 = (vl10 - vl11_in) * fVar1;
-        f32 vs1 = (vl8 - vl9) * fVar1;
+        vl8 = (vl8 - vl9) * fVar1;
         f32 vs3 = vs0;
-        f32 vs4 = vs1;
+        f32 vs4 = vl8;
         f32 vs5 = vs2;
         f32 vs12 = vs3;
         f32 vs13 = vs4;
         f32 vs14 = vs5;
         *(float *)(param_1 + 0x4c) = vs12;
-        { float *rt_0 = (float *)(param_1 + 0x44); rt_0[0] = vs13; rt_0[1] = vs14; }
+        {
+            float *rt_0 = (float *)(param_1 + 0x44);
+            rt_0[0] = vs13;
+            rt_0[1] = vs14;
+        }
     }
     return;
 }

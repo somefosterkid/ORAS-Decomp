@@ -124,12 +124,18 @@ extern "C" void sub_DllBattle_000B55F4(u8 *arg0, s32 arg1, s8 arg2) {
     u8 *temp_r0_3;
     u8 *temp_r0_4;
     u8 *temp_r2;
-    { u8 rc = sub_DllBattle_00071668(2); temp_r0 = rc; }
+    {
+        u8 rc = sub_DllBattle_00071668(2);
+        temp_r0 = rc;
+    }
     if ((sub_DllBattle_0004FEFC(temp_r0) == arg2) && (sub_DllBattle_0004FE60(arg1_c, temp_r0) == 0)) {
-        if (sub_DllBattle_00075DB4(sub_DllBattle_00058C4C(arg1_c, temp_r0), 3) != 0) {
-            temp_r0_2 = sub_DllBattle_0006FCC0(arg1_c, 0x1A, temp_r0);
+        u8 h0 = temp_r0;
+        u8 h1 = temp_r0;
+        s8 h3 = arg2;
+        if (sub_DllBattle_00075DB4(sub_DllBattle_00058C4C(arg1_c, h1), 3) != 0) {
+            { u8 * rc = sub_DllBattle_0006FCC0(arg1_c, 0x1A, h0); temp_r0_2 = rc; }
             temp_r0_2_c = temp_r0_2;
-            M2C_FIELD(temp_r0_2_c, s8 *, 8) = arg2;
+            M2C_FIELD(temp_r0_2_c, s8 *, 8) = h3;
             temp_r0_3 = temp_r0_2_c;
             temp_r0_3 += 4;
             *temp_r0_3 = 4U;
@@ -140,16 +146,20 @@ extern "C" void sub_DllBattle_000B55F4(u8 *arg0, s32 arg1, s8 arg2) {
             } while (--var_r1 != 0);
             temp_r2 = temp_r0_2_c + 4;
             if ((u32) M2C_FIELD(temp_r0_2_c, u8 *, 4) > 1U) {
-                M2C_FIELD(temp_r2, u8 *, 1) = (u8) (M2C_FIELD(temp_r2, u8 *, 1) | 0x80);
+                u32 h2 = M2C_FIELD(temp_r2, u8 *, 1) | 0x80;
+                M2C_FIELD(temp_r2, u8 *, 1) = (u8) (h2);
             }
-            sub_DllBattle_0006D88C(arg1_c, temp_r0_2_c);
+            sub_DllBattle_0006D88C(arg1_c, temp_r0_2_c, temp_r2);
             return;
         }
         temp_r0_4 = sub_DllBattle_0006FCC0(arg1_c, 0xB, 0x1FU);
         M2C_FIELD(temp_r0_4, s16 *, 4) = 5;
-        { u16 rc = ((Btl_Rec38 *) arg0_c)->GetM38(); temp_r0_5 = rc; }
-        if (((u32) (u8) temp_r0_5 < 0x11U) && ((u32) arg2 < 2U)) {
-            if ((u32) (u8) M2C_FIELD((data_DllBattle_00011C34 + (arg2 * 0x110) + ((u8) temp_r0_5 * 0x10)), s32 *, 0xC) > 1U) {
+        {
+            u16 rc = ((Btl_Rec38 *) arg0_c)->GetM38();
+            temp_r0_5 = rc;
+        }
+        if (((u32) (u8) temp_r0_5 < 0x11U) && ((u32) h3 < 2U)) {
+            if ((u32) (u8) M2C_FIELD((data_DllBattle_00011C34 + (h3 * 0x110) + ((u8) temp_r0_5 * 0x10)), s32 *, 0xC) > 1U) {
                 var_r0_2 = 0x79;
             } else {
                 goto block_15;

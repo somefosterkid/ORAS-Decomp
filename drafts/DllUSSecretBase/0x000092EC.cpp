@@ -72,8 +72,8 @@ extern "C" void sub_DllUSSecretBase_000092EC(u8 *param_1) {
         int auStack_58[29];
         sub_DllUSSecretBase_00000420(piVar3,auStack_58);
         auStack_58[16] = 0x3f19999a;
-        auStack_58[17] = 0;
         auStack_58[18] = 0;
+        auStack_58[17] = 0;
         uStack_98[0] = 0x3f800000;
         uStack_98[1] = 0;
         uStack_98[2] = 0;

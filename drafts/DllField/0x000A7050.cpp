@@ -54,53 +54,64 @@ static inline s32 Step1(FieldSlide *self, const FieldSlideHit *in, FieldSlideHit
 }
 
 extern "C" s32 sub_DllField_000A7050(FieldSlide *self, const FieldSlideHit *in, FieldSlideHit *out) {
-  FieldSlideHit * out_l = out;
+    FieldSlide * self_l = self;
+    FieldSlide * h0 = self_l;
     s32 result = 0;
-    switch (self->m_14) {
+    switch (self_l->m_14) {
     case 0:
-        result = Step1(self, in, out_l);
+        result = Step1(self_l, in, out);
         break;
     case 1:
-        result = sub_DllField_00074F58(self, in, out_l);
+        result = sub_DllField_00074F58(self_l, in, out);
         break;
     case 2:
         {
-            result = SlideProbed(self, in, out_l);
+            result = SlideProbed(self_l, in, out);
             break;
         }
     case 3:
+        FieldSlide * h1 = self_l;
+        const FieldSlideHit * h2 = in;
         {
-            FieldSlideHit * out_c = out_l;
-            u32 before = sub_DllField_00000C30(self->m_c);
-            u32 now = sub_DllField_00075C1C(in, self->m_c);
+            FieldSlideHit * out_c = out;
+            u32 before = sub_DllField_00000C30(self_l->m_c);
+            u32 now = sub_DllField_00075C1C(in, self_l->m_c);
             if (now != 9 && now != before) {
-                sub_DllField_00000C60(self->m_c);
-            } else if (!sub_DllField_00000DF0(self->m_c)) {
-                break;
+                sub_DllField_00000C60(h1->m_c);
+                const FieldSlideHit* a_97 = h2;
+                result = sub_DllField_00074F58(h0, a_97, out_c);
+            } else {
+                if (!sub_DllField_00000DF0(self_l->m_c)) {
+                    break;
+                }
+                const FieldSlideHit* a_97 = h2;
+                result = sub_DllField_00074F58(h0, a_97, out_c);
             }
-            result = sub_DllField_00074F58(self, in, out_c);
             break;
         }
     }
     if (result == 3) {
-        sub_DllField_000A3904(self, in);
+        sub_DllField_000A3904(self_l, in);
         if (in->m_1 == 2 || in->m_1 == 3) {
-            self->m_9a++;
+            self_l->m_9a++;
         } else {
-            self->m_9a = 0;
+            int const &c0 = 0;
+            self_l->m_9a = c0;
         }
-        f32 len = SlideLength(self);
-        self->m_34->m_100->m_aa0->m_f8 = G6_fbits(len);
+        f32 len = SlideLength(self_l);
+        self_l->m_34->m_100->m_aa0->m_f8 = G6_fbits(len);
     } else {
-        if (self->m_9d) {
-            FieldMgrAA0 *p = self->m_34->m_100->m_aa0;
+        if (self_l->m_9d) {
+            FieldMgrAA0 *p = self_l->m_34->m_100->m_aa0;
             if (p->m_f4) {
-                p->m_f4 = 0;
+                int const &c1 = 0;
+                p->m_f4 = c1;
             }
-            self->m_9d = 0;
+            int const &c2 = 0;
+            self_l->m_9d = c2;
         }
         if (in->m_0 == 9) {
-            sub_DllField_0008DBE4(self);
+            sub_DllField_0008DBE4(self_l);
         }
     }
     return result;

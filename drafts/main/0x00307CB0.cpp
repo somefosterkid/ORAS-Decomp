@@ -7,25 +7,29 @@
 
 using namespace nw::gfx;
 typedef ResPtrIterator<Unk_sub_main_00307CB0_Object> ObjectIterator;
-static inline ObjectIterator ObjectsBegin(ResGfxObjectTableData *data) {
+static inline ObjectIterator ObjectsBegin(ResGfxObjectTableData *const &data) {
     return ObjectIterator(ResOffsetReadRef<s32>(&data->m_ObjectsOffset).m_Data);
 }
 static inline ObjectIterator ObjectsEnd(ResGfxObjectTableData *data) {
-    return ObjectsBegin(data) + data->m_ObjectsCount;
+    ResGfxObjectTableData * arg1_0 = data;
+    return ObjectsBegin(arg1_0) + data->m_ObjectsCount;
 }
 
 // adds the memory of a graphics object table: the head, 12 bytes and an object with its elements for each entry, the records
 extern "C" void sub_main_00307CB0(nw::os::MemorySizeCalculator *calculator, ResGfxObjectTableData *data) {
     calculator->Add(0x3c);
     calculator->Add(data->m_ObjectsCount * 0xc);
+    ResGfxObjectTableData *data_in1 = data;
+    ResGfxObjectTableData *data_in1_in1 = data_in1;
     {
-        ObjectIterator end = ObjectsEnd(data);
-        for (ObjectIterator it = ObjectsBegin(data); it != end; ++it) {
+        ObjectIterator end = ObjectsEnd(data_in1);
+        ObjectIterator it = ObjectsBegin(data_in1_in1);
+        for (; it != end; ++it) {
             ResRef<Unk_sub_main_00307CB0_Object> object = *it;
             calculator->Add(0x80);
             calculator->Add(object.m_Data->m_Count * 4);
         }
     }
-    calculator->Add(data->m_RecordsACount * 8);
-    calculator->Add(data->m_RecordsBCount * 8);
+    calculator->Add(data_in1_in1->m_RecordsACount * 8);
+    calculator->Add(data_in1_in1->m_RecordsBCount * 8);
 }

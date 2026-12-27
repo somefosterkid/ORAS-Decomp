@@ -11,7 +11,7 @@ extern "C" undefined4 sub_DllBattlePartySelect_000001D8(u8 *);
 extern "C" int sub_DllBattlePartySelect_000001E0(...);
 extern "C" int sub_DllBattlePartySelect_00000210(...);
 extern "C" undefined4 sub_DllBattlePartySelect_000002C0(int, int);
-extern "C" undefined4 sub_DllBattlePartySelect_000002C8(...);
+extern "C" s32 sub_DllBattlePartySelect_000002C8 (...);
 extern "C" int sub_DllBattlePartySelect_000002D0(int, int, int, int, int, int, int, int);
 extern "C" int sub_DllBattlePartySelect_000002D8(int, int);
 extern "C" int sub_DllBattlePartySelect_000002E0(int);

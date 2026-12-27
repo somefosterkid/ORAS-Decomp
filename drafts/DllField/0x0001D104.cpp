@@ -47,7 +47,14 @@ static __forceinline Vec3 MakeVec3(f32 x, f32 y, f32 z) {
 static __forceinline Vec3 VecAdd(const Vec3 &a, const Vec3 &b) { return MakeVec3(a.x + b.x, a.y + b.y, a.z + b.z); }
 static __forceinline Vec3 VecScale(const Vec3 &a, f32 s) { return MakeVec3(a.x * s, a.y * s, a.z * s); }
 
-static __forceinline void Part1(Unk_DllField_CamState *obj1, Unk_DllField_this_0001CE84 *self_1) { { const Vec3Init angle ( obj1-> m_2C , obj1-> m_30 , obj1-> m_34 ) ; sub_main_003F0AA4 ( & obj1-> m_rot , 0 , & angle , 1 , & data_000EB918 ) ; } sub_DllField_0001CED4 ( self_1 ) ; }
+static __forceinline void Part1(Unk_DllField_CamState *obj1, Unk_DllField_this_0001CE84 *self_1) {
+    {
+        const Vec3Init angle ( obj1-> m_2C , obj1-> m_30 , obj1-> m_34 ) ;
+        s32 kept = 0;
+        sub_main_003F0AA4 ( & obj1-> m_rot , kept , & angle , 1 , & data_000EB918 ) ;
+    }
+    sub_DllField_0001CED4 ( self_1 ) ;
+}
 extern "C" void sub_DllField_0001D104(Unk_DllField_this_0001CE84 *self, Unk_DllField_vtable_00107604 *arg1,
                                      Unk_DllField_flow_0001BBFC_A2 *arg2, Unk_DllField_CamTarget *target, f32 dt, s32 frame) {
     if (self->m_4 != -1) {
@@ -67,7 +74,8 @@ extern "C" void sub_DllField_0001D104(Unk_DllField_this_0001CE84 *self, Unk_DllF
         self->m_1B4 = self->m_158 * self->m_E0;
         {
             Unk_DllField_this_0001CE84 * arg3_8 = self;
-            sub_DllField_000260F8(&self->m_354, &work, &self->m_68, &self->m_21C, &prev, &self->m_17C.x, &self->m_18C, &self->m_E8, arg3_8->m_4);
+            Unk_DllField_this_0001CE84 * h0 = arg3_8;
+            sub_DllField_000260F8(&self->m_354, &work, &self->m_68, &self->m_21C, &prev, &self->m_17C.x, &self->m_18C, &self->m_E8, h0->m_4);
         }
         sub_DllField_00029F54(&self->m_17C.x, &self->m_state.m_pos, &self->m_68, &self->m_21C, &self->m_E8, &self->m_3C8, self->m_4);
         if (self->m_4 == 0) {
@@ -132,8 +140,9 @@ extern "C" void sub_DllField_0001D104(Unk_DllField_this_0001CE84 *self, Unk_DllF
             }
         }
         f32 near = 4.0f;
+        f32 h1 = 7.0f;
         if (!first) {
-            near = 7.0f;
+            near = h1;
         }
         sub_DllField_00000F98(arg1_in_2, near);
         self->m_4 = 1;

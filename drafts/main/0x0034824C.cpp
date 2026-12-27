@@ -1,4 +1,3 @@
-//@flags: fpreg
 //! 0x0034824C sub_main_0034824C
 #include "types.h"
 struct Unk_DllBattle_Obj8;
@@ -96,7 +95,7 @@ extern "C" s32 sub_main_003489C0(u8 *);
 
 extern s32 data_005F3DC0;
 
-extern "C" void sub_main_0034824C(s32 unused, u8 *arg0) {
+extern "C" void sub_main_0034824C(u8 * arg0) {
     s32 temp_r0;
     u32 temp_r0_c;
     s8 temp_r7;
@@ -106,13 +105,15 @@ extern "C" void sub_main_0034824C(s32 unused, u8 *arg0) {
     temp_r0_c = temp_r0;
     u8 * arg0_in = arg0;
     temp_r7 = M2C_FIELD((&data_005F3DC0 + (M2C_FIELD(arg0_in, u16 *, 0x3C) * 0x34)), s8 *, 4);
-    M2C_FIELD(temp_r4, s16 *, 0x20) = (s16) (temp_r0_c + 6);
+    s32 h0_0 = (s16) (temp_r0_c + 6);
+    M2C_FIELD(temp_r4, s16 *, 0x20) = h0_0;
+    u32 h0_1 = temp_r0_c + 3;
     {
         const int &k1 = 1;
         if (sub_main_0016B670(M2C_FIELD(temp_r4, Unk_DllBattle_Obj8 **, 8), 0) == 0) {
             sub_main_0011DA9C(M2C_FIELD(temp_r4, Unk_DllBattle_Obj8 **, 8), 0, 1);
         }
-        sub_main_00111AF4(M2C_FIELD(temp_r4, Unk_DllBattle_Obj8 **, 8), 0, (f32) (temp_r0_c + 3));
+        sub_main_00111AF4(M2C_FIELD(temp_r4, Unk_DllBattle_Obj8 **, 8), 0, (f32) (h0_1));
         sub_main_0011DA70(M2C_FIELD(temp_r4, Unk_DllBattle_Obj8 **, 8), 0, k1);
     }
     M2C_FIELD(temp_r4, s8 *, 0x22) = 1;

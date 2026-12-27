@@ -31,13 +31,16 @@ static inline void Move(Unk_DllBattle_0007274C_Self *self, u32 a, u32 b, u32 kin
 }
 
 static __forceinline void Call1(u32 a2, Unk_DllBattle_0007274C_Party * a1, Unk_DllBattle_0007274C_Main * a0) { sub_DllBattle_00076970(a0, a1, a2); }
-extern "C" s32 sub_DllBattle_000770D4(Unk_DllBattle_0007274C_Self *self, s32 arg1) {
-    u32 id_in;
-    u8 *count;
-    u8 prev;
-    self->m_18 = 0;
+static inline void Part_sub_DllBattle_000770D4(Unk_DllBattle_0007274C_Self *self) {
     self->m_0c->m_0 = 0;
     self->m_0c->m_4 = 0;
+}
+extern "C" s32 sub_DllBattle_000770D4(Unk_DllBattle_0007274C_Self *self, s32 arg1) {
+    u8 prev;
+    u32 id_in;
+    u8 *count;
+    self->m_18 = 0;
+    Part_sub_DllBattle_000770D4(self);
     prev = 0;
     count = &self->m_ca4;
     if (!self->m_1088) {
@@ -70,10 +73,11 @@ extern "C" s32 sub_DllBattle_000770D4(Unk_DllBattle_0007274C_Self *self, s32 arg
                             if (self->m_10b6[a] < 0xff) {
                                 self->m_10b6[a]++;
                             }
+                            u32 h2 = kind_in;
                             {
                                 Unk_DllBattle_0007274C_Pos pos(a, b);
                                 sub_DllBattle_0007274C(self, pos, kind_in);
-                                sub_DllBattle_00071F78(self->m_0c, 0x44, pos, kind_in, 1);
+                                sub_DllBattle_00071F78(self->m_0c, 0x44, pos, h2, 1);
                             }
                         }
                         self->m_entries[i].m_0d = 1;
@@ -85,12 +89,13 @@ extern "C" s32 sub_DllBattle_000770D4(Unk_DllBattle_0007274C_Self *self, s32 arg
             Unk_DllBattle_0007274C_Flags &f = self->m_entries[i].m_flags;
             if (f.m_type == 3) {
                 if (!f.m_10) {
+                    Unk_DllBattle_0007274C_Member * h3 = self->m_entries;
                     if (!sub_DllBattle_0007A934(self->m_entries[i].m_mon, 0xd)) {
-                        u32 a = self->m_entries[i].m_0c;
+                        u32 a_2 = h3[i].m_0c;
                         {
                             u32 kind = f.m_7;
-                            u32 b = f.m_4;
-                            Unk_DllBattle_0007274C_Pos pos(a, b);
+                            u32 b_2 = f.m_4;
+                            Unk_DllBattle_0007274C_Pos pos(a_2, b_2);
                             sub_DllBattle_0007274C(self, pos, kind);
                             sub_DllBattle_00071F78(self->m_0c, 0x44, pos, kind, 1);
                         }
@@ -123,10 +128,12 @@ extern "C" s32 sub_DllBattle_000770D4(Unk_DllBattle_0007274C_Self *self, s32 arg
         Unk_DllBattle_0007274C_Parties *parties = self->m_08;
         u32 id = list->m_ids[i];
         if (id >= 4) {
-            sub_DllBattle_000003A8(0, 0, 0);
+            s32 h0 = 0;
+            sub_DllBattle_000003A8(0, h0, 0);
         }
+        Unk_DllBattle_0007274C_Party * h1 = &parties->m_party[id];
         sub_DllBattle_00071F78(self->m_0c, 0x2d, list->m_ids[i]);
-        Call1(list->m_ids[i], &parties->m_party[id], self->m_04);
+        Call1(list->m_ids[i], h1, self->m_04);
     }
     return 2;
 }

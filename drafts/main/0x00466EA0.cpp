@@ -1,4 +1,3 @@
-//@flags: O2
 //! 0x00466EA0 sub_main_00466EA0
 #include "types.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
@@ -82,7 +81,7 @@ typedef s64 M2C_UNK64;
 
 
 
-extern "C" u8 sub_main_00466EA0(u8 * arg0, s32 arg1, s32 arg2) {
+static inline void Part_sub_main_00466EA0(u8 *const &arg0, s32 arg1) {
     s32 temp_ip;
     s32 temp_r3;
     s32 var_r2;
@@ -90,7 +89,6 @@ extern "C" u8 sub_main_00466EA0(u8 * arg0, s32 arg1, s32 arg2) {
     u8 temp_r5_2;
     u8 *temp_r4;
     u8 *temp_r5;
-    u8 first = M2C_FIELD((arg0 + arg2), u8 *, 4);
     if (!((temp_ip = 0x63 - arg1) <= 0)) {
         u8 *temp_r4_2;
         var_r3 = 0;
@@ -117,6 +115,18 @@ extern "C" u8 sub_main_00466EA0(u8 * arg0, s32 arg1, s32 arg2) {
             } while (temp_ip > var_r2);
         }
     }
+}
+static __forceinline u8 Value1(u8 *arg0_1, s32 arg2_1) { u8 r = M2C_FIELD ( ( arg0_1 + arg2_1 ) , u8 * , 4 ); return r; }
+extern "C" u8 sub_main_00466EA0(u8 * arg0, s32 arg1, s32 arg2) {
+    s32 temp_ip;
+    s32 temp_r3;
+    s32 var_r2;
+    s32 var_r3;
+    u8 temp_r5_2;
+    u8 *temp_r4;
+    u8 *temp_r5;
+    u8 first = Value1(arg0, arg2);
+    Part_sub_main_00466EA0(arg0, arg1);
     M2C_FIELD(arg0, u8 *, 0x67) = 0;
     return first;
 }

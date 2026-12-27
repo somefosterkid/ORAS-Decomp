@@ -100,7 +100,6 @@ extern "C" s32 sub_main_0033FB1C(u8 *arg0) {
     u8 *temp_r0;
     u8 *temp_r0_3;
     u8 *temp_r0_4;
-
     sub_main_001EE02C(M2C_FIELD(arg0, u8 **, 0x134));
     temp_r0 = M2C_FIELD(arg0, u8 **, 4);
     M2C_FIELD(M2C_FIELD(temp_r0, u8 **, 0), s32 (**)(u8 *, s32), 0xC)(temp_r0, M2C_FIELD(arg0, s32 *, 0x40));
@@ -110,7 +109,8 @@ extern "C" s32 sub_main_0033FB1C(u8 *arg0) {
         M2C_FIELD(arg0, s32 *, 0x168) = (s32) cnt;
         if (cnt >= 0xAU) {
             sub_main_0012B724(arg0 + 0x178);
-            if (((s64) ((sub_main_004CF2E4(arg0 + 0x178)) - (sub_main_004CF2E4(arg0 + 0x170))) - 0x7D0) >= 0) {
+            s32 h0 = 0x170;
+            if (((s64) ((sub_main_004CF2E4(arg0 + 0x178)) - (sub_main_004CF2E4(arg0 + h0))) - 0x7D0) >= 0) {
                 M2C_FIELD(arg0, Unk_main_Obj2D **, 0x13C)->Set2D(1);
                 M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x13C), u8 **, 0x1094), s8 *, 0x2D) = 1;
                 temp_r0_3 = M2C_FIELD(arg0, u8 **, 4);

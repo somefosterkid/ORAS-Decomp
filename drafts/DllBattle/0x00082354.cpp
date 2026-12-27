@@ -363,13 +363,13 @@ extern "C" void sub_DllBattle_00082354(void *task, void *workArg) {
                 if (param.m_trainer[1] == 0) {
                     for (s32 i = 0; i < work->m_count; i++) {
                         s32 res = sub_DllBattle_00059118(view->field_1A0, 0x69, sub_DllBattle_00000588(work->m_ball[i]), 0);
-                        BtlHandBall *ball = NewHandBall(view, i, res);
+                        BtlHandBall *ball_2 = NewHandBall(view, i, res);
                         if (view->vf25() == 3) {
-                            ball->vf43(param.m_trainer[0], namesTriple.m_name[i]);
+                            ball_2->vf43(param.m_trainer[0], namesTriple.m_name[i]);
                         } else {
-                            ball->vf43(param.m_trainer[0], names.m_name[work->m_count - 1][i]);
+                            ball_2->vf43(param.m_trainer[0], names.m_name[work->m_count - 1][i]);
                         }
-                        AddHandBall(view, ball, i);
+                        AddHandBall(view, ball_2, i);
                     }
                 } else {
                     if (work->m_count != 2) {
@@ -377,9 +377,9 @@ extern "C" void sub_DllBattle_00082354(void *task, void *workArg) {
                     }
                     for (s32 i = 0; i < 2; i++) {
                         s32 res = sub_DllBattle_00059118(view->field_1A0, 0x69, sub_DllBattle_00000588(work->m_ball[i]), 0);
-                        BtlHandBall *ball = NewHandBall(view, i, res);
-                        ball->vf43(param.m_trainer[i], "pc_g_ball");
-                        AddHandBall(view, ball, i);
+                        BtlHandBall *ball_3 = NewHandBall(view, i, res);
+                        ball_3->vf43(param.m_trainer[i], "pc_g_ball");
+                        AddHandBall(view, ball_3, i);
                     }
                 }
             }
@@ -421,20 +421,18 @@ extern "C" void sub_DllBattle_00082354(void *task, void *workArg) {
                     }
                     CameraPos(view) = data_DllBattle_0001245C;
                 }
-            } else {
-                if (param.m_trainer[1] == 0) {
-                    if (!(data_DllBattle_00012450.m_guard[2] & 1) && sub_DllBattle_00000B60(&data_DllBattle_00012450.m_guard[2])) {
-                        data_DllBattle_00012468.Set(0.0f, 0.0f, -359.0f);
-                        sub_DllBattle_00000B68(&data_DllBattle_00012450.m_guard[2]);
-                    }
-                    CameraPos(view) = data_DllBattle_00012468;
-                } else {
-                    if (!(data_DllBattle_00012450.m_guard[3] & 1) && sub_DllBattle_00000B60(&data_DllBattle_00012450.m_guard[3])) {
-                        data_DllBattle_00012474.Set(0.0f, 0.0f, -379.0f);
-                        sub_DllBattle_00000B68(&data_DllBattle_00012450.m_guard[3]);
-                    }
-                    CameraPos(view) = data_DllBattle_00012474;
+            } else if (param.m_trainer[1] == 0) {
+                if (!(data_DllBattle_00012450.m_guard[2] & 1) && sub_DllBattle_00000B60(&data_DllBattle_00012450.m_guard[2])) {
+                    data_DllBattle_00012468.Set(0.0f, 0.0f, -359.0f);
+                    sub_DllBattle_00000B68(&data_DllBattle_00012450.m_guard[2]);
                 }
+                CameraPos(view) = data_DllBattle_00012468;
+            } else {
+                if (!(data_DllBattle_00012450.m_guard[3] & 1) && sub_DllBattle_00000B60(&data_DllBattle_00012450.m_guard[3])) {
+                    data_DllBattle_00012474.Set(0.0f, 0.0f, -379.0f);
+                    sub_DllBattle_00000B68(&data_DllBattle_00012450.m_guard[3]);
+                }
+                CameraPos(view) = data_DllBattle_00012474;
             }
             sub_DllBattle_00000D20(view->field_1F0, 8.0f);
             if (param.m_enemy) {
@@ -464,20 +462,18 @@ extern "C" void sub_DllBattle_00082354(void *task, void *workArg) {
                     } else {
                         sub_DllBattle_00064200(view_in_2->m_190->m_8fc, 0x12, 2, view_in_2->vf33(0), view_in_2->vf16(view_in_2->vf35(view_in_2->vf33(0), 0))->GetM19());
                     }
+                } else if (param.m_enemy) {
+                    u32 pos0 = view->vf35(view->vf31(), 0);
+                    u32 pos1 = view->vf35(view->vf31(), 1);
+                    Unk_DllBattle_PokeParam *poke0 = view->vf16(pos0);
+                    Unk_DllBattle_PokeParam *poke1 = view->vf16(pos1);
+                    sub_DllBattle_00064200(view->m_190->m_8fc, 0xD, 2, poke0->GetM19(), poke1->GetM19());
                 } else {
-                    if (param.m_enemy) {
-                        u32 pos0 = view->vf35(view->vf31(), 0);
-                        u32 pos1 = view->vf35(view->vf31(), 1);
-                        Unk_DllBattle_PokeParam *poke0 = view->vf16(pos0);
-                        Unk_DllBattle_PokeParam *poke1 = view->vf16(pos1);
-                        sub_DllBattle_00064200(view->m_190->m_8fc, 0xD, 2, poke0->GetM19(), poke1->GetM19());
-                    } else {
-                        u32 pos0 = view->vf35(view->vf33(0), 0);
-                        u32 pos1 = view->vf35(view->vf33(0), 1);
-                        Unk_DllBattle_PokeParam *poke0 = view->vf16(pos0);
-                        Unk_DllBattle_PokeParam *poke1 = view->vf16(pos1);
-                        sub_DllBattle_00064200(view->m_190->m_8fc, 0x13, 3, view->vf33(0), poke0->GetM19(), poke1->GetM19());
-                    }
+                    u32 pos0 = view->vf35(view->vf33(0), 0);
+                    u32 pos1 = view->vf35(view->vf33(0), 1);
+                    Unk_DllBattle_PokeParam *poke0 = view->vf16(pos0);
+                    Unk_DllBattle_PokeParam *poke1 = view->vf16(pos1);
+                    sub_DllBattle_00064200(view->m_190->m_8fc, 0x13, 3, view->vf33(0), poke0->GetM19(), poke1->GetM19());
                 }
                 break;
             case 2:
@@ -561,7 +557,6 @@ extern "C" void sub_DllBattle_00082354(void *task, void *workArg) {
             }
             work->m_step = 5;
         }
-        // fall through
     case 5:
         if (IsCameraMoving(view->m_2b0[0])) {
             return;
@@ -571,13 +566,13 @@ extern "C" void sub_DllBattle_00082354(void *task, void *workArg) {
         break;
     case 6:
         for (s32 i = 0; i < work->m_count; i++) {
-            Vec3 turn = *view->m_350[0][i]->vf19();
+            Vec3 turn_2 = *view->m_350[0][i]->vf19();
             if (param.m_quick == 1) {
-                turn.x += 0.26166669f;
+                turn_2.x += 0.26166669f;
             } else {
-                turn.x += 0.52333337f;
+                turn_2.x += 0.52333337f;
             }
-            view->m_350[0][i]->vf22(&turn);
+            view->m_350[0][i]->vf22(&turn_2);
         }
         if (IsCameraMoving(view->m_2b0[0])) {
             return;
@@ -653,7 +648,6 @@ extern "C" void sub_DllBattle_00082354(void *task, void *workArg) {
             PlaySound(view, 0xd0018, 0, -1, 0);
         }
         work->m_step++;
-        // fall through
     case 9:
         {
             bool ready = true;
@@ -667,9 +661,9 @@ extern "C" void sub_DllBattle_00082354(void *task, void *workArg) {
             if (!ready) {
                 return;
             }
-            Vec3 end = work->m_cameraEnd;
+            Vec3 end_2 = work->m_cameraEnd;
             sub_DllBattle_00058EC8(view, sub_DllBattle_0005D248(view->field_1A0, 0x20, work->m_cameraRes[3], 0));
-            CameraPos(view) = end;
+            CameraPos(view) = end_2;
             f32 scale = 0.1f;
             if (view->vf25() == 3) {
                 scale = 1.9f;
@@ -710,15 +704,15 @@ extern "C" void sub_DllBattle_00082354(void *task, void *workArg) {
         }
         if (++work->m_timer <= 40) {
             return;
+        } else {
+            sub_DllBattle_0005CCDC(view, 1, 1);
+            sub_DllBattle_00000D20(view->field_1F0, 8.0f);
+            work->m_step++;
         }
-        sub_DllBattle_0005CCDC(view, 1, 1);
-        sub_DllBattle_00000D20(view->field_1F0, 8.0f);
-        work->m_step++;
         break;
     case 11:
         sub_DllBattle_0005BD24(view, 0, 1);
         work->m_step++;
-        // fall through
     case 12:
         {
             s32 count = 0;

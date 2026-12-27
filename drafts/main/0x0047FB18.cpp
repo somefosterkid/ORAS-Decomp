@@ -43,23 +43,24 @@ static __forceinline void Step1(Unk_sub_main_0047FB18_Arg0 *self, Unk_Triple_004
     self->m_24 = image;
 }
 extern "C" __softfp void sub_main_0047FB18(Unk_sub_main_0047FB18_Arg0 *self, u32 a1, Unk_main_Heap *heap, s32 a3,                                            s32 a4, void *scene, void *a6, Unk_Triple_0047FB18 size,                                            f32 scale, s32 a11) {
-    Unk_main_Heap *heap_l = heap;
     u32 a1_l = a1;
     self->m_0 = a1_l;
-    self->m_4 = heap_l;
+    self->m_4 = heap;
     void *scene_c = scene;
     self->m_8 = scene_c;
     self->m_18 = size;
     sub_main_00111E68(a6);
     Unk_ImageDesc_0047FB18 desc;
-    InitDesc(&desc, 0x200, 0x100);
-    Step1(self, size, scale, a11, heap_l, desc);
+    s32 h0 = 0x100;
+    InitDesc(&desc, 0x200, h0);
+    Step1(self, size, scale, a11, heap, desc);
     sub_main_0014C804(self->m_24, a3, a4, &desc);
-    sub_main_003717E0(self->m_8, self->m_24);
+    Unk_sub_main_0047FB18_Arg0 * h1 = self;
+    sub_main_003717E0(h1->m_8, h1->m_24);
     f32 color[4];
     color[0] = 0.0f;
     color[1] = 0.0f;
     color[2] = 0.0f;
     color[3] = 0.0f;
-    sub_main_0011CEB0(self->m_24, 1, color, 1, 1, 0, 0.0f);
+    sub_main_0011CEB0(h1->m_24, 1, color, 1, 1, 0, 0.0f);
 }

@@ -142,7 +142,8 @@ extern "C" void sub_main_00351D68(u8 *arg0, u8 *arg1) {
     sub_main_00419AEC(M2C_FIELD(arg0, s32 *, 0x1C));
     sub_main_00419C5C(M2C_FIELD(arg0, s32 *, 0x1C));
     temp_r1 = M2C_FIELD(M2C_FIELD(((s32 *)((u8 *)(&data_005F3DC0) + (M2C_FIELD(arg0, u16 *, 0x3C) * 0x34))), u8 **, 0), s32 *, 8);
-    if (M2C_FIELD(arg1, u8 *, 7) != 0) {
+    s32 h0 = M2C_FIELD(arg1, u8 *, 7);
+    if (h0 != 0) {
         if (temp_r1 != 0x8B) {
             var_r2 = 1;
             goto block_4;

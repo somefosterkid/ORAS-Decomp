@@ -6,29 +6,29 @@ extern "C" void sub_DllPssMessageWindow_000001C0(s32 a0);
 extern "C" void sub_DllPssMessageWindow_000001C8(Unk_Time64 *t);
 extern "C" s64 sub_DllPssMessageWindow_000001D0(Unk_Time64 *t);
 extern "C" void sub_DllPssMessageWindow_000001D8(Unk_DllPssMessageWindow_Inner *inner, s32 a1);
-extern "C" s32 sub_DllPssMessageWindow_000001E0(s32);
+extern "C" s32 sub_DllPssMessageWindow_000001E0();
 extern "C" s32 sub_DllPssMessageWindow_000001E8(void *o);
 extern "C" void sub_DllPssMessageWindow_000001F0(Unk_DllPssMessageWindow_Owned8 *p);
 extern "C" void sub_DllPssMessageWindow_000001F8(Unk_main_vtable_005DD490 *p);
 extern "C" void sub_DllPssMessageWindow_000013B0(Unk_DllPssMessageWindow_State594 *self);
 
-static __forceinline bool IsTimeOver(Unk_DllPssMessageWindow_State594 *self, const s64 limit) {
+static __forceinline bool IsTimeOver(Unk_DllPssMessageWindow_State594 *self, const u32 &limit) {
     if (++self->m_count2C >= 10) {
         sub_DllPssMessageWindow_000001C8(&self->m_38);
-        if (sub_DllPssMessageWindow_000001D0(&self->m_38) - sub_DllPssMessageWindow_000001D0(&self->m_30) >= limit) {
-            return true;
-        }
+        s64 now = sub_DllPssMessageWindow_000001D0(&self->m_38);
+        s64 passed = now - sub_DllPssMessageWindow_000001D0(&self->m_30);
+        return passed >= limit;
     }
     return false;
 }
 
-static s32 sub_DllPssMessageWindow_00000594_body(Unk_DllPssMessageWindow_State594 *self, u8 k0) {
+extern "C" s32 sub_DllPssMessageWindow_00000594(Unk_DllPssMessageWindow_State594 *self) {
     switch (self->m_state28) {
     case 0:
         sub_DllPssMessageWindow_000013B0(self);
         self->m_inner->vf8();
         sub_DllPssMessageWindow_000001C0(1);
-        self->m_state28 = 1;
+        { u8 st = 1; self->m_state28 = st; }
         sub_DllPssMessageWindow_000001C8(&self->m_30);
         break;
     case 1:
@@ -46,10 +46,13 @@ static s32 sub_DllPssMessageWindow_00000594_body(Unk_DllPssMessageWindow_State59
             break;
         }
     case 2:
-        if (sub_DllPssMessageWindow_000001E0(3)) {
-            self->m_state28 = k0;
+        {
+            u8 next = 3;
+            if (sub_DllPssMessageWindow_000001E0()) {
+                self->m_state28 = next;
+            }
+            break;
         }
-        break;
     case 3:
         if (self->m_24->m_0 != 0 && !sub_DllPssMessageWindow_000001E8(self->m_24->m_0)) {
             break;
@@ -76,6 +79,3 @@ static s32 sub_DllPssMessageWindow_00000594_body(Unk_DllPssMessageWindow_State59
     return 1;
 }
 
-extern "C" s32 sub_DllPssMessageWindow_00000594(Unk_DllPssMessageWindow_State594 *self) {
-    return sub_DllPssMessageWindow_00000594_body(self, 3);
-}

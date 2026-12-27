@@ -45,9 +45,10 @@ static __forceinline s32 CheckMove1A(Unk_DllField_000CAE70 *self, const s32 &non
 extern "C" s32 sub_DllField_000CAE70(Unk_DllField_000CAE70 *self) {
     if (self->m_9d == 0) {
         return 0;
+    } else {
+        self->m_b0 = 0;
+        self->m_b4 = 0;
     }
-    self->m_b0 = 0;
-    self->m_b4 = 0;
     self->m_b8 = 0;
     {
         s32 found;

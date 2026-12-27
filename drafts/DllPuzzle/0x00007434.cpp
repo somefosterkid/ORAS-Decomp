@@ -28,28 +28,33 @@ static __forceinline void Finish(Unk_DllPuzzle_00007434 *self) {
 }
 
 extern "C" void sub_DllPuzzle_00007434(Unk_DllPuzzle_00007434 *self) {
-                    s32 value;
+    s32 value;
     switch (self->m_25) {
     case -1:
         if (sub_DllPuzzle_000003B0(self->m_14, 0xF)) {
+            s32 h0 = self->m_c->m_20;
             if (sub_DllPuzzle_000003D0(&self->m_4, self->m_14, 0xF)) {
+                s32 h2 = 0x15A;
                 sub_DllPuzzle_000003B8(&self->m_4, self->m_14, 0xF);
-                sub_DllPuzzle_00000388(&self->m_4, self->m_14, 0x15A);
+                sub_DllPuzzle_00000388(&self->m_4, self->m_14, h2);
                 {
                     const s32 *counts = data_DllPuzzle_0000E0F4[self->m_c->m_2c->m_0].m_38[self->m_26];
                     const s32 * counts_in_2 = counts;
                     s32 total = counts[0];
-                    for (s32 i = 1; i < 25; i++) {
+                    s32 i = 1;
+                    do {
                         const s32 * counts_in = counts_in_2;
                         total += counts_in[i];
-                    }
-                    value = self->m_c->m_20;
+                        i++;
+                    } while (i < 25);
                     const s32 * counts_in_3 = counts;
                     s32 total_in = total;
+                    value = h0;
+                    s32 h3 = value;
                     if (total_in + counts_in_3[25] >= 2) {
-                        Show(self, 0x15A, value, 0x7F);
+                        Show(self, h2, value, 0x7F);
                     } else {
-                        Show(self, 0x15A, value, 0x7E);
+                        Show(self, h2, h3, 0x7E);
                     }
                 }
                 self->m_20 = 0;
@@ -121,7 +126,8 @@ extern "C" void sub_DllPuzzle_00007434(Unk_DllPuzzle_00007434 *self) {
             if (sub_DllPuzzle_000003D0(&self->m_4, self->m_14, 0xF)) {
                 sub_DllPuzzle_000003B8(&self->m_4, self->m_14, 0xF);
                 sub_DllPuzzle_00000388(&self->m_4, self->m_14, 0x15A);
-                Show(self, 0x15A, self->m_c->m_20, 0x80);
+                Unk_DllPuzzle_00007434_Owner * h1 = self->m_c;
+                Show(self, 0x15A, h1->m_20, 0x80);
                 self->m_20 = 0;
                 self->m_25++;
             }

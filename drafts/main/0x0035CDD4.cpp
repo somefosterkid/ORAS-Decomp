@@ -100,8 +100,8 @@ static __forceinline Mtx44 *RotXYZ(Mtx44 *pOut, f32 fx, f32 fy, f32 fz)
     f32 cosz_in = cosz;
     pOut->m[0][0] = cosz_in * cosy;
     pOut->m[1][0] = sinz * cosy;
-    pOut->m[2][1] = cosy * sinx;
     pOut->m[2][2] = cosy * cosx;
+    pOut->m[2][1] = cosy * sinx;
     {
         f32 f1 = cosx * sinz;
         f32 f2 = sinx * cosz_in;

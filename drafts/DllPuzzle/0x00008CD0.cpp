@@ -1,5 +1,6 @@
 //@flags: fpreg
 //! DllPuzzle:0x00008CD0 sub_DllPuzzle_00008CD0
+#include "Vec3Op.h"
 #include "types.h"
 #include "DllPuzzle/PuzzleViewCamera.h"
 
@@ -67,15 +68,19 @@ extern "C" void sub_DllPuzzle_00008CD0(PuzzleViewCamera *self, const PuzzleViewT
         maxX = PuzzleAbs(maxX);
         height = PuzzleAbs(height);
         maxY = PuzzleAbs(maxY);
-        if (!(maxX <= width)) {
+        if (maxX <= width) {
+        } else {
             width = maxX;
         }
-        if (!(maxY <= height)) {
+        if (maxY <= height) {
+        } else {
             height = maxY;
         }
-        height = height / PuzzleTanFIdx(halfFovy);
+        f32 rcp = 1.0f / PuzzleTanFIdx(halfFovy);
+        height = height * rcp;
         dx = width / PuzzleTanFIdx(halfFovx);
-        if (!(height <= dx)) {
+        if (height <= dx) {
+        } else {
             dx = height;
         }
         dx -= nearZ;
@@ -84,7 +89,7 @@ extern "C" void sub_DllPuzzle_00008CD0(PuzzleViewCamera *self, const PuzzleViewT
         }
     }
     Vec3 position = data_00672DA0;
-    Vec3Init offset(0.0f, 0.0f, -distance);
+    Vec3Op offset(0.0f, 0.0f, -distance);
     sub_DllPuzzle_000008B8(&position, &self->m_world, &offset);
     camera_in->vf13(position);
 }

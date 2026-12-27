@@ -22,15 +22,17 @@ static __forceinline void ShowModel(Unk_DllBag_Views_00006E44 *views) {
     pos.Set(-320.0f, 0.0f, 0.0f);
     sub_DllBag_00000248(win->m_8, 1, 0xB0, &pos);
 }
+//! DllBag:0x00006E44 sub_DllBag_00006E44
 extern "C" void sub_DllBag_00006E44(Unk_DllBag_Screen_00006E44 *self)
 {
+    Unk_DllBag_Views_00006E44 *views = self->m_58;
     Unk_DllBag_Cursor_00006E44 &cursor = self->m_8;
     u8 tab = cursor.m_0->m_0;
-    Unk_DllBag_Views_00006E44 *views = self->m_58;
     if (tab == 0 || tab == 5) {
         ShowModel(views);
     }
-    sub_DllBag_0000C990(views->m_0, cursor.m_34 != 5 ? 1 : 0);
+    Unk_DllBag_Win_00006E44** p_033 = &views->m_0;
+    sub_DllBag_0000C990((*p_033), cursor.m_34 != 5 ? 1 : 0);
     if (Held(self->m_8.m_0, cursor.m_34) != 0) {
         sub_DllBag_000001E0(views->m_0->m_58, 1);
     }

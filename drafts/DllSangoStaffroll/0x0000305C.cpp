@@ -76,13 +76,9 @@ extern "C" void sub_DllSangoStaffroll_0000305C(Unk_SangoStaffroll_Demo *self, Un
         msg.m_8 = self->m_1c;
         msg.m_24 = self->m_20;
         msg.m_28 = self->m_24;
+        const u32 & k9 = 9;
         msg.SetPorts(&self->m_38, &self->m_44);
-        {
-            u32 k0 = 0;
-            u32 k1 = 9;
-            void * arg1_2 = self->m_c->m_4;
-            sub_DllSangoStaffroll_000004F0(&msg, self->m_4, arg1_2, k0, k1);
-        }
+        sub_DllSangoStaffroll_000004F0(&msg, self->m_4, self->m_c->m_4, 0, k9);
         msg.m_3c = 1;
         {
             u8 v = sub_DllSangoStaffroll_000004F8(self->m_0->m_10);

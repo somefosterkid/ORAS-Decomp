@@ -130,9 +130,11 @@ static __forceinline u16 Step1(u8 *arg0, u8 *arg1, u8 *arg2, u16 var_r5, s32 var
     }
     return var_r5;
 }
+//! DllBattle:0x000230D8 sub_DllBattle_000230D8
 extern "C" u16 sub_DllBattle_000230D8(u8 *arg0, u8 *arg1, u8 *arg2, u8 *arg3, s32 arg4)
 {
-    u8 *arg0_c = arg0;
+    u8 * arg0_t36 = arg0;
+    u8 *arg0_c = arg0_t36;
     u8 *arg1_c = arg1;
     s32 arg4_c2 = arg4;
     s32 arg4_c = arg4_c2;
@@ -143,8 +145,8 @@ extern "C" u16 sub_DllBattle_000230D8(u8 *arg0, u8 *arg1, u8 *arg2, u8 *arg3, s3
     u16 var_r5;
     s32 temp_r5_2;
     u16 temp_r4;
-    s32 kind = sub_DllBattle_00000838(M2C_FIELD(arg3_c, u16 *, 0));
-    var_sl = M2C_FIELD(arg3_c, u8 *, 7);
+    s32 kind = sub_DllBattle_00000838(M2C_FIELD(arg3, u16 *, 0));
+    var_sl = M2C_FIELD(arg3, u8 *, 7);
     var_r4 = (kind == 2) ? 0xB : 9;
     sub_DllBattle_000718D0();
     sub_DllBattle_0007180C(3, M2C_FIELD(arg1_c, u8 *, 0x19));

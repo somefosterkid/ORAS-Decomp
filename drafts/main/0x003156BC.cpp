@@ -73,6 +73,7 @@ extern "C" Unk_main_Obj00316D54 *sub_main_003156BC(Unk_main_Owner003156BC *self,
     info->m_24 = 0;
     info->m_28 = 0;
     info->m_2c = 0;
+    f32 h0 = 0.0f;
     info->m_30 = 1.0f;
     info->m_34 = 1.0f;
     info->m_38 = 1.0f;
@@ -80,13 +81,13 @@ extern "C" Unk_main_Obj00316D54 *sub_main_003156BC(Unk_main_Owner003156BC *self,
     info->m_40 = 0.0f;
     info->m_44 = 0.0f;
     info->m_48 = 0.0f;
-    info->m_4c = 0.0f;
-    info->m_50 = 0.0f;
+    info->m_4c = h0;
+    info->m_50 = h0;
     info->m_84 = *sub_main_0017A428();
     u32 *flags18 = &info->m_18;
     *flags18 |= 1u;
     void *mem = alloc->Alloc(sizeof(Unk_main_Obj00316D54), 4);
-    Unk_main_Obj00316D54 *obj = mem != 0 ? sub_main_00316D54(mem, alloc, info, self_self, self_self->m_10, self_self->m_18, 1, 0.0f) : 0;
+    Unk_main_Obj00316D54 *obj = mem != 0 ? sub_main_00316D54(mem, alloc, info, self_self, self_self->m_10, self_self->m_18, 1, h0) : 0;
     obj->Init(alloc);
     return obj;
 }

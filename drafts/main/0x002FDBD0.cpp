@@ -182,15 +182,19 @@ extern "C" s32 sub_main_002FDBD0(u8 *arg0, u8 *arg1) {
         }
         M2C_FIELD(arg0, u8 **, 0x18) = (u8 *) ((s32 *)((u8 *)(temp_r0) + (var_r5 * 4)));
     } else {
-        { s32 rc = M2C_FIELD(arg0, s32 *, 0x1C); temp_r1 = rc; }
+        {
+            s32 rc = M2C_FIELD(arg0, s32 *, 0x1C);
+            temp_r1 = rc;
+        }
         if (!((s32) (temp_r1 & ~0xC0000000) >= var_r5)) {
             temp_r0_2 = M2C_FIELD(arg0, u8 ***, 0x10);
+            u8 ** h4 = temp_r0_2;
             if (!(temp_r0_2 == 0)) {
                 if ((temp_r1 & 0xC0000000) != 0x40000000) {
                     goto block_16;
                 }
                 s32 * (*fn)(u8 **, s32, s32) = M2C_FIELD(*temp_r0_2, s32 *(**)(u8 **, s32, s32), 8);
-                var_r0 = fn(temp_r0_2, var_r5 * 4, 0x20);
+                var_r0 = fn(h4, var_r5 * 4, 0x20);
                 temp_r8 = var_r0;
                 if (temp_r8 == 0) {
                     goto block_16;
@@ -207,7 +211,7 @@ extern "C" s32 sub_main_002FDBD0(u8 *arg0, u8 *arg1) {
                         var_r2 = (s32 *)((u8 *)(var_r2) + 4);
                         var_r0 = (s32 *)((u8 *)(var_r0) + 4);
                     } while ((u8 *)var_r2 != temp_r1_2);
-                    var_sb = (s32) (M2C_FIELD(arg0, u8 **, 0x18) - M2C_FIELD(arg0, u8 **, 0x14)) >> 2;
+                    { s32 rc = (s32) (M2C_FIELD(arg0, u8 **, 0x18) - M2C_FIELD(arg0, u8 **, 0x14)) >> 2; var_sb = rc; }
                 }
                 if (!(M2C_FIELD(arg0, s32 **, 0x14) == 0)) {
                     M2C_FIELD(*M2C_FIELD(arg0, u8 ***, 0x10), s32 (**)(...), 0xC)(M2C_FIELD(arg0, u8 ***, 0x10));
@@ -221,12 +225,15 @@ extern "C" s32 sub_main_002FDBD0(u8 *arg0, u8 *arg1) {
                 goto block_17;
             }
 block_16:
-            var_r5 = M2C_FIELD(arg0, s32 *, 0x1C) & ~0xC0000000;
+            { s32 rc = M2C_FIELD(arg0, s32 *, 0x1C) & ~0xC0000000; var_r5 = rc; }
         }
 block_17:
         M2C_FIELD(arg0, u8 **, 0x18) = (u8 *) ((s32 *)((u8 *)(M2C_FIELD(arg0, s32 **, 0x14)) + (var_r5 * 4)));
     }
-    { s32 arg2_2 = 0x18; temp_fp = M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x54), s32 *, arg2_2); }
+    {
+        s32 arg2_2 = 0x18;
+        temp_fp = M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x54), s32 *, arg2_2);
+    }
     temp_r0_3 = M2C_FIELD(arg0, s32 **, 0x24);
     var_sl = temp_fp;
     if (!(temp_fp >= (s32) ((s32) (M2C_FIELD(arg0, u8 **, 0x28) - (u8 *)temp_r0_3) >> 2))) {
@@ -235,12 +242,13 @@ block_17:
         }
         M2C_FIELD(arg0, u8 **, 0x28) = (u8 *) ((s32 *)((u8 *)(temp_r0_3) + (var_sl * 4)));
     } else {
-        if (!((s32) (M2C_FIELD(arg0, s32 *, 0x2C) & ~0xC0000000) >= var_sl)) {
+        if (!((s32) (M2C_FIELD(arg1, s32 *, 0x2C) & ~0xC0000000) >= var_sl)) {
             if (!(M2C_FIELD(arg0, u8 ***, 0x20) == 0)) {
                 if ((M2C_FIELD(arg0, s32 *, 0x2C) & 0xC0000000) != 0x40000000) {
                     goto block_34;
                 }
                 temp_r0_4 = M2C_FIELD(arg0, u8 ***, 0x20);
+                const s32 &k = 0x20;
                 var_r0_2 = M2C_FIELD(*M2C_FIELD(arg0, u8 ***, 0x20), s32 *(**)(u8 **, s32, s32), 8)(M2C_FIELD(arg0, u8 ***, 0x20), var_sl * 4, 0x20);
                 temp_r5 = var_r0_2;
                 if (temp_r5 == 0) {
@@ -292,6 +300,7 @@ loop_39:
     }
 block_40:
     var_r5_2 = 0;
+    s32 h3 = 0x20;
     if (!(temp_fp <= 0)) {
 loop_43:
         temp_r0_5 = M2C_FIELD(arg0, u8 **, 0x54);
@@ -299,7 +308,7 @@ loop_43:
         var_r0_4 = (u8 *) nw::gfx::ResOffsetRef<void>((const s32 *) (temp_r0_5 + 0x1C)).m_Data;
         if (!(var_r0_4 == 0)) {
             temp_r1_4 = var_r0_4 + (var_r5_2 * 0x10);
-            temp_r0_6 = M2C_FIELD(temp_r1_4, s32 *, 0x28);
+            temp_r0_6 = M2C_FIELD(temp_r1_4, s32 *, h3);
             if (!(temp_r0_6 != 0)) {
                 var_r0_4 = 0;
                 goto block_50;
@@ -330,21 +339,27 @@ block_62:
         }
         if (var_r0_6 != -1) {
             var_r8_2 += 1;
-            *((s32 *)((u8 *)(M2C_FIELD(arg0, s32 **, 0x14)) + (var_r0_6 * 4))) = var_r5_2;
-            *((s32 *)((u8 *)(M2C_FIELD(arg0, s32 **, 0x24)) + (var_r5_2 * 4))) = var_r0_6;
+            u32 h1 = var_r0_6 * 4;
+            u8 * h2 = arg0;
+            *((s32 *)((u8 *)(M2C_FIELD(h2, s32 **, 0x14)) + (h1))) = var_r5_2;
+            *((s32 *)((u8 *)(M2C_FIELD(h2, s32 **, 0x24)) + (var_r5_2 * 4))) = var_r0_6;
             temp_r2_3 = M2C_FIELD(M2C_FIELD(arg1, u8 **, 8), s32 *, 0x14);
             var_r1_2 = (u8 *) nw::gfx::ResOffsetRef<void>((const s32 *) (M2C_FIELD(arg1, u8 **, 8) + 0x14)).m_Data;
             if (!(var_r1_2 == 0)) {
                 temp_r0_9 = var_r1_2 + (var_r0_6 * 0x10);
                 temp_r1_8 = M2C_FIELD(temp_r0_9, s32 *, 0x28);
+                u8 * h0 = temp_r0_9 + 0x28;
                 if (!(temp_r1_8 != 0)) {
                     var_r1_2 = 0;
                     goto block_71;
                 }
-                var_r1_2 = temp_r1_8 + (temp_r0_9 + 0x28);
+                var_r1_2 = temp_r1_8 + (h0);
             }
 block_71:
-            { s32 arg2_2 = 0x18; temp_r0_10 = M2C_FIELD(var_r1_2, u8 **, arg2_2); }
+            {
+                s32 arg2_2 = 0x18;
+                temp_r0_10 = M2C_FIELD(var_r1_2, u8 **, arg2_2);
+            }
             temp_r1_9 = M2C_FIELD(var_r1_2, u32 *, 0x10);
             switch (temp_r1_9) {
             case 1:

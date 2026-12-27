@@ -100,7 +100,7 @@ extern "C" bool sub_main_004184FC(Unk_sub_004184FC * self, bool flag, s32 format
         }
         self->m_5c = 0;
     }
-    self->m_64 = format;
+    self->m_64 = flag;
     self->m_60 = 0;
     Decode(self, format, flag);
     if (self_s->m_60 == 0 && self_s->m_52) {

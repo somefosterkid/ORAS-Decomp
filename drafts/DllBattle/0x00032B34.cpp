@@ -69,10 +69,7 @@ static __forceinline void Clear(Unk_DllBattle_32B34_Box &box) {
 
 static __forceinline void Call1(const u32 &a0, s32 * a1, s32 * a2, Vec3 * a3, s32 a4) { sub_DllBattle_00000C78(a0, a1, a2, a3, a4); }
 extern "C" void sub_DllBattle_00032B34(Unk_DllBattle_32B34 *self, Vec3 *outPos, Vec3 *outTarget) {
-    f32 dx;
     Vec3 target;
-    f32 dz;
-    f32 dy;
     Vec3 pos;
     Unk_DllBattle_32B34 * self_in;
     Unk_DllBattle_32B34 * self_in_2;
@@ -108,52 +105,65 @@ extern "C" void sub_DllBattle_00032B34(Unk_DllBattle_32B34 *self, Vec3 *outPos, 
     self_in->m_48->vf3C(&pos, &target);
     self_in->m_48->vf48();
     sub_DllBattle_00000C70(self_in->m_48, &pos, &target);
-    dx = pos.x - target.x;
-    dy = pos.y - target.y;
-    dz = pos.z - target.z;
+    f32 dx = pos.x - target.x;
+    f32 dy = pos.y - target.y;
+    f32 dz = pos.z - target.z;
     if (self_in->m_54) {
         s32 maxX = 0;
         s32 maxY = 0;
-        for (s32 i = 0; i < 6; i++) {
-            Unk_DllBattle_32B34_Actor *actor = GetActor(self_in->m_0, i);
-            if (actor != 0 && actor->vf98() != 0) {
-                s32 view = sub_DllBattle_00000278(self_in->m_0->m_7c, 0);
-                Unk_DllBattle_32B34_Box box;
-                Clear(box);
-                Vec3 offset;
-                {
-                    const Vec3 &s = *actor->vf08();
-                    f32 x = s.x, y = s.y, z = s.z;
-                    SetXYZ(offset, x, y, z);
-                }
-                void *body = actor->m_164->m_1d4;
-                if (body != 0) {
-                    if (sub_DllBattle_00000AE8(actor->m_164, &box) == 0) {
-                        sub_DllBattle_00000AF0(body, &box);
+        s32 i = 0;
+        if (i < 6) {
+            for (;;) {
+                Unk_DllBattle_32B34_Actor *actor = GetActor(self_in->m_0, i);
+                if (actor != 0 && actor->vf98() != 0) {
+                    Unk_DllBattle_32B34_7C * h0 = self_in->m_0->m_7c;
+                    s32 h1 = 0;
+                    s32 view = sub_DllBattle_00000278(h0, h1);
+                    Unk_DllBattle_32B34_Box box;
+                    Clear(box);
+                    Vec3 offset;
+                    {
+                        const Vec3 &s_2 = *actor->vf08();
+                        f32 x = s_2.x, y = s_2.y, z = s_2.z;
+                        SetXYZ(offset, x, y, z);
                     }
-                    Vec3 points[4];
-                    sub_DllBattle_00000568(points, &sub_DllBattle_000D725C, sizeof(Vec3), 4);
-                    Copy(points[0], box.m_0);
-                    Copy(points[1], box.m_10);
-                    SetXYZ(points[2], box.m_0.x, box.m_0.y, box.m_10.z);
-                    SetXYZ(points[3], box.m_10.x, box.m_10.y, box.m_0.z);
-                    s32 x[4];
-                    s32 y[4];
-                    for (s32 j = 0; j < 4; j++) {
-                        AddTo(points[j], offset);
-                        {
-                            Call1(self_in->m_0->m_1f0, &x[j], &y[j], &points[j], view);
+                    void *body = actor->m_164->m_1d4;
+                    if (body != 0) {
+                        if (sub_DllBattle_00000AE8(actor->m_164, &box) == 0) {
+                            sub_DllBattle_00000AF0(body, &box);
                         }
-                        x[j] -= 200;
-                        y[j] -= 120;
-                        if (Abs(x[j]) > maxX) {
-                            maxX = Abs(x[j]);
-                        }
-                        if (Abs(y[j]) > maxY) {
-                            { s32 rc = Abs(y[j]); maxY = rc; }
+                        Vec3 points[4];
+                        sub_DllBattle_00000568(points, &sub_DllBattle_000D725C, sizeof(Vec3), 4);
+                        Copy(points[0], box.m_0);
+                        Copy(points[1], box.m_10);
+                        SetXYZ(points[2], box.m_0.x, box.m_0.y, box.m_10.z);
+                        SetXYZ(points[3], box.m_10.x, box.m_10.y, box.m_0.z);
+                        s32 x_2[4];
+                        s32 y[4];
+                        for (s32 j = 0; j < 4; j++) {
+                            AddTo(points[j], offset);
+                            {
+                                Call1(self_in->m_0->m_1f0, &x_2[j], &y[j], &points[j], view);
+                            }
+                            x_2[j] -= 200;
+                            y[j] -= 120;
+                            if (Abs(x_2[j]) > maxX) {
+                                maxX = Abs(x_2[j]);
+                            }
+                            if (Abs(y[j]) > maxY) {
+                                {
+                                    s32 rc = Abs(y[j]);
+                                    maxY = rc;
+                                }
+                            }
                         }
                     }
                 }
+                i++;
+                if (i < 6) {
+                    continue;
+                }
+                break;
             }
         }
         f32 scaleX = (f32)maxX * 0.005f;

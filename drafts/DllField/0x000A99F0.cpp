@@ -3,11 +3,11 @@
 #include "types.h"
 #include "proto/sub_DllField_00002BE0.h"
 extern "C" s32 sub_DllField_00000330(u32 a, u32 b, u32 c);
-extern "C" s32 sub_DllField_00001030(s32 h, u32 slot, s32 value, s32 digits, u32 attr, u32 mode);
+extern "C" s32 sub_DllField_00001030(Unk_DllField_MsgFont_00054308 *h, u32 slot, s32 value, s32 digits, u32 attr, u32 mode);
 extern "C" u64 sub_DllField_00001970(...);
 extern "C" s32 sub_DllField_00002B08(s32, u8);
 extern "C" s32 sub_DllField_00002B10(s32);
-extern "C" s32 sub_DllField_00002C70(s32, int, u16);
+extern "C" s32 sub_DllField_00002C70(void *, int, u16);
 extern "C" s32 sub_DllField_00073D18(...);
 extern s32 data_DllField_000FB9E4;
 
@@ -19,7 +19,7 @@ static inline s32 *push(s32 *cur, s32 *end, s32 v) {
 static inline u32 SetAndRoll(u8 *a, u8 k, u32 n) { sub_DllField_00002B08(*(s32 *)(a + 0x68), k); return (u32)(sub_DllField_00001970(sub_DllField_00002B10(*(s32 *)(a + 0x68)), n) >> 32); }
 extern "C" void sub_DllField_000A99F0(u8 *arg0, u8 *arg1) {
     u8 *p = arg1 + 0x30;
-    s32 w = *(s32 *)(*(u8 **)(arg0 + 0x10) + 0xD0);
+    Unk_DllField_MsgFont_00054308 *w = *(Unk_DllField_MsgFont_00054308 **)(*(u8 **)(arg0 + 0x10) + 0xD0);
     sub_DllField_00073D18(arg0, w, 0, arg1 + 0x10, (s32) arg1[0x2D]);
     sub_DllField_00002C70(w, 1, *(u16 *)p);
     sub_DllField_00002BE0(w, 2, *(u16 *)(p + 2), *(u16 *)(p + 4));

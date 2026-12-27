@@ -28,7 +28,8 @@ extern "C" u32 sub_DllBox_00012334(Unk_DllBoxStepSlot *slot, u32 text);
 extern "C" void sub_DllBox_000132B4(Unk_DllBoxDispatch *, Unk_DllBoxSink *, s32, u32);
 
 static __forceinline void ShowItem(Unk_DllBoxStepView *view, const Unk_DllBoxStepCursor *cur) {
-    sub_DllBox_000132B4(&view->m_504, view->m_520, cur->m_20, cur->m_1e);
+    const Unk_DllBoxStepCursor *cur_s = cur;
+    sub_DllBox_000132B4(&view->m_504, view->m_520, cur_s->m_20, cur->m_1e);
 }
 
 static __forceinline void SetState(Unk_DllBoxStepMenu *menu, s32 state) {
@@ -81,6 +82,7 @@ static __forceinline s32 ClearView(Unk_DllBoxStepMenu *menu, s32 next) {
 extern "C" s32 sub_DllBox_0000DA70(Unk_DllBoxStepMenu *menu, u32 step) {
     Unk_DllBoxStepView *view = menu->m_50;
     Unk_DllBoxStepCursor *cur = &menu->m_04;
+    Unk_DllBoxStepCursor *cur_s2 = cur;
     switch (step) {
     case 0:
     case 7:
@@ -98,13 +100,14 @@ extern "C" s32 sub_DllBox_0000DA70(Unk_DllBoxStepMenu *menu, u32 step) {
     case 1:
         sub_DllBox_00010FFC(view->m_000, view->m_008, cur->m_1e, 0);
         ShowItem(menu->m_50, cur);
-        sub_DllBox_00011928(view->m_000, view->m_008, view->m_520, cur->m_1e, cur->m_34, cur->m_28);
+        s32 h0 = cur->m_34;
+        sub_DllBox_00011928(view->m_000, view->m_008, view->m_520, cur->m_1e, h0, cur->m_28);
         SetState(menu, 8);
         return 0xC;
     case 2:
-        sub_DllBox_00010FFC(view->m_000, view->m_008, cur->m_1e, 0);
-        ShowItem(menu->m_50, cur);
-        sub_DllBox_00011928(view->m_000, view->m_008, view->m_520, cur->m_1e, cur->m_34, cur->m_28);
+        sub_DllBox_00010FFC(view->m_000, view->m_008, cur_s2->m_1e, 0);
+        ShowItem(menu->m_50, cur_s2);
+        sub_DllBox_00011928(view->m_000, view->m_008, view->m_520, cur_s2->m_1e, cur_s2->m_34, cur_s2->m_28);
         SetState(menu, 0x48);
         return 0xC;
     case 3:
@@ -113,7 +116,7 @@ extern "C" s32 sub_DllBox_0000DA70(Unk_DllBoxStepMenu *menu, u32 step) {
         StartFade_1(menu, 1);
         return 2;
     case 4:
-        if (IsRefused(view_c, cur)) {
+        if (IsRefused(view_c, cur_s2)) {
             sub_DllBox_000001D0(0x6000C, 0, -1, 0);
             SetState(menu, 0xD);
             return 0xC;
@@ -130,7 +133,7 @@ extern "C" s32 sub_DllBox_0000DA70(Unk_DllBoxStepMenu *menu, u32 step) {
         if (sub_DllBox_00001AE4(menu)) {
             sub_DllBox_00010C3C(view_c->m_000, data_DllBox_00020010, 2, &menu->m_54);
             sub_DllBox_000118B4(menu, 0x30, 1);
-            ShowItem(menu->m_50, cur);
+            ShowItem(menu->m_50, cur_s2);
             u8 kind = sub_DllBox_00000460(view_c->m_520);
             view_c->m_537 = kind;
             sub_DllBox_00011990(view_c->m_000, 1, kind);

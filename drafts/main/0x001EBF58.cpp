@@ -126,9 +126,10 @@ extern "C" s32 sub_main_001EBF58(Unk_Self_001EBF58 *self, Unk_Src_001EBF58 *src,
             } else {
                 self->m_8->m_e14[i].m_0 = 0;
             }
-            if (src->m_5c[i] != 0) {
+            Unk_Src_001EBF58 * h0 = src;
+            if (h0->m_5c[i] != 0) {
                 self->m_8->m_2694[i].m_0 = 1;
-                sub_main_004EAB5C(src->m_5c[i], self->m_8->m_2694[i].m_1);
+                sub_main_004EAB5C(h0->m_5c[i], self->m_8->m_2694[i].m_1);
             } else {
                 self->m_8->m_2694[i].m_0 = 0;
             }

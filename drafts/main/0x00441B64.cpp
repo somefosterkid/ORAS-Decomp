@@ -40,59 +40,73 @@ static __forceinline void ResetFlags(Unk_Obj_00441B64 *obj, bool set)
 
 extern "C" Unk_Obj_00441B64 *sub_main_00441B64(Unk_Mgr_00441B64 *mgr, Unk_Item_00441B64 *item)
 {
+    u8 h1 = 0;
     {
         Unk_Key_00441B64 check;
+        s32 h11 = 0;
         check.m_0 = item->m_44;
         check.m_8.m_uid = item->m_48.m_uid;
-        if (check.m_0 == 0 && check.m_8.m_uid == 0) {
+        if (check.m_0 == 0 && check.m_8.m_uid == h11) {
             return 0;
         }
     }
+    Unk_Mgr_00441B64 * h7 = mgr;
     {
         Unk_Key_00441B64 key;
-        key.m_0 = item->m_44;
+        u16 h2 = (s16)item->m_44;
+        key.m_0 = h2;
         CopyPair(key.m_8.m_pair, item->m_48.m_pair);
-        Unk_Obj_00441B64 *found = sub_main_00151D10(mgr, &key);
-        if (found != 0) {
-            sub_main_0043EE74(found, item);
-            ResetFlags(found, false);
-            return found;
+        Unk_Obj_00441B64 *found = sub_main_00151D10(h7, &key);
+        Unk_Obj_00441B64 * h8 = found;
+        Unk_Obj_00441B64 * h0 = h8;
+        if (h0 != 0) {
+            sub_main_0043EE74(h0, item);
+            ResetFlags(h0, false);
+            return h0;
         }
     }
     Unk_Obj_00441B64 *obj = sub_main_001235A8(sizeof(Unk_Obj_00441B64), sub_main_0012BCA4(0x14));
     if (obj == 0) {
-        sub_00126174(0, 0, 0);
+        u8 h5 = (u8)h1;
+        bool h6 = 0;
+        s32 h9 = (u8)h6;
+        sub_00126174(h9, h6, h5);
     } else {
+        s32 h4 = 0;
         {
             Unk_Sub_00441B64 *sub = &obj->m_8;
             sub_main_003016E0(sub, sizeof(Unk_Sub_00441B64));
-            sub->m_3c = 0;
+            Unk_Sub_00441B64 * h10 = sub;
+            h10->m_3c = 0;
             sub->m_40 = 0;
             Unk_Sub_00441B64 * sub_c = sub;
             sub_c->m_44 = 0;
+            sub_c = sub_c;
             sub_c->m_50 = 1;
             sub_c->m_51 = 1;
         }
         obj->m_0_id = 0xC70539;
-        obj->m_0_kind = 0;
-        obj->m_4 = 0;
-        obj->m_0_top = 0;
-        obj->m_cc = 0;
-        obj->m_d0 = 0;
-        obj->m_d4 = 0;
-        obj->m_d8 = 0;
+        obj->m_0_kind = h4;
+        obj->m_4 = h4;
+        obj->m_0_top = h4;
+        obj->m_cc = h4;
+        obj->m_d0 = h4;
+        obj->m_d4 = h4;
+        u8 h3 = obj->m_c3;
+        obj->m_d8 = h4;
         Unk_Item_00441B64 * r_ = sub_main_00151220(obj);
         sub_main_0043EE74(obj, r_);
         {
             bool keep = false;
             if (keep & !obj->m_c8_b6) {
-                obj->m_c8_b7 = 0;
+                obj->m_c8_b7 = h4;
             }
-            obj->m_c8_b16 = 0;
-            obj->m_c8_b9 = 0;
-            obj->m_c8_b6 = 0;
+            obj->m_c8_b16 = h4;
+            obj->m_c8_b9 = h4;
+            obj->m_c8_b6 = h4;
         }
-        sub_main_00176280(mgr, obj->m_c3, obj);
+        h7 = mgr;
+        sub_main_00176280(h7, h3, obj);
     }
     return obj;
 }

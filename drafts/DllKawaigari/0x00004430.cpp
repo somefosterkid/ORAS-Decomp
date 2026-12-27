@@ -269,7 +269,7 @@ loop_24:
                         goto loop_20;
                     }
                 }
-                M2C_FIELD((sp70 + ((var_r7 - sp4) + arg1)), s8 *, 0) = (s8) sub_DllKawaigari_000001B0(var_r0, sp3C);
+                M2C_FIELD((sp70 + ((var_r7 - sp4) + arg4)), s8 *, 0) = (s8) sub_DllKawaigari_000001B0(var_r0, sp3C);
             }
 block_30:
             var_r7 += 1;

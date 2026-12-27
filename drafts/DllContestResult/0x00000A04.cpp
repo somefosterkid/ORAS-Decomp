@@ -84,6 +84,7 @@ template <class T, class U> static inline T M2C_bitcast(U x) { return sizeof(T) 
 #define M2C_TAS_B(a) (0)
 
 
+#include "ContestRec218.h"
 extern "C" u8 **sub_DllContestResult_00000190(u32 size, void* heap);
 extern "C" s32 sub_DllContestResult_000001D8(u8 **, int);
 extern "C" s32 sub_DllContestResult_000001E0(u8 **);
@@ -114,12 +115,6 @@ extern "C" s32 sub_DllContestResult_00000240(int, s32);
 
 
 
-static inline void TwinHeld(u8 ** temp_r0, int kHeld)
-{
-    if (temp_r0 != 0) {
-        sub_DllContestResult_000001D8(temp_r0, kHeld);
-    }
-}
 
 extern "C" void sub_DllContestResult_00000A04(u8 *arg0, void *arg1, s32 arg2) {
     u32 var_r5;
@@ -134,12 +129,12 @@ extern "C" void sub_DllContestResult_00000A04(u8 *arg0, void *arg1, s32 arg2) {
     u8 **var_r0_7;
     u8 **var_r0_8;
     u8 *temp_r1;
-
-    temp_r0 = sub_DllContestResult_00000190(0x218, arg1);
-    u8 **temp_r0_s = temp_r0;
-    TwinHeld(temp_r0_s, 536);
-    M2C_FIELD(arg0, u8 ***, 0xCDC) = temp_r0_s;
-    sub_DllContestResult_000001E0(temp_r0);
+    void *mem = sub_DllContestResult_00000190(sizeof(ContestRec218), arg1);
+    ContestRec218 *rec = new (mem) ContestRec218;
+    temp_r0 = reinterpret_cast<u8 **>(rec);
+    M2C_FIELD(arg0, u8 ***, 0xCDC) = temp_r0;
+    u8 ** arg3_0 = temp_r0;
+    sub_DllContestResult_000001E0(arg3_0);
     sub_DllContestResult_000001E8(0x53, 0x53, M2C_FIELD((arg0 + 0xC00), s32 *, 0xDC) + 8);
     var_r5 = 0;
     do {
@@ -208,7 +203,6 @@ extern "C" void sub_DllContestResult_00000A04(u8 *arg0, void *arg1, s32 arg2) {
     M2C_FIELD(arg0, u8 ***, 0xCEC) = var_r0_8;
     sub_DllContestResult_00000230();
     M2C_FIELD(arg0, s32 *, 0x888) = (s32) M2C_FIELD(M2C_FIELD(arg0, u8 **, 0xCF8), s32 *, 0xA4);
-    void *arg1_s = arg1;
-    sub_DllContestResult_00000238(arg0, arg1_s, arg2);
+    sub_DllContestResult_00000238(arg0, arg1, arg2);
     sub_DllContestResult_00000240(1, M2C_FIELD(arg0, s32 *, 0x20));
 }

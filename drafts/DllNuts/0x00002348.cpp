@@ -91,8 +91,9 @@ extern s32 data_DllNuts_0000D064;
 
 static __forceinline void Part1(u8 *arg0_s_1, s32 val_1, s32 arg2_1) { M2C_FIELD ( ( arg0_s_1 + ( val_1 * 0x24 ) ) , s32 * , 0x3C ) = arg2_1 ; }
 static __forceinline void Part2(u8 *arg0_s_2, s32 val_2) { u8 *temp_r0_3; temp_r0_3 = arg0_s_2 + ( val_2 * 0x24 ) ; if ( M2C_FIELD ( temp_r0_3 , s32 * , 0x3C ) == - 1 ) { M2C_FIELD ( temp_r0_3 , s8 * , 0x38 ) = 1 ; } else { M2C_FIELD ( temp_r0_3 , s32 * , 0x2C ) = ( s32 ) M2C_FIELD ( temp_r0_3 , s32 * , 0x20 ) ; M2C_FIELD ( ( ( u8 * ) ( temp_r0_3 + 0x2C ) ) , s32 * , 4 ) = ( s32 ) M2C_FIELD ( ( ( u8 * ) ( temp_r0_3 + 0x20 ) ) , s32 * , 4 ) ; M2C_FIELD ( ( ( u8 * ) ( temp_r0_3 + 0x2C ) ) , s32 * , 8 ) = ( s32 ) M2C_FIELD ( ( ( u8 * ) ( temp_r0_3 + 0x20 ) ) , s32 * , 8 ) ; } }
-extern "C" void sub_DllNuts_00002348(u8 *arg0, s32 arg1, s32 arg2) {
-    u8 *arg0_s = arg0;
+extern "C" void sub_DllNuts_00002348(s32 arg2, s32 arg1, u8 * arg0) {
+    u8 * h3 = arg0;
+    u8 *arg0_s = h3;
     s32 arg4;
     s32 temp_r0_2;
     s8 var_r4;
@@ -103,16 +104,19 @@ extern "C" void sub_DllNuts_00002348(u8 *arg0, s32 arg1, s32 arg2) {
     }
     var_r4 = 0;
     do {
-        temp_r0 = (u8 *) (arg1 + (var_r4 * 0x2C));
-        if (M2C_FIELD(temp_r0, s32 *, 0x1C) == arg1) {
-            if (M2C_FIELD(temp_r0, u8 *, 0x24) != 2) {
+        s32 h1 = arg1;
+        temp_r0 = (u8 *) (h1 + (var_r4 * 0x2C));
+        u8 * h0 = temp_r0;
+        if (M2C_FIELD(temp_r0, s32 *, 0x1C) == h1) {
+            if (M2C_FIELD(h0, u8 *, 0x24) != 2) {
                 break;
             }
             temp_r0_2 = M2C_FIELD(temp_r0, s32 *, 0x20);
-            if (temp_r0_2 <= 5 || (M2C_FIELD(temp_r0, s32 *, 0x1C) == 1 && M2C_FIELD(arg0, s32 *, 0x184) != var_r4 && temp_r0_2 <= 0x2D)) {
+            if (temp_r0_2 <= 5 || (M2C_FIELD(temp_r0, s32 *, 0x1C) == 1 && M2C_FIELD(h3, s32 *, 0x184) != var_r4 && temp_r0_2 <= 0x2D)) {
                 break;
             }
-            Part1(arg0_s, M2C_FIELD(arg0_s, s32 *, 0x184), arg2);
+            s32 h2 = M2C_FIELD(arg0_s, s32 *, 0x184);
+            Part1(arg0_s, h2, arg2);
             Part2(arg0_s, M2C_FIELD(arg0_s, s32 *, 0x184));
             sub_DllNuts_00000210(arg0_s + 4, M2C_FIELD(arg0_s, s32 *, 0xC), M2C_FIELD(((s32 *)((u8 *)(&data_DllNuts_0000D064) + (M2C_FIELD(arg0_s, s32 *, 0x184) * 0x10))), u8 *, 0xC));
             arg4 = 1;

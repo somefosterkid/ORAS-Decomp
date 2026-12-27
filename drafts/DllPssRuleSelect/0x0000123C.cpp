@@ -150,21 +150,22 @@ extern "C" s32 sub_DllPssRuleSelect_0000123C(u8 * arg0, s32 arg1, int unused_g6,
             var_r1 = 0x13;
             goto block_41;
         }
-        if (arg1 == 0x87) {
+        if (arg1 != 0x87) {
+            if (!Ask1(arg1)) {
+                var_r1 = 4;
+                goto block_41;
+            }
+            if (arg1 != 0x93) {
+                goto block_40;
+            }
+            goto block_50;
+        } else {
             goto block_49;
         }
-        if (!Ask1(arg1)) {
-            var_r1 = 4;
-            goto block_41;
-        }
-        if (arg1 != 0x93) {
-            goto block_40;
-        }
-        goto block_50;
     }
     sub_DllPssRuleSelect_00000B2C(arg0);
     goto block_53;
-block_17:
+block_17:;
     if (arg1 == 0x9F) {
         goto block_51;
     }
@@ -181,7 +182,7 @@ block_17:
         goto block_41;
     }
     goto block_40;
-block_25:
+block_25:;
     if (!(arg1 != 0xD5)) {
         var_r1 = 0xF;
         goto block_41;
@@ -205,18 +206,17 @@ block_25:
         }
         goto block_40;
     }
-    if (arg1 == 0xDB) {
+    switch (arg1) {
+    case 219:
         goto block_49;
-    }
-    if (arg1 == 0xE1) {
+    case 225:
         goto block_50;
-    }
-    if (arg1 == 0xE7) {
+    case 231:
         goto block_51;
     }
-block_40:
+block_40:;
     var_r1 = 0;
-block_41:
+block_41:;
     temp_r0 = M2C_FIELD(arg0, u8 *, 0x280);
     switch (temp_r0) {
     case 0:
@@ -232,28 +232,28 @@ block_41:
     default:
         goto block_43;
     }
-block_43:
+block_43:;
     goto block_76;
-block_49:
+block_49:;
     var_r1 = 3;
     goto block_41;
-block_50:
+block_50:;
     var_r1 = 5;
     goto block_41;
-block_51:
+block_51:;
     var_r1 = 7;
     goto block_41;
-sw0_0:
+sw0_0:;
     sub_DllPssRuleSelect_00000C30(arg0, var_r1);
-block_53:
+block_53:;
     return 0;
-sw0_1:
+sw0_1:;
     if (!(*M2C_FIELD(arg0, u8 **, 0x78) != 4)) {
         var_r0 = 0xA;
         goto block_57;
     }
     var_r0 = 0;
-block_57:
+block_57:;
     M2C_FIELD(arg0, s32 *, 0x284) = var_r0;
     M2C_FIELD(arg0, s8 *, 0x28C) = 1;
     M2C_FIELD(arg0, s32 *, 0x288) = 3;
@@ -268,7 +268,7 @@ block_57:
         goto block_60;
     }
     var_r5 = 0x4F;
-block_60:
+block_60:;
     sub_DllPssRuleSelect_000001C8(arg0, 1, 4, var_r5);
     sub_DllPssRuleSelect_000001C8(arg0, 1, 0x2C, var_r5);
     if (!(*M2C_FIELD(arg0, u8 **, 0x78) != 4)) {
@@ -276,7 +276,7 @@ block_60:
         goto block_63;
     }
     var_r0_2 = 0;
-block_63:
+block_63:;
     {
         s32 flag = var_r0_2 ^ 1;
         sub_DllPssRuleSelect_00000238(sub_DllPssRuleSelect_00000230(arg0), 1, 0x65, flag);
@@ -286,17 +286,17 @@ block_63:
         goto block_66;
     }
     var_r6 = 0;
-block_66:
+block_66:;
     sub_DllPssRuleSelect_00000238(sub_DllPssRuleSelect_00000230(arg0), 1, 0x67, var_r6);
     sub_DllPssRuleSelect_0000183C(arg0);
     goto block_53;
-sw0_2:
+sw0_2:;
     if (!(*M2C_FIELD(arg0, u8 **, 0x78) != 4)) {
         var_r0_3 = 0xA;
         goto block_70;
     }
     var_r0_3 = 0;
-block_70:
+block_70:;
     M2C_FIELD(arg0, s32 *, 0x284) = var_r0_3;
     M2C_FIELD(arg0, s8 *, 0x28C) = 1;
     M2C_FIELD(arg0, s32 *, 0x288) = 7;
@@ -313,13 +313,13 @@ block_70:
     sub_DllPssRuleSelect_000001C8(arg0, 1, 0x10, 0x5E);
     sub_DllPssRuleSelect_000001C8(arg0, 1, 0x38, 0x5E);
     goto block_53;
-sw0_3:
+sw0_3:;
     if (!(*M2C_FIELD(arg0, u8 **, 0x78) != 4)) {
         var_r0_4 = 0xA;
         goto block_74;
     }
     var_r0_4 = 0;
-block_74:
+block_74:;
     M2C_FIELD(arg0, s32 *, 0x284) = var_r0_4;
     M2C_FIELD(arg0, s8 *, 0x28C) = 1;
     M2C_FIELD(arg0, s32 *, 0x288) = 9;
@@ -336,9 +336,9 @@ block_74:
     sub_DllPssRuleSelect_000001C8(arg0, 1, 0x10, 0x5E);
     sub_DllPssRuleSelect_000001C8(arg0, 1, 0x38, 0x5E);
     goto block_53;
-sw0_4:
+sw0_4:;
     sub_DllPssRuleSelect_000019C8(arg0);
     goto block_53;
-block_76:
+block_76:;
     return 1;
 }

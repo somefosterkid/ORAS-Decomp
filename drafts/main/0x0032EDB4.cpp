@@ -62,14 +62,17 @@ typedef s64 M2C_UNK64;
 #define M2C_CMP_STR(a, b) (0)
 #define M2C_TAS_B(a) (0)
 #include "main/Unk_main_vtable_005DC398.h"
+static inline void Part_sub_main_0032EDB4(Unk_main_vtable_005DBDFC *param_1, u8 *param_2) {
+    u8 *param_2_s = param_2;
+    sub_main_0032EDE8(param_2_s, param_1);
+}
+static __forceinline void Call1(Unk_main_vtable_005DBDFC * const &a0, u8 * a1) { Part_sub_main_0032EDB4(a0, a1); }
 extern "C" void sub_main_0032EDB4(Unk_main_vtable_005DBDFC *param_1,u8 *param_2)
 {
-  u32* p_c5 = &param_1->m_c;
-  sub_main_0017A828((Unk_DList *)&(*p_c5),(Unk_DNode *)(param_2 + 0x104));
-  Unk_main_vtable_005DBDFC * param_1_t45 = param_1;
+    u32* p_c5 = &param_1->m_c;
+    sub_main_0017A828((Unk_DList *)&(*p_c5),(Unk_DNode *)(param_2 + 0x104));
     Unk_main_vtable_005DBDFC* a_72 = param_1;
     sub_main_0017A828(a_72, param_2 + 0xFC);
-  u8 *param_2_s = param_2;
-  sub_main_0032EDE8(param_2_s, param_1);
+    Call1(param_1, param_2);
 }
 

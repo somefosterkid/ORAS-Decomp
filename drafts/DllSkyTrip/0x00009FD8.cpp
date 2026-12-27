@@ -103,51 +103,52 @@ static __forceinline void *SeqObj(Unk_DllSkyTrip_vtable_0000DFA0 *self)
     return M2C_FIELD(M2C_FIELD(self, void **, 0x150), void **, 0x24);
 }
 
-extern "C" void sub_DllSkyTrip_00009FD8(s32 arg0, Unk_DllSkyTrip_vtable_0000DFA0 *self)
+extern "C" void sub_DllSkyTrip_00009FD8(Unk_DllSkyTrip_vtable_0000DFA0 * self)
 {
-    switch (M2C_FIELD(self, u8 *, 0xa5)) {
+    u8 kept = 1;
+switch (M2C_FIELD(self, u8 *, 0xa5)) {
     case 0:
         {
             M2C_FIELD(self, u8 *, 0x168) = 0;
-            if (M2C_FIELD(M2C_FIELD(self, void **, 0x20), u8 *, 2) == 2) {
-                M2C_FIELD(self, u8 *, 0xa6) = 0;
-                M2C_FIELD(self, u8 *, 0xa4) = 1;
-                return sub_DllSkyTrip_00005B5C(self);
-            }
-            void *rec = sub_DllSkyTrip_00000190(0x30, M2C_FIELD(self, void **, 0xbc));
-            Unk_DllSkyTrip_vtable_0000DFA0 * self_in = self;
-            if (rec != 0) {
-                f32 s7 = M2C_FIELD(self_in, f32 *, 0x144);
-                f32 s1 = M2C_FIELD(self_in, f32 *, 0xbc);
-                f32 s2 = M2C_FIELD(self_in, f32 *, 0xc0);
-                f32 s3 = M2C_FIELD(self_in, f32 *, 0xc4);
-                f32 s4 = M2C_FIELD(self_in, f32 *, 0xc8);
-                f32 s5 = M2C_FIELD(self_in, f32 *, 0xd0);
-                f32 s6 = M2C_FIELD(self_in, f32 *, 0xd4);
-                f32 s1_in = s1;
-                u8 flag = M2C_FIELD(M2C_FIELD(self_in, void **, 0x20), u8 *, 4);
-                {
-                    f32 s0 = M2C_FIELD(M2C_FIELD(self_in, void **, 0xb4), f32 *, 0x14);
+            if (M2C_FIELD(M2C_FIELD(self, void **, 0x20), u8 *, 2) != 2) {
+                void *rec = sub_DllSkyTrip_00000190(0x30, M2C_FIELD(self, void **, 0xbc));
+                Unk_DllSkyTrip_vtable_0000DFA0 * self_in = self;
+                if (rec != 0) {
+                    f32 s7 = M2C_FIELD(self_in, f32 *, 0x144);
+                    f32 s1 = M2C_FIELD(self_in, f32 *, 0xbc);
+                    f32 s2 = M2C_FIELD(self_in, f32 *, 0xc0);
+                    f32 s3 = M2C_FIELD(self_in, f32 *, 0xc4);
+                    f32 s4 = M2C_FIELD(self_in, f32 *, 0xc8);
+                    f32 s5 = M2C_FIELD(self_in, f32 *, 0xd0);
+                    f32 s6 = M2C_FIELD(self_in, f32 *, 0xd4);
+                    f32 s1_in = s1;
+                    u8 flag = M2C_FIELD(M2C_FIELD(self_in, void **, 0x20), u8 *, 4);
                     {
-                        u32 *rt_0 = &M2C_FIELD(rec, u32 *, 0x24);
-                        rt_0[0] = 0;
-                        rt_0[1] = 0;
-                        rt_0[2] = 0;
+                        f32 s0 = M2C_FIELD(M2C_FIELD(self_in, void **, 0xb4), f32 *, 0x14);
+                        {
+                            u32 *rt_0 = &M2C_FIELD(rec, u32 *, 0x24);
+                            rt_0[0] = 0;
+                            rt_0[1] = 0;
+                            rt_0[2] = 0;
+                        }
+                        M2C_FIELD(rec, f32 *, 0x18) = s0;
                     }
-                    M2C_FIELD(rec, f32 *, 0x18) = s0;
+                    M2C_FIELD(rec, f32 *, 0x1c) = s7;
+                    M2C_FIELD(rec, f32 *, 0x00) = s1_in;
+                    M2C_FIELD(rec, f32 *, 0x04) = s2;
+                    M2C_FIELD(rec, f32 *, 0x08) = s3;
+                    M2C_FIELD(rec, f32 *, 0x0c) = s4;
+                    M2C_FIELD(rec, f32 *, 0x10) = s5;
+                    M2C_FIELD(rec, f32 *, 0x14) = s6;
+                    M2C_FIELD(rec, u8 *, 0x20) = (u8)(flag == 0);
                 }
-                M2C_FIELD(rec, f32 *, 0x1c) = s7;
-                M2C_FIELD(rec, f32 *, 0x00) = s1_in;
-                M2C_FIELD(rec, f32 *, 0x04) = s2;
-                M2C_FIELD(rec, f32 *, 0x08) = s3;
-                M2C_FIELD(rec, f32 *, 0x0c) = s4;
-                M2C_FIELD(rec, f32 *, 0x10) = s5;
-                M2C_FIELD(rec, f32 *, 0x14) = s6;
-                M2C_FIELD(rec, u8 *, 0x20) = (u8)(flag == 0);
+                M2C_FIELD(self, void **, 0x150) = rec;
+                sub_DllSkyTrip_00005F58(rec, 0x39);
+                break;
             }
-            M2C_FIELD(self, void **, 0x150) = rec;
-            sub_DllSkyTrip_00005F58(rec, 0x39);
-            break;
+            { u8 *at_11 = &M2C_FIELD(self, u8 *, 0xa6); *at_11 = 0; }
+            M2C_FIELD(self, u8 *, 0xa4) =  kept;
+            return sub_DllSkyTrip_00005B5C(self);
         }
     case 1:
         if (SeqObj(self) == 0) {
@@ -156,7 +157,7 @@ extern "C" void sub_DllSkyTrip_00009FD8(s32 arg0, Unk_DllSkyTrip_vtable_0000DFA0
         if (sub_DllSkyTrip_00000628(SeqObj(self)) == 0) {
             return;
         }
-        M2C_FIELD(self, u8 *, 0xa8) = 1;
+        M2C_FIELD(self, u8 *, 0xa8) =  kept;
         if (SeqObj(self) != 0) {
             sub_DllSkyTrip_00000630(SeqObj(self));
         }

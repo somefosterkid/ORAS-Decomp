@@ -82,10 +82,11 @@ extern "C" f32 sub_DllSparring_00000418(f32, f32);
 extern "C" f32 sub_DllSparring_000004B8(f32 *whole, f32 x);
 
 static __forceinline f32 ClampAxis(f32 v, f32 hi, f32 lo) {
-    if (v >= hi) {
+    f32 v_s = v;
+    if (v_s >= hi) {
         return hi;
     }
-    if (!(v > lo)) {
+    if (!(v_s > lo)) {
         return v;
     }
     return lo;
@@ -111,19 +112,20 @@ extern "C" s32 sub_DllSparring_0000A1E0(u8 **arg0, u8 *arg1, f32 arg_s0) {
     sub_DllSparring_000004B8(&spC, len / M2C_FIELD(*arg0, f32 (**)(u8 **), 0x74)(arg0));
     cnt = spC + 1.0f;
     inv = 1.0f / cnt;
-    dx = dx * inv;
     dy = dy * inv;
     dz = dz * inv;
+    dx = dx * inv;
     r21 = M2C_FIELD(*arg0, f32 (**)(u8 **), 0x74)(arg0);
-    f32 cnt_in = cnt;
     s32 found = 0;
+    f32 cnt_in = cnt;
     if (0.0f < cnt_in) {
         f32 neg_in_2 = ((f32) (-arg_s0));
         s32 n = 0;
         do {
-            f32 ex = sp14.x - M2C_FIELD(arg1, f32 *, 0);
-            f32 ez = sp14.z - M2C_FIELD(arg1, f32 *, 8);
-            f32 ey = sp14.y - M2C_FIELD(arg1, f32 *, 4);
+            u8 * h0_0 = arg1;
+            f32 ex = sp14.x - M2C_FIELD(h0_0, f32 *, 0);
+            f32 ez = sp14.z - M2C_FIELD(h0_0, f32 *, 8);
+            f32 ey = sp14.y - M2C_FIELD(h0_0, f32 *, 4);
             f32 ex_in = ex;
             f32 neg_in = -arg_s0;
             f32 cx = ClampAxis(ex_in, arg_s0, neg_in_2);
@@ -134,7 +136,7 @@ extern "C" s32 sub_DllSparring_0000A1E0(u8 **arg0, u8 *arg1, f32 arg_s0) {
             f32 oy = cy - ey;
             f32 oz = cz - ez;
             f32 rhs = oy;
-            f32 hit = sub_DllSparring_00000418(sqrtf(ox * ox + oy * rhs + oz * oz), 2.0f);
+            f32 hit = sub_DllSparring_00000418(sqrtf((ox * ox) + (oz * oz) + (oy * rhs)), 2.0f);
             if (!(hit >= sub_DllSparring_00000418(r21, 2.0f))) {
                 return 1;
             } else {

@@ -103,11 +103,12 @@ extern "C" void sub_DllBattle_000503FC(s32 rc_q0, s32 arg1, s8 arg2, s8 arg3) {
     s32 temp_r0;
     u8 *temp_r0_2;
     if (sub_DllBattle_00071668(2) == arg2) {
-        temp_r0 = sub_DllBattle_00058C4C(arg1, arg2);
+        s32 h3 = arg1;
+        temp_r0 = sub_DllBattle_00058C4C(h3, arg2);
         switch (arg3) {
         case 39:
             {
-                if ((sub_DllBattle_00050780(temp_r0) == 0) && (sub_DllBattle_0005BCEC(temp_r0, 6) == 0)) {
+                if ((sub_DllBattle_0007399C(temp_r0) == 0) && (sub_DllBattle_0005BCEC(temp_r0, 6) == 0)) {
                 } else {
                     /* Duplicate return node #5. Try simplifying control flow for better match */
                     temp_r0_2 = sub_DllBattle_0006FCC0(arg1, 0xA, arg2);
@@ -120,13 +121,14 @@ extern "C" void sub_DllBattle_000503FC(s32 rc_q0, s32 arg1, s8 arg2, s8 arg3) {
             }
             break;
         case 40:
+            s8 h1 = arg3;
             {
                 if (sub_DllBattle_0007399C(temp_r0) == 0) {
                     return;
                 }
                 /* Duplicate return node #5. Try simplifying control flow for better match */
                 temp_r0_2 = sub_DllBattle_0006FCC0(arg1, 0xA, arg2);
-                M2C_FIELD(temp_r0_2, s8 *, 4) = arg3;
+                M2C_FIELD(temp_r0_2, s8 *, 4) = h1;
                 M2C_FIELD(temp_r0_2, s8 *, 0x11) = 1;
                 M2C_FIELD(temp_r0_2, s8 *, 5) = arg2;
                 sub_DllBattle_0006D88C(arg1, temp_r0_2);
@@ -148,12 +150,14 @@ extern "C" void sub_DllBattle_000503FC(s32 rc_q0, s32 arg1, s8 arg2, s8 arg3) {
             }
             break;
         default:
+            s8 h0 = arg2;
             {
-                if (sub_DllBattle_0005BCEC(temp_r0, arg3) != 0) {
+                s32 h2 = temp_r0;
+                if (sub_DllBattle_0005BCEC(h2, arg3) != 0) {
                     temp_r0_2 = sub_DllBattle_0006FCC0(arg1, 0xA, arg2);
                     M2C_FIELD(temp_r0_2, s8 *, 4) = arg3;
                     M2C_FIELD(temp_r0_2, s8 *, 0x11) = 1;
-                    M2C_FIELD(temp_r0_2, s8 *, 5) = arg2;
+                    M2C_FIELD(temp_r0_2, s8 *, 5) = h0;
                     sub_DllBattle_0006D88C(arg1, temp_r0_2);
                     return;
                 }

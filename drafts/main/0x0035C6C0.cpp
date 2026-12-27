@@ -83,13 +83,20 @@ typedef s64 M2C_UNK64;
 extern "C" f32 sub_main_001911E8(f32, f32);
 
 extern "C" f32 sub_main_0035C6C0(f32 uninit_s16, f32 uninit_s17, f32 arg_s2, f32 arg_s3) {
+    f32 h4 = arg_s2;
     f32 uninit_s17_c = uninit_s17;
-    f32 arg_s3_c = arg_s3;
+    f32 h0_0 = uninit_s16;
     // uninit_s16 (s0) and uninit_s17_c (s1) are the first two float parameters
     f32 temp_s19;
     f32 temp_s21;
-
-    temp_s21 = 1.0f - uninit_s16;
-    temp_s19 = (0.5f * (1.0f - sub_main_001911E8(temp_s21, arg_s2))) + (uninit_s16 * 0.5f);
-    return ((1.0f - uninit_s17_c) * temp_s19) + ((1.0f - sub_main_001911E8(temp_s21, arg_s3_c)) * uninit_s17_c);
+    temp_s21 = 1.0f - h0_0;
+    f32 h1 = h4;
+    temp_s19 = (0.5f * (1.0f - sub_main_001911E8(temp_s21, h1))) + (uninit_s16 * 0.5f);
+    f32 h2 = 1.0f - sub_main_001911E8(temp_s21, arg_s3);
+    h0_0 = h2;
+    f32 h0 = 1.0f - uninit_s17_c;
+    arg_s2 = h0;
+    f32 h3 = arg_s2;
+    f32 h5 = (h3) * temp_s19;
+    return ((h0_0) * uninit_s17_c) + (h5);
 }

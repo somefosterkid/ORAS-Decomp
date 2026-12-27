@@ -90,6 +90,8 @@ extern s32 data_005DBD7C;
 
 //! 0x002EA7B0 sub_main_002EA7B0
 extern "C" s32 sub_main_002EA7B0(Unk_main_vtable_005DB498 *self, s32 arg1, s32 arg2, u8 *arg3) {
+    Unk_main_vtable_005DB498 * h3 = self;
+    Unk_main_vtable_005DB498 * h0 = self;
     int k99 = 3;
     u8* arg3_c77;
     M2C_FIELD(self, s32 *, 4) = arg1;
@@ -98,7 +100,7 @@ extern "C" s32 sub_main_002EA7B0(Unk_main_vtable_005DB498 *self, s32 arg1, s32 a
     M2C_FIELD(self, s32 *, 0x14) = 0;
     self->m_10.m_begin = 0;
     self->m_10.m_end = 0;
-    M2C_FIELD(self, s32 *, 0x20) = (s32) (M2C_FIELD(self, s32 *, 0x20) & 0xC0000000 & ~0xC0000000);
+    M2C_FIELD(self, s32 *, 0x20) = (s32) ((s16)(M2C_FIELD(self, s32 *, 0x20) & 0xC0000000) & (s16)~0xC0000000);
     M2C_FIELD(self, s32 *, 0x28) = 0;
     self->unk_20[0xC] = 1;
     self->m_30 = 1;
@@ -113,26 +115,29 @@ extern "C" s32 sub_main_002EA7B0(Unk_main_vtable_005DB498 *self, s32 arg1, s32 a
     M2C_FIELD(self, f32 *, 0x40) = vs1;
     M2C_FIELD(self, f32 *, 0x44) = vs2;
     M2C_FIELD(self, f32 *, 0x48) = vs3;
+    Unk_main_vtable_005DB498 * h4 = self;
     self->m_c = 0;
     if (arg2 != 0) {
         self->m_30 = M2C_FIELD(arg2, s32 *, 0x18) & 1;
     }
-    M2C_FIELD(self, s32 *, 0x4C) = 0;
-    M2C_FIELD(self, u8 **, 0) = (u8 *) (&data_005DB498);
+    u8 * h2 = (u8 *) (&data_005DB498);
+    M2C_FIELD(h4, s32 *, 0x4C) = 0;
+    M2C_FIELD(self, u8 **, 0) = h2;
     f32 vs4 = 1.0f;
     f32 vs5 = 1.0f;
     f32 vs6 = 1.0f;
     M2C_FIELD(self, s32 *, 0x50) = 0;
     M2C_FIELD(self, s32 *, 0x54) = 0;
     M2C_FIELD(self, s32 *, 0x58) = 0;
+    s8 h5 = (s8)~0xC0000000;
     M2C_FIELD(self, s32 *, 0x5C) = 0;
     M2C_FIELD(self, s32 *, 0x64) = 0;
     M2C_FIELD(self, s32 *, 0x60) = (s32) (M2C_FIELD(self, s32 *, 0x60) & 0xC0000000 & ~0xC0000000);
     M2C_FIELD(self, s32 *, 0x68) = 0;
-    M2C_FIELD(self, s32 *, 0x6C) = 0;
-    M2C_FIELD(self, s32 *, 0x70) = (s32) (M2C_FIELD(self, s32 *, 0x70) & 0xC0000000 & ~0xC0000000);
+    M2C_FIELD(h0, s32 *, 0x6C) = 0;
+    M2C_FIELD(self, s32 *, 0x70) = (s32) ((s8)(M2C_FIELD(self, s32 *, 0x70) & 0xC0000000) & h5);
     M2C_FIELD(self, f32 *, 0x74) = vs4;
-    M2C_FIELD(self, f32 *, 0x78) = vs5;
+    M2C_FIELD(h3, f32 *, 0x78) = vs5;
     M2C_FIELD(self, f32 *, 0x7C) = vs6;
     f32 vs7 = 0.0f;
     f32 vs8 = 0.0f;

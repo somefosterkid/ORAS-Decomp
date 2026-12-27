@@ -1,6 +1,7 @@
 //@flags: fpreg
 //! DllShinkaDemo:0x00002C94 sub_DllShinkaDemo_00002C94
 #include "types.h"
+extern "C" unsigned char data_0000351C[];
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
@@ -93,7 +94,7 @@ extern "C" s32 sub_DllShinkaDemo_00000708(s32, int, u16);
 extern "C" s32 sub_DllShinkaDemo_00000738(s32, int, int, int, int);
 extern "C" s32 sub_DllShinkaDemo_00000740(s32, int, s32);
 extern "C" s32 sub_DllShinkaDemo_000019B0(u8 *, u8 *);
-extern "C" s32 sub_DllShinkaDemo_00002228(u8 *, u8, s32);
+extern "C" s32 sub_DllShinkaDemo_00002228(u8 *, const void *, s32);
 
 
 
@@ -138,7 +139,7 @@ block_2:
 sw0_0:
     sub_DllShinkaDemo_00000510(M2C_FIELD(*M2C_FIELD(arg1, u8 ***, 8), s32 *, 0x18), 0, M2C_FIELD(arg1, s32 *, 0x28));
     sub_DllShinkaDemo_00000708(M2C_FIELD(*M2C_FIELD(arg1, u8 ***, 8), s32 *, 0x18), 1, M2C_FIELD(arg0, u16 *, 0x38));
-    sub_DllShinkaDemo_00002228(arg0, M2C_FIELD(&data_DllShinkaDemo_00004000, s32 *, 0x98), M2C_FIELD(((s32 *)((u8 *)(&data_DllShinkaDemo_00004000) + 0x98)), s32 *, 4));
+    sub_DllShinkaDemo_00002228(arg0, data_0000351C, M2C_FIELD(((s32 *)((u8 *)(&data_DllShinkaDemo_00004000) + 0x98)), s32 *, 4));
     M2C_FIELD(arg0, s8 *, 0x28) = 1;
     M2C_FIELD(arg0, s32 *, 0x24) = 4;
     M2C_FIELD(arg0, u32 *, 8) = (u32) (M2C_FIELD(arg0, u32 *, 8) + 1);

@@ -4,7 +4,7 @@
 #include "nw_ut_LinkIter.h"
 
 // whether entry i of n exists
-static __forceinline bool IsIndexValid(u32 i, u32 n) {
+static __forceinline bool IsIndexValid(u32 i, const u32 &n) {
     if (i >= n) {
         return false;
     }
@@ -59,8 +59,6 @@ template <class T, class U> static inline T M2C_bitcast(U x) { return sizeof(T) 
 #define M2C_PREFETCH(addr) (0)
 #define M2C_PREFETCH_STORE(addr) (0)
 
-static inline u32 M2C_ror(u32 x, u32 s) { return (x >> (s & 31)) | (x << ((32 - s) & 31)); }
-static inline u32 M2C_rev16(u32 x) { return ((x >> 8) & 0x00FF00FFU) | ((x << 8) & 0xFF00FF00U); }
 #define GLUE_F64(a, b) (0.0)
 #define MULT_HI(a, b) ((s32) (((s64) (s32) (a) * (s32) (b)) >> 32))
 #define MULTU_HI(a, b) ((u32) (((u64) (u32) (a) * (u32) (b)) >> 32))
@@ -237,6 +235,7 @@ block_15:
             temp_r5_2 = var_r6_2 - 0x18;
             {
                 u8 * temp_r5_2_in = temp_r5_2;
+    u8 *temp_r5_2_in_s = temp_r5_2_in;
                 u8 * arg0_in = arg0_self;
                 u8 * arg0_in_self = arg0_in;
                 if (M2C_FIELD(var_r6_2, u8 *, -4) == 0) {
@@ -249,7 +248,7 @@ block_15:
                         var_r2_2 = var_ip;
                         var_ip = temp_r8;
                     }
-                    temp_sl_2 = M2C_FIELD(temp_r5_2_in, u16 *, 0xC);
+                    temp_sl_2 = M2C_FIELD(temp_r5_2_in_s, u16 *, 0xC);
                     {
                         s16 *g_8 = &M2C_FIELD(temp_r5_2_in, s16 *, 8);
                         temp_r8_2 = (*g_8);
@@ -257,8 +256,8 @@ block_15:
                         if ((s32) var_r7 < (s32) temp_r3) {
                             var_r7 = temp_r3;
                         }
-                        s16 val = M2C_FIELD(arg0_in_self, s16 *, 0xC8);
-                        temp_sb = val + M2C_FIELD(temp_r5_2_in, u16 *, 0xA);
+                        
+                        temp_sb = (M2C_FIELD(arg0_in_self, s16 *, 0xC8)) + M2C_FIELD(temp_r5_2_in, u16 *, 0xA);
                         if (((s32) (temp_r3 - (temp_sl_2 >> 1)) <= (s32) temp_r8_2) && ((s32) temp_r8_2 <= (s32) (var_r7 + (temp_sl_2 >> 1)))) {
                             temp_r7_3 = M2C_FIELD(temp_r5_2_in, u16 *, 0xE);
                             temp_r7_3_c = Step2(temp_sb, var_ip, var_r2_2, temp_r7_3, temp_r5_2_in, arg0_in);
@@ -358,7 +357,7 @@ loop_75:
                 temp_r7_6 = M2C_FIELD(temp_r5_2, u16 *, 0x10);
                 u32 * ahead_2 = M2C_FIELD(arg0_self, u32 * *, 0x84);
                 temp_sb_3 = M2C_FIELD(temp_r5_2, s32 *, 4);
-                temp_r8_5 = ahead_2 + (temp_r7_6 * 0x18);
+                temp_r8_5 = (u32 *)((u8 *)(ahead_2) + (temp_r7_6 * 0x18));
                 {
                     s16 ahead = M2C_FIELD(temp_r5_2, s16 *, 8);
                     sp4.x = (f32) ahead;

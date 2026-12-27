@@ -40,7 +40,8 @@ extern "C" void sub_main_004C9F20(Unk_main_004C9F20 *self, PicaWord *&cur, const
         PicaPutVertexVec4(cur, reg, r.m_68, k_in, k_2);
         reg.m_Start--;
         reg.m_End--;
-        PicaPutVertexVec4(cur, reg, r.m_5c, r.m_64, (r.m_Flags & 2) ? 1.0f : 0.0f);
+        f32 h0 = (r.m_Flags & 2) ? 1.0f : 0.0f;
+        PicaPutVertexVec4(cur, reg, r.m_5c, r.m_64, h0);
         reg.m_Start--;
         reg.m_End--;
         Put5(cur, reg, Pos(r), r.m_Type != 6 ? 0.0f : 1.0f);

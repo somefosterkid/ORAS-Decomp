@@ -39,14 +39,25 @@ static __forceinline void BuildPart(Unk_main_0049A658_Owner *const &owner, Unk_m
     view->Setup(owner, sys, *part->m_8, 0);
 }
 
+static __forceinline void AddPart(void *cache, void *buffer, s32 id, u64 key)
+{
+    sub_main_004A03C8(cache, key, id, 0x80, buffer);
+}
+
+static __forceinline void AddSlot(void **slot, const s32 &id, u64 key)
+{
+    AddPart(data_0062F81C, *slot, id, key);
+}
+
 static __forceinline void StorePart(s32 playerId, const Unk_main_0049DA2C_Part &part, const s32 &id)
 {
     u64 key = data_0062F818->GetKey(playerId, part.m_0);
     if (playerId == 0) {
-        Unk_main_0049A658_CacheAdd(data_0062F81C, *part.m_4, id, key);
+        AddSlot(part.m_4, id, key);
     }
 }
 
+//! 0x0049DA2C sub_main_0049DA2C
 extern "C" s32 sub_main_0049DA2C(Unk_main_0049A658_Player *player, Unk_main_0049DA2C_Work *work)
 {
     s32 result = 0;
@@ -76,7 +87,10 @@ extern "C" s32 sub_main_0049DA2C(Unk_main_0049A658_Player *player, Unk_main_0049
                 { u32 *g_50 = &work->m_50; (*g_50)++; }
 }
 } else {
-                sub_0014EA9C(0, 0, 0);
+                u32 c = 0;
+                u32 b = 0;
+                u32 a = 0;
+                sub_0014EA9C(a, b, c);
                 return 1;
             }
         }
@@ -109,9 +123,12 @@ extern "C" s32 sub_main_0049DA2C(Unk_main_0049A658_Player *player, Unk_main_0049
                 break;
             }
             work->m_54 = sub_main_0011CA10(work->m_C, work->m_10[1].m_0);
-            void *buffer = sub_main_0012BB4C(work->m_8->m_4, work->m_54, -0x80);
-            *work->m_10[1].m_4 = buffer;
-            if (sub_main_0036ED10(work->m_C, work->m_4->m_4, work->m_10[1].m_0, buffer, 0x11, 0, 0) == 0) {
+            void *made = sub_main_0012BB4C(work->m_8->m_4, work->m_54, -0x80);
+            void *buffer = made;
+            Unk_main_0049DA2C_Part *list = work->m_10;
+            *list[1].m_4 = made;
+            Unk_main_0049A658_Owner *owner = work->m_4;
+            if (sub_main_0036ED10(work->m_C, owner->m_4, work->m_10[1].m_0, buffer, 0x11, 0, 0) == 0) {
                 sub_main_0011F074(0, 0, 0);
             }
             work->m_50++;
@@ -178,13 +195,11 @@ extern "C" s32 sub_main_0049DA2C(Unk_main_0049A658_Player *player, Unk_main_0049
                 break;
             }
             work->m_54 = sub_main_0011CA10(work->m_C, work->m_10[2].m_0);
-            void *buffer = sub_main_0012BB4C(work->m_8->m_4, work->m_54, -0x80);
-            *work->m_10[2].m_4 = buffer;
-            void * buffer_in_2 = buffer;
-            void * buffer_in = buffer_in_2;
-            Unk_main_0049A658_Owner * v_4_2 = work->m_4;
-            const s32 &k = 0;
-            sub_main_0036ED10(work->m_C, v_4_2->m_4, work->m_10[2].m_0, buffer_in, 0x11, k, 0);
+            void *made = sub_main_0012BB4C(work->m_8->m_4, work->m_54, -0x80);
+            *work->m_10[2].m_4 = made;
+            void *buffer = made;
+            Unk_main_0049A658_Owner *owner = work->m_4;
+            sub_main_0036ED10(work->m_C, owner->m_4, work->m_10[2].m_0, buffer, 0x11, 0, 0);
             work->m_50++;
             break;
         }

@@ -122,18 +122,19 @@ extern "C" void sub_main_00340A74(u8 *arg0, u8 *arg1) {
     u8 *temp_r3;
     u8 *temp_r3_2;
     var_r4 = 0;
-    temp_r5 = (u8 *)(_Z17CroSceneHeapAllocPvj(M2C_FIELD(arg1, s32 *, 4), 0x2BC, arg1));
+    temp_r5 = (u8 *)(_Z17CroSceneHeapAllocPvj(M2C_FIELD(arg1, s32 *, 4), 0x2BC));
     var_r0 = 0;
     do {
         temp_r2 = (s32 *)((u8 *)(&data_0058BCB0) + (var_r0 << 5));
         temp_r1 = temp_r5 + (var_r4 * 0x1C);
         temp_r1_2 = temp_r1 + 4;
+        s32 h4 = 0x10;
         M2C_FIELD((temp_r5 + (var_r4 * 0x1C)), s32 *, 0) = M2C_FIELD(temp_r2, s32 *, 0);
         M2C_FIELD(temp_r1, s32 *, 4) = (s32) M2C_FIELD(temp_r2, s32 *, 8);
         M2C_FIELD(temp_r1_2, s32 *, 4) = (s32) (var_r4 + 0x3A);
         M2C_FIELD(temp_r1_2, s32 *, 0xC) = (s32) (var_r4 + 4);
         M2C_FIELD(temp_r1_2, s32 *, 8) = (s32) (var_r4 + 0x21);
-        M2C_FIELD(temp_r1_2, s32 *, 0x10) = (s32) (var_r4 + 0x53);
+        M2C_FIELD(temp_r1_2, s32 *, h4) = (s32) (var_r4 + 0x53);
         M2C_FIELD(temp_r1_2, s32 *, 0x14) = (s32) (var_r4 + 0x6C);
         var_r0 += 1;
         var_r4 += 1;
@@ -142,7 +143,8 @@ extern "C" void sub_main_00340A74(u8 *arg0, u8 *arg1) {
     do {
         var_r0_2 = 0;
 loop_4:
-        temp_r2_2 = ((s32 *)((u8 *)&data_0058BD50 + (var_r1 * 0xA8) + (var_r0_2 * 0x18)));
+        u8 * h2 = (u8 *)&data_0058BD50 + (var_r1 * 0xA8) + (var_r0_2 * 0x18);
+        temp_r2_2 = ((s32 *)(h2));
         M2C_FIELD((temp_r5 + (var_r4 * 0x1C)), s32 *, 0) = M2C_FIELD(temp_r2_2, s32 *, 0);
         temp_r3 = temp_r5 + (var_r4 * 0x1C);
         temp_r3_2 = temp_r3 + 4;
@@ -171,7 +173,8 @@ loop_4:
         M2C_FIELD((temp_r5 + (var_r4 * 0x1C)), s32 *, 0) = *temp_r2_3;
         M2C_FIELD(temp_r1_3, s32 *, 4) = (s32) *temp_r2_3;
         M2C_FIELD(temp_r1_4, s32 *, 8) = (s32) (var_r4 + 0x4);
-        M2C_FIELD(temp_r1_4, s32 *, 4) = (s32) (var_r4 + 0x3A);
+        u8 * h0 = temp_r1_4;
+        M2C_FIELD(h0, s32 *, 4) = (s32) (var_r4 + 0x3A);
         M2C_FIELD(temp_r1_4, s32 *, 0xC) = (s32) (var_r4 + 8);
         M2C_FIELD(temp_r1_4, s32 *, 0x10) = (s32) (var_r4 + 0x53);
         M2C_FIELD(temp_r1_4, s32 *, 0x14) = (s32) (var_r4 + 0x6C);
@@ -193,7 +196,9 @@ loop_4:
         var_r4_3 = 0;
 loop_12:
         temp_r5_3 = ((s32 *)((u8 *)&data_0058BD50 + (var_r8 * 0xA8) + (var_r4_3 * 0x18)));
-        sub_main_0034B304(M2C_FIELD(arg0, s32 *, 0x10), *temp_r5_3, 0x6002F);
+        s32 * h1 = temp_r5_3;
+        s32 h3 = *h1;
+        sub_main_0034B304(M2C_FIELD(arg0, s32 *, 0x10), h3, 0x6002F);
         sub_main_0034B07C(M2C_FIELD(arg0, void **, 0x10), *temp_r5_3, 0);
         var_r4_3 += 1;
         if (var_r4_3 < 7U) {

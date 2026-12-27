@@ -30,8 +30,7 @@ struct NavPos {
     f32 x, y, z;
 };
 
-extern "C" s32 sub_main_004D7F64(const NavPos * arg1, NavHeader ** arg0, s32 arg2) {
-    s32 result = -1;
+static inline s32 Part_sub_main_004D7F64(const NavPos *arg1, NavHeader **arg0, s32 result) {
     {
         const NavHeader *hdr = *arg0;
         if (hdr != 0) {
@@ -46,10 +45,7 @@ extern "C" s32 sub_main_004D7F64(const NavPos * arg1, NavHeader ** arg0, s32 arg
                 if (!(arg1->z >= node->minZ)) {
                     continue;
                 }
-                if (arg1->z > node->maxZ) {
-                    continue;
-                }
-                if (!((arg1->y + 28.0f) >= node->minY)) {
+                if (arg1->z > node->maxZ || !((arg1->y + 28.0f) >= node->minY)) {
                     continue;
                 }
                 if ((arg1->y - 28.0f) > node->maxY) {
@@ -73,4 +69,8 @@ extern "C" s32 sub_main_004D7F64(const NavPos * arg1, NavHeader ** arg0, s32 arg
         }
     }
     return result;
+}
+extern "C" s32 sub_main_004D7F64(const NavPos * arg1, NavHeader ** arg0, s32 arg2) {
+    s32 result = -1;
+    return Part_sub_main_004D7F64(arg1, arg0, result);
 }

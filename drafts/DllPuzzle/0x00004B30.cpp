@@ -30,6 +30,12 @@ static __forceinline void Step2(Unk_DllPuzzle_StepView * &self) {
                 self->m_24++;
             }
 }
+static inline void Part_sub_DllPuzzle_00004B30_r(Unk_DllPuzzle_StepView * self) {
+    sub_DllPuzzle_000003B8(&self->m_4, self->m_14, 0);
+    sub_DllPuzzle_00000380(&self->m_4, self->m_14, 0xA1);
+    self->m_18 = 1;
+    self->m_24 = -1;
+}
 extern "C" void sub_DllPuzzle_00004B30(s32 arg0, Unk_DllPuzzle_StepView *self) {
     s32 result;
     s32 val;
@@ -49,9 +55,13 @@ extern "C" void sub_DllPuzzle_00004B30(s32 arg0, Unk_DllPuzzle_StepView *self) {
             sub_DllPuzzle_000003C0(&self->m_4, self->m_14, 0xD, 0, 1);
             sub_DllPuzzle_00000388(&self->m_4, self->m_14, 0xCB);
             sub_DllPuzzle_00000388(&self->m_4, self->m_14, 0xC9);
-            if (self->m_C->m_2C->m_0 != 3) {
-                { Unk_DllPuzzle_LytView * *g_14 = &self->m_14; sub_DllPuzzle_00000390(&self->m_4, (*g_14), 0xC9, self->m_C->m_20, 0x7C); }
-} else {
+            Unk_DllPuzzle_StepEnv * h0 = self->m_C;
+            Unk_DllPuzzle_MsgData * h1 = self->m_C->m_20;
+            if (h0->m_2C->m_0 != 3) {
+                {
+                    sub_DllPuzzle_00000390(&self->m_4, (*(&self->m_14)), 0xC9, h1, 0x7C);
+                }
+            } else {
                 sub_DllPuzzle_00000390(&self->m_4, self->m_14, 0xC9, self->m_C->m_20, 0x7D);
             }
         }
@@ -59,19 +69,18 @@ extern "C" void sub_DllPuzzle_00004B30(s32 arg0, Unk_DllPuzzle_StepView *self) {
     case 1:
         if (self->m_C->m_2C->m_62 == 1) {
             self->m_24 = 2;
-        } else if (sub_DllPuzzle_000003B0(self->m_14, 5) != 0) {
-            if (sub_DllPuzzle_000003D0(&self->m_4, self->m_14, 5) != 0) {
-                sub_DllPuzzle_000003B8(&self->m_4, self->m_14, 5);
-                sub_DllPuzzle_00000548(self->m_40, 0, 1);
-                self->m_24++;
-            }
-        } else {
+        } else if (sub_DllPuzzle_000003B0(self->m_14, 5) == 0) {
             sub_DllPuzzle_000003C0(&self->m_4, self->m_14, 5, 0, 1);
             sub_DllPuzzle_00000388(&self->m_4, self->m_14, 0x34);
             sub_DllPuzzle_00000550(self->m_40, 0, 0);
             sub_DllPuzzle_00000558(self->m_40, 0, 1);
-            Unk_DllPuzzle_MsgData * arg1_3 = self->m_C->m_20;
+            Unk_DllPuzzle_StepEnv * h2 = self->m_C;
+            Unk_DllPuzzle_MsgData * arg1_3 = h2->m_20;
             sub_DllPuzzle_00000390(&self->m_4, self->m_14, 0x36, arg1_3, 0x3D);
+        } else if (sub_DllPuzzle_000003D0(&self->m_4, self->m_14, 5) != 0) {
+            sub_DllPuzzle_000003B8(&self->m_4, self->m_14, 5);
+            sub_DllPuzzle_00000548(self->m_40, 0, 1);
+            self->m_24++;
         }
         break;
     case 2:
@@ -79,10 +88,7 @@ extern "C" void sub_DllPuzzle_00004B30(s32 arg0, Unk_DllPuzzle_StepView *self) {
             Step2(self);
         } else if (sub_DllPuzzle_000003B0(self->m_14, 0) != 0) {
             if (sub_DllPuzzle_000003D0(&self->m_4, self->m_14, 0) != 0) {
-                sub_DllPuzzle_000003B8(&self->m_4, self->m_14, 0);
-                sub_DllPuzzle_00000380(&self->m_4, self->m_14, 0xA1);
-                self->m_18 = 1;
-                self->m_24 = -1;
+                Part_sub_DllPuzzle_00004B30_r(self);
             }
         } else {
             sub_DllPuzzle_000003C0(&self->m_4, self->m_14, 0, 0, 1);
@@ -107,10 +113,7 @@ extern "C" void sub_DllPuzzle_00004B30(s32 arg0, Unk_DllPuzzle_StepView *self) {
     case 4:
         if (sub_DllPuzzle_000003B0(self->m_14, 0) != 0) {
             if (sub_DllPuzzle_000003D0(&self->m_4, self->m_14, 0) != 0) {
-                sub_DllPuzzle_000003B8(&self->m_4, self->m_14, 0);
-                sub_DllPuzzle_00000380(&self->m_4, self->m_14, 0xA1);
-                self->m_18 = 1;
-                self->m_24 = -1;
+                Part_sub_DllPuzzle_00004B30_r(self);
             }
         } else {
             sub_DllPuzzle_000003C0(&self->m_4, self->m_14, 0, 0, 1);

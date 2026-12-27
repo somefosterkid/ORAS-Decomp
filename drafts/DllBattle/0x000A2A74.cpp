@@ -144,7 +144,7 @@ static __forceinline u32 Step1(u8 *arg0, u8 *arg1, u8 *temp_r1) {
     var_r6 = 0;
     return var_r6;
 }
-extern "C" void sub_DllBattle_000A2A74(u8 *arg0, u8 *arg1) {
+extern "C" void sub_DllBattle_000A2A74(u8 * arg1, u8 * arg0) {
     s32 sp14[2];
     s32 temp_r6;
     s32 temp_r6_c;
@@ -161,7 +161,7 @@ extern "C" void sub_DllBattle_000A2A74(u8 *arg0, u8 *arg1) {
     u8 *temp_r1;
     u8 *temp_sb;
     u8 *var_r4_2;
-    if ((temp_r0 = M2C_FIELD(arg0, u8 ***, 0x120)) != 0) {
+    if ((temp_r0 = M2C_FIELD(arg1, u8 ***, 0x120)) != 0) {
         M2C_FIELD(*temp_r0, s32 (**)(...), 4)(temp_r0);
     }
     sub_DllBattle_00000190();

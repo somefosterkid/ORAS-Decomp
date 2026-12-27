@@ -26,36 +26,41 @@ extern "C" void sub_DllBattle_00087834(undefined4 param_1,u8 *param_2,u8 *param_
     undefined4 a_11 = param_1;
     sub_DllBattle_00001C50(a_11, fStack_38, 1, *(int *)((param_3 + 0x4) + 0x0));
     sub_DllBattle_00000578(param_1,auStack_2c,1);
-    u8 * iVar8 = param_2 + uVar6 * 4;
+    int * h4 = (int *)(param_2 + uVar6 * 4 + 0x2d8);
     int iVar4 = 0;
-    int iVar7 = *(int *)(iVar8 + 0x2d8);
+    int iVar7 = *h4;
     if (0 < iVar7) {
         float uVar10_lo = 0.017453292f;
         do {
-            if (iVar4 < *(int *)(iVar8 + 0x2d8)) {
-                piVar5 = *(int **)(*(int *)(iVar8 + 0x300) + iVar4 * 4);
+            if (iVar4 < *(int *)(param_2 + uVar6 * 4 + 0x2d8)) {
+                piVar5 = *(int **)(*(int *)(param_2 + uVar6 * 4 + 0x300) + iVar4 * 4);
             } else {
                 piVar5 = (int *)0x0;
             }
             fStack_44[2] = uVar10_lo;
-            s32 rhs = fStack_44[2];
-            fStack_44[0] = fStack_38[0] * rhs;
-            fStack_44[1] = fStack_38[1] * fStack_44[2];
+            u32 rhs = fStack_44[2];
+            fStack_44[0] = fStack_38[0] * (s32)rhs;
+            float h1 = fStack_38[1];
+            float h5 = fStack_44[2];
+            fStack_44[1] = h1 * h5;
             fStack_44[2] = fStack_38[2] * fStack_44[2];
             if ((uVar6 < 10) && (piVar5 != (int *)0x0)) {
-                int iVar1 = (**(code **)(*piVar5 + 0x84))(piVar5);
+                int * h3 = piVar5;
+                int iVar1 = (**(code **)(*h3 + 0x84))(h3);
                 if (iVar1 != 0) {
                     fStack_44[0] = -fStack_44[0];
                 }
-                float * pfVar2 = (float *)(**(code **)(*piVar5 + 0x4c))(piVar5);
+                float * pfVar2 = (float *)(**(code **)(*h3 + 0x4c))(h3);
                 fStack_44[0] = *pfVar2 + fStack_44[0];
-                fStack_44[1] = fStack_44[1] + pfVar2[1];
-                fStack_44[2] = fStack_44[2] + pfVar2[2];
+                float h2 = pfVar2[1];
+                float h0 = pfVar2[2];
+                fStack_44[1] = fStack_44[1] + h2;
+                fStack_44[2] = fStack_44[2] + h0;
                 if (iVar9 == 0) {
-                    (**(code **)(*piVar5 + 0x58))(piVar5,fStack_44);
+                    (**(code **)(*h3 + 0x58))(h3,fStack_44);
                 } else {
-                    undefined4 uVar3 = (**(code **)(*piVar5 + 0x4c))(piVar5);
-                    sub_DllBattle_0005907C(*(undefined4 *)(param_2 + 0x194),piVar5,uVar3,fStack_44,iVar9);
+                    undefined4 uVar3 = (**(code **)(*h3 + 0x4c))(h3);
+                    sub_DllBattle_0005907C(*(undefined4 *)(param_2 + 0x194),h3,uVar3,fStack_44,iVar9);
                 }
             }
             iVar4 = iVar4 + 1;

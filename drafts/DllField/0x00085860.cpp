@@ -32,9 +32,10 @@ extern "C" void sub_DllField_00085860(u8 *param_1,int param_2,int param_3,int pa
                 } else {
                     sub_DllField_00000330(0, 0, 0);
                 }
+                i = i + 1;
+            } else {
+                i = i + 1;
             }
-            i = i + 1;
         } while (i < 2);
     }
-    return;
 }

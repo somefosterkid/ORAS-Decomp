@@ -33,23 +33,28 @@ static __forceinline bool IsSceneReady(Unk_DllSangoIntro_00001924_Scene *scene)
 extern "C" void sub_DllSangoIntro_00001924(Unk_DllSangoIntro_00001924_Self *self)
 {
     Unk_DllSangoIntro_00001924_Work *work;
+        s32 h13;
     if ((u32)(self->m_20 - 14) <= 7) {
         sub_DllSangoIntro_00001D38(self);
         return;
     }
     switch (self->m_20) {
     case 9:
+        Unk_DllSangoIntro_00001924_Self * h11 = self;
         {
-            Unk_DllSangoIntro_00001924_Flow *flow = self->m_18->m_24;
+            Unk_DllSangoIntro_00001924_Flow *flow = h11->m_18->m_24;
             sub_DllSangoIntro_0000382C(flow);
             sub_DllSangoIntro_000044A8(flow);
             sub_DllSangoIntro_00004E90(flow);
-            flow->m_4c = flow->m_18->m_18->m_14->m_c->m_268;
+            Unk_DllSangoIntro_00001924_Seq * h8 = flow->m_18->m_18->m_14;
+            flow->m_4c = h8->m_c->m_268;
             Unk_DllSangoIntro_00001924_Param param;
             if (!(sub_DllSangoIntro_000003E0((*flow->m_18->m_10)->m_129a0))) {
-                param.Set(5, 0, 2, 0);
+                param.Set(5, 0, 0, 0);
             } else {
-                param.Set(4, 0, 2, 0);
+                s32 h3;
+                h3 = 0;
+                param.Set(4, 0, 2, h3);
             }
             flow->m_a0 = sub_DllSangoIntro_000003E8(flow->m_4c, flow->m_10, &param);
             flow->m_a4 = 1;
@@ -60,13 +65,15 @@ extern "C" void sub_DllSangoIntro_00001924(Unk_DllSangoIntro_00001924_Self *self
             flow->m_1c = 5;
             flow->m_28 = 0;
             flow->m_40 = 1;
-            self->m_20++;
+            Unk_DllSangoIntro_00001924_Self * h1 = self;
+            h1->m_20++;
         }
     case 10:
         if (!IsSceneReady(self->m_18->m_18)) {
             return;
         }
-        if (self->m_18->m_24->m_1c != 6) {
+        h13 = self->m_18->m_24->m_1c;
+        if (h13 != 6) {
             return;
         }
         sub_DllSangoIntro_00000260(self->m_18->m_18->m_14);
@@ -77,10 +84,14 @@ extern "C" void sub_DllSangoIntro_00001924(Unk_DllSangoIntro_00001924_Self *self
             if (!sub_DllSangoIntro_000003F8(self->m_18->m_18->m_14, 0xB)) {
                 self->m_28++;
             }
-            Unk_DllSangoIntro_00001924_Flow *flow = self->m_18->m_24;
-            sub_DllSangoIntro_00003794(flow);
-            flow->SetState(7);
-            if (self->m_1c == 4) {
+            Unk_DllSangoIntro_00001924_Work * h12 = self->m_18;
+            Unk_DllSangoIntro_00001924_Flow *flow = h12->m_24;
+            Unk_DllSangoIntro_00001924_Flow * h10 = flow;
+            sub_DllSangoIntro_00003794(h10);
+            h10->SetState(7);
+            Unk_DllSangoIntro_00001924_Self * h7 = self;
+            s32 h5 = h7->m_1c;
+            if (h5 == 4) {
                 sub_DllSangoIntro_00000268(self->m_18->m_18->m_14, 0x5C);
                 self->m_20 = 0xD;
                 return;
@@ -97,7 +108,8 @@ extern "C" void sub_DllSangoIntro_00001924(Unk_DllSangoIntro_00001924_Self *self
         self->m_18->m_18->m_14->m_181d = 1;
         Unk_sub_DllSangoIntro_000039B4_Arg0 * arg1_0 = self->m_18->m_28;
         sub_DllSangoIntro_000039B4(arg1_0, 1);
-        self->m_30 = 0;
+        Unk_DllSangoIntro_00001924_Self * h6 = self;
+        h6->m_30 = 0;
         if (self->m_1c == 4) {
             self->m_34 = 3;
             self->m_20 = 0x13;
@@ -108,7 +120,9 @@ extern "C" void sub_DllSangoIntro_00001924(Unk_DllSangoIntro_00001924_Self *self
     case 22:
         {
             work = self->m_18;
-            if (work->m_18->m_14->m_c->m_2d8 <= 0x11C) {
+            Unk_DllSangoIntro_00001924_Scene * h2 = work->m_18;
+            Unk_DllSangoIntro_00001924_Scene * h4 = h2;
+            if (h4->m_14->m_c->m_2d8 <= 0x11C) {
                 return;
             }
             Unk_DllSangoIntro_00001924_Flow *flow = work->m_24;
@@ -117,8 +131,10 @@ extern "C" void sub_DllSangoIntro_00001924(Unk_DllSangoIntro_00001924_Self *self
             }
             if (flow->m_48 && flow->m_9c) {
                 void *obj = sub_DllSangoIntro_00000408(flow->m_48);
-                sub_DllSangoIntro_00000410(obj, flow->m_8c);
-                sub_DllSangoIntro_00000418(obj, flow->m_98);
+                s32 h0 = flow->m_8c;
+                sub_DllSangoIntro_00000410(obj, h0);
+                u32 h9 = flow->m_98;
+                sub_DllSangoIntro_00000418(obj, h9);
                 flow->m_9c = 0;
             }
             if (flow->m_4c) {

@@ -16,10 +16,11 @@ extern "C" u8 sub_DllBattle_00072018(Unk_DllBattle_00072018 *list, u8 id);
 extern "C" s32 sub_DllBattle_0007A770(u32 arg0);
 
 static __forceinline u8 GetId(const Unk_DllBattle_PokeParam *mon) { return mon->m_19; }
+static __forceinline u32 Value1(u32 total_1) { u32 r = total_1 / 100; return r; }
 static __forceinline u32 MulPercent(u32 value, u32 percent)
 {
     u32 total = value * percent;
-    u32 result = total / 100;
+    u32 result = Value1(total);
     if (total % 100 >= 50) {
         result++;
     }
@@ -58,13 +59,18 @@ static __forceinline void RemoveSubst(Unk_BattleActCtx *ctx, Unk_DllBattle_PokeP
 }
 static __forceinline void PutCritical(Unk_BattleActCtx *ctx, Unk_DllBattle_PokeParam *user, const u8 &kind)
 {
-    if (kind != 0) {
-        if (kind == 1) {
-            sub_DllBattle_0007132C(ctx->m_0C, 0x69, 0x54, 0xFFFF0000);
-        } else {
-            u8 id = GetId(user);
-            sub_DllBattle_0007132C(ctx->m_0C, 0x69, 0xE3, id, sub_DllBattle_0007A770(id), 0xFFFF0000);
-            sub_DllBattle_00071F78(ctx->m_0C, 0x63, id, 0);
+    switch (kind) {
+    case 0:
+        break;
+    case 1:
+        sub_DllBattle_0007132C(ctx->m_0C, 0x69, 0x54, 0xFFFF0000);
+        break;
+    default:
+        {
+        u8 id = GetId(user);
+        sub_DllBattle_0007132C(ctx->m_0C, 0x69, 0xE3, id, sub_DllBattle_0007A770(id), 0xFFFF0000);
+        sub_DllBattle_00071F78(ctx->m_0C, 0x63, id, 0);
+        break;
         }
     }
 }
@@ -79,15 +85,16 @@ extern "C" u16 sub_DllBattle_00022084(Unk_BattleActCtx *ctx, Unk_DllBattle_PokeP
     }
     u16 dealt = damage;
     Unk_DllBattle_PokeParam *target = mon;
-    if (sub_DllBattle_00000830(*item) == 8) {
+    Unk_DllBattle_PokeParam *user_in1 = user;
+    if (sub_DllBattle_00000830(*item) != 8) {
+    } else {
         u32 heal = MulPercent(dealt, sub_DllBattle_000004A0(*item, 0x19));
-        if (sub_DllBattle_00069C34(ctx, user, target, (u16)heal) != 0) {
+        if (sub_DllBattle_00069C34(ctx, user_in1, target, (u16)heal) != 0) {
             s32 kept = 0x389;
             PutMonText(ctx, kept, GetId(target));
         }
     }
-    sub_DllBattle_00025700(ctx, item, user, mon, dealt, 1);
-    Unk_DllBattle_PokeParam * arg1_1 = user;
-    sub_DllBattle_00068568(ctx, arg1_1, mon, item, arg4, dealt, kind != 0, 1);
+    sub_DllBattle_00025700(ctx, item, user_in1, mon, dealt, 1);
+    sub_DllBattle_00068568(ctx, user_in1, mon, item, arg4, dealt, kind != 0, 1);
     return dealt;
 }

@@ -91,8 +91,8 @@ static inline void SetOrtho(Mtx44 *m, f32 l, f32 r, f32 b, f32 t, f32 n, f32 f, 
     f32 invD = 1.0f / (f - n);
     f32 invW = 1.0f / (r - l);
     invH = 1.0f / (t - b);
-    m->m[0][1] = 0.0f;
     m->m[0][2] = 0.0f;
+    m->m[0][1] = 0.0f;
     m->m[1][0] = 0.0f;
     m->m[1][2] = 0.0f;
     m->m[2][0] = 0.0f;

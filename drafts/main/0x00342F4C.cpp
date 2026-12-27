@@ -18,7 +18,8 @@ extern "C" u32 sub_main_00342F4C(Unk_main_vtable_005DCF0C *self, Unk_sub_main_00
     u32 k;
     s32 id;
     u32 values;
-    target = sub_main_00407EC8(arg1);
+    u8 * h0 = sub_main_00407EC8(arg1);
+    target = h0;
     for (i = 0; i < 6; i++) {
         for (j = 0; j < 6; j++) {
             sub_main_00361A10(target, arg2, data_0058BBEC[i][j], 0);
@@ -54,8 +55,8 @@ extern "C" u32 sub_main_00342F4C(Unk_main_vtable_005DCF0C *self, Unk_sub_main_00
             }
             reinterpret_cast<s32 *>(self->unk_24)[self->m_20] = id;
             self->m_20++;
-            sub_main_00361A10(shown, arg2, id, 1);
+            sub_main_00361A10(shown, (s8)arg2, id, 1);
         }
     }
-    return i;
+    return;
 }

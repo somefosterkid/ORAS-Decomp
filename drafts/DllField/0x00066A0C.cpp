@@ -81,5 +81,7 @@ extern "C" void sub_DllField_00066A0C(Unk_DllField_00066A0C *self) {
     Unk_DllField_00066A0C_Work *work = &self->m_C;
     sub_DllField_000013D0(self->m_0);
     FieldMoveActor *actor = self->m_0;
-    Walk(work, actor, sub_DllField_00000C30(actor));
+    s32 h1_0 = sub_DllField_00000C30(actor);
+    Unk_DllField_00066A0C_Work * h1_1 = work;
+    Walk(h1_1, actor, h1_0);
 }

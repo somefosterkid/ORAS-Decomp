@@ -30,7 +30,7 @@ static __forceinline nw::lyt::PaneImpl *Root_1(Unk_DllSangoStaffroll_Layout *lay
     }
     return root;
 }
-static __forceinline nw::lyt::PaneImpl *Root_2(Unk_DllSangoStaffroll_Layout *layout) {
+static __forceinline nw::lyt::PaneImpl *Root_2(Unk_DllSangoStaffroll_Layout * const &layout) {
     nw::lyt::PaneImpl *root = 0;
     for (nw::lyt::PaneImpl *pane = sub_DllSangoStaffroll_00000648(layout, 0x2F); pane != 0; pane = pane->m_parent) {
         root = pane;

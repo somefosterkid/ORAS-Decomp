@@ -109,47 +109,41 @@ extern s32 data_005F46D0;
 extern "C" s32 sub_DllField_00054C4C(s32 arg0, u8 *arg1) {
     u8* arg1_c38;
     s32 temp_r0;
-    s32 temp_r0_2;
     s32 temp_r0_2_c;
     s32 temp_r4_c;
     s32 temp_r4;
     s32 temp_r5_2;
-    s32 temp_r5_2_c;
     s32 temp_r6;
     s32 temp_r6_c2;
     s32 temp_r6_c;
     s32 temp_r7;
-    s32 temp_r7_c;
-    u8 *temp_r0_3;
-    u8 *temp_r0_3_c;
     u8 *temp_r5;
     u8 *temp_r5_c;
     u8 *var_r4;
     arg1_c38 = arg1;
-    temp_r4 = M2C_FIELD(arg1_c38, s32 *, 4);
+    { s32 rc = M2C_FIELD(arg1_c38, s32 *, 4); temp_r4 = rc; }
     temp_r4_c = temp_r4;
     temp_r5 = M2C_FIELD(M2C_FIELD(sub_DllField_00001048(), u8 **, 0xC), u8 **, 0x48);
     temp_r5_c = temp_r5;
     temp_r0 = sub_DllField_000022B8(sub_DllField_0008C078(temp_r5_c), temp_r4_c);
     if (!((temp_r0 == 0) || (sub_DllField_00001F00(temp_r0, 0xA1), (temp_r4_c != 0xFF)))) {
         temp_r7 = sub_DllField_000E5DC8((void *)(temp_r5_c));
-        temp_r7_c = temp_r7;
+        s32 temp_r7_c = temp_r7;
         temp_r6 = M2C_FIELD(M2C_FIELD(temp_r5_c, u8 **, 0x60), s32 *, 0x18);
         temp_r6_c2 = temp_r6;
         temp_r6_c = temp_r6_c2;
         temp_r5_2 = sub_DllField_00000C10(data_005F46D0, 0);
-        temp_r5_2_c = temp_r5_2;
-        temp_r0_2 = sub_DllField_000001F8(0x20, sub_DllField_00000C18(temp_r6_c));
+        s32 temp_r5_2_c = temp_r5_2;
+        s32 temp_r0_2 = sub_DllField_000001F8(0x20, sub_DllField_00000C18(temp_r6_c));
         temp_r0_2_c = temp_r0_2;
         if (temp_r0_2_c == 0) {
             var_r4 = 0;
         } else {
             s32 arg2_0 = temp_r0_2_c;
-            temp_r0_3 = sub_DllField_00000C20(arg2_0, sub_DllField_00000C18(temp_r6_c, temp_r0_3));
-            temp_r0_3_c = temp_r0_3;
-            var_r4 = temp_r0_3_c;
-            M2C_FIELD(temp_r0_3_c, s32 *, 0) = 0;
-            M2C_FIELD(temp_r0_3_c, s32 *, 0x18) = 0;
+            u8 *temp_r0_3 = sub_DllField_00000C20(arg2_0, sub_DllField_00000C18(temp_r6_c, temp_r0_3));
+            var_r4 = temp_r0_3;
+            M2C_FIELD(temp_r0_3, s32 *, 0) = 0;
+            M2C_FIELD(temp_r0_3, s32 *, 0x18) = 0;
         }
         s32 temp_r5_2_in = temp_r5_2_c;
         M2C_FIELD(var_r4, s32 *, 0x14) = temp_r5_2_in;

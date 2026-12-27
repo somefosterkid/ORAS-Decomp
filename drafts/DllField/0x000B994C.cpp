@@ -292,5 +292,5 @@ block_60:
 }
 
 extern "C" s32 sub_DllField_000B994C(u8 *arg0) {
-    return sub_DllField_000B994C_body(arg0, 5);
+    return sub_DllField_000B994C_body(arg0, 1);
 }

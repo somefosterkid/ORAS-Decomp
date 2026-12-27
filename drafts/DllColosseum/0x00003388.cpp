@@ -114,21 +114,22 @@ extern "C" void sub_DllColosseum_00003388(u8 *arg0, s32 arg1) {
     u8 *temp_r0_3;
     u8 *temp_r0_4;
     u8 *temp_r5;
+    s32 h1 = 0;
     if (!(arg1 == 8)) {
         switch (arg1) {
         case 9:
             {
-            goto block_17;
+                goto block_17;
             }
             break;
         case 0xA:
             {
-            goto block_28;
+                goto block_28;
             }
             break;
         case 0xB:
             {
-            goto block_39;
+                goto block_39;
             }
             break;
         }
@@ -136,7 +137,7 @@ extern "C" void sub_DllColosseum_00003388(u8 *arg0, s32 arg1) {
         return;
     }
     temp_r0 = M2C_FIELD(arg0, u8 **, 0xC);
-    var_r1 = 0;
+    var_r1 = h1;
     temp_r2 = M2C_FIELD(temp_r0, u8 *, 0x24);
     if (temp_r2 == 0) {
         M2C_FIELD(M2C_FIELD(arg0, u8 **, 0xC), s8 *, 0x25) = var_r1;
@@ -176,14 +177,15 @@ block_15:
             sub_DllColosseum_000002D0(M2C_FIELD(temp_r5, s32 *, 0x10));
             sub_DllColosseum_000002D8(temp_r5, 0);
             sub_DllColosseum_00000328(&sp0);
-            M2C_FIELD(arg0, s32 *, 0x90) = sp0;
+            M2C_FIELD(arg0, s32 *, 0x90) = 0;
         }
         M2C_FIELD(arg0, s8 *, 0x2C) = 5;
         M2C_FIELD(arg0, s32 *, 0x94) = sp4;
         return;
 block_17:
+        s32 h0 = 2;
         temp_r0_2 = M2C_FIELD(arg0, u8 **, 0xC);
-        var_r1 = 2;
+        var_r1 = h0;
         temp_r2_4 = M2C_FIELD(temp_r0_2, u8 *, 0x24);
         if (temp_r2_4 != 0) {
             if (temp_r2_4 == 3) {
@@ -218,14 +220,14 @@ block_28:
             switch (temp_r2_7) {
             case 0:
                 {
-                M2C_FIELD(M2C_FIELD(arg0, u8 **, 0xC), s8 *, 0x25) = var_r1;
-                goto block_15;
+                    M2C_FIELD(M2C_FIELD(arg0, u8 **, 0xC), s8 *, 0x25) = var_r1;
+                    goto block_15;
                 }
                 break;
             case 3:
                 {
-                M2C_FIELD(M2C_FIELD(arg0, u8 **, 0xC), s8 *, 0x25) = var_r1;
-                goto block_15;
+                    M2C_FIELD(M2C_FIELD(arg0, u8 **, 0xC), s8 *, 0x25) = var_r1;
+                    goto block_15;
                 }
                 break;
             }
@@ -257,14 +259,14 @@ block_39:
             switch (temp_r2_10) {
             case 0:
                 {
-                M2C_FIELD(M2C_FIELD(arg0, u8 **, 0xC), s8 *, 0x25) = var_r1;
-                goto block_15;
+                    M2C_FIELD(M2C_FIELD(arg0, u8 **, 0xC), s8 *, 0x25) = var_r1;
+                    goto block_15;
                 }
                 break;
             case 3:
                 {
-                M2C_FIELD(M2C_FIELD(arg0, u8 **, 0xC), s8 *, 0x25) = var_r1;
-                goto block_15;
+                    M2C_FIELD(M2C_FIELD(arg0, u8 **, 0xC), s8 *, 0x25) = var_r1;
+                    goto block_15;
                 }
                 break;
             }

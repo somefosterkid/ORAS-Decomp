@@ -21,11 +21,12 @@ extern const Unk_DllBattle_WazaWasurePane data_DllBattle_000DACD8[];
 extern const u8 data_DllBattle_000DADD0[];
 
 extern "C" __softfp Unk_DllBattle_WazaWasureInfo *sub_DllBattle_00059AD8(void *self, void *sys, s32 a2, s32 a3, f32 a4, s32 kind, const void **src, s32 value, f32 rate, u8 a9, u8 a10) {
-    s32 kind_c = kind;
-    f32 a4_in = a4;
+    s32 kind_c;
+    kind_c = kind;
     s32 a3_in = a3;
-    Unk_DllBattle_WazaWasureInfo *obj = sub_DllBattle_00057FA8(self, sys, 0x3D, 0x3000, a2, 0x3E, 0x90000, a3_in, a4_in);
-    s32 kept = 0x2D;
+    void * h0 = sys;
+    Unk_DllBattle_WazaWasureInfo *obj = sub_DllBattle_00057FA8(h0, sys, 0x3e, 0x3e, a2, 0x3E, 0x90010, a3_in, a4);
+    s32 kept = 0x3e;
     obj->m_dc = 5;
     new (obj) Unk_DllBattle_WazaWasureInfo(src, kind_c, rate, a9, a10);
     if (kind_c == 4) {

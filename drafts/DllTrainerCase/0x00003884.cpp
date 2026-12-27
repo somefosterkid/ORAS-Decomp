@@ -24,9 +24,7 @@ extern "C" void sub_DllTrainerCase_00000C74(...);
 extern "C" void sub_DllTrainerCase_00001460(...);
 extern "C" int sub_DllTrainerCase_000020F4(u8 *, int);
 extern "C" Unk_DllTrainerCase_vtable_0000477C *sub_DllTrainerCase_000035A0(Unk_DllTrainerCase_vtable_0000477C *, Unk_DllField_vtable_00107604 *, int, int);
-extern "C" void sub_DllTrainerCase_00003884(u8 *param_1)
-{
-  undefined1 uVar1;
+extern "C" void sub_DllTrainerCase_00003884(u8 *param_1) { u32 uVar1 ;
   Unk_DllTrainerCase_vtable_0000477C *pUVar2;
   undefined4 uVar3;
   undefined4 uVar4;

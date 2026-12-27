@@ -44,20 +44,24 @@ extern "C" void sub_DllBoxSearch_00000F40(Unk_DllBoxSearch_ListOwner_00000F40 *s
     }
     work->m_8 = list;
     work->m_C = 0;
-    if (mode == 0xA) {
+    if (mode != 0xA) {
+        s32 pos;
+        sub_DllBoxSearch_000002E0(self->m_28->m_8, &pos, &self->m_28->m_10);
+    } else {
         for (u32 i = 0; i < count; i++) {
             if (work->m_64[i] == 0) {
                 sub_DllBoxSearch_000002D8(work->m_8, i, 0x6000C);
             }
         }
+        s32 pos;
+        sub_DllBoxSearch_000002E0(self->m_28->m_8, &pos, &self->m_28->m_10);
     }
-    s32 pos;
-    sub_DllBoxSearch_000002E0(self->m_28->m_8, &pos, &self->m_28->m_10);
     s32 rest;
     if (param.m_14 > count) {
+        Unk_DllBoxSearch_ListWork_00000F40 * h0 = self->m_28;
         rest = 0;
         self->m_28->m_1C = 0;
-        work = self->m_28;
+        work = h0;
     } else {
         rest = count - param.m_14;
         if (rest == 0) {

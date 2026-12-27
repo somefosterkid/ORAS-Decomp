@@ -76,10 +76,10 @@ static __forceinline void QuatToMtx34(Mtx34 *o, const Vec4 *q, s32 clearTrans) {
     f32 wz = w * zs;
     f32 xx = x * xs;
     f32 xy = x * ys;
-    f32 xz = x * zs;
+    f32 xz = zs * x;
     f32 zz = z * zs;
     f32 yy = y * ys;
-    f32 yz = y * zs;
+    f32 yz = zs * y;
     f32 m00 = 1.0f - (yy + zz);
     f32 m01 = xy - wz;
     f32 m02 = xz + wy;

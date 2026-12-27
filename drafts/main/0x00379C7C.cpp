@@ -27,10 +27,12 @@ extern "C" void sub_main_00379C7C(Unk_main_003794D0Set *self, Vec3 source, f32 a
     for (s32 i = 0; i < 6; i++) {
         for (u32 j = 0; j < 3; j++) {
             gfl::grp::g3d::SceneNode *node = reinterpret_cast<gfl::grp::g3d::SceneNode *>(self->m_nodes[i].m_all[j]);
-            if (node != 0) {
-                Unk_main_vtable_005DBC74 *model = nw::ut::DynamicCastOrNull<Unk_main_vtable_005DBC74>(node->GetSceneObject());
+            gfl::grp::g3d::SceneNode * h0 = node;
+            if (h0 != 0) {
+                Unk_main_vtable_005DBC74 *model = nw::ut::DynamicCastOrNull<Unk_main_vtable_005DBC74>(h0->GetSceneObject());
                 f32 arg1_2 = a_l;
-                SetColor(model->m_164[0]->m_3c->m_Color, source_l, arg1_2);
+                Unk_main_vtable_005DBC74 * h1 = model;
+                SetColor(h1->m_164[0]->m_3c->m_Color, source_l, arg1_2);
             }
         }
     }

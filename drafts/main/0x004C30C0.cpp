@@ -88,19 +88,22 @@ __forceinline void EnableFlags(Unk_BitFlag *flags, u32 bits)
 extern "C" u32 sub_main_004C30C0(const nw::gfx::Unk_ResTransformAnimRef *anim, void *buffer, u32 ret,
                                  const nw::gfx::ResTransform *original, f32 frame)
 {
+    f32 tz;
+    f32 rz;
     typedef Unk_ResTransformAnim D;
     u32 flags = anim->m_Ptr->flags;
     u32 ret_in_2 = ret;
-    u32 ret_in = ret_in_2;
     f32 sx = (flags & 0x10000) ? original->m_Scale.x : Evaluate(anim, 0x40, &D::scale, 0, frame);
+    u32 ret_in = ret_in_2;
     f32 sy = (flags & 0x20000) ? original->m_Scale.y : Evaluate(anim, 0x80, &D::scale, 1, frame);
     f32 sz = (flags & 0x40000) ? original->m_Scale.z : Evaluate(anim, 0x100, &D::scale, 2, frame);
     f32 rx = (flags & 0x80000) ? original->m_Rotate.x : Evaluate(anim, 0x200, &D::rotate, 0, frame);
     f32 ry = (flags & 0x100000) ? original->m_Rotate.y : Evaluate(anim, 0x400, &D::rotate, 1, frame);
-    f32 rz = (flags & 0x200000) ? original->m_Rotate.z : Evaluate(anim, 0x800, &D::rotate, 2, frame);
+    rz = (flags & 0x200000) ? original->m_Rotate.z : Evaluate(anim, 0x800, &D::rotate, 2, frame);
     f32 tx = (flags & 0x800000) ? original->m_Translate.x : Evaluate(anim, 0x2000, &D::translate, 0, frame);
-    f32 ty = (flags & 0x1000000) ? original->m_Translate.y : Evaluate(anim, 0x4000, &D::translate, 1, frame);
-    f32 tz = (flags & 0x2000000) ? original->m_Translate.z : Evaluate(anim, 0x8000, &D::translate, 2, frame);
+    const nw::gfx::Unk_ResTransformAnimRef * h0 = anim;
+    f32 ty = (flags & 0x1000000) ? original->m_Translate.y : Evaluate(h0, 0x4000, &D::translate, 1, frame);
+    tz = (flags & 0x2000000) ? original->m_Translate.z : Evaluate(h0, 0x8000, &D::translate, 2, frame);
     nw::gfx::CalculatedTransform *result = new (buffer) nw::gfx::Unk_NewTransform;
     SetVector(&result->m_Scale, sx, sy, sz);
     nw::math::MTX34RotXYZRadNoTransCopy(&result->m_Matrix, rx, ry, rz);

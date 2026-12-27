@@ -93,20 +93,20 @@ typedef s64 M2C_UNK64;
 extern "C" void sub_main_004944A4(u8 *arg0, u8 *arg1) {
     u8 *arg0_s = arg0;
     s8 var_hi;
+    u8 *temp_r3;
     u16 temp_r1;
-    u16 temp_r2;
-    u16 var_r4;
     u16 var_r5;
     u32 var_r6;
+    u16 var_r4;
     u32 var_r7;
-    u8 *temp_r3;
     u8 *var_ip;
     u8 *var_r1;
     u8 *var_r1_2;
     M2C_FIELD(arg1, s16 *, 0x14) = (u16) M2C_FIELD(arg0_s, s16 *, 4);
     temp_r1 = M2C_FIELD(arg0_s, s16 *, 4) + 1;
     M2C_FIELD(arg0_s, s16 *, 4) = temp_r1;
-    if ((u32) temp_r1 >= 0x3E80U) {
+    u16 h2 = temp_r1;
+    if ((u32) h2 >= 0x3E80U) {
         var_r1 = M2C_FIELD(arg0_s, u8 **, 0xC);
         var_r6 = 0;
         for (;;) {
@@ -119,17 +119,19 @@ extern "C" void sub_main_004944A4(u8 *arg0, u8 *arg1) {
         }
         var_r7 = 0;
         var_r5 = 0;
+        u8 * h0 = arg0_s;
         if (IsIndexValid(0, var_r6)) {
-            temp_r3 = arg0_s + 8;
+            temp_r3 = h0 + 8;
             do {
                 var_ip = M2C_FIELD(arg0_s, u8 **, 0xC);
                 var_r1_2 = var_ip;
                 if (temp_r3 != var_ip) {
                     var_r4 = M2C_FIELD(var_ip, s16 *, 0x14);
                     do {
-                        temp_r2 = M2C_FIELD(var_r1_2, s16 *, 0x14);
+                        u16 temp_r2 = M2C_FIELD(var_r1_2, s16 *, 0x14);
                         if ((u32) temp_r2 >= var_r5) {
-                            var_hi = (u32) var_r4 > (u32) temp_r2;
+                            s32 h3 = (u32) temp_r2;
+                            var_hi = (u32) var_r4 > h3;
                         } else {
                             var_hi = (u32) temp_r2 > var_r5;
                         }
@@ -138,14 +140,15 @@ extern "C" void sub_main_004944A4(u8 *arg0, u8 *arg1) {
                             var_r4 = temp_r2;
                         }
                         var_r1_2 = M2C_FIELD(var_r1_2, u8 **, 4);
-                    } while (var_r1_2 != temp_r3);
+                    } while (temp_r3 != var_r1_2);
                 }
                 var_r7 += 1;
                 M2C_FIELD(var_ip, u16 *, 0x14) = (s16) var_r5;
                 var_r5 = (u32) (u16) (var_r5 + 1);
             } while (var_r7 < var_r6);
         }
-        M2C_FIELD(arg0, s16 *, 4) = (u16) var_r5;
+        s16 h1 = (u16) var_r5;
+        M2C_FIELD(arg0, s16 *, 4) = h1;
         return;
     }
     return;

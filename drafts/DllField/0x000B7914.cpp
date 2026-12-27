@@ -23,7 +23,8 @@ extern "C" bool sub_DllField_000B7914(Unk_DllField_000B7914* self, Unk_FieldUnit
             Unk_Key16_0016BD7C other;
             other.m_0 = item->m_4;
             Unk_FieldUnit_Item_004E7428 * item_in = item;
-            other.m_8 = item_in->m_8;
+            Unk_FieldUnit_Item_004E7428 * h0 = item_in;
+            other.m_8 = h0->m_8;
             Unk_Key16_0016BD7C h1_1 = other;
             if (self->m_4->vf_20(h1_1, item_in->m_0) && sub_DllField_00005258(self->m_4, i)) {
                 return true;

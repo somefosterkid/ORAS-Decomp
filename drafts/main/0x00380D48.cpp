@@ -87,6 +87,7 @@ extern "C" void sub_main_00139DA4(void* allocation);
 extern s32 data_005DDC08;
 
 extern "C" u8 *sub_main_00380D48(u8 *arg0) {
+    u8 * h0 = arg0;
     s32 var_r2;
     s32 var_r4;
     u8 *temp_r0;
@@ -95,7 +96,7 @@ extern "C" u8 *sub_main_00380D48(u8 *arg0) {
     M2C_FIELD(arg0, s32 **, 0) = &data_005DDC08;
     _ZdlPv(M2C_FIELD(arg0, s32 *, 0x40));
     var_r4 = 0;
-    M2C_FIELD(arg0, s32 *, 0x40) = 0;
+    M2C_FIELD(h0, s32 *, 0x40) = 0;
     for (;;) {
         temp_r0 = M2C_FIELD((arg0 + (var_r4 * 0x10)), u8 **, 0x10);
         if (!(temp_r0 == 0)) {

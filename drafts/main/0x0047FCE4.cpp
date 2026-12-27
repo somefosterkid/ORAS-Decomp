@@ -38,17 +38,31 @@ static inline void SetData(nw::lyt::TexMap *map, Unk_QuadImage *image) { map->m_
 extern "C" void sub_main_0047FCE4(Atlas *self, nw::lyt::Pane *pane, Unk_AtlasIter_0047FCE4 it,
                                   bool fitWidth) {
     nw::lyt::Material *material = sub_main_004BCD08(pane);
-    const nw::lyt::TexMap &old = material->GetTexMap(0); nw::lyt::TexMap map = old;
-    u32 address = sub_main_00164A34(sub_main_004C8810(self->m_24)); map.m_4 = address;
+    const nw::lyt::TexMap &old = material->GetTexMap(0);
+    nw::lyt::TexMap map = old;
+    u32 address = sub_main_00164A34(sub_main_004C8810(self->m_24));
+    map.m_4 = address;
     material->SetTexMap(0, map);
     Cell &cell = *it;
-    Vec2 size; size.x = pane->m_width; size.y = pane->m_height;
-    if (fitWidth) { size.x = it->m_width; pane->m_width = size.x; }
+    Vec2 size;
+    size.x = pane->m_width;
+    nw::lyt::Pane * h0_1 = pane;
+    size.y = h0_1->m_height;
+    Unk_AtlasIter_0047FCE4 h0 = it;
+    if (fitWidth) {
+        size.x = h0->m_width;
+        pane->m_width = size.x;
+    }
     Vec2 coords[4];
-    const Vec2 &uv0 = Make(Top(self, &cell), Left(self, &cell)); coords[0] = uv0;
-    const Vec2 &uv1 = Make(Top(self, &cell), Right(self, &cell, size.x)); coords[1] = uv1;
-    const Vec2 &uv2 = Make(Bottom(self, &cell, size.y), Left(self, &cell)); coords[2] = uv2;
-    const Vec2 &uv3 = Make(Bottom(self, &cell, size.y), Right(self, &cell, size.x)); coords[3] = uv3;
-    
+    const Vec2 &uv0 = Make(Top(self, &cell), Left(self, &cell));
+    coords[0] = uv0;
+    const Vec2 &uv1 = Make(Top(self, &cell), Right(self, &cell, size.x));
+    f32 h0_0 = size.y;
+    coords[1] = uv1;
+    Atlas * h1 = self;
+    const Vec2 &uv2 = Make(Bottom(h1, &cell, h0_0), Left(h1, &cell));
+    coords[2] = uv2;
+    const Vec2 &uv3 = Make(Bottom(self, &cell, h0_0), Right(self, &cell, size.x));
+    coords[3] = uv3;
     sub_main_003269A4(pane, 0, coords);
 }

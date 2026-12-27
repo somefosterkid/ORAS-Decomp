@@ -53,8 +53,8 @@ extern "C" void sub_DllBattle_00091300(Unk_DllBattle_ArgReader* r, Unk_DllBattle
         u32 tmp2 ;
         tmp2 = d;
         f_DllBattle_0005AA20(o_c, (a & 0xff), b, &off.x, &pos.x, a_55, reinterpret_cast<Unk_DllBattle_EffRot*>(&rot), tmp2, 1);
-        pos.y = pos.y + off.y;
         pos.z = off.z + pos.z;
+        pos.y = pos.y + off.y;
         pos.x = pos.x + off.x;
         if (c != 0) {
             u8* p_6188 = &o_c->m_200.m_61;

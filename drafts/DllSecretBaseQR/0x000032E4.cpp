@@ -120,7 +120,8 @@ extern "C" u8 *sub_DllSecretBaseQR_000032E4(s32 arg0, u8 *arg1) {
     M2C_FIELD(temp_r4, s8 *, 0xBA) = 0;
     M2C_FIELD(temp_r4, s8 *, 0xBB) = 0;
     M2C_FIELD(temp_r4, s8 *, 0xBC) = 0;
-    M2C_FIELD(temp_r4, s32 *, 0xC0) = 2;
+    u8 * h0 = temp_r4;
+    M2C_FIELD(h0, s32 *, 0xC0) = 2;
     M2C_FIELD(temp_r4, s32 *, 0xC4) = -1;
     temp_r2_2 = temp_r4 + 0xD0;
     M2C_FIELD(temp_r4, s32 *, 0xD0) = 0;

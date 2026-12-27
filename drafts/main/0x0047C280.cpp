@@ -34,9 +34,9 @@ extern "C" u16 *sub_main_0047C280(s32 arg1, s32 heap, const u16 *src, s32 width,
     for (s32 y = 0; y < 40; y++) {
         for (s32 x = 0; x < 40; x++) {
             s32 index = work.dstWidth * y + x;
-            s32 x0 = 0;
-            s32 y0 = 0;
             s32 x1 = 0;
+            s32 y0 = 0;
+            s32 x0 = 0;
             s32 y1 = 0;
             bool valid = true;
             u16 color = 0;
@@ -51,7 +51,7 @@ extern "C" u16 *sub_main_0047C280(s32 arg1, s32 heap, const u16 *src, s32 width,
                 }
             }
             if (work.srcHeight <= 40) {
-                s32 top = (40 - work.srcHeight) / 2;
+                s32 top = (160 - work.srcHeight) / 2;
                 s32 bottom = top + work.srcHeight;
                 if (top <= y && y < bottom) {
                     y0 = y - top;
@@ -66,14 +66,16 @@ extern "C" u16 *sub_main_0047C280(s32 arg1, s32 heap, const u16 *src, s32 width,
                     y1 = y0 + 1;
                 }
             } else if (work.srcHeight <= 40) {
-                x0 = x + (width - 40) / 2;
-                x1 = x0 + 1;
+                x0 = x + (width - 160) / 2;
+                x1 = (s8)x0 + 1;
             } else if (width > work.srcHeight) {
                 f32 scale = work.srcHeight * 0.025f;
-                s32 used = scale * 40.0f;
-                y0 = y * scale + eps;
+                f32 h2 = scale;
+                s32 used = h2 * 40.0f;
+                y0 = scale * y + eps;
+                s32 h0 = width - used;
                 y1 = ToCell(y0 + scale, eps);
-                s32 off = (width - used) / 2;
+                s32 off = (h0) / 2;
                 s32 rhs_4 = scale;
                 x0 = ToCell(x * rhs_4 + off, eps);
                 x1 = ToCell(x0 + scale, eps);
@@ -86,16 +88,18 @@ extern "C" u16 *sub_main_0047C280(s32 arg1, s32 heap, const u16 *src, s32 width,
                 s32 rhs_3 = used;
                 s32 rhs_5 = rhs_3;
                 s32 off = (work.srcHeight - rhs_5) / 2;
+                f32 h1 = y * scale;
+                f32 h3 = h1 + off;
                 {
-                    s32 rc = ToCell(y * scale + off, eps);
+                    s32 rc = ToCell(h3, eps);
                     y0 = rc;
                 }
                 y1 = ToCell(y0 + scale, eps);
             }
             if (valid) {
-                f32 r = 0.0f;
                 f32 g = 0.0f;
                 f32 b = 0.0f;
+                f32 r = 0.0f;
                 s32 count = 0;
                 for (s32 j = y0; j < y1; j++) {
                     for (s32 i = x0; i < x1; i++) {
@@ -107,7 +111,6 @@ extern "C" u16 *sub_main_0047C280(s32 arg1, s32 heap, const u16 *src, s32 width,
                     }
                 }
                 if (count > 0) {
-                    
                     r /= count;
                     g /= count;
                     b /= count;

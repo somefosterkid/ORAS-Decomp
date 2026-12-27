@@ -81,6 +81,25 @@ extern "C" const u32 data_005E2180[];
 extern "C" const u32 data_005E2198[];
 extern "C" const u32 data_005E21B0[];
 
+static __forceinline void Step1(u32 **out, Unk_00381798 *state_in_2) {
+    if (!(state_in_2->m_E4 & 1)) {
+    } else {
+        Unk_00381798 * state_in = state_in_2;
+        u32 word = (state_in->m_E8 ? 1 : 0) | (state_in->m_E9 << 4) | (state_in->m_EA << 8);
+        u32 *cmd = *out;
+        *cmd++ = word;
+        *cmd++ = 0x30104;
+        *out = cmd;
+    }
+    sub_main_004CA69C(state_in_2, out);
+    if (state_in_2->m_110 & 1) {
+        u32 word = state_in_2->m_114;
+        u32 *cmd = *out;
+        *cmd++ = word;
+        *cmd++ = 0x10040;
+        *out = cmd;
+    }
+}
 extern "C" void sub_main_00381798(Unk_00381798 *state, u32 **out) {
     bool buffers = false;
     const u32 *scaleRegs = data_005E2168;
@@ -154,6 +173,7 @@ extern "C" void sub_main_00381798(Unk_00381798 *state, u32 **out) {
         }
     }
     Unk_00381798 * state_in_2 = state;
+    Unk_00381798 * state_in_2_self = state_in_2;
     if (buffers) {
         u32 word = ((state->m_stages[1].m_colorBuffer << 8) | (state->m_stages[1].m_alphaBuffer << 12)) | ((state->m_stages[2].m_colorBuffer << 9) | (state->m_stages[2].m_alphaBuffer << 13)) | ((state->m_stages[3].m_colorBuffer << 10) | (state->m_stages[3].m_alphaBuffer << 14)) | ((state->m_stages[4].m_colorBuffer << 11) | (state->m_stages[4].m_alphaBuffer << 15));
         u32 *cmd = *out;
@@ -161,37 +181,22 @@ extern "C" void sub_main_00381798(Unk_00381798 *state, u32 **out) {
         *cmd++ = 0x200E0;
         *out = cmd;
     }
-    if (state_in_2->m_D8 & 1) {
-        u32 word = (state_in_2->m_DC ? 1 : 0) | (state_in_2->m_DD << 4) | (state_in_2->m_DE << 8) | (state_in_2->m_DF << 16) | (state_in_2->m_E0 << 24);
+    if (state_in_2_self->m_D8 & 1) {
+        u32 word = (state_in_2_self->m_DC ? 1 : 0) | (state_in_2_self->m_DD << 4) | (state_in_2_self->m_DE << 8) | (state_in_2_self->m_DF << 16) | (state_in_2_self->m_E0 << 24);
         u32 *cmd = *out;
         *cmd++ = word;
         *cmd++ = 0xF0105;
         *out = cmd;
     }
-    if (state_in_2->m_D8 & 2) {
+    if (state_in_2_self->m_D8 & 2) {
         u32 e2;
-        e2 = state_in_2->m_E2;
-        u32 word = state_in_2->m_E1 | (e2 << 4);
-        word |= state_in_2->m_E3 << 8;
+        e2 = state_in_2_self->m_E2;
+        u32 word = state_in_2_self->m_E1 | (e2 << 4);
+        word |= state_in_2_self->m_E3 << 8;
         u32 *cmd = *out;
         *cmd++ = word;
         *cmd++ = 0x30106;
         *out = cmd;
     }
-    if (state_in_2->m_E4 & 1) {
-        Unk_00381798 * state_in = state_in_2;
-        u32 word = (state_in->m_E8 ? 1 : 0) | (state_in->m_E9 << 4) | (state_in->m_EA << 8);
-        u32 *cmd = *out;
-        *cmd++ = word;
-        *cmd++ = 0x30104;
-        *out = cmd;
-    }
-    sub_main_004CA69C(state_in_2, out);
-    if (state_in_2->m_110 & 1) {
-        u32 word = state_in_2->m_114;
-        u32 *cmd = *out;
-        *cmd++ = word;
-        *cmd++ = 0x10040;
-        *out = cmd;
-    }
+    Step1(out, state_in_2);
 }

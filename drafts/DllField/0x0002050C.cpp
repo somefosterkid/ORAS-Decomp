@@ -33,10 +33,14 @@ static __forceinline void SetVisible(u8 &flags)
 
 extern "C" s32 sub_DllField_0002050C(Unk_DllField_0002050C_Obj *self)
 {
+    Unk_DllField_0002050C_Obj * h3 = self;
+    Unk_DllField_0002050C_Obj * h2 = self;
     s32 busy = sub_DllField_00001308(self->m_38);
     void *pad = sub_DllField_00000B20(self->m_14, 1);
     s32 kept1 = 0xFFFF;
-    if (self->m_46 == 0) {
+    s32 h1 = busy;
+    u8 h4 = self->m_46;
+    if (h4 == 0) {
         if (busy == 0) {
             u32 keys = self->m_4c;
             if (keys & 0xF) {
@@ -56,7 +60,7 @@ extern "C" s32 sub_DllField_0002050C(Unk_DllField_0002050C_Obj *self)
                 sub_DllField_00000328(0x60001, 0, -1, 0);
                 self->m_46 = 1;
                 self->m_48 = 0;
-                self->m_4a = 0;
+                h3->m_4a = 0;
                 Vec3 pos = sub_DllField_000003D0(self->m_34, data_DllField_000F1428[0].m_0)->m_28;
                 sub_DllField_00001300(self->m_34, 9)->m_28 = pos;
                 sub_DllField_00001300(self->m_34, 9)->m_b7 &= 0xCF;
@@ -65,8 +69,8 @@ extern "C" s32 sub_DllField_0002050C(Unk_DllField_0002050C_Obj *self)
                 sub_DllField_00001318(self->m_34, 8, 0.0f);
             }
         }
-    } else if (self->m_46 == 1) {
-        if (busy == 0) {
+    } else if (h4 == 1) {
+        if (h1 == 0) {
             if (sub_DllField_00000310(pad, 0x10, 0) || sub_DllField_00000310(pad, 0x1000, 0) || sub_DllField_00000310(pad, 0x2000, 0)) {
                 sub_DllField_00000328(0x60001, 0, -1, 0);
                 self->m_4a = self->m_48;
@@ -79,7 +83,7 @@ extern "C" s32 sub_DllField_0002050C(Unk_DllField_0002050C_Obj *self)
                 sub_DllField_00000328(0x60003, 0, -1, 0);
                 ClearVisible(sub_DllField_00001300(self->m_34, 9)->m_b7);
                 ClearVisible(sub_DllField_00001300(self->m_34, 0x12)->m_b7);
-                sub_DllField_00001310(self->m_38, 1);
+                sub_DllField_00001310(h2->m_38, 1);
                 self->m_46 = 0;
             } else if (sub_DllField_00000310(pad, 0x40, 0)) {
                 sub_DllField_00000328(0x60003, 0, -1, 0);
@@ -90,8 +94,9 @@ extern "C" s32 sub_DllField_0002050C(Unk_DllField_0002050C_Obj *self)
                 sub_DllField_000209E4(self, pad);
             }
         }
-    } else if (self->m_46 == 2) {
+    } else if (h4 == 2) {
         if (busy == 0) {
+            Unk_DllField_0002050C_Obj * h0 = self;
             if (sub_DllField_00000310(pad, 0x10, 0) || sub_DllField_00000310(pad, 0x1000, 0) || sub_DllField_00000310(pad, 0x2000, 0)) {
                 sub_DllField_00000328(0x60001, 0, -1, 0);
                 ClearVisible(sub_DllField_00001300(self->m_34, 9)->m_b7);
@@ -100,7 +105,7 @@ extern "C" s32 sub_DllField_0002050C(Unk_DllField_0002050C_Obj *self)
                 sub_DllField_0008AF84(self, self->m_48);
                 sub_DllField_0008AF84(self, self->m_4a);
                 sub_DllField_00001310(self->m_38, 1);
-                self->m_46 = 0;
+                h0->m_46 = 0;
             } else if (sub_DllField_00000310(pad, 0x20, 0)) {
                 sub_DllField_00000328(0x60003, 0, -1, 0);
                 ClearVisible(sub_DllField_00001300(self->m_34, 0x12)->m_b7);

@@ -7,7 +7,7 @@
 #include "proto/sub_00196048.h"
 #include "proto/sub_004F34B0.h"
 
-extern "C" void sub_002DB47C(Vec4 *out, const Mtx34 *m);
+extern "C" s32 sub_002DB47C(Vec4 *out, const Mtx34 *m);
 extern "C" void sub_002DB620(Mtx34 *out, const Vec4 *q, int normalize);
 extern "C" float sub_main_004F46A8(float);
 

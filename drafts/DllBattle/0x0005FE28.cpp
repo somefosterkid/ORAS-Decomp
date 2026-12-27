@@ -40,7 +40,8 @@ __softfp Unk_DllBattle_vtable_000E5BA4::Unk_DllBattle_vtable_000E5BA4(Unk_main_H
         sub_DllBattle_00057D98(this, m_e4);
         sub_DllBattle_00057D1C(this);
         {
-            s32 arg1_7 = 0x15;
+            s32 arg1_7;
+            arg1_7 = 0x15;
             m_e0 = sub_DllBattle_000018B0(mgr, part, part, m_e4, 9, data_DllBattle_000DA52C.m_ids, 6, arg1_7, data_DllBattle_00109124, 0, 0, 0);
         }
         sub_DllBattle_00057C44(this, m_e0, 0x1F);
@@ -51,7 +52,8 @@ __softfp Unk_DllBattle_vtable_000E5BA4::Unk_DllBattle_vtable_000E5BA4(Unk_main_H
     sub_DllBattle_00000190();
     void *device = sub_DllBattle_00000200();
     Unk_main_Heap *heap2 = m_c;
-    m_e8 = new (heap2) Unk_main_Sheet0034CE9C(heap2, device, 3, kept1);
+    void * h0 = device;
+    m_e8 = new (heap2) Unk_main_Sheet0034CE9C(heap2, h0, 3, kept1);
     for (u32 i = 0; i < 3; i++) {
         const Unk_DllBattle_CategoryRow &r = data_DllBattle_000DA594[i];
         Unk_main_Heap *h = m_c;

@@ -104,6 +104,7 @@ extern "C" void sub_main_003C8CE4(u8 *arg0, u8 *arg1, u8 *arg2) {
     u8 *var_r8_2;
     count = M2C_FIELD(arg2, u32 *, 4);
     var_r0 = 0;
+    u8 * h0 = arg1;
     if (var_r0 < count) {
         ents = M2C_FIELD(arg0, u8 **, 8);
 loop_3:
@@ -116,20 +117,26 @@ loop_3:
             }
             goto loop_3;
         }
-        *(u8 **)(ents + (var_r0 * 0x14)) = arg1;
-        var_r6 = 0;
-        *(u8 **)((M2C_FIELD(arg0, u8 **, 8)) + temp_r4) = arg1;
+        u32 h3 = var_r0 * 0x14;
+        *(u8 **)(ents + (h3)) = arg1;
+        s32 h1 = 0;
+        u8 * h5 = M2C_FIELD(arg0, u8 **, 8);
+        s32 h6 = 8;
+        var_r6 = h1;
+        *(u8 **)((h5) + temp_r4) = arg1;
         u32 ahead = M2C_FIELD(arg2, u32 *, 0);
-        rec = (var_r0 * 0x14) + 8 + M2C_FIELD(arg2, u8 **, 8);
+        rec = (var_r0 * 0x14) + h6 + M2C_FIELD(arg2, u8 **, 8);
         M2C_FIELD(rec, u32 *, 0) = ahead;
         CopyBlockTo<u32, 2>(&M2C_FIELD(rec, u32 *, 4), &M2C_FIELD(arg2, u32 *, 4));
         while ((u32) M2C_FIELD(*(u8 **)(M2C_FIELD(arg0, u8 **, 8) + temp_r4), s16 *, 0xC) > var_r6) {
             var_r8 = 0;
             obj = *(u8 **)(M2C_FIELD(arg0, u8 **, 8) + temp_r4);
+            u32 h4 = (u32) M2C_FIELD(obj, s16 *, 0xC);
             s32 off = M2C_FIELD(obj, s32 *, 0x1C);
             tab = obj + off;
-            if ((u32) M2C_FIELD(obj, s16 *, 0xC) > var_r6) {
-                var_r8 = obj + M2C_FIELD(tab, s32 *, var_r6 * 4);
+            u8 * h2 = tab;
+            if (h4 > var_r6) {
+                var_r8 = obj + M2C_FIELD(h2, s32 *, var_r6 * 4);
             } else {
                 sub_00126174(0, 0, 0);
             }
@@ -147,7 +154,7 @@ loop_3:
             } else {
                 sub_00126174(0, 0, 0);
             }
-            M2C_FIELD(var_r8_2, u8 **, 0x44) = arg1;
+            M2C_FIELD(var_r8_2, u8 **, 0x44) = h0;
             var_r6_2 += 1;
         }
         var_r0_2 = 0;

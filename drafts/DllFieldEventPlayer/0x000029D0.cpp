@@ -76,6 +76,9 @@ static __forceinline void LookPos(Vec3 *out, MapData *map, FieldMoveActor *actor
 
 static __forceinline void StopLook(Root *root, int frames) { sub_DllFieldEventPlayer_00000298(&root->m_c2c, frames); }
 
+static inline bool Part_ieldEventPlayer_000029D0(Unk_DllFieldEventPlayer_vtable_000043E0 *self, FieldMoveActor *actor) {
+    return sub_DllFieldEventPlayer_000002C0(actor) && self->m_1c >= 8;
+}
 extern "C" bool sub_DllFieldEventPlayer_000029D0(Unk_DllFieldEventPlayer_vtable_000043E0 *self, Unk_DllFieldEventPlayer_struct_00002078_A1 *arg1) {
     World *world = arg1->m_48;
     FieldMoveActor *actor = self->m_bc->m_c;
@@ -140,7 +143,7 @@ extern "C" bool sub_DllFieldEventPlayer_000029D0(Unk_DllFieldEventPlayer_vtable_
             now.z = (now.z - goal.z) * (f32)self->m_1c * 0.125f;
             sub_DllFieldEventPlayer_00000390(actor, now);
         }
-        if (sub_DllFieldEventPlayer_000002C0(actor) && self->m_1c >= 8) {
+        if (Part_ieldEventPlayer_000029D0(self, actor)) {
             sub_DllFieldEventPlayer_00000370(self->m_c0, self->m_c0->m_88e);
             sub_DllFieldEventPlayer_00000378(self->m_c0, self->m_c0->m_88f);
             sub_DllFieldEventPlayer_00000390(self->m_c0, Vec3Init(0.0f, 0.0f, 0.0f));
@@ -205,18 +208,16 @@ extern "C" bool sub_DllFieldEventPlayer_000029D0(Unk_DllFieldEventPlayer_vtable_
                     self->m_128[0].m_on = 1;
                     sub_DllFieldEventPlayer_000002B8(actor, self->m_128, 1);
                 }
+            } else if (self->m_ba) {
+                self->m_128[0].m_cmd = 0x84;
+                self->m_128[0].m_who = 9;
+                self->m_128[0].m_on = 1;
+                sub_DllFieldEventPlayer_000002B8(actor, self->m_128, 1);
             } else {
-                if (self->m_ba) {
-                    self->m_128[0].m_cmd = 0x84;
-                    self->m_128[0].m_who = 9;
-                    self->m_128[0].m_on = 1;
-                    sub_DllFieldEventPlayer_000002B8(actor, self->m_128, 1);
-                } else {
-                    self->m_128[0].m_cmd = 0x82;
-                    self->m_128[0].m_who = 9;
-                    self->m_128[0].m_on = 1;
-                    sub_DllFieldEventPlayer_000002B8(actor, self->m_128, 1);
-                }
+                self->m_128[0].m_cmd = 0x82;
+                self->m_128[0].m_who = 9;
+                self->m_128[0].m_on = 1;
+                sub_DllFieldEventPlayer_000002B8(actor, self->m_128, 1);
             }
             if (self->m_138 == 6) {
                 self->m_130[0].m_cmd = 0x82;
@@ -228,46 +229,47 @@ extern "C" bool sub_DllFieldEventPlayer_000029D0(Unk_DllFieldEventPlayer_vtable_
             self->m_18++;
         }
         break;
-    case 6: {
-        Unk_main_obj_004E3F90 *motion = sub_DllFieldEventPlayer_000001E8(actor);
-        if (motion) {
-            f32 frame = sub_DllFieldEventPlayer_00000348(motion);
-            f32 end = sub_DllFieldEventPlayer_00000350(motion);
-            Unk_MoveModel_Probe pose = *sub_DllFieldEventPlayer_00000358(actor);
-            f32 rate = frame / end;
-            pose.m_0[2] = self->m_f0 + (self->m_f0 - pose.m_0[2]) * rate;
-            sub_DllFieldEventPlayer_00000360(actor, &pose);
-        }
-        if (sub_DllFieldEventPlayer_000002C0(actor) && sub_DllFieldEventPlayer_000002C0(self->m_c0)) {
-            u8 dir = self->m_b9;
-            sub_DllFieldEventPlayer_00000338(actor, 0);
-            sub_DllFieldEventPlayer_00000390(actor, Vec3Init(0.0f, 0.0f, 0.0f));
-            switch (self->m_138) {
-            case 5:
-                self->m_130[0].m_cmd = 0x7A;
-                self->m_130[0].m_who = sub_DllFieldEventPlayer_000002F8(self->m_c0);
-                self->m_130[0].m_on = 1;
-                sub_DllFieldEventPlayer_000002B8(self->m_c0, self->m_130, 1);
-                break;
-            case 7:
-                self->m_130[0].m_cmd = 0x79;
-                self->m_130[0].m_who = sub_DllFieldEventPlayer_000002F8(self->m_c0);
-                self->m_130[0].m_on = 1;
-                sub_DllFieldEventPlayer_000002B8(self->m_c0, self->m_130, 1);
-                break;
+    case 6:
+        {
+            Unk_main_obj_004E3F90 *motion = sub_DllFieldEventPlayer_000001E8(actor);
+            if (motion) {
+                f32 frame = sub_DllFieldEventPlayer_00000348(motion);
+                f32 end = sub_DllFieldEventPlayer_00000350(motion);
+                Unk_MoveModel_Probe pose = *sub_DllFieldEventPlayer_00000358(actor);
+                f32 rate = frame / end;
+                pose.m_0[2] = self->m_f0 + (self->m_f0 - pose.m_0[2]) * rate;
+                sub_DllFieldEventPlayer_00000360(actor, &pose);
             }
-            Unk_F36Pair34 q;
-            sub_DllFieldEventPlayer_00000418(&q, map->m_7c, map, &self->m_c4);
-            sub_DllFieldEventPlayer_00000230(actor, &q);
-            sub_DllFieldEventPlayer_000002D0(actor, 0x40000000);
-            self->m_128[0].m_cmd = 1;
-            self->m_128[0].m_who = dir;
-            self->m_128[0].m_on = 1;
-            sub_DllFieldEventPlayer_000002B8(actor, self->m_128, 1);
-            self->m_18 = 9;
+            if (sub_DllFieldEventPlayer_000002C0(actor) && sub_DllFieldEventPlayer_000002C0(self->m_c0)) {
+                u8 dir = self->m_b9;
+                sub_DllFieldEventPlayer_00000338(actor, 0);
+                sub_DllFieldEventPlayer_00000390(actor, Vec3Init(0.0f, 0.0f, 0.0f));
+                switch (self->m_138) {
+                case 5:
+                    self->m_130[0].m_cmd = 0x7A;
+                    self->m_130[0].m_who = sub_DllFieldEventPlayer_000002F8(self->m_c0);
+                    self->m_130[0].m_on = 1;
+                    sub_DllFieldEventPlayer_000002B8(self->m_c0, self->m_130, 1);
+                    break;
+                case 7:
+                    self->m_130[0].m_cmd = 0x79;
+                    self->m_130[0].m_who = sub_DllFieldEventPlayer_000002F8(self->m_c0);
+                    self->m_130[0].m_on = 1;
+                    sub_DllFieldEventPlayer_000002B8(self->m_c0, self->m_130, 1);
+                    break;
+                }
+                Unk_F36Pair34 q;
+                sub_DllFieldEventPlayer_00000418(&q, map->m_7c, map, &self->m_c4);
+                sub_DllFieldEventPlayer_00000230(actor, &q);
+                sub_DllFieldEventPlayer_000002D0(actor, 0x40000000);
+                self->m_128[0].m_cmd = 1;
+                self->m_128[0].m_who = dir;
+                self->m_128[0].m_on = 1;
+                sub_DllFieldEventPlayer_000002B8(actor, self->m_128, 1);
+                self->m_18 = 9;
+            }
+            break;
         }
-        break;
-    }
     case 7:
         if (self->m_138 == 5 || self->m_138 == 7) {
             self->m_128[0].m_cmd = 0x7F;
@@ -317,8 +319,8 @@ extern "C" bool sub_DllFieldEventPlayer_000029D0(Unk_DllFieldEventPlayer_vtable_
         return false;
     case 10:
         if (sub_DllFieldEventPlayer_000002C0(actor) && sub_DllFieldEventPlayer_000002C0(self->m_c0)) {
-            Root *now = sub_DllFieldEventPlayer_00000240(world);
-            return now->m_bc4 ? true : now->m_c74.m_88 >= 1.0f;
+            Root *now_2 = sub_DllFieldEventPlayer_00000240(world);
+            return now_2->m_bc4 ? true : now_2->m_c74.m_88 >= 1.0f;
         }
         break;
     }

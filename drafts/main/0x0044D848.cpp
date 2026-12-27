@@ -45,7 +45,8 @@ extern "C" s32 sub_main_0044D848(Unk_sub_main_0044D848_Obj *self, s32 key) {
     sub_main_00115324(self, 0);
     s32 value = sub_main_00115904(key);
     u32 current = self->m_10->Current().m_10;
-    self->m_10->Current().SetValue(value);
-    sub_main_003A4F74(self->m_4, (u8)current, value, &rec);
+    s32 h0 = value;
+    self->m_10->Current().SetValue(h0);
+    sub_main_003A4F74(self->m_4, (u8)current, h0, &rec);
     return 1;
 }

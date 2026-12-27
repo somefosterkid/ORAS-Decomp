@@ -115,7 +115,7 @@ s32 Unk_DllStatus_Page::UpdateCC2C()
             m_22 = m_1C->m_80[item];
             m_34 = 0;
             m_2C = data_DllStatus_00010000[10];
-            return ret;
+            return (s16)ret;
         }
     }
     return 0;

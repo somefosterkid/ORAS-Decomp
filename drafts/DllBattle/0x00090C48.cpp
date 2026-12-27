@@ -88,7 +88,7 @@ extern "C" void sub_DllBattle_00001C68(Unk_DllBattle_Stream *stream, f32 *values
 extern "C" f32 sub_DllBattle_00000570(f32 dx, f32 dz);
 extern "C" s32 sub_DllBattle_00001240(f32 *a, f32 *b, f32 angle);
 extern "C" void sub_DllBattle_0005AA20(Unk_DllBattle_EffHost *, u32, u32, const f32 *, f32 *, f32 *, void *, u32, u32);
-extern "C" void sub_DllBattle_0005D04C(void *mgr, Unk_DllBattle_EffObj *obj, u32 kind, f32 *pos, int frames);
+extern "C" void sub_DllBattle_0005D04C(void *mgr, Unk_DllBattle_EffObj *obj, Vec3 *kind, f32 *pos, int frames);
 extern "C" u32 sub_DllBattle_0007466C(Unk_DllBattle_vtable_000E57E0 *mgr, u32 id, int a, int b);
 extern "C" Unk_DllBattle_CmdActor *sub_DllBattle_00074614(Unk_DllBattle_vtable_000E57E0 *mgr, u32 index);
 static inline Vec3 Added(const Vec3 &a, const Vec3 &b) {

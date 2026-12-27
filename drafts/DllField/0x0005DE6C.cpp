@@ -129,10 +129,10 @@ extern s32 sub_DllField_000EB918;
 
 extern "C" s32 sub_DllField_0005DE6C(s32 arg0, u8 *arg1) {
     s32 spAC;
-    s32 spBC;
+    s32 spC;
     s32 spCC;
     s8 *sp4;
-    s32 spC;
+    s32 spBC;
     s32 twinVec[2];
     s8 sp58;
     s32 sp60;

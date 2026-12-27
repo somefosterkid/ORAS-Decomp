@@ -12,7 +12,7 @@ typedef unsigned long long ulonglong; typedef long long longlong; typedef unsign
 extern "C" void sub_DllBattle_000877F8(undefined4 param_1,u8 *param_2,u8 *param_3)
 {
   int iVar1;
-  uint iVar2;
+  s32 iVar2;
   int iVar3;
   int iVar4;
   
@@ -20,7 +20,7 @@ extern "C" void sub_DllBattle_000877F8(undefined4 param_1,u8 *param_2,u8 *param_
   iVar2 = *(int *)(param_2 + 0x2d8);
   iVar3 = *(int *)(param_2 + 0x300);
   iVar1 = 0;
-  if ((s32)0 < (s32)iVar2) {
+  if ((s32)0 < iVar2) {
     do {
       int iVar3_t38 = iVar3;
       iVar4 = *(int *)(iVar3_t38 + iVar1 * 4);
@@ -28,7 +28,7 @@ extern "C" void sub_DllBattle_000877F8(undefined4 param_1,u8 *param_2,u8 *param_
       if (iVar4 != 0) {
         *(undefined4 *)(iVar4 + 0xbc) = 1;
       }
-    } while ((s32)iVar1 < (s32)iVar2);
+    } while ((s32)iVar1 < iVar2);
   }
   return;
 }

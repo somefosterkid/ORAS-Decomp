@@ -39,6 +39,7 @@ static __forceinline void AllocText(Unk_sub_main_003A685C_Layout *layout, u16 na
     }
 }
 extern "C" void sub_main_003A685C(Unk_sub_main_003A685C_Arg0 *self, u32 name, u32 length) {
+    Unk_sub_main_003A685C_Arg0 * self_in_3;
     if (!(self->m_90 < 0 || self->m_90 > 0)) {
         return;
     }
@@ -51,12 +52,13 @@ extern "C" void sub_main_003A685C(Unk_sub_main_003A685C_Arg0 *self, u32 name, u3
                 AllocText(self->m_14->m_4, name, length);
             }
             if (self->m_c != 0) {
-                Unk_sub_main_003A685C_Arg0 * self_in_3 = self;
+                self_in_3 = self;
                 self_in_3->m_4[self_in_3->m_20].m_0->SetFont(self_in_3->m_c);
             }
             {
-                Unk_sub_main_003A685C_Arg0 * self_in = self;
-                self_in->m_4[self_in->m_20].m_4 = self_in->m_4[self_in->m_20].m_0->m_28;
+                u8 h1 = self->m_20;
+                u8 h0 = self->m_20;
+                self->m_4[h1].m_4 = self->m_4[h0].m_0->m_28;
             }
             Unk_sub_main_003A685C_Arg0 * self_in_2 = self;
             self_in_2->m_4[self_in_2->m_20].m_10 = self_in_2->m_4[self_in_2->m_20].m_4;

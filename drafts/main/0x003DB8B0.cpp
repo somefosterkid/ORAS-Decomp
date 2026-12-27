@@ -91,7 +91,7 @@ extern "C" void sub_main_003DB8B0(u8 *arg0, u32 arg1, s16 arg2, s16 arg3, s32 ar
         sub_00126174(0, 0, 0);
     }
     if ((u32) M2C_FIELD(arg0, u16 *, 4) > arg1) {
-        temp_r1 = (u8 *) (M2C_FIELD(arg0, s32 *, 0x10) + (arg1 * 0x30));
+        temp_r1 = (u8 *)(*(u8 (**)[0x30])(arg0 + 0x10))[arg1];
         if (M2C_FIELD(temp_r1, s32 *, 0x24) != 0) {
             sub_main_0014EA9C(0U, 0U, 0U);
             return;

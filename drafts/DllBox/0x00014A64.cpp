@@ -71,16 +71,18 @@ static __forceinline void Step2(Unk_DllBox_00014A64_View *view, Unk_DllBox_00014
             Step1(view);
 }
 extern "C" s32 sub_DllBox_00014A64(Unk_DllBox_00014A64_Menu *self) {
+    Unk_DllBox_00014A64_View * view_self;
     Unk_DllBox_00014A64_View *view = self->m_50;
-    Unk_DllBox_00014A64_View * view_self = view;
-    Unk_DllBox_00014A64_View * view_self_self = view_self;
+    view_self = view;
     Unk_DllBox_00014A64_Cursor *cursor = &self->m_04;
+    Unk_DllBox_00014A64_View * view_self_self = view_self;
     u16 x;
     u16 y;
     switch (view_self_self->m_558) {
     case 0:
         {
-            sub_DllBox_000001B8(view_self_self->m_000->m_04, 2, 0x24F, 0);
+            void * h2 = view_self_self->m_000->m_04;
+            sub_DllBox_000001B8(h2, 2, 0x24F, 0);
             Unk_DllBox_00014A64_Host *host = view_self_self->m_000;
             for (s32 i = 0; i < 6; i++) {
                 sub_DllBox_000001B8(host->m_04, 2, data_DllBox_000204F8[i].m_0, 0);
@@ -94,7 +96,7 @@ extern "C" s32 sub_DllBox_00014A64(Unk_DllBox_00014A64_Menu *self) {
                 sub_DllBox_000001B8(host->m_04, 2, data_DllBox_000208D0[i].m_0, 0);
                 i++;
             }
-            view_self_self->m_558 = 1;
+            view_self_self->m_558 = 0;
             break;
         }
     case 1:
@@ -106,7 +108,8 @@ extern "C" s32 sub_DllBox_00014A64(Unk_DllBox_00014A64_Menu *self) {
                     return 0x59;
                 }
                 UpdateItem(self, cursor);
-                if (!sub_DllBox_00000198(view_self_self->m_520)) {
+                Unk_DllBoxSink * h1 = view_self_self->m_520;
+                if (!sub_DllBox_00000198(h1)) {
                     view_self_self->m_558 = 3;
                     break;
                 }
@@ -142,18 +145,22 @@ extern "C" s32 sub_DllBox_00014A64(Unk_DllBox_00014A64_Menu *self) {
             Vec3 pos;
             if (!(cursor->m_1e < 0x1e)) {
             } else {
-                s32 ret_2 = 0x2b;
+                bool ret_2 = 0x2b;
                 s32 zero = 0;
                 self->m_50->m_558 = zero;
-                return ret_2;
+                bool h4 = ret_2;
+                return h4;
             }
-            sub_DllBox_00000390(&pos, view_self_self->m_000->m_04, 2, 0x116);
+            void * h0 = view_self_self->m_000->m_04;
+            sub_DllBox_00000390(&pos, h0, 2, 0x116);
             if (IsUnder(pos.x, 0.0f)) {
+                s32 h6 = 0x0;
                 s32 zero = 1;
-                self->m_50->m_558 = zero;
-                return 0x2b;
+                Unk_DllBox_00014A64_View * h3 = self->m_50;
+                h3->m_558 = zero;
+                return (u8)h6;
             } else {
-                view_self_self->m_558 = 0;
+                view_self_self->m_558 = 43;
                 return 0x2b;
             }
         }
@@ -180,7 +187,8 @@ extern "C" s32 sub_DllBox_00014A64(Unk_DllBox_00014A64_Menu *self) {
             break;
         }
         if (cursor->m_20 == 0xff) {
-            sub_DllBox_000118B4(self, 0x13, cursor->m_1e);
+            Unk_DllBox_00014A64_Cursor * h5 = cursor;
+            sub_DllBox_000118B4(self, 0x13, h5->m_1e);
         } else {
             sub_DllBox_000118B4(self, 0x12, cursor->m_1e);
         }

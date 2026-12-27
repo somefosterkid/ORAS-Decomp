@@ -19,7 +19,7 @@ extern "C" void sub_DllBattle_0008BAAC(undefined4 param_1,u8 *param_2,u8 *param_
   u8 *param_2_c = param_2;
   int iVar2;
   float afStack_74[20];
-  undefined4 auStack_30 [5];
+  s32 auStack_30 [5];
 
   iVar3 = *(int *)(param_3 + 0xc);
   sub_DllBattle_00000568(afStack_74 + 3,sub_DllBattle_000D725C,0xc,5);
@@ -30,7 +30,8 @@ extern "C" void sub_DllBattle_0008BAAC(undefined4 param_1,u8 *param_2,u8 *param_
     sub_DllBattle_00001C50(param_1,afStack_74 + k44 + iVar2 * 3,1);
     iVar2 = iVar2 + 1;
   } while (iVar2 < 5);
-  param_2_c = param_2_c + iVar3 * 4;
+  int iVar3_t1 = iVar3;
+  param_2_c = param_2_c + iVar3_t1 * 4;
   iVar2 = 0;
   iVar3 = *(int *)(param_2_c + 0x460);
   if (iVar3 > 0) {

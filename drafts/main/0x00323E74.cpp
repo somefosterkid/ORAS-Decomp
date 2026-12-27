@@ -116,8 +116,7 @@ extern "C" s32 sub_main_00323E74(u8 *arg0, s32 arg1, u8 *arg2, u8 *arg3, u8 *arg
         M2C_FIELD(arg0, s8 *, 0x6A1) = 1;
         sub_main_004BE6E8(arg2, M2C_FIELD(arg0, s32 *, 0x66C));
         {
-            s8 *at_3 = &M2C_FIELD(arg0, s8 *, 0x25);
-            *at_3 = 3;
+            *(&M2C_FIELD(arg0, s8 *, 0x25)) = 3;
         }
         temp_sb = sub_main_00338AD8(arg0, arg1);
         temp_r0 = M2C_FIELD(arg4, u8 **, 0x80);

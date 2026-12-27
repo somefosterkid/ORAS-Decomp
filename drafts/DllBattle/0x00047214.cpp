@@ -89,11 +89,9 @@ extern "C" s32 sub_DllBattle_000A6514(s32);
 
 extern s32 data_DllBattle_00109364;
 
-extern "C" void sub_DllBattle_00047214(u8 * arg0) {
+static __forceinline void Part1(s32 held1_1, u8 *obj1) { if ( held1_1 != 0xA13 ) { M2C_FIELD ( & data_DllBattle_00109364 , s32 * , 0x64 ) = 0xA13 ; } sub_DllBattle_000A6514 ( M2C_FIELD ( M2C_FIELD ( obj1 , u8 * * , 0x190 ) , s32 * , 0x8FC ) ) ; }
+extern "C" void sub_DllBattle_00047214(u8 *arg0) {
     s32 held1 = M2C_FIELD(&data_DllBattle_00109364, s32 *, 0x64);
-    if (held1 != 0xA13) {
-        M2C_FIELD(&data_DllBattle_00109364, s32 *, 0x64) = 0xA13;
-    }
-    u8 * arg2_0 = M2C_FIELD(arg0, u8 **, 0x190);
-    sub_DllBattle_000A6514(M2C_FIELD(arg2_0, s32 *, 0x8FC));
+    Part1(held1, arg0);
+    return;
 }

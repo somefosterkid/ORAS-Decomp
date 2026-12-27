@@ -216,7 +216,8 @@ loop_27:
     var_r4_2 = 0;
     if (!(temp_r0_4 == 0)) {
         M2C_FIELD(temp_r0_4, s16 *, 0x46) = 0;
-        M2C_FIELD(temp_r0_4, s16 *, 0x44) = 3;
+        u8 * h0 = temp_r0_4;
+        M2C_FIELD(h0, s16 *, 0x44) = 3;
     }
     do {
         s32 val = 4;

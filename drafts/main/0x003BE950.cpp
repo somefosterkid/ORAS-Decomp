@@ -1,5 +1,6 @@
 //@flags: fpreg
 //! 0x003BE950 sub_main_003BE950
+#include "Vec3Op.h"
 #include "types.h"
 #include "MathTypes.h"
 #include "Vec3.h"
@@ -79,6 +80,7 @@ static __forceinline void RunEntries(Unk_main_flow_003AD7E4_A0 *self, bool all) 
 }
 
 extern "C" void sub_main_003BE950(Unk_main_flow_003AD7E4_A0 *self) {
+    f32 ax;
     {
         Unk_main_flow_003A84CC_A0 *node = self->m_40;
         s32 count = self->m_48;
@@ -95,15 +97,19 @@ extern "C" void sub_main_003BE950(Unk_main_flow_003AD7E4_A0 *self) {
             world->m[0][3] += pivot.x;
             world->m[1][3] += pivot.y;
             world->m[2][3] += pivot.z;
-            f32 ax = node->m_88.x;
+            Vec3Op copy = node->m_88;
+            ax = copy.x;
             f32 ay = node->m_88.y;
             RotZ(world, node->m_88.z);
             RotY(world, ay);
             RotX(world, ax);
             sub_main_004CFFF4(parent, &pos, node->m_b0);
-            pos.x += parent->m[0][3];
-            pos.y += parent->m[1][3];
-            pos.z += parent->m[2][3];
+            f32 x_v = parent->m[0][3];
+            f32 y_v = parent->m[1][3];
+            f32 z_v = parent->m[2][3];
+            pos.x += x_v;
+            pos.y += y_v;
+            pos.z += z_v;
             world->m[0][3] = pos.x;
             world->m[1][3] = pos.y;
             world->m[2][3] = pos.z;

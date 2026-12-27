@@ -20,6 +20,7 @@ static inline void ScrollToCursor(Unk_DllSangoZukan_vtable_00030B40 *self, s32 m
     }
 }
 
+//! DllSangoZukan:0x00005534 sub_DllSangoZukan_00005534
 extern "C" void sub_DllSangoZukan_00005534(Unk_DllSangoZukan_vtable_00030B40 *self)
 {
     if (self->m_54 == 5) {
@@ -59,6 +60,7 @@ extern "C" void sub_DllSangoZukan_00005534(Unk_DllSangoZukan_vtable_00030B40 *se
             self->m_itemTop = -1;
         } else {
             self->m_1f8 = -1;
+            self->m_itemTop = -1;
             self->m_itemTopMax = max;
             self->m_itemTop = -1;
             for (s32 i = 0; i < self->m_itemCount; i++) {

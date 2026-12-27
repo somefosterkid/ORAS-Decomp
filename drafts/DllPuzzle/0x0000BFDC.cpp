@@ -119,6 +119,42 @@ static __forceinline u8 * Step1(f32 zero, u8 *val) {
     return temp_r4;
 }
 static __forceinline void Part1(f32 zero_1) { { float q18 = 220.0f ; float q20 = 320.0f ; Vec3SetT < f32 > ( & M2C_FIELD ( & data_DllPuzzle_000001A4 , Vec3 * , 0 ) , q18 , zero_1 , q20 ) ; } { float q21 = 260.0f ; float q23 = 335.0f ; Vec3SetT < f32 > ( & M2C_FIELD ( & data_DllPuzzle_000001B0 , Vec3 * , 0 ) , q21 , zero_1 , q23 ) ; } { float q24 = 290.0f ; float q26 = 350.0f ; Vec3SetT < f32 > ( & M2C_FIELD ( & data_DllPuzzle_000001BC , Vec3 * , 0 ) , q24 , zero_1 , q26 ) ; } }
+static __forceinline f32 Step2(f32 zero, u8 * &temp_r4_4, u8 *h4) {
+    {
+        Vec3SetT<f32>(&M2C_FIELD(h4, Vec3 *, 0x18), zero, zero, zero);
+    }
+    {
+        float q117 = -0.0f;
+        float q118 = 30.0f;
+        Vec3SetT<f32>(&M2C_FIELD(((u8 *) (h4 - 0x1B0)), Vec3 *, 0), q117, q118, zero);
+    }
+    temp_r4_4 = h4 - 0x1B0;
+    sub_DllPuzzle_00000528(temp_r4_4 + 0xC, &sub_DllPuzzle_0000C7E0, 0xC, 5);
+    f32 kept2 = 30.0f;
+    return kept2;
+}
+static inline void Part_sub_DllPuzzle_0000BFDC(f32 zero) {
+    {
+        float q6 = 210.0f;
+        float q8 = 350.0f;
+        Vec3SetT<f32>(&M2C_FIELD(&data_DllPuzzle_00000174, Vec3 *, 0), q6, zero, q8);
+    }
+    {
+        float q11 = 320.0f;
+        float q9 = 180.0f;
+        Vec3SetT<f32>(&M2C_FIELD(&data_DllPuzzle_00000180, Vec3 *, 0), q9, zero, q11);
+    }
+    {
+        float q14 = 335.0f;
+        float q12 = 220.0f;
+        Vec3SetT<f32>(&M2C_FIELD(&data_DllPuzzle_0000018C, Vec3 *, 0), q12, zero, q14);
+    }
+    {
+        float q15 = 260.0f;
+        float q17 = 350.0f;
+        Vec3SetT<f32>(&M2C_FIELD(&data_DllPuzzle_00000198, Vec3 *, 0), q15, zero, q17);
+    }
+}
 extern "C" void sub_DllPuzzle_0000BFDC(void) {
     float q31;
     f32 one = 1.0f;
@@ -151,26 +187,7 @@ extern "C" void sub_DllPuzzle_0000BFDC(void) {
         float q5 = 335.0f;
         Vec3SetT<f32>(&M2C_FIELD(&data_DllPuzzle_00000168, Vec3 *, 0), q3, zero, q5);
     }
-    {
-        float q6 = 210.0f;
-        float q8 = 350.0f;
-        Vec3SetT<f32>(&M2C_FIELD(&data_DllPuzzle_00000174, Vec3 *, 0), q6, zero, q8);
-    }
-    {
-        float q9 = 180.0f;
-        float q11 = 320.0f;
-        Vec3SetT<f32>(&M2C_FIELD(&data_DllPuzzle_00000180, Vec3 *, 0), q9, zero, q11);
-    }
-    {
-        float q12 = 220.0f;
-        float q14 = 335.0f;
-        Vec3SetT<f32>(&M2C_FIELD(&data_DllPuzzle_0000018C, Vec3 *, 0), q12, zero, q14);
-    }
-    {
-        float q15 = 260.0f;
-        float q17 = 350.0f;
-        Vec3SetT<f32>(&M2C_FIELD(&data_DllPuzzle_00000198, Vec3 *, 0), q15, zero, q17);
-    }
+    Part_sub_DllPuzzle_0000BFDC(zero);
     Part1(zero);
     M2C_FIELD(&data_DllPuzzle_000001C8, f32 *, 0x0) = 1.0f;
     M2C_FIELD(&data_DllPuzzle_000001C8, f32 *, 0x4) = 1.0f;
@@ -180,13 +197,14 @@ extern "C" void sub_DllPuzzle_0000BFDC(void) {
     M2C_FIELD(&data_DllPuzzle_000001C8, f32 *, 0x14) = 0.714f;
     M2C_FIELD(&data_DllPuzzle_000001C8, f32 *, 0x18) = 0.176f;
     M2C_FIELD(&data_DllPuzzle_000001C8, f32 *, 0x1C) = 0.0f;
-    temp_r0_2 = (u8 *)((s32 *)((u8 *)(&data_DllPuzzle_000001C8) + 0x10));
+    temp_r0_2 = (u8 *)((s32 *)((u8 *)(&data_DllPuzzle_000001C8) + 0x0));
     {
         q31 = 482.0f;
         Vec3SetT<f32>(&M2C_FIELD(temp_r0_2, Vec3 *, 0x10), zero, q31, zero);
     }
+    f32 h2 = zero;
     {
-        Vec3SetT<f32>(&M2C_FIELD(&data_DllPuzzle_000001F4, Vec3 *, 0), zero, 482.0f, zero);
+        Vec3SetT<f32>(&M2C_FIELD(&data_DllPuzzle_000001F4, Vec3 *, 0), h2, 482.0f, h2);
     }
     {
         float q37 = 482.0f;
@@ -208,7 +226,8 @@ extern "C" void sub_DllPuzzle_0000BFDC(void) {
     f32 kept1 = 100.0f;
     Vec3SetT<f32>(&M2C_FIELD(&data_DllPuzzle_00000278, Vec3 *, 0), zero, -290.0f, kept1);
     {
-        Vec3SetT<f32>(&M2C_FIELD(&data_DllPuzzle_00000278, Vec3 *, 0xC), zero, one, zero);
+        f32 h1 = one;
+        Vec3SetT<f32>(&M2C_FIELD(&data_DllPuzzle_00000278, Vec3 *, 0xC), zero, h1, zero);
     }
     Vec3SetT<f32>(&M2C_FIELD(&data_DllPuzzle_00000278, Vec3 *, 0x18), zero, -290.0f, zero);
     temp_r0_12 = (s32 *)((u8 *)(&data_DllPuzzle_00000278) - 0x1DC);
@@ -257,17 +276,8 @@ extern "C" void sub_DllPuzzle_0000BFDC(void) {
     {
         Vec3SetT<f32>(&M2C_FIELD(temp_r4_3, Vec3 *, 0xC), zero, one, zero);
     }
-    {
-        Vec3SetT<f32>(&M2C_FIELD(temp_r4_3, Vec3 *, 0x18), zero, zero, zero);
-    }
-    {
-        float q117 = -0.0f;
-        float q118 = 30.0f;
-        Vec3SetT<f32>(&M2C_FIELD(((u8 *) (temp_r4_3 - 0x1B0)), Vec3 *, 0), q117, q118, zero);
-    }
-    temp_r4_4 = temp_r4_3 - 0x1B0;
-    sub_DllPuzzle_00000528(temp_r4_4 + 0xC, &sub_DllPuzzle_0000C7E0, 0xC, 5);
-    f32 kept2 = 30.0f;
+    u8 * h4 = temp_r4_3;
+    f32 kept2 = Step2(zero, temp_r4_4, h4);
     {
         float q120 = -40.0f;
         float q121 = kept2;
@@ -372,11 +382,12 @@ extern "C" void sub_DllPuzzle_0000BFDC(void) {
     {
         Vec3SetT<f32>(&M2C_FIELD(&data_DllPuzzle_000130E0, Vec3 *, 0), zero, zero, zero);
     }
+    f32 h3 = one;
     {
         f32 *at = &M2C_FIELD(&data_DllPuzzle_000130E0, f32 *, 0xC);
-        *at = one;
+        *at = h3;
     }
-    M2C_FIELD(&data_DllPuzzle_000130E0, f32 *, 0x10) = one;
+    M2C_FIELD(&data_DllPuzzle_000130E0, f32 *, 0x10) = h3;
     {
         Vec3SetT<f32>(&M2C_FIELD(&data_DllPuzzle_000130E0, Vec3 *, 0x14), zero, zero, zero);
     }
@@ -384,9 +395,10 @@ extern "C" void sub_DllPuzzle_0000BFDC(void) {
         float q188 = kept1;
         Vec3SetT<f32>(&M2C_FIELD(temp_r4_4, Vec3 *, 0x1D4), zero, zero, q188);
     }
-    temp_r4_5 = temp_r4_4 + 0x1D4;
+    u8 * h0 = temp_r4_4;
+    temp_r4_5 = h0 + 0x1D4;
     {
-        Vec3SetT<f32>(&M2C_FIELD(temp_r4_5, Vec3 *, 0xC), zero, one, zero);
+        Vec3SetT<f32>(&M2C_FIELD(temp_r4_5, Vec3 *, 0xC), zero, h3, zero);
     }
     {
         Vec3SetT<f32>(&M2C_FIELD(temp_r4_5, Vec3 *, 0x18), zero, zero, zero);

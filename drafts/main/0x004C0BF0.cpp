@@ -92,7 +92,7 @@ extern "C" s32 sub_main_00187D30(u8 *);
 extern "C" s32 sub_main_0018CC80(u8 *);
 extern "C" u64 sub_main_0030093C(...);
 extern "C" s32 sub_main_00333174(u8 *);
-extern "C" s16 *sub_main_003331A8(u8 *, u8);
+extern "C" s16 *sub_main_003331A8(u8 *, s16);
 extern "C" s32 sub_main_0033322C(u8 *, int);
 extern "C" s32 sub_main_00333688(u8 *, u8);
 extern "C" s16 *sub_main_003359C4(s32, u8);
@@ -112,7 +112,7 @@ extern "C" s32 sub_main_00335AA0(s32, int, u8 *);
 extern u8 data_0062C428;
 
 extern "C" void sub_main_004C0BF0(s32 arg0, u8 *arg1, u32 arg2, u8 arg3, s32 arg4) {
-  u8 * arg1_l = arg1;
+    u8 * arg1_l = arg1;
     u8 arg3_self = arg3;
     u8 *arg1_c = arg1_l;
     s32 sp0;
@@ -841,7 +841,8 @@ sw3_6:
             var_r4_2 = kHeld1;
             var_r8 = (s32) (s16) var_r0_14;
         }
-        var_r0_16 = (s16) ((s32) (sub_main_00175378((s16) var_r0_14) * (var_r8 + 1)) >> 0x10);
+        u32 h0 = var_r0_14;
+        var_r0_16 = (s16) ((s32) (sub_main_00175378((s16) h0) * (var_r8 + 1)) >> 0x10);
         if (!(var_r4_2 == 0)) {
             var_r0_16 = 0 - var_r0_16;
         }
@@ -960,7 +961,8 @@ sw4_2:
     M2C_FIELD(temp_r4, u8 *, 0xBD) = arg3;
     return;
 block_344:
-    M2C_FIELD(temp_r4, f32 *, 0xC0) = (f32) ((f32) arg3 * 0.0078125f);
+    f32 h1 = (f32) arg3;
+    M2C_FIELD(temp_r4, f32 *, 0xC0) = (f32) (h1 * 0.0078125f);
     return;
 block_345:
     M2C_FIELD(temp_r4, f32 *, 0xC4) = (f32) ((f32) arg3 * 0.390625f);

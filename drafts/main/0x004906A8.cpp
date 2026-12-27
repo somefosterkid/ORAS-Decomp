@@ -81,7 +81,7 @@ typedef s64 M2C_UNK64;
 #define M2C_TAS_B(a) (0)
 
 
-extern "C" s32 sub_00126174(int, int, int);
+extern "C" s32 sub_00126174(u16, int, int);
 extern "C" s32 sub_main_0044FD40(...);
 extern "C" s32 sub_main_00450470(s32, s32);
 extern "C" void sub_main_0048F5A4(Unk_main_flow_0048F3A0_A0 *self);
@@ -90,18 +90,24 @@ extern "C" void sub_main_004907B0(Unk_main_flow_0048F3A0_A0 *self);
 
 
 extern "C" s32 sub_main_004906A8(Unk_main_flow_0048F3A0_A0 *self, s32 arg1) {
+    s32 h1;
     s32 temp_r0_2;
     Unk_main_vtable_005DF63C *temp_r0;
     Unk_main_vtable_005DF63C *temp_r0_3;
-
     if (arg1 != 0) {
         temp_r0 = self->m_64;
-        if ((temp_r0 != 0) && ((u8) self->m_f9 != 0)) {
-            if ((u8) self->m_f8 != 0) {
-                sub_main_00450470(*(u32 *)((u8 *)self + 0x64), 0);
+        bool h5 = (temp_r0 != 0) && ((u8) self->m_f9 != 0);
+        s16 h3 = 0;
+        if (h5) {
+            if ((u8) self->m_f8 != h3) {
+                sub_main_00450470(*(u32 *)((u8 *)self + 0x64), h3);
             } else {
-                { int k0 = 0; int k1 = -1; sub_main_0044FD40(temp_r0, k0, k1);
-             }}
+                {
+                    int k0 = (s16)h3;
+                    int k1 = -1;
+                    sub_main_0044FD40(temp_r0, k0, k1);
+                }
+            }
         }
         sub_main_0048F5A4(self);
         sub_main_004907B0(self);
@@ -110,23 +116,33 @@ extern "C" s32 sub_main_004906A8(Unk_main_flow_0048F3A0_A0 *self, s32 arg1) {
     }
     temp_r0_2 = self->m_30;
     if (!(temp_r0_2 != 0)) {
-      sub_main_0048F5A4(self);
-      self->m_30 += 1;
-      return 0;
-    }
-    else {
+        sub_main_0048F5A4(self);
+        self->m_30 += 1;
+        return 0;
+    } else {
+        s32 h0 = 0;
         if (temp_r0_2 != 1) {
-            sub_00126174(0, 0, 0);
+            temp_r0_2 = 0;
+            s32 h2 = 0;
+            h1 = 0;
+            sub_00126174(h2, h1, temp_r0_2);
             /* Duplicate return node #10. Try simplifying control flow for better match */
             return 0;
         }
         temp_r0_3 = self->m_64;
+        arg1 = h0;
         if ((temp_r0_3 != 0) && ((u8) self->m_f9 != 0)) {
-            if ((u8) self->m_f8 != 0) {
-                sub_main_00450470(*(u32 *)((u8 *)self + 0x64), 0);
+            u32 h4 = *(u32 *)((u8 *)self + 0x64);
+            u32 h6 = h4;
+            if ((u8) self->m_f8 != arg1) {
+                sub_main_00450470(h6, arg1);
             } else {
-                { int k2 = 0; int k3 = -1; sub_main_0044FD40(temp_r0_3, k2, k3);
-             }}
+                {
+                    int k2 = arg1;
+                    int k3 = -1;
+                    sub_main_0044FD40(temp_r0_3, k2, k3);
+                }
+            }
         }
         sub_main_004907B0(self);
         self->m_30 = 0;

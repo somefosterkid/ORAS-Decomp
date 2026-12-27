@@ -148,11 +148,13 @@ extern "C" void sub_DllField_0003B7B4(Unk_DllField_vtable_0010806C *self)
             return;
         }
         Vec3 pos;
-        pos.Set(0.0f, 0.0f, 0.0f);
+        f32 h1 = 0.0f;
+        pos.Set(h1, 0.0f, 0.0f);
         {
+            FieldEvActor * h0 = self->m_4c8;
             Vec3 t;
-            if (self->m_4c8 != 0) {
-                sub_DllField_00082410(self->m_4c8, &pos);
+            if (h0 != 0) {
+                sub_DllField_00082410(h0, &pos);
                 f32 x = 0.0f;
                 // the game leaves both unset when there is no "Body" joint
                 f32 z = 0.0f;
@@ -179,7 +181,8 @@ extern "C" void sub_DllField_0003B7B4(Unk_DllField_vtable_0010806C *self)
                     f32 fz = NW_MATH_RAD_TO_FIDX(rot.z);
                     f32 fx = NW_MATH_RAD_TO_FIDX(rot.x);
                     f32 fy = NW_MATH_RAD_TO_FIDX(rot.y);
-                    RotXYZ(&mtx, true, fx, fy, fz);
+                    f32 h2 = fz;
+                    RotXYZ(&mtx, true, fx, fy, h2);
                     sub_DllField_00001F50(&mtx, &pos, &mtx);
                     const nw::lyt::Vec2 &s = data_DllField_000002A8[self->m_4cc];
                     Vec3 scale;

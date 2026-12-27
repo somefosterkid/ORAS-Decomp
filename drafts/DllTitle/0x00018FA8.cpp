@@ -42,23 +42,27 @@ int Unk_DllTitle_vtable_0001F3B8::Read(const u8 *buf, int size)
 {
     const u8 *end = buf + size;
     const u8 *end_s = end;
-    int used = ReadVideo(this, buf, size);
+    int h0 = size;
+    int used = ReadVideo(this, buf, h0);
     if (used < 0) {
-        return used;
+        u16 h1 = (s16)used;
+        return (u8)h1;
     }
     const u8 *p = buf + used;
     if (p >= end) {
         return -1;
     }
     m_24 = *p & 0xF;
-    m_25 = *p++ >> 4;
-    if (end >= p + 4) {
+    s32 h2 = 4;
+    m_25 = *p++ >> h2;
+    if (end >= p + h2) {
         m_26 = *p++;
         m_28 = *p++;
     }
     if (p + 2 <= end_s) {
         int right = m_26;
-        right += *p++;
+        const u8 h3 = *p++;
+        right += h3;
         u8 bottom = *p++;
         m_2a = m_1e - right;
         m_2c = m_20 - (bottom + m_28);

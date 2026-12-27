@@ -90,18 +90,18 @@ extern s32 data_DllBattle_000DB328;
 extern "C" void sub_DllBattle_000739EC(u8 *arg0) {
     s32 arg1_0;
     u8 * h6 = arg0;
+    s8 *at_3;
     u8 * h1 = h6;
     u8 * h7 = h6;
-    s32 * h5 = &M2C_FIELD(h7, s32 *, 0);
-    s8 *at_3;
     u32 var_r2;
     u8 *var_r1;
-    CopyBlockTo<u32, 2>((u32 *) h5, (const u32 *) &M2C_FIELD(&data_DllBattle_000DB328, s32 *, 0));
+    CopyBlockTo<u32, 2>((u32 *) &M2C_FIELD(h7, s32 *, 0), (const u32 *) &M2C_FIELD(&data_DllBattle_000DB328, s32 *, 0));
     u8 *temp_r1;
     u8 * h0 = h1;
+    u8 * h5 = h6;
     {
         bool kHeld0 = false;
-        M2C_FIELD(h6, s32 *, 8) = kHeld0;
+        M2C_FIELD(h5, s32 *, 8) = kHeld0;
         var_r2 = kHeld0;
         do {
             var_r1 = h0 + (var_r2 * 0xC);

@@ -103,7 +103,7 @@ extern "C" void sub_main_003589B4(u8 *arg0, s32 arg1) {
     s32 temp_r7;
     s32 temp_r8;
     s32 var_r0;
-    u32 temp_s0;
+    u16 temp_s0;
     u8 **temp_r0;
     u8 **temp_r0_c;
     temp_r1 = M2C_FIELD(arg0, s32 *, 0x18);
@@ -124,12 +124,16 @@ extern "C" void sub_main_003589B4(u8 *arg0, s32 arg1) {
         s32 rc = M2C_FIELD(arg0, s32 *, 0x18);
         temp_r1_2 = rc;
     }
-    temp_s0 = (u32) M2C_FIELD(arg0, f32 *, 0x1C);
+    f32 h0 = M2C_FIELD(arg0, f32 *, 0x1C);
+    u32 h3 = (u32) h0;
+    temp_s0 = h3;
+    s32 h1 = (u8)temp_s0 + temp_r1_2;
     if (M2C_FIELD(arg0, u8 *, 0xB8) != 1) {
         goto block_5;
 block_3:
         sub_main_00359AE8(arg0, temp_r1);
-        temp_r1_3 = M2C_FIELD(arg0, s32 *, 0x18) + arg1;
+        u8 * h2 = arg0;
+        temp_r1_3 = M2C_FIELD(h2, s32 *, 0x18) + arg1;
         M2C_FIELD(arg0, s32 *, 0x18) = temp_r1_3;
         sub_main_00359F28(arg0, temp_r1_3);
         var_r0 = M2C_FIELD(arg0_s, s32 *, 0x18);
@@ -141,7 +145,7 @@ block_3:
             {
                 s32 ha = M2C_FIELD(arg0_s, s32 *, 0x48);
                 s32 ha_in = ha;
-                M2C_FIELD(*temp_r0_c, s32 (**)(u8 **, s32, s32, s32), 0xC)(temp_r0_c, ha_in, temp_s0 + temp_r1_2, ha_in);
+                M2C_FIELD(*temp_r0_c, s32 (**)(u8 **, s32, s32, s32), 0xC)(temp_r0_c, ha_in, h1, ha_in);
             }
         }
 block_5:

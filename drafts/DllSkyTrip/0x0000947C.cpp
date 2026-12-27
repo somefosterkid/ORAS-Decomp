@@ -166,12 +166,13 @@ extern "C" void sub_DllSkyTrip_0000947C(Unk_DllSkyTrip_vtable_0000DFA0 *self) {
     M2C_FIELD(sp28, void **, 0x18) = self_in->m_c0;
     do {
         s32 val = 4;
+        u32 h0 = 0U;
         s32 val_2 = 0;
         sub_DllSkyTrip_000001E8(sp14, self_in->m_bc, M2C_FIELD((((s32 *)((u8 *)&data_DllSkyTrip_0000D738 + (var_r6 * val)))), s32 *, 0), val_2);
         var_r4 = 0;
         M2C_FIELD(sp28, s32 *, 0x4) = M2C_FIELD((((s32 *)((u8 *)&data_DllSkyTrip_0000D738 + (var_r6 * 4)))), s32 *, 0);
         temp_r7 = M2C_FIELD((((s32 *)((u8 *)&data_DllSkyTrip_0000D748 + (var_r6 * 4)))), u32 *, 0);
-        if (temp_r7 > 0U) {
+        if (temp_r7 > h0) {
             temp_r5 = ((Unk_DllSkyTrip_vtable_0000DFA0 *) &M2C_FIELD(self_in, u8 *, (var_r6 * 4)));
             while (var_r4 < temp_r7) {
                 temp_r2 = (var_r4 * 0xC) + 4;

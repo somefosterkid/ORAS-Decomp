@@ -31,14 +31,16 @@ extern "C" s32 sub_main_003115B8(Unk_sub_main_003115B8_Arg0 *arg0, f32 arg_s0, f
     case 0x20000000:
         if (!(!(arg_s3 >= arg_s4) && ((s32)time) < (s32)(rec->m_8.m_float * arg_s1))) {
         } else {
+            s32 h0 = rec->m_c;
             s32 val = (s32)(rec->m_4.m_float * arg_s1);
-            return IsNewStep(((f32) (arg_s4 - arg_s0)), ((s32)time), rec->m_c, val);
+            return IsNewStep(((f32) (arg_s4 - arg_s0)), ((s32)time), h0, val);
         }
         break;
     case 0x10000000:
         if (!(!(arg_s3 >= arg_s4) && ((s32)time) < rec->m_8.m_int)) {
         } else {
-            return IsNewStep(((f32) (arg_s4 - arg_s0)), ((s32)time), rec->m_c, rec->m_4.m_int);
+            Unk_sub_main_003115B8_Record * h1 = rec;
+            return IsNewStep(((f32) (arg_s4 - arg_s0)), ((s32)time), h1->m_c, h1->m_4.m_int);
         }
         break;
     }

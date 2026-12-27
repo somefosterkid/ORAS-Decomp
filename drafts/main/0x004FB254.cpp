@@ -89,6 +89,7 @@ extern s32 sub_main_001FC2FC;
 
 static __forceinline void Put0(s32 * &t0, s32 &t1, s32 * v0, s32 v1) { t1 = v1; t0 = v0; }
 static __forceinline void Call1(s32 * const &a0, s32 * const &a1, s32 * const &a2, s32 * const &a3) { sub_main_00303F80(a0, a1, a2, a3); }
+//! 0x004FB254 sub_main_004FB254
 extern "C" void sub_main_004FB254(void) {
     
     Put0(M2C_FIELD(&data_0068A668, s32 **, 0), M2C_FIELD(&data_0068A668, s32 *, 4), ((s32 *) (&data_005B065C)), (s32) (0));
@@ -96,7 +97,9 @@ extern "C" void sub_main_004FB254(void) {
         s8 *at_2 = &M2C_FIELD(&data_0068A668, s8 *, 8);
         *at_2 = 0;
     }
-    s32 * arg2_1 = &sub_main_001FC2FC;
     s32 * arg2_3 = &data_0068A668;
-    Call1(&data_0068A668, arg2_1, &sub_main_00100000, arg2_3);
+    s32* p_sub_main_0010000050 = &sub_main_00100000;
+    s32 * arg2_1 = &sub_main_001FC2FC;
+    s32 * p_sub_main_0010000050_t91 = p_sub_main_0010000050;
+    Call1(&data_0068A668, arg2_1, &(*p_sub_main_0010000050_t91), arg2_3);
 }

@@ -95,20 +95,20 @@ extern "C" void sub_main_002FA764(u8 **arg0, s32 arg1, u32 *arg2, s32 arg3) {
     f32 temp_s0;
     f32 temp_s0_2;
     f32 temp_s19;
+    f32 temp_s20;
     f32 temp_s1;
     f32 temp_s1_2;
     f32 temp_s1_3;
     f32 temp_s1_4;
     f32 temp_s1_5;
-    f32 temp_s20;
     f32 temp_s20_c;
     f32 temp_s20_2;
     f32 temp_s20_3;
     f32 temp_s22;
-    f32 temp_s23;
     f32 temp_s26;
     f32 temp_s28;
     f32 var_s0;
+    f32 var_s1_2;
     f32 var_s0_2;
     f32 var_s0_3;
     f32 var_s16;
@@ -116,8 +116,8 @@ extern "C" void sub_main_002FA764(u8 **arg0, s32 arg1, u32 *arg2, s32 arg3) {
     f32 var_s18;
     f32 var_s19;
     f32 var_s19_2;
+    u32 temp_r0_7;
     f32 var_s1;
-    f32 var_s1_2;
     f32 var_s21;
     f32 var_s2;
     s32 var_r4;
@@ -125,7 +125,6 @@ extern "C" void sub_main_002FA764(u8 **arg0, s32 arg1, u32 *arg2, s32 arg3) {
     u32 temp_r0_2;
     u32 temp_r0_3;
     u32 temp_r0_6;
-    u32 temp_r0_7;
     u8 *temp_r0;
     u8 *temp_r0_5;
     u8 *temp_r1;
@@ -148,14 +147,18 @@ extern "C" void sub_main_002FA764(u8 **arg0, s32 arg1, u32 *arg2, s32 arg3) {
     if (arg1 <= 0) {
         return;
     }
-    temp_s23 = var_s17 * var_s18;
+    f32 temp_s23 = var_s17 * var_s18;
     temp_s26 = temp_s23 + (var_s18 * var_s16);
 loop_8:
-    { s32 arg4_2 = 8; temp_s0 = M2C_FIELD(*arg0_c, f32 *, arg4_2); }
+    {
+        s32 arg4_2 = 8;
+        temp_s0 = M2C_FIELD(*arg0_c, f32 *, arg4_2);
+    }
     if (!(temp_s0 != 0.0f)) {
         temp_s19 = sub_main_0019BD60(arg2);
         temp_s20 = sub_main_0019BD60(arg2);
-        temp_s20_c = temp_s20;
+        f32 h2 = temp_s20;
+        temp_s20_c = h2;
         var_s0 = sub_main_0019BD60(arg2);
         var_s1 = temp_s19 * var_s17;
         var_s2 = temp_s20_c * var_s18;
@@ -163,7 +166,8 @@ loop_8:
         s32 temp_r0_4;
         temp_r0_2 = *arg2;
         if (M2C_BITWISE(s32, temp_s0) != 0x3F800000) {
-            temp_r0_3 = (temp_r0_2 * 0x343FD) + 0x269EC3;
+            s32 h0 = temp_r0_2 * 0x343FD;
+            temp_r0_3 = (h0) + 0x269EC3;
             *arg2 = temp_r0_3;
             temp_s20_2 = (1.0f - temp_s0) * (temp_s23 * var_s16);
             temp_s1_3 = temp_s0 * temp_s20_2;
@@ -184,8 +188,9 @@ block_15:
             var_s2 = var_s19 * var_s18;
 block_16:
             temp_r0_4 = var_r4 * 3;
+            s32 h1 = arg3 + (temp_r0_4 * 4);
             var_r4 += 1;
-            temp_r0_5 = (u8 *) (arg3 + (temp_r0_4 * 4));
+            temp_r0_5 = (u8 *) (h1);
             M2C_FIELD(temp_r0_5, f32 *, 8) = var_s0_3;
             M2C_FIELD(temp_r0_5, f32 *, 0) = var_s1;
             M2C_FIELD(temp_r0_5, f32 *, 4) = var_s2;

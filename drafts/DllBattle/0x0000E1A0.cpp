@@ -117,8 +117,9 @@ static __forceinline Unk_main_vtable_005DF560 *GetItem(const BtlSlotList *list, 
 }
 
 extern "C" s32 sub_DllBattle_0000E1A0(Unk_DllBattle_this_0000CBE0 *self, BtlPokeHistory *poke, void *arg2, u8 *out) {
+    u8 * h0 = out;
     void *arg2_c = arg2;
-    u8 * out_l = out;
+    u8 * out_l = h0;
     if (sub_DllBattle_00076EF4(self, poke, arg2_c, 8) != 0 && sub_DllBattle_000003E0(&self->unk_44[0x24], 10) != 0) {
         return 0;
     }
@@ -136,7 +137,8 @@ extern "C" s32 sub_DllBattle_0000E1A0(Unk_DllBattle_this_0000CBE0 *self, BtlPoke
         return 0;
     }
     u32 i = self->m_BC;
-    u32 num = self->m_B8->m_count;
+    BtlSlotList * h2 = self->m_B8;
+    u32 num = h2->m_count;
     {
         u32 num_in = num;
         if (self->m_0->m_rule->m_kind == 3) {
@@ -145,9 +147,10 @@ extern "C" s32 sub_DllBattle_0000E1A0(Unk_DllBattle_this_0000CBE0 *self, BtlPoke
         for (; i < num_in; i++) {
             if (!Contains(self, i)) {
                 Unk_main_vtable_005DF560 *target = GetItem(self->m_B8, i);
+                Unk_main_vtable_005DF560 * h1 = target;
                 if (self->m_0->m_rule->unk_0[0] != 1 || sub_DllBattle_00000498(M2C_FIELD(target, void **, 0)) == 0) {
                     if (sub_DllBattle_00076EF4(self, target, arg2_c, 8) != 0) {
-                        u32 result = sub_DllBattle_00076D1C(entry.m_4, sub_DllBattle_00076DB0(target));
+                        u32 result = sub_DllBattle_00076D1C(entry.m_4, sub_DllBattle_00076DB0(h1));
                         if (result != 0) {
                             if (result < 7 && sub_DllBattle_000003E0(&self->unk_44[0x24], 3) == 0) {
                                 *out_l = i;

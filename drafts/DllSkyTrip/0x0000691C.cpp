@@ -147,15 +147,24 @@ extern "C" void sub_DllSkyTrip_0000691C(Unk_DllSkyTrip_MapScreen *self)
     h -= 30.0f;
     Vec3 pos;
     {
+        f32 h3;
+        h3 = uv.x;
         f32 k = 0.5f;
-        pos.x = w * uv.x - w * k;
+        f32 h1 = w * h3;
+        pos.x = h1 - k * w;
     }
+    f32 h5 = h;
+    h = h5;
     pos.y = h * 0.5f - h * uv.y;
-    pos.z = 0.0f;
+    f32 h2 = 0.0f;
+    pos.z = h2;
     sub_DllSkyTrip_000004C0(self->m_13c, 1, 4, &pos);
     Vec2Ret dir = sub_DllSkyTrip_00006F0C(self->m_b0);
     f32 arg1_0 = dir.y;
-    f32 yaw = sub_DllSkyTrip_000004C8(arg1_0, dir.x) * -1.40625f - 90.0f;
+    f32 h0 = arg1_0;
+    f32 h6 = sub_DllSkyTrip_000004C8(h0, dir.x);
+    f32 yaw = h6 * -1.40625f - 90.0f;
     Unk_DllSkyTrip_MapPane *pane = sub_DllSkyTrip_000004D8(sub_DllSkyTrip_000004D0(self->m_13c, 1), 4);
-    Part1(yaw, pane);
+    f32 h4 = yaw;
+    Part1(h4, pane);
 }

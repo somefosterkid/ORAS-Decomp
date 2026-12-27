@@ -1,5 +1,6 @@
 //@flags: fpreg
 //! DllBattle:0x00090310 sub_DllBattle_00090310
+#include "Vec3Op.h"
 #include "DllBattle/BtlSendOutTask.h"
 typedef Unk_DllBattle_vtable_000E57E0 View;
 extern "C" bool sub_DllBattle_00000B60(s32 *guard);
@@ -53,7 +54,7 @@ extern "C" void sub_DllBattle_00090310(void *task, BtlSendOutWork *work) {
         Call1(&data_DllBattle_00109364.m_guard[4]);
     }
     for (i = 0; i < work->m_count; i++) {
-        const Vec3 &place = data_DllBattle_00012480[work->m_count - 1][i];
+        const Vec3Op &place = data_DllBattle_00012480[work->m_count - 1][i];
         x = place.x;
         y = place.y;
         z = place.z;
@@ -67,7 +68,7 @@ extern "C" void sub_DllBattle_00090310(void *task, BtlSendOutWork *work) {
         } else {
             x = -x;
         }
-        Vec3Init position(work->m_cameraBall.x + x, work->m_cameraBall.y + y, work->m_cameraBall.z + z);
+        Vec3Op position(work->m_cameraBall.x + x, work->m_cameraBall.y + y, work->m_cameraBall.z + z);
         view->m_350[0][i]->vf43(0, 0);
         view->m_350[0][i]->vf3(&position);
     }

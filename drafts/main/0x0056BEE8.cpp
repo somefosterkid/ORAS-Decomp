@@ -12,6 +12,7 @@ template <class P> static inline int ihvc_0(P p) { return (**(code **)*p)(p); }
 //! 0x0056BEE8 sub_main_0056BEE8
 extern "C" void sub_main_0056BEE8(int *param_1)
 {
+    int * h0 = param_1;
     int *param_1_s = param_1;
     undefined4 *puVar1;
     undefined4 *puVar2;
@@ -20,16 +21,18 @@ extern "C" void sub_main_0056BEE8(int *param_1)
         puVar2 = (undefined4 *)*param_1_s;
         puVar3 = (undefined4 *)param_1_s[1];
         puVar1 = puVar2;
-        if (puVar2 != puVar3) {
+        undefined4 * h2 = (undefined4 *)*param_1;
+        if (puVar3 != puVar2) {
+            int * h1 = h0;
             undefined4 * puVar2_in = puVar2;
             do {
                 ihvc_0(puVar1);
                 puVar1 = puVar1 + 10;
             } while (puVar1 != puVar3);
             int cur_end = param_1[1];
-            param_1[1] = cur_end + (((int)puVar3 - (int)puVar2_in) / 0x28) * -0x28;
+            h1[1] = cur_end + (((int)puVar3 - (int)puVar2_in) / 0x28) * -0x28;
         }
-        puVar3 = (undefined4 *)*param_1;
+        puVar3 = h2;
         *param_1 = 0;
         puVar2 = (undefined4 *)param_1[1];
         param_1[1] = 0;

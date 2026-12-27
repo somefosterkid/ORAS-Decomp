@@ -89,18 +89,14 @@ template <class T, class U> static inline T M2C_bitcast(U x) { return *(T *)&x; 
 #define M2C_BITWISE(type, expr) (M2C_bitcast<type>(expr))
 extern "C" void sub_DllField_0001CED4(u8 *arg0) {
     f32 temp_s0;
-    f32 temp_s0_c2;
     u8 *temp_r0;
     f32 temp_s16;
     f32 temp_s17;
     f32 temp_s0_c;
     f32 temp_s19;
-    f32 temp_s1;
-    f32 temp_s1_c;
     f32 temp_s20;
     f32 temp_s2;
     f32 temp_s18;
-
     temp_r0 = arg0 + 0x1B8;
     temp_s19 = M2C_FIELD(temp_r0, f32 *, 4);
     temp_s17 = M2C_FIELD((arg0 + 0x2C), f32 *, 4);
@@ -110,17 +106,26 @@ extern "C" void sub_DllField_0001CED4(u8 *arg0) {
     if (M2C_FIELD(arg0, u8 *, 4) != 0) {
         temp_s2 = M2C_FIELD((arg0 + 0x3EC), f32 *, 4) - temp_s19;
         temp_s0 = M2C_FIELD(arg0, f32 *, 0x3F4) - temp_s20;
-        temp_s0_c2 = temp_s0;
+        f32 temp_s0_c2 = temp_s0;
         temp_s0_c = temp_s0_c2;
-        temp_s1 = M2C_FIELD(arg0, f32 *, 0x3EC) - temp_s18;
-        temp_s1_c = temp_s1;
+        f32 temp_s1 = M2C_FIELD(arg0, f32 *, 0x3EC) - temp_s18;
+        f32 temp_s1_c = temp_s1;
         if ((M2C_BITWISE(s32, ((temp_s1_c * temp_s1_c) + (temp_s2 * temp_s2) + (temp_s0_c * temp_s0_c))) <= 0x42100000) && (M2C_BITWISE(s32, fabsf(sub_DllField_00000F60(M2C_FIELD(arg0, f32 *, 0x3F8) - temp_s16))) <= 0x3D567750) && (M2C_BITWISE(s32, fabsf(sub_DllField_00000F60(M2C_FIELD(arg0, f32 *, 0x3FC) - temp_s17))) <= 0x3D567750)) {
             M2C_FIELD(arg0, s8 *, 0x3E8) = 1;
             return;
         }
+        M2C_FIELD(arg0, f32 *, 0x3EC) = temp_s18;
+        {
+            s8 *at_1 = &M2C_FIELD(arg0, s8 *, 0x3E8);
+            *at_1 = 0;
+        }
+    } else {
+        M2C_FIELD(arg0, f32 *, 0x3EC) = temp_s18;
+        {
+            s8 *at_1 = &M2C_FIELD(arg0, s8 *, 0x3E8);
+            *at_1 = 0;
+        }
     }
-    M2C_FIELD(arg0, f32 *, 0x3EC) = temp_s18;
-    { s8 *at_1 = &M2C_FIELD(arg0, s8 *, 0x3E8); *at_1 = 0; }
     M2C_FIELD(arg0, f32 *, 0x3F8) = temp_s16;
     M2C_FIELD((arg0 + 0x3F8), f32 *, 4) = temp_s17;
     M2C_FIELD(arg0, f32 *, 0x3F0) = temp_s19;

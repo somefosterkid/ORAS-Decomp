@@ -162,7 +162,7 @@ extern "C" void sub_DllHeading_00001778(u8 *arg0, u8 *arg1, u8 *arg2, s32 arg3) 
             if (temp_r0_2 >= 0xF) {
                 if (!(sub_DllHeading_00000270(M2C_FIELD(arg0, s32 *, 0x10), 0U) != 0)) {
                     sp0 = 1e-45f;
-                    sub_DllHeading_000001D8(arg0 + 4, M2C_FIELD(arg1, s32 *, 0x10), 0U, 0);
+                    sub_DllHeading_000001D8(arg2 + 4, M2C_FIELD(arg1, s32 *, 0x10), 0U, 0);
                 } else {
                     if (sub_DllHeading_00000208(arg0 + 4, M2C_FIELD(arg0, s32 *, 0x10), 0U) != 0) {
                         sub_DllHeading_00000278(0, 0, 0);
@@ -179,7 +179,7 @@ extern "C" void sub_DllHeading_00001778(u8 *arg0, u8 *arg1, u8 *arg2, s32 arg3) 
                         int k22 = 0xD;
                         sub_DllHeading_00000298(arg2_c40 + k17, M2C_FIELD(arg2_c40, s32 *, 0x10), M2C_FIELD(&data_DllHeading_00014F88, u8 *, k22), 0);
                         sp0 = 1e-45f;
-                        sub_DllHeading_000001D8(arg2_c40 + 4, M2C_FIELD(arg2_c40, s32 *, 0x10), M2C_FIELD((&data_DllHeading_00014F88 + 8), u8 *, 5), 0);
+                        sub_DllHeading_000001D8(arg2_c40 + 4, M2C_FIELD(arg2_c40, s32 *, 0x10), M2C_FIELD(((s32 *)((u8 *)(&data_DllHeading_00014F88) + 8)), u8 *, 5), 0);
                         f32 kept1 = 0.0f;
                         M2C_FIELD(sp4, Vec3 *, 0).Set(kept1, -29.72f, kept1);
                         sub_DllHeading_000054F0(arg3, 0, 1, sp4);
@@ -203,11 +203,10 @@ extern "C" void sub_DllHeading_00001778(u8 *arg0, u8 *arg1, u8 *arg2, s32 arg3) 
         } else {
             if (!(sub_DllHeading_00000208(arg0_c68 + 4, M2C_FIELD(arg0_c68, s32 *, 0x10), var_r7) != 0)) {
                 s32* p_data_DllHeading_0001500030 = &data_DllHeading_00015000;
-                temp_r1_2 = (u8 *) (&(*p_data_DllHeading_0001500030) + 4);
+                temp_r1_2 = (u8 *) ((s32 *)((u8 *)(&(*p_data_DllHeading_0001500030)) + 4));
                 spC = M2C_FIELD(&(*p_data_DllHeading_0001500030), s32 *, 0x10);
-                f32 ahead = M2C_FIELD(temp_r1_2, f32 *, 4);
                 sp0 = M2C_FIELD(&(*p_data_DllHeading_0001500030), f32 *, 0x10);
-                sp4[0] = ahead;
+                sp4[0] = M2C_FIELD(temp_r1_2, f32 *, 4);
                 sp8 = M2C_FIELD(temp_r1_2, s32 *, 8);
                 u8* a_31 ;
                 a_31 = arg0_c68;

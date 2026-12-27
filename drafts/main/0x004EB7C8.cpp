@@ -29,15 +29,16 @@ static __forceinline bool TestBit(const u8 *bits, u16 bit) {
 }
 
 extern "C" s32 sub_main_004EB7C8(Unk_main_004EB7C8_Flags *flags, u32 id, u32 kind, s32 side, s32 form) {
-    s32 form_c = form;
+  s32 form_l = form;
+    s32 form_c = form_l;
     u32 id_s = id;
     if (flags->m_4 != 0x2F120F17) {
         sub_main_0011F074(0, 0, 0);
     }
     if (id_s == 0 || id_s > 0x2D1) {
         s32 ret = 0;
-        s32 arg1_2 = 0;
-        sub_00126174(0, 0, arg1_2);
+        form_l = 0;
+        sub_00126174(0, 0, form_l);
         return ret;
     }
     s32 base = sub_main_004EB37C(flags, id_s);
@@ -56,7 +57,8 @@ extern "C" s32 sub_main_004EB7C8(Unk_main_004EB7C8_Flags *flags, u32 id, u32 kin
         return TestBit(flags->m_cc, ((u16) (id - 1)));
     } else {
         if (side != 0) {
-            if (TestBit(flags->m_12c, ((u16) (id - 1))) || TestBit(flags->m_18c, ((u16) (id - 1)))) {
+            u32 h0 = id - 1;
+            if (TestBit(flags->m_12c, ((u16) (h0))) || TestBit(flags->m_18c, ((u16) (id - 1)))) {
                 return 1;
             }
         } else {

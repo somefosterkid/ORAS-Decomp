@@ -97,7 +97,7 @@ extern "C" s32 sub_DllField_0009AB30(FieldEncWork *work, const FieldEncEntry *ta
             PickRowByType(work, table, 8, row);
         } else if (work->m_a0 & 0x20000) {
             PickRowByType(work, table, 12, row);
-        } else if ((work->m_a0 & 2) && (work->m_a0 & 0x100)) {
+        } else if ((work->m_a0 & 2) && ((s16)work->m_a0 & 0x100)) {
             row = FindRow(work, table);
         }
         if (row < 0) {
@@ -114,7 +114,8 @@ extern "C" s32 sub_DllField_0009AB30(FieldEncWork *work, const FieldEncEntry *ta
             }
         } else {
             range = table;
-            rangeNum = work->m_70;
+            u32 h0 = work->m_70;
+            rangeNum = h0;
         }
         for (s32 n = 0; n < work->m_6c; n++) {
             FieldEncSlot *slot = &work->m_00[n];
@@ -140,33 +141,33 @@ extern "C" s32 sub_DllField_0009AB30(FieldEncWork *work, const FieldEncEntry *ta
             if (((u8) level) > top) {
                 top = ( level);
             }
-            slot->m_00 = e->m_species;
-            sub_DllField_00002488(e->m_species, 0);
+            const FieldEncEntry * h1 = e;
+            slot->m_00 = h1->m_species;
+            sub_DllField_00002488(h1->m_species, 0);
             s32 formNum = sub_DllField_000025F8(0x20);
-            u8 form;
+            s16 form;
             {
-                if (e->m_form != 31) {
-                    if (e->m_form == 30) {
-                        form = work->m_9c;
-                    } else if (!(e->m_form < formNum)) {
-                        sub_DllField_00000330(0, 0, 0);
-                        form = 0;
-                    } else {
-                        form = e->m_form;
-                    }
-                } else {
+                if (h1->m_form == 31) {
                     form = 0xff;
+                } else if (h1->m_form == 30) {
+                    form = work->m_9c;
+                } else if (!(h1->m_form < formNum)) {
+                    s32 h3 = 0;
+                    sub_DllField_00000330(0, 0, h3);
+                    form = 0;
+                } else {
+                    form = h1->m_form;
                 }
                 slot->m_05 = form;
             }
-            if (work->m_a0 & 0x8000) {
-                switch (work->m_92) {
+            u8 h2 = work->m_a0;
+            if (h2 & 0x8000) {
+                switch ((s8)work->m_92) {
                 case 0:
                     slot->m_10 = 2;
                     break;
                 case 1:
                     slot->m_10 = 1;
-                    break;
                 }
             }
         }
@@ -174,7 +175,8 @@ extern "C" s32 sub_DllField_0009AB30(FieldEncWork *work, const FieldEncEntry *ta
         } else if ((work->m_a0 & 0x80000 && work->m_94 >= top + 5) || (!(work->m_a0 & 2) && work->m_a0 & 4 && work->m_94 > top)) {
             return 0;
         }
-        if (chosen >= 0) {
+        if (chosen < 0) {
+        } else {
             work->m_00[chosen].m_07 = 3;
         }
     }

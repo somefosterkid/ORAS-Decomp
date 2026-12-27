@@ -115,9 +115,9 @@ extern "C" void sub_main_003FC508(u8 *arg0, s32 *arg1, s32 arg2, s32 arg3) {
     u32 var_r0_2;
     u32 var_r0_3;
     u32 var_r0_4;
-    u32 var_r4;
     u32 var_r6;
     u32 var_r7;
+    u32 var_r4;
     u8 *var_r0;
     u8 *temp_r0;
     u8 *temp_r0_2;

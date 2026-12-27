@@ -77,10 +77,10 @@ extern "C" int sub_DllBox_0001B40C(int param_1,Unk_main_vtable_005DE89C *param_2
     s32 var_r5;
     int param_1_c = param_1;
     Unk_main_vtable_005DF560*param_4_c = param_4;
+    byte bVar2;
     int k18 = 0xffff;
     int param_5_c = param_5;
     byte bVar1;
-    byte bVar2;
     uint uVar3;
     int iVar4;
     undefined4 *puVar5;
@@ -105,12 +105,18 @@ extern "C" int sub_DllBox_0001B40C(int param_1,Unk_main_vtable_005DE89C *param_2
         iVar7 = iVar7 + 2;
         *(undefined2 *)(param_1_c + iVar8 * 0x20 + 0x3e) = k18;
     } while (iVar4 < 0x1e);
+    s32 h1 = 0x418;
+    s32 h6 = param_1_c + h1;
     TwinHeld(param_1_c, 0);
-    if ((bVar9 = param_6 == 0x1e)) {
+    bool h0 = param_6 == 0x1e;
+    if ((bVar9 = h0)) {
         var_r5 = 0x1F;
     }
-    *(undefined2 *)(param_1_c + 0x418) = 0;
-    { undefined4 *at_4 = (undefined4 *)(param_1_c + 0x3f8); *at_4 = 0; }
+    *(undefined2 *)(h6) = 0;
+    {
+        undefined4 *at_4 = (undefined4 *)(param_1_c + 0x3f8);
+        *at_4 = 0;
+    }
     if (param_6 != 0x1e) {
         if (param_6 == 7) {
             iVar4 = data_DllBox_00020790;
@@ -144,13 +150,16 @@ LAB_0001b4a0:
     f32 vl5 = *(float *)(param_1_c + 0x54);
     f32 vl0 = vl3;
     f32 vl1 = vl4;
+    f32 h4 = vStack_48.z;
+    f32 vs7 = (vl1 - vStack_48.y) * 0.125;
+    float * h2 = (float *)(param_1_c + 0x44);
+    f32 h5 = 0.125;
     f32 vl2 = vl5;
     uVar3 = (int)(short)(ushort)bVar1 * (int)(short)(ushort)bVar2;
-    f32 vs7 = (vl1 - vStack_48.y) * 0.125;
-    f32 vs6 = (vl0 - vStack_48.x) * 0.125;
-    f32 vs8 = (vl2 - vStack_48.z) * 0.125;
+    f32 vs6 = (vl0 - vStack_48.x) * h5;
+    f32 vs8 = (vl2 - h4) * h5;
     *(float *)(param_1_c + 0x40) = vs6;
-    *(float *)(param_1_c + 0x44) = vs7;
+    *h2 = vs7;
     *(float *)(param_1_c + 0x48) = vs8;
     *(int *)(param_1_c + 0x3f8) = *(int *)(param_1_c + 0x3f8) + 1;
     uVar6 = 1;
@@ -172,12 +181,13 @@ LAB_0001b4a0:
             *(undefined4 *)(iVar4 + 0x4c) = uVar14;
             *(undefined4 *)(iVar4 + 0x50) = uVar15;
             *(undefined4 *)(iVar4 + 0x54) = uVar16;
-            *(short *)(iVar4 + 0x3e) = (short)uVar6;
-            uVar6 = uVar6 + 1;
+            short * h3 = (short *)(iVar4 + 0x3e);
+            *h3 = (short)uVar6;
+            uVar6 = (u8)uVar6 + 1;
         } while (uVar6 <= uVar3 && uVar3 - uVar6 != 0);
     }
     sub_DllBox_0001A544(param_1_c,param_2,param_3,param_4_c, param_1_c + *(int *)(param_1_c + 0x3f8) * 0x20 + 0x38,param_7);
-    return iVar4;
+    return (u8)iVar4;
     return iVar4;
 }
 

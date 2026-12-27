@@ -85,56 +85,75 @@ static inline u32 M2C_rev16(u32 x) { return ((x >> 8) & 0x00FF00FFU) | ((x << 8)
 
 extern "C" s32 sub_DllBattle_0007132C(...);
 
-extern "C" void sub_DllBattle_0001DB40(u8 *arg0, u8 *arg1, s32 arg2, s32 arg3) {
-    const u32 rc_k = 0xFFFF0000;
+static inline void Part_sub_DllBattle_0001DB40(u8 *arg0, u8 *arg1, s32 arg2, s32 arg3, const u32 rc_k) {
     u8 *flags = arg0 + 0x1000;
     u8 temp_r1;
-
     temp_r1 = M2C_FIELD(arg1, u8 *, 0x19);
     if (!(arg2 == 1)) {
-      if (arg2 != 2) goto block_13;
-      goto block_23;
+        if (arg2 != 2) {
+            goto block_13;
+        }
+        goto block_23;
     }
-    if (arg3 == 5) goto block_14;
-    if (!(arg3 > 5)) {
-      if (arg3 == 1) goto block_16;
-      if (arg3 == 2) goto block_17;
-      if (arg3 == 3) goto block_18;
-      if (arg3 != 4) goto block_13;
-      goto block_15;
+    if (arg3 == 5) {
+    } else {
+        if (!(arg3 > 5)) {
+            switch (arg3) {
+            case 1:
+                goto block_16;
+            case 2:
+                goto block_17;
+            case 3:
+                goto block_18;
+            case 4:
+                break;
+            default:
+                sub_DllBattle_0007132C(M2C_FIELD(arg0, s32 *, 0xC), 0x69, 0x4A, rc_k);
+                goto block_21;
+            }
+            goto block_15;
+        }
+        if (arg3 == 6) {
+            goto block_19;
+        }
+        if (arg3 == 0xF) {
+            goto block_20;
+        }
+        if (arg3 == 0x14) {
+            goto block_22;
+        }
+block_13:;
+        sub_DllBattle_0007132C(M2C_FIELD(arg0, s32 *, 0xC), 0x69, 0x4A, rc_k);
+        goto block_21;
     }
-    if (arg3 == 6) goto block_19;
-    if (arg3 == 0xF) goto block_20;
-    if (arg3 == 0x14) goto block_22;
-block_13:
-    sub_DllBattle_0007132C(M2C_FIELD(arg0, s32 *, 0xC), 0x69, 0x4A, rc_k);
-    goto block_21;
-block_14:
     sub_DllBattle_0007132C(M2C_FIELD(arg0, s32 *, 0xC), 0x6A, 0xF9, temp_r1, rc_k);
     goto block_21;
-block_15:
+block_15:;
     sub_DllBattle_0007132C(M2C_FIELD(arg0, s32 *, 0xC), 0x6A, 0x10B, temp_r1, rc_k);
     goto block_21;
-block_16:
+block_16:;
     sub_DllBattle_0007132C(M2C_FIELD(arg0, s32 *, 0xC), 0x6A, 0x11A, temp_r1, rc_k);
     goto block_21;
-block_17:
+block_17:;
     sub_DllBattle_0007132C(M2C_FIELD(arg0, s32 *, 0xC), 0x6A, 0x13B, temp_r1, rc_k);
     goto block_21;
-block_18:
+block_18:;
     sub_DllBattle_0007132C(M2C_FIELD(arg0, s32 *, 0xC), 0x6A, 0x129, temp_r1, rc_k);
     goto block_21;
-block_19:
+block_19:;
     sub_DllBattle_0007132C(M2C_FIELD(arg0, s32 *, 0xC), 0x6A, 0x162, temp_r1, rc_k);
     goto block_21;
-block_20:
+block_20:;
     sub_DllBattle_0007132C(M2C_FIELD(arg0, s32 *, 0xC), 0x6A, 0x18, temp_r1, rc_k);
     goto block_21;
-block_21:
+block_21:;
     flags[0x93] = (u8) (flags[0x93] | 0x10);
-block_22:
+block_22:;
     return;
-block_23:
+block_23:;
     sub_DllBattle_0007132C(M2C_FIELD(arg0, s32 *, 0xC), 0x6A, 0xD2, temp_r1, rc_k);
     goto block_21;
+}
+extern "C" void sub_DllBattle_0001DB40(u8 *arg0, u8 *arg1, s32 arg2, s32 arg3) {
+    Part_sub_DllBattle_0001DB40(arg0, arg1, arg2, arg3, 0xFFFF0000);
 }

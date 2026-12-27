@@ -150,7 +150,8 @@ extern "C" void sub_main_00401994(Unk_401994_Self *self, Unk_401994_Ctx *ctx) {
                 self->m_2c++;
             }
             u32 next;
-            reader = sub_main_00402734(self, rec, &next, &self->m_b4);
+            u8 * h0 = &self->m_b4;
+            reader = sub_main_00402734(self, rec, &next, h0);
             if (next != 0xff) {
                 kind = next;
             }

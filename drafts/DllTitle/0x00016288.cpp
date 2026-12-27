@@ -46,6 +46,9 @@ static __forceinline void SetState(Unk_TitleTask14E28 *task, const s32 &value)
     sub_DllTitle_00000188(task);
 }
 extern "C" int sub_DllTitle_000002C0(...);
+static inline bool Part_sub_DllTitle_00016288(Unk_DllTitle_this_00016288 *self) {
+    return self->m_440.m_550 != -1 && self->m_A38;
+}
 extern "C" void sub_DllTitle_00016288(Unk_DllTitle_this_00016288 *self, const Unk_DllTitle_16288_Params *params) {
     u32 failed;
     s32 state;
@@ -93,7 +96,7 @@ extern "C" void sub_DllTitle_00016288(Unk_DllTitle_this_00016288 *self, const Un
     } else {
         Show(self, self->m_440.Entry(self->m_440.m_478), 0);
     }
-    if (self->m_440.m_550 != -1 && self->m_A38) {
+    if (Part_sub_DllTitle_00016288(self)) {
         sub_DllTitle_000130C8(self->m_380, self->m_C, self->m_440.Item(self->m_440.m_550), 1, 0x10);
     }
     list = &self->m_440;

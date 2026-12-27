@@ -136,10 +136,13 @@ extern "C" u8 *sub_DllTownmap_000042A4(s32 arg0, u8 *arg1, s32 arg2, s32 arg3, s
     sub_DllTownmap_00000508(temp_r0, M2C_FIELD(temp_r0, s32 *, 0x78), sub_DllTownmap_00000450(arg3_in), 0xF, 0, 0, temp_r8, temp_r7);
     sub_DllTownmap_00000510(temp_r0, 1);
     var_r0 = sub_DllTownmap_000001D8(0x18, M2C_FIELD(arg1, void **, 4));
+    s32 var_r0_r;
     if (var_r0 != 0) {
-        var_r0 = sub_DllTownmap_000005C8(var_r0, sub_DllTownmap_00000418(temp_r0));
+        var_r0_r = sub_DllTownmap_000005C8(var_r0, sub_DllTownmap_00000418(temp_r0));
+    } else {
+        var_r0_r = 0;
     }
-    M2C_FIELD(temp_r0, s32 *, 0x80) = var_r0;
+    M2C_FIELD(temp_r0, s32 *, 0x80) = var_r0_r;
     sub_DllTownmap_000005E0(M2C_FIELD(temp_r0, s32 *, 0x80), 6, sub_DllTownmap_000005D8(sub_DllTownmap_000005D0(temp_r0), 1), 0);
     sub_DllTownmap_000005E8(M2C_FIELD(temp_r0, s32 *, 0x80), 0);
     sub_DllTownmap_000005F0(M2C_FIELD(temp_r0, s32 *, 0x80), 1);

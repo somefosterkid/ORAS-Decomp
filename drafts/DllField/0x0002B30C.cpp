@@ -18,7 +18,10 @@ extern "C" void sub_DllField_00088CF8(Unk_DllField_struct_00038BD4 *actor);
 
 extern "C" void sub_DllField_0002B30C(Unk_2CE24_Effect *self, s32 id, s32 a2, f32 a3)
 {
+    s32 h1_0 = id;
+    s32 h0 = h1_0;
     s32 loop = a2;
+    s32 h1_1 = loop;
     if (self->m_actor) {
         if (self->m_actor->m_1b0) {
             sub_DllField_00088C90(self->m_actor);
@@ -27,15 +30,16 @@ extern "C" void sub_DllField_0002B30C(Unk_2CE24_Effect *self, s32 id, s32 a2, f3
         sub_DllField_00038BD4(self->m_actor, self->m_heap, sub_DllField_00000F80(&self->m_arc, 0), 2, start);
         sub_DllField_00088CF8(self->m_actor);
         sub_DllField_00088CCC(self->m_actor, 0, GetActorMotion(self->m_actor));
-        sub_DllField_00038F30(self->m_actor, id, loop, a3);
+        sub_DllField_00038F30(self->m_actor, id, h1_1, a3);
     } else if (self->m_model) {
         if (self->m_model->Get1B0()) {
             sub_DllField_00088C54(self->m_model);
         }
         const f32 &start = 0.0f;
         sub_DllField_0003B6A8(self->m_model, self->m_heap, sub_DllField_00000F80(&self->m_arc, 0), 2, start);
-        sub_DllField_0003B74C(self->m_model, id, a3 != 0.0f, 0.0f);
+        sub_DllField_0003B74C(self->m_model, h0, a3 != 0.0f, 0.0f);
     } else {
-        sub_DllField_00000330(0, 0, 0);
+        s32 h1 = 0;
+        sub_DllField_00000330(h1, h1, (u32)h1_1);
     }
 }

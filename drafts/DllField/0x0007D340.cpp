@@ -72,6 +72,7 @@ static __forceinline u8 GetState(Unk_DllField_7D340_Self *self, s32 mode, s32 in
     }
 }
 
+//! DllField:0x0007D340 sub_DllField_0007D340
 extern "C" __softfp void sub_DllField_0007D340(Unk_DllField_7D340_Self *self, s32 mode,
         const Unk_DllField_7D340_Text *text, const Unk_DllField_7D340_Vec3 *pos, u32 obj, s32 index,
         f32 x, f32 y, s32 value)
@@ -113,7 +114,8 @@ extern "C" __softfp void sub_DllField_0007D340(Unk_DllField_7D340_Self *self, s3
     rec.m_44 = 0;
     rec.m_0 = GetKind(self, obj);
     rec.m_4 = GetSubKind(obj);
-    rec.m_8 = entry->m_2;
+    const Unk_DllField_7D340_Entry * entry_t55 = entry;
+    rec.m_8 = entry_t55->m_2;
     rec.m_c = index;
     rec.m_10 = GetState(self, mode, index);
     rec.m_14 = obj;

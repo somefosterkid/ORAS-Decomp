@@ -104,17 +104,20 @@ extern "C" s32 sub_DllPoke3Select_00000534(u8 *, s32, s32, s32, int);
 
 
 extern "C" s32 sub_DllPoke3Select_00003B9C(u8 *arg0, u8 *arg1) {
+    f32 ahead_2;
+    f32 h1;
     s32 sp4[15];
     s32 temp_r0;
     u8 *temp_r0_2;
     u8 *temp_r0_3;
     u8 *temp_r0_4;
     u8 *temp_r0_5;
+    s32 h2 = M2C_FIELD(arg0, s32 *, 0x70);
     u8 *temp_r0_6;
     u8 *temp_r1;
     u8 *temp_r5;
     u8 *temp_r5_2;
-    temp_r0 = M2C_FIELD(arg0, s32 *, 0x70);
+    temp_r0 = h2;
     switch (temp_r0) {
     case 0:
         M2C_FIELD(sp4, s8 *, 0xC) = 0;
@@ -151,13 +154,14 @@ extern "C" s32 sub_DllPoke3Select_00003B9C(u8 *arg0, u8 *arg1) {
             if (!(temp_r0_2 == 0)) {
                 M2C_FIELD(temp_r0_2, s32 *, 0x140) = (s32) (M2C_FIELD(temp_r0_2, s32 *, 0x140) | 0x10);
             }
+            u8 * h0 = M2C_FIELD(arg0, u8 **, 0x6C);
             M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x6C), s8 *, 0x3F5) = 1;
             sub_DllPoke3Select_00000514(1.0f, 1);
             temp_r1 = arg0 + 0x18;
             temp_r5 = (M2C_FIELD(arg0, u8 **, 0x6C)) + 0x228;
             M2C_FIELD((M2C_FIELD(arg0, u8 **, 0x6C)), Vec3 *, 0x228) = M2C_FIELD(arg0, Vec3 *, 0x18);
-            M2C_FIELD((M2C_FIELD(arg0, u8 **, 0x6C)), s8 *, 0x337) = 1;
-            temp_r0_4 = M2C_FIELD(arg0, u8 **, 0x6C);
+            M2C_FIELD((h0), s8 *, 0x337) = 1;
+            { u8 * rc = M2C_FIELD(arg0, u8 **, 0x6C); temp_r0_4 = rc; }
             temp_r5_2 = temp_r0_4 + 0x240;
             CopyBlockTo<u32, 3>((u32 *) temp_r5_2, (const u32 *) &M2C_FIELD(arg0, s32 *, 0x24));
             M2C_FIELD(temp_r0_4, s8 *, 0x337) = 1;
@@ -165,13 +169,14 @@ extern "C" s32 sub_DllPoke3Select_00003B9C(u8 *arg0, u8 *arg1) {
             sub_DllPoke3Select_0000051C(M2C_FIELD(arg0, u8 **, 0x6C));
             sub_DllPoke3Select_00000524(M2C_FIELD(arg0, u8 **, 0x6C), 1);
             temp_r0_5 = arg0 + 0x48;
+            f32 h3 = M2C_FIELD(arg0, f32 *, 0x18);
+            f32 ahead = M2C_FIELD(arg0, f32 *, 0x18);
             temp_r0_6 = arg0 + 0x134;
-            f32 ahead = M2C_FIELD(arg0, f32 *, 0x1C);
-            f32 ahead_2 = M2C_FIELD(temp_r0_5, f32 *, 8);
             f32 ahead_3 = M2C_FIELD((arg0 + 0x1C), f32 *, 4);
-            M2C_FIELD(arg0, f32 *, 0x134) = (f32) (M2C_FIELD(arg0, f32 *, 0x48) + M2C_FIELD(arg0, f32 *, 0x18));
+            h1 = M2C_FIELD(arg0, f32 *, 0x48) + h3;
+            M2C_FIELD(arg0, f32 *, 0x134) = (f32) (h1);
             M2C_FIELD(temp_r0_6, f32 *, 4) = (f32) (M2C_FIELD(temp_r0_5, f32 *, 4) + ahead);
-            M2C_FIELD(temp_r0_6, f32 *, 8) = (f32) (ahead_2 + ahead_3);
+            M2C_FIELD(temp_r0_6, f32 *, 8) = (f32) ((M2C_FIELD(temp_r0_5, f32 *, 8)) + ahead_3);
             sub_DllPoke3Select_0000052C(M2C_FIELD(arg0, u8 **, 0x6C), arg0 + 0x134, 0.0f);
             sp4[0] = 0;
             sub_DllPoke3Select_00000534(M2C_FIELD(arg0, u8 **, 0x6C), M2C_FIELD(arg0, s32 *, 4), M2C_FIELD(arg0, s32 *, 0x64), M2C_FIELD(arg0, s32 *, 0x60), -1);
@@ -179,7 +184,7 @@ extern "C" s32 sub_DllPoke3Select_00003B9C(u8 *arg0, u8 *arg1) {
             M2C_FIELD(arg0, s32 *, 0x70) = 2;
         case 2:
             return 1;
-        default:
+        default: ;
         }
         return 0;
     }

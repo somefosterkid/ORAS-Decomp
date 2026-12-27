@@ -102,7 +102,8 @@ extern "C" s32 sub_main_0046CE6C(void *poke, s32 item, u32 waza, s32 arg3, void 
             hit = true;
         }
     } else if (sick == 4) {
-        if (sub_main_004D3C84(data, 0x16) != 0) {
+        bool h0 = sub_main_004D3C84(data, 0x16) != 0;
+        if (h0) {
             next = 0;
             hit = true;
         }
@@ -211,7 +212,7 @@ extern "C" s32 sub_main_0046CE6C(void *poke, s32 item, u32 waza, s32 arg3, void 
     }
     if (sub_main_004D3C84(data, 0x2D) != 0) {
         s32 add = sub_main_004D3C84(data, 0x37);
-        s32 value = sub_main_00478878(atk, hp + def + agi + spa + spd, add, limit);
+        s32 value = sub_main_00478878(atk, def + hp + agi + spa + spd, add, limit);
         if (value != -1) {
             atk = value;
             sub_main_003B4DF0(poke, 1, atk);

@@ -83,7 +83,7 @@ template <class T, class U> static inline T M2C_bitcast(U x) { return sizeof(T) 
 #define M2C_TAS_B(a) (0)
 
 
-extern "C" s32 sub_DllField_00000330(u32 a, u32 b, u32 c);
+extern "C" s32 sub_DllField_00000330(u32 a, s16 b, u32 c);
 extern "C" s32 sub_DllField_00000E68(...);
 extern "C" s32 sub_DllField_000040B0(u8 **, int);
 extern "C" s32 sub_DllField_00004180(u8 *);
@@ -113,7 +113,7 @@ extern "C" s32 sub_DllField_0009E8A4(u8 *arg0) {
     s32 temp_r6;
     s32 temp_sl;
     s32 var_r4_3;
-    u8 var_r0;
+    bool var_r0;
     u8 **temp_r0_5;
     u8 *temp_r0_3;
     u8 *temp_r1;
@@ -132,10 +132,12 @@ extern "C" s32 sub_DllField_0009E8A4(u8 *arg0) {
     }
     if (temp_r0 == 3) {
     } else {
-        sub_DllField_00000330(0, 0, 0);
+        s32 h1 = 0;
+        sub_DllField_00000330(0, h1, 0);
         for (;;) {
             return 0;
-block_6:;
+block_6:
+            ;
             temp_r0_2 = M2C_FIELD(arg0, s32 *, 0xAF8);
             if (!(temp_r0_2 == 0)) {
                 if (sub_DllField_0002D5D8(temp_r0_2) == 0) {
@@ -143,7 +145,8 @@ block_6:;
                 }
             }
             M2C_FIELD(arg0, s16 *, 0xB78) = (s16) ((u16) M2C_FIELD(arg0, s16 *, 0xB78) + 1);
-block_9:;
+block_9:
+            ;
             temp_sl = M2C_FIELD(arg0, s32 *, 0x2C);
             u8 * arg0_in = arg0;
             const s32 &one = 1;
@@ -176,7 +179,8 @@ block_9:;
             }
         }
         M2C_FIELD(arg0, s16 *, 0xB78) = (s16) ((u16) M2C_FIELD(arg0, s16 *, 0xB78) + 1);
-block_19:;
+block_19:
+        ;
         temp_r6 = M2C_FIELD(arg0, s32 *, 0xAF8);
         temp_r4 = M2C_FIELD(arg0, u8 * *, 0xAF4) + 0x1C;
         if (!(temp_r6 == 0)) {

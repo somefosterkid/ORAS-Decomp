@@ -1,19 +1,39 @@
-//@flags: fpregO2
 //! 0x004B2AFC sub_main_004B2AFC
 // twin of DllBackGround:0x000021B0 sub_DllBackGround_000021B0 (tools/g6/twinxfer.py, distance 0)
 #include "types.h"
 
-inline f32 Unk_Clamp01(f32 x, f32 lo = 0.0f, f32 hi = 1.0f) { return x > hi ? hi : (x < lo ? lo : x); }
-inline u8 Unk_ToByte(const f32 &x) { return static_cast<u8>(static_cast<u32>(0.5f + Unk_Clamp01(x) * 255.0f)); }
+static __forceinline u32 ToByte(f32 v, f32 lo, f32 hi) {
+    if (v > hi) {
+        v = hi;
+    } else if (v < lo) {
+        v = lo;
+    }
+    return (u8)(v * 255.0f + 0.5f);
+}
 
+static __forceinline u32 ToByteFromLow(f32 v, const f32 &lo, f32 hi) {
+    f32 r = lo;
+    if (v > hi) {
+        r = hi;
+    } else if (!(v < lo)) {
+        r = v;
+    }
+    return (u8)(r * 255.0f + 0.5f);
+}
+
+// packs four 0..1 floats (r, g, b, a) into four bytes
 extern "C" void sub_main_004B2AFC(u8 *dst, const f32 *src) {
-  u8 * dst_l = dst;
-    u32 r = Unk_ToByte(src[0]);
-    u32 g = Unk_ToByte(src[1]);
-    u32 b = Unk_ToByte(src[2]);
-    s8 a = Unk_ToByte(src[3]);
-    dst_l[0] = r;
-    dst_l[1] = g;
-    dst_l[2] = b;
-    dst_l[3] = a;
+    const f32 h2 = src[0];
+    const f32 * h0 = src;
+    f32 hi = 1.0f;
+    f32 arg1_2 = hi;
+    u32 r = ToByte(h2, 0.0f, hi);
+    f32 h1 = 0.0f;
+    s16 g = ToByte(src[1], h1, arg1_2);
+    u32 b = ToByteFromLow(h0[2], h1, hi);
+    u32 a = ToByte(src[3], h1, hi);
+    dst[0] = r;
+    dst[1] = g;
+    dst[2] = b;
+    dst[3] = a;
 }

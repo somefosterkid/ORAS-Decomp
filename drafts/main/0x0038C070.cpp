@@ -84,6 +84,7 @@ typedef s64 M2C_UNK64;
 
 //! 0x0038C070 sub_main_0038C070
 extern "C" void sub_main_0038C070(u8 *arg0, u8 **arg1, s32 arg2, s32 *arg3, s32 *arg4) {
+    u8 * h0 = arg0;
     u8 * fld_1;
     s32 temp_r1;
     s32 temp_r1_2;
@@ -102,8 +103,7 @@ extern "C" void sub_main_0038C070(u8 *arg0, u8 **arg1, s32 arg2, s32 *arg3, s32 
     if (arg1 != 0) {
         temp_r5 = M2C_FIELD(arg0, u8 **, 0x40);
         temp_r5_c = temp_r5;
-        u8 * * arg1_t44 = arg1;
-        temp_r2 = M2C_FIELD(*arg1_t44, s32 (**)(...), 0x54)(arg1_t44);
+        temp_r2 = M2C_FIELD(*arg1, s32 (**)(...), 0x54)(arg1);
         var_r0 = 0;
         if ((M2C_FIELD(temp_r5_c, s32 *, 8)) > 0) {
             goto loop_6;
@@ -115,13 +115,14 @@ block_5:
         }
 loop_6:
         if (!(temp_r1 <= var_r0)) {
-            var_r3 = *(s32 *)(M2C_FIELD(M2C_FIELD(temp_r5, u8 **, 4), s32 *, 0xAC) + (var_r0 * 4));
+            s32 h1 = var_r0 * 4;
+            var_r3 = *(s32 *)(M2C_FIELD(M2C_FIELD(temp_r5, u8 **, 4), s32 *, 0xAC) + (h1));
             goto block_9;
         }
 block_8:
         var_r3 = 0;
 block_9:
-        if (!(var_r3 != temp_r2)) {
+        if (!(temp_r2 != var_r3)) {
             if (var_r0 == -1) {
                 goto block_13;
             }
@@ -141,7 +142,7 @@ block_13:
         temp_r0 = M2C_FIELD(arg0, u8 **, 0x40);
         *(s32 *)(M2C_FIELD(M2C_FIELD(temp_r0, u8 **, 4), s32 *, 0xAC) + (M2C_FIELD(temp_r0, s32 *, 8) * 4)) = 0;
 block_16:
-        var_r0 = M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x40), s32 *, 8);
+        var_r0 = M2C_FIELD(M2C_FIELD(h0, u8 **, 0x40), s32 *, 8);
         *arg3 = 1;
     }
 block_17:

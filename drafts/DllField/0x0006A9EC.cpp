@@ -15,20 +15,20 @@ extern "C" int sub_DllField_00000810(int);
 extern "C" void sub_DllField_0006D1EC(undefined4 param_1, undefined4 param_2, undefined4 param_3, Unk_main_vtable_005DE89C *);
 extern "C" void sub_DllField_0006A9EC(Unk_DllField_vtable_0010B094 *param_1)
 {
-    { u32 *g_b0 = &param_1->m_b0; (*g_b0) = param_1->m_b0 | 0x10000;
-    { u32 *g_a0 = &param_1->m_a0; (*g_a0) = 0;
+    Unk_DllField_vtable_0010B094 *param_1_in1 = param_1;
+    param_1->m_b0 = param_1_in1->m_b0 | 0x10000;
+    param_1_in1->m_a0 = 0;
     int kHeld0 = 0;
     uint uVar1 = 0;
     do {
         {
-            undefined4 ld0 = (undefined4)(*(Unk_main_vtable_005DE89C **)&param_1->m_74);
-            sub_DllField_0006D1EC ((undefined4)(param_1),ld0, (undefined4)((Unk_DllField_vtable_00107218 *)data_DllField_000FAB48[uVar1]), (Unk_main_vtable_005DE89C *)kHeld0);
+            undefined4 ld0 = (undefined4)(*(Unk_main_vtable_005DE89C **)&param_1_in1->m_74);
+            sub_DllField_0006D1EC ((undefined4)(param_1_in1),ld0, (undefined4)((Unk_DllField_vtable_00107218 *)data_DllField_000FAB48[uVar1]), (Unk_main_vtable_005DE89C *)kHeld0);
         }
         uVar1 = uVar1 + 1;
     } while (uVar1 < 4);
-    param_1->m_9c = kHeld0;
+    param_1_in1->m_9c = kHeld0;
     sub_DllField_00000810(1);
-    return; }
-}
+    return;
 }
 

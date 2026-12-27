@@ -16,9 +16,9 @@ static __forceinline bool IsSmall(const Vec3 &v, const f32 limit)
     return false;
 }
 
-static __forceinline Vec3 Scaled(const Vec3 &v, f32 s)
+static __forceinline Vec3Copy Scaled(const Vec3 &v, f32 s)
 {
-    Vec3 r;
+    Vec3Copy r;
     r.x = v.x * s;
     r.y = v.y * s;
     r.z = v.z * s;
@@ -48,10 +48,12 @@ extern "C" void sub_main_0040626C(Unk_main_AimSpring_0040626C *self, s32 index, 
         self->m_60[index] = data_00672DA0;
         return;
     }
-    const Vec3 step = Scaled(self->m_60[index], rate->m_0);
-    pos.x += step.x;
-    pos.y += step.y;
-    pos.z += step.z;
+    const Unk_main_AimRate_0040626C * h0_1 = rate;
+    const Vec3 step = Scaled(self->m_60[index], h0_1->m_0);
+    Vec3 h0_0 = step;
+    pos.x += h0_0.x;
+    pos.y += h0_0.y;
+    pos.z += h0_0.z;
     sub_main_004063C0(self, &pos, a2, a3);
     Sub(&self->m_60[index], pos, self->m_54);
     Scale(&self->m_60[index], self->m_60[index], rate->m_4);

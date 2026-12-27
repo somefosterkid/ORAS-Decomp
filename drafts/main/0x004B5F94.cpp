@@ -49,7 +49,7 @@ extern "C" void sub_main_004B5F94(const Unk_ShaderBinary_004B5A7C_004B5F94 *bina
                 command[4] = 0;
                 command[5] = 0;
                 command[0] = constant->m_Register;
-                command[1] = floatReg | 0x803F0000;
+                command[1] = floatReg | 0x80300000;
                 command[2] = ((value[2] << 8) >> 24) | (value[3] << 8);
                 command[3] = ((value[2] << 16)) | (((value[1] >> 0x10) & 0xFFFF));
                 command[4] = (value[0] & ~0xFF000000) | (value[1] << 24);

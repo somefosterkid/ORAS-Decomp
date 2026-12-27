@@ -93,6 +93,9 @@ extern s32 data_0062FAA0;
 
 extern "C" __softfp void sub_main_00349564(s32 arg0, s32 arg1, s32 arg2, u8 *arg3, f32 x, f32 y, f32 z) {
     s32 *base = &data_0062FAA0;
+    s32 * h0 = base - 4;
+    s32 * h1 = base - 8;
+    s32 * h2 = base - 12;
     s32 * val = base - 20;
-    sub_main_003495C0(arg0, arg1, arg2, arg3, x, y, z, val, base - 16, base - 12, base - 8, base - 4, base);
+    sub_main_003495C0(arg0, arg1, arg2, arg3, x, y, z, val, base - 16, h2, h1, h0, base);
 }

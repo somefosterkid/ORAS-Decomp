@@ -40,11 +40,15 @@ static __forceinline u8 FindPos(const Unk_DllBattle_PosOrder *order, u8 n, u8 si
 }
 
 static __forceinline s32 Piece1(const Unk_DllBattle_PosPartyTable *table, u8 side, u32 id) { return FindMember(table->m_party[side], id); }
+//! DllBattle:0x0007969C sub_DllBattle_0007969C
 extern "C" u8 sub_DllBattle_0007969C(const Unk_DllBattle_PosOrder *order, const Unk_DllBattle_PosPartyTable *table, u32 id) {
+    const Unk_DllBattle_PosOrder* order_c17 = order;
+    const Unk_DllBattle_PosPartyTable*table_c = table;
     u8 side = GetSide(id);
-    s32 index = Piece1(table, side, id);
+    u32 id_t48 = id;
+    s32 index = Piece1(table_c, side, id_t48);
     if (index >= 0) {
-        u8 pos = FindPos(order, index, side);
+        u8 pos = FindPos(order_c17, index, side);
         if (pos != 10) {
             return pos;
         }

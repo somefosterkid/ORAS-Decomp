@@ -20,9 +20,16 @@ static __forceinline void SetAnim(Unk_DllField_000A8D18 *self, int a, int b, int
 
 extern "C" void sub_DllField_000A8D18(Unk_DllField_000A8D18 *self)
 {
+    Unk_DllField_000A8D18 * h9 = self;
+    u8 h8 = self->m_64->m_2a;
+    Unk_DllField_000A8D18 * h5 = self;
+    Unk_DllField_000A8D18 * h2 = self;
     const s32 *anims = data_DllField_000FA940;
+    s32 h4 = 0x394;
     const s32 *anims_s = anims;
-    const Unk_DllField_000A8D18_Entry *entry = &reinterpret_cast<const Unk_DllField_000A8D18_Entry *>(anims - 0x394)[self->m_64->m_2a];
+    const s32 * h6 = anims - h4;
+    Unk_DllField_000A8D18 * h7 = h5;
+    const Unk_DllField_000A8D18_Entry *entry = &reinterpret_cast<const Unk_DllField_000A8D18_Entry *>(h6)[h8];
     if (entry->m_first == 5) {
         SetAnim(self, 1, 0x11, 1);
     } else {
@@ -30,7 +37,7 @@ extern "C" void sub_DllField_000A8D18(Unk_DllField_000A8D18 *self)
         SetAnim(self, 1, anims[entry->m_first], 1);
     }
     if (entry->m_second == 5) {
-        SetAnim(self, 1, 0x15, 1);
+        SetAnim(h9, 1, 0x15, 1);
     } else {
         SetAnim(self, 1, 0x14, 1);
         SetAnim(self, 1, anims_s[entry->m_second] + 1, 1);
@@ -38,18 +45,20 @@ extern "C" void sub_DllField_000A8D18(Unk_DllField_000A8D18 *self)
     Unk_DllField_000A8D18 * r_ = sub_DllField_0007444C(self, 0);
     SetAnim(r_, 1, entry->m_third + 4, 1);
     {
-        u32 number = entry->m_number;
-        Unk_DllField_000A8D18_Mgr *mgr = self->m_10->m_4;
-        void *window = sub_DllField_000012A8(self->m_10->m_a0, 0xb);
+        bool number = entry->m_number;
+        Unk_DllField_000A8D18_Owner * h3 = self->m_10;
+        Unk_DllField_000A8D18_Mgr *mgr = h3->m_4;
+        void *window = sub_DllField_000012A8(h3->m_a0, 0xb);
         Unk_Rec16_0012B740 text;
-        sub_DllField_00000290(&text, 0x80, mgr->m_4->vf13());
+        Unk_DllField_000A8D18_Mgr * h0 = mgr;
+        sub_DllField_00000290(&text, 0x80, h0->m_4->vf13());
         sub_DllField_000002B8(self->m_48, number, &text);
         sub_DllField_000012B0(window, &text, -1);
         sub_DllField_000006B8(&text);
     }
     for (u32 i = 0; i < 32; i++) {
-        self->m_6c[i] = -1;
+        h2->m_6c[i] = -1;
     }
     self->m_ec = 0;
-    (self->*entry->m_func)(self->m_64);
+    (h7->*entry->m_func)(h7->m_64);
 }

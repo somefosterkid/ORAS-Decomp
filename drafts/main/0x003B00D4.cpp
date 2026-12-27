@@ -46,7 +46,8 @@ extern "C" int sub_main_003B00D4(Unk_main_vtable_005DE7DC *self, const Unk_Pixel
         Unk_WorkArea area = work;
         const Unk_PixelRgba8 *leftOut = self->m_14;
         const Unk_PixelRgba8 *rightOut = self->m_18;
-        request->SetPictures(leftOut, rightOut, MakePictureSize(self->m_20, self->m_24), self->m_1c);
+        u8 h2 = self->m_1c;
+        request->SetPictures(leftOut, rightOut, MakePictureSize(self->m_20, self->m_24), h2);
         request->SetTitleId(self->m_28);
         request->SetWork(area);
         request->SetShared(1);
@@ -64,9 +65,12 @@ extern "C" int sub_main_003B00D4(Unk_main_vtable_005DE7DC *self, const Unk_Pixel
         request->SetQuality(quality);
         Unk_WorkArea area = work;
         const Unk_PixelRgba8 *out = self->m_14;
-        request->SetPicture(out, MakePictureSize(self->m_20, self->m_24), self->m_1c);
+        s32 h1 = self->m_1c;
+        Unk_main_vtable_005DF8A0 * h3 = request;
+        h3->SetPicture(out, MakePictureSize(self->m_20, self->m_24), (s16)h1);
         request->SetTitleId(self->m_28);
-        request->SetWork(area);
+        Unk_WorkArea h4 = area;
+        request->SetWork(h4);
         request->SetShared(1);
         bool saved = request->Save();
         if (!saved) {

@@ -91,18 +91,39 @@ extern "C" s32 sub_DllUSAreaFriendShip_00000E20(void);
 
 
 
+static __forceinline void Step1(u8 *arg0, s32 temp_r1, s32 var_r0, s32 var_r1, u8 ***temp_r0_2, u8 *h3) {
+    for (;;) {
+            s32 h0 = var_r1;
+            {
+                s32 val = 4;
+                *((u8 ***)(h3 + (h0 * val))) = 0;
+            }
+            temp_r1 = var_r1 + 1;
+            var_r0 += 2;
+            *((u8 ***)(h3 + (temp_r1 * 4))) = 0;
+            var_r1 = temp_r1 + 1;
+            s32 h1 = var_r0;
+            if (h1 >= 0xA) {
+                temp_r0_2 = M2C_FIELD(arg0, u8 ****, 0xC);
+                if (temp_r0_2 == 0) {
+                    break;
+                }
+                _ZdlPv(sub_DllUSAreaFriendShip_000001E0((u8 ***)((u8 *)(temp_r0_2) + 0x38)) - 0x38);
+                break;
+            }
+        }
+}
 extern "C" void sub_DllUSAreaFriendShip_00001068(u8 *arg0) {
     s32 temp_r1;
     s32 var_r0;
     s32 var_r1;
     s32 var_r5;
     u8 ***temp_r0_2;
-    u8 ***temp_r7;
     u8 ***var_r4;
     u8 **temp_r0;
-    temp_r7 = M2C_FIELD(arg0, u8 ****, 0xC);
-    if (temp_r7 != 0) {
-        var_r4 = temp_r7;
+    if (M2C_FIELD(arg0, u8 ****, 0xC) != 0) {
+        var_r4 = M2C_FIELD(arg0, u8 ****, 0xC);
+        u8 * h2 = (u8 *)(M2C_FIELD(arg0, u8 ****, 0xC));
         var_r5 = 0;
         do {
             if (*var_r4 != 0) {
@@ -115,27 +136,10 @@ extern "C" void sub_DllUSAreaFriendShip_00001068(u8 *arg0) {
             var_r5 += 1;
             var_r4 = (u8 ***)((u8 *)(var_r4) + 4);
         } while (var_r5 < 0xA);
-        var_r0 = 0;
         var_r1 = 0;
-        *(s64 *)((u8 *)(temp_r7) + 0x28) = 0;
-        for (;;) {
-            {
-                s32 val = 4;
-                *((u8 ***)((u8 *)(temp_r7) + (var_r1 * val))) = 0;
-            }
-            temp_r1 = var_r1 + 1;
-            var_r0 += 2;
-            *((u8 ***)((u8 *)(temp_r7) + (temp_r1 * 4))) = 0;
-            var_r1 = temp_r1 + 1;
-            if (var_r0 >= 0xA) {
-                temp_r0_2 = M2C_FIELD(arg0, u8 ****, 0xC);
-                if (temp_r0_2 == 0) {
-                    break;
-                }
-                _ZdlPv(sub_DllUSAreaFriendShip_000001E0((u8 ***)((u8 *)(temp_r0_2) + 0x38)) - 0x38);
-                break;
-            }
-        }
+        *(s64 *)(h2 + 0x28) = 0;
+        var_r0 = 0;
+        Step1(arg0, temp_r1, var_r0, var_r1, temp_r0_2, h2);
     }
     if (M2C_FIELD(arg0, s32 *, 0x14) != 0) {
         sub_DllUSAreaFriendShip_00000200();

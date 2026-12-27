@@ -97,58 +97,65 @@ static __forceinline f32 AbsF(f32 v) {
 extern "C" void sub_DllField_000A67C4(void *a0, Unk_DllField_000A67C4_Actor *other, Unk_DllField_A5858_Obj *a2, s32 a3,
                                       Unk_DllField_000A67C4_Actor *self, u32 flags, Vec3 *pos, u32 *hit,
                                       const Vec3 *delta, const u32 *masks, f32 moveX, f32 moveZ) {
+    Unk_DllField_000A67C4_Actor * h0 = other;
     if (flags != 0) {
         FieldMoveQuery query;
         Vec3 goal;
         f32 otherX, selfX, otherZ, selfZ;
         sub_DllField_00090314(&query, self->m_0, self->m_4);
-        sub_DllField_00089C18(self, other);
+        sub_DllField_00089C18(self, h0);
         if (sub_DllField_0008E904(self) == 0) {
             sub_DllField_00000330(0, 0, 0);
         }
         sub_DllField_00000D08(a2, &query);
-        sub_DllField_0008345C(other, &otherX, &otherZ);
+        sub_DllField_0008345C(h0, &otherX, &otherZ);
         sub_DllField_0008345C(self, &selfX, &selfZ);
         u32 flags_in = flags;
         const f32 &k = 0.0f;
-        sub_DllField_00076A4C(a0, self, other, &Vec3Init(moveX, k, moveZ), &goal);
+        sub_DllField_00076A4C(a0, self, h0, &Vec3Init(moveX, k, moveZ), &goal);
         goal.x += delta->x;
         goal.y += delta->y;
         goal.z += delta->z;
-        if (flags_in & 0xf0) {
-            if (flags_in & 0xf) {
-                if (flags_in & 3) {
-                    pos->z = sub_DllField_00075040(flags_in, 0, 1, goal.z, selfZ, otherZ, pos->z);
+        u32 h7 = flags_in;
+        if (h7 & 0xf0) {
+            Vec3 * h3 = pos;
+            f32 h5 = goal.x;
+            if (h7 & 0xf) {
+                if (h7 & 3) {
+                    h3->z = sub_DllField_00075040(h7, 0, 1, goal.z, selfZ, otherZ, h3->z);
                     if (fabsf(pos->z - goal.z) <= M2C_FIELD(&data_005A4310, f32 *, 0)) {
                         hit[1] = masks[0] | masks[1];
                     }
                 }
-                if (flags_in & 0xc) {
-                    pos->x = sub_DllField_00075040(flags_in, 2, 3, goal.x, selfX, otherX, pos->x);
-                    if (fabsf(pos->x - goal.x) <= M2C_FIELD(&data_005A4310, f32 *, 0)) {
+                if (h7 & 0xc) {
+                    moveX = pos->x;
+                    f32 h1 = goal.x;
+                    pos->x = sub_DllField_00075040(h7, 2, 3, h1, selfX, otherX, moveX);
+                    if (fabsf(moveZ - h5) <= M2C_FIELD(&data_005A4310, f32 *, 0)) {
                         hit[0] = masks[2] | masks[3];
                     }
                 }
             } else {
                 u32 dir = 0;
-                if (!(flags_in & 0xf000)) {
-                    if (flags_in & 0x10) {
+                if (!(h7 & 0xf000)) {
+                    if (h7 & 0x10) {
                         dir = 5;
                     }
-                    if (flags_in & 0x40) {
+                    if (h7 & 0x40) {
                         dir |= 6;
                     }
-                    if (flags_in & 0x20) {
+                    if (h7 & 0x20) {
                         dir |= 9;
                     }
-                    if (flags_in & 0x80) {
+                    if (h7 & 0x80) {
                         dir |= 0xa;
                     }
                 }
                 if (AbsF(delta->x) <= AbsF(delta->z)) {
                     s32 val = 3;
-                    pos->x = sub_DllField_00075040(dir, 2, val, goal.x, selfX, otherX, pos->x);
-                    if (fabsf(pos->x - goal.x) <= M2C_FIELD(&data_005A4310, f32 *, 0)) {
+                    f32 h2 = pos->x;
+                    pos->x = sub_DllField_00075040((s16)dir, 2, val, goal.x, selfX, otherX, pos->x);
+                    if (fabsf(h2 - goal.x) <= M2C_FIELD(&data_005A4310, f32 *, 0)) {
                         hit[0] = (masks[4] | masks[5]) | (masks[6] | masks[7]);
                     }
                 } else {
@@ -159,15 +166,16 @@ extern "C" void sub_DllField_000A67C4(void *a0, Unk_DllField_000A67C4_Actor *oth
                 }
             }
         } else {
-            if (flags_in & 3) {
-                pos->z = sub_DllField_00075040(flags_in, 0, 1, goal.z, selfZ, otherZ, pos->z);
+            if (h7 & 3) {
+                pos->z = sub_DllField_00075040(h7, 0, 1, goal.z, selfZ, otherZ, pos->z);
                 if (fabsf(pos->z - goal.z) <= M2C_FIELD(&data_005A4310, f32 *, 0)) {
                     hit[1] = masks[0] | masks[1];
                 }
             }
-            if (flags_in & 0xc) {
-                pos->x = sub_DllField_00075040(flags_in, 2, 3, goal.x, selfX, otherX, pos->x);
-                if (fabsf(pos->x - goal.x) <= M2C_FIELD(&data_005A4310, f32 *, 0)) {
+            if (h7 & 0xc) {
+                pos->x = sub_DllField_00075040(h7, 2, 3, goal.x, selfX, otherX, pos->x);
+                f32 h4 = goal.x;
+                if (fabsf(pos->x - h4) <= M2C_FIELD(&data_005A4310, f32 *, 0)) {
                     hit[0] = masks[2] | masks[3];
                 }
             }

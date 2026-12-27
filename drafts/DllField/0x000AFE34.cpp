@@ -225,7 +225,7 @@ block_11:
         case 2:
             s32 r_ = sub_DllField_00073794(arg0, &data_DllField_000FA7B8, 1);
             sub_DllField_00073720(arg0, &data_DllField_000FA7B8, r_, r_, (s32) M2C_FIELD(arg0, u16 *, 0x118), (s32) M2C_FIELD(arg0, u16 *, 0x11A), 1);
-            temp_r0_3 = M2C_FIELD(arg0, u16 *, 0x118) + M2C_FIELD(arg0, u16 *, 0x11A);
+            temp_r0_3 = M2C_FIELD(arg0, u16 *, 0x118) + M2C_FIELD(arg0, s16 *, 0x11A);
             M2C_FIELD(arg0, u16 *, 0x118) = temp_r0_3;
             if (temp_r0_3 != 0x16) {
                 if ((u32) (M2C_FIELD(arg0, u16 *, 0x11A) + temp_r0_3) <= 0x16U) {

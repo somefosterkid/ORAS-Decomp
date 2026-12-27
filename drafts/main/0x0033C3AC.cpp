@@ -19,8 +19,8 @@ extern "C" undefined4 * sub_main_0033C3AC(undefined4 *param_1,undefined4 param_2
     uVar1 = ((undefined4)data_005DCC68);
     undefined4 param_5_in = param_5;
     param_1_i8[3] = param_5_in;
-    param_1_i8[10] = param_1_i8[2] | (param_6 & 0x3fffffff);
-    param_1_i8[9] = 0xffffffff;
+    param_1_i8[10] = param_1_i8[2] | (param_6 & 0x3fffffbf);
+    param_1_i8[9] = 0xffffffbf;
     *param_1 = uVar1;
     param_1_i8_s[0] = param_2_in;
     param_1_i8_s[1] = param_3;

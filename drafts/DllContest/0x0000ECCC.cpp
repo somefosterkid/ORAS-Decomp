@@ -19,16 +19,18 @@ extern "C" void sub_DllContest_0000ECCC(Unk_DllContestVtable_00015130 *param_1)
     u8 *iVar4;
     undefined4 uVar5;
     uint uVar6;
+    int * h6 = (int *)&param_1->m_cf4;
     uint uVar7;
     uint uVar8;
     uint uVar9;
     u8 *iVar10;
-    if (*(char *)((*(int *)&param_1->m_cf4) + 4) == '\x01') {
+    if (*(char *)((*h6) + 4) == '\x01') {
         for (uint i = 1; i < 4; i++) {
             for (uint j = i + 1; j < 5; j++) {
                 s32 rhs = i;
                 bVar1 = *(byte *)(((u8 *)param_1) + rhs + 0xce9);
                 bVar3 = *(byte *)(((u8 *)param_1) + j + 0xce9);
+                u8 * h5 = (u8 *)param_1;
                 if (*(byte *)((*(int *)&param_1->m_cf4) + (uint)bVar1 * 0xc + 0x35) > *(byte *)((*(int *)&param_1->m_cf4) + (uint)bVar3 * 0xc + 0x35)) {
                     *(byte *)(((u8 *)param_1) + i + 0xce9) = bVar3;
                     *(byte *)(((u8 *)param_1) + j + 0xce9) = bVar1;
@@ -36,11 +38,13 @@ extern "C" void sub_DllContest_0000ECCC(Unk_DllContestVtable_00015130 *param_1)
                         u8* a_47 = ((u8 *)param_1);
                         sub_DllContest_00000220(a_47, i & 0xff, j & 0xff, bVar3);
                     }
-                    iVar4 = ((u8 *)param_1) + j * 4;
-                    iVar2 = ((u8 *)param_1) + i * 4;
+                    u8 * h8 = h5;
+                    iVar4 = (h8) + j * 4;
+                    u8 * h3 = iVar4 + 0xcb8;
+                    iVar2 = (h8) + i * 4;
                     uVar5 = *(undefined4 *)(iVar2 + 0xcb8);
                     *(undefined4 *)(iVar2 + 0xcb8) = *(undefined4 *)(iVar4 + 0xcb8);
-                    *(undefined4 *)(iVar4 + 0xcb8) = uVar5;
+                    *(undefined4 *)(h3) = uVar5;
                 }
             }
         }
@@ -48,8 +52,9 @@ extern "C" void sub_DllContest_0000ECCC(Unk_DllContestVtable_00015130 *param_1)
     uVar8 = 1;
     do {
         uVar9 = uVar8 + 1;
+        uint h4 = uVar8;
         if (uVar9 < 5) {
-            uint rhs_2 = uVar8;
+            uint rhs_2 = h4;
             iVar2 = ((u8 *)param_1) + rhs_2;
             iVar4 = ((u8 *)param_1) + uVar8 * 4;
             do {
@@ -63,11 +68,15 @@ LAB_0000edc0:
                     *(byte *)(iVar2 + 0xce9) = bVar3;
                     *(byte *)(iVar10 + 0xce9) = bVar1;
                     Unk_DllContestVtable_00015130 * param_1_in = param_1;
-                    sub_DllContest_00000220(((u8 *)param_1_in),uVar8 & 0xff,uVar9 & 0xff);
-                    iVar10 = ((u8 *)param_1) + uVar9 * 4;
+                    s32 h7 = uVar9 & 0xff;
+                    u8 * h2 = (u8 *)param_1;
+                    sub_DllContest_00000220(((u8 *)param_1_in),uVar8 & 0xff,h7);
+                    iVar10 = (h2) + uVar9 * 4;
                     uVar5 = *(undefined4 *)(iVar4 + 0xcb8);
-                    u8 * iVar4_t22 = iVar4;
-                    *(undefined4 *)(iVar4_t22 + 0xcb8) = *(undefined4 *)(iVar10 + 0xcb8);
+                    u8 * h1 = iVar4;
+                    u8 * iVar4_t22 = h1;
+                    undefined4 * h0 = (undefined4 *)(iVar10 + 0xcb8);
+                    *(undefined4 *)(iVar4_t22 + 0xcb8) = *h0;
                     *(undefined4 *)(iVar10 + 0xcb8) = uVar5;
                 } else if ((uVar7 == uVar6) && (uVar6 = sub_DllContest_00000340 (*(undefined4 *)(*(int *)(*(int *)(((u8 *)param_1) + 0xcac) + 0x40) + 8), 100), uVar6 < 0x32)) {
                     bVar1 = *(byte *)(iVar2 + 0xce9);

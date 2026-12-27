@@ -94,39 +94,29 @@ extern "C" s32 sub_DllPssFavorite_00000218(u32 a, u32 b, u32 c);
 extern s32 data_DllPssFavorite_00003018;
 extern s32 data_DllPssFavorite_00003050;
 
-extern "C" void sub_DllPssFavorite_000008F4(s32 arg0) {
-    s32 sp8;
+static inline void Part__DllPssFavorite_000008F4(s32 sp8, s32 var_r5, s32 var_r6, s32 var_r7, s32 var_r8, s32 var_sb) {
     s32 spC;
     M2C_UNK32 temp_s16;
     M2C_UNK32 temp_sl;
     s32 temp_r0;
     s32 temp_r0_2;
     s32 var_r4_2;
-    s32 var_r5;
-    s32 var_r6;
-    s32 var_r7;
-    s32 var_r8;
-    s32 var_sb;
     u32 var_r4;
     u32 var_r4_3;
     u32 var_sl;
-    sp8 = sub_DllPssFavorite_00000208(arg0, 0);
-    var_r5 = 0;
-    var_r6 = 0;
-    var_r7 = 0;
-    var_r8 = 0;
-    var_sb = 0;
+    s32 held1;
     var_r4 = 0;
     spC = 0;
     do {
         temp_sl = M2C_FIELD(((s32 *)((u8 *)(&data_DllPssFavorite_00003018) + (var_r4 * 0x1C))), M2C_UNK32 *, 0);
-        s32 held1 = M2C_FIELD(((s32 *)((u8 *)(&data_DllPssFavorite_00003018) + (var_r4 * 0x1C))), s32 *, 8);
+        u8 * h2 = (u8 *)(&data_DllPssFavorite_00003018);
+        held1 = M2C_FIELD(((s32 *)(h2 + (var_r4 * 0x1C))), s32 *, 8);
         if (held1 == -1) {
-            var_r5 += 1;
             var_r6 += 1;
-            var_r7 += 1;
             var_r8 += 1;
+            var_r7 += 1;
             var_sb += 1;
+            var_r5 += 1;
         } else {
             var_r5 += sub_DllPssFavorite_00000210(sp8, var_r4 + 6, 3, 1, 0xC1, temp_sl);
             var_r6 += sub_DllPssFavorite_00000210(sp8, var_r4 + 0x10, 1, 1, 0xC1, temp_sl);
@@ -144,9 +134,9 @@ extern "C" void sub_DllPssFavorite_000008F4(s32 arg0) {
             temp_s16 = M2C_FIELD(((s32 *)(((u8 *)(&data_DllPssFavorite_00003050)) + (var_sl * 0x1C))), M2C_UNK32 *, arg1_2);
         }
         var_r5 += sub_DllPssFavorite_00000210(sp8, var_r4_2 + 6, 3, 1, 0xC2, temp_s16);
-        var_r6 += sub_DllPssFavorite_00000210(sp8, var_r4_2 + 0x10, 1, 1, 0xC2, temp_s16);
-        s32 sp8_in = sp8;
-        var_r7 += sub_DllPssFavorite_00000210(sp8_in, var_r4_2 + 0x1A, 5, 1, 0xC2);
+        u32 h0 = sub_DllPssFavorite_00000210(sp8, var_r4_2 + 0x10, 1, 1, 0xC2, temp_s16);
+        var_r6 += h0;
+        var_r7 += sub_DllPssFavorite_00000210(sp8, var_r4_2 + 0x1A, 5, 1);
         var_r8 += sub_DllPssFavorite_00000210(sp8, var_r4_2 + 0x24, 0, 1, 0xC2);
         var_sb += sub_DllPssFavorite_00000210(sp8, var_r4_2 + 0x2E, 2, 1, 0xC2);
         var_sl += 1;
@@ -159,7 +149,22 @@ extern "C" void sub_DllPssFavorite_000008F4(s32 arg0) {
         temp_r0_2 = temp_r0 + spC;
         spC = temp_r0_2;
     } while (var_r4_3 < 8U);
-    if (temp_r0_2 != 8 || var_r5 != 0xA || var_r6 != 0xA || var_r7 != 0xA || var_r8 != 0xA || var_sb != 0xA) {
+    s32 h1 = var_r5;
+    if (temp_r0_2 != 8 || h1 != 0xA || var_r6 != 0xA || var_r7 != 0xA || var_r8 != 0xA || var_sb != 0xA) {
         sub_DllPssFavorite_00000218(0, 0, 0);
     }
+}
+extern "C" void sub_DllPssFavorite_000008F4(s32 arg0) {
+    s32 sp8;
+    s32 var_r5;
+    s32 var_r6;
+    s32 var_r7;
+    sp8 = sub_DllPssFavorite_00000208(arg0, 0);
+    s32 var_r8;
+    var_r5 = 0;
+    var_r6 = 0;
+    var_r8 = 0;
+    var_r7 = 0;
+    s32 var_sb = 0;
+    Part__DllPssFavorite_000008F4(sp8, var_r5, var_r6, var_r7, var_r8, var_sb);
 }

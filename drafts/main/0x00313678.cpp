@@ -4,25 +4,28 @@
 // typed rebuild from the game listing: Model copies its resource meshes into its own buffer (offsets rebased
 // onto the copies) and builds the per-mesh visibility array.
 #include "nw_gfx_Model_g6t888.h"
+#include "nw_gfx_ResPtr.h"
 
 extern "C" int sub_00145334(void *dst, const void *src, u32 size);
 
 extern "C" nw::gfx::Result sub_main_00313678(nw::gfx::Model *model, nw::os::IAllocator *allocator) {
-    nw::gfx::Result result;
     nw::gfx::Model * model_l = model;
+    nw::gfx::Result result;
     nw::gfx::ResModelData *res = model_l->m_Res;
     s32 count = res->m_MeshesCount;
+    s32 h2 = count;
     if (count != 0) {
-        s32 val = 4;
-        nw::gfx::ResPtr<nw::gfx::ResMeshData> *table = static_cast<nw::gfx::ResPtr<nw::gfx::ResMeshData> *>( allocator->Alloc(sizeof(nw::gfx::ResPtr<nw::gfx::ResMeshData>) * count, val));
+        u8 val = 4;
+        nw::gfx::ResPtr<nw::gfx::ResMeshData> *table = static_cast<nw::gfx::ResPtr<nw::gfx::ResMeshData> *>( allocator->Alloc(sizeof(nw::gfx::ResPtr<nw::gfx::ResMeshData>) * h2, val));
         if (table != 0) {
             for (s32 i = 0; i < count; i++) {
                 table[i].m_Offset = 0;
             }
         }
-        s32 count_in = count;
+        s32 h1 = count;
+        s32 count_in = h1;
         nw::os::IAllocator * allocator_in = allocator;
-        nw::gfx::MeshBuffer *meshes = static_cast<nw::gfx::MeshBuffer *>(allocator_in->Alloc(sizeof(nw::gfx::MeshBuffer) * count_in, 4));
+        nw::gfx::MeshBuffer *meshes = static_cast<nw::gfx::MeshBuffer *>(allocator_in->Alloc(sizeof(nw::gfx::MeshBuffer) * count_in, 0));
         if (table == 0 || meshes == 0) {
             if (table != 0) {
                 allocator->Free(table);
@@ -39,8 +42,9 @@ extern "C" nw::gfx::Result sub_main_00313678(nw::gfx::Model *model, nw::os::IAll
             nw::gfx::Model * model_in_2 = model_l;
             nw::gfx::ResMeshData *mesh = &meshes[i].m_Data;
             {
-                nw::gfx::Model * model_in = model_in_2;
-                sub_00145334(mesh, nw::gfx::ResOffset<nw::gfx::ResPtr<nw::gfx::ResMeshData> >(&res->m_MeshesOffset)[i].Ptr(), sizeof(nw::gfx::ResMeshData));
+                nw::gfx::Model * h0 = model_in_2;
+                nw::gfx::Model * model_in = h0;
+                sub_00145334(mesh, nw::gfx::ResOffsetRef<nw::gfx::ResPtr<nw::gfx::ResMeshData> >(&res->m_MeshesOffset).m_Data[i].Ptr(), sizeof(nw::gfx::ResMeshData));
                 nw::gfx::SetResOffset(&mesh->m_OwnerModelOffset, model_in->m_Res);
             }
             mesh->m_10 = 0;

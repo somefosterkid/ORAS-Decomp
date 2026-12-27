@@ -117,7 +117,7 @@ extern "C" s32 sub_DllBag_0000E420(Unk_DllBag_Self_0000E420 *self)
                             const s32 &k = 1;
                             const s32 &k_5 = 0;
                             DllBagListHost * v_0 = ctx->m_0;
-                            sub_DllBag_000001C8(v_0->m_8, 2, k_5, 1, 1);
+                            sub_DllBag_000001C8(v_0->m_8, 2, k_5, 0, 1);
                             ShowSlot(ctx->m_0, ctx->m_5e);
                             sub_DllBag_000001E8(ctx->m_0->m_8, 1, 0xC0, 0);
                             sub_DllBag_0000BEFC(ctx->m_0, 0);
@@ -140,6 +140,7 @@ extern "C" s32 sub_DllBag_0000E420(Unk_DllBag_Self_0000E420 *self)
             f32 z = 0.0f;
             Vec3 pos;
             pos.Set(x, y, z);
+            host = host;
             sub_DllBag_00000248(host->m_8, 1, 0xB0, pos);
         }
     }

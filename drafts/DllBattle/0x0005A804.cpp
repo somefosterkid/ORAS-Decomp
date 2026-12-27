@@ -24,22 +24,27 @@ extern "C" void sub_DllBattle_0005A804(Unk_DllBattle_vtable_000E57E0 *self, Vec3
         Vec3 *at_at = &at;
         self->vf78(target, at_at, deg);
     }
-    f32 dz = at.z - pos->z;
+    f32 h0 = pos->z;
+    f32 dz = at.z - h0;
     f32 dy = at.y - pos->y;
     Vec3 * pos_in = pos;
     f32 dx = at.x - pos_in->x;
-    f32 yaw = sub_DllBattle_00000570(dx, dz) * 0.024543693f;
-    f32 d = yaw - rot->y;
+    f32 h1 = dx;
+    f32 yaw = sub_DllBattle_00000570(h1, dz) * 0.024543693f;
+    f32 h5 = rot->y;
+    f32 d = yaw - h5;
     if (d > 3.1415927f) {
-        yaw -= 6.2831855f;
+        f32 h4 = 6.2831855f;
+        yaw -= h4;
     }
-    d = yaw - rot->y;
+    d = yaw - h5;
     if (d < -3.1415927f) {
         yaw += 6.2831855f;
     }
     rot->y = yaw;
     if (pitch) {
         f32 k = 0.024543693f;
-        Piece1(rot, dy, dx, dz, k);
+        f32 h2 = dx;
+        Piece1(rot, dy, h2, dz, k);
     }
 }

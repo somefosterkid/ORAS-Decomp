@@ -54,7 +54,7 @@ extern "C" undefined4 sub_DllHeading_000028C4(int param_1) {
             sub_DllHeading_000003E8(*(undefined4 *)(param_1_in + 8), *(int *)(iVar9 + 0xc));
         }
         uVar3 = *(undefined4 *)(iVar9 + 0x10);
-        if (((*data_00002A64 & 1) == 0) && (iVar4 = sub_DllHeading_000003F0(&data_00017ECC), puVar1 = data_00017ECC, iVar4 != 0)) {
+        if (((*data_00002A64 & 1) == 0) && (iVar4 = sub_DllHeading_000003F0(&data_00017ECC), puVar1 = ((undefined4 *)&data_00017ECC), iVar4 != 0)) {
             M2C_FIELD(&data_DllHeading_00000000, s32 *, 0) = 0;
             M2C_FIELD(&data_DllHeading_00000000, s8 *, 4) = 1;
             M2C_FIELD(&data_DllHeading_00000000, s32 *, 8) = -1;
@@ -76,12 +76,13 @@ extern "C" undefined4 sub_DllHeading_000028C4(int param_1) {
             M2C_FIELD(&data_DllHeading_00000000, s8 *, 0x38) = 0;
             sub_DllHeading_000003F8(&data_DllHeading_00017ECC);
         }
-        puVar1 = data_00017ECC;
+        puVar1 = ((undefined4 *)&data_00017ECC);
         M2C_FIELD(&data_DllHeading_00000000, s8 *, 0x11) = 1;
         undefined4 arg1_2 = Step1(uVar3, puVar1, piVar5, uVar6, uVar10, a_60);
         uVar6 = (**(code **)(*piVar5 + 0x34))(piVar5);
         puVar1[6] = uVar6;
-        puVar1[8] = uVar8 ;
+        undefined4 * h0 = puVar1;
+        h0[8] = uVar8 ;
         uVar3 = sub_DllHeading_00000408(*(undefined4 *)(param_1_in + 8),a_60,arg1_2,uVar2,puVar1);
         *(undefined4 *)(iVar9 + 0xc) = uVar3;
         sub_DllHeading_00002434(param_1_in,uVar8,*(undefined4 *)(iVar9 + 0x10),uVar3);

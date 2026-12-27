@@ -53,8 +53,8 @@ extern "C" void sub_DllStatus_000057A8(Unk_DllStatus_Obj57A8 *self, void *heap, 
     s32 b = data_DllStatus_00015530[8];
     s32 a = data_DllStatus_00015530[3];
     SetRange(sub_DllStatus_00000348(self), a, b);
-    void *pane = sub_DllStatus_00000200(self, 0);
-    sub_DllStatus_000003F8(pane, 0);
+    arg5 = sub_DllStatus_00000200(self, 0);
+    sub_DllStatus_000003F8(arg5, 0);
     Step1(self, heap, arg3);
     void *bar = sub_DllStatus_00000200(self, 0);
     sub_DllStatus_00000278(&self->m_14, bar, 1, &top);
@@ -68,14 +68,17 @@ extern "C" void sub_DllStatus_000057A8(Unk_DllStatus_Obj57A8 *self, void *heap, 
     self->m_1cc = draw;
     sub_DllStatus_000004B8(draw, heap_self, res, 1);
     if (!(data_DllStatus_00015530[14] & 1) && sub_DllStatus_000004C0(&data_DllStatus_00015568)) {
-        data_DllStatus_00015648.m_pos.Set(0.0f, -290.0f, 0.0f);
-        data_DllStatus_00015648.m_c = 1.0f;
+        { float k0 = 0.0f; float k1 = -290.0f; float k2 = 0.0f; data_DllStatus_00015648.m_pos.Set(k0, k1, k2);
+         }data_DllStatus_00015648.m_c = 1.0f;
         data_DllStatus_00015648.m_10 = 1.0f;
-        data_DllStatus_00015648.m_14.Set(0.0f, 0.0f, 0.0f);
+        f32 h2 = 0.0f;
+        f32 h3 = 0.0f;
+        f32 h0 = 0.0f;
+        data_DllStatus_00015648.m_14.Set(h0, h3, h2);
         sub_DllStatus_000004C8(&data_DllStatus_00015568);
     }
     sub_DllStatus_000004D0(self->m_1cc, &data_DllStatus_00015648, 0);
     sub_DllStatus_000004D8(self->m_1cc, 0);
-    sub_DllStatus_00000278(&self->m_14, pane, 0, &pos);
+    sub_DllStatus_00000278(&self->m_14, arg5, 0, &pos);
     self->m_1b4 = pos.y;
 }

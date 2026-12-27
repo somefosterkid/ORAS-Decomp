@@ -138,7 +138,7 @@ extern s32 data_DllFieldEventTakinobori_00003064;
 extern "C" s32 sub_DllFieldEventTakinobori_00000A48(u8 *arg0, u8 *arg1, s32 arg2) {
     s32 sp0;
     s32 *var_r1;
-    s32 var_r2;
+    bool var_r2;
     void *temp_r7;
     s32 var_r5;
     s32 var_r6;
@@ -184,8 +184,9 @@ sw0_0:
     }
     sub_DllFieldEventTakinobori_00000258(temp_r7, var_r0);
     u8 * var_r0_c = var_r0;
+    bool h0 = !(M2C_FIELD(arg0, u8 *, 0xA1) != 0);
     sp0 = -1;
-    if (!(M2C_FIELD(arg0, u8 *, 0xA1) != 0)) {
+    if (h0) {
         var_r2 = 0x24;
     } else {
         var_r2 = 0x23;
@@ -216,7 +217,10 @@ sw0_3:
             var_r1 = &data_DllFieldEventTakinobori_00003029;
         }
         u8 *val = (u8 *)var_r1 + 0x10;
-        { u8 c81_0 = M2C_FIELD(arg0, u8 *, 0xA2); sub_DllFieldEventTakinobori_000001C0(M2C_FIELD(arg0, s32 *, 0x20), M2C_FIELD((c81_0 + val), u8 *, 0), 0, 0.0f); }
+        {
+            u8 c81_0 = M2C_FIELD(arg0, u8 *, 0xA2);
+            sub_DllFieldEventTakinobori_000001C0(M2C_FIELD(arg0, s32 *, 0x20), M2C_FIELD((c81_0 + val), u8 *, 0), 0, 0.0f);
+        }
         sub_DllFieldEventTakinobori_000001C0(M2C_FIELD(arg0, s32 *, 0x24), M2C_FIELD((M2C_FIELD(arg0, u8 *, 0xA2) + (u8 *)&data_DllFieldEventTakinobori_0000304D), u8 *, 0), 0, 0.0f);
         temp_r0_3 = M2C_FIELD(arg0, u8 ***, 0x78);
         M2C_FIELD(*temp_r0_3, s32 (**)(u8 **, s32), 0x48)(temp_r0_3, 1);

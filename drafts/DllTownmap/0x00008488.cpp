@@ -157,12 +157,12 @@ extern "C" void sub_DllTownmap_00008488(u8 *arg0, s32 arg1, u32 arg2) {
     u32 var_r5_3;
     u32 var_r5_4;
     u32 var_r8;
+    u8 *var_r0;
     u8 *temp_fp_2;
     u8 *temp_r1_2;
     u8 *temp_r3;
     u8 *temp_r7;
     u8 *temp_sl_2;
-    u8 *var_r0;
     temp_r0_p = arg0 + 0x3400 + 0xB4;
     Call1(temp_r0_p, arg2 * 0x48);
     var_r5 = 0;
@@ -231,7 +231,10 @@ loop_14:
                     temp_r1_2 = arg0 + (var_r5_2 * 4);
                     *(s32 *)(temp_fp_c + (temp_r0_4 * 4)) = temp_r2 | temp_r1;
                     sp4 = temp_r1_2 + 0x3000;
-                    { u16 *at_4 = &M2C_FIELD((arg0 + (M2C_FIELD(arg0, u32 *, 0x32B0) * 0xA0)), u16 *, 0xB0); *at_4 = (u16) M2C_FIELD(M2C_FIELD(temp_r1_2, u8 **, 0x32D4), u16 *, 0x12); }
+                    {
+                        u16 *at_4 = &M2C_FIELD((arg0 + (M2C_FIELD(arg0, u32 *, 0x32B0) * 0xA0)), u16 *, 0xB0);
+                        *at_4 = (u16) M2C_FIELD(M2C_FIELD(temp_r1_2, u8 **, 0x32D4), u16 *, 0x12);
+                    }
                     {
                         s32 *at_5 = &M2C_FIELD((arg0 + (M2C_FIELD(arg0, u32 *, 0x32B0) * 0xA0)), s32 *, 0xB8);
                         *at_5 = (s32) M2C_FIELD(temp_r7, s32 *, 4);

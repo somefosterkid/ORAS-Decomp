@@ -1,5 +1,6 @@
 //@flags: fpreg
 //! DllField:0x00076598 sub_DllField_00076598
+#include "Vec3Op.h"
 #include <math.h>
 #include "types.h"
 #include "Vec3.h"
@@ -59,8 +60,8 @@ extern "C" void sub_DllField_00076598(Unk_0008345C *next, Unk_0008345C *pos, Unk
     f32 zero = 0.0f;
     f32 az = zero;
     f32 ax = zero;
-    f32 cz = zero;
     f32 cx = zero;
+    f32 cz = zero;
     if (sub_DllField_0008B6DC(pos) == 1) {
         u32 query = player->m_10c->m_7c;
         sub_DllField_00003FB8(query, &pos->m_a, &az, &ax);
@@ -81,14 +82,15 @@ extern "C" void sub_DllField_00076598(Unk_0008345C *next, Unk_0008345C *pos, Unk
     Vec3 from = Make(x0, zero, z0);
     Vec3 to = Make(x1, zero, z1);
     Vec3 move = Sub(to, from);
-    f32 px = wallPos.x - x0;
     f32 pz = wallPos.z - z0;
+    f32 px = wallPos.x - x0;
     f32 lenSq = Dot(move, move);
-    if (lenSq > 0.0f) {
+    f32 h0 = lenSq;
+    if (h0 > 0.0f) {
         const Vec3 *way = sub_DllField_00000B78(dir);
         f32 dot = Dot(*way, move);
         if (fabsf(dot) > data_005A4310) {
-            dot = dot / sqrtf(lenSq);
+            dot = dot / sqrtf(h0);
         }
         if (dot < 0.0f) {
             return;
@@ -101,7 +103,7 @@ extern "C" void sub_DllField_00076598(Unk_0008345C *next, Unk_0008345C *pos, Unk
         if (Abs(move.x) + margin < Abs(step.x) && Abs(move.z) + margin < Abs(step.z)) {
             return;
         }
-        Vec3 hit = Add(from, step);
+        Vec3Op hit = Add(from, step);
         Vec3 over = Sub(hit, to);
         Vec3 normal = *sub_DllField_00000B78(dir);
         f32 side = Dot(normal, over);

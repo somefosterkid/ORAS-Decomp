@@ -9,12 +9,14 @@ using field::mmodel::MoveModelBase;
 //! 0x004E00E4 sub_main_004E00E4
 extern "C" void sub_main_004E00E4(MoveModelBase *self, const Vec3 *moveDir, Vec3 *outStep, Vec3 *outDir, Vec3 *outZero, s32 unused_s1w, Vec3 *outVel)
 {
+    f32 h1 = (f32) (self->vec_864.y);
     Vec3*outStep_c2 = outStep;
     Vec3*outStep_c = outStep_c2;
     f32 vx = self->vec_864.x;
     Vec3* outStep_c94 = outStep_c;
+    f32 h0 = (h1) * (h1);
     f32 vz = self->vec_864.z;
-    f32 len = sqrtf(vx * vx + ((f32) (self->vec_864.y)) * ((f32) (self->vec_864.y)) + vz * vz);
+    f32 len = sqrtf(vx * vx + h0 + vz * vz);
     if (len < 4.0f) {
         len = 4.0f;
     }

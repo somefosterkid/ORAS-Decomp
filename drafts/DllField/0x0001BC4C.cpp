@@ -29,6 +29,7 @@ static __forceinline void Advance(Unk_DllField_Mover0001BC4C *self, Unk_DllField
 
 extern "C" void sub_DllField_0001BC4C(Unk_DllField_Mover0001BC4C *self, Unk_DllField_Actor0001BC4C *actor, Unk_DllField_World0001BC4C *world, Unk_DllField_PosSource0001BC4C *source, f32 t)
 {
+    f32 angle;
     f32 t_in = t;
     s32 moved = 0;
     if (self->m_0 > 0) {
@@ -41,12 +42,13 @@ extern "C" void sub_DllField_0001BC4C(Unk_DllField_Mover0001BC4C *self, Unk_DllF
     }
     u16 kind = world->m_14->m_48->m_f0;
     bool special = kind == 0x148 || kind == 0x20d;
-    sub_DllField_0008CA44(&self->m_64, source);
+    Unk_DllField_PosSource0001BC4C * h1 = source;
+    sub_DllField_0008CA44(&self->m_64, h1);
     Vec3 target;
     source->GetPos(&target);
     if (moved) {
         Advance(self, world, &self->m_6c, moved, t_in);
-        f32 angle = self->m_108;
+        angle = self->m_108;
         Vec3 offset = self->m_10c;
         f32 height = sub_DllField_00000EC8(actor);
         sub_DllField_0008C2D4(&self->m_4, &self->m_6c, offset, self->m_128);
@@ -59,7 +61,8 @@ extern "C" void sub_DllField_0001BC4C(Unk_DllField_Mover0001BC4C *self, Unk_DllF
         bool hit = self->m_2 && self->m_13c;
         if (((bool) ((((u8) (self->m_64.m_4)) == 1 || ((u8) (self->m_64.m_4)) == 2) && self->m_13c && self->m_ac.m_2c <= 0)) || hit) {
             Unk_DllField_World0001BC4C * world_in = world;
-            if (hit) {
+            bool h3 = hit;
+            if (h3) {
                 moved = 1;
                 Unk_DllField_World0001BC4C * arg1_1 = world_in;
                 Advance(self, arg1_1, &self->m_1bc, moved, t_in);
@@ -74,15 +77,18 @@ extern "C" void sub_DllField_0001BC4C(Unk_DllField_Mover0001BC4C *self, Unk_DllF
     }
     sub_DllField_0002F4D8(&self->m_18c, &self->m_4, moved, t_in);
     bool busy = world->GetUnit()->m_50 != 0;
+    f32 h0 = self->m_118;
+    f32 h2 = self->m_120;
+    f32 h4 = self->m_34[1][1] * h0 + self->m_120 * self->m_34[1][2];
     self->m_2 = special & !busy;
-    f32 x = self->m_34[0][1] * self->m_118 + self->m_34[0][2] * self->m_120;
-    f32 y = self->m_34[1][1] * self->m_118 + self->m_34[1][2] * self->m_120 + self->m_124;
-    f32 z = self->m_34[2][1] * self->m_118 + self->m_34[2][2] * self->m_120;
+    f32 x = self->m_34[0][1] * h0 + self->m_34[0][2] * self->m_120;
+    f32 y = h4 + self->m_124;
+    h0 = self->m_34[2][1] * h0 + self->m_34[2][2] * h2;
     const Vec3 *base = self->m_2 ? &self->m_220 : &self->m_1bc;
     Vec3 pos;
     pos.x = base->x + x;
     pos.y = base->y + y;
-    pos.z = base->z + z;
+    pos.z = base->z + h0;
     sub_DllField_0008C114(&self->m_4, &pos);
     Vec3 dir;
     dir.x = self->m_34[0][2];

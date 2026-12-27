@@ -14,6 +14,7 @@ extern "C" undefined4 sub_DllBattle_0007466C(...);
 //! DllBattle:0x0008E6FC sub_DllBattle_0008E6FC
 extern "C" void sub_DllBattle_0008E6FC(undefined4 param_1,int param_2,u8 *param_3)
 {
+    undefined4 h3 = param_1;
     int iVar3_t18;
     int param_2_c4 = param_2;
     int param_2_c3 = param_2_c4;
@@ -23,33 +24,37 @@ extern "C" void sub_DllBattle_0008E6FC(undefined4 param_1,int param_2,u8 *param_
     s8 uVar1_c2;
     int iVar5;
     int iVar2;
-    uint uVar4;
     int iVar6;
     undefined4 uStack_6c;
     undefined4 uStack_64;
     undefined4 uStack_68;
     undefined4 auStack_54 [4];
+    uint h1 = *(uint *)(param_3 + 0xc);
     int iStack_44;
     undefined4 uStack_34;
     undefined4 uStack_3c;
+    uint uVar4;
     undefined4 uStack_38;
     undefined4 auStack_30 [3];
-    uVar4 = *(uint *)(param_3 + 0xc);
+    uVar4 = h1;
     iStack_44 = *(int *)(param_3 + 8) - *(int *)(param_3 + 4);
     sub_DllBattle_00000578(param_1,auStack_54,1);
-    sub_DllBattle_00000578(param_1,&uStack_34,1);
+    sub_DllBattle_00000578(h3,&uStack_34,1);
     sub_DllBattle_00001C50(param_1,&uStack_6c,1);
     sub_DllBattle_00000578(param_1,auStack_30,1);
-    iVar6 = param_2_c + uVar4 * 4;
+    u32 h0 = param_2_c + uVar4 * 4;
+    iVar6 = h0;
+    int h2 = *(int *)(iVar6 + 0x2d8);
     iVar2 = 0;
-    iVar5 = *(int *)(iVar6 + 0x2d8);
+    iVar5 = h2;
     undefined4 uStack_40;
     if (0 < iVar5) {
         undefined4 uVar1_c;
         int iVar3;
         do {
-            if (!(!(iVar2 < *(int *)(iVar6 + 0x2d8)))) {
-                iVar3 = *(int *)(*(int *)(iVar6 + 0x300) + iVar2 * 4);
+            int h4 = iVar6;
+            if (!(!(iVar2 < *(int *)(h4 + 0x2d8)))) {
+                iVar3 = *(int *)(*(int *)(h4 + 0x300) + iVar2 * 4);
             } else {
                 iVar3 = 0;
             }

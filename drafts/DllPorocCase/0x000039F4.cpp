@@ -111,22 +111,27 @@ static __forceinline s32 Step1(Unk_DllPorocCase_vtable_000109FC *self, s32 &temp
     s32 val = M2C_FIELD(self->m_7c, s32 *, 4);
     return val;
 }
+static __forceinline void Piece1(Unk_DllPorocCase_vtable_000109FC *self_self, s32 r_, s32 temp_r3_3, s32 val1) {
+ const s32 & k = val1 ; const s32 &k_2 = 0x19;
+sub_DllPorocCase_000006AC ( self_self -> m_d0 , r_ , 2 , temp_r3_3 , 0x38D , 3 , 0xE , k_2 , k , 0x3A , self_self ) ; 
+}
 extern "C" void sub_DllPorocCase_000039F4(Unk_DllPorocCase_vtable_000109FC *self) {
     Unk_DllPorocCase_vtable_000109FC * self_self = self;
     Unk_DllPorocCase_vtable_000109FC_Poly *var_r0;
     s32 temp_r3;
-    s32 temp_r3_2;
-    s32 temp_r3_3;
-    var_r0 = (Unk_DllPorocCase_vtable_000109FC_Poly *)(sub_DllPorocCase_000001AC(0x30U, M2C_FIELD(self_self->m_7c, Unk_main_Heap **, 4)));
+    { Unk_DllPorocCase_vtable_000109FC_Poly * rc = (Unk_DllPorocCase_vtable_000109FC_Poly *)(sub_DllPorocCase_000001AC(0x30U, M2C_FIELD(self_self->m_7c, Unk_main_Heap **, 4))); var_r0 = rc; }
     if (var_r0 != 0) {
         s32 r_ = sub_DllPorocCase_0000043C();
-        var_r0 = sub_DllPorocCase_000006A4(var_r0, r_, sub_DllPorocCase_0000050C(), 3, -1);
+        s32 h0 = r_;
+        var_r0 = sub_DllPorocCase_000006A4(var_r0, 0, sub_DllPorocCase_0000050C(), 3, -1);
+        self_self->m_d0 = var_r0;
+    } else {
+        self_self->m_d0 = var_r0;
     }
-    self_self->m_d0 = var_r0;
-    Unk_DllPorocCase_vtable_000109FC * self_in = self_self;
-    s32 val = Step1(self, temp_r3, self_in);
+    
+    s32 val = Step1(self, temp_r3, self_self);
     sub_DllPorocCase_000006AC(self_self->m_d0, val, 0, temp_r3, 0x34A, 0xA, 0x15, 0x20, 0x36, 0x41, self_self);
-    temp_r3_2 = sub_DllPorocCase_0000056C(sub_DllPorocCase_000004DC(self_self), 0);
+    s32 temp_r3_2 = sub_DllPorocCase_0000056C(sub_DllPorocCase_000004DC(self_self), 0);
     void * v_7c = self_self->m_7c;
     sub_DllPorocCase_000006AC(self_self->m_d0, M2C_FIELD(v_7c, s32 *, 4), 1, temp_r3_2, 0x3A5, 0xB, 0x16, 0x21, 0x37, 0x42, self_self);
     sub_DllPorocCase_000006B4(self_self->m_d0, 0, 0x60003);
@@ -134,8 +139,7 @@ extern "C" void sub_DllPorocCase_000039F4(Unk_DllPorocCase_vtable_000109FC *self
     sub_DllPorocCase_000006BC(self_self->m_d0, 0, 0x20, 0);
     sub_DllPorocCase_000006BC(self_self->m_d0, 1, 0x20, 0);
     s32 r_ = sub_DllPorocCase_0000056C(sub_DllPorocCase_000004DC(self_self), 0);
-    temp_r3_3 = r_;
-    const s32 &k = 0x2F;
-    sub_DllPorocCase_000006AC(self_self->m_d0, r_, 2, temp_r3_3, 0x38D, 3, 0xE, 0x19, k, 0x3A, self_self);
+    s32 temp_r3_3 = r_;
+    Piece1(self_self, r_, temp_r3_3, 0x2F);
     sub_DllPorocCase_000006B4(self_self->m_d0, 2, 0x60001);
 }

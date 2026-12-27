@@ -106,6 +106,11 @@ extern "C" s32 sub_DllUSShrine_00000200(...);
 
 
 
+static inline void Part_sub_DllUSShrine_000002F4(u8 **temp_r0_4) {
+    f32 spC[2];
+    M2C_FIELD(*temp_r0_4, s32 (**)(u8 **, s32, s32), 0x100)(temp_r0_4, 1, 0);
+    spC[0] = 360.0f;
+}
 extern "C" void sub_DllUSShrine_000002F4(u8 *arg0) {
     f32 spC[2];
     f32 sp14;
@@ -117,10 +122,8 @@ extern "C" void sub_DllUSShrine_000002F4(u8 *arg0) {
     u8 **var_r0_2;
     u8 *temp_r0;
     u8 *temp_r0_2;
-    u8 *temp_r1;
     u8 *temp_r1_2;
     u8 *temp_r1_2_c;
-
     temp_r0 = M2C_FIELD(arg0, u8 **, 8);
     sub_DllUSShrine_000001A8(M2C_FIELD(arg0, s32 *, 0xC), 0, M2C_FIELD(temp_r0, s32 *, 0x2C), -1, M2C_FIELD(temp_r0, s32 *, 0x24));
     u8 *ptr0 = M2C_FIELD(arg0, u8 **, 8);
@@ -129,20 +132,22 @@ extern "C" void sub_DllUSShrine_000002F4(u8 *arg0) {
         var_r0 = sub_DllUSShrine_000001B8(var_r0);
     }
     M2C_FIELD(arg0, u8 ***, 0x14) = var_r0;
-    { u8 * c23_0 = M2C_FIELD(arg0, u8 **, 8); sub_DllUSShrine_000001C0(M2C_FIELD(arg0, s32 *, 0xC), M2C_FIELD((c23_0), s32 *, 0x2C), M2C_FIELD((M2C_FIELD(arg0, u8 **, 8)), s32 *, 0x24), 3, var_r0); }
+    {
+        u8 * c23_0 = M2C_FIELD(arg0, u8 **, 8);
+        sub_DllUSShrine_000001C0(M2C_FIELD(arg0, s32 *, 0xC), M2C_FIELD((c23_0), s32 *, 0x2C), M2C_FIELD((M2C_FIELD(arg0, u8 **, 8)), s32 *, 0x24), 3, var_r0);
+    }
     temp_r0_2 = M2C_FIELD(arg0, u8 **, 8);
     sub_DllUSShrine_000001C8(M2C_FIELD(arg0, s32 *, 0xC), M2C_FIELD((temp_r0_2 + 0x24), s32 *, 8), M2C_FIELD(temp_r0_2, s32 *, 0x24), 4, arg0 + 0x10, M2C_FIELD(arg0, u8 ***, 0x14), 0);
     temp_r0_3 = M2C_FIELD(arg0, u8 ***, 0x10);
     M2C_FIELD(*temp_r0_3, s32 (**)(u8 **, s32, f32), 0xD4)(temp_r0_3, 0, 1.0f);
     temp_r0_4 = M2C_FIELD(arg0, u8 ***, 0x10);
-    M2C_FIELD(*temp_r0_4, s32 (**)(u8 **, s32, s32), 0x100)(temp_r0_4, 1, 0);
-    spC[0] = 360.0f;
+    Part_sub_DllUSShrine_000002F4(temp_r0_4);
     spC[1] = 0.0f;
     sub_DllUSShrine_000001D0(M2C_FIELD(arg0, u8 ***, 0x10), M2C_FIELD(M2C_FIELD(arg0, u8 **, 8), s32 *, 4));
     sp14 = 360.0f;
     var_r0_2 = sub_DllUSShrine_000001B0(0x90, M2C_FIELD(M2C_FIELD(arg0, u8 **, 8), s32 *, 4));
     if (var_r0_2 != 0) {
-        var_r0_2 = sub_DllUSShrine_000001D8(var_r0_2);
+        var_r0_2 = sub_DllUSShrine_000001D8(var_r0_2, spC);
     }
     M2C_FIELD(arg0, u8 ***, 0x18) = var_r0_2;
     temp_r1_2 = M2C_FIELD(arg0, u8 **, 8);

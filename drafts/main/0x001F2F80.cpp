@@ -168,7 +168,7 @@ block_6:
     sp40 = arg3 + 0x2000;
     var_r0_2 = 0;
     sp3C = arg3;
-    sp44 = arg3 + 0x2200;
+    sp44 = arg3 + 0x21c0;
     do {
         M2C_FIELD((sp40 + (var_r0_2 * 2)), s16 *, 0) = -1;
         temp_r3 = (var_r0_2 * 2) + 2;
@@ -182,9 +182,9 @@ block_6:
     sp3A = 0;
     if (sp70 != 0) {
 loop_9:
+        sp1C = 0;
         sp50 = sp74;
         sp4C = 0;
-        sp1C = 0;
         sp74 += 1;
         sp18 += 1;
 loop_10:
@@ -274,7 +274,7 @@ block_31:
                             *at_6 = 0x10 | (var_r0_4 >> 0xC);
                         }
                         sp18 += 2;
-                        M2C_FIELD(sp74, s8 *, 1) = (s8) (var_r0_4 >> 4);
+                        M2C_FIELD(sp74, u8 *, 1) = (u8) (var_r0_4 >> 4);
                         sp74 = sp74 + 1 + 1;
                         goto block_42;
                     }
@@ -290,10 +290,10 @@ block_31:
 block_42:
                 sp18 += 2;
                 var_r2_2 = sp6C;
-                var_ip = 0;
                 M2C_FIELD(sp74, u8 *, 0) = (var_r0_4 * 0x10) | ((s32) (sp48 - 1) >> 8);
-                M2C_FIELD(sp74, s8 *, 1) = (s8) (sp48 - 1);
+                M2C_FIELD(sp74, u8 *, 1) = (u8) (sp48 - 1);
                 sp74 = sp74 + 1 + 1;
+                var_ip = 0;
                 if (!(sp28 <= 0U)) {
 loop_45:
                     temp_r0_2 = M2C_FIELD(&sp38, u16 *, 2);
@@ -317,7 +317,7 @@ block_48:
                     *temp_sl = (s16) var_sb;
                     M2C_FIELD((temp_r5 + (var_sb * 2)), s16 *, 0) = -1;
                     if (!(temp_r0_2 != 0x1000)) {
-                        M2C_FIELD(&sp38, u16 *, 0) = (temp_r1 + 1) & ~0x1F000;
+                        M2C_FIELD(&sp38, u16 *, 0) = (u8)((temp_r1 + 1) & ~0x1F000);
                     } else {
                         M2C_FIELD(&sp38, u16 *, 2) = (u16) (M2C_FIELD(&sp38, u16 *, 2) + 1);
                     }
@@ -366,7 +366,7 @@ block_64:
             if (sp3A != 0x1000) {
                 sp3A += 1;
             } else {
-                sp38 = (sp38 + 1) & ~0x1F000;
+                sp38 = (sp38 + 1) & (u8)~0x1efc0;
             }
             temp_r1_2 = *sp6C;
             sp6C += 1;

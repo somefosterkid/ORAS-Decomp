@@ -73,17 +73,22 @@ extern "C" void sub_DllBattle_00080D70(undefined4 param_1,u8 *param_2,u8 *param_
     float fStack_50 [3];
     float fStack_40 [7];
     int auStack_24 [2];
+    float h3;
     iVar3 = *(int *)(param_3 + 0xc);
-    u8 * param_2_in = param_2;
+    u8 * h6 = param_2;
+    u8 * param_2_in = h6;
     iVar7 = *(int *)(param_3 + 8) - *(int *)(param_3 + 4);
     sub_DllBattle_00001C50(param_1,fStack_40,1);
     sub_DllBattle_00000578(param_1,auStack_24,1);
-    iVar6 = param_2_in + iVar3 * 4;
-    fStack_40[0] = fStack_40[0] * 0.017453292;
+    f32 h0 = 0.017453292;
+    s32 h4 = iVar3 * 4;
+    fStack_40[0] = h0 * fStack_40[0];
     fStack_40[1] = fStack_40[1] * 0.017453292;
+    iVar6 = param_2_in + h4;
     fStack_40[2] = fStack_40[2] * 0.017453292;
-    iVar5 = *(int *)(iVar6 + 0x328);
     i = 0;
+    u32 h7 = *(int *)(iVar6 + 0x328);
+    iVar5 = h7;
     if (0 < iVar5) {
         do {
             piVar4 = *(int **)(*(int *)(iVar6 + 0x350) + i * 4);
@@ -92,7 +97,9 @@ extern "C" void sub_DllBattle_00080D70(undefined4 param_1,u8 *param_2,u8 *param_
                 pfVar1 = (float *)(**(code **)(*piVar4 + 0x4c))(piVar4);
                 fStack_50[0] = fStack_50[0] + *pfVar1;
                 fStack_50[1] = fStack_50[1] + pfVar1[1];
-                fStack_50[2] = fStack_50[2] + pfVar1[2];
+                float h5 = fStack_50[2];
+                h3 = pfVar1[2];
+                fStack_50[2] = h5 + h3;
                 if (iVar7 == 0) {
                     (**(code **)(*piVar4 + 0x58))(piVar4,fStack_50);
                 } else {

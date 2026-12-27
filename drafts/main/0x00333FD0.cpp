@@ -33,47 +33,55 @@ static __forceinline void SetPairs(Unk_sub_00333FD0_Channel *channel, Unk_sub_00
     channel->m_b4 = second;
     channel->m_ac = first;
 }
-extern "C" void sub_main_00333FD0(Unk_sub_00333FD0_Voice *self) {
-    f32 pitch;
-    f32 volume;
-    f32 pan;
-    f32 surroundPan;
-    f32 span;
-    s32 filterType;
-    f32 filterValue;
-    f32 filterValue_c;
-    f32 lpf;
+static __forceinline void Step1(Unk_sub_00333FD0_Voice *self, f32 volume, f32 pan, f32 *send, f32 pitch_in, u8 *mix) {
     s32 i;
-    if (self->m_9c != 0) {
-        pitch = self->m_18 * self->m_88;
-        volume = self->m_14;
-        pan = self->m_1c + self->m_60 * ChannelPan(self->m_91);
-        f32 pitch_in = pitch;
-        surroundPan = self->m_20 + ChannelSurroundPan(self->m_92);
-        span = self->m_24 + (f32)(self->m_96 - 0x40) * (1.0f / 64.0f);
-        filterType = self->m_97;
-        filterValue = (f32)self->m_98 * (1.0f / 127.0f);
-        if (self->m_2c != -1) {
-            filterType = self->m_2c;
-            filterValue = self->m_28;
-        }
-        f32 send[2];
-        u8 mix[2];
-        filterValue_c = filterValue;
-        lpf = self->m_30 + ((f32)self->m_93 * (1.0f / 127.0f) - 1.0f);
-        mix[0] = self->m_94;
-        mix[1] = self->m_95;
-        for (i = 0; i < 2; i++) {
+    i = 0;
+        for (;;) {
+            if (i >= 2) {
+                break;
+            }
             send[i] = 0.0f;
             send[i] += (f32)mix[i] * (1.0f / 127.0f);
             send[i] += sub_main_001911DC(reinterpret_cast<Unk_sub_main_001911DC_Arg0_Arr *>(self), (u8)i);
+            i++;
         }
         self->m_9c->m_18c = self->m_34;
         self->m_9c->m_18d = self->m_35;
         self->m_9c->m_138 = volume;
         self->m_9c->m_13c = pitch_in;
         self->m_9c->m_140 = pan;
-        self->m_9c->m_148 = span;
+}
+extern "C" void sub_main_00333FD0(Unk_sub_00333FD0_Voice *self) {
+    f32 volume;
+    f32 pitch;
+    f32 span;
+    f32 pan;
+    f32 filterValue;
+    f32 filterValue_c;
+    s32 i;
+    if (self->m_9c != 0) {
+        pitch = self->m_18 * self->m_88;
+        volume = self->m_14;
+        pan = self->m_1c + self->m_60 * ChannelPan(self->m_91);
+        f32 send[2];
+        f32 pitch_in = pitch;
+        f32 surroundPan = self->m_20 + ChannelSurroundPan(self->m_92);
+        span = self->m_24 + (f32)(self->m_96 - 0x40) * (1.0f / 64.0f);
+        s32 filterType = self->m_97;
+        filterValue = (f32)self->m_98 * (1.0f / 127.0f);
+        f32 h0 = self->m_28;
+        if (self->m_2c != -1) {
+            filterType = self->m_2c;
+            filterValue = h0;
+        }
+        u8 mix[2];
+        filterValue_c = filterValue;
+        f32 lpf = self->m_30 + ((f32)self->m_93 * (1.0f / 127.0f) - 1.0f);
+        mix[0] = self->m_94;
+        mix[1] = self->m_95;
+        Step1(self, volume, pan, send, pitch_in, mix);
+        Unk_sub_00333FD0_Voice * h1 = self;
+        h1->m_9c->m_148 = span;
         sub_main_00191000(reinterpret_cast<Unk_sub_00191000_Arg0 *>(self->m_9c), filterType, filterValue_c);
         self->m_9c->m_150 = lpf;
         self->m_9c->m_154 = send[0];

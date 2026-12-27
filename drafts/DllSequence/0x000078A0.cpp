@@ -1,18 +1,22 @@
 //@flags: fpreg
 //! DllSequence:0x000078A0 sub_DllSequence_000078A0
+// twin of DllSequence:0x0000BFD0 sub_DllSequence_0000BFD0 (tools/g6/twinxfer.py, distance 0)
+#include "Vec3Op.h"
 #include "types.h"
 #include "Vec3.h"
 #include "DllSequence/Unk_SeqVec3.h"
 #include "DllSequence/Unk_DllSequence_vtable_00017FA8.h"
-
 extern "C" void sub_DllSequence_000003E8(void *a0, Vec3 *a1);
-
-// slot 8: reads the vector at the first frame, then the step per frame to the vector to reach
 extern "C" void sub_DllSequence_000078A0(Unk_DllSequence_vtable_00017FA8 *self) {
-    if (self->m_1c != self->m_20) {
-        sub_DllSequence_000003E8(self->m_10[self->m_18].m_8, &self->m_44);
-        Vec3 t = self->m_2c;
-        Unk_SeqVec3 d(t.x - self->m_44.x, t.y - self->m_44.y, t.z - self->m_44.z);
-        self->m_38 = Unk_SeqVec3Div(d, (f32)(s32)(self->m_20 - self->m_1c));
+    Unk_DllSequence_vtable_00017FA8*self_c = self;
+    
+    s32 h0_1 = self_c->m_1c;
+    if (h0_1 != self_c->m_20) {
+        sub_DllSequence_000003E8(self_c->m_10[self_c->m_18].m_8, &self_c->m_44);
+        Vec3 h0_1 = self_c->m_44;
+        Vec3Op_val_loc_k_ctor d = Vec3Op_val_loc_k_ctor(Vec3(self_c->m_2c)) - h0_1;
+        s32 h0_0 = self_c->m_20;
+        Vec3Op_val_loc_k_ctor h0_2 = d;
+        self_c->m_38 = h0_2 / (f32)(s32)(h0_0 - self_c->m_1c);
     }
 }

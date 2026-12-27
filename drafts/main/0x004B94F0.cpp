@@ -36,13 +36,12 @@ static __forceinline u32 ModOf(u32 a, const u32 &b) {
 extern "C" f32 sub_main_004B94F0(const CurveRef* curve, u32 index, u32 arg, f32 base, f32 scale, f32 frame) {
     f32 elapsed = frame - base;
     const Unk_CurveWave* wave = reinterpret_cast<const Unk_CurveWave*>(curve->m_00);
+    f32 h11 = base;
     if (wave == 0) {
-        if (frame < base || scale <= 0.0f) {
-            return 0.0f;
-        }
-        return elapsed;
+        return frame < h11 || scale <= 0.0f ? 0.0f : elapsed;
     }
-    switch (wave->m_type) {
+    u32 h8 = wave->m_type;
+    switch (h8) {
     case 0x40000000:
         {
             if (base > frame) {
@@ -53,27 +52,37 @@ extern "C" f32 sub_main_004B94F0(const CurveRef* curve, u32 index, u32 arg, f32 
             }
             const u32* period = &wave->m_period;
             u32 n = *period;
+            f32 h9 = 0.0f;
             if (n == 0) {
-                return 0.0f;
+                return h9;
             }
             f32 t = elapsed;
-            if (wave->m_isRandomPhase != 0) {
+            u8 h1 = wave->m_isRandomPhase;
+            if (h1 != 0) {
                 t = (f32)ModOf(SeedOf_1(index, arg, base), n) + t;
             }
-            return wave->m_amplitude * (sub_main_00177534(t, (f32)n) / (f32)*period);
+            u32 h3 = n;
+            f32 h6 = wave->m_amplitude;
+            f32 h2 = sub_main_00177534(t, (f32)h3) / (f32)*period;
+            return h6 * (h2);
         }
     case (s32)0x80000000:
-        if (frame < base || scale <= 0.0f) {
+        f32 h10 = base;
+        if (frame < h10 || scale <= 0.0f) {
             return 0.0f;
         }
-        return (elapsed / scale) * wave->m_amplitude;
+        f32 h5 = wave->m_amplitude;
+        f32 h0 = scale;
+        f32 h7 = elapsed / h0;
+        return (h7) * h5;
     case 0x20000000:
+        f32 h4 = 0.0f;
         {
-            f32 range = wave->m_amplitude;
-            if (range == 0.0f) {
+            elapsed = wave->m_amplitude;
+            if (elapsed == h4) {
                 return 0.0f;
             }
-            s32 val = (s32)(range + 1.0f);
+            s32 val = (s32)(elapsed + 1.0f);
             return (f32)(s32)ModOf(SeedOf_2(index, arg, base), val);
         }
     }

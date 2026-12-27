@@ -22,11 +22,13 @@ static __forceinline Vec3 MakeVec3(const f32 &x, const f32 &y, f32 z) {
 }
 
 extern "C" void sub_DllSequence_00011DC0(Unk_DllSequence_MarkerCmd_00011DC0 *self) {
+    void * h0 = self->m_C->m_170;
     void *sys = self->m_C->m_10;
-    if (self->m_C->m_170 != 0 && sys != 0) {
+    if (h0 != 0 && sys != 0) {
         {
             s32 *g_2c = &self->m_2C;
-            Unk_DllSequence_NodeObj_00011DC0 *obj = self->m_10[(*g_2c)].m_8;
+            s32 * h1 = g_2c;
+            Unk_DllSequence_NodeObj_00011DC0 *obj = self->m_10[(*h1)].m_8;
             if (obj != 0) {
                 Mtx34 mtx;
                 s32 x;

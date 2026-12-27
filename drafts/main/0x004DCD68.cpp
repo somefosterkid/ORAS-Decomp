@@ -24,6 +24,7 @@ static __forceinline void CopyVec(Vec3 &dst, const Vec3 &src) {
 }
 
 static __forceinline s32 SearchSlots(Unk_main_Owner_004DC430 *self, s32 id, Unk_main_Result_004DCD68 *result) {
+    s32 id_s2 = id;
     Unk_main_Info_004DC430 info;
     sub_main_0019C330(reinterpret_cast<void *>(id), &info);
     Unk_main_Slot_004DC430 *slots = self->m_828;
@@ -40,10 +41,11 @@ static __forceinline s32 SearchSlots(Unk_main_Owner_004DC430 *self, s32 id, Unk_
             return slots[i].m_1b0 != 0;
         }
     }
-    return sub_main_0019C358(self->m_8a0, id, result, 1);
+    return sub_main_0019C358(self->m_8a0, id_s2, result, 1);
 }
 
-static __forceinline s32 Find(Unk_main_Owner_004DC430 *self, s32 id, Unk_main_Result_004DCD68 *result) {
+static __forceinline s32 Find(Unk_main_Owner_004DC430 * const &self, s32 id, Unk_main_Result_004DCD68 * const &result) {
+    s32 id_s = id;
     Unk_main_Probe_004DCD68 probe;
     sub_main_0019C330(reinterpret_cast<void *>(id), &probe);
     if (probe.m_0 == 0) {
@@ -51,10 +53,10 @@ static __forceinline s32 Find(Unk_main_Owner_004DC430 *self, s32 id, Unk_main_Re
         CopyVec(pos, probe.m_4);
         Unk_main_Object_004DCD68 *obj = sub_main_0019C590(self->m_8a0, sub_main_0019C588(self->m_8a0, &pos));
         if (obj != 0 && obj->m_1c4 > 1) {
-            return sub_main_004DC430(self, id, result);
+            return sub_main_004DC430(self, id_s, result);
         }
     }
-    return SearchSlots(self, id, result);
+    return SearchSlots(self, id_s, result);
 }
 
 extern "C" s32 sub_main_004DCD68(Unk_main_Owner_004DC430 *self, s32 id, s32 *out) {

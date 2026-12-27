@@ -70,8 +70,9 @@ extern "C" void sub_DllBattle_0008AC28(undefined4 param_1, u8 *param_2, u8 *para
             iVar2 = *(int *)(iVar8 + 0xb8);
             uVar13 = *(undefined4 *)(iVar2 + 0x1c);
             uVar10 = (!(*(char *)(iVar8 + 0x138) == '\0')) ? *(undefined4 *)(iVar2 + 0x2c) : *(undefined4 *)(iVar2 + 0x20);
-            if (*(int *)(iVar8 + 0x128) != 0) {
-                sub_DllBattle_00000228(*(int *)(iVar8 + 0x128));
+            int * h0 = (int *)(iVar8 + 0x128);
+            if (*h0 != 0) {
+                sub_DllBattle_00000228(*h0);
                 *(undefined4 *)(iVar8 + 0x128) = 0;
             }
             if (*(int **)(iVar8 + 300) != (int *)0x0) {
@@ -90,7 +91,10 @@ extern "C" void sub_DllBattle_0008AC28(undefined4 param_1, u8 *param_2, u8 *para
             sub_DllBattle_00001CF8(iVar2, *(undefined4 *)(iVar8 + 0x128), uVar10, 0);
             uVar11 = (uint)*(byte *)(iVar2 + 0x26);
             if (uVar11 != 0) {
-                { undefined4 rc = sub_DllBattle_00001C70(uVar11 << 2,uVar10); uVar9 = rc; }
+                {
+                    undefined4 rc = sub_DllBattle_00001C70(uVar11 << 2,uVar10);
+                    uVar9 = rc;
+                }
                 *(undefined4 *)(iVar2 + 0x174) = uVar9;
                 sub_DllBattle_00001D00(&data_000E37C0,uVar11);
                 if ((int)uVar11 > 0) {
@@ -111,11 +115,14 @@ extern "C" void sub_DllBattle_0008AC28(undefined4 param_1, u8 *param_2, u8 *para
                     }
                 }
             }
-            { int c88_0 = *(int *)(iVar8 + 300); *(uint *)(c88_0 + 0x140) = *(uint *)(*(int *)(iVar8 + 300) + 0x140) | 0x10; }
+            {
+                int c88_0 = *(int *)(iVar8 + 300);
+                *(uint *)(c88_0 + 0x140) = *(uint *)(*(int *)(iVar8 + 300) + 0x140) | 0x10;
+            }
             *(f32 *)(*(int *)(iVar8 + 300) + 0x128) = fStore;
             *(undefined1 *)(iVar8 + 0x4c) = 1;
             if (iStack_38 != -1) {
-*(bool *)(iVar8 + 0x130) = *(undefined4 *)aiStack_34 != 0;
+                *(bool *)(iVar8 + 0x130) = *(undefined4 *)aiStack_34 != 0;
                 (**(code **)(**(int **)(iVar8 + 300) + 0x18))(*(int **)(iVar8 + 300),iStack_38 + 2);
                 sub_DllBattle_00001D08(*(int *)(iVar8 + 300), fArg);
                 *(f32 *)(*(int *)(iVar8 + 300) + 0x128) = fStore;

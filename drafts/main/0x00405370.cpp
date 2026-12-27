@@ -23,11 +23,10 @@ extern "C" void sub_main_0014DA0C(void *gfx, f32 v);
 
 static __forceinline void Part1(Vec4 *taps_1) { taps_1 [ 0 ] . y = 0 ; taps_1 [ 1 ] . y = 0.002f ; }
 extern "C" void sub_main_00405370(Unk_sub_main_00405370_Arg0 *self, Unk_Rec8_003821DC pos) {
-    void *table;
     void *tex = sub_main_00117514(self->m_8);
     {
         Unk_sub_main_00405370_Desc desc;
-        table = sub_main_004C8860(tex);
+        void *table = sub_main_004C8860(tex);
         desc.m_20 = sub_main_004C882C(sub_main_004C896C(table, sub_main_004C886C(tex, 0)));
         desc.m_18 = 0x30000;
         sub_main_0038CDCC(self->m_48, pos, 2, &desc, 0, 0);
@@ -65,7 +64,7 @@ extern "C" void sub_main_00405370(Unk_sub_main_00405370_Arg0 *self, Unk_Rec8_003
     s32 k_4 = 0x100;
     s32 k_5 = 0;
     f32 k_6 = 0.3f;
-    s32 k_7 = 0x30000;
+    bool k_7 = 0x30000;
     s32 k_8 = 0;
     s32 k_9 = 2;
     s32 k_10 = 0;
@@ -81,12 +80,14 @@ extern "C" void sub_main_00405370(Unk_sub_main_00405370_Arg0 *self, Unk_Rec8_003
     bind.m_8 = 4;
     bind.m_c = 1;
     bind.m_10 = &surface;
+    void * h0 = self->m_48;
     sub_main_0038D97C(self->m_48, pos, &bind, tex, 0x20000);
     sub_main_0038A15C(self->m_48, 0.0f, 0.0f, 0.0f, 0.0f);
     v.x = 0.5f;
     v.y = 0.5f;
     v.z = 0.0f;
     v.w = 1.0f;
-    sub_main_0014DA28(self->m_48, &v);
+    void * arg1_0 = h0;
+    sub_main_0014DA28(arg1_0, &v);
     sub_main_0014DA0C(self->m_48, 0.8f);
 }

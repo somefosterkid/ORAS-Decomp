@@ -112,12 +112,12 @@ extern "C" void sub_main_00472A18(u8 *arg0, u32 arg1, s32 arg2, s32 arg3, s32 ar
     s32 spC;
     s32 sp10;
     f32 temp_s17;
-    s32 temp_fp;
     s32 temp_r8;
     u8 var_r1;
     u8 **temp_r0_10;
     u8 **temp_r0_11;
     u8 **temp_r0_12;
+    s32 temp_fp;
     u8 **temp_r0_13;
     u8 **temp_r0_14;
     u8 **temp_r0_15;
@@ -158,7 +158,7 @@ extern "C" void sub_main_00472A18(u8 *arg0, u32 arg1, s32 arg2, s32 arg3, s32 ar
     spC = arg3;
     temp_r8 = M2C_FIELD(&arg4, s32 *, 0);
     temp_fp = M2C_FIELD(&arg4, s32 *, 4);
-    temp_r0 = M2C_FIELD(arg0_c, u8 **, 0x20);
+    temp_r0 = M2C_FIELD(arg0_c, u8 **, 0x10);
     if (temp_r0 != 0) {
         if (sub_main_003ADDB0(temp_r0, arg1 + 2) != 0) {
             temp_r0_2 = M2C_FIELD(arg0_c, u8 **, 0x20);
@@ -201,6 +201,7 @@ extern "C" void sub_main_00472A18(u8 *arg0, u32 arg1, s32 arg2, s32 arg3, s32 ar
             if (temp_r0_10 != 0) {
                 M2C_FIELD(*temp_r0_10, s32 (**)(u8 **, s32, s32), 0xC0)(temp_r0_10, 1, 0);
             }
+            s32 h0 = temp_r8;
             if ((u32) M2C_FIELD(arg0, u32 *, 0x40) > arg1) {
                 if (arg2 == 0) {
                     M2C_FIELD(arg0_c, s8 *, 0x351) = 0;
@@ -262,7 +263,7 @@ extern "C" void sub_main_00472A18(u8 *arg0, u32 arg1, s32 arg2, s32 arg3, s32 ar
                     M2C_FIELD(arg0, s8 *, 0x353) = 0;
                 } else {
                     temp_r0_31 = M2C_FIELD(arg0, u8 ***, 0x1D0);
-                    M2C_FIELD(*temp_r0_31, s32 (**)(u8 **, s32, s32), 0xC0)(temp_r0_31, 2, temp_r8);
+                    M2C_FIELD(*temp_r0_31, s32 (**)(u8 **, s32, s32), 0xC0)(temp_r0_31, 2, h0);
                     temp_r0_32 = M2C_FIELD(arg0_c, u8 ***, 0x1D0);
                     M2C_FIELD(*temp_r0_32, s32 (**)(u8 **, s32, s32), 0x100)(temp_r0_32, 0, 2);
                     temp_r0_33 = M2C_FIELD(arg0_c, u8 ***, 0x1D0);

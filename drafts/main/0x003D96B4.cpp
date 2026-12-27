@@ -92,9 +92,10 @@ extern "C" void sub_main_003D96B4(s16 arg0) {
     u8 *temp_r1_2;
     var_r2 = 0;
 loop_1:
-    u32 var_r2_in_2 = var_r2;
-    u16 var_r2_in = var_r2_in_2;
-    if (M2C_FIELD(((u32 **)((u8 *)(&data_006306CC) + (var_r2_in * 8))), s32 *, 4) == 0) {
+    u32 var_r2_in_2 = (s8)var_r2;
+    s16 var_r2_in = var_r2_in_2;
+    s16 h0 = var_r2_in;
+    if (M2C_FIELD(((u32 **)((u8 *)(&data_006306CC) + (h0 * 8))), s32 *, 4) == 0) {
         goto block_4;
     }
     var_r2 += 1;

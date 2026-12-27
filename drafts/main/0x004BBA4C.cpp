@@ -130,11 +130,15 @@ extern "C" void sub_main_004BBA4C(Unk_NwBoneSrcOwner *owner, Unk_NwBoneXformSet 
         const Unk_NwBoneSrc *src = &owner->m_70[i];
         const Unk_NwBoneSrc *src_s = src;
         dst->m_4 = src_s->m_8;
-        nw::math::LocRot(&dst->m_10, true, NW_MATH_RAD_TO_FIDX(src->m_14.x), NW_MATH_RAD_TO_FIDX(src->m_14.y), NW_MATH_RAD_TO_FIDX(src->m_14.z));
+        f32 h3 = src->m_14.z;
+        f32 h1 = src->m_14.y;
+        nw::math::LocRot(&dst->m_10, true, NW_MATH_RAD_TO_FIDX(src->m_14.x), NW_MATH_RAD_TO_FIDX(h1), NW_MATH_RAD_TO_FIDX(h3));
         const Unk_NwBoneSrc * src_in = src;
         Mtx34 trans = {{{1.0f, 0.0f, 0.0f, src_in->m_20.x}, {0.0f, 1.0f, 0.0f, src_in->m_20.y}, {0.0f, 0.0f, 1.0f, src_in->m_20.z}}};
         sub_00195BF8(&dst->m_10, &trans, &dst->m_10);
-        dst->m_0 = src->m_0;
-        set->m_c[i].m_0 |= 2;
+        s32 h2 = src->m_0;
+        dst->m_0 = h2;
+        Unk_NwBoneXform * h0 = set->m_c;
+        h0[i].m_0 |= 2;
     }
 }

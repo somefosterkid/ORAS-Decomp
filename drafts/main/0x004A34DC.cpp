@@ -186,14 +186,17 @@ static inline void AddB(Unk_main_vtable_005E1C5C *self, Unk_main_vtable_005DE60C
 
 extern "C" void sub_main_004A34DC(Unk_main_vtable_005E1C5C *self, Unk_main_vtable_005DE60C *a1, Unk_main_vtable_005DE60C *a2) {
     s16 slot5;
-    Unk_main_vtable_005DE60C * a1_l = a1;
+    Unk_main_vtable_005DE60C * h2 = a1;
+    Unk_main_vtable_005DE60C * a1_l = h2;
     Unk_main_vtable_005DE60C * a2_l = a2;
+    Unk_main_vtable_005E1C5C * h0 = self;
     if (self->m_1418.m_4[12] != -1) {
         AddA(self, a1_l, a2_l);
     } else if (self->m_1418.m_4[13] != -1) {
-        AddB(self, a1_l, a2_l);
+        AddB(h0, a1_l, a2_l);
     } else if (NoneBut<4>(self->m_1418.m_4)) {
-        sub_main_004A116C(self, a1_l, a2_l);
+        Unk_main_vtable_005E1C5C * h1 = self;
+        sub_main_004A116C(h1, a1_l, a2_l);
     } else if (NoneBut<5>(self->m_1418.m_4)) {
         sub_main_004A1E6C(self, a1_l, a2_l, 2);
     } else {
@@ -203,7 +206,8 @@ extern "C" void sub_main_004A34DC(Unk_main_vtable_005E1C5C *self, Unk_main_vtabl
         if (slot6 == -1) {
             has = 0;
         }
-        if (slot3 == -1 && has) {
+        s32 h3 = has;
+        if (slot3 == -1 && h3) {
             sub_main_004A3090(self, a1_l, a2_l);
             sub_main_004A3DAC(self, a1_l, a2_l);
         } else {

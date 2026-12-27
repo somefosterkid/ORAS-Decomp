@@ -26,6 +26,7 @@ static inline void Forms_b_DllUSGymEsper_00000300_r(void* chara, GymEsperStep* s
     Appear(self->m_20, &q);
 }
 extern "C" bool sub_DllUSGymEsper_00000300(GymEsperStep* self) {
+    GymEsperView view;
     bool done = false;
     if (f_DllUSGymEsper_00000180(self->m_18) == 0) {
         return true;
@@ -151,7 +152,6 @@ extern "C" bool sub_DllUSGymEsper_00000300(GymEsperStep* self) {
         }
     }
     {
-        GymEsperView view;
         f_DllUSGymEsper_00000230(self->m_28, &view.m_pos);
     }
     return done;

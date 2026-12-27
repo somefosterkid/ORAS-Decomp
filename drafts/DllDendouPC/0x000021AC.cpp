@@ -118,6 +118,8 @@ extern "C" s32 sub_DllDendouPC_000030E0(u8 *, u8 *);
 
 
 extern "C" void sub_DllDendouPC_000021AC(int unused_g6, u8 * arg0) {
+    bool h5 = M2C_FIELD(unused_g6, u8 *, 0xC) == 1;
+    u8 * h1 = arg0;
     s32 temp_r0_8;
     s32 var_r4;
     u8 temp_r0_5;
@@ -133,7 +135,7 @@ extern "C" void sub_DllDendouPC_000021AC(int unused_g6, u8 * arg0) {
     u8 *temp_r4_2;
     u8 *temp_r5;
     u8 *temp_r6;
-    if (M2C_FIELD(unused_g6, u8 *, 0xC) == 1) {
+    if (h5) {
         goto block_40;
     }
     var_r4 = 0;
@@ -149,7 +151,8 @@ loop_2:
     goto block_9;
 block_5:
     temp_r0_2 = M2C_FIELD(arg0, u8 ***, 0x10);
-    if (M2C_FIELD(*temp_r0_2, s32 (**)(u8 **, s32), 0xC)(temp_r0_2, var_r4) == 0) {
+    s8 h0 = M2C_FIELD(*temp_r0_2, s32 (**)(u8 **, s32), 0xC)(temp_r0_2, var_r4) == 0;
+    if (h0) {
         goto block_14;
     }
     sub_DllDendouPC_000003A0(M2C_FIELD(arg0, u8 ***, 0x10), M2C_FIELD(temp_r6, s32 *, 0xC), 0, 0);
@@ -163,7 +166,8 @@ block_7:
         goto block_9;
     }
     sub_DllDendouPC_000003A8(M2C_FIELD(arg0, u8 ***, 0x10), var_r4, M2C_FIELD(temp_r6, s32 *, 0xC), 0, 0);
-    M2C_FIELD(temp_r6, u8 *, 0x11) = 0U;
+    u8 * h3 = temp_r6;
+    M2C_FIELD(h3, u8 *, 0x11) = 0U;
 block_9:
     var_r4 += 1;
     if (var_r4 < 6) {
@@ -200,7 +204,8 @@ block_15:
 block_17:
     goto block_20;
 block_18:
-    if (sub_DllDendouPC_000030E0(temp_r5, temp_r4) == 0) {
+    u8 * h4 = temp_r5;
+    if (sub_DllDendouPC_000030E0(h4, temp_r4) == 0) {
         goto block_20;
     }
     sub_DllDendouPC_000003C0(M2C_FIELD(temp_r4, s32 *, 0xC), M2C_FIELD(temp_r5, s32 *, 0x10), 0, M2C_FIELD(temp_r4, s32 *, 0x14) + 3, 0, 0);
@@ -225,7 +230,8 @@ block_24:
     if (temp_r1 == 0) {
         goto block_31;
     }
-    if (M2C_FIELD(temp_r1, u8 *, 0x344) == 0) {
+    s8 h6 = M2C_FIELD(temp_r1, u8 *, 0x344);
+    if (h6 == 0) {
         goto block_28;
     }
     if (M2C_FIELD(temp_r0_6, u8 *, 0x29) == 0) {
@@ -243,7 +249,7 @@ block_31:
     sub_DllDendouPC_000003C8(M2C_FIELD(arg0, s32 *, 0xB4), 0);
     goto block_33;
 block_32:
-    sub_DllDendouPC_000003C8(M2C_FIELD(arg0, s32 *, 0xB4));
+    sub_DllDendouPC_000003C8(M2C_FIELD(h1, s32 *, 0xB4), temp_r0_6);
     M2C_FIELD(arg0, u8 *, 0xBC) = 0U;
     M2C_FIELD(arg0, u8 *, 0xBD) = 1U;
 block_33:
@@ -258,7 +264,8 @@ block_33:
     if (temp_r0_7 == 0) {
         goto block_37;
     }
-    if (M2C_FIELD(temp_r0_7, u8 *, 0x344) == 0) {
+    u8 h2 = M2C_FIELD(temp_r0_7, u8 *, 0x344);
+    if (h2 == 0) {
         goto block_37;
     }
     if (M2C_FIELD(temp_r1_2, u8 *, 0x29) == 0) {

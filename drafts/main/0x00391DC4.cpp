@@ -88,6 +88,7 @@ struct LPool {
     LNode *first; u8 *base; LBits *map; u8 pad2[0x34-0x2c]; void (*dtor)(LNode *, s32); u8 pad3[0x40-0x38]; s32 arg;
 };
 static __forceinline void Piece1(LNode *n) { n -> prev -> next = n -> next ; n -> next -> prev = n -> prev ; }
+static __forceinline LNode *Each1(LNode *n, LPool *p) { LNode * next = n -> next ; s32 const & c0 = 0 ; * ( s32 * ) ( ( u8 * ) n -> owner + 0x140 ) = c0 ; LNode * next_in = next ; Piece1 ( n ) ; u32 idx = ( ( u32 ) ( ( u8 * ) n - p -> base ) / 0x18 ) ; LNode * n_in = n ; p -> dtor ( n_in , p -> arg ) ; n -> prev = 0 ; n -> next = 0 ; if ( p -> map -> count > idx ) { p -> map -> bits [ idx >> 3 ] &= ~ ( 1 << ( idx & 7 ) ) ; } n = next_in ; p -> count -- ; return n; }
 extern "C" void sub_main_00391DC4(u8 *arg0) {
     s16 i;
     for (i = 0; *(s16 *)(arg0 + 0x1E) > i; i++) {
@@ -96,21 +97,7 @@ extern "C" void sub_main_00391DC4(u8 *arg0) {
         LNode *end = (LNode *)p->head;
         LNode *n = p->first;
         while (n != end) {
-            LNode *next = n->next;
-            s32 const &c0 = 0;
-            *(s32 *)((u8 *)n->owner + 0x140) = c0;
-            LNode * next_in = next;
-            Piece1(n);
-            u32 idx = ((u32)((u8 *)n - p->base) / 0x18);
-            LNode * n_in = n;
-            p->dtor(n_in, p->arg);
-            n->prev = 0;
-            n->next = 0;
-            if (p->map->count > idx) {
-                p->map->bits[idx >> 3] &= ~(1 << (idx & 7));
-            }
-            n = next_in;
-            p->count--;
+            n = Each1(n, p);
         }
     }
 }

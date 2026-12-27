@@ -103,20 +103,21 @@ static __forceinline bool TileHit(const Unk_sub_DllUSSecretBase_0000781C_Obj *ob
 
 // the list the caller fills: header words, 25 entries of 12 bytes, then a u16 terminator
 static __forceinline void ResetList(Unk_SecretBaseIconList *out) {
+    Unk_SecretBaseIconList *out_s = out;
     u8 *entry = (u8 *)out + 0x14;
     M2C_FIELD(out, u32 *, 4) = 0;
-    M2C_FIELD(out, s16 *, 8) = 0;
-    M2C_FIELD(out, s16 *, 0xA) = 0;
-    M2C_FIELD(out, f32 *, 0xC) = 0.0f;
-    M2C_FIELD(out, s8 *, 0x10) = 9;
+    M2C_FIELD(out_s, s16 *, 8) = 0;
+    M2C_FIELD(out_s, s16 *, 0xA) = 0;
+    M2C_FIELD(out_s, f32 *, 0xC) = 0.0f;
+    M2C_FIELD(out_s, s8 *, 0x10) = 9;
     for (u32 i = 0; i < 25; i++) {
         M2C_FIELD(entry, s16 *, 0) = 0;
         M2C_FIELD(entry, s16 *, 2) = 0;
-        M2C_FIELD(entry, s8 *, 4) = 9;
+        { s8 *at_7 = &M2C_FIELD(entry, s8 *, 4); *at_7 = 9; }
         M2C_FIELD(entry, s32 *, 8) = 0;
         entry += 12;
     }
-    M2C_FIELD(out, s16 *, 0x140) = 0;
+    M2C_FIELD(out_s, s16 *, 0x140) = 0;
 }
 
 static inline Unk_SecretBaseIconList * Forms_DllUSSecretBase_00005048(Unk_SecretBaseIconList *out) {

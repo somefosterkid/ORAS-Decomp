@@ -1,4 +1,4 @@
-//@flags: O2
+//@flags: fpregO2
 //! 0x004DBF48 sub_main_004DBF48
 #include "types.h"
 #include <math.h>
@@ -25,12 +25,15 @@ extern "C" f32 sub_main_003F04B0(f32 x)
     return x;
 }
 extern "C" u32 sub_main_004DBF48(u8 *param_1, float in_s0) {
+    float h2 = in_s0;
     Unk_main_004DBF48 *param_1_t = (Unk_main_004DBF48 *)param_1;
-    f32 in_s0_t = (f32)in_s0;
+    f32 h0 = 3.0f * param_1_t->m_20;
+    f32 h1 = param_1_t->m_24;
+    f32 in_s0_t = (f32)h2;
     f32 fVar2;
     f32 fVar3;
-    fVar3 = 3.0f * param_1_t->m_20;
-    fVar2 = in_s0_t - param_1_t->m_24;
+    fVar3 = h0;
+    fVar2 = in_s0_t - h1;
     if (param_1_t->m_1c != 0) {
         fVar2 = sub_main_003F04B0(fVar2);
     }

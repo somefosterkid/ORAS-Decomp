@@ -172,14 +172,12 @@ static __forceinline void Step2(u8 *arg0_self, s32 *twinVec) {
     u8 *ptr2 = M2C_FIELD(arg0_self, u8 **, 8);
     M2C_FIELD(*temp_r0_6, s32 (**)(u8 **, s32, s32, s32, s32, s32, s32), 0x108)(temp_r0_6, M2C_FIELD(M2C_FIELD(arg0_self, u8 **, 8), s32 *, 0x2C), M2C_FIELD(arg0_self, s32 *, 0x10), 0, 1, -2, 0);
 }
-extern "C" void sub_DllUSPassage_000020A4(u8 *arg0) {
-    u8 * arg0_self = arg0;
+static inline void Part_ub_DllUSPassage_000020A4(u8 *arg0, u8 *arg0_self, s32 var_r0) {
     s32 twinVec[4];
     s32 temp_r0_3;
     s32 temp_r1;
     s32 temp_r1_3;
     void *temp_r5;
-    s32 var_r0;
     s32 var_r0_2;
     s32 var_r0_3;
     s32 var_r5;
@@ -191,19 +189,13 @@ extern "C" void sub_DllUSPassage_000020A4(u8 *arg0) {
     u8 **temp_r0_13;
     u8 **temp_r0_14;
     u8 **temp_r0_15;
-    u8 **temp_r0_6;
     u8 **temp_r0_7;
     u8 **temp_r0_7_c;
     u8 **temp_r0_8;
     u8 **temp_r0_9;
-    u8 *temp_r0;
     u8 *temp_r0_2;
     u8 *temp_r0_4;
-    u8 *temp_r0_5;
     u8 *temp_r1_2;
-    temp_r0 = M2C_FIELD(arg0_self, u8 **, 8);
-    sub_DllUSPassage_000001F4(M2C_FIELD(arg0_self, s32 *, 0x1C), 0, M2C_FIELD(temp_r0, s32 *, 0x2C), -1, M2C_FIELD(temp_r0, s32 *, 0x24));
-    var_r0 = sub_DllUSPassage_0000023C(0x1C, M2C_FIELD(M2C_FIELD(arg0_self, u8 **, 8), void **, 4));
     if (var_r0 != 0) {
         var_r0 = sub_DllUSPassage_00000244();
     }
@@ -276,4 +268,14 @@ extern "C" void sub_DllUSPassage_000020A4(u8 *arg0) {
     sub_DllUSPassage_00000224(temp_r5, M2C_FIELD(arg0_self, u8 ***, 0xC), 0);
     sub_DllUSPassage_0000031C(M2C_FIELD(sub_DllUSPassage_000001D4(M2C_FIELD(arg0_self, u8 **, 8)), s32 *, 0xC), &twinVec[3]);
     M2C_FIELD(arg0_self, s32 *, 0x3C) = 0x100;
+}
+extern "C" void sub_DllUSPassage_000020A4(u8 *arg0) {
+    u8 * arg0_self = arg0;
+    s32 twinVec[4];
+    s32 var_r0;
+    u8 *temp_r0;
+    temp_r0 = M2C_FIELD(arg0_self, u8 **, 8);
+    sub_DllUSPassage_000001F4(M2C_FIELD(arg0_self, s32 *, 0x1C), 0, M2C_FIELD(temp_r0, s32 *, 0x2C), -1, M2C_FIELD(temp_r0, s32 *, 0x24));
+    var_r0 = sub_DllUSPassage_0000023C(0x1C, M2C_FIELD(M2C_FIELD(arg0_self, u8 **, 8), void **, 4));
+    Part_ub_DllUSPassage_000020A4(arg0, arg0_self, var_r0);
 }

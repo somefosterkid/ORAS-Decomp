@@ -28,9 +28,9 @@ __softfp Unk_DllBattle_vtable_000E5B80::Unk_DllBattle_vtable_000E5B80(Unk_main_H
     m_fc = 0;
     m_fd = 7;
     m_fe = 0x22;
+    void *mgr = m_1c;
     Unk_main_Heap *heapA = m_c;
     Unk_DllBattle_vtable_000E5E8C_Part *part = m_18;
-    void *mgr = m_1c;
     {
         Unk_main_vtable_005DD6F8 arc(heapA, 5, 1);
         m_ec = sub_DllBattle_00000B70(mgr, part, &arc, 6, 1, 0x2D);
@@ -42,8 +42,12 @@ __softfp Unk_DllBattle_vtable_000E5B80::Unk_DllBattle_vtable_000E5B80(Unk_main_H
         sub_DllBattle_00057C44(this, m_e8, 0x1E);
     }
     const Unk_DllBattle_PaneRec *recs = data_DllBattle_000DA41C.m_recs;
-    for (u32 i = 0; i < 5; i++) {
-        sub_DllBattle_000004F8(m_e8, recs[i].m_0, data_DllBattle_000DA41C.m_ids[recs[i].m_1], recs[i].m_4, recs[i].m_8);
+    u32 i = 0;
+    if (i < 5) {
+        do {
+            sub_DllBattle_000004F8(m_e8, recs[i].m_0, data_DllBattle_000DA41C.m_ids[recs[i].m_1], recs[i].m_4, recs[i].m_8);
+            i++;
+        } while (i < 5);
     }
     Unk_main_Heap *heap = m_c;
     m_f4 = new (heap) Unk_Tiny65_E(data_DllBattle_000DA504, 5, heap, 0, 1);

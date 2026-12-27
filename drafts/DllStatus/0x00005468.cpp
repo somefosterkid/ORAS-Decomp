@@ -109,58 +109,79 @@ extern "C" void sub_DllStatus_00005468(u8 *arg0, s32 arg1) {
     s32 temp_r4;
     s32 var_r5;
     u32 var_r4;
-  u8 * arg0_l = arg0;
-  s32 arg1_l = arg1;
-
+    u8 * h8 = arg0;
+    u8 * arg0_l = h8;
+    s32 arg1_l = arg1;
     temp_r4 = sub_DllStatus_00000200(arg0_l, 0);
     sub_DllStatus_00000260(arg0_l + 0x20);
     if (!(sub_DllStatus_00000330(arg1_l, 2) == 0)) {
         sub_DllStatus_000005D8(arg0_l + 0x14, temp_r4, 0);
-      M2C_FIELD(arg0_l, s32 *, 0x1C8) = 0;
-      { s32 *at_1 = &M2C_FIELD(arg0_l, s32 *, 0x1B8); *at_1 = 0; }
-      sub_DllStatus_00000278(arg0_l + 0x14, sub_DllStatus_00000200(arg0_l, 0), 1, &sp0);
-      M2C_FIELD(arg0_l, f32 *, 0xB4) = M2C_FIELD(&sp0, Vec3 *, 0x0).y;
-      temp_s0 = M2C_FIELD(&sp0, Vec3 *, 0x0).y + (f32) ((((u32) (M2C_FIELD(arg0_l, s32 *, 0x1C8) - 1) >> 2) * 0x28) - 0x9A);
-      M2C_FIELD(&sp0, Vec3 *, 0x0).y = temp_s0;
-      M2C_FIELD(arg0_l, f32 *, 0xB8) = temp_s0;
-      sub_DllStatus_00000238(arg0_l + 0x20, M2C_FIELD(arg0_l, f32 *, 0x1B4));
-      M2C_FIELD(arg0_l, s32 *, 0x1B8) = 0;
-      M2C_FIELD(arg0_l, s8 *, 0x1D0) = 0;
-      return;
+        M2C_FIELD(arg0_l, s32 *, 0x1C8) = 0;
+        {
+            s32 *at_1 = &M2C_FIELD(arg0_l, s32 *, 0x1B8);
+            *at_1 = 0;
+        }
+        u8 * h6 = arg0_l;
+        sub_DllStatus_00000278(h6 + 0x14, sub_DllStatus_00000200(h6, 0), 1, &sp0);
+        M2C_FIELD(arg0_l, f32 *, 0xB4) = M2C_FIELD(&sp0, Vec3 *, 0x0).y;
+        f32 h3 = (f32) ((((u32) (M2C_FIELD(arg0_l, s32 *, 0x1C8) - 1) >> 2) * 0x28) - 0x9A);
+        f32 h1 = M2C_FIELD(&sp0, Vec3 *, 0x0).y;
+        temp_s0 = h1 + h3;
+        M2C_FIELD(&sp0, Vec3 *, 0x0).y = temp_s0;
+        M2C_FIELD(arg0_l, f32 *, 0xB8) = temp_s0;
+        sub_DllStatus_00000238(arg0_l + 0x20, M2C_FIELD(arg0_l, f32 *, 0x1B4));
+        M2C_FIELD(arg0_l, s32 *, 0x1B8) = 0;
+        M2C_FIELD(arg0_l, s8 *, 0x1D0) = 0;
+        return;
     }
-      sub_DllStatus_000005E0(arg0_l + 0x14, temp_r4, 0);
-    var_r5 = 0;
+    sub_DllStatus_000005E0(arg0_l + 0x14, temp_r4, 0);
     var_r4 = 0;
+    var_r5 = 0;
     goto loop_5;
 loop_3:
-    if (var_r4 == 0x25) goto block_9;
-    if (var_r4 == 0x26) goto block_12;
+    if (var_r4 == 0x25) {
+        goto block_9;
+    }
+    if (var_r4 == 0x26) {
+        goto block_12;
+    }
 loop_5:
-    if (!(sub_DllStatus_000005E8(arg1_l, var_r4) == 0)) {
-      var_r5 += 1;
+    s32 h7 = arg1_l;
+    s32 h5 = h7;
+    if (!(sub_DllStatus_000005E8(h5, var_r4) == 0)) {
+        var_r5 += 1;
     }
     var_r4 += 1;
-    if (var_r4 < 0x2EU) goto loop_3;
+    if (var_r4 < 0x2EU) {
+        goto loop_3;
+    }
     M2C_FIELD(arg0_l, s32 *, 0x1C8) = var_r5;
-    sub_DllStatus_0000562C(arg0_l, arg1_l);
-    sub_DllStatus_00000278(arg0_l + 0x14, sub_DllStatus_00000200(arg0_l, 0), 1, &sp0);
-      temp_s0_2 = M2C_FIELD(&sp0, Vec3 *, 0x0).y + (f32) ((((u32) (M2C_FIELD(arg0_l, s32 *, 0x1C8) - 1) >> 2) * 0x28) - 0x9A);
-    M2C_FIELD(arg0_l, f32 *, 0xB4) = M2C_FIELD(&sp0, Vec3 *, 0x0).y;
+    u8 * h11 = arg0_l;
+    sub_DllStatus_0000562C(h11, h7);
+    u32 h9 = sub_DllStatus_00000200(arg0_l, 0);
+    sub_DllStatus_00000278(arg0_l + 0x14, h9, 1, &sp0);
+    f32 h0 = M2C_FIELD(&sp0, Vec3 *, 0x0).y;
+    f32 h4 = M2C_FIELD(&sp0, Vec3 *, 0x0).y;
+    temp_s0_2 = h4 + (f32) ((((u32) (M2C_FIELD(arg0_l, s32 *, 0x1C8) - 1) >> 2) * 0x28) - 0x9A);
+    M2C_FIELD(arg0_l, f32 *, 0xB4) = h0;
     M2C_FIELD(&sp0, Vec3 *, 0x0).y = temp_s0_2;
-    M2C_FIELD(arg0_l, f32 *, 0xB8) = temp_s0_2;
+    f32 h2 = temp_s0_2;
+    M2C_FIELD(arg0_l, f32 *, 0xB8) = h2;
     sub_DllStatus_00000238(arg0_l + 0x20, M2C_FIELD(arg0_l, f32 *, 0x1B4));
-    s32 const &c0 = 0; M2C_FIELD(arg0_l, s32 *, 0x1B8) = c0;
+    s32 const &c0 = 0;
+    M2C_FIELD(arg0_l, s32 *, 0x1B8) = c0;
     M2C_FIELD(arg0_l, s8 *, 0x1D0) = 0;
     return;
 block_9:
-    if (!(sub_DllStatus_000005F0(arg1_l, 0) == 0)) {
-      var_r5 += 1;
+    if (!(sub_DllStatus_000005F0(h7, 0) == 0)) {
+        var_r5 += 1;
     }
     var_r4 = 0x26;
     goto loop_3;
 block_12:
-    if (!(sub_DllStatus_000005F0(arg1_l, 1) == 0)) {
-      var_r5 += 1;
+    s32 h10 = sub_DllStatus_000005F0(h7, 1);
+    if (!(h10 == 0)) {
+        var_r5 += 1;
     }
     var_r4 = 0x27;
     goto loop_3;

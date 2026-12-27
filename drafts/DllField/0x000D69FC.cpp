@@ -90,6 +90,7 @@ extern "C" s32 sub_DllField_000039D8(s32, s32);
 extern s32 data_DllField_000FADB4;
 
 extern "C" u32 sub_DllField_000D69FC(u8 *arg0, s32 arg1, s32 arg2) {
+    s32 arg1_s = arg1;
     u8* arg0_c5;
     s32 sp0[1];
     s32 temp_r0;
@@ -101,13 +102,14 @@ extern "C" u32 sub_DllField_000D69FC(u8 *arg0, s32 arg1, s32 arg2) {
     u32 var_r4_2;
     u32 var_r8;
     u32 var_sb;
+    u8 * arg0_l = arg0;
     u32 var_sl = 0;
     s32 zero;
     var_r4 = arg1;
     if (arg1 > arg2) {
         goto block_17;
     }
-    arg0_c5 = arg0;
+    arg0_c5 = arg0_l;
     do {
         if (!(sub_DllField_000039D8(M2C_FIELD(arg0_c5, s32 *, 0xC), var_r4) != 0)) {
             var_sl += 1;
@@ -117,16 +119,17 @@ extern "C" u32 sub_DllField_000D69FC(u8 *arg0, s32 arg1, s32 arg2) {
     if (!(var_sl == 0)) {
         var_sb = 0;
         var_r4_2 = 0;
-        goto loop_7;
+    } else {
+        goto block_17;
     }
-    goto block_17;
-loop_7:
-    if (!(sub_DllField_000039D0(M2C_FIELD(arg0_c5, s32 *, 0xC), var_r4_2) == 0)) {
-        var_sb += 1;
-    }
-    var_r4_2 += 1;
-    if (var_r4_2 < 0x22U) {
-        goto loop_7;
+    for (;;) {
+        if (!(sub_DllField_000039D0(M2C_FIELD(arg0_c5, s32 *, 0xC), var_r4_2) == 0)) {
+            var_sb += 1;
+        }
+        var_r4_2 += 1;
+        if (var_r4_2 >= 0x22U) {
+            break;
+        }
     }
     var_r4_3 = 0;
     do {
@@ -135,16 +138,15 @@ loop_7:
         var_sb += temp_r0;
     } while ((u32) var_r4_3 < 0xABU);
     zero = 0;
-    var_r6 = zero;
+    var_r6 = (u16)zero;
     sp0[0] = zero;
-    u32 arg3_0 = var_sl;
-    var_r8 = sub_DllField_00000BF8(arg3_0);
-loop_13:
+    var_r8 = sub_DllField_00000BF8(var_sl);
+loop_13:;
     var_r4_4 = arg1;
-    if (arg1 > arg2) {
+    if (arg1_s > arg2) {
         goto block_29;
     }
-loop_14:
+loop_14:;
     if (sub_DllField_000039D8(M2C_FIELD(arg0_c5, s32 *, 0xC), var_r4_4) == 0) {
         goto block_18;
     }
@@ -154,15 +156,14 @@ loop_14:
             goto loop_14;
         }
         goto block_29;
-block_17:
+block_17:;
         var_r8 = sub_DllField_00000BF8(0xACU);
         goto block_28;
-block_18:
+block_18:;
         if (!(var_r8 == var_r6)) {
             var_r6 += 1;
             continue;
-        }
-        if (var_sb >= 0x14U) {
+        } else if (var_sb >= 0x14U) {
             var_r8 = (u32) var_r4_4;
             goto block_28;
         }
@@ -179,12 +180,13 @@ block_18:
                     goto block_28;
                 }
             }
-            if (sp0[0] == 0) {
+            switch (sp0[0]) {
+            case 0:
                 goto block_29;
             }
-block_28:
+block_28:;
             return var_r8;
-block_29:
+block_29:;
             var_r8 += 1;
             if (!(var_r8 < var_sl)) {
                 var_r8 = 0;

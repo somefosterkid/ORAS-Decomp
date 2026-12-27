@@ -67,9 +67,10 @@ extern "C" __softfp Unk_000B6174 *sub_DllField_000B6174(Unk_000B6174 *self, Unk_
         mem->m_48 = 1;
         mem->m_51 = 1;
         mem->m_53 = 1;
-        mem->m_50 = sub_DllField_00000620(self->m_64) ? 2 : 4;
+        if (sub_DllField_00000620(self->m_64)) mem->m_50 = 2; else mem->m_50 = 4;
+        Unk_000B6174_Mem * h0 = mem;
+        Unk_000B6174_Mem * mem_in = h0;
         Vec3 pos = data->m_3c;
-        Unk_000B6174_Mem * mem_in = mem;
         mem_in->m_18.x = pos.x;
         mem->m_18.z = pos.y;
         mem->m_18.w = pos.z;

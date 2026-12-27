@@ -86,9 +86,10 @@ template <class T, class U> static inline T M2C_bitcast(U x) { return sizeof(T) 
 extern "C" u8 *_ZN10Unk_KeyMap9FindEntryEjPiPh(...);
 
 extern "C" void _ZN10Unk_KeyMap6UpdateEji(s32 arg0, s32 arg1, u32 arg2) {
+    u32 h0 = arg2;
     s32 sp0;
     s8 sp4;
-    u32 sp8;
+    u8 sp8;
     s32 temp_r1_2;
     s32 var_r2;
     u32 temp_ip;
@@ -105,9 +106,14 @@ extern "C" void _ZN10Unk_KeyMap6UpdateEji(s32 arg0, s32 arg1, u32 arg2) {
         return;
     }
     temp_r1 = M2C_FIELD(temp_r0, u8 **, 0xC);
-    if (!((u32) M2C_FIELD(temp_r1, u32 *, 0) <= arg2)) {
+    u32 h3 = (u32) M2C_FIELD(temp_r1, u32 *, 0);
+    if (!(h3 <= arg2)) {
+        s32 h12 = 1;
+        u32 h2 = h0 & 7;
         temp_r1_2 = M2C_FIELD(temp_r1, s32 *, 4);
-        M2C_FIELD((temp_r1_2 + (arg2 >> 3)), s8 *, 0) = M2C_FIELD((temp_r1_2 + (arg2 >> 3)), u8 *, 0) & ~(1 << (arg2 & 7));
+        u32 h5 = h0;
+        s32 h10 = 3;
+        M2C_FIELD((temp_r1_2 + (h5 >> h10)), s8 *, 0) = M2C_FIELD((temp_r1_2 + (h5 >> 3)), u8 *, 0) & ~(h12 << (h2));
     }
     temp_r3 = M2C_FIELD(temp_r0, u8 **, 0xC);
     var_r2 = 0;
@@ -119,8 +125,12 @@ extern "C" void _ZN10Unk_KeyMap6UpdateEji(s32 arg0, s32 arg1, u32 arg2) {
         return;
     }
     do {
-        if (!(temp_ip <= var_r1)) {
-            if (!(((u8) M2C_FIELD((M2C_FIELD(temp_r3, s32 *, 4) + (var_r1 >> 3)), u8 *, 0) >> (var_r1 & 7)) & 1)) {
+        u32 h1 = temp_ip;
+        u8 * h4 = temp_r3;
+        if (!(h1 <= var_r1)) {
+            s32 h6 = var_r1 & 7;
+            u8 * h11 = h4;
+            if (!(((u8) M2C_FIELD((M2C_FIELD(h11, s32 *, 4) + (var_r1 >> 3)), u8 *, 0) >> (h6)) & 1)) {
                 goto block_7;
             }
             var_r2 += 1;
@@ -149,15 +159,19 @@ block_15:
     for (var_r1_3 = 0; temp_ip_in > var_r1_3; var_r1_3 += 1) {
         if (!(temp_ip_in <= var_r1_3)) {
             u8 * temp_r3_in = temp_r3;
-            if (((u8) M2C_FIELD((M2C_FIELD(temp_r3_in, s32 *, 4) + (var_r1_3 >> 3)), u8 *, 0) >> (var_r1_3 & 7)) & 1) {
-                if (!(&sp8 == 0)) {
+            u8 h13 = M2C_FIELD((M2C_FIELD(temp_r3_in, s32 *, 4) + (var_r1_3 >> 3)), u8 *, 0);
+            u32 h8 = var_r1_3 & 7;
+            if (((u8) h13 >> (h8)) & 1) {
+                s32 h9 = !(&sp8 == 0);
+                if (h9) {
                     sp8 = var_r1_3;
                 }
-                var_r1_2 = sp8;
+                s8 h7 = (s8)sp8;
+                var_r1_2 = h7;
                 goto block_12;
             }
         }
     }
-    var_r1_2 = sp8;
+    var_r1_2 = (s8)sp8;
     goto block_12;
 }

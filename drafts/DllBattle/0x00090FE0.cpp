@@ -23,7 +23,7 @@ extern "C" void sub_DllBattle_00090FE0(void *reader, Unk_DllBattle_vtable_000E57
     s32 to_c;
     Unk_DllBattle_vtable_000E57E0 *self_s = self;
     s32 len = arg_c->m_8 - arg_c->m_4;
-    s32 who;
+    u8 who;
     s32 from;
     s32 kind;
     Vec3 pos;
@@ -33,11 +33,15 @@ extern "C" void sub_DllBattle_00090FE0(void *reader, Unk_DllBattle_vtable_000E57
     sub_DllBattle_00000578(reader, &from, 1);
     sub_DllBattle_00000578(reader_s, &kind, 1);
     sub_DllBattle_00001C50(reader_s_s, &pos, 1);
-    sub_DllBattle_00000578(reader_s_s, &flags, 1);
+    void * h3 = reader_s_s;
+    sub_DllBattle_00000578(h3, &flags, 1);
     sub_DllBattle_00000578(reader_s_s, &mode, 1);
     Vec3 out;
     if (mode != 0) {
-        to = sub_DllBattle_0007466C(self, who, 0, 0);
+        s32 h0 = 0;
+        s32 h1 = h0;
+        s32 h2 = sub_DllBattle_0007466C(self, who, 0, h1);
+        to = h2;
         to_c = to;
         s32 src = sub_DllBattle_0007466C(self_s, from, 0, 0);
         Vec3 v0, v1;

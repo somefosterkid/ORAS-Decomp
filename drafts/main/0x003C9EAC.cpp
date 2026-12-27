@@ -91,53 +91,55 @@ extern s32 data_00581DB0;
 extern f32 data_005A4310;
 extern f32 data_005A5734;
 
+static inline u8 Part_sub_main_003C9EAC(f32 uninit_s16, f32 uninit_s17, f32 var_s2, f32 var_s3) {
+    f32 temp_s0;
+    f32 temp_s1;
+    u32 var_r0;
+    u32 var_r4 = 8;
+    if (!(fabsf(uninit_s16) <= data_005A4310)) {
+        if (fabsf(uninit_s17) <= data_005A4310) {
+            goto block_5;
+        } else {
+            var_r0 = 4;
+        }
+    } else {
+block_5:;
+        u32 var_r0_2 = 0;
+        do {
+            temp_s0 = fabsf(M2C_FIELD(((s32 *)((u8 *)(&data_00581DB0) + (var_r0_2 * 4))), f32 *, 0) - var_s3);
+            if (!(!(var_s2 > temp_s0))) {
+                var_s2 = temp_s0;
+                var_r4 = var_r0_2;
+            }
+            var_r0_2 += 1;
+        } while (var_r0_2 < 4U);
+        goto block_13;
+    }
+    do {
+        temp_s1 = fabsf(M2C_FIELD(((s32 *)((u8 *)(&data_00581DB0) + (var_r0 * 4))), f32 *, 0) - var_s3);
+        if (!(!(var_s2 > temp_s1))) {
+            var_s2 = temp_s1;
+            var_r4 = var_r0;
+        }
+        var_r0 += 1;
+    } while (var_r0 < 8U);
+block_13:;
+    if (!(var_r4 < 8U)) {
+        s32 kept = 0;
+        sub_00126174(kept, kept, kept);
+    }
+    return (u8) var_r4;
+}
 extern "C" u8 sub_main_003C9EAC(f32 uninit_s16, f32 uninit_s17) {
     f32 temp_s0;
     f32 temp_s1;
     f32 var_s2;
     f32 var_s3;
     u32 var_r0;
-    u32 var_r0_2;
-    u32 var_r4;
     var_s3 = f_Code_002DBEFC(uninit_s17, uninit_s16) * 0.024543693f;
     if (!(!(var_s3 < 0.0f))) {
         var_s3 += data_005A5734;
     }
     var_s2 = 12.566371f;
-    var_r4 = 8;
-    f32 uninit_s16_in = uninit_s16;
-    if (!(fabsf(uninit_s16_in) <= data_005A4310)) {
-        if (fabsf(uninit_s17) <= data_005A4310) {
-            goto block_5;
-        }
-        var_r0 = 4;
-        goto loop_10;
-    }
-block_5:
-    var_r0_2 = 0;
-    do {
-        temp_s0 = fabsf(M2C_FIELD(((s32 *)((u8 *)(&data_00581DB0) + (var_r0_2 * 4))), f32 *, 0) - var_s3);
-        if (!(!(var_s2 > temp_s0))) {
-            var_s2 = temp_s0;
-            var_r4 = var_r0_2;
-        }
-        var_r0_2 += 1;
-    } while (var_r0_2 < 4U);
-    goto block_13;
-loop_10:
-    temp_s1 = fabsf(M2C_FIELD(((s32 *)((u8 *)(&data_00581DB0) + (var_r0 * 4))), f32 *, 0) - var_s3);
-    if (!(!(var_s2 > temp_s1))) {
-        var_s2 = temp_s1;
-        var_r4 = var_r0;
-    }
-    var_r0 += 1;
-    if (var_r0 < 8U) {
-        goto loop_10;
-    }
-block_13:
-    if (!(var_r4 < 8U)) {
-        s32 kept = 0;
-sub_00126174(kept, kept, kept);
-    }
-    return (u8) var_r4;
+    return Part_sub_main_003C9EAC(uninit_s16, uninit_s17, var_s2, var_s3);
 }

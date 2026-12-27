@@ -91,18 +91,22 @@ extern Unk_main_vtable_005DDC24 data_DllUSGymElec_00006988;
 extern Unk_main_vtable_005DDC24 data_DllUSGymElec_00006994;
 extern Unk_main_vtable_005DDC24 data_DllUSGymElec_000069A0;
 
+static inline void G6H_248C_156(s32& arg1_c79, s32 arg1);
 //! DllUSGymElec:0x0000248C sub_DllUSGymElec_0000248C
 extern "C" void sub_DllUSGymElec_0000248C(Unk_DllUSGymElec_vtable_00005198 *self, s32 arg1) {
+    s32 arg1_c95 = arg1;
     s32 arg1_c79;
     Unk_DllUSGymElec_vtable_00005198 *self_s = self;
     Unk_main_vtable_005DDC24 *var_r6;
     Unk_main_vtable_005DDC24 *var_r8;
     s32 var_r4;
-    u8 *temp_r0;
     u8 **temp_r0_2;
-    u8 **temp_r0_3;
+    u8 **temp_r0_2_c;
+    u8 *temp_r0;
+    
 
     var_r8 = 0;
+    G6H_248C_156(arg1_c79, arg1_c95);
     var_r6 = 0;
     arg1_c79 = arg1;
     switch (arg1_c79) {
@@ -115,7 +119,7 @@ extern "C" void sub_DllUSGymElec_0000248C(Unk_DllUSGymElec_vtable_00005198 *self
     case 7:
     case 8:
         var_r8 = &data_DllUSGymElec_0000697C;
-        var_r6 = self_s->m_b8;
+        var_r6 = self->m_b8;
         break;
     case 3:
     case 4:
@@ -124,7 +128,7 @@ extern "C" void sub_DllUSGymElec_0000248C(Unk_DllUSGymElec_vtable_00005198 *self
     case 10:
     case 11:
         var_r8 = &data_DllUSGymElec_00006988;
-        var_r6 = self_s->m_10c;
+        var_r6 = self->m_10c;
         break;
     case 12:
     case 13:
@@ -136,7 +140,7 @@ extern "C" void sub_DllUSGymElec_0000248C(Unk_DllUSGymElec_vtable_00005198 *self
     case 25:
     case 26:
         var_r8 = &data_DllUSGymElec_00006994;
-        var_r6 = self_s->m_160;
+        var_r6 = self->m_160;
         break;
     case 15:
     case 16:
@@ -148,25 +152,29 @@ extern "C" void sub_DllUSGymElec_0000248C(Unk_DllUSGymElec_vtable_00005198 *self
     case 28:
     case 29:
         var_r8 = &data_DllUSGymElec_000069A0;
-        var_r6 = self_s->m_1b4;
+        var_r6 = self->m_1b4;
         break;
     }
     var_r4 = 0;
     do {
-        temp_r0 = (u8 *)(self_s->m_8);
+        temp_r0 = (u8 *)(self->m_8);
         
-        sub_DllUSGymElec_00000244((self->m_c), M2C_FIELD((temp_r0 + 0x24), s32 *, 8), M2C_FIELD(temp_r0, s32 *, 0x24), M2C_FIELD((((Unk_main_vtable_005DDC24 *) &M2C_FIELD(var_r8, u8 *, (var_r4 * 4)))), s32 *, 0), ((Unk_DllUSGymElec_vtable_00005198 *) &M2C_FIELD(self, u8 *, ((arg1_c79 + var_r4) * 4) + 0x18)), &var_r6[var_r4], 0);
+        sub_DllUSGymElec_00000244((self->m_c), M2C_FIELD((temp_r0 + 0x24), s32 *, 8), M2C_FIELD(temp_r0, s32 *, 0x24), M2C_FIELD((((Unk_main_vtable_005DDC24 *) &M2C_FIELD(var_r8, u8 *, (var_r4 * 4)))), s32 *, 0), ((Unk_DllUSGymElec_vtable_00005198 *) &M2C_FIELD(self, u8 *, ((var_r4 + arg1_c79) * 4) + 0x18)), &var_r6[var_r4], 0);
         var_r4 += 1;
     } while (var_r4 < 3);
     var_r4 = 0;
+    u8 **temp_r0_3;
     do {
         u8 *obj8 = (u8 *)(self->m_8);
-        Unk_DllUSGymElec_vtable_00005198 *temp_r8 = ((Unk_DllUSGymElec_vtable_00005198 *) &M2C_FIELD(self, u8 *, ((arg1_c79 + var_r4) * 4)));
+        Unk_DllUSGymElec_vtable_00005198 *temp_r8 = ((Unk_DllUSGymElec_vtable_00005198 *) &M2C_FIELD(self, u8 *, ((var_r4 + arg1_c79) * 4)));
         Unk_DllUSGymElec_vtable_00005198 * temp_r8_t26 = temp_r8;
         temp_r0_2 = M2C_FIELD(temp_r8_t26, u8 ***, 0x18);
-        M2C_FIELD(*temp_r0_2, s32 (**)(u8 **, s32, Unk_main_vtable_005DDC24 *, s32, s32, Unk_main_vtable_005DDC24 *, s32), 0x108)(temp_r0_2, M2C_FIELD(obj8, s32 *, 0x2C), &var_r6[var_r4], 0, 0, (Unk_main_vtable_005DDC24 *)-2, 0);
+        temp_r0_2_c = temp_r0_2;
+        M2C_FIELD(*temp_r0_2_c, s32 (**)(u8 **, s32, Unk_main_vtable_005DDC24 *, s32, s32, Unk_main_vtable_005DDC24 *, s32), 0x108)(temp_r0_2_c, M2C_FIELD(obj8, s32 *, 0x2C), &var_r6[var_r4], 0, 0, (Unk_main_vtable_005DDC24 *)-2, 0);
         temp_r0_3 = M2C_FIELD(temp_r8, u8 ***, 0x18);
         M2C_FIELD(*temp_r0_3, s32 (**)(u8 **, s32, f32), 0xD4)(temp_r0_3, 0, 0.0f);
         var_r4 += 1;
     } while (var_r4 < 3);
 }
+static inline void G6H_248C_156(s32& arg1_c79, s32 arg1) { arg1_c79 = arg1; }
+

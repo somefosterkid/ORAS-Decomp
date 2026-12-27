@@ -123,7 +123,7 @@ extern "C" void sub_main_00357490(u8 *arg0, s32 arg1, s32 arg2) {
         M2C_FIELD(hit, u8 *, 0xB7) = (u8) ((M2C_FIELD(hit, u8 *, 0xB7) & 0xFE) | 1);
         node = *(u8 **) node;
     }
-    u8 *reader = sub_main_0012FE30(arg2);
+    p2 = sub_main_0012FE30(arg2);
     if (sub_main_004D3024(arg2, kept) != 0) {
         s32 arg3_1 = 0x325;
         u8 *p3 = sub_main_004C9138(M2C_FIELD(arg0, void **, 0x1C), arg3_1);
@@ -155,13 +155,15 @@ extern "C" void sub_main_00357490(u8 *arg0, s32 arg1, s32 arg2) {
     s32 arg4_0 = arg2;
     u8 mask = sub_main_004D1444(arg4_0);
     for (s32 i = 0; i < 6; i++) {
-        u8 *slot = sub_main_004C9138(res7, table1[i]);
-        if (mask & (1 << i)) {
+        s32 h1 = 1;
+        void * h0 = res7;
+        u8 *slot = sub_main_004C9138(h0, table1[i]);
+        if (mask & (h1 << i)) {
             M2C_FIELD(slot, u8 *, 0xB4) = 0xFF;
         } else {
             u8 *slot_in1 = slot;
             M2C_FIELD(slot_in1, s8 *, 0xB4) = (s8) 0x7F;
         }
     }
-    sub_main_0012FE04(arg2, reader);
+    sub_main_0012FE04(arg2, p2);
 }

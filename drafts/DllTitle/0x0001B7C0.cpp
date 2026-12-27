@@ -84,9 +84,9 @@ template <class T, class U> static inline T M2C_bitcast(U x) { return sizeof(T) 
 
 
 extern "C" s32 **sub_DllTitle_0001B7C0(s32 **arg0) {
-    s32 **temp_r0;
     s32 **temp_r1;
     s32 **temp_r1_3;
+    s32 **temp_r0;
     s32 **var_r0;
     s32 **var_r0_2;
     s32 **var_r2;
@@ -96,39 +96,43 @@ extern "C" s32 **sub_DllTitle_0001B7C0(s32 **arg0) {
     var_r0 = arg0;
     temp_r1 = M2C_FIELD(var_r0, s32 ***, 4);
     temp_r2 = (s32 **) (*temp_r1);
-    if ((s32 *)temp_r1 != (s32 *)temp_r2) {
+    s32 ** h2 = temp_r2;
+    if ((s32 *)temp_r1 != (s32 *)h2) {
         var_r0_2 = temp_r1;
-        if ((s32 *)temp_r2 != *temp_r2) {
+        if ((s32 *)h2 != *h2) {
             var_r0 = var_r0_2;
             do {
                 var_r0 = (s32 **) (*var_r0);
                 temp_r1_2 = (s32 **) (*var_r0);
             } while ((s32 *)temp_r1_2 != *temp_r1_2);
-              var_r0_2 = var_r0;
+            var_r0_2 = var_r0;
         }
         /* Duplicate return node #3. Try simplifying control flow for better match */
         return var_r0_2;
     }
-    if (temp_r1 == var_r0) {
-        var_r0_2 = M2C_FIELD(var_r0, s32 ***, 8);
-        s32 ** var_r0_in = var_r0;
+    s32 ** h3 = temp_r1;
+    if (h3 == var_r0) {
+        s32 ** h0 = var_r0;
+        var_r0_2 = M2C_FIELD(h0, s32 ***, 8);
+        s32 ** var_r0_in = h0;
         var_r2 = (s32 **) (*var_r0_2);
-        if (var_r2 != var_r0_in) {
+        s32 ** h1 = var_r0_in;
+        if (var_r2 != h1) {
             do {
                 temp_r0 = var_r2;
                 var_r2 = (s32 **) (*var_r2);
-            } while (var_r2 != var_r0_in);
+            } while (var_r2 != h1);
             return temp_r0;
         }
         return var_r0_2;
     }
-  for (;;) {
-      temp_r1_3 = var_r0;
-    var_r0 = M2C_FIELD(var_r0, s32 ***, 8);
-    temp_r2_2 = *var_r0;
-      if (!(((s32 **)temp_r2_2 != (s32 **)((s32 *)var_r0)) && ((s32 **)temp_r2_2 != (s32 **)((s32 *)temp_r1_3)))) {
-          break;
-      }
+    for (;;) {
+        temp_r1_3 = var_r0;
+        var_r0 = M2C_FIELD(var_r0, s32 ***, 8);
+        temp_r2_2 = *var_r0;
+        if (!(((s32 **)temp_r2_2 != (s32 **)((s32 *)var_r0)) && ((s32 **)temp_r2_2 != (s32 **)((s32 *)temp_r1_3)))) {
+            break;
+        }
     }
     return var_r0;
 }

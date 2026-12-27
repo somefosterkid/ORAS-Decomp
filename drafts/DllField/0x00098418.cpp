@@ -44,12 +44,14 @@ static __forceinline bool IsDirClosed(u32 dir, u32 state) {
 }
 
 extern "C" s32 sub_DllField_00098418(Unk_DllField_00098418_Ctx *ctx, u32 index, Unk_sub_DllField_0008F50C_Arg1 *src, u32 kind) {
+    Unk_DllField_00098418_Unit * h1 = ctx->m_2c->m_48;
     Unk_DllField_00098418_Unit *unit;
-    u32 index_c2 = index;
+    u32 h0 = index;
+    u32 index_c2 = h0;
     u32 index_c = index_c2;
     FieldMoveMapData *map = ctx->m_20;
     {
-        unit = ctx->m_2c->m_48;
+        unit = h1;
         sub_DllField_000048C8(ctx->m_0);
         const Unk_DllField_00098418_Entry *entry;
         {
@@ -117,7 +119,8 @@ extern "C" s32 sub_DllField_00098418(Unk_DllField_00098418_Ctx *ctx, u32 index, 
             __aeabi_vec_ctor_nocookie_nodtor(hits, sub_DllField_000152F4, sizeof(hits[0]), 16);
             sub_DllField_00004260(ctx->m_18->m_c, query_at, hits);
             if (sub_DllField_00004268(hits[0].m_c) != sub_DllField_00004268(kind)) {
-                return 0;
+                s32 h2 = 0;
+                return h2;
             }
             Vec3 pos;
             sub_DllField_0008EDD4(query_at, &pos);

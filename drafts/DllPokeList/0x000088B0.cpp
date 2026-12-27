@@ -85,7 +85,7 @@ static inline u32 M2C_rev16(u32 x) { return ((x >> 8) & 0x00FF00FFU) | ((x << 8)
 
 extern "C" s32 sub_DllPokeList_000001A4(void*, u32);
 extern "C" s32 sub_DllPokeList_000001C4(u8 *);
-extern "C" s32 sub_DllPokeList_00000264(u32 a, u32 b, u32 c);
+extern "C" s32 sub_DllPokeList_00000264(u32 a, u8 b, u32 c);
 extern "C" s32 sub_DllPokeList_0000035C(...);
 
 
@@ -96,7 +96,8 @@ extern s32 data_DllPokeList_000116E8;
 
 //! DllPokeList:0x000088B0 sub_DllPokeList_000088B0
 extern "C" void sub_DllPokeList_000088B0(u8 *arg0) {
-    int k82 = 4;
+    s32 h0;
+    u8 k82 = 4;
     s32 sp4;
     s32 temp_fp;
     s32 temp_r0;
@@ -121,14 +122,16 @@ extern "C" void sub_DllPokeList_000088B0(u8 *arg0) {
         }
         temp_r4 = M2C_FIELD(((s32 *)((u8 *)(&data_DllPokeList_00011348) + (var_r0 * 2))), u8 *, 1);
         if ((u32) temp_r4 >= 6U) {
-            sub_DllPokeList_00000264(0, 0, 0);
-            var_r7 = 0;
+            h0 = 0;
+            s32 h1 = 0;
+            sub_DllPokeList_00000264(h1, h0, h1);
+            var_r7 = h1;
         } else {
-            var_r7 = M2C_FIELD((temp_r6 + 0x28 + temp_r4), s8 *, 8);
+            var_r7 = M2C_FIELD((temp_r6 + 0x0 + temp_r4), s8 *, 8);
         }
         var_r0_2 = 0;
         for (;;) {
-            if (M2C_FIELD((temp_r6 + var_r0_2), s8 *, 0x50) == temp_r4) {
+            if (M2C_FIELD((var_r0_2 + temp_r6), s8 *, 0x50) == temp_r4) {
                 var_r8 = var_r0_2;
                 break;
             }
@@ -138,13 +141,20 @@ extern "C" void sub_DllPokeList_000088B0(u8 *arg0) {
                 break;
             }
         }
-        { u8 * rc = M2C_FIELD(arg0, u8 **, 0x3C); temp_r4_2 = rc; }
+        {
+            u8 * rc = M2C_FIELD(arg0, u8 **, 0x3C);
+            temp_r4_2 = rc;
+        }
         sp4 = sub_DllPokeList_000001A4(temp_r4_2 + 0xC, 0);
         temp_fp = M2C_FIELD(M2C_FIELD(temp_r4_2, u8 **, 8), s32 *, k82);
         temp_r0 = sub_DllPokeList_000001C4(temp_r4_2 + 0xC);
-        { u8 * rc = M2C_FIELD(temp_r4_2, u8 * *, 4) + 0x28; temp_r2 = rc; }
+        {
+            u8 * rc = M2C_FIELD(temp_r4_2, u8 * *, 4) + 0x28;
+            temp_r2 = rc;
+        }
         var_r1 = 0x9A;
-        if (var_r7 != 0) {
+        u16 h2 = var_r7;
+        if (h2 != 0) {
             temp_r3 = var_r8 + 1;
             switch (temp_r3) {
             default:
@@ -178,5 +188,5 @@ extern "C" void sub_DllPokeList_000088B0(u8 *arg0) {
         }
         sub_DllPokeList_0000035C(temp_r0, sp4, M2C_FIELD(((s32 *)((u8 *)(&data_DllPokeList_000116E8) + (var_r5 * 0x70))), s32 *, 0x54), temp_fp, var_r1);
         var_r5 = (u32) (u8) (var_r5 + 1);
-    } while (var_r5 < 6U);
+    } while ((s16)var_r5 < 6U);
 }

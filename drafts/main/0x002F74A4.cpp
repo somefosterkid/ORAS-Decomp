@@ -11,10 +11,14 @@ static __forceinline Unk_main_002F74A4_Table *CreateFixed(Unk_main_002F74A4_Allo
     }
     return 0;
 }
+static __forceinline Unk_main_002F74A4_Table * CreateFixedVia(Unk_main_002F74A4_Allocator *allocator, const u32 &kind) {
+    return CreateFixed(allocator, kind);
+}
+
 
 static __forceinline Unk_main_002F74A4_Table *CreateGrowable(Unk_main_002F74A4_Allocator *allocator, u32 count) {
     if (count == 0) {
-        return CreateFixed(allocator, 0);
+        return CreateFixedVia(allocator, 0);
     }
     void *memory = allocator->Alloc(sizeof(Unk_main_002F74A4_Table), 4);
     if (memory) {
@@ -34,10 +38,11 @@ extern "C" u32 sub_main_002F74A4(Unk_main_002F74A4_Owner *self, Unk_main_002F74A
   Unk_main_002F74A4_Owner * self_l = self;
   Unk_main_002F74A4_Allocator * allocator_l = allocator;
     result = 0;
-    table = (self_l->m_138) ? CreateGrowable(allocator_l, self_l->m_13c) : CreateFixed(allocator_l, 1);
+    table = (self_l->m_138) ? CreateGrowable(allocator_l, self_l->m_13c) : CreateFixedVia(allocator_l, 1);
     if (!table) {
         result |= 0x80000000;
     }
-    self_l->m_130 = table;
+    Unk_main_002F74A4_Table *table_s = table;
+    self_l->m_130 = table_s;
     return result;
 }

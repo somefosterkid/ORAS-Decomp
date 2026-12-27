@@ -1,5 +1,7 @@
+//@flags: fpreg
 //! DllField:0x0002E460 sub_DllField_0002E460
 #include "types.h"
+#include "DllField/FieldSysChain.h"
 extern "C" u8 * sub_DllField_000E5D98(void *);  //livegetter
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
@@ -48,8 +50,6 @@ typedef s64 M2C_UNK64;
 #define M2C_PREFETCH(addr) (0)
 #define M2C_PREFETCH_STORE(addr) (0)
 
-static inline u32 M2C_ror(u32 x, u32 s) { return (x >> (s & 31)) | (x << ((32 - s) & 31)); }
-static inline u32 M2C_rev16(u32 x) { return ((x >> 8) & 0x00FF00FFU) | ((x << 8) & 0xFF00FF00U); }
 #define GLUE_F64(a, b) (0.0)
 #define MULT_HI(a, b) ((s32) (((s64) (s32) (a) * (s32) (b)) >> 32))
 #define MULTU_HI(a, b) ((u32) (((u64) (u32) (a) * (u32) (b)) >> 32))
@@ -85,58 +85,42 @@ static inline u32 M2C_rev16(u32 x) { return ((x >> 8) & 0x00FF00FFU) | ((x << 8)
 
 
 extern "C" s32 sub_DllField_00000328(int, int, int, s32);
-extern "C" u32 sub_DllField_00000EB8(void *a, s32);
-extern "C" u32 sub_DllField_00001B10(u8 **, s32, s32);
-extern "C" s32 sub_DllField_0002E534(Unk_DllField_vtable_00107794 *self, s32);
+extern "C" u32 sub_DllField_00000EB8(s32, u8 **);
+extern "C" u32 sub_DllField_00001B10(u8 **);
+extern "C" s32 sub_DllField_0002E534(Unk_DllField_vtable_00107794 *self, u8 *);
 
 
-extern "C" s32 sub_DllField_0002E460(Unk_DllField_vtable_00107794 *self, s32 arg1) {
-    Unk_DllField_vtable_00107794 *self_c = self;
-    s32 temp_r0;
-    u8 var_r0;
-    u32 temp_r0_2;
-    u32 var_r4;
-    u8 **temp_r0_3;
-    u8 *temp_r8;
-    temp_r0 = M2C_FIELD(self_c, s32 *, 0x28);
-    temp_r8 = M2C_FIELD(arg1, u8 **, 0x48);
-    switch (temp_r0) {
-        /* irregular */
+static inline bool IsModelReady(Unk_DllField_vtable_00107794 *arg0, u32 idx) {
+    u32 n = sub_DllField_00001B10((&M2C_FIELD(arg0, u8 ***, 0x3C))[idx]);
+    for (u32 i = 0; i < n; i++) {
+        u8 **m = (&M2C_FIELD(arg0, u8 ***, 0x3C))[idx];
+        if (M2C_FIELD(*m, s32 (**)(u8 **, u32), 0xF4)(m, i) == 0) { return false; }
+    }
+    return true;
+}
+extern "C" s32 sub_DllField_0002E460(Unk_DllField_vtable_00107794 *arg0, u8 *arg1) {
+    u8 *mgr = M2C_FIELD(arg1, u8 **, 0x48);
+    s32 step = M2C_FIELD(arg0, s32 *, 0x28);
+    bool finished = false;
+    switch (step) {
     case 2:
-        var_r0 = 1;
+        finished = true;
         break;
     case 0:
-        if (sub_DllField_0002E534(self_c, arg1) == 1) {
+        if (sub_DllField_0002E534(arg0, arg1) == 1) {
             sub_DllField_00000328(0xA00A1, 0, -1, 0);
-block_7:
-            M2C_FIELD(self_c, s32 *, 0x28) = (s32) (M2C_FIELD(self_c, s32 *, 0x28) + 1);
+next:
+            M2C_FIELD(arg0, s32 *, 0x28) = M2C_FIELD(arg0, s32 *, 0x28) + 1;
         }
-        /* fallthrough */
     default:
-block_8:
-        var_r0 = 0;
+        finished = false;
         break;
     case 1:
-        temp_r0_2 = sub_DllField_00001B10(M2C_FIELD(self_c, u8 ***, 0x3C), arg1, 0);
-        s64 h1 = (s64) temp_r0_2;
-        var_r4 = 0;
-        if ((s32)(h1) > (s32)0) {
-loop_13:
-            temp_r0_3 = M2C_FIELD(self_c, u8 ***, 0x3C);
-            if (M2C_FIELD(*temp_r0_3, s32 (**)(u8 **, u32), 0xF4)(temp_r0_3, var_r4) != 0) {
-                var_r4 += 1;
-                u32 h0 = temp_r0_2;
-                if (h0 <= var_r4) {
-                    goto block_15;
-                }
-                goto loop_13;
-            }
-        } else {
-block_15:
-            sub_DllField_00000EB8(M2C_FIELD(sub_DllField_000E5D98((void *)(temp_r8)), u8 **, 0x34), *(u32 *)((u8 *)self + 0x3C));
-            goto block_7;
+        if (!IsModelReady(arg0, 0)) { finished = false; break; }
+        {
+        sub_DllField_00000EB8(M2C_FIELD(((FieldMgr48 *) mgr)->Get100(), s32 *, 0x34), M2C_FIELD(arg0, u8 ***, 0x3C));
         }
-        goto block_8;
+        goto next;
     }
-    return var_r0;
+    return finished;
 }

@@ -43,8 +43,9 @@ static __forceinline u8 FindMember(const BtlPartyList_Party *party, u8 id) {
 
 // counts the move when the player's own pokemon used it
 static __forceinline void CountMove(const Unk_DllBattle_NodeMgr *mgr, BtlServerFlow *flow, u8 client, u16 waza) {
+    u16 waza_s = waza;
     BtlServer *server = flow->m_4;
-    if (server->m_rule->m_4b != 1 && server->m_815 == client && GetMoveParam(mgr, waza, 0x12) != 1) {
+    if (server->m_rule->m_4b != 1 && server->m_815 == client && GetMoveParam(mgr, waza_s, 0x12) != 1) {
         sub_DllBattle_00000BA8(server->m_rule->m_80, waza, 1, server->m_0);
     }
 }
@@ -65,6 +66,7 @@ static __forceinline void SyncPoke(BtlServer *server, u8 id, u16 waza) {
 
 extern "C" s32 sub_DllBattle_0002ED6C(BtlSpecialMove *self, BtlServerFlow *flow, Unk_DllBattle_PokeParam *poke, u16 waza,
                                       u32 moveIndex, u32 partyIndex, u8 *result) {
+    u16 h1 = waza;
     u8 client = sub_DllBattle_0007A770(sub_DllBattle_0007CA20(poke));
     u8 pos;
     Unk_DllBattle_PokeParam *target;
@@ -74,7 +76,8 @@ extern "C" s32 sub_DllBattle_0002ED6C(BtlSpecialMove *self, BtlServerFlow *flow,
     pos = 10;
     if (partyIndex != 6) {
         u8 id = GetPokeId(client, partyIndex);
-        BtlPartyList_Party *party = flow->m_8->Get(client);
+        u8 h0 = client;
+        BtlPartyList_Party *party = flow->m_8->Get(h0);
         u8 count = sub_DllBattle_00075B9C(flow->m_4, client);
         u8 index = FindMember(party, id);
         target = flow->m_8->GetMember(id);
@@ -98,16 +101,17 @@ extern "C" s32 sub_DllBattle_0002ED6C(BtlSpecialMove *self, BtlServerFlow *flow,
         }
         return 0;
     }
-    if (GetMoveParam(mgr, waza, 0xE) == 3) {
-        CountMove(mgr, flow, client, waza);
+    if (GetMoveParam(mgr, h1, 0xE) == 3) {
+        CountMove(mgr, flow, client, h1);
         return 1;
     }
     if (range != 0 || pos == 10) {
         bool ok = false;
         for (u32 i = 0; i < 19; i++) {
+            u8 h2 = range;
             if (GetMoveParam(mgr, waza, data_DllBattle_000DC0E4[i].m_param) != 0) {
                 u8 when = data_DllBattle_000DC0E4[i].m_when;
-                if (when == 0 || (when == 1 && range < 2 && pos != 10)) {
+                if (when == 0 || (when == 1 && h2 < 2 && pos != 10)) {
                     ok = true;
                     break;
                 }
@@ -118,25 +122,27 @@ extern "C" s32 sub_DllBattle_0002ED6C(BtlSpecialMove *self, BtlServerFlow *flow,
             return 0;
         }
     }
-    bool worked = false;
-    u32 packet = sub_DllBattle_00069B24(flow->m_cmd, 0x57, 0x6E, 0);
     {
-        BtlStateSave save(&flow->m_state);
-        for (u32 i = 0; i < 19; i++) {
-            const BtlSpecialMoveEntry &entry = data_DllBattle_000DC0E4[i];
-            s32 value = GetMoveParam(mgr, waza, entry.m_param);
-            if (value != 0) {
-                if ((self->*entry.m_func)(flow, target, waza, value, moveIndex)) {
-                    worked = true;
+        bool worked = false;
+        u32 packet = sub_DllBattle_00069B24(flow->m_cmd, 0x57, 0x6E, 0);
+        {
+            BtlStateSave save(&flow->m_state);
+            for (u32 i = 0; i < 19; i++) {
+                const BtlSpecialMoveEntry &entry = data_DllBattle_000DC0E4[i];
+                s32 value = GetMoveParam(mgr, waza, entry.m_param);
+                if (value != 0) {
+                    if ((self->*entry.m_func)(flow, target, waza, value, moveIndex)) {
+                        worked = true;
+                    }
                 }
             }
-        }
-        if (worked) {
-            sub_DllBattle_0006B6FC(flow->m_cmd, packet, 0x57, pos, pos != 10 ? 0x26E : 0x27A);
-            CountMove(mgr, flow, client, waza);
-            SyncPoke(flow->m_4, target->m_19, waza);
-        } else {
-            sub_DllBattle_0007132C(flow->m_cmd, 0x69, 0x46, 0xFFFF0000);
+            if (worked) {
+                sub_DllBattle_0006B6FC(flow->m_cmd, packet, 0x57, pos, pos != 10 ? 0x26E : 0x27A);
+                CountMove(mgr, flow, client, waza);
+                SyncPoke(flow->m_4, target->m_19, waza);
+            } else {
+                sub_DllBattle_0007132C(flow->m_cmd, 0x69, 0x46, 0xFFFF0000);
+            }
         }
     }
     sub_DllBattle_00071F78(flow->m_cmd, 0x56, 0x7D0);

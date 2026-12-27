@@ -85,7 +85,7 @@ extern "C" void sub_DllSangoZukan_00026CF0(Unk_DllSangoZukan_MotionOwner *self) 
                         q.m_slot = s;
                         if (sub_DllSangoZukan_000128E0(self->m_queue, &q)) {
                             s32 val = 0;
-                            sub_DllSangoZukan_0001279C(self->m_queue, &q, self->m_windows[i].m_pane, val, 0);
+                            sub_DllSangoZukan_0001279C(self->m_queue, &q, self->m_windows[i].m_pane, 0, 0);
                             self->m_slots[s].m_playing |= 2;
                         }
                     }
@@ -106,7 +106,8 @@ extern "C" void sub_DllSangoZukan_00026CF0(Unk_DllSangoZukan_MotionOwner *self) 
                 if ((e->m_flags & 0x200) && (e->m_flags & 0x100)) {
                     Unk_DllSangoZukan_MotionQueueReq q;
                     Unk_DllSangoZukan_MotionEntry * h4 = e;
-                    s16 h0 = h4->m_id;
+                    u16* p_id10 = &h4->m_id;
+                    s16 h0 = (*p_id10);
                     q.m_req.m_id = h0;
                     u8 h1 = e->m_flags & 0x3f;
                     q.m_req.m_index = h1;
@@ -131,14 +132,13 @@ extern "C" void sub_DllSangoZukan_00026CF0(Unk_DllSangoZukan_MotionOwner *self) 
     }
     for (int i = 0; i < 3; i++) {
         Unk_DllSangoZukan_MotionWindow *w = &self->m_windows[i];
-        Unk_DllSangoZukan_MotionWindow * w_in = w;
-        if (w_in->m_visible && w_in->m_slot == -1) {
+        
+        if (w->m_visible && w->m_slot == -1) {
             for (int s = 0; s < 6; s++) {
                 void * h10 = self->m_slots[s].m_04;
-                Unk_DllSangoZukan_MotionWindow * h7 = w_in;
+                Unk_DllSangoZukan_MotionWindow * h7 = w;
                 if (!h10) {
-                    u32 h2 = w_in->m_index;
-                    Call1(self, &self->m_table[h2], s, w_in, w_in);
+                    Call1(self, &self->m_table[((u32) (w->m_index))], s, w, w);
                     h7->m_slot = s;
                     break;
                 }

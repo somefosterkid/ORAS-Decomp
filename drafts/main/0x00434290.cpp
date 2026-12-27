@@ -11,7 +11,7 @@ extern "C" u32 sub_main_004343F0(Unk_main_vtable_005E015C *, Unk_main_NetPacket 
 extern "C" void sub_main_0045F7AC(Unk_004CEF2C *, u16, const u8 *, u32);
 #include <string.h>
 
-static __forceinline s32 Size(Unk_main_ByteRange *r) { u8 *const &e = r->m_end; u8 *const &b = r->m_begin; return e - b; }
+static __forceinline s32 Size(const Unk_main_ByteRange *r) { u32 e = r->m_end - r->m_begin; return e; }
 
 static __forceinline void Store(Unk_main_vtable_005E015C *self, Unk_main_NetPacket *packet) {
             Unk_main_ByteRange *data = packet->sub_001F6628();

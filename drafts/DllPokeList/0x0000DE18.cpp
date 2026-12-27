@@ -186,10 +186,11 @@ block_7:
     case 3:
         {
             u8 * c52_0 = M2C_FIELD(((u8 *)arg0_c_s), u8 **, 0x90);
-            M2C_FIELD(c52_0, s8 *, 0x42) = (s8) (M2C_FIELD(((u8 *)arg0_c_s), u8 *, 0x99) & 0xF);
+            u8 held1 = M2C_FIELD(((u8 *)arg0_c_s), u8 *, 0x99);
+            M2C_FIELD(c52_0, s8 *, 0x42) = (s8) (held1 & 0xF);
         }
-        arg0_c_s->m_124 = 0;
         arg0_c_s->m_11c = data_DllPokeList_00011170;
+        arg0_c_s->m_124 = 0;
         return 0;
     }
     arg0_c_s->m_124 = (s32) (arg0_c_s->m_124 + 1);

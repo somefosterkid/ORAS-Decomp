@@ -87,11 +87,11 @@ extern "C" s32 sub_main_00165F5C(u8 **, s32, s32);
 extern "C" s32 sub_main_00337C00(u8 **, s32, s32);
 extern "C" s32 sub_main_00312298(u8 **, s32, s32);
 
-static __forceinline u8 *HeadOf(u8 **owner, s32 relOff) {
+static __forceinline u8 *HeadOf(u8 ** const &owner, s32 relOff) {
     return (u8 *)((Unk_RelPtr *)(*owner + relOff))->Ref().m_Data;
 }
 
-static __forceinline u8 *ElemOf(u8 *head, s32 i) {
+static __forceinline u8 *ElemOf(u8 *head, const s32 &i) {
     if (head == 0) {
         return 0;
     }
@@ -106,9 +106,11 @@ static __forceinline s32 Step1(u8 **arg0, s32 arg1, s32 arg2, s32 ret, s32 n10) 
     return ret;
 }
 extern "C" s32 sub_main_0030E680(u8 **arg0, s32 arg1, s32 arg2) {
+    s32 h3 = arg1;
     u8 ** arg0_self = arg0;
     s32 ret = 0;
-    s32 n0 = M2C_FIELD(*arg0_self, s32 *, 0x2C);
+    u8 ** h6 = arg0_self;
+    s32 n0 = M2C_FIELD(*h6, s32 *, 0x2C);
     for (s32 i = 0; i < n0; i++) {
         u8 *sp0 = ElemOf(HeadOf(arg0_self, 0x30), i);
         ret |= sub_main_0030F594(&sp0, arg1, arg2);
@@ -136,17 +138,21 @@ extern "C" s32 sub_main_0030E680(u8 **arg0, s32 arg1, s32 arg2) {
     s32 n5 = M2C_FIELD(*arg0_self, s32 *, 0x64);
     for (s32 i = 0; i < n5; i++) {
         u8 *sp0 = ElemOf(HeadOf(arg0_self, 0x68), i);
-        ret |= sub_main_00337C00(&sp0, arg1, arg2);
+        s32 h2 = h3;
+        s32 h0 = h2;
+        ret |= sub_main_00337C00(&sp0, h0, arg2);
     }
-    s32 n6 = M2C_FIELD(*arg0_self, s32 *, 0x6C);
-    for (s32 i = 0; i < n6; i++) {
+    n2 = M2C_FIELD(*arg0_self, s32 *, 0x6C);
+    for (s32 i = 0; i < n2; i++) {
         u8 *sp0 = ElemOf(HeadOf(arg0_self, 0x70), i);
-        ret |= sub_main_00337C00(&sp0, arg1, arg2);
+        s32 h5 = sub_main_00337C00(&sp0, arg1, arg2);
+        ret |= h5;
     }
     s32 n7 = M2C_FIELD(*arg0_self, s32 *, 0x74);
     for (s32 i = 0; i < n7; i++) {
         u8 *sp0 = ElemOf(HeadOf(arg0_self, 0x78), i);
-        ret |= sub_main_00337C00(&sp0, arg1, arg2);
+        s32 h4 = arg2;
+        ret |= sub_main_00337C00(&sp0, arg1, h4);
     }
     s32 n8 = M2C_FIELD(*arg0_self, s32 *, 0x7C);
     for (s32 i = 0; i < n8; i++) {
@@ -155,7 +161,8 @@ extern "C" s32 sub_main_0030E680(u8 **arg0, s32 arg1, s32 arg2) {
     }
     s32 n9 = M2C_FIELD(*arg0_self, s32 *, 0x84);
     for (s32 i = 0; i < n9; i++) {
-        u8 *sp0 = ElemOf(HeadOf(arg0_self, 0x88), i);
+        s32 h1 = 0x88;
+        u8 *sp0 = ElemOf(HeadOf(arg0_self, h1), i);
         ret |= sub_main_00337C00(&sp0, arg1, arg2);
     }
     s32 n10 = M2C_FIELD(*arg0_self, s32 *, 0x1C);

@@ -109,7 +109,6 @@ extern "C" s32 sub_main_004C7224(...);
 
 
 extern "C" void sub_main_0047EBD4(Unk_main_vtable_005E1144 *self) {
-    Unk_main_vtable_005E1144 *self_c = self;
     struct { u8 **sp0; s32 sp4; } spf_0;
     Unk_main_vtable_005E0FD0_Source *temp_r6;
     Unk_main_vtable_005E0FD0_Source *temp_r6_2;
@@ -123,98 +122,101 @@ extern "C" void sub_main_0047EBD4(Unk_main_vtable_005E1144 *self) {
     u8 *temp_r5;
     u8 *temp_r5_2;
     void *temp_r5_3;
-
-    if (self_c->m_flag == 1) {
-        temp_r0 = self_c->m_state;
-        switch (temp_r0) {                          /* switch 1; irregular */
-        case 3:                                     /* switch 1 */
-            self_c->m_state = 4;
+    if (self->m_flag != 1) {
+    } else {
+        temp_r0 = self->m_state;
+        switch (temp_r0) {
+        case 3:
+            self->m_state = 4;
             break;
-        case 1:                                     /* switch 1 */
-        case 2:                                     /* switch 1 */
-        case 5:                                     /* switch 1 */
-            M2C_FIELD(M2C_FIELD(self_c, u8 **, 0), s32 (**)(Unk_main_vtable_005E1144 *), 0x24)(self_c);
-            self_c->m_state = 6;
+        case 1:
+        case 2:
+        case 5:
+            M2C_FIELD(M2C_FIELD(self, u8 **, 0), s32 (**)(Unk_main_vtable_005E1144 *), 0x24)(self);
+            self->m_state = 6;
             break;
         }
     }
-    temp_r0_2 = self_c->m_state;
-    self_c->m_flag = 0;
-    switch (temp_r0_2) {                            /* switch 2; irregular */
-    case 4:                                         /* switch 2 */
-        if (((s32) self_c->m_60 < 0) || (sub_main_004C7224(self_c->m_source->m_4, &self_c->m_64) != 0)) {
-            self_c->m_state = 7;
-            M2C_FIELD(M2C_FIELD(self_c, u8 **, 0), s32 (**)(Unk_main_vtable_005E1144 *), 0x24)(self_c);
-            self_c->m_state = 6;
+    temp_r0_2 = self->m_state;
+    self->m_flag = 0;
+    switch (temp_r0_2) {
+    case 3:
+        goto case_3;
+    case 4:
+        if (((s32) self->m_60 < 0) || (sub_main_004C7224(self->m_source->m_4, &self->m_64) != 0)) {
+            self->m_state = 7;
+            M2C_FIELD(M2C_FIELD(self, u8 **, 0), s32 (**)(Unk_main_vtable_005E1144 *), 0x24)(self);
+            self->m_state = 6;
         }
         return;
-    case 1:                                         /* switch 2 */
-        temp_r0_3 = self_c->m_1a;
+    case 1:
+        temp_r0_3 = self->m_1a;
         if ((s32) temp_r0_3 > 0) {
-            self_c->m_1a = temp_r0_3 - 1;
+            self->m_1a = temp_r0_3 - 1;
         }
-        temp_r6 = self_c->m_source;
+        temp_r6 = self->m_source;
         temp_r5 = M2C_FIELD(temp_r6, u8 **, 0x14);
         if ((temp_r5 != 0) && (temp_r0_4 = M2C_FIELD(temp_r5, u8 **, 4), (temp_r0_4 != 0))) {
             if ((sub_main_004C7224(M2C_FIELD(temp_r0_4, u32 *, 4), temp_r5 + 8) != 0) && (M2C_FIELD(temp_r5, s32 *, 8) != 0)) {
                 if (M2C_FIELD(temp_r6, u8 **, 0x14) != 0) {
-                    if ((s32) self_c->m_1a <= 0) {
-                        self_c->m_state = 5;
+                    if ((s32) self->m_1a <= 0) {
+                        self->m_state = 5;
+                    } else {
+                        return;
                     }
-                    return;
                 }
             }
         }
         break;
-    case 2:                                         /* switch 2 */
-        temp_r6_2 = self_c->m_source;
+    case 2:
+        temp_r6_2 = self->m_source;
         temp_r5_2 = M2C_FIELD(temp_r6_2, u8 **, 0x14);
         if ((temp_r5_2 != 0) && (temp_r0_5 = M2C_FIELD(temp_r5_2, u8 **, 4), (temp_r0_5 != 0))) {
             if ((sub_main_004C7224(M2C_FIELD(temp_r0_5, u32 *, 4), temp_r5_2 + 8) != 0) && (M2C_FIELD(temp_r5_2, s32 *, 8) != 0)) {
                 if (M2C_FIELD(temp_r6_2, u8 **, 0x14) != 0) {
-                    M2C_FIELD(M2C_FIELD(self_c, u8 **, 0), s32 (**)(Unk_main_vtable_005E1144 *), 0x20)(self_c);
-                case 3:                             /* switch 2 */
-                    if (((s32) self_c->m_60 < 0) || (sub_main_004C7224(self_c->m_source->m_4, &self_c->m_64) != 0)) {
-                        temp_r5_3 = self_c->m_64;
-                        if (temp_r5_3 != 0) {
-                            if (self_c->m_68 != 0) {
-                                sub_main_0036B7BC(&spf_0.sp4);
-                                spf_0.sp0 = (u8 **) (&self_c->m_64);
-                                sub_main_0036B674(&spf_0.sp4, self_c->m_pair.m_first, temp_r5_3, self_c->m_68);
-                                if (sub_main_0014B904(&spf_0.sp4) != 0) {
-                                    u32 kept = 0U;
-sub_main_0011F074(kept, 0U, 0U);
-                                }
-                                temp_r0_6 = sub_main_00132378((u8 *)temp_r5_3);
-                                self_c->m_68 = temp_r0_6;
-                                sub_main_0034FEB0(self_c->m_64, temp_r0_6, self_c->m_pair.m_first);
-                                sub_main_00139DA4(temp_r5_3);
-                                sub_main_0036B7D8(&spf_0.sp4);
-                                sub_main_0047C0F8(self_c->m_pair.m_second, self_c->m_64, self_c->m_68);
-                                if (self_c->m_64 != 0) {
-                                    goto block_44;
-                                }
-                            } else {
-block_44:
-                                sub_main_00139DA4(self_c->m_64);
+                    M2C_FIELD(M2C_FIELD(self, u8 **, 0), s32 (**)(Unk_main_vtable_005E1144 *), 0x20)(self);
+case_3:;
+                    if (!((s32) self->m_60 < 0) && sub_main_004C7224(self->m_source->m_4, &self->m_64) == 0) {
+                        break;
+                    }
+                    temp_r5_3 = self->m_64;
+                    if (temp_r5_3 != 0) {
+                        if (self->m_68 != 0) {
+                            sub_main_0036B7BC(&spf_0.sp4);
+                            spf_0.sp0 = (u8 **) (&self->m_64);
+                            sub_main_0036B674(&spf_0.sp4, self->m_pair.m_first, temp_r5_3, self->m_68);
+                            if (sub_main_0014B904(&spf_0.sp4) != 0) {
+                                sub_main_0011F074(0U, 0U, 0U);
                             }
+                            temp_r0_6 = sub_main_00132378((u8 *)temp_r5_3);
+                            self->m_68 = temp_r0_6;
+                            sub_main_0034FEB0(self->m_64, temp_r0_6, self->m_pair.m_first);
+                            sub_main_00139DA4(temp_r5_3);
+                            sub_main_0036B7D8(&spf_0.sp4);
+                            sub_main_0047C0F8(self->m_pair.m_second, self->m_64, self->m_68);
+                            if (self->m_64 != 0) {
+                                goto block_44;
+                            }
+                        } else {
+block_44:;
+                            sub_main_00139DA4(self->m_64);
                         }
-                        self_c->m_60 = -1;
-                        self_c->m_64 = 0;
-                        self_c->m_68 = 0;
-                        s8* p_1934 = &self_c->m_19;
-                        temp_r0_7 = (u8) (*p_1934) + 1;
-                        (*p_1934) = temp_r0_7;
-                        if ((s32) temp_r0_7 >= 8) {
-                            sub_main_00142C0C(self_c->m_pair.m_second, 0x2000);
-                            self_c->m_state = 5;
-                              self_c->m_19 = -1;
-                            sub_main_004A5A08(self_c->m_18, &spf_0.sp0, &self_c->m_1c);
-                            sub_main_00441E50(self_c->m_pair.m_second, (u32) &spf_0.sp0);
-                            return;
-                        }
+                    }
+                    self->m_60 = -1;
+                    self->m_64 = 0;
+                    self->m_68 = 0;
+                    s8* p_1934 = &self->m_19;
+                    temp_r0_7 = (u8) (*p_1934) + 1;
+                    (*p_1934) = temp_r0_7;
+                    if ((s32) temp_r0_7 >= 8) {
+                        sub_main_00142C0C(self->m_pair.m_second, 0x2000);
+                        self->m_state = 5;
+                        self->m_19 = -1;
+                        sub_main_004A5A08(self->m_18, &spf_0.sp0, &self->m_1c);
+                        sub_main_00441E50(self->m_pair.m_second, (u32) &spf_0.sp0);
                         return;
                     }
+                    return;
                 }
             }
         }

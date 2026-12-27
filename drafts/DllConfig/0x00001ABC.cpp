@@ -109,10 +109,13 @@ static inline void TwinHeld(Unk_DllConfig_flow_00001750_A0_00001ABC * self, Unk_
     }
 }
 
-extern "C" void sub_DllConfig_00001ABC(Unk_DllConfig_flow_00001750_A0_00001ABC *self, Unk_DllConfig_InitArg_00001ABC *arg)
-{
+static inline void Part_sub_DllConfig_00001ABC(Unk_DllConfig_flow_00001750_A0_00001ABC *self, Unk_DllConfig_InitArg_00001ABC *arg) {
     TwinHeld(self, arg, 0);
     self->m_1ac = arg->m_24;
+}
+extern "C" void sub_DllConfig_00001ABC(Unk_DllConfig_flow_00001750_A0_00001ABC *self, Unk_DllConfig_InitArg_00001ABC *arg)
+{
+    Part_sub_DllConfig_00001ABC(self, arg);
     self->m_1c = sub_DllConfig_00000278(sub_DllConfig_000001E0(arg->m_4), 0);
     self->m_20 = sub_DllConfig_00000278(sub_DllConfig_000001E0(arg->m_4), 1);
     self->m_24 = arg->m_c;

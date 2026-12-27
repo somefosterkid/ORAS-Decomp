@@ -8,7 +8,7 @@
 extern "C" void sub_DllBattle_00000578(Unk_DllBattle_Stream *stream, void *values, s32 count);
 extern "C" u32 sub_DllBattle_0007466C(Unk_DllBattle_struct_0008952C *obj, u32 id, s32 a, s32 b);
 extern "C" void sub_DllBattle_000626B4(Unk_DllBattle_struct_0008952C *obj, Vec3 *p1, Vec3 *p2, s32 mode);
-extern "C" void sub_DllBattle_0005A804(Unk_DllBattle_struct_0008952C *obj, Vec3 *pos, u32 target, s32 kind, Vec3 *rot, bool pitch);
+extern "C" s32 sub_DllBattle_0005A804(Unk_DllBattle_struct_0008952C *obj, Vec3 *pos, u32 target, s32 kind, Vec3 *rot, bool pitch);
 extern "C" void sub_DllBattle_0007413C(f32 *arg0, f32 *arg1, f32 angle);
 extern "C" void sub_DllBattle_000616C4(Unk_sub_DllBattle_0005AD04_Arg0 *self, Vec3 *pos, Vec3 *pos2, s32 count, f32 t, s32 c0, s32 c1);
 static __forceinline void Sub(Vec3 *out, const Vec3 &a, const Vec3 &b) {

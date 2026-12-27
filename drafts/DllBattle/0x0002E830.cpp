@@ -61,16 +61,19 @@ extern "C" s32 sub_DllBattle_0002E830(s32 unused, BtlServerFlow *flow, Unk_DllBa
         cmd->m_7 = 1;
         cmd->m_4 = value;
         cmd->m_8.Setup(2, 0x183);
-            Unk_00051210 *str = &cmd->m_8;
+        Unk_00051210 *str = &cmd->m_8;
         str->AddArg(id);
         sub_DllBattle_0006D88C(flow, cmd);
-        if (sub_DllBattle_00077DCC(flow->m_4, poke) >= 0x96) {
-            id = poke->m_19;
+        Unk_DllBattle_PokeParam * h1 = poke;
+        Unk_DllBattle_PokeParam * h2 = h1;
+        if (sub_DllBattle_00077DCC(flow->m_4, h2) >= 0x96) {
+            id = h2->m_19;
             Btl_CmdKind3E *cmd2 = static_cast<Btl_CmdKind3E *>(Push(flow, 0x3E, id));
             cmd2->m_4 = id;
             cmd2->m_5 = 1;
             cmd2->m_8.Setup(1, 0xF8);
-            cmd2->m_8.AddArg(id);
+            u8 h0 = id;
+            cmd2->m_8.AddArg(h0);
             Unk_00051210 *str2 = &cmd2->m_8;
             str2->AddArg(sub_DllBattle_0007A770(id));
             sub_DllBattle_0006D88C(flow, cmd2);

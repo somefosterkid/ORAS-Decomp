@@ -118,7 +118,6 @@ extern "C" void sub_DllFieldEventSecretBaseMyBasePc_00000CEC(Unk_SecretBaseMyBas
     }
     self->m_1C = self->m_4->m_64;
     self->m_20 = NewStrBuf(self, 0x80);
-    const u32 kCountLength = 0x10;
     for (u32 i = 0; i < 0x33; i++) {
         self->m_24[i] = NewStrBuf(self, 0x20);
         Unk_SecretBaseMyBasePc_StrBuf *count = NewStrBuf(self, 0x10);
@@ -189,8 +188,9 @@ extern "C" void sub_DllFieldEventSecretBaseMyBasePc_00000CEC(Unk_SecretBaseMyBas
     if (win) {
         sub_DllFieldEventSecretBaseMyBasePc_00000188(sub_DllFieldEventSecretBaseMyBasePc_00000310(win));
     }
-    if (self->m_4->m_44) {
-        Unk_PcEvent_Actor * h2 = self->m_4->m_44->m_4;
-        sub_DllFieldEventSecretBaseMyBasePc_00000318(h2, 0);
+    if (!(self->m_4->m_44)) {
+        return;
     }
+    Unk_PcEvent_Actor * h2 = self->m_4->m_44->m_4;
+    sub_DllFieldEventSecretBaseMyBasePc_00000318(h2, 0);
 }

@@ -90,9 +90,9 @@ extern u16 data_00588628;
 
 static __forceinline void Call1(const s32 &a0, const s32 &a1, const s32 &a2) { sub_00126174(a0, a1, a2); }
 extern "C" s32 sub_main_003FDBE0(u8 *arg0, u32 arg1, s32 arg2) {
+    s32 kept = (arg2 == 0);
     s32 var_r0;
     u16 *temp_r2;
-    s32 kept = (arg2 == 0);
     s32 var_r0_2;
     if (!(arg2 == 0)) {
         goto block_3;

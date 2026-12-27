@@ -90,21 +90,30 @@ static inline bool IsEnd(u8 *self, u8 *item) {
 
 extern "C" void sub_main_003BC5EC(u8 *self) {
     u8 *self_s = self;
-    s32 link = M2C_FIELD(self, s32 *, 0x80);
-    u8 *cur = M2C_FIELD(self, u8 **, 0x78) - link;
-    while (!IsEnd(self, cur)) {
-        u8 *tail = cur + (M2C_FIELD(cur, s32 *, 0xC) + 0x10) + M2C_FIELD(cur, s32 *, 8);
+    u8 * h6 = self;
+    h6 = h6;
+    u8 * h4 = h6;
+    u8 * h5 = M2C_FIELD(h4, u8 **, 0x78);
+    u8 * h2 = h4;
+    s32 link = M2C_FIELD(h2, s32 *, 0x80);
+    u8 *cur = h5 - link;
+    do {
+        u8 *tail = cur + M2C_FIELD(cur, s32 *, 8) + (M2C_FIELD(cur, s32 *, 0xC) + 0x10);
         u8 *next = M2C_FIELD(cur + link, u8 **, 4) - link;
-        if (IsEnd(self, next)) {
+        if (IsEnd(h2, next)) {
             break;
         }
-        if (tail == next) {
-            u8 *list = self + 0x74;
-            M2C_FIELD(cur, s32 *, 8) = M2C_FIELD(cur, s32 *, 8) + M2C_FIELD(next, s32 *, 0xC) + (M2C_FIELD(next, s32 *, 8) + 0x10);
-            sub_main_003BD178(M2C_FIELD(self_s, s32 *, 0x80) + next);
-            M2C_FIELD(list, s32 *, 8) -= 1;
-        } else {
+        u8 * h9 = h2;
+        if (next != tail) {
             cur = next;
+        } else {
+            u8 *list = h9 + 0x74;
+            u8 * h3 = cur;
+            s32 h7 = M2C_FIELD(next, s32 *, 0xC);
+            M2C_FIELD(h3, s32 *, 8) = (M2C_FIELD(next, s32 *, 8) + 0x10) + (h7 + M2C_FIELD(h3, s32 *, 8));
+            u8 * h1 = list;
+            sub_main_003BD178(M2C_FIELD(self_s, s32 *, 0x80) + next);
+            M2C_FIELD(h1, s32 *, 8) -= 1;
         }
-    }
+    } while (!IsEnd(h2, cur));
 }

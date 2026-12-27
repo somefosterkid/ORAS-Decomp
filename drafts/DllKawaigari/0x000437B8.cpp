@@ -86,6 +86,30 @@ extern "C" s32 sub_DllKawaigari_00000278(...);
 extern "C" s32 sub_DllKawaigari_00000288(...);
 
 
+static inline void Part_ub_DllKawaigari_000437B8(u8 *arg0, s32 arg1, s32 arg2) {
+    s32 base2 = arg2 + (arg1 * 4);
+    M2C_FIELD(arg0, s32 *, 0x74) = arg1;
+    {
+        
+        u8 * arg0_in = arg0;
+        s32 base2_in = base2;
+        s32 val = 0x20;
+sub_DllKawaigari_00000278(M2C_FIELD(arg0, s32 *, 0x20), M2C_FIELD(M2C_FIELD(arg0_in, u8 **, 0x38), s32 *, 0xC), (base2_in + val), 1, 1);
+    }
+    if (arg2 != 1) {
+        s32 cur2 = M2C_FIELD(arg0, s32 *, 0x78);
+        s32 flag2;
+        if (cur2 != 0 && cur2 != 1) {
+            flag2 = 1;
+        } else {
+            flag2 = 0;
+        }
+        s32 a3 = flag2 + ((M2C_FIELD(arg0, s32 *, 0x70) * 6) + (M2C_FIELD((arg0 + 0x70), s32 *, 4) * 2)) + 0x2C;
+        arg0 += 0x20;
+        s32 arg3_2 = a3;
+        sub_DllKawaigari_00000278(M2C_FIELD(arg0, s32 *, 0), M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x18), s32 *, 0xC), arg3_2, 1, 1);
+    }
+}
 extern "C" void sub_DllKawaigari_000437B8(u8 *arg0, s32 arg1, s32 arg2) {
     s32 p74 = M2C_FIELD(arg0, s32 *, 0x74);
     s32 p78 = M2C_FIELD(arg0, s32 *, 0x78);
@@ -107,25 +131,5 @@ extern "C" void sub_DllKawaigari_000437B8(u8 *arg0, s32 arg1, s32 arg2) {
         sub_DllKawaigari_00000288(M2C_FIELD(arg0, s32 *, 0x20), M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x38), s32 *, 0xC), a1);
     }
     M2C_FIELD(arg0, s32 *, 0x78) = arg2;
-    s32 base2 = arg2 + (arg1 * 4);
-    M2C_FIELD(arg0, s32 *, 0x74) = arg1;
-    {
-        s32 ha2 = M2C_FIELD(arg0, s32 *, 0x20);
-        u8 * arg0_in = arg0;
-        s32 base2_in = base2;
-        sub_DllKawaigari_00000278(ha2, M2C_FIELD(M2C_FIELD(arg0_in, u8 **, 0x38), s32 *, 0xC), (base2_in + 0x20), 1, 1);
-    }
-    if (arg2 != 1) {
-        s32 cur2 = M2C_FIELD(arg0, s32 *, 0x78);
-        s32 flag2;
-        if ((cur2 != 0) && (cur2 != 1)) {
-            flag2 = 1;
-        } else {
-            flag2 = 0;
-        }
-        s32 a3 = flag2 + ((M2C_FIELD(arg0, s32 *, 0x70) * 6) + (M2C_FIELD((arg0 + 0x70), s32 *, 4) * 2)) + 0x2C;
-        arg0 += 0x20;
-        s32 arg3_2 = a3;
-        sub_DllKawaigari_00000278(M2C_FIELD(arg0, s32 *, 0), M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x18), s32 *, 0xC), arg3_2, 1, 1);
-    }
+    Part_ub_DllKawaigari_000437B8(arg0, arg1, arg2);
 }

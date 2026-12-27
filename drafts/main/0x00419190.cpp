@@ -64,15 +64,17 @@ typedef s64 M2C_UNK64;
 #define M2C_TAS_B(a) (0)
 extern s32 data_005F4F00;
 extern "C" void sub_main_00419190(u8 *param_1,u8 *param_2,uint param_3) {
-  u8 * param_1_l = param_1;
-  u8 * param_2_l = param_2;
-  uint param_3_l = param_3;
+    u8 * param_1_l = param_1;
+    u8 * param_2_l = param_2;
+    uint param_3_l = param_3;
+    u8 * h1 = param_1_l;
+    u8 ** h0 = M2C_FIELD(h1, u8 ***, 0xE0);
     u8 *param_1_c2 = param_1_l;
     s32 var_r4 = param_3_l;
     if (param_3_l == -1U) {
         var_r4 = M2C_FIELD(&data_005F4F00, u8 *, 1);
     }
-    f32 var_s16 = (f32) M2C_FIELD(*M2C_FIELD(param_2_l, u8 ***, 0xE0), s32 (**)(...), 8)(M2C_FIELD(param_1_l, u8 ***, 0xE0));
+    f32 var_s16 = (f32) M2C_FIELD(*M2C_FIELD(param_2_l, u8 ***, 0xE0), s32 (**)(...), 8)(h0);
     int *piVar2 = sub_main_00322A74(param_2_l, ((s32 *)"g_fw"));
     if ((piVar2 != 0) || (piVar2 = sub_main_00322A74(param_2_l, ((s32 *)"g2d_fw")), (piVar2 != 0))) {
         var_s16 = M2C_FIELD((piVar2 + M2C_FIELD(piVar2, s32 *, 4)), f32 *, 0);

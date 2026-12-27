@@ -29,8 +29,9 @@ static __forceinline void SetFacing(Unk_DllField_vtable_0010A848 *self) {
 }
 
 static __forceinline void SetStep(Unk_DllField_vtable_0010A848 *self, u8 step) {
+    Unk_DllField_vtable_0010A848 *self_s = self;
     self->m_9e = step;
-    self->m_acHi = 0;
+    self_s->m_acHi = 0;
 }
 
 static __forceinline void Throw(Unk_DllField_vtable_0010A848 *const &self, const Vec3 &pos, const Vec3 &dir, f32 speed) {
@@ -52,8 +53,9 @@ extern "C" void sub_DllField_000A5A38(Unk_DllField_vtable_0010A848 *self, u32 st
         break;
     case 2:
         if (cmd->m_0 == 9) {
-            sub_DllField_00000330(0, 0, 0);
-            self->m_14 = 0;
+            u8 h3 = 0;
+            sub_DllField_00000330(h3, h3, h3);
+            self->m_14 = h3;
             break;
         }
         SetFacing(self);
@@ -74,8 +76,9 @@ extern "C" void sub_DllField_000A5A38(Unk_DllField_vtable_0010A848 *self, u32 st
         break;
     case 4:
         {
+            f32 h0 = 0.0f;
             Vec3 zero;
-            zero.Set(0.0f, 0.0f, 0.0f);
+            zero.Set(0.0f, h0, 0.0f);
             sub_DllField_00000C68(self->m_c, &zero);
             sub_DllField_00000C70(self->m_c, &zero);
             SetFacing(self);
@@ -95,16 +98,17 @@ extern "C" void sub_DllField_000A5A38(Unk_DllField_vtable_0010A848 *self, u32 st
             zero.Set(0.0f, 0.0f, 0.0f);
             sub_DllField_00000C68(self->m_c, &zero);
             sub_DllField_00000C70(self->m_c, &zero);
-            SetFacing(self);
+            Unk_DllField_vtable_0010A848 * h1 = self;
+            SetFacing(h1);
             s32 arg2_1 = 3;
-            SetStep(self, arg2_1);
+            SetStep(h1, arg2_1);
             if (cmd->m_0 != 9) {
-                Throw(self, cmd->m_8, Vec3Init(data_005A573C, data_005A573C, data_005A573C), 1.0f);
-                sub_DllField_000776F4(self, 0xAA, 9);
-                self->m_14 = 1;
+                Throw(h1, cmd->m_8, Vec3Init(data_005A573C, data_005A573C, data_005A573C), 1.0f);
+                sub_DllField_000776F4(h1, 0xAA, 9);
+                h1->m_14 = 1;
             } else {
-                sub_DllField_000776F4(self, 0xA7, sub_DllField_00000C30(self->m_c));
-                self->m_14 = 0;
+                sub_DllField_000776F4(h1, 0xA7, sub_DllField_00000C30(h1->m_c));
+                h1->m_14 = 0;
             }
             break;
         }
@@ -114,7 +118,8 @@ extern "C" void sub_DllField_000A5A38(Unk_DllField_vtable_0010A848 *self, u32 st
             u32 kind = state;
             SetFacing(self);
             sub_DllField_00075D6C(self, kind, cmd);
-            SetStep(self, 3);
+            s32 h2 = 3;
+            SetStep(self, h2);
             break;
         }
     }

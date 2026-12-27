@@ -93,7 +93,8 @@ extern "C" undefined4 sub_DllKawaigari_0000CD08(int *param_1, s32 arg0, s32 arg1
         iVar3 = param_1[1];
         int iVar3_in = iVar3;
         in_d3 = *(double *)(iVar3_in + 0x250);
-        in_d2 = *(double *)(iVar3_in + 600);
+        int h0 = iVar3_in;
+        in_d2 = *(double *)(h0 + 600);
         if (Ask1(iVar4)) {
             in_d6 = 1e-10;
             in_d9 = *(double *)(iVar3_in + 0x2d0);
@@ -103,10 +104,13 @@ extern "C" undefined4 sub_DllKawaigari_0000CD08(int *param_1, s32 arg0, s32 arg1
             dStack_60 = in_d2 - in_d8 * in_d3;
             in_d0 = dStack_60;
             if (*(int *)(iVar4 + 0x264) == ((int)0x60101)) {
+                s32 h1 = 0x60207;
                 in_d7 = *(double *)(iVar3_in + 0x260);
                 in_d11 = *(double *)(iVar3_in + 0x268);
-                if (*(int *)(iVar4 + 0x2c4) == ((int)0x60207)) {
-                    in_d4 = *(double *)(iVar3_in + 0x2c0);
+                int h3 = param_2;
+                if (*(int *)(iVar4 + 0x2c4) == ((int)h1)) {
+                    s32 h4 = iVar3_in + 0x2c0;
+                    in_d4 = *(double *)(h4);
                     in_d5 = *(double *)(iVar3_in + 0x2c8);
                     in_d1 = ABS(in_d4 - in_d7);
                     in_d10 = Step2(in_d1, in_d4, in_d5, in_d7, in_d11);
@@ -115,9 +119,9 @@ extern "C" undefined4 sub_DllKawaigari_0000CD08(int *param_1, s32 arg0, s32 arg1
                     if (*(int *)(iVar4 + 0x294) == 0x60004) {
                         iVar4 = arg0 + 0x36c00;
                         in_d1 = *(double *)(iVar3_in + 0x290);
-                        *(double *)(param_2 + 0x36d58) = in_d1;
+                        *(double *)(h3 + 0x36d58) = in_d1;
                         in_d0 = *(double *)(iVar3_in + 0x298);
-                        *(double *)(param_2 + 0x36d60) = in_d0;
+                        *(double *)(h3 + 0x36d60) = in_d0;
                         int held1 = *(int *)(param_1[2] + 0x424);
                         if (held1 == 0x9000a) {
                             if (*(int *)(param_1[2] + 0x434) == 0x70003) {
@@ -150,20 +154,23 @@ LAB_0000ce30:
         *(double *)(iVar4 + 0x178) = dVar12;
         dVar6 = *(double *)((iVar3 + 0x420) + 0x18);
     }
+    s32 h5 = iVar4 + 0x198;
     *(double *)(iVar4 + 0x180) = dVar6;
     *(double *)(iVar4 + 0x188) = dVar14;
     *(double *)(iVar4 + 400) = dVar7;
-    *(double *)(iVar4 + 0x198) = dVar15;
+    *(double *)(h5) = dVar15;
     *(double *)(iVar4 + 0x1a0) = dVar9;
     dVar8 = in_d1 + dVar11 + dVar12 + dVar14 + dVar15;
-    dVar12 = dVar13 + dVar5 * dVar11 + dVar6 * dVar12 + dVar7 * dVar14 + dVar9 * dVar15;
+    dVar12 = dVar13 + dVar5 * dVar11 + dVar6 * dVar12 + dVar14 * dVar7 + dVar9 * dVar15;
     dVar11 = dVar10 + dVar5 * dVar5 + dVar6 * dVar6 + dVar7 * dVar7 + dVar9 * dVar9;
     dVar9 = dVar16 + dVar5 + dVar6 + dVar7 + dVar9;
-    dVar10 = dVar12 * dVar1 - dVar9 * dVar8;
-    dVar5 = dVar11 * dVar8 - dVar12 * dVar9;
+    in_d5 = dVar12;
+    dVar10 = in_d5 * dVar1 - dVar9 * dVar8;
+    dVar5 = dVar11 * dVar8 - dVar9 * in_d5;
     if (in_d6 <= ABS(dVar10)) {
         dVar5 = -dVar5 / dVar10;
-        dVar10 = (dVar11 * dVar1 - dVar9 * dVar9) / dVar10;
+        double h2 = dVar11;
+        dVar10 = (h2 * dVar1 - dVar9 * dVar9) / dVar10;
     }
     pdVar2 = (double *)(param_1[1] + *param_1 * 0x10);
     dVar9 = (dStack_60 - dVar5) / (dVar10 - in_d8);

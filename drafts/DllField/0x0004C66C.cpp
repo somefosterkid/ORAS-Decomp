@@ -19,12 +19,12 @@ static __forceinline u8 *GetList(Unk_FSSys2 *sys)
 
 extern "C" cell sub_DllField_0004C66C(AMX *amx, const cell *params) {
     Unk_DllField_Heap *heap;
-    u16 id;
     u8 value;
-    u16 arg;
     Unk_FSSys2 *sys;
     u16 type;
     Unk_DllField_Obj0004C66C *obj;
+    u16 arg;
+    u16 id;
     void *mem;
     type = (u16)params[1];
     id = (u16)params[2];
@@ -33,7 +33,8 @@ extern "C" cell sub_DllField_0004C66C(AMX *amx, const cell *params) {
     sys = sub_DllField_00001048()->m_sys0C;
     heap = sub_DllField_00000278(8);
     Unk_DllField_Desc0004C66C desc;
-    desc.m_18 = id;
+    u16 h0 = id;
+    desc.m_18 = h0;
     desc.m_1a = value;
     desc.m_1e = arg;
     mem = sub_DllField_000001F8(sizeof(Unk_DllField_Obj0004C66C), heap);

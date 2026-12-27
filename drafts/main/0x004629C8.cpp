@@ -100,20 +100,25 @@ static __forceinline void SetBlock2(u8 *self, const f32 *src) { CopyBlockTo<f32,
 static __forceinline void SetBlock3(u8 *self, const f32 *const &src) { CopyBlockTo<f32, 14>(&M2C_FIELD(self, f32 *, 0xac), src); }
 
 extern "C" void sub_main_004629C8(u8 *self) {
+    u8 * h4 = self;
+    u8 * h3 = self;
+    u8 * h1 = self;
     u64 time = sub_main_0010D578();
     SetTime(M2C_FIELD(self, u8 **, 0) + 0x3418, time);
     sub_main_004E3E60(M2C_FIELD(self, u8 **, 0x20), self);
-    sub_main_004D3954(M2C_FIELD(self, u8 **, 0) + 0x12B20, M2C_FIELD(self, u32 *, 0x14));
+    sub_main_004D3954(M2C_FIELD(h1, u8 **, 0) + 0x12B20, M2C_FIELD(h1, u32 *, 0x14));
     u8 *source = M2C_FIELD(self, u8 **, 0x18);
     u8 *target = M2C_FIELD(self, u8 **, 0) + 0x104C;
     s32 value = M2C_FIELD(source, Unk_Getter_004629C8 **, 0)[3](source);
     M2C_FIELD(target, Unk_Setter_004629C8 **, 0)[2](target, value);
     sub_main_0045CF08(M2C_FIELD(self, u8 **, 0) + 0x15394);
     u8 *blocks = M2C_FIELD(self, u8 **, 0) + 0xEF0;
+    f32 * h0 = &M2C_FIELD(h4, f32 *, 0x78);
     SetBlock0(blocks, &M2C_FIELD(self, f32 *, 0x40));
-    SetBlock1(blocks, &M2C_FIELD(self, f32 *, 0x78));
-    SetBlock2(blocks, &M2C_FIELD(self, f32 *, 0xb0));
+    SetBlock1(blocks, h0);
+    f32 * h2 = &M2C_FIELD(self, f32 *, 0xb0);
+    SetBlock2(blocks, h2);
     SetBlock3(blocks, &M2C_FIELD(self, f32 *, 0xe8));
     sub_main_00467020(blocks, self + 0x120);
-    sub_main_00462B08(M2C_FIELD(self, u8 **, 0) + 0x3418, M2C_FIELD(self, u32 *, 0x178));
+    sub_main_00462B08(M2C_FIELD(h3, u8 **, 0) + 0x3418, M2C_FIELD(h3, u32 *, 0x178));
 }

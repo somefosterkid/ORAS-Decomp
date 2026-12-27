@@ -98,22 +98,24 @@ static __forceinline bool Ask1(u8 *arg0, s8 var_r5) {
     return false;
 }
 
-extern "C" s32 sub_main_0046DA8C(u8 *arg0) {
+static inline s32 Part_sub_main_0046DA8C(u8 *arg0, s32 var_r6) {
     s32 temp_r0;
     s32 temp_r4;
-    s32 var_r6;
     s8 var_r5;
-    var_r6 = 1;
     var_r5 = 0;
     while (var_r5 < (u32) M2C_FIELD(arg0, u8 *, 0x18)) {
         temp_r0 = sub_main_004D38E0(arg0, var_r5);
         temp_r4 = sub_main_00153310(temp_r0);
         sub_main_001532D8(temp_r0);
-        if ((temp_r4 != 0x2D0) && (temp_r4 != 0x2D1)) {
-            var_r5 += 1;
-            if (Ask1(arg0, var_r5)) {
+        if (temp_r4 != 0x2D0) {
+            if (temp_r4 != 0x2D1) {
+                var_r5 += 1;
+                if (Ask1(arg0, var_r5)) {
+                } else {
+                    continue;
+                }
             } else {
-                continue;
+                var_r6 = 0;
             }
         } else {
             var_r6 = 0;
@@ -121,4 +123,9 @@ extern "C" s32 sub_main_0046DA8C(u8 *arg0) {
         break;
     }
     return var_r6;
+}
+extern "C" s32 sub_main_0046DA8C(u8 *arg0) {
+    s32 var_r6;
+    var_r6 = 1;
+    return Part_sub_main_0046DA8C(arg0, var_r6);
 }

@@ -59,6 +59,20 @@ static __forceinline void SetEnable(Unk_EdgeModel *model, bool on) {
 }
 
 static __forceinline u8 Value1(Unk_EdgeMaterial *val_1, s32 mesh_1) { return ( u8 ) ( val_1 [ mesh_1 ] . m_ea * ( 1.0f / 255.0f ) ); }
+static inline void Part_sub_main_00385170(Unk_EdgeModel *src, s32 mesh, s32 kind, bool masked, s32 channel, Unk_EdgeModel *model) {
+    if (masked) {
+        sub_main_003990E0(model, 0, 0, src, mesh, channel - 1);
+    }
+    if (kind == 2) {
+        bool r_ = !SetTest(model, true);
+        SetWrite(model, r_);
+        SetRef(model, 0);
+    } else {
+        !SetTest(model, src->m_6c[mesh].m_ecBits.test);
+        SetWrite(model, src->m_6c[mesh].m_ecBits.write);
+        SetRef(model, src->m_6c[mesh].m_ecBits.ref);
+    }
+}
 extern "C" void sub_main_00385170(Unk_main_vtable_005DDD00 *self, Unk_EdgeModel *src, s32 mesh, u32 param_4, Unk_EdgeContext *ctx) {
     if (!self->m_40) {
         return;
@@ -108,18 +122,7 @@ extern "C" void sub_main_00385170(Unk_main_vtable_005DDD00 *self, Unk_EdgeModel 
         return;
     }
     Unk_EdgeModel *model = self->m_28[pass];
-    if (masked) {
-        sub_main_003990E0(model, 0, 0, src, mesh, channel - 1);
-    }
-    if (kind == 2) {
-        bool r_ = !SetTest(model, true);
-        SetWrite(model, r_);
-        SetRef(model, 0);
-    } else {
-        !SetTest(model, src->m_6c[mesh].m_ecBits.test);
-        SetWrite(model, src->m_6c[mesh].m_ecBits.write);
-        SetRef(model, src->m_6c[mesh].m_ecBits.ref);
-    }
+    Part_sub_main_00385170(src, mesh, kind, masked, channel, model);
     u32 param_4_in = param_4;
     model->m_6c->SetEnable(src->m_6c[mesh].m_e8 != 0);
     model->m_6c->SetKind(src->m_6c[mesh].m_e9);

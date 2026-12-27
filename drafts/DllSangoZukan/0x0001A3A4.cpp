@@ -52,25 +52,28 @@ static inline Unk_DllSangoZukan_vtable_00030B8C *CreateGrid(Unk_main_Heap *heap,
 
 extern "C" void sub_DllSangoZukan_0001A3A4(Unk_DllSangoZukan_vtable_00030FAC *self) {
     Unk_ZukanGridArg arg;
-    arg.m_heap = self->m_274;
+    Unk_DllSangoZukan_vtable_00030FAC * h2 = self;
+    arg.m_heap = h2->m_274;
     arg.m_heap2 = self->m_278;
     arg.m_link = self->m_link284;
     arg.m_c = self->m_2b0;
-    int const &c0 = 0; arg.m_kind = c0;
+    int const &c0 = 0;
+    arg.m_kind = c0;
     {
         const Unk_ZukanLink *link = self->m_link284;
-    if (link->m_4c.m_b87 == 0 && link->m_4c.m_b86 == 0) {
-        if (link->m_4c.m_18 == 0) {
-            arg.m_kind = 1;
-        } else {
-            arg.m_kind = 2;
+        const Unk_ZukanLink * h0 = link;
+        if (link->m_4c.m_b87 == 0 && link->m_4c.m_b86 == 0) {
+            if (h0->m_4c.m_18 == 0) {
+                arg.m_kind = 1;
+            } else {
+                arg.m_kind = 2;
+            }
         }
     }
-    }
-    Unk_DllSangoZukan_vtable_00030FAC * arg1_0 = self;
+    Unk_DllSangoZukan_vtable_00030FAC * h1 = self;
     Unk_ZukanGridArg *arg_at = &arg;
-    self->m_2c8 = CreateGrid(self->m_274, arg_at, self->m_2d8, self->m_2dc);
-    self->m_2c8->m_4 = 1;
-    SelectRange(self->m_2c8, self->m_link284->m_4c.Current().m_no);
-    sub_DllSangoZukan_000152BC(arg1_0, 1);
+    self->m_2c8 = new (self->m_274) Unk_DllSangoZukan_vtable_00030B8C(arg_at, self->m_2d8, self->m_2dc);
+    h1->m_2c8->m_4 = 1;
+    SelectRange(h1->m_2c8, h1->m_link284->m_4c.Current().m_no);
+    sub_DllSangoZukan_000152BC(h1, 1);
 }

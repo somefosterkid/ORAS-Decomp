@@ -104,54 +104,66 @@ static inline void TwinHeld(u8 * temp_r0_2, int kHeld)
 }
 
 extern "C" u16 sub_main_003D99FC(u8 *arg0, u32 arg1) {
+    u8 * h7 = arg0;
     u8 *sp4;
     u8 *sp8;
     s32 var_r0;
     u32 temp_r0;
-    u8 *temp_r0_2;
     u8 *temp_r6;
     u8 *temp_r7;
-  u32 arg1_l = arg1;
+    u16 arg1_l = arg1;
     u8 *temp_r6_s14C0 = temp_r6 + 0x14C0;
     u8 *temp_r7_sF20 = temp_r7 + 0xF20;
-    temp_r6 = arg0 + 0x8000;
-    temp_r7 = arg0 + 0xD000;
-    u8 *arg0_s8 = arg0 + 0x8;
-    u8 * arg0_in = arg0;
+    u8 * h10 = h7;
+    temp_r6 = h10 + 0x8000;
+    temp_r7 = h10 + 0xD000;
+    u8 *arg0_s8 = h10 + 0x8;
+    u8 * arg0_in = h10;
+    s32 h1 = 0x9400;
     u16 arg1_in = arg1_l;
     if (M2C_FIELD(arg0_in, u8 *, 0) != 0) {
         if (arg1_in >= 0x218U) {
             s32 kept = 0;
-sub_main_0011F074(kept, kept, kept);
+            sub_main_0011F074(kept, kept, kept);
         }
-        const int &k1 = 1;
+        s32 h6 = (s32) (data_005F45BC + (arg1_in * 0x38));
         {
             s32 *at_0 = &M2C_FIELD(temp_r6_s14C0, s32 *, 0x0);
-            *at_0 = (s32) (data_005F45BC + (arg1_in * 0x38));
+            *at_0 = h6;
         }
         M2C_FIELD(arg0_s8, Unk_main_Obj0 *, 0).Set0(0);
         M2C_FIELD(temp_r7_sF20, s8 *, 0x0) = 0;
-        var_r0 = k1;
-        M2C_FIELD(arg0_in, s16 *, 0xC) = (s16) arg1_in;
-        /* Duplicate return node #4. Try simplifying control flow for better match */
+        var_r0 = 1;
+        s32 h4 = (s16) arg1_in;
+        M2C_FIELD(arg0_in, s16 *, 0xC) = h4;
         return var_r0;
     }
     if (sub_main_0036EEFC(M2C_FIELD(arg0_in, void **, 4)) == 0) {
         var_r0 = 0;
         return var_r0;
     }
-    temp_r0 = sub_main_0011CA10(M2C_FIELD(arg0_in, s32 *, 4), arg1_l);
-    if (temp_r0 >= 0x4A58U) {
+    if ((temp_r0 = sub_main_0011CA10(M2C_FIELD(arg0_in, s32 *, 4), arg1_l)) >= 0x4A58U) {
         sub_main_0011F074(0, 0, 0);
     }
-    temp_r0_2 = arg0_in + 0x9400 + 0xC8;
-    sp8 = temp_r0_2;
-    sub_main_00128B34(M2C_FIELD(arg0_in, s32 *, 4), arg1_l, 0, temp_r0, temp_r0_2);
-    TwinHeld(temp_r0_2, 19032);
+    u8 *temp_r0_2 = arg0_in + h1 + 0xC8;
     sp4 = temp_r0_2;
-    sub_main_0036B194(sp4, M2C_FIELD(temp_r6_s14C0, s32 *, 0x0), 0);
-    M2C_FIELD(arg0_s8, s32 *, 0x0) = (s32) M2C_FIELD(temp_r6_s14C0, s32 *, 0x0);
-    M2C_FIELD(temp_r7_sF20, s8 *, 0x0) = 0;
-    M2C_FIELD(arg0_in, s16 *, 0xC) = (s16) arg1_l;
-    return 1;
+    sp8 = temp_r0_2;
+    u32 h0 = arg1_l;
+    sub_main_00128B34(M2C_FIELD(arg0_in, s32 *, 4), h0, 0, temp_r0, temp_r0_2);
+    TwinHeld(temp_r0_2, 19032);
+    s32 h2 = 1;
+    u8 * h8 = temp_r6_s14C0;
+    sub_main_0036B194(sp4, M2C_FIELD(h8, s32 *, 0x0), 0);
+    u32 h3 = (s16) h0;
+    u32 h5 = (s32) M2C_FIELD(temp_r6_s14C0, s32 *, 0x0);
+    u8 * h11 = arg0_s8;
+    M2C_FIELD(h11, s32 *, 0x0) = h5;
+    temp_r7_sF20 = temp_r7_sF20;
+    {
+        s8 *at_3 = &M2C_FIELD(temp_r7_sF20, s8 *, 0x0);
+        *at_3 = 0;
+    }
+    h3 = h3;
+    M2C_FIELD(arg0_in, s16 *, 0xC) = h3;
+    return h2;
 }

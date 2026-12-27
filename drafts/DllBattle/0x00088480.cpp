@@ -94,7 +94,7 @@ extern "C" s32 sub_DllBattle_0007466C(u8 *, int, int, int);
 
 extern s32 sub_DllBattle_000822BC;
 
-extern "C" void sub_DllBattle_00088480(void *arg0, u8 *arg1) {
+static __forceinline void Body(void *arg0, u8 *arg1) {
     f32 sp0;
     f32 sp4;
     s32 sp8;
@@ -141,4 +141,7 @@ extern "C" void sub_DllBattle_00088480(void *arg0, u8 *arg1) {
     M2C_FIELD(temp_r0_2, s8 *, 0x14) = z0_in;
     M2C_FIELD(temp_r0_2, s8 *, 0x15) = z1;
     M2C_FIELD(temp_r0_2, s32 *, 0x18) = zero;
+}
+extern "C" void sub_DllBattle_00088480(void *arg0, u8 *arg1) {
+    Body(arg0, arg1);
 }

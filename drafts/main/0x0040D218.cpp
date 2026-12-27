@@ -31,6 +31,7 @@ extern "C" void sub_main_0040D218(u8 *param_1) {
         return;
     }
     kHeld4 = 4;
+    s32 h2 = 0;
     {
         sb0 = param_1_c + 0x8;
         iVar1 = *(int *)(sb0 + 0x4) + iVar1 * 0x24;
@@ -40,18 +41,19 @@ extern "C" void sub_main_0040D218(u8 *param_1) {
             char acStack_e8 [12];
             u16 asStack_80 [48];
             sub_main_004E64B8(iVar1,auStack_d8,0x2c,*(undefined1 *)(param_1_c + 4),0);
-            
             {
                 undefined8 rc = sub_main_00411FE0((uint)*(byte *)(param_1_c + 4),(Unk_main_vtable_005E1930 *)auStack_d8, acStack_dc);
                 uVar5 = rc;
             }
-            if (acStack_dc[0] != '\0') {
+            int h0 = kHeld4;
+            char h1 = acStack_dc[0];
+            if (h1 != '\0') {
                 if (((*(int *)(iVar1 + 0x20) ^ (int)uVar5) | (int)((ulonglong)uVar5 >> 0x20)) == 0) {
                     return;
                 }
-                iVar2 = 0;
+                iVar2 = h2;
                 for (;;) {
-                    if ((cVar3 = *(char *)(iVar1 + 8 + iVar2)) == 0) {
+                    if ((cVar3 = *(char *)(iVar1 + 8 + (u8)iVar2)) == 0) {
                         break;
                     }
                     if ((int)cVar3 - 0x61U <= 0x19) {
@@ -60,14 +62,15 @@ extern "C" void sub_main_0040D218(u8 *param_1) {
                     psVar4 = asStack_80 + iVar2;
                     iVar2 = iVar2 + 1;
                     *psVar4 = (u16)cVar3;
-                    if (!((s8)iVar2 < kHeld4)) {
+                    if (!((s8)iVar2 < h0)) {
                         break;
                     }
                 }
                 asStack_80[iVar2] = 0;
                 iVar2 = sub_main_004176C8(asStack_80);
                 if (iVar2 == 1) {
-                    sub_main_004E6600(iVar1,asStack_80,0x2c,*(undefined1 *)(param_1_c + 4),2,0);
+                    int h4 = iVar1;
+                    sub_main_004E6600(h4,asStack_80,0x2c,*(undefined1 *)(param_1_c + 4),2,0);
                     Unk_main_vtable_005E1930 * arg1_1 = (Unk_main_vtable_005E1930 *)asStack_80;
                     uVar6 = sub_main_00411FE0((uint)*(byte *)(param_1_c + 4),arg1_1, acStack_e8);
                     if (acStack_e8[0] != '\0') {
@@ -81,16 +84,18 @@ extern "C" void sub_main_0040D218(u8 *param_1) {
             } else {
                 iVar2 = 0;
                 for (;;) {
-                    if ((cVar3 = *(char *)(iVar1 + 8 + iVar2)) == 0) {
+                    u32 h5 = iVar1 + 8;
+                    if ((cVar3 = *(char *)(h5 + iVar2)) == 0) {
                         break;
                     }
                     if ((int)cVar3 - 0x61U <= 0x19) {
                         cVar3 = cVar3 + -0x20;
                     }
-                    psVar4 = asStack_80 + iVar2;
+                    u16 * h3 = asStack_80 + iVar2;
+                    psVar4 = h3;
                     iVar2 = iVar2 + 1;
                     *psVar4 = (u16)cVar3;
-                    if (!((s8)iVar2 < kHeld4)) {
+                    if (!((s8)iVar2 < h0)) {
                         break;
                     }
                 }

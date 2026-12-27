@@ -23,8 +23,7 @@ static inline char ihget_ub_main_004EDF28_1_c(u8 * p) { return *(char *)(p + 0x2
 static inline byte ihget_ub_main_004EDF28_2_c(u8 * p) { return *(byte *)(p + 0x26); }
 static inline char ihget_ub_main_004EDF28_3_c(u8 * p) { return *(char *)(p + 0x26); }
 static inline char ihget_ub_main_004EDF28_4_c(u8 * p) { return *(char *)(p + 0x27); }
-extern "C" void sub_main_004EDF28(u8 *param_1, float *param_2, float *param_3, float in_s0)
-{
+extern "C" void sub_main_004EDF28(float * param_3, float * param_2, float in_s0, u8 * param_1) {
     float * param_3_c_t56;
     float in_s0_c = in_s0;
     {

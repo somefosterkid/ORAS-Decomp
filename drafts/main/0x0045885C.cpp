@@ -199,7 +199,8 @@ extern "C" void sub_main_0045885C(TextureFileLoader *loader) {
             return;
         }
         loader->m_Size = sub_main_00132374(loader->m_Buffer);
-        if (loader->m_Size <= kMaxFileSize) {
+        s32 h0 = loader->m_Size <= kMaxFileSize;
+        if (h0) {
             sub_main_0014B918(loader->m_Buffer, loader->m_BufferSize, loader->m_Data, loader->m_Heap);
             ReleaseBuffer(loader->m_Buffer, loader->m_BufferSize);
         } else {
@@ -224,9 +225,9 @@ extern "C" void sub_main_0045885C(TextureFileLoader *loader) {
                 if (size <= kMaxFileSize) {
                     sub_main_0014B918(item->m_Buffer, item->m_BufferSize, item->m_Data, item->m_Heap);
                     nw::lyt::Material *material = item->m_Pane->GetMaterial(item->m_MaterialIndex);
-const nw::lyt::TexMap &old = material->GetTexMap(item->m_TexMapIndex);
-nw::lyt::TexMap texMap = old;
-nw::lyt::TextureInfo info;
+                    const nw::lyt::TexMap &old = material->GetTexMap(item->m_TexMapIndex);
+                    nw::lyt::TexMap texMap = old;
+                    nw::lyt::TextureInfo info;
                     sub_main_00134AD8(&info, item->m_Data, size, 0x02010000);
                     texMap.m_address = info.m_address;
                     texMap.m_4 = info.m_4;
@@ -238,7 +239,6 @@ nw::lyt::TextureInfo info;
                     nw::lyt::TexMap *texMapPtr = &texMap;
                     sub_main_00325A64(texMapPtr);
                     SetTexMap(material, item->m_TexMapIndex, texMap);
-
                 } else {
                     sub_00126174(0, 0, 0);
                 }

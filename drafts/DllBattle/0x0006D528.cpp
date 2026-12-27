@@ -94,25 +94,35 @@ extern "C" s32 sub_DllBattle_000718D0(s32);
 
 
 
+static __forceinline u8 * Value1(s32 arg0_1) { u8 *r = ( u8 * ) ( arg0_1 + 0x437C ); return r; }
+static inline void Part__DllBattle_0006D528_body(s32 arg0, u8 *arg1, u8 k0) {
+    s32 temp_r0_2;
+    u8 *temp_r0;
+    if (!(M2C_FIELD(arg1, u16 *, 0x12) == 0)) {
+        temp_r0 = Value1(arg0);
+        temp_r0_2 = sub_DllBattle_00070FD0(temp_r0);
+        u8 * arg1_in = arg1;
+sub_DllBattle_000718D0(temp_r0_2);
+        sub_DllBattle_0007180C(2, M2C_FIELD(arg1_in, u8 *, 0x19));
+        sub_DllBattle_0007180C(0x2F, k0);
+        sub_DllBattle_000715CC(sub_DllBattle_000716F0(arg0, 0x9C));
+        { s32 *at = &M2C_FIELD(temp_r0, s32 *, 0); *at  = temp_r0_2;
+     }}
+}
 static void sub_DllBattle_0006D528_body(s32 arg0, u8 *arg1, s32 arg2, s32 arg3, s32 k0) {
     s32 temp_r0_2;
     u8 *temp_r0;
-    if (M2C_FIELD(arg1, s32 *, 0x5C) & 7) {
+    s32 held1 = M2C_FIELD(arg1, s32 *, 0x5C);
+    if (held1 & 7) {
         return;
     }
     if (!(arg2 == 0x67)) {
-        if (arg3 != 0x52) goto block_5;
+        if (arg3 != 0x52) {
+            goto block_5;
+        }
     }
-    if (!(M2C_FIELD(arg1, u16 *, 0x12) == 0)) {
-        temp_r0 = (u8 *) (arg0 + 0x437C);
-        temp_r0_2 = sub_DllBattle_00070FD0(temp_r0);
-        sub_DllBattle_000718D0(temp_r0_2);
-        sub_DllBattle_0007180C(2, M2C_FIELD(arg1, u8 *, 0x19));
-        sub_DllBattle_0007180C(0x2F, k0);
-        sub_DllBattle_000715CC(sub_DllBattle_000716F0(arg0, 0x9C));
-        M2C_FIELD(temp_r0, s32 *, 0) = temp_r0_2;
-    }
-block_5:
+    Part__DllBattle_0006D528_body(arg0, arg1, k0);
+block_5:;
     if (!(arg2 != 0x7F)) {
         sub_DllBattle_0006AB04(arg0, arg1);
         return;
@@ -122,9 +132,9 @@ block_5:
 
 //! DllBattle:0x0006D528 sub_DllBattle_0006D528
 extern "C" void sub_DllBattle_0006D528(s32 arg0, u8 *arg1, s32 arg2, s32 arg3) {
-  u8 * arg1_l = arg1;
-  s32 arg2_l = arg2;
-    u8*arg1_c = arg1_l;
+    u8 * arg1_l = arg1;
+    s32 arg2_l = arg2;
+    
     s32 arg2_c33 = arg2_l;
-    sub_DllBattle_0006D528_body(arg0, arg1_c, arg2_c33, arg3, 7);
+    sub_DllBattle_0006D528_body(arg0, arg1_l, arg2_c33, arg3, 7);
 }

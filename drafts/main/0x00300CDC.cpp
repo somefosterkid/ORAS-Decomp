@@ -106,37 +106,36 @@ extern "C" s32 sub_main_00300CDC(s32 arg0, u8 *arg1, u32 arg2) {
     s32 temp_hi;
     s32 var_r0;
     u32 var_ip;
-
-    if (!(arg2 <= 3U)) {
-      var_ip = arg0 & 3;
-      if (var_ip == 0) {
-          return sub_main_00300D6C();
-      }
-      temp_c = var_ip >= 2U;
-      temp_hi = var_ip > 2U;
-      if (var_ip <= 2U) {
-          var_ip = (u32) M2C_FIELD(arg1, u8 *, 1);
-      }
-      M2C_FIELD(arg0, u8 *, 0) = (u8) M2C_FIELD(arg1, u8 *, 0);
-      var_r0 = arg0 + 1;
-      if (!temp_c) {
-
-      }
-      if (!temp_hi) {
-          M2C_FIELD(arg0, s8 *, 1) = (s8) var_ip;
-          var_r0 += 1;
-      }
-    }
-    else {
-          if ((arg2 & 2U) != 0) {
-              M2C_FIELD(arg0, u8 *, 0) = M2C_FIELD(arg1, u8 *, 0);
-              M2C_FIELD(arg0, u8 *, 1) = M2C_FIELD(arg1, u8 *, 1);
-              if ((arg2 & 1U) != 0) {
-                  M2C_FIELD(arg0, u8 *, 2) = M2C_FIELD(arg1, u8 *, 2);
-              }
-          } else if ((arg2 & 1U) != 0) {
-              M2C_FIELD(arg0, u8 *, 0) = M2C_FIELD(arg1, u8 *, 0);
-          }
-          return 0;
+    s32 h1 = !(arg2 <= 3U);
+    if (h1) {
+        var_ip = arg0 & 3;
+        if (var_ip == 0) {
+            return sub_main_00300D6C();
+        }
+        temp_c = var_ip >= 2U;
+        temp_hi = var_ip > 2U;
+        bool h2 = !temp_hi;
+        if (var_ip <= 2U) {
+            var_ip = (u32) M2C_FIELD(arg1, u8 *, 1);
+        }
+        M2C_FIELD(arg0, u8 *, 0) = (u8) M2C_FIELD(arg1, u8 *, 0);
+        var_r0 = arg0 + 1;
+        if (!temp_c) {
+        }
+        if (h2) {
+            M2C_FIELD(arg0, s8 *, 1) = (s8) var_ip;
+            var_r0 += 1;
+        }
+    } else {
+        if ((arg2 & 2U) != 0) {
+            M2C_FIELD(arg0, u8 *, 0) = M2C_FIELD(arg1, u8 *, 0);
+            M2C_FIELD((u8)arg0, u8 *, 1) = M2C_FIELD(arg1, u8 *, 1);
+            if ((arg2 & 1U) != 0) {
+                M2C_FIELD(arg0, u8 *, 2) = M2C_FIELD(arg1, u8 *, 2);
+            }
+        } else if (((s16)arg2 & 1U) != 0) {
+            M2C_FIELD((s8)arg0, u8 *, 0) = M2C_FIELD(arg1, u8 *, 0);
+        }
+        return 0;
     }
 }

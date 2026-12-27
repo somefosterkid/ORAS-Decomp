@@ -86,97 +86,87 @@ extern "C" s32 sub_DllTitle_00019170(s32, s32, s32, s32);
 
 extern "C" s32 sub_DllTitle_0001CEB8(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 var_r0;
-u32 temp_r0;
+    s32 temp_r0;
     if (arg0 == 0) {
-        goto block_31;
+        var_r0 = 1;
+        return var_r0;
     }
     var_r0 = sub_DllTitle_00019170(M2C_FIELD(arg0, s32 *, 4), arg1, arg2, arg3);
-    if (var_r0 != 0x46) {
-        goto block_3;
+    if (var_r0 == 0x46) {
+        var_r0 = 0xC;
+        return var_r0;
     }
-    var_r0 = 0xC;
-    goto block_32;
-block_3:
     if (var_r0 > 0x46) {
         goto block_24;
     }
     if (var_r0 == 0x41) {
-        goto block_33;
+        return 4;
     }
-    if (var_r0 > 0x41) {
-        goto block_17;
-    }
-    if (var_r0 != 2) {
-        goto block_8;
-    }
-    var_r0 = 0x10;
-    goto block_32;
-block_8:
-    if (var_r0 > 2) {
-        goto block_13;
-    }
-    if (var_r0 == 0) {
-        goto block_32;
-    }
-    if (var_r0 != 1) {
-        goto block_12;
-    }
-    var_r0 = 3;
-    goto block_32;
-block_12:
-    goto block_33;
-block_13:
-    if (var_r0 != 3) {
-        goto block_15;
-    }
-    var_r0 = 0x11;
-    goto block_32;
+    if (!(var_r0 > 0x41)) {
+        if (var_r0 == 2) {
+            var_r0 = 0x10;
+            return var_r0;
+        }
+        if (!(var_r0 > 2)) {
+            if (var_r0 == 0) {
+                return var_r0;
+            }
+            if (var_r0 == 1) {
+                var_r0 = 3;
+                return var_r0;
+            }
+            return 4;
+        }
+        if (var_r0 != 3) {
+            goto block_15;
+        }
+        var_r0 = 0x11;
+        return var_r0;
 block_15:
-    if (var_r0 != 0x40) {
-        goto block_33;
+        if (var_r0 != 0x40) {
+            return 4;
+        }
+        goto block_31;
     }
-    goto block_31;
-block_17:
     if (var_r0 != 0x42) {
         goto block_19;
     }
     var_r0 = 5;
-    goto block_32;
+    return var_r0;
 block_19:
     if (var_r0 != 0x43) {
         if (var_r0 != 0x44) {
             goto block_22;
         }
         var_r0 = 9;
-        goto block_32;
+        return var_r0;
 block_22:
         if (var_r0 != 0x45) {
-            goto block_33;
+            return 4;
         }
-        goto block_34;
+        return 6;
 block_24:
-        if (var_r0 >= 0x4C) {
-            goto block_33;
-        }
-        temp_r0 = var_r0 - 0x47;
-        switch (temp_r0) {
-case 3:
-        case 4:
-        case 2:
-            goto sw0_2;
-        case 0:
-            goto sw0_0;
-        case 1:
-            goto sw0_1;
-        default:
-            goto block_27;
-        }
+        if (!(var_r0 >= 0x4C)) {
+            temp_r0 = var_r0 - 0x47;
+            switch (temp_r0) {
+            case 3:
+            case 4:
+            case 2:
+                goto sw0_2;
+            case 0:
+                goto sw0_0;
+            case 1:
+                goto sw0_1;
+            default:
+                return 4;
+            }
 block_27:
-        goto block_33;
+            return 4;
 block_31:
-        var_r0 = 1;
+            var_r0 = 1;
 block_32:
-        return var_r0;
+            return var_r0;
+        }
 block_33:
         return 4;
 sw0_2:

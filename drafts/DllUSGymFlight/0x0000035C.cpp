@@ -22,12 +22,16 @@ extern "C" void sub_DllUSGymFlight_00001408(int param_1);
 extern "C" void sub_DllUSGymFlight_00001C14(int param_1);
 extern u8 data_DllUSGymFlight_0000BC4C[];
 extern undefined4 data_0000BC4C;
+static inline void Part__DllUSGymFlight_0000035C_r(int param_1) {
+    sub_DllUSGymFlight_00001C14(param_1);
+    sub_DllUSGymFlight_00001124(param_1);
+    *(undefined1 *)(param_1 + 0x19) = true;
+}
 extern "C" void sub_DllUSGymFlight_0000035C(int param_1)
 {
     undefined4 uVar1;
     int iVar2;
     int iVar3;
-    uint uVar4;
     int iVar5;
     int iVar6;
     undefined4 uVar7;
@@ -36,37 +40,38 @@ extern "C" void sub_DllUSGymFlight_0000035C(int param_1)
     float fStack_30;
     float fStack_2c;
     float fStack_28;
-    iVar2 = sub_DllUSGymFlight_00000180(*(undefined4 *)(param_1 + 4));
+    {
+        int rc = sub_DllUSGymFlight_00000180(*(undefined4 *)(param_1 + 4));
+        iVar2 = rc;
+    }
     if (((*(int *)(param_1 + 0x14) == 5) && (iVar2 != 0)) && (*(char *)(param_1 + 0x18) == '\0')) {
         iVar2 = sub_DllUSGymFlight_00000180(*(undefined4 *)(param_1 + 8));
         uVar7 = *(undefined4 *)(iVar2 + 0xc);
         if (*(char *)(param_1 + 0xf1) == '\x01') {
             sub_DllUSGymFlight_00000F2C(param_1);
             sub_DllUSGymFlight_00001408(param_1);
-            iVar3 = sub_DllUSGymFlight_00000188(uVar7);
+            {
+                int rc = sub_DllUSGymFlight_00000188(uVar7);
+                iVar3 = rc;
+            }
             uVar1 = 0xA016D;
             iVar2 = ((int)data_DllUSGymFlight_0000BC4C);
             {
-                bool kHeld1 = true;
                 if (iVar3) {
                     fVar9 = 0.0f;
                     sub_DllUSGymFlight_00000190(uVar7,&fStack_30);
                     f32 vl0 = *(float *)(param_1 + 0xe0);
                     f32 vl1 = *(float *)(param_1 + 0xe4);
                     f32 vl2 = *(float *)(param_1 + 0xe8);
-                    f32 vl0_in = vl0;
-                    fStack_30 = fStack_30 - vl0_in;
+                    fStack_30 = fStack_30 - vl0;
                     fStack_2c = fStack_2c - vl1;
                     fStack_28 = fStack_28 - vl2;
-                    if (SQRT(fStack_30 * fStack_30 + fStack_2c * fStack_2c + fStack_28 * fStack_28) != fVar9) {
-                        return;
-                    }
-                    if ((uVar4 = sub_DllUSGymFlight_00000198(uVar7)) == *(byte *)(param_1 + 0xf2)) {
+                    if (SQRT(fStack_30 * fStack_30 + fStack_2c * fStack_2c + fStack_28 * fStack_28) != fVar9 || (sub_DllUSGymFlight_00000198(uVar7)) == *(byte *)(param_1 + 0xf2)) {
                         return;
                     }
                     iVar3 = sub_DllUSGymFlight_00001248(param_1);
                     *(char *)(param_1 + 0xf0) = (char)iVar3;
-                    if (iVar3 != kHeld1) {
+                    if (iVar3 != true) {
                         return;
                     }
                     piVar8 = *(int **)(param_1 + 0xb8);
@@ -98,6 +103,7 @@ extern "C" void sub_DllUSGymFlight_0000035C(int param_1)
                     if (*(int *)(*(int *)(param_1 + 0xb8) + 8) == -1) {
                         return;
                     }
+                    Part__DllUSGymFlight_0000035C_r(param_1);
                 } else {
                     fVar9 = 0.0f;
                     sub_DllUSGymFlight_00000190(uVar7,&fStack_30);
@@ -109,10 +115,14 @@ extern "C" void sub_DllUSGymFlight_0000035C(int param_1)
                     fStack_28 = fStack_28 - vl5;
                     if (SQRT(fStack_30 * fStack_30 + fStack_2c * fStack_2c + fStack_28 * fStack_28) == fVar9) {
                         return;
+                    } else {
+                        {
+                            int rc = sub_DllUSGymFlight_00001248(param_1);
+                            iVar3 = rc;
+                        }
                     }
-                    iVar3 = sub_DllUSGymFlight_00001248(param_1);
                     *(char *)(param_1 + 0xf0) = (char)iVar3;
-                    if (iVar3 != kHeld1) {
+                    if (iVar3 != true) {
                         return;
                     }
                     piVar8 = *(int **)(param_1 + 0xb8);
@@ -144,10 +154,8 @@ extern "C" void sub_DllUSGymFlight_0000035C(int param_1)
                         *(undefined1 *)(param_1 + 0xf1) = 0;
                         return;
                     }
+                    Part__DllUSGymFlight_0000035C_r(param_1);
                 }
-                sub_DllUSGymFlight_00001C14(param_1);
-                sub_DllUSGymFlight_00001124(param_1);
-                *(undefined1 *)(param_1 + 0x19) = kHeld1;
             }
             sub_DllUSGymFlight_000001A0(uVar1,0,0xffffffff,0);
             *(char *)(param_1 + 0xf1) = *(char *)(param_1 + 0xf1) + '\x01';

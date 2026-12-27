@@ -114,17 +114,19 @@ extern "C" s32 sub_DllField_0006B570(u8 *arg0, u8 arg1, s32 arg2) {
         if (arg1 == 8) {
             sub_DllField_0006B97C(arg0_l);
         } else {
-            sub_DllField_00001280(M2C_FIELD(arg0_l, s32 *, 0x6C), 0);
             arg0_l_c = arg0_l;
+            sub_DllField_00001280(M2C_FIELD(arg0_l, s32 *, 0x6C), 0);
             if (!((u32) M2C_FIELD(arg0_l_c, u8 *, 0x80) >= 4U)) {
                 {
                     int k0 = 1;
-                    sub_DllField_0006D1EC(arg0_l_c, M2C_FIELD(arg0_l_c, s32 *, 0x70), 0x43, k0);
+                    s32 val = M2C_FIELD(arg0_l_c, s32 *, 0x70);
+                    sub_DllField_0006D1EC(arg0_l_c, val, 0x43, k0);
                 }
             } else {
                 {
                     int k1 = 0;
-                    sub_DllField_0006D1EC(arg0_l, M2C_FIELD(arg0_l, s32 *, 0x70), 0x43, k1);
+                    u8 * h0 = arg0_l;
+                    sub_DllField_0006D1EC(h0, M2C_FIELD(h0, s32 *, 0x70), 0x43, k1);
                 }
             }
         }

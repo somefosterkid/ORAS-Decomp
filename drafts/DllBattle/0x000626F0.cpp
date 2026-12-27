@@ -51,6 +51,7 @@ extern "C" void sub_DllBattle_000626F0(Unk_DllBattle_626F0_Task *self) {
     s32 kind;
     s32 count;
     s32 subCount;
+    char *dst;
     env = &self->m_b8->m_1c;
     heap = env->m_00;
     handle = env->m_1d0;
@@ -90,7 +91,8 @@ extern "C" void sub_DllBattle_000626F0(Unk_DllBattle_626F0_Task *self) {
     self->v16(1.0f, 1);
     self->m_134 = 1.0f;
     self->m_134 = self->m_164->m_3f0;
-    if (self->m_170 == 0x2D2) {
+    u16 h1 = self->m_170;
+    if (h1 == 0x2D2) {
         self->m_17c = 1;
     } else {
         self->m_17c = self->m_164->m_3f4;
@@ -108,7 +110,7 @@ extern "C" void sub_DllBattle_000626F0(Unk_DllBattle_626F0_Task *self) {
     }
     char name[5] = "Head";
     {
-        char *dst = self->m_147;
+        dst = self->m_147;
         const char *src = name;
         const u32 &size = sizeof(self->m_147);
         u32 i = 5;
@@ -132,7 +134,8 @@ extern "C" void sub_DllBattle_000626F0(Unk_DllBattle_626F0_Task *self) {
         if (self->m_164->m_440 != 0) {
             sub_DllBattle_00000A88(self->m_164->m_440, i, self->m_174);
         }
-        if (self->m_164->m_444 != 0) {
+        Unk_DllBattle_626F0_ObjA * h0 = self->m_164->m_444;
+        if (h0 != 0) {
             sub_DllBattle_00000A88(self->m_164->m_444, i, self->m_174);
         }
     }

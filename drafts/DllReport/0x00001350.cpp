@@ -91,19 +91,22 @@ extern "C" s32 sub_DllReport_00001B58(...);
 
 //! DllReport:0x00001350 sub_DllReport_00001350
 extern "C" s32 sub_DllReport_00001350(Unk_DllReport_flow_00001350_A0 *arg0, u32 arg1, u32 arg2, u32 arg3) {
+    s32 *ptr0;
     if (arg0->m_74 != 0) {
         sub_DllReport_00000308(arg0->m_18);
-        s32 *ptr0 = M2C_FIELD(((u8 *)arg0), s32 **, 8);
+        ptr0 = M2C_FIELD(((u8 *)arg0), s32 **, 8);
         sub_DllReport_00000310(arg0->m_18, *ptr0 + 0xEB0);
         sub_DllReport_00000318(M2C_FIELD(((u8 *)arg0), s32 **, 8), M2C_FIELD((((u8 *)arg0) + 8), s32 *, 0x54));
         return 0xF;
     }
     if ((arg0->m_73 != 0) && (sub_DllReport_00001B58(((u8 *)arg0), arg1, arg2, arg3) != 0)) {
+        s32 h0 = 0xD;
+        u8 * h1 = &arg0->m_44;
         u8 * arg0_t84 ;
         arg0_t84 = ((u8 *)arg0);
-        (*(s8 *)&arg0->m_44) = 0;
+        (*(s8 *)h1) = 0;
         u8* a_94 = arg0_t84;
-        M2C_FIELD(a_94, s32 *, 0x50) = 0xD;
+        M2C_FIELD(a_94, s32 *, 0x50) = h0;
         u32* p_a424 = &arg0->m_a4;
         (*(s32 *)&(*p_a424)) = 0x1E;
         (*(s8 *)&arg0->m_a0) = 0;

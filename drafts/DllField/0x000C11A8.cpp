@@ -54,7 +54,8 @@ extern "C" s32 sub_DllField_000C11A8(Unk_DllField_000C11A8 *self) {
             sub_DllField_000052F8(self->m_cc);
         }
         self->m_11f = 0;
-        return 0x10;
+        s32 h1 = 0x10;
+        return h1;
     }
     Unk_FieldUnit_0016BD7C *unit = sub_DllField_000005C8(self->m_68);
     if (self->m_11d) {
@@ -70,6 +71,7 @@ extern "C" s32 sub_DllField_000C11A8(Unk_DllField_000C11A8 *self) {
             return 4;
         }
     } else if (!(self->m_11c)) {
+        Unk_FieldUnit_0016BD7C * h0 = unit;
         if (sub_DllField_00070460(self, 90000)) {
             if (self->m_cc) {
                 sub_DllField_000052F8(self->m_cc);
@@ -102,7 +104,7 @@ extern "C" s32 sub_DllField_000C11A8(Unk_DllField_000C11A8 *self) {
             return 8;
         } else if (self->m_118 != 0 && --self->m_118 == 0) {
             u32 b = sub_DllField_00005328(unit);
-            sub_DllField_00005350(self->m_cc, sub_DllField_00005330(unit), b, 0, 0);
+            sub_DllField_00005350(self->m_cc, sub_DllField_00005330(h0), b, 0, 0);
             self->m_118 = 300;
         }
     } else {

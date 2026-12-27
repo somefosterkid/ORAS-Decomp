@@ -108,7 +108,7 @@ extern "C" u32 sub_main_00161F68(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
         var_r0 = temp_r1 + 0x1A;
         goto block_156;
     }
-    if (arg0 >= -0x1FFFFFE8) {
+    if (arg2 >= -0x1FFFFFE8) {
         goto block_61;
     }
     if (!(temp_r3 != -0x16)) {
@@ -233,7 +233,8 @@ block_37:
 block_39:
     goto block_159;
 block_61:
-    temp_r3_2 = arg0 - 0xE001000B;
+    s32 h0 = arg0 - 0xE001000B;
+    temp_r3_2 = h0;
     if (!(arg0 != -0x1FFEFFF5)) {
         var_r0 = temp_r2 + 0xC;
         goto block_156;
@@ -328,7 +329,8 @@ block_86:
         }
 block_98:
     } else {
-        temp_r3_3 = arg0 - 0xE0010019;
+        s32 h2 = 0xE0010019;
+        temp_r3_3 = arg0 - h2;
         if (!(arg0 != -0x1FFEFFE7)) {
             var_r0 = temp_r2 + 0x1A;
             goto block_156;
@@ -353,7 +355,8 @@ block_98:
             var_r0 = temp_r1 + 1;
             goto block_156;
         }
-        if (!((temp_r0_9 + 0x800EFFEC) != 0)) {
+        s32 h1 = temp_r0_9 + 0x800EFFEC;
+        if (!((h1) != 0)) {
             var_r0 = temp_r2 + 0x15;
             goto block_156;
         }

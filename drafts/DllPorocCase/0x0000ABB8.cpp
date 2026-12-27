@@ -190,20 +190,23 @@ extern "C" u8 *sub_DllPorocCase_0000ABB8(s32 arg0, s32 *arg1) {
     var_r5_2 = Clamp(var_r5_2, 0, sub_DllPorocCase_00009184(temp_r0_c));
     temp_r1_2 = M2C_FIELD(temp_r0_c, s32 *, 0xC4);
     M2C_FIELD(temp_r0_c, s16 *, 0xDC) = var_r5_2;
+    u8 * h3 = temp_r0_c_s100;
     if (temp_r1_2 >= kHeld0) {
         s16 value = temp_r1_2;
-        if ((var_r5_2 % M2C_FIELD(temp_r0_c, s16 *, 0xAA) != 0) || (M2C_FIELD(temp_r0_c, u16 *, 0xE2) != 0) || (M2C_FIELD(temp_r0_c_s100, u8 *, 0x1C) != 0)) {
-            sub_DllPorocCase_0000018C(0, 0, 0);
+        s32 h0 = 0;
+        if ((var_r5_2 % M2C_FIELD(temp_r0_c, s16 *, 0xAA) != 0) || (M2C_FIELD(temp_r0_c, u16 *, 0xE2) != 0) || (M2C_FIELD(h3, u8 *, 0x1C) != 0)) {
+            s32 h2 = h0;
+            sub_DllPorocCase_0000018C(0, 0, h2);
         }
         s32 q = M2C_FIELD(temp_r0_c, s16 *, 0xDC) / M2C_FIELD(temp_r0_c, s16 *, 0xAA);
         temp_r5_2 = M2C_FIELD(temp_r0_c, s32 *, 0x9C);
         s16 rest = value - q * temp_r5_2;
-        M2C_FIELD(temp_r0_c_s100, s16 *, 0x2) = (s16) (rest / temp_r5_2) * temp_r5_2 + rest % temp_r5_2;
+        M2C_FIELD(h3, s16 *, 0x2) = (s16) (rest / temp_r5_2) * temp_r5_2 + rest % temp_r5_2;
         M2C_FIELD(temp_r0_c, s8 *, 0x120) = kHeld0;
         M2C_FIELD(temp_r0_c, s8 *, 0x11D) = 1;
     } else {
         temp_r5_3 = M2C_FIELD(temp_r0_c, s32 *, 0x9C);
-        M2C_FIELD(temp_r0_c_s100, s16 *, 0x2) = (s16) (0 / temp_r5_3) * temp_r5_3 + 0 % temp_r5_3;
+        M2C_FIELD(h3, s16 *, 0x2) = (s16) (0 / temp_r5_3) * temp_r5_3 + 0 % temp_r5_3;
         M2C_FIELD(temp_r0_c, s8 *, 0x120) = kHeld0;
         M2C_FIELD(temp_r0_c, s8 *, 0x11D) = 1;
     }
@@ -222,7 +225,8 @@ extern "C" u8 *sub_DllPorocCase_0000ABB8(s32 arg0, s32 *arg1) {
     {
         s16 *at_2 = &M2C_FIELD(temp_r1_4, s16 *, 2);
         at_2[0] = (s16) M2C_FIELD(temp_r0_c, s32 *, 0xA4);
-        at_2[1] = (s16) ((M2C_FIELD(temp_r0_c, u16 *, 0xB4) - 1) * M2C_FIELD(temp_r0_c, u16 *, 0xA8));
+        u32 h1 = M2C_FIELD(temp_r0_c, u16 *, 0xB4) - 1;
+        at_2[1] = (s16) ((h1) * M2C_FIELD(temp_r0_c, u16 *, 0xA8));
         at_2[2] = (s16) (kHeld0 - ((M2C_FIELD(temp_r0_c, u16 *, 0xB6) - 1) * (u16) M2C_FIELD(temp_r0_c, s16 *, 0xAA)));
     }
     if (M2C_FIELD(temp_r0_c, s32 *, 0x98) == kHeld0) {

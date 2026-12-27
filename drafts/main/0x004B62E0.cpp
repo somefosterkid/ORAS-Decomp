@@ -1,4 +1,3 @@
-//@flags: O2
 //! 0x004B62E0 sub_main_004B62E0
 #include "types.h"
 typedef long long s64;
@@ -25,9 +24,7 @@ static inline s32 SumEntrySizes(u8 *const &obj) {
     return total;
 }
 
-//! 0x004B62E0 sub_main_004B62E0
-extern "C" s32 sub_main_004B62E0(u8 *arg0, s32 arg1, s32 arg2) {
-    s32 hdr = 8;
+static inline s32 Part_sub_main_004B62E0(s32 arg1, u8 *arg0, s32 arg2, s32 hdr) {
     s32 total = SumEntrySizes(M2C_FIELD(arg0 + (arg1 * 4), u8 **, 8)) + hdr;
     if (arg2 >= 0) {
         total += SumEntrySizes(M2C_FIELD(arg0 + (arg2 * 4), u8 **, 8));
@@ -45,4 +42,9 @@ extern "C" s32 sub_main_004B62E0(u8 *arg0, s32 arg1, s32 arg2) {
         size += 0x18;
     }
     return size + total;
+}
+//! 0x004B62E0 sub_main_004B62E0
+extern "C" s32 sub_main_004B62E0(u8 *arg0, s32 arg1, s32 arg2) {
+    s32 hdr = 8;
+    return Part_sub_main_004B62E0(arg1, arg0, arg2, hdr);
 }

@@ -14,7 +14,8 @@ extern "C" void sub_DllField_0001C134(Unk_DllField_Struct_0001C134 *self, const 
 {
     self->m_0 = *p;
     f32 one = 1.0f;
-    self->m_30 = VDot(VSub(self->m_c, *p), self->m_18);
+    const Vec3 * h0 = p;
+    self->m_30 = VDot(VSub(self->m_c, *h0), self->m_18);
     self->m_30 = FMax(self->m_30, one);
     Vec3 t = VAdd(*p, VMul(self->m_18, self->m_30));
     self->m_c.x = t.x;

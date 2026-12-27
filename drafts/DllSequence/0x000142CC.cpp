@@ -136,12 +136,14 @@ extern "C" u8 *sub_DllSequence_000142CC(u8 *arg0, u8 *arg1, s32 arg2, s32 **arg3
     temp_r7 = arg0 + 0x24 + 8;
     Step1(var_r4, temp_r7, kept);
     M2C_FIELD(temp_r7, s8 *, 0x17F0) = 0;
-    M2C_FIELD(temp_r7, s32 *, 0x1808) = 0;
-    M2C_FIELD(((0x17F0 | (0x17F0 >> 2)) + temp_r7), s32 *, 0) = -1;
-    M2C_FIELD(temp_r7, s8 *, 0x17F8) = 0;
-    M2C_FIELD(((0x17F0 | (0x17F0 >> 0xC)) + temp_r7), s8 *, 0) = 0;
-    temp_r4 = temp_r7 - 0x2C;
-    M2C_FIELD(temp_r7, s32 *, -0x28) = (s32) M2C_FIELD(arg1, s32 *, 0);
+    u8 * h5 = temp_r7;
+    M2C_FIELD(h5, s32 *, 0x1808) = 0;
+    M2C_FIELD(((0x17F0 | (0x17F0 >> 2)) + h5), s32 *, 0) = -1;
+    M2C_FIELD(h5, s8 *, 0x17F8) = 0;
+    u8 * h2 = h5;
+    M2C_FIELD(((0x17F0 | (0x17F0 >> 0xC)) + h2), s8 *, 0) = 0;
+    temp_r4 = h5 - 0x2C;
+    M2C_FIELD(h5, s32 *, -0x28) = (s32) M2C_FIELD(arg1, s32 *, 0);
     M2C_FIELD(temp_r4, s32 *, 8) = sub_DllSequence_00000BD0();
     var_r0 = sub_DllSequence_00000248(0x308, M2C_FIELD(temp_r4, void **, 4));
     if (var_r0 != 0) {
@@ -171,12 +173,18 @@ extern "C" u8 *sub_DllSequence_000142CC(u8 *arg0, u8 *arg1, s32 arg2, s32 **arg3
         var_r0_3 = sub_DllSequence_00000CE0(var_r0_3, M2C_FIELD(arg1_s, s32 *, 0), arg2_167, 0x82000, 3, 0);
     }
     M2C_FIELD(M2C_FIELD(temp_r4, s32 ***, 0xC), s32 ***, 0x13C) = var_r0_3;
-    temp_r0_2 = M2C_FIELD(temp_r4, s32 ***, 0xC);
+    u8 * h1 = temp_r4;
+    s32 ** h4 = M2C_FIELD(h1, s32 ***, 0xC);
+    temp_r0_2 = h4;
     temp_r1_2 = M2C_FIELD(temp_r4, s32 *, 4);
     s32 ahead = M2C_FIELD(arg1_s, s32 *, 4);
     M2C_FIELD(temp_r0_2, s32 *, 0x14C) = temp_r1_2;
     M2C_FIELD((((s32 **) &M2C_FIELD(temp_r0_2, u8 *, 0x14C))), s32 *, 4) = (s32) ahead;
-    { f32 k0 = 0.0f; sub_DllSequence_00000CE8((s32 **)((u8 *)(M2C_FIELD(temp_r4, s32 ***, 0xC)) + 0x188), temp_r1_2, k0, 0.0f, 30.0f, 241.0f);
-     }sub_DllSequence_00000770((s32 **)((u8 *)(M2C_FIELD(temp_r4, s32 ***, 0xC)) + 0x188));
+    f32 h3 = 0.0f;
+    {
+        sub_DllSequence_00000CE8((s32 **)((u8 *)(M2C_FIELD(temp_r4, s32 ***, 0xC)) + 0x188), temp_r1_2, h3, 0.0f, 30.0f, 241.0f);
+    }
+    s32 ** h0 = (s32 **)((u8 *)(M2C_FIELD(temp_r4, s32 ***, 0xC)) + 0x188);
+    sub_DllSequence_00000770(h0);
     return temp_r4;
 }

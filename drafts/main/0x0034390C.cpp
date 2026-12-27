@@ -23,7 +23,7 @@ extern "C" void sub_main_0034390C(Unk_main_0034390C_Self *self, u32 select, u32 
     u32 i;
     bool selected;
     u8 id;
-    u32 res;
+    s32 res;
     u8 id_in;
     Unk_main_0034390C_Item *item;
     block = &reinterpret_cast<Unk_main_0034390C_Game *>(sub_main_0014E380())->m_1c->m_0->m_16ac0;
@@ -39,18 +39,24 @@ extern "C" void sub_main_0034390C(Unk_main_0034390C_Self *self, u32 select, u32 
     for (i = 0; i < 0x11; i++) {
         id_in = i;
         selected = i == current;
-        if (id_in != 0 && (selected || sub_main_004E8D70(block, id_in) == 0) && id_in != 8) {
+        bool h4 = id_in != 0 && (selected || sub_main_004E8D70(block, id_in) == 0) && id_in != 8;
+        s32 h1 = count;
+        if (h4) {
+            u32 h5 = self->m_3c;
             id = i;
-            res = data_0058BC7C[(u8)i];
+            s32 h3 = (u8)i;
+            res = data_0058BC7C[h3];
+            u8 h0 = count;
             if (selected) {
-                line = count;
+                line = (s8)h0;
             }
             id_in = id;
             u32 res_in = res;
             bool selected_in = selected;
-            Unk_main_0034390C_Pos pos = MakePos(self->m_3c, self->m_40, self->m_44, self->m_4c->m_list.m_count);
+            Unk_main_0034390C_Pos pos = MakePos(h5, self->m_40, self->m_44, self->m_4c->m_list.m_count);
             if (selected_in) {
-                line = count;
+                u32 h2 = h1;
+                line = h2;
             }
             item = new (self->m_4->m_4) Unk_main_0034390C_Item(pos, res_in, self->m_40, selected_in, id_in);
             sub_0017A868(&self->m_4c->m_list, &self->m_4c->m_head, &item->m_node);

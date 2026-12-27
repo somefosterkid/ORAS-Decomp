@@ -101,7 +101,7 @@ extern "C" s32 sub_DllBox_0000FFF0(...);
 extern "C" void sub_DllBox_000122D0(Unk_DllBoxMenu *self, u32 arg1, u32 arg2, u32 arg3) {
     Unk_DllBoxMenuView *temp_r1;
 
-    sub_DllBox_0000FFF0(self->m_50->m_00, arg1, arg2, arg3);
+    sub_DllBox_0000FFF0(self->m_50, arg1, arg2, arg3);
     temp_r1 = self->m_50;
     if (temp_r1->pad_540[0x10] == 1) {
         if (self->m_04.m_00->m_24 != 3) {

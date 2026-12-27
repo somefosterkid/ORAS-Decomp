@@ -70,10 +70,13 @@ static __forceinline void Sort(Elem *first, Elem *last, Less comp) {
 }
 
 extern "C" void sub_main_00374F64(Unk_main_00374F64_Owner *owner, Unk_main_00374F64_Arg *arg) {
-    Unk_main_00374F64_List *list = arg->m_C;
-    Unk_main_00374F64_Target *target = arg->m_10;
-    sub_main_002F941C(owner->m_4, list);
-    target->v4(owner->m_4);
+    Unk_main_00374F64_Arg * h2_0 = arg;
+    Unk_main_00374F64_Target *target = h2_0->m_10;
+    Unk_main_00374F64_List * h1_0 = h2_0->m_C;
+    sub_main_002F941C(owner->m_4, h1_0);
+    Unk_main_00374F64_Owner * h1_1 = owner;
+    target->v4(h1_1->m_4);
     owner->m_4->sub_002F9410();
-    Sort(list->m_begin, list->m_end, Less());
+    Unk_main_00374F64_Item * * h1 = h1_0->m_begin;
+    Sort(h1, h1_0->m_end, Less());
 }

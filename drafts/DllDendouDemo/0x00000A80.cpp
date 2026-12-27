@@ -43,9 +43,9 @@ extern "C" undefined4 sub_DllDendouDemo_00000A80(Unk_DllDendouDemo_this_00000A80
         }
         int arg0_42 = *(undefined4 *)(*piVar4 + 4);
         {
-            int k0 = 1;
             s32 val = 1;
             s32 val_2 = 1;
+            int k0 = 1;
             sub_DllDendouDemo_000001C0(arg0_42,k0,2,val,val_2);
         }
         iVar1 = sub_DllDendouDemo_000001C8(param_1->m_10);
@@ -93,7 +93,7 @@ extern "C" undefined4 sub_DllDendouDemo_00000A80(Unk_DllDendouDemo_this_00000A80
                 uVar2 = 0x13;
             }
             *(undefined1 *)((int)piVar4 + 0x23) = uVar2;
-            iVar1 = sub_DllDendouDemo_00002248(iVar1, uVar2, 0xffffffe7);
+            iVar1 = sub_DllDendouDemo_00002248(iVar1, uVar2);
         }
         fv = (float)(u32)uVar6;
         if (uVar6 == 700) {

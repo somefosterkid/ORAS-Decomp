@@ -89,22 +89,27 @@ extern "C" s32 sub_main_0015EB64(...);
 extern s32 data_0062ABCC;
 
 extern "C" void sub_main_00170414(s32 *arg0) {
+    s32 h0 = 0;
     s32 *temp_r6;
     if (*arg0 == -1) {
+        s32 h3 = -1;
         do {
-            *arg0 = 0;
-        } while (0 != 0);
-        const s32 &k = 0;
-        const s32 &k_2 = -1;
-        const s32 &k_3 = 0;
-        const s32 &k_4 = 0;
-        sub_main_0015EB64(&data_0062ABCC, arg0, k, k_2, k_3, k_4);
-    } else if (*arg0 == -2) {
-        temp_r6 = (s32 *)((u8 *)(arg0) + 4);
+            *arg0 = h0;
+        } while (h0 != (u16)h0);
+        const s32 &k = h0;
+        const s32 &k_2 = (s16)h3;
+        const s32 &k_3 = h0;
+        const s32 &k_4 = h0;
+        sub_main_0015EB64(&data_0062ABCC, arg0, k, k_2, k_3, h0);
+    } else if ((s8)*arg0 == -2) {
+        bool h1 = 0 != 0;
+        u8 * h2 = (u8 *)(arg0);
+        u8 * h4 = h2;
+        temp_r6 = (s32 *)(h4 + 4);
         sub_main_001184C4(temp_r6);
         do {
             *arg0 = 1;
-        } while (0 != 0);
+        } while (h1);
         s32 * arg0_t97 = arg0;
         const s32 &k_5 = 0;
         sub_main_0015EB64(&data_0062ABCC, arg0_t97, k_5, 1, 0, 0);

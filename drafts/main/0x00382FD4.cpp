@@ -7,9 +7,9 @@ extern "C" s32 sub_003031FE(s32 *guard);
 
 static inline void Unk_main_ToMtx44(Mtx44 &dst, const Mtx34 &src) {
     sub_001452B4(reinterpret_cast<Mtx34 *>(&dst), &src);
+    dst.m[3][0] = 0.0f;
     dst.m[3][2] = 0.0f;
     dst.m[3][1] = 0.0f;
-    dst.m[3][0] = 0.0f;
     dst.m[3][3] = 1.0f;
 }
 
@@ -20,6 +20,7 @@ static __forceinline void Unk_main_Vec4Scale(Vec4 &v, f32 s) {
     v.w *= s;
 }
 
+//! 0x00382FD4 sub_main_00382FD4
 extern "C" void sub_main_00382FD4(Unk_QuadSource *self, u32 index, Unk_QuadScene *scene, Unk_QuadImageList *list,
                                   Unk_CameraOwner_0039487C *camera) {
     if (!(index >= 3)) {
@@ -27,8 +28,10 @@ extern "C" void sub_main_00382FD4(Unk_QuadSource *self, u32 index, Unk_QuadScene
         Unk_RenderHalt();
     }
     Unk_QuadVertex vertices[4];
-    __aeabi_vec_ctor_nocookie_nodtor(vertices, sub_0017C060, sizeof(Unk_QuadVertex), 4);
-    Unk_QuadImageTable *table = scene->m_table;
+    const int kHeld4 = 4;
+    __aeabi_vec_ctor_nocookie_nodtor(vertices, sub_0017C060, sizeof(Unk_QuadVertex), kHeld4);
+    Unk_QuadImageTable* v_table61 = scene->m_table;
+    Unk_QuadImageTable *table = v_table61;
     u32 image_index = table->m_index[index];
     if (list->m_count <= image_index) {
         return;
@@ -48,7 +51,7 @@ extern "C" void sub_main_00382FD4(Unk_QuadSource *self, u32 index, Unk_QuadScene
         clear[3] = 0.0f;
         { s32 arg1_4 = 0; sub_main_0011CEB0(image, 1, clear, 1, arg1_4, 0, 1.0f); }
     }
-    for (s32 i = 0; i < 4; i++) {
+    for (u8 i = 0; i < kHeld4; i++) {
         vertices[i].m_color.x = 1.0f;
         vertices[i].m_color.y = 1.0f;
         vertices[i].m_color.z = 1.0f;
@@ -113,14 +116,14 @@ extern "C" void sub_main_00382FD4(Unk_QuadSource *self, u32 index, Unk_QuadScene
         vertices[i].m_pos.x = eyeX + ray.x;
         vertices[i].m_pos.y = eyeY + ray.y;
         vertices[i].m_pos.z = eyeZ + ray.z;
-    } while (++i < 4);
+    } while (++i < kHeld4);
     {
         Unk_QuadSamplerDesc desc;
         sub_main_0014DBF0(&desc);
         if (data_006173F0.m_b4 != 0) {
             desc.m_mode = 6;
         } else {
-            desc.m_mode = self_in->m_24 == 0 ? 4 : 5;
+            desc.m_mode = self_in->m_24 == 0 ? kHeld4 : 5;
         }
         sub_main_0014DA94(&desc);
     }
@@ -140,5 +143,5 @@ extern "C" void sub_main_00382FD4(Unk_QuadSource *self, u32 index, Unk_QuadScene
     }
     sub_main_0017C064(data_006173F0.m_48, 1);
     sub_main_0016DF6C(self_in->m_24 == 0 ? data_005A4CA4 : data_005A4CC4, 0x20, 1);
-    sub_main_003A378C(vertices, 4, 0);
+    sub_main_003A378C(vertices, kHeld4, 0);
 }

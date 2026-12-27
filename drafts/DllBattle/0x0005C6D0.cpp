@@ -87,26 +87,35 @@ extern s32 data_DllBattle_00012510;
 
 extern "C" void sub_DllBattle_0005C6D0(u8 *arg0, s32 arg1) {
     s32 temp_r2;
-    s32 temp_r3;
     s32 *temp_r1_2;
-
     temp_r2 = M2C_FIELD(arg0, s32 *, 0x140);
-    if (temp_r2 < 0) goto block_4;
-    if (arg1 == 1) goto block_5;
+    if (temp_r2 < 0) {
+    } else {
+        if (arg1 == 1) {
+            goto block_5;
+        }
 block_2:
-  { const u32 *src = (const u32 *)((u8 *)&data_DllBattle_00012510 + (temp_r2 * 0x60) + (arg1 * 0xC)); M2C_FIELD(arg0, u32 *, 0x128) = src[2]; CopyBlockTo<u32, 2>((u32 *) &M2C_FIELD(arg0, s32 *, 0x120), src); }
-block_3:
-    M2C_FIELD(arg0, f32 *, 0x12C) = 0.0f;
-block_4:
+        ;
+        {
+            const u32 *src = (const u32 *)((u8 *)&data_DllBattle_00012510 + (temp_r2 * 0x60) + (arg1 * 0xC));
+            M2C_FIELD(arg0, u32 *, 0x128) = src[2];
+            CopyBlockTo<u32, 2>((u32 *) &M2C_FIELD(arg0, s32 *, 0x120), src);
+        }
+        M2C_FIELD(arg0, f32 *, 0x12C) = 0.0f;
+    }
     return;
 block_5:
-    temp_r3 = M2C_FIELD(arg0, s32 *, 0xB4);
-    if (!(temp_r3 == 1)) {
-      if (temp_r3 == 3) goto block_8;
-      goto block_2;
+    ;
+    {
+        if (M2C_FIELD(arg0, s32 *, 0xB4) == 1 && M2C_FIELD(arg0, s32 *, 0xB4) == 1) {
+            temp_r1_2 = ((s32 *)((u8 *)&data_DllBattle_00012510 + (temp_r2 * 0x60)));
+        } else {
+            if (M2C_FIELD(arg0, s32 *, 0xB4) != 3 && M2C_FIELD(arg0, s32 *, 0xB4) != 1) {
+                goto block_2;
+            }
+            temp_r1_2 = ((s32 *)((u8 *)&data_DllBattle_00012510 + (temp_r2 * 0x60)));
+        }
+        CopyBlockTo<u32, 3>(&M2C_FIELD(arg0, u32 *, 0x120), &M2C_FIELD(temp_r1_2, u32 *, 0x18));
     }
-block_8:
-    temp_r1_2 = ((s32 *)((u8 *)&data_DllBattle_00012510 + (temp_r2 * 0x60)));
-    CopyBlockTo<u32, 3>(&M2C_FIELD(arg0, u32 *, 0x120), &M2C_FIELD(temp_r1_2, u32 *, 0x18));
-    goto block_3;
+    M2C_FIELD(arg0, f32 *, 0x12C) = 0.0f;
 }

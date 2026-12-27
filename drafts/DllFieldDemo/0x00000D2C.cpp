@@ -31,10 +31,8 @@ extern "C" void sub_DllFieldDemo_00000D2C(Unk_FieldDemo_Demo *self, Unk_SeqDemo_
     sub_DllFieldDemo_00000260(args->m_heap, args->m_heap, args->m_8);
     void *font = sub_DllFieldDemo_00000268(self->m_90->m_8 + 4, 0x23);
     void *mem = sub_DllFieldDemo_00000188(0x4c, args->m_heap);
-    if (mem != 0) {
-        mem = sub_DllFieldDemo_00000270(mem);
-    }
-    self->m_34 = mem;
+    void *mem_r = mem != 0 ? sub_DllFieldDemo_00000270(mem) : 0;
+    self->m_34 = mem_r;
     sub_DllFieldDemo_00000278(self->m_34, font);
     sub_DllFieldDemo_00000280(self->m_34, args->m_c, args->m_10, 0, 0);
     sub_DllFieldDemo_00000288(self->m_34);
@@ -77,14 +75,9 @@ extern "C" void sub_DllFieldDemo_00000D2C(Unk_FieldDemo_Demo *self, Unk_SeqDemo_
         msg.m_8 = self->m_1c;
         msg.m_24 = self->m_20;
         msg.m_28 = self->m_24;
+        const u32 & k9 = 9;
         msg.SetPorts(&self->m_38, &self->m_44);
-        {
-            u32 k0 = 0;
-            void * arg1_2 = self->m_c->m_4;
-            u32 k1 = 9;
-            u32 arg1_4 = k1;
-            sub_DllFieldDemo_000002C0(&msg, self->m_4, arg1_2, k0, arg1_4);
-        }
+        sub_DllFieldDemo_000002C0(&msg, self->m_4, self->m_c->m_4, 0, k9);
         msg.m_3c = 1;
         u32 v = sub_DllFieldDemo_000002C8(self->m_0->m_10);
         {
@@ -100,10 +93,8 @@ extern "C" void sub_DllFieldDemo_00000D2C(Unk_FieldDemo_Demo *self, Unk_SeqDemo_
         msg.m_f0 = self->m_0->m_1c;
         msg.m_f4 = self->m_0->m_20;
         void *p = sub_DllFieldDemo_00000188(0x1838, args->m_heap);
-        if (p != 0) {
-            p = sub_DllFieldDemo_000002D0(p, &setup, &msg, 0);
-        }
-        self->m_14 = p;
+        void *p_r = p != 0 ? sub_DllFieldDemo_000002D0(p, &setup, &msg, 0) : 0;
+        self->m_14 = p_r;
         static_cast<Unk_SeqDemo_Player<Unk_FieldDemo_Demo> *>(self->m_14)->m_unit->m_140 = args;
         sub_DllFieldDemo_000002D8(self->m_14, 0);
         Unk_SeqDemo_SetHandlers(self->m_14, self, data_DllFieldDemo_00003000.m_handler);

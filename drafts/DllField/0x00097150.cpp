@@ -82,6 +82,7 @@ typedef s64 M2C_UNK64;
 
 #define M2C_CMP_STR(a, b) (0)
 #define M2C_TAS_B(a) (0)
+extern "C" u8 * sub_DllField_000E5D98(const void *);
 
 
 extern "C" s32 sub_DllField_00000330(u32 a, u32 b, u32 c);
@@ -90,17 +91,12 @@ extern "C" s32 sub_DllField_00003678(s32, s32, s32, s32, f32, f32, f32);
 
 
 
-//! DllField:0x00097150 sub_DllField_00097150
-extern "C" s32 sub_DllField_00097150(void *self, Unk_DllField_Param_00097150 *rec) {
-    Unk_DllField_Param_00097150* rec_c53 = rec;
-    f32 fa = (f32) rec_c53->m_4;
-    u8 idx = (rec_c53->m_8 & 0xff);
-    f32 fb = rec_c53->m_C;
-    f32 fc = rec_c53->m_10;
-    if (6U <= idx) {
+static inline s32 Part_sub_DllField_00097150(const f32 &fa, u8 idx, f32 fb, f32 fc) {
+    if (6U > idx) {
+    } else {
         sub_DllField_00000330(0, 0, 0);
     }
-    u8 *ptr0 = M2C_FIELD(M2C_FIELD(M2C_FIELD(sub_DllField_00001048(), u8 **, 0xC), u8 **, 0x48), u8 **, 0x100);
+    u8 *ptr0 = sub_DllField_000E5D98(M2C_FIELD(M2C_FIELD(sub_DllField_00001048(), u8 **, 0xC), u8 **, 0x48));
     s32 base = M2C_FIELD(ptr0, s32 *, 0xAA0) + 0x2D4;
     f32 fi = (f32)fa;
     s32 a_32 = base;
@@ -108,4 +104,13 @@ extern "C" s32 sub_DllField_00097150(void *self, Unk_DllField_Param_00097150 *re
     f32 fc_t66 = fc;
     sub_DllField_00003678(a_32, 0, idx, 0, fb_t77, fc_t66, fi);
     return 0;
+}
+//! DllField:0x00097150 sub_DllField_00097150
+extern "C" s32 sub_DllField_00097150(void *self, Unk_DllField_Param_00097150 *rec) {
+    Unk_DllField_Param_00097150* rec_c53 = rec;
+    f32 fa = (f32) rec_c53->m_4;
+    u8 idx = (rec_c53->m_8 & 0xff);
+    f32 fb = rec_c53->m_C;
+    f32 fc = rec_c53->m_10;
+    return Part_sub_DllField_00097150(fa, idx, fb, fc);
 }

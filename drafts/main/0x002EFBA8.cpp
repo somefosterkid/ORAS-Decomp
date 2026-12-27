@@ -5,6 +5,7 @@
 
 extern "C" Unk_main_vtable_005DDA40_Poly *sub_main_002EFBA8(Unk_SceneUpdaterSet *updaters, nw::os::IAllocator *allocator)
 {
+    nw::os::IAllocator * h0 = allocator;
     Unk_SceneUpdaterSet * updaters_in = updaters;
     if (updaters_in->m_scene.m_Ptr == 0) {
         Unk_SceneBuilder_002FC430 builder;
@@ -12,7 +13,7 @@ extern "C" Unk_main_vtable_005DDA40_Poly *sub_main_002EFBA8(Unk_SceneUpdaterSet 
     }
     if (updaters->m_skeleton.m_Ptr == 0) {
         Unk_SceneBuilder_00302F08 builder;
-        updaters->m_skeleton = Unk_GfxObjectPtr(sub_main_00302F08(&builder, allocator));
+        updaters->m_skeleton = Unk_GfxObjectPtr(sub_main_00302F08(&builder, h0));
     }
     if (updaters->m_billboard.m_Ptr == 0) {
         updaters->m_billboard = Unk_GfxObjectPtr(sub_main_002FC9CC(allocator));

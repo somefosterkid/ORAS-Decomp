@@ -13,8 +13,10 @@ extern "C" int * sub_DllField_00000208(...);
 extern "C" int sub_DllField_00002C80(...);
 extern "C" int sub_DllField_00002F68(...);
 extern "C" int sub_DllField_00003868(...);
-extern "C" undefined4 sub_DllField_000E5298(u8 *param_1,undefined4 param_2)
-{
+//! DllField:0x000E5298 sub_DllField_000E5298
+extern "C" undefined4 sub_DllField_000E5298(u8 * param_1 , s32 param_2 ) {
+  u8 * param_1_t15 = param_1;
+  u8* param_1_c71 = param_1_t15;
   uint *puVar1;
   int iVar2;
   undefined4 uVar3;
@@ -23,7 +25,7 @@ extern "C" undefined4 sub_DllField_000E5298(u8 *param_1,undefined4 param_2)
   
   sub_DllField_00002C80(param_2,0,**(int **)(param_1 + 8) + 0x129a0);
   puVar1 = (uint *)sub_DllField_00003868
-                             (*(undefined4 *)(param_1 + 0xc),*(undefined4 *)(param_1 + 0x10));
+                             (*(undefined4 *)(param_1_c71 + 0xc),*(undefined4 *)(param_1_c71 + 0x10));
   uVar5 = *puVar1;
   uint uVar5_l = uVar5;
   const int &zero = 0;

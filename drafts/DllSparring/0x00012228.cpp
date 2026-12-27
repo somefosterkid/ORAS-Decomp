@@ -53,6 +53,7 @@ extern "C" s32 sub_DllSparring_00012228(Unk_DllSparring_00012228_Self *self, Unk
 {
     switch (self->m_118) {
     case 0:
+        Unk_DllSparring_00012228_Self * h1 = self;
         {
             sub_DllSparring_000096F4(self);
             Unk_DllSparring_00012228_Color color(0.2f, 0.6f, 1.0f, 1.0f);
@@ -62,18 +63,22 @@ extern "C" s32 sub_DllSparring_00012228(Unk_DllSparring_00012228_Self *self, Unk
             sub_DllSparring_000008A0(self->m_c->v40(), 0, -1);
             self->m_b0 = 0;
             self->m_11c = self->m_34;
-            ScaleVec(self->m_128, self->m_34, 1.5f);
+            ScaleVec(h1->m_128, h1->m_34, 1.5f);
+            f32 h3 = 1.0f;
+            f32 h2 = 2.0f;
             self->m_e8 = 0;
             self->m_c8 = 0.0f;
-            SetVec(self->m_d0, 2.0f, 0.001f, 2.0f);
-            SetVec(self->m_dc, 1.0f, 1.0f, 1.0f);
+            SetVec(self->m_d0, h2, 0.001f, 2.0f);
+            f32 h5 = 0.0f;
+            SetVec(self->m_dc, h3, h3, h3);
             Unk_DllSparring_00012228_Self * self_in_2 = self;
             Piece1(self_in_2, 0.02f);
             self->m_114 = self->m_34.z;
-            self->m_fc = 0.0f;
+            self->m_fc = h5;
             self->m_ec = -1;
             self->v24(0, 1, -1, 1);
-            sub_DllSparring_000007B8(self->m_c->v40(), 0.0f);
+            Unk_DllSparring_00012228_Self * h0 = self;
+            sub_DllSparring_000007B8(h0->m_c->v40(), 0.0f);
             sub_DllSparring_0000A828(args->m_c->m_4, 0x23, 0)->v98(1);
             self->m_138 = self->m_10;
             self->m_144 = self->m_1c;
@@ -97,13 +102,14 @@ extern "C" s32 sub_DllSparring_00012228(Unk_DllSparring_00012228_Self *self, Unk
                     self->m_e8++;
                 }
             }
+            f32 h4 = 0.0f;
             Unk_DllSparring_00012228_Vec v(0.0f, 0.0f, 0.0f);
             Unk_DllSparring_00012228_Self * self_in_3 = self;
             LerpVec(v, self_in_3->m_d0, self_in_3->m_dc, self_in_3->m_c8);
             ScaleEach(self_in_3->m_34, v, self_in_3->m_114);
             SetVec(v, 0.0f, 0.0f, 0.0f);
             LerpVec(self_in_3->m_10, v, self_in_3->m_138, self_in_3->m_c8);
-            SetVec(v, 0.0f, 0.0f, 0.0f);
+            SetVec(v, h4, h4, h4);
             LerpVec(self_in_3->m_1c, v, self_in_3->m_144, self_in_3->m_c8);
             if (self_in_3->m_e8 >= 10) {
                 self_in_3->m_4 = 1;

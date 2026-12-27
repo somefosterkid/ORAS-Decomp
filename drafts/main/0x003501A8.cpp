@@ -28,22 +28,26 @@ static __forceinline void Lerp(Vec3 *out, const Vec3 &from, const Vec3 &to, f32 
 
 extern "C" void sub_main_003501A8(Unk_main_003501A8 *self)
 {
+    Unk_main_003501A8 * self_in;
     for (u32 i = 0; i < self->m_slideCount; i++) {
-        if (!self->m_slides[i].m_1) {
-            const Unk_main_003501A8_Slide &slide = self->m_slides[i];
-            if (!slide.m_active) {
-                continue;
-            }
-            Unk_main_003501A8 * self_in = self;
-            Vec3 *position = slide.m_position;
-            const Vec3 &start = slide.m_start;
-            const Vec3 &target = self_in->m_targets[self_in->m_slides[i].m_target];
-            f32 rate = self->m_ease(slide.m_frame, self->m_frameCount);
-            *position = Add(Scale(target, rate), Scale(start, 1.0f - rate));
-            self->m_slides[i].m_frame++;
-            if (self->m_slides[i].m_frame > self->m_frameCount) {
-                self->m_slides[i].m_active = false;
-            }
+        if (!(!self->m_slides[i].m_1)) {
+            continue;
+        }
+        const Unk_main_003501A8_Slide &slide = self->m_slides[i];
+        if (!slide.m_active) {
+            continue;
+        }
+        self_in = self;
+        Vec3 *position = slide.m_position;
+        const Vec3 &start = slide.m_start;
+        const Vec3 &target = self_in->m_targets[self_in->m_slides[i].m_target];
+        s32 h1_0 = slide.m_frame;
+        f32 rate = self->m_ease(h1_0, self->m_frameCount);
+        *position = Add(Scale(target, rate), Scale(start, 1.0f - rate));
+        Unk_main_003501A8 * h0 = self;
+        h0->m_slides[i].m_frame++;
+        if (self->m_slides[i].m_frame > self->m_frameCount) {
+            self->m_slides[i].m_active = false;
         }
     }
 }

@@ -52,11 +52,12 @@ extern "C" void sub_DllKawaigari_00023324(const u8 *src, s32 srcStride, s32 arg2
     u32 x0_in = x0;
     x1 = sub_DllKawaigari_000001E8(rect->m_4 << 8, stepX_in);
     fy = rect->m_2 << 8;
+    u32 dstStride_in = dstStride;
     y0 = sub_DllKawaigari_000001E8(fy, stepY_in);
     u32 y0_in = y0;
     y1 = sub_DllKawaigari_000001E8(rect->m_6 << 8, stepY_in);
-    skip = dstStride - ((u32) (x1 - x0_in));
-    dst += x0_in + y0 * dstStride;
+    skip = dstStride_in - ((u32) (x1 - x0_in));
+    dst += x0_in + y0 * dstStride_in;
     for (y = y0_in; y < y1; y++) {
         u32 xf;
         u32 yf;
@@ -67,10 +68,9 @@ extern "C" void sub_DllKawaigari_00023324(const u8 *src, s32 srcStride, s32 arg2
         i = 0;
         for (x = x0_in; x < x1; x++) {
             fx = fx0 + i++ * stepX_in;
-            u32 yf_in = yf;
             xf = fx & 0xff;
             p = row + (fx >> 8);
-            *dst++ = ((p + srcStride)[1] * (xf * yf_in) + p[1] * (xf * yr) + p[0] * (((u32) (0x100 - xf)) * yr) + (p + srcStride)[0] * (((u32) (0x100 - xf)) * yf_in)) >> 16;
+            *dst++ = ((p + srcStride)[1] * (xf * yf) + (p + srcStride)[0] * (((u32) (0x100 - xf)) * yf) + p[1] * (xf * yr) + p[0] * (((u32) (0x100 - xf)) * yr)) >> 16;
         }
         dst += skip;
         fy += stepY_in;

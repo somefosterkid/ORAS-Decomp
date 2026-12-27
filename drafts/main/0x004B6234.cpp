@@ -90,26 +90,31 @@ extern "C" s32 sub_main_004B5F94(...);
 //! 0x004B6234 sub_main_004B6234
 extern "C" s32 sub_main_004B6234(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     const int kHeld10244 = 0x10244;
+    s32 h2 = (s32)((s64) arg2);
     struct { s32 sp0; s32 sp4; s32 sp8; s8 spC; } spf_0;
     struct { s32 sp10; s32 sp14; } spf_10;
-
     spf_0.sp8 = arg4 + arg3;
+    s32 arg1_s = arg1;
     spf_0.sp0 = arg3;
-    if ((s32)((s64) arg2) < (s32)0) {
+    if (h2 < (s32)0) {
         spf_10.sp10 = 0;
     }
     if ((u32)((s32)((s64) arg2)) >= (u32)((s32)0)) {
         spf_10.sp10 = 1;
     }
-    spf_0.sp4 = arg3;
+    spf_0.sp4 = (u16)arg3;
     spf_0.spC = 0;
-    int const &c0 = kHeld10244; spf_10.sp14 = c0;
+    int const &c0 = kHeld10244;
+    s32 h3 = arg0;
+    spf_10.sp14 = c0;
     sub_main_002FD140(&spf_0.sp0, &spf_10.sp10, 8);
-    sub_main_004B5F94(arg0, &spf_0.sp0, arg1);
+    s32 h1 = arg1;
+    sub_main_004B5F94(h3, &spf_0.sp0, h1);
     if (arg2 >= 0) {
-        sub_main_004B5F94(arg0, &spf_0.sp0, arg2);
+        h3 = arg0;
+        sub_main_004B5F94(h3, &spf_0.sp0, arg2);
     }
-    s32 arg1_s = arg1;
-    sub_main_004B5A7C(arg0, &spf_0.sp0, arg1_s, arg2);
+    arg1 = arg1_s;
+    sub_main_004B5A7C(arg0, &spf_0.sp0, arg1, arg2);
     return spf_0.sp4 - spf_0.sp0;
 }

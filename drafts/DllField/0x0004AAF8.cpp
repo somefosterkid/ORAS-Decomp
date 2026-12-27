@@ -117,8 +117,8 @@ extern "C" u32 sub_DllField_0004AAF8(State *self)
     sub_DllField_0008ADEC(&query, &move->m_4);
     f32 scale = self->m_0->m_87c;
     Obj * arg1_0 = self->m_0;
-    speed.x = dir.x * scale;
     speed.z = dir.z * scale;
+    speed.x = dir.x * scale;
     sub_DllField_00002200(arg1_0, &normal);
     if (normal.x != data_005A573C) {
         sub_DllField_0008026C(&unused, &speed.x, normal.x, speed.x);

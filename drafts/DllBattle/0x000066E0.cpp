@@ -212,6 +212,7 @@ extern "C" s32 sub_DllBattle_000066E0(u8 *arg0, u32 *arg1, u8 *arg2) {
     s32 temp_r0_3;
     s32 temp_r1;
     s32 temp_r1_c;
+    u8 temp_r1_3;
     s32 temp_r7;
     s32 var_r0;
     s32 var_r7;
@@ -220,7 +221,6 @@ extern "C" s32 sub_DllBattle_000066E0(u8 *arg0, u32 *arg1, u8 *arg2) {
     u32 temp_r0_6;
     u32 var_r0_3;
     u8 temp_r1_2;
-    u8 temp_r1_3;
     u8 var_r0_4;
     u8 var_r0_5;
     u8 *temp_r0_5;
@@ -421,7 +421,10 @@ block_66:
 block_67:
             temp_r4_2 = M2C_FIELD(arg0, u8 **, 0xD0);
             sub_DllBattle_000003D0();
-            { s32 *at_3 = &M2C_FIELD(temp_r4_2, s32 *, 4); *at_3 = (s32) (M2C_FIELD(temp_r4_2, s32 *, 4) - 1); }
+            {
+                s32 *at_3 = &M2C_FIELD(temp_r4_2, s32 *, 4);
+                *at_3 = (s32) (M2C_FIELD(temp_r4_2, s32 *, 4) - 1);
+            }
             M2C_FIELD(&data_DllBattle_001092B0, s32 *, 0x44) = 0;
             if (!(var_r7 == 0)) {
                 var_r0_3 = 0xA;

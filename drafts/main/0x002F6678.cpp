@@ -14,7 +14,7 @@ extern "C" nw::gfx::SceneObject *sub_main_002F6678(Unk_ModelBuilder_002F6678 *bu
     if (builder->m_1C == 0) {
         Unk_ResSkeletonData *res = nw::gfx::ResOffsetHandle<Unk_ResSkeletonData>(&resource->m_SkeletonOffset).m_Data;
         nw::os::IAllocator * arg1_1 = allocator;
-        nw::ut::AllocMoveArray<Unk_PoseTransform> transforms(res->m_BoneCount, arg1_1);
+        nw::ut::AllocMoveArray<Unk_PoseTransform> transforms((s8)res->m_BoneCount, arg1_1);
         nw::gfx::ResDicData *dic = nw::gfx::ResOffsetRef<nw::gfx::ResDicData>(&res->m_BonesDicOffset).m_Data;
         nw::gfx::ResDicEntry *entry = dic != 0 ? dic->m_Entries : 0;
         s32 boneCount = res->m_BoneCount;

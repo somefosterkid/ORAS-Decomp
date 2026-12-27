@@ -32,17 +32,17 @@ extern "C" s32 sub_DllUSSecretBase_00000558(void *p);
 static __forceinline void Call1(void * a0, const Vec3 * a3) { sub_DllUSSecretBase_00000480(a0, 0, 0x7E, a3); }
 extern "C" void sub_DllUSSecretBase_00009BC4(Unk_DllUSSecretBase_9BC4 *self, s32 arg1) {
     s32 num;
+    u32 j;
     const s32 *src;
     u32 i;
-    u32 j;
-    f32 b;
-    f32 c;
-    f32 d;
     s32 over;
-    void *made;
+    bool h1 = self->m_7C == 1;
+    f32 c;
+    f32 b;
     void *p;
+    f32 d;
     num = self->m_E4;
-    if (self->m_7C == 1) {
+    if (h1) {
         f32 a;
         if (self->m_C8 == 0) {
             Vec3 orig;
@@ -52,7 +52,7 @@ extern "C" void sub_DllUSSecretBase_00009BC4(Unk_DllUSSecretBase_9BC4 *self, s32
             src = &data_DllUSSecretBase_00011000[0xED];
             CopyBlockTo<f32, 8>(reinterpret_cast<f32 *>(&ids[0]), reinterpret_cast<const f32 *>(&src[0]));
             CopyBlockTo<s32, 4>(&ids[8], &src[8]);
-            ids[12] = src[12];
+            ids[0] = src[12];
             Vec3 pos[13];
             sub_DllUSSecretBase_00000458(pos, data_DllUSSecretBase_00010F1C, sizeof(Vec3), 13);
             for (i = 0; i < 13; i++) {
@@ -78,7 +78,8 @@ extern "C" void sub_DllUSSecretBase_00009BC4(Unk_DllUSSecretBase_9BC4 *self, s32
         b = self->m_AC.y;
         c = self->m_B8.m_0;
         d = self->m_B8.m_8;
-        over = arg1 - 7 > 0 ? arg1 - 7 : 0;
+        bool h0 = arg1 - 7 > 0;
+        over = h0 ? arg1 - 7 : 0;
         Unk_DllUSSecretBase_9BC4_Param param;
         sub_DllUSSecretBase_000004D0(&param, data_DllUSSecretBase_000113E8, sizeof(param));
         param.m_0 = self->m_80->m_4;
@@ -92,7 +93,7 @@ extern "C" void sub_DllUSSecretBase_00009BC4(Unk_DllUSSecretBase_9BC4 *self, s32
         param.m_44 = self->m_74;
         param.m_4C = sub_DllUSSecretBase_000004E0(sub_DllUSSecretBase_000003E8());
         param.m_50 = self->m_8C;
-        made = sub_DllUSSecretBase_000001C8(0xE0, self->m_80->m_4);
+        void * made = sub_DllUSSecretBase_000001C8(0xE0, self->m_80->m_4);
         if (made != 0) {
             made = sub_DllUSSecretBase_000004E8(made, &param, 1);
         }
@@ -128,8 +129,9 @@ extern "C" void sub_DllUSSecretBase_00009BC4(Unk_DllUSSecretBase_9BC4 *self, s32
         if (self->m_DC != 0 && self->m_94 != index) {
             self->m_94 = index;
             sub_DllUSSecretBase_00000478(self->m_98, &block.m_4.m_0, &block.m_4.m_4);
+            s32 h2 = block.m_4.m_0;
             Unk_DllUSSecretBase_9BC4 * self_in_2 = self;
-            f32 val = (f32)(-block.m_4.m_0 * 20 + 80);
+            f32 val = (f32)(-h2 * 20 + 80);
             Unk_DllUSSecretBase_9BC4_Vec v(-85.0f, val, 0.0f);
             Call1(sub_DllUSSecretBase_000003A0(self_in_2), &v);
             sub_DllUSSecretBase_000003B8(self_in_2, 0, 0x5A, self_in_2->m_DC[index]);

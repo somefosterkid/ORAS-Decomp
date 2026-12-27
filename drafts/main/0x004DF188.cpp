@@ -36,10 +36,10 @@ static __forceinline s32 StepToQuery(Unk_main_Mover_004DF188 *self, Unk_main_Que
 extern "C" __softfp s32 sub_main_004DF188(Unk_main_Mover_004DF188 *self, Unk_main_Query_0019C400 *query, s32 a2, s32 a3, f32 f)
 {
     Unk_Rec56_0019C2C8 from;
-    s32 a2_in = a2;
     sub_main_0019C2C8(&from, self->m_8a0->m_7c, self->m_8a0);
-    Unk_Rec56_0019C2C8 *from_at = &from;
-    sub_main_0019C2D0(from_at, &self->m_e8, 1);
+    s32 a2_in = a2;
+    Unk_Rec56_0019C2C8 * h0_1 = &from;
+    sub_main_0019C2D0(h0_1, &self->m_e8, 1);
     s32 val = 0;
-    return StepToQuery(self, query, from_at, a2_in, MakeTarget(val, a3), f);
+    return StepToQuery(self, query, &from, a2_in, MakeTarget(val, a3), f);
 }

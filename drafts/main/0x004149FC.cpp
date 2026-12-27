@@ -61,26 +61,34 @@ extern "C" void sub_main_004149FC(Unk_Obj4149FC *self, void *src)
         sub_main_0041784C(&rule, (u8)data.m_14);
         sub_main_004177B4(&rule, sub_main_004E5604(&data));
         sub_main_00417880(&rule, sub_main_004E5614(&data));
-        sub_main_00417864(&rule, (u8)data.m_4);
+        s32 h0 = data.m_4;
+        s32 h6 = h0;
+        sub_main_00417864(&rule, (u8)h6);
         for (s32 i = 0; i < 4; i++) {
             u8 slot = i;
             if (data.m_16 & (1 << slot)) {
-                sub_main_0041793C(&rule, slot, data.m_18[slot]);
+                s32 h7 = data.m_18[slot];
+                sub_main_0041793C(&rule, slot, h7);
             }
         }
         sub_main_004177CC(&rule, 1);
         if (sub_main_004E6B84(&rule)) {
-            self->m_0.m_1C.m_0 = rule.m_1C.m_0;
+            self->m_0.m_1C.m_0 = (s16)rule.m_1C.m_0;
             self->m_0.m_1C.m_4 = rule.m_1C.m_4;
             self->m_0.m_24 = rule.m_24;
+            Unk_Rule4149FC * h4 = &self->m_0;
             sub_main_0041784C(&self->m_0, sub_main_004E6B64(&rule));
             sub_main_004177B4(&self->m_0, sub_main_004E6AE4(&rule));
-            sub_main_00417880(&self->m_0, sub_main_004E6BC8(&rule));
-            sub_main_00417864(&self->m_0, sub_main_004E6B74(&rule));
+            sub_main_00417880(h4, sub_main_004E6BC8(&rule));
+            sub_main_00417864(h4, sub_main_004E6B74(&rule));
             for (s32 i = 0; i < 4; i++) {
                 u8 slot = i;
-                if (sub_main_004E6AC8(&rule, slot)) {
-                    sub_main_0041793C(&self->m_0, slot, sub_main_004E6CFC(&rule, slot));
+                u8 h3 = slot;
+                u16 h1 = h3;
+                s16 h2 = h1;
+                u8 h5 = h3;
+                if (sub_main_004E6AC8(&rule, h5)) {
+                    sub_main_0041793C(h4, h2, sub_main_004E6CFC(&rule, h2));
                 }
             }
         }

@@ -109,7 +109,6 @@ extern "C" void sub_DllHologramMail_000041A8(u8 * arg0, s32 arg1, s32 arg3, s32 
     f32 temp_s16;
     f32 temp_s1;
     f32 temp_s1_2;
-    f32 temp_s2;
     f32 temp_s2_2;
     s32 var_r1;
     u32 var_r0;
@@ -127,7 +126,8 @@ extern "C" void sub_DllHologramMail_000041A8(u8 * arg0, s32 arg1, s32 arg3, s32 
     goto block_5;
 loop_4:
     var_r0 -= 1;
-    (&sp0[0])[var_r1] = (s32) (M2C_FIELD((arg0 + (var_r1 * 4)), u8 **, 0xC));
+    u8 * h1 = arg0;
+    (&sp0[0])[var_r1] = (s32) (M2C_FIELD((h1 + (var_r1 * 4)), u8 **, 0xC));
     var_r1 += 1;
     if (var_r0 != 0) {
         goto loop_4;
@@ -140,28 +140,32 @@ block_5:
             if (!((u32) M2C_FIELD(arg0, u32 *, 0x1C) <= var_r4)) {
                 do {
                     sub_DllHologramMail_00000660(M2C_FIELD((&sp0[0])[var_r5], s32 *, 0x10), &rec_18.m_0);
+                    s32 h2 = 0;
                     sub_DllHologramMail_00000668(arg3, &sp24);
-                    temp_s2 = rec_18.m_0 - sp24.x;
                     temp_s0 = M2C_FIELD(&rec_18.m_4, f32 *, 0) - sp24.y;
+                    f32 temp_s2 = rec_18.m_0 - sp24.x;
                     temp_s1 = M2C_FIELD(&rec_18.m_4, f32 *, 4) - sp24.z;
                     temp_s16 = sqrtf((temp_s2 * temp_s2) + (temp_s0 * temp_s0) + (temp_s1 * temp_s1));
-                    sub_DllHologramMail_00000660(M2C_FIELD((&sp0[0])[var_r4], s32 *, 0x10), &rec_18.m_0);
+                    sub_DllHologramMail_00000660(M2C_FIELD((&sp0[h2])[var_r4], s32 *, 0x10), &rec_18.m_0);
                     sub_DllHologramMail_00000668(arg3, &sp24);
                     temp_s2_2 = rec_18.m_0 - sp24.x;
+                    f32 h3 = sp24.z;
                     temp_s1_2 = rec_18.m_4 - sp24.y;
-                    temp_s0_2 = rec_18.m_8 - sp24.z;
+                    temp_s0_2 = rec_18.m_8 - h3;
                     if (!(temp_s16 >= sqrtf((temp_s2_2 * temp_s2_2) + (temp_s1_2 * temp_s1_2) + (temp_s0_2 * temp_s0_2)))) {
-                        (&sp0[0])[var_r5] = (&sp0[0])[var_r4];
-                        (&sp0[0])[var_r4] = (&sp0[0])[var_r5];
+                        (&sp0[h2])[var_r5] = (u8)(&sp0[h2])[var_r4];
+                        (&sp0[h2])[var_r4] = (&sp0[h2])[var_r5];
                     }
                     var_r4 += 1;
                 } while ((u32) M2C_FIELD(arg0, u32 *, 0x1C) > var_r4);
             }
             var_r5 += 1;
-        } while ((u32) (M2C_FIELD(arg0, u32 *, 0x1C) - 1) > var_r5);
+        } while ((u32) (M2C_FIELD(arg0, u32 *, 0x1C) - 1) > (s16)var_r5);
     }
     for (var_r4_2 = 0; (u32) M2C_FIELD(arg0, u32 *, 0x1C) > var_r4_2; var_r4_2 += 1) {
-        sub_DllHologramMail_0000BE7C((&sp0[0])[var_r4_2], arg1, arg2, arg3);
+        s32 h0 = 0;
+        s32 h4 = (&sp0[h0])[var_r4_2];
+        sub_DllHologramMail_0000BE7C(h4, arg1, arg2, arg3);
     }
 block_13:
     return;

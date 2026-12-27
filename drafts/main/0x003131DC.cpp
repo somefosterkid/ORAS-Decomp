@@ -35,13 +35,15 @@ extern "C" nw::gfx::Result sub_main_003131DC(nw::gfx::Model *model, nw::os::IAll
             memory = allocator->Alloc(sizeof(WordBuffer), 4);
             if (memory != 0) {
                 u32 *elements = static_cast<u32 *>(allocator->Alloc(sizeof(u32) * count, 4));
-                if (elements != 0) {
-                    buffer = new (memory) WordBuffer(allocator, elements, count);
+                u32 * h0_0 = elements;
+                if (h0_0 != 0) {
+                    buffer = new (memory) WordBuffer(allocator, h0_0, count);
                 } else {
                     allocator->Free(memory);
                 }
             }
-            model->m_Buffer15C = buffer;
+            WordBuffer * h0_1 = buffer;
+            model->m_Buffer15C = h0_1;
         }
     } else {
         void *memory = allocator->Alloc(sizeof(WordBuffer), 4);

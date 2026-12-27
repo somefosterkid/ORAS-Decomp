@@ -14,7 +14,7 @@ static __forceinline void Call1(int a0, u8 * const &a1, const s32 &a2) { sub_001
 extern "C" void sub_main_003392AC(u8 *param_1)
 {
     u8 *param_1_c = param_1;
-    undefined4 *at_0;
+    u32 *at_0;
     int iVar1;
     undefined4 uVar2;
     iVar1 = data_0061E0BC;
@@ -22,10 +22,8 @@ extern "C" void sub_main_003392AC(u8 *param_1)
     {
         u8 *sb0 = param_1_c + 0x34;
         uVar2 = *(undefined4 *)(sb0 + 0x0);
-        {
-            at_0 = (undefined4 *)(param_1_c + 0x84);
-            *at_0 = 0;
-        }
+        at_0 = (undefined4 *)(param_1_c + 0x84);
+        *at_0 = 0;
         *(undefined4 *)(sb0 + 0x0) = 0x13f02c1;
     }
     *(undefined4 *)(param_1_c + 0x30) = uVar2;

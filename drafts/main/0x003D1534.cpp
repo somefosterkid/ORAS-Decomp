@@ -27,7 +27,7 @@ extern "C" void sub_main_003D1534(int param_1, undefined4 * param_2, s32 unused)
     param_2[3] = 0;
     param_2[4] = 0;
     *(undefined2 *)param_2 = *(undefined2 *)(param_1 + 0xf0);
-    uVar5 = *(undefined4 *)(*(int *)(param_1 + 0x60) + 0x1c);
+    uVar5 = *(undefined4 *)(*( u8 * *)(param_1 + 0x60) + 0x1c);
     param_2[4] = param_1;
     param_2[2] = uVar5;
     int param_1_in = param_1;
@@ -46,7 +46,7 @@ extern "C" void sub_main_003D1534(int param_1, undefined4 * param_2, s32 unused)
 LAB_003d1304:
         param_2[1] = param_2[1] | 0x20;
     }
-    uVar6 = *(uint *)(*(int *)(iVar2 + 0xc) + 0x148);
+    uVar6 = *(uint *)(*( u8 * *)(iVar2 + 0xc) + 0x148);
     uVar5 = *(undefined4 *)(param_2[2] + 0x28);
     uint uVar6_s = uVar6;
     uVar8 = sub_main_004D85F8(uVar5,0);

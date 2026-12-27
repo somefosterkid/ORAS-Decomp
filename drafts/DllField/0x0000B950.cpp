@@ -80,37 +80,47 @@ typedef s64 M2C_UNK64;
 #define M2C_TAS_B(a) (0)
 
 
-extern "C" s32 sub_DllField_00000658(s32, int, int);
+extern "C" s16 sub_DllField_00000658(s32, int, int);
 extern "C" s32 sub_DllField_000006D8(const void* a, const void* b);
 extern "C" s32 sub_DllField_0000B408(s32, u8 *);
 
 
 
-extern "C" void sub_DllField_0000B950(s32 arg0, const void *arg1, s32 arg2, s32 arg3) {
+extern "C" void sub_DllField_0000B950(s32 arg0, const void *arg1, bool arg2, s32 arg3) {
+    f32 first3;
     u32 temp_r0;
     u8 *head;
     u8 *var_r4;
-    int k0;
     int k1;
     f32 sp[4];
-    head = (u8 *) (arg0 + 0x3920);
+    head = (u8 *) (arg0 + 0x3000);
     var_r4 = M2C_FIELD(head, u8 **, 4);
     goto loop_11;
 block_1:
-    if (M2C_FIELD(var_r4, s32 *, -0x10) & 0x40000) {
-        if (!(M2C_FIELD(var_r4, s32 *, -0x30) != arg3)) {
-            if (!(arg2 == 1)) {
-                if (arg2 != 0) {
+    s32 h11 = M2C_FIELD(var_r4, s32 *, -0x10) & 0x40000;
+    s32 h12 = arg2;
+    s32 h13 = arg3;
+    if (h11) {
+        s32 h3 = M2C_FIELD(var_r4, s32 *, -0x30) != h13;
+        if (!(h3)) {
+            s32 h6 = arg2;
+            s32 h8 = h6 & 0xffff != 0;
+            if (!(h12 == 1)) {
+                if (h8) {
                     goto block_10;
                 }
             }
             {
-                k0 = 0x10;
-                k1 = 0xFFFF;
-                temp_r0 = sub_DllField_00000658(arg3, k0, k1);
+                s32 h0 = 0xFFFF;
+                int k0 = 0x10;
+                k1 = h0;
+                s32 h15 = sub_DllField_00000658(arg3, k0, k1);
+                temp_r0 = (s16)h15;
             }
+            u8 * h9 = var_r4 - 0x48;
             if (M2C_FIELD(var_r4, u64 *, -8) != (u64) temp_r0) {
-                M2C_FIELD(((u8 *) (var_r4 - 0x48)), u64 *, 0x40) = (u64) temp_r0;
+                u64 h5 = (u64) temp_r0;
+                M2C_FIELD(((u8 *) (h9)), u64 *, 0x40) = h5;
                 goto block_8;
             }
             goto block_10;
@@ -118,23 +128,29 @@ block_1:
 block_8:
         f32 first1 = M2C_FIELD(var_r4, f32 *, -0x3C);
         s32 first2 = M2C_FIELD(var_r4, s32 *, -0x38);
-        f32 first3 = M2C_FIELD(var_r4, f32 *, -0x34);
+        first3 = M2C_FIELD(var_r4, f32 *, -0x34);
         sp[0] = M2C_FIELD(var_r4, f32 *, -0x40);
-        sp[1] = first1;
+        f32 h1 = first1;
+        sp[1] = h1;
         M2C_FIELD(sp, s32 *, 8) = first2;
         sp[3] = first3;
         u8 * var_r4_in = var_r4;
+        s32 h2 = arg2;
         if (!(sub_DllField_000006D8(arg1, sp) == 0)) {
+            s32 h4 = 0x48;
             M2C_FIELD(var_r4_in, s32 *, -0x30) = arg2;
-            sub_DllField_0000B408(arg2, var_r4_in - 0x48);
+            u8 * h7 = var_r4_in - h4;
+            sub_DllField_0000B408(h2, h7);
             return;
         }
     }
 block_10:
     var_r4 = M2C_FIELD(var_r4, u8 **, 0);
 loop_11:
-    if (!(var_r4 == (head + 4))) {
-        if (M2C_FIELD(head, s32 *, 0) == 0) {
+    u8 * h10 = head;
+    u8 * h14 = var_r4;
+    if (!((h10 + 4) == h14)) {
+        if (M2C_FIELD(h10, s32 *, 0) == 0) {
             return;
         }
         goto block_1;

@@ -7,7 +7,7 @@
 
 extern "C" Unk_FSSys2 *sub_DllField_00001048(void);
 extern "C" void sub_DllField_00000330(u32 a, u32 b, u32 c);
-extern "C" void sub_DllField_0007E504(Unk_Rec80_DllField_00016BA0 *rec, u8 window, u32 flags);
+extern "C" s32 sub_DllField_0007E504(Unk_Rec80_DllField_00016BA0 *rec, u8 window, u32 flags);
 extern "C" void sub_DllField_0004B7E4(s32 kind, u8 window, s32 msg, Unk_Rec80_DllField_00016BA0 *rec, Unk_FSWorld *world);
 
 static __forceinline void SetPos(Vec3 *v, f32 x, f32 y) {

@@ -87,33 +87,34 @@ static __forceinline f32 ClampLow(f32 v, f32 lo) { if (!(v >= lo)) { v = lo; } r
 extern "C" f32 sub_DllSequence_0000A904(u8 *arg0) {
     f32 temp_s1;
     f32 var_s0;
+    f32 h1 = 1.0f;
     const f32 one = 1.0f;
     s32 temp_r0;
     s32 temp_r1;
     s32 temp_r2;
     s32 temp_r2_c;
     s32 var_r0;
-
     temp_r1 = M2C_FIELD(arg0, s32 *, 0x1C);
     temp_r2 = M2C_FIELD((arg0 + 0x1C), s32 *, 4);
     temp_r2_c = temp_r2;
+    f32 h2 = (f32) (temp_r2_c - temp_r1);
     temp_r0 = M2C_FIELD(M2C_FIELD(arg0, u8 **, 0xC), s32 *, 0x2D8);
-    temp_s1 = (f32) (temp_r2_c - temp_r1);
+    temp_s1 = h2;
     if (!(temp_r1 > temp_r0)) {
-      var_r0 = temp_r0 - temp_r1;
-      goto block_3;
+        var_r0 = temp_r0 - temp_r1;
+    } else {
+        var_r0 = -1;
     }
-    var_r0 = -1;
-block_3:
     f32 num = (f32) var_r0;
     if (!(temp_r1 == temp_r2_c)) {
-      if (temp_s1 == 0.0f) goto block_6;
-      goto block_10;
+        if (temp_s1 == 0.0f) goto block_6;
+        goto block_10;
     }
 block_6:
-    var_s0 = 1.0f;
+    var_s0 = h1;
 block_7:
-    return ClampLow(var_s0, 0.0f);
+    f32 h0 = 0.0f;
+    return ClampLow(var_s0, h0);
 block_10:
     var_s0 = num / temp_s1;
     if (M2C_BITWISE(s32, var_s0) <= 0x3F800000) goto block_7;

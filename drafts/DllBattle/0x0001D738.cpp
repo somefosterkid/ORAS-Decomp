@@ -30,21 +30,23 @@ static __forceinline s32 IndexOfEntry(Unk_DllBattle_MonList *list, const Unk_Dll
 }
 
 extern "C" s32 sub_DllBattle_0001D738(Unk_DllBattle_MonList *list, s32 id) {
-  Unk_DllBattle_MonList * list_l = list;
-  s32 id_l = id;
+    Unk_DllBattle_MonList * list_l = list;
+    s32 id_l = id;
     Unk_DllBattle_MonListEntry *entry = FindEntry(list_l, id_l, true);
     if (!(entry == 0 || entry->m_tail.m_0d != 0)) {
         s32 index = IndexOfEntry(list_l, entry);
         if (index >= 0) {
-            s32 count = list_l->m_count - index - 1;
-            if (count > 0) {
-                for (s32 k = 0; k < count; k++) {
+            id = (s8)(list_l->m_count - (u8)index - 1);
+            s32 h0 = (u8)id;
+            Unk_DllBattle_MonListHead h2 = list_l->m_work.m_head;
+            if (h0 > 0) {
+                for (s32 k = 0; k < h0; k++) {
                     CopyEntry(&list_l->m_entries[index + k], &list_l->m_entries[index + k + 1]);
                 }
-                index = list_l->m_count - 1;
+                index = (u16)(list_l->m_count - 1);
             }
             list_l->m_entries[index].m_tail = list_l->m_work.m_tail;
-            list_l->m_entries[index].m_head = list_l->m_work.m_head;
+            list_l->m_entries[index].m_head = h2;
         }
         return 1;
     }

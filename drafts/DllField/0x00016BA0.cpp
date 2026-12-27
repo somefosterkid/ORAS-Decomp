@@ -276,8 +276,8 @@ block_24:
         }
         TwinHeld(arg1, var_r7, ((u32 *) (self->m_20)), 1);
         sub_DllField_00000A20(self->m_20, 0x3F800000U);
-        sub_DllField_00000A20((u32 *) self, M2C_FIELD(arg1, u32 *, 0x44), var_r7);
-        u8 * h3 = self->unk_6A;
+        { u32 * ld0 = (u32 *) self; sub_DllField_00000A20(ld0, M2C_FIELD(arg1, u32 *, 0x44), var_r7);
+         }u8 * h3 = self->unk_6A;
         M2C_FIELD(self->m_1c, u8 **, 0xE4) = &h3[2];
         if (!(M2C_FIELD(arg1, s32 *, 0x38) != 1)) {
             var_r1 = (Unk_DllField_vtable_00107604 *)3;
@@ -293,11 +293,11 @@ block_24:
         if (temp_r0_7 != 0) {
             {
                 s32 arg4_2 = 0x84;
-                { u16 rc = M2C_FIELD((temp_r0_7 + 0x800), u16 *, arg4_2); var_r6 = rc; }
+                var_r6 = M2C_FIELD((temp_r0_7 + 0x800), u16 *, arg4_2);
             }
-            u8 * h4 = M2C_FIELD(self, u8 **, 0xE4);
+            
             if (!((u32) (var_r6 - 0x7A) > 0xFU)) {
-                { u16 rc = *sub_DllField_00000A38(h4, (s32) (u16) (var_r6 + 0x3F00 + 0xA6)); temp_r0_8 = rc; }
+                temp_r0_8 = *sub_DllField_00000A38((M2C_FIELD(self, u8 **, 0xE4)), (s32) (u16) (var_r6 + 0x3F00 + 0xA6));
                 if (temp_r0_8 == 0) {
                     goto block_38;
                 }

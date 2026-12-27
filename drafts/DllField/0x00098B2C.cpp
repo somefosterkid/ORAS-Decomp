@@ -14,7 +14,7 @@ extern "C" undefined2 * sub_DllField_00004230(...);
 extern "C" int sub_DllField_000048E8(...);
 extern "C" int sub_DllField_00004900(...);
 extern "C" void sub_DllField_0007C7F4(undefined4 *param_1,int param_2,undefined4 param_3);
-extern "C" void sub_DllField_00098B2C(undefined4 *param_1,undefined4 param_2) {
+extern "C" void sub_DllField_00098B2C(undefined4 * param_1 , s32 param_2 ) {
     uint uVar1;
     undefined2 *puVar2;
     int iVar3;

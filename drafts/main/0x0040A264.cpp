@@ -87,13 +87,14 @@ extern "C" s32 sub_main_004B2848(u8 *);
 extern "C" s32 sub_main_004B2878(u8 *);
 
 
+//! 0x0040A264 sub_main_0040A264
 extern "C" s32 sub_main_0040A264(u8 *arg0) {
     if (M2C_FIELD(arg0, u8 *, 0x52) != 0) {
         if (M2C_FIELD(arg0, s32 *, 0x54) != 0) {
             u8 **obj = *sub_main_0040B000();
             {
-                s32 ha = M2C_FIELD(arg0, s32 *, 0x54);
-                M2C_FIELD(*obj, s32 (**)(u8 **, s32), 4)(obj, ha);
+                
+                M2C_FIELD(*obj, s32 (**)(u8 **, s32), 4)(obj, (M2C_FIELD(arg0, s32 *, 0x54)));
             }
             M2C_FIELD(arg0, s32 *, 0x54) = 0;
         }
@@ -112,9 +113,9 @@ extern "C" s32 sub_main_0040A264(u8 *arg0) {
         s32 w0 = sub_main_004B2848(arg0 + 8);
         u8 * arg0_in = arg0;
         s32 h0 = sub_main_004B2878(arg0_in + 8);
+        s32 h = h0;
         s32 w0_in = w0;
         s32 w = w0_in;
-        s32 h = h0;
         {
             s32 *g_2c = &M2C_FIELD(arg0, s32 *, 0x2C);
             s32 limit_w = (*g_2c);

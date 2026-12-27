@@ -92,21 +92,40 @@ extern s32 data_005DD534;
 extern "C" void sub_main_0036C190(u8 *arg0) {
     u8* arg0_c44 = arg0;
     u8 * arg0_t0 = arg0_c44;
-    M2C_FIELD(arg0_t0, s32 **, 0) = &data_005DD534;
+    u8 * h5 = arg0_t0;
+    M2C_FIELD(h5, s32 **, 0) = &data_005DD534;
     M2C_FIELD(arg0_c44, s32 *, 4) = 0;
-    { s32 *g_10 = &M2C_FIELD(arg0_c44, s32 *, 0x10); s32 * g_10_t56 = g_10; (*g_10_t56) = 0;
-    M2C_FIELD(arg0_c44, s32 *, 0x14) = 0;
-    { s32 *g_18 = &M2C_FIELD(arg0_c44, s32 *, 0x18); g_18[0] = 0;
-    g_18[1] = 0;
-    g_18[2] = 0;
-    M2C_FIELD(arg0_c44, u8 **, 8) = (u8 *) M2C_FIELD(&data_005D4868, u8 **, 0);
-    M2C_FIELD((arg0_c44 + 8 + M2C_FIELD(M2C_FIELD(&data_005D4868, u8 **, 0), s32 *, -0x30)), s32 *, 0) = M2C_FIELD(&data_005D4868, s32 *, 0x20);
-    u8* a_92 = arg0_c44;
-    M2C_FIELD(a_92, s32 *, 0xC) = (s32) M2C_FIELD(&data_005D4868, s32 *, 0x24);
-    { s32 *g_24 = &g_18[3]; s32 * g_24_t49 = g_24; s32 * g_24_t49_t93 = g_24_t49; (*g_24_t49_t93) = 0;
-    M2C_FIELD(arg0_c44, s8 *, 0x28) = 0;
-    g_18[5] = 0xE7E3FFFF;
-    M2C_FIELD(arg0_c44, s8 *, 0x30) = 0;
-    M2C_FIELD(arg0_c44, s8 *, 0x31) = 0; } }
-}
+    {
+        s32 *g_10 = &M2C_FIELD(arg0_c44, s32 *, 0x10);
+        s32 * g_10_t56 = g_10;
+        s32 * h6 = g_10_t56;
+        (*h6) = 0;
+        u8 * h7 = arg0_c44;
+        M2C_FIELD(h7, s32 *, 0x14) = 0;
+        u8 * h1 = h7 + 8;
+        {
+            s32 h3 = 0;
+            s32 *g_18 = &M2C_FIELD(h7, s32 *, 0x18);
+            g_18[0] = 0;
+            g_18[1] = 0;
+            u8 * h0 = h7;
+            g_18[2] = 0;
+            u8 * h2 = M2C_FIELD(&data_005D4868, u8 **, 0);
+            M2C_FIELD(h0, u8 **, 8) = (u8 *) M2C_FIELD(&data_005D4868, u8 **, 0);
+            M2C_FIELD((h1 + M2C_FIELD(h2, s32 *, -0x30)), s32 *, h3) = M2C_FIELD(&data_005D4868, s32 *, 0x20);
+            u8* a_92 = h7;
+            M2C_FIELD(a_92, s32 *, 0xC) = (s32) M2C_FIELD(&data_005D4868, s32 *, 0x24);
+            {
+                s32 *g_24 = &g_18[3];
+                s32 * g_24_t49 = g_24;
+                s32 * g_24_t49_t93 = g_24_t49;
+                (*g_24_t49_t93) = 0;
+                u8 * h4 = h7;
+                M2C_FIELD(h4, s8 *, 0x28) = 0;
+                g_18[5] = 0xE7E3FFFF;
+                M2C_FIELD(h4, s8 *, 0x30) = 0;
+                M2C_FIELD(h4, s8 *, 0x31) = 0;
+            }
+        }
+    }
 }

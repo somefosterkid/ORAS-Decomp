@@ -76,9 +76,9 @@ extern "C" void sub_main_003C681C(void *data, Unk_main_flow_003C5344_A2 *tex, Un
     if (src->m_0 != 0) {
         sub_main_003C5804(&sd, src->m_4);
     }
+    f32 fg = static_cast<f32>(g) * (1.0f / 255.0f);
     fr = static_cast<f32>(r) * (1.0f / 255.0f);
     f32 fb = static_cast<f32>(b) * (1.0f / 255.0f);
-    f32 fg = static_cast<f32>(g) * (1.0f / 255.0f);
     s32 count = (tex->m_8 << 3) / static_cast<u32>(dst.m_10 + dst.m_c);
     if (dst.m_0 == 5 && dst.m_4 == 6 && dst.m_8 == 5) {
         if (tex->m_0 != 0) {
@@ -86,8 +86,8 @@ extern "C" void sub_main_003C681C(void *data, Unk_main_flow_003C5344_A2 *tex, Un
                 u16 *p = static_cast<u16 *>(tex->m_0) + i;
                 u16 px = *p;
                 u16 cr = (px & 0xf800) >> 11;
-                u16 cg = (px & 0x7e0) >> 5;
-                u16 cb = px & 0x1f;
+                u16 cg = ((s8)px & 0x790) >> 5;
+                u16 cb = px & 0x4b;
                 u16 al = MaskAlpha(&sd, i, src);
                 if (al == 0) {
                     continue;
@@ -107,7 +107,7 @@ extern "C" void sub_main_003C681C(void *data, Unk_main_flow_003C5344_A2 *tex, Un
             for (s32 i = 0; i < count; i++) {
                 u16 *p = static_cast<u16 *>(tex->m_0) + i;
                 u16 px = *p;
-                u16 cr = (px & 0xf800) >> 11;
+                u8 cr = (px & 0xf800) >> 11;
                 u16 cg = (px & 0x7e0) >> 5;
                 u16 cb = px & 0x1f;
                 cr = (cr * r) >> 8;

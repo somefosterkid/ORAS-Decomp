@@ -6,7 +6,7 @@
 #include "MathTypes.h"
 #include "DllSequence/Unk_SeqCmd10610.h"
 
-extern "C" void sub_DllSequence_00000220(u32 a, u32 b, u32 c);
+extern "C" void sub_DllSequence_00000220(u32 a, u8 b, u32 c);
 extern "C" f32 sub_DllSequence_00000600(f32 x);
 extern "C" void sub_DllSequence_00000840(Unk_SeqNode10610 *node, const char *name, Vec3 *out);
 extern "C" void sub_DllSequence_00000848(Unk_SeqNode10610 *node, const char *name, Vec3 *out);
@@ -25,8 +25,12 @@ static __forceinline void GetTranslate(Vec3 *out, const Mtx34 &m) {
 }
 
 extern "C" void sub_DllSequence_00010610(Unk_SeqCmd10610 *self) {
-    Unk_SeqModel10610 *model = self->m_10[self->m_2c].m_8;
-    Unk_SeqActor10610 *actor = self->m_10[self->m_18].m_c;
+    u32 h5 = self->m_18;
+    Unk_SeqSlot10610 * h3 = self->m_10;
+    Unk_SeqModel10610 *model = h3[self->m_2c].m_8;
+    Unk_SeqActor10610 *actor = self->m_10[h5].m_c;
+    s32 h0 = 0;
+    char * h4 = self->m_30;
     if (model != 0) {
         Mtx34 mtx;
         model->vf25(model->vf23(self->m_30), &mtx);
@@ -55,7 +59,7 @@ extern "C" void sub_DllSequence_00010610(Unk_SeqCmd10610 *self) {
         Unk_SeqNode10610 *node = self->m_10[self->m_2c].m_0;
         Vec3 pos;
         Vec3 angle;
-        sub_DllSequence_00000840(node, self->m_30, &pos);
+        sub_DllSequence_00000840(node, h4, &pos);
         sub_DllSequence_00000848(node, self->m_30, &angle);
         actor->SetPosition(pos);
         actor->SetRotation(angle);
@@ -65,6 +69,9 @@ extern "C" void sub_DllSequence_00010610(Unk_SeqCmd10610 *self) {
         actor->SetPosition(pos);
         actor->SetRotation(src->m_240);
     } else {
-        sub_DllSequence_00000220(0, 0, 0);
+        s32 h2 = 0;
+        s32 h1 = 0;
+        s16 h7 = (s16)h0;
+        sub_DllSequence_00000220((u16)h1, h2, h7);
     }
 }

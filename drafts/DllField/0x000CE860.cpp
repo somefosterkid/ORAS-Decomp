@@ -110,7 +110,7 @@ static __forceinline bool Ask1(s32 temp_r0) {
 }
 
 extern "C" s32 sub_DllField_000CE860(u8 *arg0) {
-  u8 * arg0_l = arg0;
+    u8 * arg0_l = arg0;
     u8 *arg0_c = arg0_l;
     const int kHeld1 = 1;
     s32 state = M2C_FIELD(arg0_c, s32 *, 0xD0);
@@ -134,10 +134,9 @@ extern "C" s32 sub_DllField_000CE860(u8 *arg0) {
                 i += kHeld1;
             } while (i < 4U);
             M2C_FIELD(arg0_c, s8 *, 0x9C) = zero;
-            const int &k1 = kHeld1;
             sub_DllField_000003A0(M2C_FIELD(arg0_c, s32 *, 0x110), 0);
-            if (sub_DllField_000016F0(M2C_FIELD(arg0_c, s32 *, 0x70), k1) != 0) {
-                sub_DllField_00003990(M2C_FIELD(arg0_c, s32 *, 0x70), k1);
+            if (sub_DllField_000016F0(M2C_FIELD(arg0_c, s32 *, 0x70), kHeld1) != 0) {
+                sub_DllField_00003990(M2C_FIELD(arg0_c, s32 *, 0x70), kHeld1);
             }
             sub_DllField_0006C0E4(arg0_c, 0);
             if (M2C_FIELD(arg0_c, u8 *, 0x80) >= 4U) {
@@ -171,8 +170,7 @@ extern "C" s32 sub_DllField_000CE860(u8 *arg0) {
                         sub_DllField_0006C308(arg0_c);
                         if (M2C_FIELD(M2C_FIELD(arg0_c, u8 **, 0x100), u8 *, 0x11) != 0) {
                             return 4;
-                        }
-                        if (sub_DllField_000007E8() == 0) {
+                        } else if (sub_DllField_000007E8() == 0) {
                             return 0x10;
                         }
                         if (sub_DllField_00003AF8(*temp_r5 + 0x14C00 + 0x368) != 0) {

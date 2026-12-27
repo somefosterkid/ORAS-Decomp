@@ -114,8 +114,7 @@ extern "C" u8 *sub_DllUSSecretBase_0000B18C(s32 arg0, s32 arg1, s32 arg2, s32 ar
     M2C_FIELD(temp_r0, s32 *, 0x9C) = 0;
     M2C_FIELD(temp_r0, u8 **, 0x74) = temp_r3;
     {
-        u8 * *at_2 = &M2C_FIELD((temp_r0 + 0x74), u8 **, 4);
-        *at_2 = (u8 *) (temp_r3 + 0x18);
+        *(&M2C_FIELD((temp_r0 + 0x74), u8 **, 4)) = (u8 *) (temp_r3 + 0x18);
     }
     M2C_FIELD(temp_r0, f32 *, 0xB8) = 0.0f;
     M2C_FIELD(temp_r0, f32 *, 0xBC) = 0.0f;

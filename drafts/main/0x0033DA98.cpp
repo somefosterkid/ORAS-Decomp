@@ -13,31 +13,40 @@ extern "C" int sub_main_0033DA18(Unk_DllHologramMail_vtable_0000F0F4 *, s32);
 //! 0x0033DA98 sub_main_0033DA98
 extern "C" void sub_main_0033DA98(int param_1)
 {
-  int iVar1;
-  uint uVar2;
-  s32 iVar3;
-  uint uVar4;
-  Unk_DllHologramMail_vtable_0000F0F4 *pUVar5;
-  
-  uVar4 = *(uint *)(param_1 + 0x44);
-  if (uVar4 != 0) {
-    param_1 = param_1 + 0x48;
-    uVar2 = 0;
-    do {
-      param_1 = *(int *)(param_1 + 4);
-      int param_1_t93 = param_1;
-      iVar3 = *(int *)(param_1_t93 + -4);
-      if ((pUVar5 = *(Unk_DllHologramMail_vtable_0000F0F4 **)(iVar3 + 0x40)) != (Unk_DllHologramMail_vtable_0000F0F4 *)0x0) {
-        iVar1 = sub_main_0033DA18(pUVar5,iVar3);
-        if (iVar1 != 0) {
-          Unk_DList * arg0_31 = (Unk_DList *)(pUVar5->unk_2E + 0x16);
-          sub_main_0017A828(arg0_31,(Unk_DNode *)(iVar3 + 0x38));
+    Unk_DllHologramMail_vtable_0000F0F4 *pUVar5;
+    int iVar1;
+    uint uVar2;
+    uint h3;
+    uint * h1;
+    h1 = (uint *)(param_1 + 0x44);
+    s32 iVar3;
+    uint uVar4;
+    h3 = *h1;
+    uVar4 = h3;
+    uint h6 = uVar4;
+    if (h6 != 0) {
+        s32 h8 = (u16)param_1 + 0x48;
+        s32 h7 = 0;
+        s32 h5 = (u16)(h8);
+        param_1 = h5;
+        uVar2 = h7;
+        for (; uVar2 < h6; uVar2 = uVar2 + 1) {
+            s32 h4 = param_1 + 4;
+            param_1 = *(int *)(h4);
+            int param_1_t93 = param_1;
+            iVar3 = *(int *)(param_1_t93 + -4);
+            if ((pUVar5 = *(Unk_DllHologramMail_vtable_0000F0F4 **)(iVar3 + 0x40)) != (Unk_DllHologramMail_vtable_0000F0F4 *)0x0) {
+                Unk_DllHologramMail_vtable_0000F0F4 * h0 = pUVar5;
+                iVar1 = sub_main_0033DA18(h0,iVar3);
+                if (iVar1 != 0) {
+                    Unk_DList * arg0_31 = (Unk_DList *)(pUVar5->unk_2E + 0x16);
+                    sub_main_0017A828(arg0_31,(Unk_DNode *)(iVar3 + 0x38));
+                }
+                s32 h2 = iVar3 + 0x40;
+                *(undefined4 *)(h2) = 0;
+            }
         }
-        *(undefined4 *)(iVar3 + 0x40) = 0;
-      }
-      uVar2 = uVar2 + 1;
-    } while (uVar2 < uVar4);
-  }
-  return;
+    }
+    return;
 }
 

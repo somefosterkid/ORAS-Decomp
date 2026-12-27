@@ -102,7 +102,7 @@ extern "C" s32 sub_DllPssIconSelect_000002E0(void *);
 extern "C" void *sub_DllPssIconSelect_000002E8(void *self);  // D1 (d0fix)
 extern "C" s32 sub_DllPssIconSelect_000002F8(s32);
 extern "C" s32 sub_DllPssIconSelect_00000300(...);
-extern "C" s32 sub_DllPssIconSelect_00000308(s32);
+extern "C" s32 sub_DllPssIconSelect_00000308(u8);
 extern "C" s32 sub_DllPssIconSelect_00000310(s32, int);
 extern "C" s32 sub_DllPssIconSelect_000009B8(u8 *);
 extern "C" s32 sub_DllPssIconSelect_000014BC(u8 *);
@@ -152,7 +152,8 @@ extern "C" void sub_DllPssIconSelect_00000C00(u8 *arg0) {
     s32 temp_sl_c;
     s32 var_r5;
     void *var_r6;
-    temp_r7 = sub_DllPssIconSelect_00000238(M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x458), s32 *, 0x24));
+    s32 h1 = sub_DllPssIconSelect_00000238(M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x458), s32 *, 0x24));
+    temp_r7 = h1;
     temp_r0 = sub_DllPssIconSelect_00000240();
     s32 temp_r7_in = temp_r7;
     if (temp_r7_in != 0) {
@@ -166,14 +167,16 @@ extern "C" void sub_DllPssIconSelect_00000C00(u8 *arg0) {
     } else {
         {
             void * rc = sub_DllPssIconSelect_000002C0(temp_r0_2, M2C_FIELD(arg0, s32 *, 0x46C), 4);
-            var_r6 = rc;
+            void * h3 = rc;
+            var_r6 = h3;
         }
     }
     sub_DllPssIconSelect_000002C8(var_r6, 1);
     sub_DllPssIconSelect_000002D0(var_r6, 1);
-    sub_DllPssIconSelect_000002D8(var_r6);
+    void * h0 = var_r6;
+    sub_DllPssIconSelect_000002D8(h0);
     sub_DllPssIconSelect_00000278(1);
-    temp_r0_3 = sub_DllPssIconSelect_000002E0(var_r6);
+    temp_r0_3 = sub_DllPssIconSelect_000002E0(h0);
     var_r5 = 0;
     temp_sl = *M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x458), s32 **, 0x1C) + 0x12000 + 0x9A0;
     temp_sl_c = temp_sl;
@@ -188,12 +191,14 @@ extern "C" void sub_DllPssIconSelect_00000C00(u8 *arg0) {
         } else {
             if (temp_r0_3 == 0x15) {
                 s32 * at1_in = at1;
-                sub_DllPssIconSelect_00000308(temp_sl_c);
+                s32 h2 = (u16)temp_sl_c;
+                sub_DllPssIconSelect_00000308(h2);
                 Step1(temp_sl_c, arg0_in, at1_in);
                 sub_DllPssIconSelect_000014BC(M2C_FIELD(arg0_in_self, u8 **, 0x460));
                 M2C_FIELD(arg0_in_self, s8 *, 0x486) = 1;
                 sub_DllPssIconSelect_00001768(arg0_in_self, 0xC);
-                s8 const &c0 = 5; M2C_FIELD(arg0_in_self, s8 *, 0x484) = c0;
+                s8 const &c0 = 5;
+                M2C_FIELD(arg0_in_self, s8 *, 0x484) = c0;
                 sub_DllPssIconSelect_00000190(M2C_FIELD(arg0_in_self, u8 **, 0x460), 0);
             } else {
                 sub_DllPssIconSelect_00000190(M2C_FIELD(arg0_in_self, u8 **, 0x460), 1);
@@ -201,8 +206,8 @@ extern "C" void sub_DllPssIconSelect_00000C00(u8 *arg0) {
             }
         }
     }
-    if (var_r6 != 0) {
-        operator delete(sub_DllPssIconSelect_000002E8(var_r6));
+    if (h0 != 0) {
+        operator delete(sub_DllPssIconSelect_000002E8(h0));
     }
     if (temp_r7_in != 0) {
         sub_DllPssIconSelect_00000268(temp_r0);

@@ -1,3 +1,4 @@
+//@flags: fpreg
 //! DllTownmap:0x000024E0 sub_DllTownmap_000024E0
 #include "types.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
@@ -48,8 +49,6 @@ template <class T, class U> static inline T M2C_bitcast(U x) { return sizeof(T) 
 #define M2C_PREFETCH(addr) (0)
 #define M2C_PREFETCH_STORE(addr) (0)
 
-static inline u32 M2C_ror(u32 x, u32 s) { return (x >> (s & 31)) | (x << ((32 - s) & 31)); }
-static inline u32 M2C_rev16(u32 x) { return ((x >> 8) & 0x00FF00FFU) | ((x << 8) & 0xFF00FF00U); }
 #define GLUE_F64(a, b) (0.0)
 #define MULT_HI(a, b) ((s32) (((s64) (s32) (a) * (s32) (b)) >> 32))
 #define MULTU_HI(a, b) ((u32) (((u64) (u32) (a) * (u32) (b)) >> 32))
@@ -99,36 +98,22 @@ extern "C" u8 *sub_DllTownmap_0000A914(...);
 
 
 extern "C" void sub_DllTownmap_000024E0(u8 *arg0, u8 *arg1) {
-    u8 *arg1_c3 = arg1;
-    u8 *arg1_c2 = arg1_c3;
-    u8 *arg1_c = arg1_c2;
     s8 sp8[3];
-    void *temp_r1;
-    u8 *var_r0;
-    u8 *var_r0_2;
-
     sp8[0] = 1;
     sp8[1] = 1;
     sp8[2] = 0;
-    temp_r1 = M2C_FIELD(arg1_c, void **, 4);
+    void *heap = M2C_FIELD(arg1, void **, 4);
     if (M2C_FIELD(arg0, u8 *, 0xA8) == 0) {
-        var_r0_2 = sub_DllTownmap_000001D8(0x100, temp_r1);
-        if (!(var_r0_2 == 0)) {
-          s32 arg3_115 = M2C_FIELD(M2C_FIELD(arg0, u8 **, 0xB0), s32 *, 0xC);
-          { u8 * rc = sub_DllTownmap_0000A770(var_r0_2, arg1_c, M2C_FIELD(arg0, s32 *, 0x58), arg3_115, M2C_FIELD(arg0, s32 *, 0x94), &sp8[0]); var_r0_2 = rc; }
-        }
-        M2C_FIELD(arg0, u8 **, 0xA4) = var_r0_2;
-        sub_DllTownmap_00000358(M2C_FIELD(var_r0_2, s32 *, 0x5C), 0, 1, 1, 1);
-        var_r0 = M2C_FIELD(arg0, u8 **, 0xA4);
+        u8 *p = sub_DllTownmap_000001D8(0x100, heap);
+        if (p) { s32 y = M2C_FIELD(M2C_FIELD(arg0, u8 **, 0xB0), s32 *, 0xC); { s32 ha = M2C_FIELD(arg0, s32 *, 0x94); p = sub_DllTownmap_0000A770(p, arg1, M2C_FIELD(arg0, s32 *, 0x58), y, ha, sp8); } }
+        M2C_FIELD(arg0, u8 **, 0xA4) = p;
+        sub_DllTownmap_00000358(M2C_FIELD(p, s32 *, 0x5C), 0, 1, 1, 1);
     } else {
-        var_r0 = sub_DllTownmap_000001D8(0x100, temp_r1);
-        if (!(var_r0 == 0)) {
-          var_r0 = sub_DllTownmap_0000A914(var_r0, arg1_c, M2C_FIELD(arg0, s32 *, 0x58), sub_DllTownmap_00000450(M2C_FIELD(arg0, s32 *, 0x5C)), M2C_FIELD(arg0, s32 *, 0x94), &sp8[0]);
-        }
-        M2C_FIELD(arg0, u8 **, 0xA4) = var_r0;
+        u8 *p = sub_DllTownmap_000001D8(0x100, heap);
+        p = p ? sub_DllTownmap_0000A914(p, arg1, M2C_FIELD(arg0, s32 *, 0x58), sub_DllTownmap_00000450(M2C_FIELD(arg0, s32 *, 0x5C)), M2C_FIELD(arg0, s32 *, 0x94), sp8) : 0;
+        M2C_FIELD(arg0, u8 **, 0xA4) = p;
     }
-    M2C_FIELD(var_r0, u8 **, 0xE8) = (u8 *) (arg0 + 0x78);
+    M2C_FIELD(M2C_FIELD(arg0, u8 **, 0xA4), u8 **, 0xE8) = arg0 + 0x78;
     sub_DllTownmap_00000440(arg0, M2C_FIELD(arg0, u8 **, 0xA4));
     sub_DllTownmap_0000781C(M2C_FIELD(arg0, u8 **, 0xA4), 0, 1, 1);
-    return;
 }

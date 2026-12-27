@@ -87,19 +87,22 @@ extern "C" s32 sub_main_002DDD14(...);
 
 
 //! 0x003AB73C sub_main_003AB73C
-extern "C" void sub_main_003AB73C(u8 *arg0, s32 arg1) {
+extern "C" void sub_main_003AB73C(u8 *arg0, bool arg1) {
     int k26 = 0x64;
-    s32 arg1_c = arg1;
+    s32 arg1_c = (s16)arg1;
     s32 *temp_r1;
     s32 var_r0;
     u8 temp_r2;
-    u8 temp_r2_c;
+    u8 h4 = M2C_FIELD(arg0, u8 *, 4);
+    s16 temp_r2_c;
     u8 *temp_r4;
-
-    temp_r2 = M2C_FIELD(arg0, u8 *, 4);
+    temp_r2 = h4;
     temp_r2_c = temp_r2;
-    if (((u32) temp_r2_c < 2U) && (temp_r4 = M2C_FIELD((sub_main_00361EB4(arg0) + (temp_r2_c * 4)), u8 **, 0x14), (temp_r4 != 0)) && (*M2C_FIELD(temp_r4, s32 **, 0x64) == 0)) {
-        var_r0 = sub_main_002DDD14(M2C_FIELD(temp_r4, u8 *, 0x29), arg1);
+    u32 h3 = sub_main_00361EB4(arg0);
+    bool h2 = ((u32) temp_r2_c < 2U) && (temp_r4 = M2C_FIELD((h3 + (temp_r2_c * 4)), u8 **, 0x14), (temp_r4 != 0));
+    u8 h1 = (u8)arg1;
+    if (h2 && (*M2C_FIELD(temp_r4, s32 **, 0x64) == 0)) {
+        var_r0 = sub_main_002DDD14(M2C_FIELD(temp_r4, u8 *, 0x29), h1);
         if (var_r0 == 0xF9605002) {
             temp_r1 = M2C_FIELD(temp_r4, s32 **, 0x64);
             *temp_r1 |= 0x80;
@@ -110,7 +113,8 @@ loop_8:
                 u16 k73 = 0x05F5E100;
                 sub_main_00133218(k73, 0);
                 u8 * temp_r4_t78 = temp_r4;
-                var_r0 = sub_main_002DDD14(M2C_FIELD(temp_r4_t78, u8 *, 0x29), arg1_c);
+                s32 h0 = arg1_c;
+                var_r0 = sub_main_002DDD14(M2C_FIELD(temp_r4_t78, u8 *, 0x29), h0);
                 goto loop_8;
             }
         }

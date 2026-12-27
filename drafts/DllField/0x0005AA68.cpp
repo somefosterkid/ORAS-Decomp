@@ -41,21 +41,33 @@ static __forceinline void Center(Vec3 &v)
 
 extern "C" s32 sub_DllField_0005AA68(AMX *amx, const cell *params)
 {
+    u8 mode;
+    params = params;
     Unk_DllField_System_0005AA68 *sys = sub_DllField_00001048();
-    u16 id = (u16)params[1];
+    const cell * h6 = params;
+    u16 id = (u16)h6[1];
     Unk_DllField_World_0005AA68 *world = sys->m_0c;
-    void *owner = world->m_18;
-    Vec3Init pos((f32)(params[2] * 18), (f32)params[3], (f32)(params[4] * 18));
-    u8 kind = (u8)params[5];
-    s32 value = params[6];
-    u8 mode = (u8)params[7];
+    Unk_DllField_World_0005AA68 * h1 = world;
+    Unk_DllField_World_0005AA68 * h3 = h1;
+    void *owner = h3->m_18;
+    const cell * h4 = params;
+    Vec3Init pos((f32)(h4[2] * 18), (f32)h4[3], (f32)(h4[4] * 18));
+    u8 kind = (u8)h4[5];
+    s32 value = h4[6];
+    mode = (u8)h4[7];
     Center(pos);
+    void * h5 = owner;
+    void * h2 = h5;
     Unk_DllField_Placement_00003028 place;
     InitPlace(&place, pos);
-    Unk_DllField_Event_005DF4A8 *ev = new (sub_DllField_00000C18(owner)) Unk_DllField_Event_005DF4A8(sub_DllField_00000C18(owner));
-    sub_DllField_00003028(ev, world, id, &place, kind, 1, value, mode);
+    Unk_DllField_Event_005DF4A8 *ev = new (sub_DllField_00000C18(h2)) Unk_DllField_Event_005DF4A8(sub_DllField_00000C18(h2));
+    Unk_DllField_System_0005AA68 * h0 = sys;
+    kind = kind;
+    u16 h7 = kind;
+    sub_DllField_00003028(ev, h3, id, &place, h7, 1, value, mode);
+    ev = ev;
     sub_DllField_00002A58(sys, ev);
-    sub_DllField_00002A60(sys);
-    sub_DllField_00002940(sys);
+    sub_DllField_00002A60(h0);
+    sub_DllField_00002940(h0);
     return 0;
 }

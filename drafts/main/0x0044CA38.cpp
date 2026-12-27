@@ -69,8 +69,8 @@ extern "C" void sub_main_0044CA38(uint param_1)
                     rec.kind = kHeld3C;
                     rec.enable = 1;
                     rec.b = 0.0f;
-                    rec.a = 1.0f;
                     rec.c = 1.0f;
+                    rec.a = 1.0f;
                     rec.d = 1.0f;
                     rec.zero = kHeld0;
                     rec.value = list[i].value;

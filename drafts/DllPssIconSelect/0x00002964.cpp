@@ -101,35 +101,52 @@ extern "C" s32 sub_DllPssIconSelect_00002D80(u8 *);
 extern s32 data_DllPssIconSelect_00004210;
 
 extern "C" void sub_DllPssIconSelect_00002964(u8 *arg0, s32 arg1) {
-    
+    u8 * h3 = arg0;
     void *temp_ip;
     u8 *temp_r6;
     s32 temp_r8;
+    s32 temp_r8_c;
     s32 var_r7;
     u8 *var_r4;
     var_r7 = 0;
-    { s32 arg2_2 = 0xCDC; var_r4 = M2C_FIELD(arg0, u8 **, arg2_2); }
+    {
+        s32 arg2_2 = 0xCDC;
+        var_r4 = M2C_FIELD(arg0, u8 **, arg2_2);
+    }
     temp_r6 = arg0 + 0xC00 + 0xD8;
-    if (nw::ut::LinkIter<u8>(var_r4) != nw::ut::LinkIter<u8>((arg0 + 0xC00 + 0xDC))) {
+    if (nw::ut::LinkIter<u8>(var_r4) != nw::ut::LinkIter<u8>((h3 + 0xC00 + 0xDC))) {
         do {
+            u8 * h8 = h3;
             if (M2C_FIELD(var_r4, u8 *, -6) != 0) {
                 sub_DllPssIconSelect_00002D80(var_r4 - 0x18);
                 var_r4 = M2C_FIELD(var_r4, u8 **, 0);
             } else {
-                temp_ip = M2C_FIELD(arg0, void **, 4);
-                if ((temp_ip != 0) && (M2C_FIELD(var_r4, u8 *, -5) != 0)) {
-                    temp_r8 = M2C_FIELD((var_r4 - 0x18), s32 *, 0xC);
-                    sub_DllPssIconSelect_000003C8(temp_ip, M2C_FIELD(arg0, s32 *, 0x18), M2C_FIELD(((s32 *)((u8 *)(&data_DllPssIconSelect_00004210) + (temp_r8 * 0x10))), s32 *, 0), 0);
-                    sub_DllPssIconSelect_000003C8(M2C_FIELD(arg0, void **, 4), M2C_FIELD(arg0, s32 *, 0x18), M2C_FIELD(((s32 *)((u8 *)(&data_DllPssIconSelect_00004210) + (temp_r8 * 0x10))), s32 *, 8), 0);
-                    sub_DllPssIconSelect_000003C8(M2C_FIELD(arg0, void **, 4), M2C_FIELD(arg0, s32 *, 0x18), M2C_FIELD(((s32 *)((u8 *)(&data_DllPssIconSelect_00004210) + (temp_r8 * 0x10))), s32 *, 4), 0);
-                    M2C_FIELD((arg0 + temp_r8), s8 *, 0xCA9) = 0;
+                void * h10 = M2C_FIELD(h3, void **, 4);
+                temp_ip = h10;
+                bool h5 = temp_ip != 0;
+                u8 * h1 = var_r4 - 0x18;
+                if ((h5) && (M2C_FIELD(var_r4, u8 *, -5) != 0)) {
+                    temp_r8 = M2C_FIELD((h1), s32 *, 0xC);
+                    temp_r8_c = temp_r8;
+                    s32 h7 = temp_r8_c;
+                    sub_DllPssIconSelect_000003C8(temp_ip, M2C_FIELD(h8, s32 *, 0x18), M2C_FIELD(((s32 *)((u8 *)(&data_DllPssIconSelect_00004210) + (h7 * 0x10))), s32 *, 0), 0);
+                    s32 * h2 = (s32 *)((u8 *)(&data_DllPssIconSelect_00004210) + (temp_r8_c * 0x10));
+                    sub_DllPssIconSelect_000003C8(M2C_FIELD(h3, void **, 4), M2C_FIELD(h3, s32 *, 0x18), M2C_FIELD((h2), s32 *, 8), 0);
+                    s32 * h11 = (s32 *)((u8 *)(&data_DllPssIconSelect_00004210) + (temp_r8_c * 0x10));
+                    void * h0 = M2C_FIELD(h3, void **, 4);
+                    u32 h6 = M2C_FIELD((h11), s32 *, 4);
+                    u32 h9 = M2C_FIELD(h3, s32 *, 0x18);
+                    void * h12 = h0;
+                    sub_DllPssIconSelect_000003C8(h12, h9, h6, 0);
+                    M2C_FIELD((h3 + temp_r8_c), s8 *, 0xCA9) = 0;
                 }
                 var_r4 = sub_DllPssIconSelect_000004E0(temp_r6, var_r4);
                 var_r7 = 1;
             }
-        } while (nw::ut::LinkIter<u8>(var_r4) != nw::ut::LinkIter<u8>((temp_r6 + 4)));
+        } while (nw::ut::LinkIter<u8>((temp_r6 + 4)) != nw::ut::LinkIter<u8>(var_r4));
     }
-    sub_DllPssIconSelect_000023F8(arg0, arg1);
+    u8 * h4 = arg0;
+    sub_DllPssIconSelect_000023F8(h4, arg1);
     if (var_r7 != 0) {
         sub_DllPssIconSelect_000028E8(arg0, 0);
     }

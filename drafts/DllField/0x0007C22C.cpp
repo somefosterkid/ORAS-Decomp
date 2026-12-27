@@ -6,7 +6,7 @@
 extern "C" Unk_DllField_Work7C22C *sub_DllField_00004230(void *p);
 extern "C" void sub_DllField_00090314(FieldMoveQuery *q, FieldMoveGrid *grid, FieldMoveMapData *map);
 extern "C" s32 sub_DllField_00087E7C(FieldMoveQuery *q, const Unk_DllField_Vec7C22C *v);
-extern "C" void sub_DllField_0007F348(s32, FieldMoveQuery *q);
+extern "C" void sub_DllField_0007F348(FieldMoveQuery *q);
 extern "C" void *sub_DllField_00001390(void *res, u32 *it, int kind);
 extern "C" void sub_DllField_00000D98(void *obj, Unk_DllField_Vec7C22C *out);
 extern "C" int sub_DllField_00002408(void *obj);
@@ -37,7 +37,7 @@ extern "C" int sub_DllField_0007C22C(Unk_DllField_Seq7C22C *self, int unused, u8
         FieldMoveQuery query;
         sub_DllField_00090314(&query, self->m_20->m_7C, self->m_20);
         s32 r_ = sub_DllField_00087E7C(&query, &work->m_88);
-        sub_DllField_0007F348(r_, &query);
+        sub_DllField_0007F348(&query);
         u32 it = 0;
         void *obj;
         while ((obj = sub_DllField_00001390(self->m_1C, &it, 2)) != 0) {
@@ -45,10 +45,12 @@ extern "C" int sub_DllField_0007C22C(Unk_DllField_Seq7C22C *self, int unused, u8
             Unk_DllField_Vec7C22C *pos_at = &pos;
             sub_DllField_00000D98(obj, pos_at);
             Sub(pos, work->m_88);
-            if (!(pos.x * pos.x + pos.y * pos.y + pos.z * pos.z < 8100.0f)) {
+            f32 h0 = pos.x;
+            f32 h2 = (pos.x * h0) + ((pos.y * pos.y) + (pos.z * pos.z));
+            if (!(h2 < 8100.0f)) {
                 continue;
             }
-            int hit;
+            bool hit;
             switch (sub_DllField_00002408(obj)) {
             case 1:
             case 17:
@@ -132,6 +134,7 @@ extern "C" int sub_DllField_0007C22C(Unk_DllField_Seq7C22C *self, int unused, u8
             }
         }
     }
-    sub_DllField_00004248(self->m_00, 6, *kind, 0, *count);
+    s32 h1 = *count;
+    sub_DllField_00004248(self->m_00, 6, *kind, 0, h1);
     return 1;
 }

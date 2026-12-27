@@ -93,9 +93,11 @@ extern "C" void sub_main_004DF91C(u8 *arg0, u8 *arg1, u8 *arg2) {
     f32 temp_s2;
     s32 temp_r2;
     temp_s0 = M2C_FIELD(arg1, f32 *, 0);
+    f32 h0 = 0.0f;
     temp_s2 = M2C_FIELD(arg1, f32 *, 4);
     temp_s1 = M2C_FIELD(arg1, f32 *, 8);
-    if (((temp_s0 * temp_s0) + (temp_s2 * temp_s2) + (temp_s1 * temp_s1)) > 0.0f) {
+    f32 h1 = h0;
+    if (((temp_s0 * temp_s0) + (temp_s2 * temp_s2) + (temp_s1 * temp_s1)) > h1) {
         u32 first1 = M2C_FIELD(arg1, u32 *, 0);
         u32 first2 = M2C_FIELD(arg1, u32 *, 4);
         f32 first3 = (f32) M2C_FIELD(arg1, f32 *, 8);

@@ -6,7 +6,7 @@ typedef u8 undefined; typedef u8 undefined1; typedef u16 undefined2; typedef u32
 typedef u8 byte; typedef u16 ushort; typedef u32 uint; typedef u32 ulong; typedef signed char sbyte;
 typedef int code(...);   // a function Ghidra could not type: called with whatever the call passes
 typedef unsigned long long ulonglong; typedef long long longlong; typedef unsigned long long undefined8;
-extern "C" undefined4 sub_DllField_00000278(...);
+extern "C" s32 sub_DllField_00000278(...);
 extern "C" int sub_DllField_00000328(...);
 extern "C" int sub_DllField_00000330(...);
 extern "C" int sub_DllField_00001048(...);

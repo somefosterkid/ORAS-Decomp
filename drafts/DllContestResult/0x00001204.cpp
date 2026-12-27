@@ -78,7 +78,6 @@ typedef s64 M2C_UNK64;
 
 typedef s32 (*Slot96Fn)(u8 *self);
 
-// Virtual slot 96 (offset 0x180) of the object, called with the object as this (game: ldr r1,[r0]; ldr r1,[r1,#0x180]; blx r1).
 static __forceinline s32 CallSlot96(u8 *self) {
     u8 *vptr = M2C_FIELD(self, u8 **, 0);
     return M2C_FIELD(vptr, Slot96Fn *, 0x180)(self);
@@ -87,64 +86,64 @@ static __forceinline s32 CallSlot96(u8 *self) {
 extern "C" s32 sub_DllContestResult_00000268(u8 *self, s32 arg1);
 
 extern "C" s32 sub_DllContestResult_00001204(u8 *self, s32 arg1) {
-    switch ((u32)arg1 - 0x32) {
-    case 0: {
+    switch (arg1) {
+    case 0x32: {
         if (CallSlot96(self) == 0) {
             return 1;
         }
         return 0;
     }
-    case 1: {
+    case 0x33: {
         s32 v = CallSlot96(self);
         if (v != 1) {
             return 0;
         }
         return v;
     }
-    case 2: {
+    case 0x34: {
         if (CallSlot96(self) == 2) {
             return 1;
         }
         return 0;
     }
-    case 3: {
+    case 0x35: {
         if (CallSlot96(self) == 3) {
             return 1;
         }
         return 0;
     }
-    case 4: {
+    case 0x36: {
         if (CallSlot96(self) == 4) {
             return 1;
         }
         return 0;
     }
-    case 5: {
+    case 0x37: {
         s32 v = CallSlot96(self);
         if (v != 0) {
             return 1;
         }
         return v;
     }
-    case 6: {
+    case 0x38: {
         if (CallSlot96(self) != 1) {
             return 1;
         }
         return 0;
     }
-    case 7: {
+    case 0x39: {
         if (CallSlot96(self) != 2) {
             return 1;
         }
         return 0;
     }
-    case 8: {
+    case 0x3A: {
         if (CallSlot96(self) != 3) {
             return 1;
         }
         return 0;
     }
-    case 9: {
+    case 0x3B: {
         if (CallSlot96(self) != 4) {
             return 1;
         }

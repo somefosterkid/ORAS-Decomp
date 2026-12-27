@@ -30,32 +30,40 @@ static __forceinline s32 Value1(s32 start_1, s32 num_1) { s32 r = start_1 + num_
 extern "C" s32 sub_main_004EE128(const Unk_TriMesh_004EE128<V> *this_, Unk_TriHit_004EE128<V> *out, s32 max,
                                  const BBox3 *box)
 {
+    f32 r;
     s32 kept1 = 0;
     s32 num = kept1;
     if (this_->nodes == 0) {
-        return num;
+        s8 h4 = num;
+        return h4;
     }
     BBox3 local;
-    Unk_Edge_004EE128(&local.max, box->max, this_->pos);
-    Unk_Edge_004EE128(&local.min, box->min, this_->pos);
-    if (local.min.x > this_->bounds.max.x) {
+    const BBox3 * h7 = box;
+    Unk_Edge_004EE128(&local.max, h7->max, this_->pos);
+    Unk_Edge_004EE128(&local.min, h7->min, this_->pos);
+    f32 h5 = local.max.z;
+    if (this_->bounds.max.x < local.min.x) {
         return num;
     }
     if (this_->bounds.min.x > local.max.x) {
         return num;
     }
-    if (this_->bounds.max.z < local.min.z) {
-        return num;
+    f32 h6 = local.min.z;
+    if (this_->bounds.max.z < h6) {
+        s32 h1 = num;
+        return h1;
     }
-    if (this_->bounds.min.z > local.max.z) {
+    if (this_->bounds.min.z > h5) {
         return num;
     }
     if (!(this_->bounds.max.y >= local.min.y && local.max.y >= this_->bounds.min.y)) {
         return num;
     }
-    s32 cellNum = kept1;
+    s32 h2 = kept1;
+    s32 cellNum = h2;
     s32 cells[10];
-    sub_main_004EE654(this_, cells, &cellNum, &local, 1, kept1, kept1);
+    s32 h3 = kept1;
+    sub_main_004EE654(this_, cells, &cellNum, &local, 1, h3, h3);
     Vec3 center;
     nw::math::VEC3Add(&center, &local.min, &local.max);
     nw::math::VEC3Scale(&center, &center, 0.5f);
@@ -81,13 +89,14 @@ extern "C" s32 sub_main_004EE128(const Unk_TriMesh_004EE128<V> *this_, Unk_TriHi
                 Unk_Edge_004EE128(&hit->e2, *v2, *v0);
                 nw::math::VEC3Cross(&hit->normal, &hit->e1, &hit->e2);
                 Vec3 rel;
-                nw::math::VEC3Sub(&rel, &center, v0);
+                const V * h0 = v0;
+                nw::math::VEC3Sub(&rel, &center, h0);
                 f32 d = nw::math::VEC3Dot(&hit->normal, &rel);
-                f32 r = AbsP(&half, &hit->normal);
+                r = AbsP(&half, &hit->normal);
                 if (fabsf(d) <= r) {
                     num++;
                     hit->owner = this_;
-                    hit->v[0] = v0;
+                    hit->v[0] = h0;
                     hit->v[1] = v1;
                     hit->v[2] = v2;
                     if (num >= max) {

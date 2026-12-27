@@ -154,9 +154,8 @@ static __forceinline s32 Step1(u8 *arg0, FieldMoveQuery *sp48_at, u8 *temp_r4) {
             u16 *blk = sub_DllField_00000BE0(M2C_FIELD(arg0, u8 **, 0));
             CopyBlockTo<f32, 8>(reinterpret_cast<f32 *>(&sp48), reinterpret_cast<const f32 *>(blk));
             s32 temp_r2 = M2C_FIELD(blk, s32 *, 0x24);
-            M2C_FIELD(&sp48, s32 *, 0x28) = M2C_FIELD(blk, s32 *, 0x28);
             M2C_FIELD(&sp48, s32 *, 0x20) = M2C_FIELD(blk, s32 *, 0x20);
-            M2C_FIELD(&sp48, s32 *, 0x24) = temp_r2;
+            CopyBlockTo<u32, 2>(&M2C_FIELD(&sp48, u32 *, 0x24), &M2C_FIELD(blk, u32 *, 0x24));
             M2C_FIELD(&sp48, f32 *, 8) = (((M2C_FIELD(temp_r4_in, f32 *, 0x20) - M2C_FIELD(temp_r4_in, f32 *, 0x1C)) * (f32)(s16)M2C_FIELD(temp_r4_in, u16 *, 2)) / (f32)M2C_FIELD(temp_r4_in, s16 *, 0)) + M2C_FIELD(temp_r4_in, f32 *, 0x1C);
             sub_DllField_000021E0(M2C_FIELD(arg0, u8 **, 0), &sp48, temp_r2);
         }

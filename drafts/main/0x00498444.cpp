@@ -18,9 +18,9 @@ static __forceinline void ClearList(Unk_main_DressUpPartList *out)
 extern "C" void sub_main_00498444(Unk_main_DressUpPartTable *table, const u8 *data, s32 start, s32 end,
                                   Unk_main_DressUpPartList *out)
 {
-  Unk_main_DressUpPartTable *table_s = table;
-  Unk_main_DressUpPartList * out_l = out;
-  s32 end_l = end;
+    Unk_main_DressUpPartList * out_l = out;
+    s32 end_l = end;
+    Unk_main_DressUpPartTable * h0 = table;
     ClearList(out_l);
     {
         s16 size = end_l - start;
@@ -36,12 +36,14 @@ extern "C" void sub_main_00498444(Unk_main_DressUpPartTable *table, const u8 *da
                 if (i >= num) {
                     continue;
                 }
+                Unk_main_DressUpPartList * h1 = out_l;
+                u16 h3 = kinds;
                 if (second) {
                     second = 0;
                     s16 id = ids[i];
                     if (table->m_4 == 0) {
                         id += 0x1B2;
-                        out_l->m_12[count] = id;
+                        h1->m_12[count] = id;
                     } else {
                         id += 0x1EF;
                         out_l->m_12[count] = id;
@@ -51,7 +53,7 @@ extern "C" void sub_main_00498444(Unk_main_DressUpPartTable *table, const u8 *da
                     }
                 } else if (third) {
                     s16 id = ids[i];
-                    if (table_s->m_4 == 0) {
+                    if (table->m_4 == 0) {
                         id += 0x1B2;
                     } else {
                         id += 0x1EF;
@@ -61,12 +63,12 @@ extern "C" void sub_main_00498444(Unk_main_DressUpPartTable *table, const u8 *da
                     third = 0;
                 } else {
                     s32 id = ids[i];
-                    if (table_s->m_4 != 0) {
+                    if (h0->m_4 != 0) {
                         id += 0x1EF;
                     } else {
                         id += 0x1B2;
                     }
-                    s32 kind = (kinds >> (i * 2)) & 3;
+                    s32 kind = (h3 >> (i * 2)) & 3;
                     out_l->m_2[count] = id;
                     if (kind != 1) {
                         if (kind == 2) {

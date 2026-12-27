@@ -89,17 +89,16 @@ extern "C" void sub_DllField_00073C00(u8 *arg0) {
     s32 temp_r7_3;
     s32 temp_r7_3_c;
     s32 var_ip;
+    s32 var_r5;
     s32 var_r1;
     s32 var_r2;
     s32 var_r3;
-    s32 var_r5;
     u32 temp_r2;
     u8 *temp_r2_2;
     u8 *temp_r6;
     u8 *temp_r7;
     u8 *temp_r7_2;
     u8 *temp_r8;
-
     var_r1 = 0;
     var_r5 = 0;
     M2C_FIELD(arg0, s32 *, 0x44) = 0;
@@ -115,8 +114,8 @@ loop_1:
     if (M2C_FIELD(temp_r6, s32 *, 4) == 0) {
         goto block_17;
     }
-    temp_r2 = var_r1 + 1;
     var_r3 = 0;
+    temp_r2 = var_r1 + 1;
     if ((s32)temp_r2 <= (s32)0U) {
         goto block_4;
     }
@@ -124,11 +123,15 @@ loop_1:
 block_4:
     goto block_16;
 loop_5:
-    temp_r2_2 = M2C_FIELD((arg0 + (var_r3 * 4)), u8 **, 0x44);
-    if (temp_r2_2 == 0) {
+    u32 h7 = var_r3 * 4;
+    u8 * h9 = M2C_FIELD((arg0 + (h7)), u8 **, 0x44);
+    temp_r2_2 = h9;
+    u8 * h4 = temp_r2_2;
+    h4 = h4;
+    if (h4 == 0) {
         goto block_14;
     }
-    if ((u32) M2C_FIELD(temp_r2_2, u8 *, 4) <= (u32) M2C_FIELD(temp_r6, u8 *, 8)) {
+    if ((u32) M2C_FIELD(h4, u8 *, 4) <= (u32) M2C_FIELD(temp_r6, u8 *, 8)) {
         goto block_15;
     }
     temp_r4 = var_r1 - var_r3;
@@ -143,7 +146,7 @@ loop_5:
     goto block_12;
 block_10:
     var_r2 = temp_r4 & 1;
-    if (var_r2 != 1) {
+    if ((s16)var_r2 != 1) {
         goto block_12;
     }
     temp_r7 = arg0 + (var_r1 * 4);
@@ -155,23 +158,29 @@ block_12:
     }
 loop_13:
     temp_ip = var_ip + 1;
-    temp_r7_2 = arg0 + ((var_r1 - var_ip) * 4);
-    temp_r8 = arg0 + ((var_r1 - temp_ip) * 4);
+    u8 * h6 = arg0 + ((var_r1 - var_ip) * 4);
+    s32 h2 = temp_ip;
+    temp_r8 = arg0 + ((var_r1 - h2) * 4);
+    temp_r7_2 = h6;
     M2C_FIELD(temp_r7_2, f32 *, 0x44) = (f32) M2C_FIELD(temp_r7_2, f32 *, 0x40);
-    temp_r7_3 = M2C_FIELD(temp_r8, s32 *, 0x40);
-    temp_r7_3_c = temp_r7_3;
+    u8 * h0 = temp_r8;
+    temp_r7_3 = M2C_FIELD(h0, s32 *, 0x40);
     var_r2 += 2;
-    var_ip = temp_ip + 1;
-    M2C_FIELD(temp_r8, s32 *, 0x44) = temp_r7_3_c;
-    if (temp_r4 > var_r2) {
+    s32 h3 = h2 + 1;
+    temp_r7_3_c = temp_r7_3;
+    var_ip = h3;
+    M2C_FIELD(h0, s32 *, 0x44) = temp_r7_3_c;
+    s32 h8 = temp_r4;
+    if (h8 > var_r2) {
         goto loop_13;
     }
 block_14:
-    M2C_FIELD((arg0 + (var_r3 * 4)), u8 **, 0x44) = (u8 *) (temp_r6 + 4);
+    u8 * h1 = arg0 + (var_r3 * 4);
+    M2C_FIELD((h1), u8 **, 0x44) = (u8 *) (temp_r6 + 4);
     goto block_16;
 block_15:
     var_r3 += 1;
-    if (temp_r2 > (u32) var_r3) {
+    if ((s8)temp_r2 > (u32) var_r3) {
         goto loop_5;
     }
 block_16:

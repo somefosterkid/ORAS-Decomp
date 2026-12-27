@@ -50,8 +50,8 @@ extern "C" void sub_main_003A17E0(Unk_main_struct_003A17E0 *self, Unk_main_0039D
             Unk_main_0039DAACInfo info;
             Unk_main_0039DAACFile * file_in_3 = file;
             sub_main_0012894C(arc, file_in_3, &info);
-            self->m_18 = file_in_3;
             self->m_28 = info.size;
+            self->m_18 = file_in_3;
         }
         if (count == 0) {
             count = self->m_28;

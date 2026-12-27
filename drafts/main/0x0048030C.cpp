@@ -28,36 +28,33 @@ extern "C" void sub_main_0048030C(Unk_main_flow_00476CBC_A0 *self, const Vec3 *p
                                   s32 width, s32 height, s32 screenY, Unk_CameraOwner_0039487C *camera, f32 angleY,
                                   f32 scale)
 {
-    s32 lower = isBottom;
-    s32 bottom = lower;
-    Unk_CameraOwner_0039487C* cam = camera;
+    s32 bottom = isBottom;
     f32 lowerWidth = 320.0f;
     f32 viewHeight;
     Mtx34 world;
     Mtx34 view;
     Vec3 local;
     f32 screenWidth;
-    f32 screenHeight;
-    f32 rateY;
-    if (!bottom) {
-        screenWidth = 400.0f;
-        screenHeight = 240.0f;
-    } else {
+    if (bottom) {
         screenWidth = lowerWidth;
-        screenHeight = 240.0f;
+    } else {
+        screenWidth = 400.0f;
     }
+    f32 screenHeight = 240.0f;
     f32 fullHeight = screenHeight;
-    rateY = (f32)height / fullHeight;
+    f32 rateY = (f32)height / fullHeight;
     f32 rateX = (f32)width / screenWidth;
     f32 size = scale;
-    sub_main_0048043C(self, pos, cam, &world, angleY, rateX, rateY, size, &view, &viewHeight);
-    local = AddV(*pos, ScaleV(*offset, self->m_24c.x));
+    sub_main_0048043C(self, pos, camera, &world, angleY, rateX, rateY, size, &view, &viewHeight);
+    Unk_main_flow_00476CBC_A0 * h0_1 = self;
+    local = AddV(*pos, ScaleV(*offset, h0_1->m_24c.x));
     sub_main_001452D4(&local, &view, &local);
-    f32 k = (0.5f - (f32)screenY / screenHeight) * viewHeight;
-    f32 t = k - local.y;
+    size = (0.5f - (f32)screenY / screenHeight) * viewHeight;
+    f32 t = size - local.y;
     const Vec3 &up = UpAxis(world);
     f32 dist = t;
     Vec3 step = ScaleV(up, dist);
-    self->m_228 = AddV(*pos, step);
-    self->m_337 = 1;
+    Vec3 h0_0 = AddV(*pos, step);
+    h0_1->m_228 = h0_0;
+    h0_1->m_337 = 1;
 }

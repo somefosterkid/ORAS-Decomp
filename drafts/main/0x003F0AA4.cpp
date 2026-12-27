@@ -62,7 +62,7 @@ extern "C" void sub_main_003F0AA4(Unk_Mtx33_003F0AA4 *out, s32 type, const f32 *
                     {
                         f32 s, c;
                         sub_main_00164584(&s, &c, angle * 40.7436638f);
-                        out->m00 = 1.0f;
+                        float const &c0 = 1.0f; out->m00 = c0;
                         out->m01 = 0.0f;
                         out->m02 = 0.0f;
                         out->m10 = 0.0f;

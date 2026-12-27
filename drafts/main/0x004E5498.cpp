@@ -106,10 +106,11 @@ extern "C" s32 sub_main_004E5498(u8 *arg0) {
     u16 temp_r2;
     u16 temp_r4_2;
     u16 temp_r5;
-    s8 temp_r1;
+    u8 temp_r1;
     u8 *temp_r0_2;
     u8 *temp_r4;
     u8 *temp_r5_2;
+    s32 h3 = 0x10;
     temp_r4 = M2C_FIELD(arg0, u8 **, 0);
     if (temp_r4 == 0) {
         goto block_21;
@@ -132,24 +133,29 @@ block_5:
     if (M2C_FIELD(temp_r4, s32 *, 0) != 0x514A5531) {
         goto block_21;
     }
-    if (M2C_FIELD(temp_r4, s32 *, 4) != 0x315F3030) {
+    u32 h5 = M2C_FIELD(temp_r4, s32 *, 4);
+    if (h5 != 0x315F3030) {
         goto block_21;
     }
     if ((u32) M2C_FIELD(temp_r4, u8 *, 0xE) >= 2U) {
         goto block_21;
     }
     temp_r5 = M2C_FIELD(temp_r4, u16 *, 0x14);
-    M2C_FIELD(temp_r4, u16 *, 0x14) = 0U;
+    u8 * h2 = temp_r4;
+    M2C_FIELD(h2, u16 *, 0x14) = 0U;
     s32 r_ = sub_main_0041641C((s32 *)&rec_0, M2C_FIELD(arg0, u8 **, 0), M2C_FIELD(arg0, u32 *, 4));
     M2C_FIELD(temp_r4, u16 *, 0x14) = temp_r5;
-    temp_r4_2 = rec_0.m_6;
+    temp_r0 = rec_0.m_6;
+    temp_r4_2 = temp_r0;
     sub_main_00416518((s32 *)&rec_0, r_);
-    if (temp_r5 != temp_r4_2) {
+    u16 h1 = temp_r4_2;
+    if (temp_r5 != h1) {
         goto block_21;
     }
-    var_r0 = sub_main_004E6D24(temp_r4 + 0x10);
+    var_r0 = sub_main_004E6D24(temp_r4 + h3);
     if (!(var_r0 == 0)) {
-        var_r0 = sub_main_004E6D08(temp_r4 + 0x10);
+        s32 h0 = h3;
+        var_r0 = sub_main_004E6D08(temp_r4 + h0);
         if (var_r0 == 0) {
             goto block_20;
         }
@@ -168,12 +174,13 @@ block_5:
 loop_16:
                 if (sub_main_004E6800(temp_r5_2 + (var_r4 * 0x12) + 0x50) == 0) {
                     return 0;
+                } else {
+                    var_r4 += 1;
+                    if (var_r4 < 4) {
+                        goto loop_16;
+                    }
+                    var_r6 += 1;
                 }
-                var_r4 += 1;
-                if (var_r4 < 4) {
-                    goto loop_16;
-                }
-                var_r6 += 1;
             } while (var_r6 < (s32) M2C_FIELD(temp_r4, u16 *, 0xC));
         }
         var_r0 = 1;

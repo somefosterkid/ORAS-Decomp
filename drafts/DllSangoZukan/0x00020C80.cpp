@@ -116,11 +116,9 @@ static inline void TwinHeld(u8 * arg0, s32 temp_r5, const int &kHeld)
     }
 }
 
-static __forceinline void Piece1(u8 *arg0, s32 temp_r6, s32 v) { sub_DllSangoZukan_00000AC0(M2C_FIELD(arg0, void **, 0x690), temp_r6, 1); sub_DllSangoZukan_00000400(M2C_FIELD(arg0, void **, 0x690), temp_r6, v); }
-extern "C" void sub_DllSangoZukan_00020C80(u8 *arg0) {
-    s32 zero = 0;
-    int kHeld1 = 1;
-    s8 one = kHeld1;
+static __forceinline void Piece1(u8 *arg0, const s32 &temp_r6, const s32 &v) { sub_DllSangoZukan_00000AC0(M2C_FIELD(arg0, void **, 0x690), temp_r6, 1); u8 *arg0_s = arg0;
+  sub_DllSangoZukan_00000400(M2C_FIELD(arg0_s, void **, 0x690), temp_r6, v); }
+static inline void Part_b_DllSangoZukan_00020C80(u8 *arg0, s32 zero, s8 one) {
     s32 temp_r5;
     s32 temp_r6;
     s32 temp_r6_2;
@@ -128,20 +126,9 @@ extern "C" void sub_DllSangoZukan_00020C80(u8 *arg0) {
     s32 var_r5;
     s32 var_r5_2;
     s32 var_r5_3;
-    u8 *temp_r0;
-    u8 *temp_r0_2;
     u8 *temp_r0_3;
     u8 *temp_r0_4;
     s32 temp_r6_3;
-    M2C_FIELD(arg0, s32 *, 0x644) = 2;
-    {
-        u8 * rc = M2C_FIELD(arg0, u8 **, 0x48);
-        temp_r0 = rc;
-    }
-    s8 *count = &M2C_FIELD(temp_r0, s8 *, 0xB7);
-    (*count) = (u8) (((*count) & 0xFE) | 1);
-    temp_r0_2 = sub_DllSangoZukan_000002E0(M2C_FIELD(arg0, void **, 0x3C), 0x9A);
-    M2C_FIELD(temp_r0_2, u8 *, 0xB7) = (u8) (M2C_FIELD(temp_r0_2, u8 *, 0xB7) & 0xFE);
     {
         u8 * rc = sub_DllSangoZukan_000002E0(M2C_FIELD(arg0, void **, 0x3C), 0x9D);
         temp_r0_3 = rc;
@@ -163,8 +150,8 @@ extern "C" void sub_DllSangoZukan_00020C80(u8 *arg0) {
     do {
         s32 v = 0;
         {
-            s32 rc = M2C_FIELD(((s32 *)((u8 *)(&data_DllSangoZukan_0002C718) + (var_r5_2 * 0x38))), s32 *, 0);
-            temp_r6_2 = rc;
+            s32 rc_2 = M2C_FIELD(((s32 *)((u8 *)(&data_DllSangoZukan_0002C718) + (var_r5_2 * 0x38))), s32 *, 0);
+            temp_r6_2 = rc_2;
         }
         sub_DllSangoZukan_00000AC0(M2C_FIELD(arg0, void **, 0x690), temp_r6_2, 1);
         u8 * arg1_0 = arg0;
@@ -176,8 +163,8 @@ extern "C" void sub_DllSangoZukan_00020C80(u8 *arg0) {
     do {
         s32 v = 1;
         {
-            s32 rc = M2C_FIELD(((s32 *)((u8 *)(&data_DllSangoZukan_0002C718) + (var_r5_3 * 0x38))), s32 *, 0);
-            temp_r6_3 = rc;
+            s32 rc_3 = M2C_FIELD(((s32 *)((u8 *)(&data_DllSangoZukan_0002C718) + (var_r5_3 * 0x38))), s32 *, 0);
+            temp_r6_3 = rc_3;
         }
         sub_DllSangoZukan_00000AB8(M2C_FIELD(arg0, void **, 0x690), temp_r6_3, v);
         sub_DllSangoZukan_00000400(M2C_FIELD(arg0, void **, 0x690), temp_r6_3, v);
@@ -195,8 +182,8 @@ extern "C" void sub_DllSangoZukan_00020C80(u8 *arg0) {
     sub_DllSangoZukan_00000320(M2C_FIELD(arg0, Unk_DllBattle_Obj8 **, 0x3C), 0, 0);
     sub_DllSangoZukan_00000330(M2C_FIELD(arg0, Unk_DllBattle_Obj8 **, 0x3C), 0, 1);
     {
-        s8 *at_3 = &M2C_FIELD(arg0, s8 *, 0x66C);
-        *at_3 = one;
+        s8 *at_2 = &M2C_FIELD(arg0, s8 *, 0x66C);
+        *at_2 = one;
     }
     sub_DllSangoZukan_00012EAC(arg0);
     {
@@ -206,4 +193,21 @@ extern "C" void sub_DllSangoZukan_00020C80(u8 *arg0) {
     M2C_FIELD(arg0, s32 *, 0x68C) = zero;
     M2C_FIELD(arg0, s32 *, 0x6B0) = zero;
     M2C_FIELD(arg0, s32 *, 0x668) = zero;
+}
+extern "C" void sub_DllSangoZukan_00020C80(u8 *arg0) {
+    s32 zero = 0;
+    int kHeld1 = 1;
+    s8 one = kHeld1;
+    u8 *temp_r0;
+    u8 *temp_r0_2;
+    M2C_FIELD(arg0, s32 *, 0x644) = 2;
+    {
+        u8 * rc = M2C_FIELD(arg0, u8 **, 0x48);
+        temp_r0 = rc;
+    }
+    s8 *count = &M2C_FIELD(temp_r0, s8 *, 0xB7);
+    (*count) = (u8) (((*count) & 0xFE) | 1);
+    temp_r0_2 = sub_DllSangoZukan_000002E0(M2C_FIELD(arg0, void **, 0x3C), 0x9A);
+    M2C_FIELD(temp_r0_2, u8 *, 0xB7) = (u8) (M2C_FIELD(temp_r0_2, u8 *, 0xB7) & 0xFE);
+    Part_b_DllSangoZukan_00020C80(arg0, zero, one);
 }

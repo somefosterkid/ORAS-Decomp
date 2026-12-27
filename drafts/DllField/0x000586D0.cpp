@@ -55,45 +55,50 @@ extern "C" s32 sub_DllField_000586D0(void *vm, const FieldScriptArgs *args)
     FieldMoveActor *actor = sub_DllField_000022B8(item, first);
     FieldMoveActor *target = sub_DllField_000022B8(item, second);
     Unk_000586D0_Pair size;
-    if (actor && target) {
-        const s32 range = 7;
-        FieldMoveQuery query;
-        s32 z;
-        s32 x;
-        sub_DllField_0008F6EC(&query, grid, map);
-        sub_DllField_00000DC0(target, &query);
-        s32 *x_at = &x;
-        sub_DllField_0008A7D8(&query, x_at, &z);
-        size.m_y = range;
-        size.m_x = range;
-        Unk_000586D0_Pair from;
-        Unk_000586D0_Pair to;
-        to.m_x = x;
-        from = Unk_000586D0_Pair(x, z);
-        to.m_y = z + 2;
-        Unk_DllField_Heap * heap_in = heap;
-        Unk_000586D0_Pair pos(-1, -1);
-        Unk_000586D0_Pair *from_at = &from;
-        sub_DllField_00001FA8(&size, from_at, &to, &pos);
-        u8 *buf = _ZnajP17Unk_DllField_Heap(size.m_x * size.m_y, heap_in);
-        sub_DllField_00001FC0(item, &query, &size, &pos, first, sys->m_18->m_14, buf);
-        Unk_000586D0_Obj *obj = Create(heap_in, size);
-        sub_DllField_00001FC8(obj, size, pos, from, to, buf);
-        s32 dir = sub_DllField_00001FD0(obj, 1, 1);
-        x += sub_DllField_00000E18(dir);
-        z += sub_DllField_00000E20(dir);
-        Vec3 worldPos;
-        worldPos.x = x;
-        worldPos.y = 1.0f;
-        worldPos.z = z;
-        sub_DllField_0007F470(&query, &worldPos);
-        sub_DllField_000023B0(actor, &query);
-        if (obj) {
-            _ZdlPv(sub_DllField_00002ED8(obj));
-        }
-        if (buf) {
-            sub_DllField_00000530(buf);
-        }
+    if (!actor && target) {
+        return 0;
+    }
+    if (!target) {
+        return 0;
+    }
+    const s32 range = 7;
+    FieldMoveQuery query;
+    s32 z;
+    s32 x;
+    sub_DllField_0008F6EC(&query, grid, map);
+    sub_DllField_00000DC0(target, &query);
+    s32 *x_at = &x;
+    sub_DllField_0008A7D8(&query, x_at, &z);
+    size.m_y = range;
+    size.m_x = range;
+    Unk_000586D0_Pair from;
+    Unk_000586D0_Pair to;
+    to.m_x = x;
+    from = Unk_000586D0_Pair(x, z);
+    to.m_y = z + 2;
+    Unk_DllField_Heap * heap_in = heap;
+    Unk_000586D0_Pair pos(-1, -1);
+    Unk_000586D0_Pair *from_at = &from;
+    sub_DllField_00001FA8(&size, from_at, &to, &pos);
+    u8 *buf = _ZnajP17Unk_DllField_Heap(size.m_x * size.m_y, heap_in);
+    u8 * buf_in = buf;
+    sub_DllField_00001FC0(item, &query, &size, &pos, first, sys->m_18->m_14, buf_in);
+    Unk_000586D0_Obj *obj = Create(heap_in, size);
+    sub_DllField_00001FC8(obj, size, pos, from, to, buf_in);
+    s32 dir = sub_DllField_00001FD0(obj, 1, 1);
+    x += sub_DllField_00000E18(dir);
+    z += sub_DllField_00000E20(dir);
+    Vec3 worldPos;
+    f32 x_v = x;
+    f32 y_v = 1.0f;
+    worldPos.Set(x_v, y_v, z);
+    sub_DllField_0007F470(&query, &worldPos);
+    sub_DllField_000023B0(actor, &query);
+    if (obj) {
+        _ZdlPv(sub_DllField_00002ED8(obj));
+    }
+    if (buf_in) {
+        sub_DllField_00000530(buf_in);
     }
     return 0;
 }

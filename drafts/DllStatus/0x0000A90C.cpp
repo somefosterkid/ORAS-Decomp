@@ -16,15 +16,14 @@ inline void PolySetActive(Unk_DllStatus_vtable_000113BC_Poly *p, bool on) { p->S
 inline void LaySetActive(Unk_DllStatus_vtable_00011384 *p, bool on) { p->Unk_DllStatus_vtable_000113A8::m_4 = on; }
 
 extern "C" bool sub_DllStatus_0000A90C(StatusTopObj *self) {
+    s32 h2;
     sub_DllStatus_00000200(&self->m_48->m_layout, 0);
     sub_DllStatus_000002B8();
     sub_DllStatus_0000795C(self->m_5c);
     Unk_DllStatus_vtable_000113BC_Child68 *touch = self->m_68;
     sub_DllStatus_00000AB8(touch->m_60);
-    if (touch->m_110) {
-        if ((touch->*touch->m_110)()) {
-            touch->m_110 = data_DllStatus_00010000.m_touch;
-        }
+    if (touch->m_110 && (touch->*touch->m_110)()) {
+        touch->m_110 = data_DllStatus_00010000.m_touch;
     }
     sub_DllStatus_0000764C(self->m_58);
     self->m_6c->vf8();
@@ -36,6 +35,7 @@ extern "C" bool sub_DllStatus_0000A90C(StatusTopObj *self) {
         sub_DllStatus_000001C8(self->m_6c, 1);
         break;
     }
+    s32 h1 = 0;
     switch (self->m_90) {
     case 0:
         sub_DllStatus_00007B7C(self->m_5c->m_1c, self->m_78);
@@ -44,7 +44,8 @@ extern "C" bool sub_DllStatus_0000A90C(StatusTopObj *self) {
         sub_DllStatus_000001C8(self->m_6c, 1);
         sub_DllStatus_00000AC8(self->m_6c, 0xb, 0x20000, 0);
         sub_DllStatus_00000AC8(self->m_6c, 0xd, 0x20000, 0);
-        sub_DllStatus_00000AC8(self->m_6c, 0x1f, 2, 0);
+        h2 = (s8)h1;
+        sub_DllStatus_00000AC8(self->m_6c, 0x1f, 2, h2);
         PolySetActive(self->m_48, true);
         PolySetActive(self->m_50, false);
         PolySetActive(self->m_5c, true);
@@ -58,7 +59,7 @@ extern "C" bool sub_DllStatus_0000A90C(StatusTopObj *self) {
     case 1:
         break;
     default:
-        sub_DllStatus_00000190(0, 0, 0);
+        sub_DllStatus_00000190(h1, h1, h1);
         return true;
     }
     if (self->m_20.m_24 && sub_DllStatus_00000AD0(self->m_20.m_24)) {
@@ -67,18 +68,20 @@ extern "C" bool sub_DllStatus_0000A90C(StatusTopObj *self) {
     }
     if (!self->m_5c->m_28->vf7() && sub_DllStatus_00000530(self->m_5c->m_1c->m_1c) == 1) {
         StatusTopMain *main = self->m_58;
-        if (main->m_40 == 1) {
+        s32 h4 = main->m_40;
+        if (h4 != 1) {
+            if (main->m_40 == 2) {
+                return false;
+            }
+        } else {
             u8 sel = main->m_41;
             if (self->m_7c != sel) {
                 sub_DllStatus_000070C4(self);
                 int a = sub_DllStatus_00000330(self->m_78, 2);
                 sub_DllStatus_000072B4(self, sel, 1);
-                SetStateFromRef(self, 0, sub_DllStatus_00007A18(self, data_DllStatus_00010000.m_top[5], a,
-                                                            sub_DllStatus_00000330(self->m_78, 2)));
+                SetStateFromRef(self, 2, sub_DllStatus_00007A18(self, data_DllStatus_00010000.m_top[5], a, sub_DllStatus_00000330(self->m_78, 2)));
                 self->m_70 = -1;
             }
-            return false;
-        } else if (main->m_40 == 2) {
             return false;
         }
     }
@@ -92,7 +95,9 @@ extern "C" bool sub_DllStatus_0000A90C(StatusTopObj *self) {
         StatusPanelShow(self->m_48);
     }
     StatusTopList *list = self->m_5c;
+    s32 h3 = 8;
     if (!list->m_2c) {
+        s32 h0 = 2;
         switch (list->m_20) {
         case 1:
             sub_DllStatus_000070C4(self);
@@ -111,40 +116,48 @@ extern "C" bool sub_DllStatus_0000A90C(StatusTopObj *self) {
         case 5:
             SetPendingSelect(self, sub_DllStatus_00000458(self->m_5c->m_1c->m_1c, self->m_5c->m_1c->m_88));
             sub_DllStatus_000071F8(self->m_5c, self->m_78);
-            SetStateFromRef(self, 0, data_DllStatus_00010000.m_top[8]);
+            {
+                const Unk_DllStatus_vtable_000113BC_Callback &next = data_DllStatus_00010000.m_top[8];
+                self->m_90 = 0;
+                CopyCallback(self->m_80, next);
+            }
             self->m_70 = -1;
-            self->m_88 = data_DllStatus_00010000.m_top[8];
+            self->m_88 = data_DllStatus_00010000.m_top[h3];
             break;
         case 8:
             SetPendingSelect(self, sub_DllStatus_00000458(self->m_5c->m_1c->m_1c, self->m_5c->m_1c->m_88));
             sub_DllStatus_000071F8(self->m_5c, self->m_78);
-            SetStateFromRef(self, 0, data_DllStatus_00010000.m_top[8]);
-            self->m_88 = data_DllStatus_00010000.m_top[8];
-            break;
-        case 6: {
-            sub_DllStatus_000070C4(self);
-            int a = sub_DllStatus_00000330(self->m_78, 2);
-            u8 sel = self->m_74->call28(self->m_7c);
-            if (self->m_7c != sel) {
-                sub_DllStatus_000072B4(self, sel, 1);
+            {
+                const Unk_DllStatus_vtable_000113BC_Callback &next = data_DllStatus_00010000.m_top[h3];
+                self->m_90 = 0;
+                CopyCallback(self->m_80, next);
             }
-            SetStateFromRef(self, 0, sub_DllStatus_00007A18(self, data_DllStatus_00010000.m_top[5], a,
-                                                        sub_DllStatus_00000330(self->m_78, 2)));
-            self->m_70 = -1;
-            return false;
-        }
-        case 7: {
-            sub_DllStatus_000070C4(self);
-            int a = sub_DllStatus_00000330(self->m_78, 2);
-            u8 sel = self->m_74->call20(self->m_7c);
-            if (self->m_7c != sel) {
-                sub_DllStatus_000072B4(self, sel, 1);
-            }
-            SetStateFromRef(self, 0, sub_DllStatus_00007A18(self, data_DllStatus_00010000.m_top[5], a,
-                                                        sub_DllStatus_00000330(self->m_78, 2)));
-            self->m_70 = -1;
+            self->m_88 = data_DllStatus_00010000.m_top[h3];
             break;
-        }
+        case 6:
+            {
+                sub_DllStatus_000070C4(self);
+                int a = sub_DllStatus_00000330(self->m_78, 2);
+                u8 sel = self->m_74->call28(self->m_7c);
+                if (self->m_7c != sel) {
+                    sub_DllStatus_000072B4(self, sel, 1);
+                }
+                SetStateFromRef(self, 0, sub_DllStatus_00007A18(self, data_DllStatus_00010000.m_top[5], a, sub_DllStatus_00000330(self->m_78, h0)));
+                self->m_70 = -1;
+                return false;
+            }
+        case 7:
+            {
+                sub_DllStatus_000070C4(self);
+                int a = sub_DllStatus_00000330(self->m_78, 2);
+                u8 sel = self->m_74->call20(self->m_7c);
+                if (self->m_7c != sel) {
+                    sub_DllStatus_000072B4(self, sel, 1);
+                }
+                SetStateFromRef(self, 0, sub_DllStatus_00007A18(self, data_DllStatus_00010000.m_top[5], a, sub_DllStatus_00000330(self->m_78, 2)));
+                self->m_70 = -1;
+                break;
+            }
         }
     }
     return false;

@@ -87,14 +87,17 @@ extern "C" s32 sub_main_001452D4(...);
 
 extern "C" f32 sub_main_002EACAC(s32 arg0, s32 arg1, u8 *arg2) {
     s32 arg0_c2 = arg0;
-    s32 arg0_c = arg0_c2;
+    arg0_c2 = arg0_c2;
     Vec3 sp0;
     f32 var_s0;
-    sub_main_001452D4(&sp0.x, arg1, arg0_c);
+    sub_main_001452D4(&sp0.x, arg1, arg0_c2);
     sub_main_001452D4(&sp0.x, arg2 + 0x148, &sp0.x);
+    f32 h1 = sp0.x;
     {
         u8* a_97 = arg2;
-        var_s0 = -((M2C_FIELD(arg2, f32 *, 0x1D4) + (M2C_FIELD(arg2, f32 *, 0x1C8) * sp0.x)) + ((M2C_FIELD(arg2, f32 *, 0x1CC) * ((f32) (sp0.y))) + (((f32) (M2C_FIELD(arg2, f32 *, 0x1D0) * ((f32) (sp0.z))))))) / ((M2C_FIELD(arg2, f32 *, 0x1E4) + (M2C_FIELD(arg2, f32 *, 0x1D8) * sp0.x)) + (((M2C_FIELD(a_97, f32 *, 0x1DC) * ((f32) (sp0.y)))) + (M2C_FIELD(arg2, f32 *, 0x1E0) * ((f32) (sp0.z)))));
+        u8 * h2 = arg2;
+        f32 h0 = (M2C_FIELD(h2, f32 *, 0x1D4) + (h1 * M2C_FIELD(h2, f32 *, 0x1C8))) + ((M2C_FIELD(h2, f32 *, 0x1CC) * ((f32) (sp0.y))) + (((f32) (((f32) (sp0.z)) * M2C_FIELD(h2, f32 *, 0x1D0)))));
+        var_s0 = -(h0) / ((M2C_FIELD(arg2, f32 *, 0x1E4) + (h1 * M2C_FIELD(arg2, f32 *, 0x1D8))) + (((M2C_FIELD(a_97, f32 *, 0x1DC) * ((f32) (sp0.y)))) + (((f32) (sp0.z)) * M2C_FIELD(arg2, f32 *, 0x1E0))));
     }
     if (M2C_BITWISE(s32, var_s0) > 0x3F800000) {
         return 1.0f;

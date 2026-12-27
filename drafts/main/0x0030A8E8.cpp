@@ -96,51 +96,62 @@ extern "C" void sub_main_0030A8E8(u8 * arg2, u8 * arg1, u8 * arg0) {
     f32 temp_s17;
     f32 temp_s18;
     f32 temp_s19;
+    f32 h8 = M2C_FIELD(arg0, f32 *, 0xC);
     f32 temp_s19_2;
     f32 temp_s22;
     f32 temp_s23;
     f32 temp_s24;
+    f32 h4;
     {
         f32 temp_s2;
         u8 temp_r7;
         u8 *temp_r0;
         arg1_c = arg1;
+        temp_r0 = M2C_FIELD(arg2, u8 **, 0x1C);
         arg2_c = arg2;
         temp_r7 = M2C_FIELD(arg0, u8 *, 8);
-        temp_r0 = M2C_FIELD(arg0, u8 **, 0x1C);
         temp_s17 = M2C_FIELD(temp_r0, f32 *, 0xC);
         temp_s16 = M2C_FIELD(temp_r0, f32 *, 4);
         temp_s19 = M2C_FIELD(temp_r0, f32 *, 8);
         temp_s18 = M2C_FIELD(temp_r0, f32 *, 0x10) * 0.5f * 40.743664f;
-        sub_main_00164584(&sp0, &sp4);
+        sub_main_00164584(&sp0, &sp4, temp_s18);
         temp_s0 = sp4 / sp0;
+        f32 h5 = 0.0f;
         M2C_FIELD(arg1_c, f32 *, 4) = 0.0f;
         M2C_FIELD(arg1_c, f32 *, 8) = 0.0f;
+        f32 h2 = 0.0f;
         M2C_FIELD(arg1_c, f32 *, 0xC) = 0.0f;
-        M2C_FIELD(arg1_c, f32 *, 0x10) = 0.0f;
-        M2C_FIELD(arg1_c, f32 *, 0x18) = 0.0f;
-        M2C_FIELD(arg1_c, f32 *, 0x1C) = 0.0f;
-        M2C_FIELD(arg1_c, f32 *, 0x20) = 0.0f;
-        M2C_FIELD(arg1_c, f32 *, 0x24) = 0.0f;
-        M2C_FIELD(arg1_c, f32 *, 0x30) = 0.0f;
-        M2C_FIELD(arg1_c, f32 *, 0x34) = 0.0f;
+        M2C_FIELD(arg1_c, f32 *, 0x10) = h5;
+        M2C_FIELD(arg1_c, f32 *, 0x18) = h5;
+        M2C_FIELD(arg1_c, f32 *, 0x1C) = h5;
+        M2C_FIELD(arg1_c, f32 *, 0x20) = h2;
+        M2C_FIELD(arg1_c, f32 *, 0x24) = h5;
+        M2C_FIELD(arg1_c, f32 *, 0x30) = h5;
+        M2C_FIELD(arg1_c, f32 *, 0x34) = h5;
         M2C_FIELD(arg1_c, f32 *, 0x38) = -1.0f;
-        M2C_FIELD(arg1_c, f32 *, 0x3C) = 0.0f;
+        M2C_FIELD(arg1_c, f32 *, 0x3C) = h5;
         temp_s2 = temp_s0 / temp_s17;
+        f32 h0 = 1.0f;
         M2C_FIELD(arg1_c, f32 *, 0) = temp_s2;
         M2C_FIELD(arg1_c, f32 *, 0x14) = temp_s0;
-        M2C_FIELD(arg1_c, f32 *, 0x28) = (f32) (temp_s19 * ((f32) (1.0f / (temp_s19 - temp_s16))));
-        M2C_FIELD(arg1_c, f32 *, 0x2C) = (f32) (temp_s19 * temp_s16 * ((f32) (1.0f / (temp_s19 - temp_s16))));
+        M2C_FIELD(arg1_c, f32 *, 0x28) = (f32) (temp_s19 * ((f32) (h0 / (temp_s19 - temp_s16))));
+        M2C_FIELD(arg1_c, f32 *, 0x2C) = (f32) (temp_s19 * temp_s16 * ((f32) (h0 / (temp_s19 - temp_s16))));
         if (temp_r7 == 0 || temp_r7 == 4) {
         } else if (temp_r7 == 2) {
             M2C_FIELD(arg1_c, f32 *, 0) = (f32) -temp_s2;
-            M2C_FIELD(arg1_c, f32 *, 4) = -0.0f;
-            M2C_FIELD(arg1_c, f32 *, 8) = -0.0f;
-            M2C_FIELD(arg1_c, f32 *, 0xC) = -0.0f;
-            M2C_FIELD(arg1_c, f32 *, 0x10) = -0.0f;
+            h4 = -0.0f;
+            f32 word0 = (f32) (-0.0f);
+            f32 word1 = (f32) (-0.0f);
+            f32 word2 = (f32) (-0.0f);
+            f32 word3 = (f32) (h4);
+            M2C_FIELD(arg1_c, f32 *, 4) = word0;
+            M2C_FIELD(arg1_c, f32 *, 8) = word1;
+            M2C_FIELD(arg1_c, f32 *, 0xC) = word2;
+            M2C_FIELD(arg1_c, f32 *, 0x10) = word3;
             M2C_FIELD((arg1_c + 0x10), f32 *, 4) = (f32) -M2C_FIELD(arg1_c, f32 *, 0x14);
-            M2C_FIELD(arg1_c, f32 *, 0x18) = -0.0f;
-            M2C_FIELD(arg1_c, f32 *, 0x1C) = -0.0f;
+            f32 h7 = h4;
+            M2C_FIELD(arg1_c, f32 *, 0x18) = h7;
+            M2C_FIELD(arg1_c, f32 *, 0x1C) = h4;
         } else if (temp_r7 == 3) {
             {
                 f32 rc = M2C_FIELD(arg1_c, f32 *, 4);
@@ -148,17 +159,17 @@ extern "C" void sub_main_0030A8E8(u8 * arg2, u8 * arg1, u8 * arg0) {
             }
             temp_r1_c = temp_r1;
             M2C_FIELD(arg1_c, f32 *, 4) = (f32) -M2C_FIELD(arg1_c, f32 *, 0x14);
+            M2C_FIELD(arg1_c, f32 *, 0) = -0.0f;
             M2C_FIELD(arg1_c, f32 *, 8) = -0.0f;
             M2C_FIELD(arg1_c, f32 *, 0xC) = -0.0f;
-            M2C_FIELD(arg1_c, f32 *, 0) = -0.0f;
-            M2C_FIELD(arg1_c, f32 *, 0x10) = temp_s2;
             M2C_FIELD(arg1_c, f32 *, 0x14) = temp_r1_c;
+            M2C_FIELD(arg1_c, f32 *, 0x10) = temp_s2;
         } else {
             {
                 f32 *at = &M2C_FIELD(arg1, f32 *, 0);
-                f32 ahead = M2C_FIELD(arg1, f32 *, 0x10);
+                f32 h6 = M2C_FIELD(arg1, f32 *, 0x10);
                 at[0] = M2C_FIELD(arg1, f32 *, 0x10);
-                at[1] = ahead;
+                at[1] = h6;
             }
             M2C_FIELD(arg1, f32 *, 0x10) = -temp_s2;
             M2C_FIELD(arg1_c, f32 *, 0x14) = -0.0f;
@@ -166,7 +177,7 @@ extern "C" void sub_main_0030A8E8(u8 * arg2, u8 * arg1, u8 * arg0) {
             M2C_FIELD(arg1_c, f32 *, 0x1C) = -0.0f;
         }
     }
-    temp_s19_2 = M2C_FIELD(arg0, f32 *, 0xC);
+    temp_s19_2 = h8;
     temp_s22 = M2C_FIELD(arg0, f32 *, 0x10);
     temp_s23 = M2C_FIELD(((u8 *) (arg0 + 0x10)), f32 *, 4);
     temp_s24 = M2C_FIELD(((u8 *) (arg0 + 0x10)), f32 *, 8);
@@ -174,16 +185,17 @@ extern "C" void sub_main_0030A8E8(u8 * arg2, u8 * arg1, u8 * arg0) {
     temp_s0_2 = 1.0f / (sp0 / sp4);
     f32 first1 = (f32) ((temp_s0_2 / temp_s17) * temp_s19_2);
     f32 first2 = (f32) (temp_s22 * temp_s0_2);
+    f32 h3 = 0.0f;
     M2C_FIELD(arg2_c, f32 *, 0) = first1;
-    M2C_FIELD(arg2_c, f32 *, 4) = 0.0f;
+    M2C_FIELD(arg2_c, f32 *, 4) = h3;
     M2C_FIELD(arg2_c, f32 *, 8) = (f32) -temp_s23;
-    M2C_FIELD(arg2_c, f32 *, 0xC) = 0.0f;
-    M2C_FIELD(arg2_c, f32 *, 0x10) = 0.0f;
+    M2C_FIELD(arg2_c, f32 *, 0xC) = h3;
+    M2C_FIELD(arg2_c, f32 *, 0x10) = h3;
     M2C_FIELD(arg2_c, f32 *, 0x14) = first2;
     M2C_FIELD(arg2_c, f32 *, 0x18) = (f32) -temp_s24;
-    M2C_FIELD(arg2_c, f32 *, 0x1C) = 0.0f;
-    M2C_FIELD(arg2_c, f32 *, 0x20) = 0.0f;
-    M2C_FIELD(arg2_c, f32 *, 0x24) = 0.0f;
+    M2C_FIELD(arg2_c, f32 *, 0x1C) = h3;
+    M2C_FIELD(arg2_c, f32 *, 0x20) = h3;
+    M2C_FIELD(arg2_c, f32 *, 0x24) = h3;
     M2C_FIELD(arg2_c, f32 *, 0x28) = -1.0f;
-    M2C_FIELD(arg2_c, f32 *, 0x2C) = 0.0f;
+    M2C_FIELD(arg2_c, f32 *, 0x2C) = h3;
 }

@@ -6,8 +6,8 @@
 extern "C" void sub_DllBox_000005A8(Unk_main_vtable_005DD490 *heap, u32 id1, u32 size1, u32 id2, u32 size2);
 extern "C" void sub_DllBox_000005B8(void);
 extern "C" void *sub_DllBox_000005C0(void);
-extern "C" void sub_DllBox_000005C8(void *a, u32 b);
-extern "C" void sub_DllBox_000005D0(u32 a, u32 b);
+extern "C" void sub_DllBox_000005C8(void *a, Unk_main_vtable_005DE60C *b);
+extern "C" void sub_DllBox_000005D0(Unk_main_vtable_005DE60C *a, Unk_main_vtable_005DE60C *b);
 extern "C" void *sub_DllBox_000005D8(int id);
 extern "C" void *sub_DllBox_000005E0(void *a, int id, int size, int b, int c);
 extern "C" void *sub_DllBox_000005E8(void *archive, u32 index);

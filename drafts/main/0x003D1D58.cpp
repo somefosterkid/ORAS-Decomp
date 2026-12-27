@@ -1,6 +1,6 @@
 //! 0x003D1D58 sub_main_003D1D58
 #include "types.h"
-extern "C" void sub_main_003DC114(s32, s32, int, int, int, int, int);
+extern "C" void sub_main_003DC114(s32, s32, bool, int, int, int, int);
 
 extern "C" void sub_main_003D1D58(u8 *arg0) {
     u32 fl = *(u32 *)(arg0 + 0x14);

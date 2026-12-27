@@ -32,12 +32,13 @@ extern "C" void sub_main_002ED724(nw::os::MemorySizeCalculator *calculator, cons
     u32 nameSize;
     u32 objectSize;
     nw::gfx::ResMemberData *data;
-    data = resource->m_Data;
+    const nw::gfx::ResMember * h0 = resource;
+    data = h0->m_Data;
     const u32 zero = 0;
+    size18 = zero;
     objectSize = zero;
     nameSize = zero;
     size14 = zero;
-    size18 = zero;
     switch (data->m_TypeInfo) {
     case 0:
     case 0x40000000:
@@ -53,7 +54,7 @@ extern "C" void sub_main_002ED724(nw::os::MemorySizeCalculator *calculator, cons
     case 0x4000000:
         {
             objectSize = 0x20;
-            if (data != 0 && (data->m_TypeInfo & 0x4000000) == 0) {
+            if (data != 0 && ((s16)data->m_TypeInfo & 0x4000000) == 0) {
                 data = 0;
             }
             nameSize = sub_main_002FF220(data->m_Name.Handle().m_Data) + 1;
@@ -119,16 +120,17 @@ extern "C" void sub_main_002ED724(nw::os::MemorySizeCalculator *calculator, cons
         objectSize = 0x1c;
         break;
     }
+    s32 h3 = 0;
     tableSize = 0;
-    dataSize = 0;
     elementSize = 0;
     kindSize = 0;
-    table = resource->m_Data->m_Table.Handle().m_Data;
+    dataSize = (s8)h3;
+    table = h0->m_Data->m_Table.Handle().m_Data;
     if (table != 0) {
-        s32 count = table->m_ElementCount;
         dataSize = table->m_DataSize;
+        s32 h2 = table->m_ElementCount;
         u32 size = 0x24;
-        elementSize = count * 4;
+        elementSize = h2 * 4;
         nw::gfx::ResMemberKindData *kind = table->m_Kind.Handle().m_Data;
         if (kind != 0) {
             switch (kind->m_Kind) {
@@ -142,14 +144,15 @@ extern "C" void sub_main_002ED724(nw::os::MemorySizeCalculator *calculator, cons
                 break;
             }
         }
-        tableSize = size + dataSize * 4 + count * 4;
+        tableSize = size + dataSize * 4 + table->m_ElementCount * 4;
     }
     AddBlock(calculator, objectSize);
     AddBlock(calculator, tableSize);
     AddBlock(calculator, dataSize);
-    AddBlock(calculator, elementSize);
-    AddBlock(calculator, kindSize);
-    AddBlock(calculator, nameSize);
-    AddBlock(calculator, size14);
-    AddBlock(calculator, size18);
+    nw::os::MemorySizeCalculator * h1 = calculator;
+    AddBlock(h1, elementSize);
+    AddBlock(h1, kindSize);
+    AddBlock(h1, nameSize);
+    AddBlock(h1, size14);
+    AddBlock(h1, size18);
 }

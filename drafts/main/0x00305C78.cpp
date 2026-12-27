@@ -177,7 +177,7 @@ static __forceinline void Step3(u8 *arg0, u8 *arg1, s32 arg2, f32 arg_s0, f32 ar
     }
 }
 extern "C" void sub_main_00305C78(s32 unused, u8 *arg0, u8 *arg1, s32 arg2, f32 arg_s0, f32 arg_s1) {
-    u8 * arg1_self = arg1;
-    u8 * arg1_self_self = arg1_self;
-    Step3(arg0, arg1, arg2, arg_s0, arg_s1, arg1_self, arg1_self_self);
+    u8 * arg1_self_self = arg1;
+    u8 * h0_0 = arg1_self_self;
+    Step3(arg0, arg1, arg2, arg_s0, arg_s1, arg0, h0_0);
 }

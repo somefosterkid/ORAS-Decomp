@@ -85,28 +85,8 @@ extern "C" s32 sub_DllTitle_000113F4(...);
 extern "C" s32 sub_DllTitle_000116FC(u8 *, s32, u32);
 
 
-static __forceinline u8 * Step1(u8 *arg0, s32 var_r1, u32 temp_r6, u32 newhead, s32 count) {
-    u32 temp_r5;
-    s32 start;
-    u32 len;
-    u8 *temp_r4;
-    M2C_FIELD(arg0, s32 *, 0x10) = count;
-            M2C_FIELD(arg0, u32 *, 0x14) = newhead;
-            len = temp_r6;
-            temp_r4 = arg0 + 0x2C;
-    u8 *temp_r4_s = temp_r4;
-            temp_r5 = M2C_FIELD(temp_r4_s, u32 *, 8);
-            start = var_r1;
-            if (temp_r6 > temp_r5) {
-                sub_DllTitle_000116FC(temp_r4_s, start, temp_r5);
-                len = temp_r6 - temp_r5;
-                start = 0;
-            }
-            sub_DllTitle_000116FC(temp_r4, start, len);
-    return temp_r4;
-}
 extern "C" s32 sub_DllTitle_0000E3F8(u8 *arg0) {
-    u8 * arg0_self = arg0;
+    u8 *arg0_s = arg0;
     s32 var_r0;
     s32 var_r1;
     u32 cap;
@@ -119,10 +99,11 @@ extern "C" s32 sub_DllTitle_0000E3F8(u8 *arg0) {
     u8 *entries;
     u8 *item;
     u8 *temp_r4;
-    var_r0 = M2C_FIELD(arg0_self, s32 *, 0x38);
+
+    var_r0 = M2C_FIELD(arg0_s, s32 *, 0x38);
     if (var_r0 != 0) {
-        entries = M2C_FIELD(arg0_self, u8 **, 0x30);
-        var_r0 = sub_DllTitle_000113F4(arg0_self + 0x1C, entries + (M2C_FIELD(arg0_self, s32 *, 0x3C) * 0x10));
+        entries = M2C_FIELD(arg0_s, u8 **, 0x30);
+        var_r0 = sub_DllTitle_000113F4(arg0_s + 0x1C, entries + (M2C_FIELD(arg0_s, s32 *, 0x3C) * 0x10));
         if (var_r0 != 0) {
             u8 *entries2;
             u32 ringcap;
@@ -130,25 +111,31 @@ extern "C" s32 sub_DllTitle_0000E3F8(u8 *arg0) {
             s32 ringcount;
             s32 start;
             u32 len;
-            var_r1 = M2C_FIELD(arg0_self, s32 *, 0x3C);
-            {
-                u8 * rc = M2C_FIELD(arg0_self, u8 **, 0x30);
-                entries2 = rc;
-            }
-            head = M2C_FIELD(arg0_self, u32 *, 0x14);
-            cap = M2C_FIELD(arg0_self, u32 *, 0xC);
+
+            var_r1 = M2C_FIELD(arg0_s, s32 *, 0x3C);
+            { u8 * rc = M2C_FIELD(arg0_s, u8 **, 0x30); entries2 = rc; }
+            head = M2C_FIELD(arg0_s, u32 *, 0x14);
+            cap = M2C_FIELD(arg0_s, u32 *, 0xC);
             temp_r6 = var_r1 + 1;
             item = M2C_FIELD(entries2 + (var_r1 * 0x10), u8 **, 4);
-            {
-                u32 rc = M2C_FIELD(item, u32 *, 0xC);
-                size = rc;
-            }
+            { u32 rc = M2C_FIELD(item, u32 *, 0xC); size = rc; }
             newhead = head + size;
             if (cap <= newhead) {
                 newhead -= cap;
             }
-            count = M2C_FIELD(arg0_self, s32 *, 0x10) - (s32) size;
-            temp_r4 = Step1(arg0, var_r1, temp_r6, newhead, count);
+            count = M2C_FIELD(arg0_s, s32 *, 0x10) - (s32) size;
+            M2C_FIELD(arg0, s32 *, 0x10) = count;
+            M2C_FIELD(arg0, u32 *, 0x14) = newhead;
+            temp_r4 = arg0 + 0x2C;
+            temp_r5 = M2C_FIELD(temp_r4, u32 *, 8);
+            start = var_r1;
+            len = temp_r6;
+            if (temp_r6 > temp_r5) {
+                sub_DllTitle_000116FC(temp_r4, start, temp_r5);
+                len = temp_r6 - temp_r5;
+                start = 0;
+            }
+            sub_DllTitle_000116FC(temp_r4, start, len);
             ringcap = M2C_FIELD(temp_r4, u32 *, 8);
             ringhead = M2C_FIELD(temp_r4, u32 *, 0x10) + 1;
             if (ringhead >= ringcap) {

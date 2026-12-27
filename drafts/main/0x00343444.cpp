@@ -84,44 +84,46 @@ typedef s64 M2C_UNK64;
 
 //! 0x00343444 sub_main_00343444
 extern "C" s32 sub_main_00343444(Unk_main_vtable_005DCF34 *self) {
-    u8 *self_t = (u8 *)self;
     int k21;
     s16 temp_ip_2;
     s16 temp_r2;
     s16 var_r2;
     s16 temp_ip;
     k21 = 0x10E;
-    { u8 *g_15 = &self->m_15; if ((*g_15) != 0) {
-        var_r2 = M2C_FIELD(self, s16 *, 0x2E);
-        if ((s32) var_r2 > 0x10E) {
-            temp_ip = (s16) self->m_32;
-            if ((s32) temp_ip > 0) {
-                self->m_32 = temp_ip - 1;
-            } else {
-                if (var_r2 == 0) {
-                    var_r2 = 0x280;
-                }
-                temp_ip_2 = (s16) self->m_30;
-                if ((s32) (0 - var_r2) > (s32) temp_ip_2) {
-                    self->m_34 = 1;
-                    M2C_FIELD(self_t, s16 *, 0x30) = 0x10E;
+    {
+        u8 *g_15 = &self->m_15;
+        if ((*g_15) != 0) {
+            var_r2 = M2C_FIELD(self, s16 *, 0x2E);
+            if ((s32) var_r2 > 0x10E) {
+                temp_ip = (s16) self->m_32;
+                if ((s32) temp_ip > 0) {
+                    self->m_32 = temp_ip - 1;
                 } else {
-                    temp_r2 = temp_ip_2 - 2;
-                    M2C_FIELD(self_t, s16 *, 0x30) = temp_r2;
-                    if (M2C_FIELD(self_t, u8 *, 0x34) != 0) {
-                        if ((s32) temp_r2 < 0) {
-                            M2C_FIELD(self_t, s16 *, 0x30) = 0;
+                    if (var_r2 == 0) {
+                        var_r2 = 0x280;
+                    }
+                    temp_ip_2 = (s16) self->m_30;
+                    if ((s32) (0 - var_r2) > (s32) temp_ip_2) {
+                        self->m_34 = 1;
+                        M2C_FIELD((u8 *)self, s16 *, 0x30) = 0x10E;
+                    } else {
+                        temp_r2 = temp_ip_2 - 2;
+                        M2C_FIELD((u8 *)self, s16 *, 0x30) = temp_r2;
+                        if (M2C_FIELD((u8 *)self, u8 *, 0x34) != 0) {
+                            if ((s32) temp_r2 < 0) {
+                                M2C_FIELD((u8 *)self, s16 *, 0x30) = 0;
+                            }
                         }
                     }
                 }
             }
+            return 1;
+        } else {
+            M2C_FIELD((u8 *)self, u8 *, 0x34) = 0U;
+            M2C_FIELD((u8 *)self, s16 *, 0x30) = 0;
+            M2C_FIELD((u8 *)self, s16 *, 0x2E) = 0;
+            self->m_32 = 0x1E;
         }
         return 1;
-    } else {
-        M2C_FIELD(self_t, u8 *, 0x34) = 0U;
-        M2C_FIELD(self_t, s16 *, 0x30) = 0;
-        M2C_FIELD(self_t, s16 *, 0x2E) = 0;
-        self->m_32 = 0x1E;
     }
-    return 1; }
 }

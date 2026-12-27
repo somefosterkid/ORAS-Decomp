@@ -35,7 +35,7 @@ static inline Unk_main_0030D47C_Texture *Deref(Unk_RelTarget *t, Unk_RelTarget *
 
 static __forceinline void Part1(Unk_main_0030D47C_Coordinator *coordinators_1, Unk_main_0030D47C_Sampler *obj1) { switch ( ( u8 ) coordinators_1 [ 0 ] . m_method ) { case 0 : case 2 : break ; case 3 : obj1 -> m_14 |= 0x30000000 ; break ; case 1 : obj1 -> m_14 |= 0x10000000 ; break ; case 5 : obj1 -> m_14 |= 0x40000000 ; break ; case 4 : obj1 -> m_14 |= 0x20000000 ; break ; } }
 extern "C" s32 sub_main_0030D47C(Unk_main_0030D47C_ModelRef *model, s32 arg1, Unk_main_0030D47C_Material *material, s32 arg3) {
-    s8 mask;
+    u8 mask;
     Unk_RelTarget *none;
     s32 count;
     u8 state;
@@ -47,7 +47,7 @@ extern "C" s32 sub_main_0030D47C(Unk_main_0030D47C_ModelRef *model, s32 arg1, Un
     u32 mask_in;
     s32 result;
     u32 hash;
-    s32 mapperCount;
+    bool mapperCount;
     Unk_main_0030D47C_Mapper *mapper;
     Unk_main_0030D47C_Sampler *sampler;
     u32 hash_in;
@@ -55,13 +55,15 @@ extern "C" s32 sub_main_0030D47C(Unk_main_0030D47C_ModelRef *model, s32 arg1, Un
     mask = 0;
     s32 errors[2] = {0, 0};
     none = 0;
-    count = 3;
+    s32 h1 = 3;
+    count = h1;
     state = material->m_1c;
     hasEnv = Target(material->m_280, none) != 0;
     for (i = 0; i < count; i++) {
+        Unk_main_0030D47C_Coordinator * h2 = material->m_coordinators;
         present = Target(material->m_mappers[i], none) != 0;
-        coordinator = &material->m_coordinators[i];
         enabled = false;
+        coordinator = &h2[i];
         switch (i) {
         case 0:
             if (present) {
@@ -115,14 +117,15 @@ extern "C" s32 sub_main_0030D47C(Unk_main_0030D47C_ModelRef *model, s32 arg1, Un
         }
         coordinator->m_enabled = enabled;
         if (enabled) {
-            mask |= 1 << i;
+            mask |= (s16)(364 << i);
         }
     }
     mask_in = mask;
     material->m_2a8 ^= mask_in;
-    result = errors[0] | errors[1];
-    hash = material->m_2ac;
+    u16 h0 = (s16)errors[0] | errors[1];
+    result = h0;
     mapperCount = 3;
+    hash = material->m_2ac;
     for (i = 0; mapperCount > i; i++) {
         Unk_RelTargetRef ref;
         Unk_RelPtr *list1 = material->m_mappers;
@@ -151,15 +154,16 @@ extern "C" s32 sub_main_0030D47C(Unk_main_0030D47C_ModelRef *model, s32 arg1, Un
         }
     }
     hash_in = hash;
-    material->m_2b0 = hash_in;
     s32 arg3_in = arg3;
+    material->m_2b0 = hash_in;
     if (Target(material->m_280, none) != 0) {
         Unk_RelTargetRef ref;
         ref.m_target = Target(material->m_280, none);
-        result |= sub_main_0030F20C(&ref, arg1, arg3_in);
+        result |= sub_main_0030F20C(&ref, arg1, (u8)arg3_in);
     }
     if ((s32)(result & 0x80000000) >= 0) {
-        model->m_model->m_flags |= 0x100;
+        Unk_main_0030D47C_ModelRef * h3 = model;
+        h3->m_model->m_flags |= 0x100;
     }
     return result;
 }

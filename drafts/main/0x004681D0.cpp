@@ -64,17 +64,18 @@ extern "C" s32 sub_main_004681D0(Unk_0046850C *self, Unk_sub_004681D0_Entry *ent
     }
     s32 ok = Call1(entry, size, buf, &images);
     Free(buf);
+    s32 h0 = entry->m_10;
     if (!ok) {
         sub_main_004688D4(self, "");
         return 0;
     }
     entry->m_26 = entry->m_24;
-    if (!sub_main_001C8ED8(entry->m_10, &entry->m_26, entry->m_24.m_bytes[1], images)) {
+    if (!sub_main_001C8ED8(h0, &entry->m_26, entry->m_24.m_bytes[1], images)) {
         sub_main_004688D4(self, "");
         FreeImages(images, count);
         return 0;
     }
-    if (!sub_main_001C82E8(entry->m_10, entry->m_26, images)) {
+    if (!sub_main_001C82E8(h0, entry->m_26, images)) {
         sub_main_004688D4(self, "");
         FreeImages(images, count);
         return 0;

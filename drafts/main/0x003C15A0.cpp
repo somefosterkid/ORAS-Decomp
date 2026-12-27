@@ -59,10 +59,11 @@ extern "C" s32 sub_main_003C15A0(Unk_main_003C15A0 *self, const u32 *res, s32 ar
     const u8 *data = reinterpret_cast<const u8 *>(res) + res[res[0]];
     self->m_d4 = data;
     self->m_124 = 0.0f;
+    f32 h0_0 = 0.0f;
     self->m_130 = 0.0f;
-    self->m_12c = 0.0f;
-    self->m_11c = 0.0f;
-    self->m_120 = 0.0f;
+    self->m_12c = h0_0;
+    self->m_11c = h0_0;
+    self->m_120 = h0_0;
     self->m_148 = 0;
     self->m_149 = 0;
     self->m_13c = 0;
@@ -85,7 +86,8 @@ extern "C" s32 sub_main_003C15A0(Unk_main_003C15A0 *self, const u32 *res, s32 ar
         int count = self->m_48;
         Unk_main_003C15A0_Node *node = self->m_40;
         for (int i = 0; i < count; i++) {
-            node->m_11d = query1->v23(node->m_c0);
+            u32 h1 = node->m_c0;
+            node->m_11d = query1->v23(h1);
             node = NextNode(node, self->m_4c);
         }
     }
@@ -101,6 +103,7 @@ extern "C" s32 sub_main_003C15A0(Unk_main_003C15A0 *self, const u32 *res, s32 ar
     int items = self->m_49;
     Unk_main_003C15A0_Item *item = self->m_44;
     for (int i = 0; i < items; i++, item++) {
+        u8 kind;
         item->m_5f = i;
         item->m_40 = 0;
         item->m_44 = 0;
@@ -118,11 +121,14 @@ extern "C" s32 sub_main_003C15A0(Unk_main_003C15A0 *self, const u32 *res, s32 ar
         f32 length;
         Unk_main_003C15A0_Node *end = item->m_40;
         if (end) {
+            f32 h0 = 1.0f;
             f32 c = DotColumn(end, data_005A4750);
             height = end->m_0[1][3];
-            f32 c_in = c;
+            f32 h0_1 = c;
+            f32 c_in = h0_1;
             length = Length(*end->m_b0);
-            item->m_54 = sqrtf(1.0f - c_in * c_in);
+            f32 h2 = h0;
+            item->m_54 = sqrtf(h2 - c_in * c_in);
             item->m_58 = c_in;
         } else {
             length = data_005A430C;
@@ -132,7 +138,7 @@ extern "C" s32 sub_main_003C15A0(Unk_main_003C15A0 *self, const u32 *res, s32 ar
         item->m_48 = height_in;
         item->m_50 = length;
         Unk_main_003C15A0_Node *top = item->m_18;
-        u8 kind = top->m_c5;
+        kind = top->m_c5;
         item->m_5c = kind;
         top->m_c5 = kind & 0x3F;
     }

@@ -8,10 +8,10 @@ typedef int code(...);   // a function Ghidra could not type: called with whatev
 typedef unsigned long long ulonglong; typedef long long longlong; typedef unsigned long long undefined8;
 
 //! 0x004CD0D8 sub_main_004CD0D8
-extern "C" undefined4 sub_main_004CD0D8(u8 *param_1,int param_2)
+extern "C" s32 sub_main_004CD0D8(u8 *param_1,int param_2)
 {
   int param_2_c38;
-  undefined4 uVar1;
+  s32 uVar1;
   
   if ((param_2_c38 = param_2) < (int)(uint)*(ushort *)(*(int *)(param_1 + 0x28) + 0x88)) {
     u8 * param_1_t14 = param_1;

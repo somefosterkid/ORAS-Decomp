@@ -108,15 +108,16 @@ loop_3:
                 /* switch 1; irregular */
             case 12:
                 /* switch 1 */
-                if (((u8) temp_r0_2 != 0x2F) && ((u8) temp_r0_2 != 3)) {
+                s32 h2 = (u8) temp_r0_2 != 3;
+                if (((u8) temp_r0_2 != 0x3) && (h2)) {
                     goto loop_3;
                 }
                 break;
             default:
-                if ((M2C_FIELD(arg1_c0, u8 *, 0x20)) == 0x2F) {
+                if ((M2C_FIELD(arg1_c0, u8 *, 0x20)) == 0x3) {
                 case 47:
                     /* switch 1 */
-                    if (((u8) temp_r0_2 != 0) && ((u8) temp_r0_2 != 3)) {
+                    if ((temp_r0_2 & 0xff != 0) && ((u8) temp_r0_2 != 3)) {
                         goto loop_3;
                     }
                 }
@@ -137,20 +138,23 @@ loop_3:
         u8* a_78 = arg1_c0;
         temp_r0_4 = M2C_FIELD(a_78, u8 *, 0x20);
         temp_r0_4_c = temp_r0_4;
+        
         switch (temp_r0_4_c) {
             /* switch 2; irregular */
         case 13:
             /* switch 2 */
-            if ((var_r1 != 0) && (var_r1 != 3)) {
+            if (((s8)var_r1 != 0) && (var_r1 != 3)) {
                 goto block_35;
             }
             break;
         case 12:
             /* switch 2 */
-            if ((var_r1 != 0x2F) && (var_r1 != 3)) {
+            bool h1 = (s8)var_r1 != 0;
+            bool h3 = var_r1 != 3;
+            if ((var_r1 != 0x2F) && (h3)) {
                 goto block_35;
             }
-            if ((temp_r0_4 == 0x2F) && (var_r1 != 0) && (var_r1 != 3)) {
+            if ((temp_r0_4 == 0x2F) && (h1) && (var_r1 != 3)) {
 block_35:
                 if (sub_DllPuzzle_000002B8(0x64) < 0x32) {
                     var_r1 = 0;

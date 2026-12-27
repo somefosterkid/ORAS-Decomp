@@ -68,10 +68,11 @@ extern "C" int sub_DllTitle_00019170(Unk_DllTitle_this_000108B8 *self)
             if (sub_DllTitle_000108B8(self) == 0) {
                 return 0x44;
             }
-            if (self->m_reader->Skip(0) == 0) {
+            Unk_DllTitle_this_000108B8 * h0_0 = self;
+            if (h0_0->m_reader->Skip(0) == 0) {
                 return 0x80;
             }
-            return self->m_148F ? 0 : 2;
+            return h0_0->m_148F ? 0 : 2;
         }
         Reset(self);
         if (self->m_reader->Skip(0) != 0) {
@@ -81,15 +82,15 @@ extern "C" int sub_DllTitle_00019170(Unk_DllTitle_this_000108B8 *self)
     }
     if (self->m_148F) {
         if (self->m_147C != 0) {
-            if (self->m_148D) {
-                if (size > self->m_147C) {
+            if (!(self->m_148D)) {
+                if (self->m_147C != size) {
                     if (self->m_message != 0) {
                         self->m_message("...", size, self->m_147C);
                     }
                     Reset(self);
                     return 0x49;
                 }
-            } else if (self->m_147C != size) {
+            } else if (size > self->m_147C) {
                 if (self->m_message != 0) {
                     self->m_message("...", size, self->m_147C);
                 }
@@ -133,14 +134,16 @@ extern "C" int sub_DllTitle_00019170(Unk_DllTitle_this_000108B8 *self)
     }
     pos = 0;
     if (size > 0xE) {
+        Unk_DllTitle_this_000108B8 * h0_1 = self;
         if (ReadSync(self, data, time, packetSize)) {
             if (packetSize < 0x10) {
                 Reset(self);
                 return 0x49;
             }
+            u64 h0 = time;
             if (time != 0) {
                 if (self->m_total != 0 && self->m_perStep == 0) {
-                    self->m_perStep = time - self->m_total;
+                    self->m_perStep = h0 - self->m_total;
                 }
                 self->m_total = time;
                 if (sub_DllTitle_000109FC(self) == 0) {
@@ -153,9 +156,9 @@ extern "C" int sub_DllTitle_00019170(Unk_DllTitle_this_000108B8 *self)
             if (self->m_147C != packetSize) {
                 bool grown = self->m_147C < packetSize;
                 self->m_147C = packetSize;
-                if (self->m_reader->SetPacketSize(self->m_147C) == 0) {
-                    if (self->m_message != 0) {
-                        self->m_message("...");
+                if (h0_1->m_reader->SetPacketSize(h0_1->m_147C) == 0) {
+                    if (h0_1->m_message != 0) {
+                        h0_1->m_message("...");
                     }
                     return 0x42;
                 }

@@ -1,3 +1,4 @@
+//@flags: fpreg
 //! DllPokeList:0x0000F438 sub_DllPokeList_0000F438
 #include "types.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
@@ -100,7 +101,7 @@ extern s32 data_DllPokeList_00012A84;
 extern s32 data_DllPokeList_00012AB0;
 extern s32 data_DllPokeList_00012ADC;
 
-extern "C" void sub_DllPokeList_0000F438(u8 * arg2, s32 arg3, s32 arg0, void * arg1) {
+extern "C" void sub_DllPokeList_0000F438(void * arg1, s32 arg3, s32 arg0, u8 * arg2) {
     s32 temp_r0_10;
     s32 temp_r0_12;
     s32 temp_r0_2;
@@ -111,11 +112,9 @@ extern "C" void sub_DllPokeList_0000F438(u8 * arg2, s32 arg3, s32 arg0, void * a
     s32 var_r2;
     u8 temp_r0;
     u8 *temp_r0_11;
-    u8 *temp_r0_13;
     u8 *temp_r0_3;
     u8 *temp_r0_5;
     u8 *temp_r0_7;
-    u8 *temp_r0_9;
     u8 *var_r3;
     temp_r0 = M2C_FIELD(arg0, u8 *, 0);
     switch (temp_r0) {
@@ -161,12 +160,12 @@ extern "C" void sub_DllPokeList_0000F438(u8 * arg2, s32 arg3, s32 arg0, void * a
         if (temp_r0_8 == 0) {
             return;
         }
-        temp_r0_9 = sub_DllPokeList_0000662C(temp_r0_8, M2C_FIELD(arg2, s32 *, 0x50));
+        u8 *temp_r0_9 = sub_DllPokeList_0000662C(temp_r0_8, M2C_FIELD(arg2, s32 *, 0x50));
         s32 first1 = (s32) M2C_FIELD(&data_DllPokeList_00011338, s32 *, 0);
         s32 first2 = (s32) M2C_FIELD(&data_DllPokeList_00011338, s32 *, 4);
         M2C_FIELD(temp_r0_9, s32 **, 0) = &data_DllPokeList_00012AB0;
-        M2C_FIELD(temp_r0_9, s8 *, 0x36) = 0;
-        M2C_FIELD(temp_r0_9, s32 *, 0x38) = first1;
+        { s8 *at_2 = &M2C_FIELD(temp_r0_9, s8 *, 0x36); *at_2  = 0;
+         }M2C_FIELD(temp_r0_9, s32 *, 0x38) = first1;
         M2C_FIELD(((u8 *) (temp_r0_9 + 0x38)), s32 *, 4) = first2;
         M2C_FIELD(((u8 *) (temp_r0_9 + 0x38)), s32 *, 8) = 0;
         return;
@@ -193,8 +192,8 @@ extern "C" void sub_DllPokeList_0000F438(u8 * arg2, s32 arg3, s32 arg0, void * a
         if (temp_r0_12 == 0) {
             return;
         }
-        temp_r0_13 = sub_DllPokeList_0000662C(temp_r0_12, M2C_FIELD(arg2, s32 *, 0x50));
-        var_r3 = temp_r0_13 + 0x38;
+        u8 *temp_r0_13 = sub_DllPokeList_0000662C(temp_r0_12, M2C_FIELD(arg2, s32 *, 0x50));
+        var_r3 = temp_r0_13 + 0x40;
         M2C_FIELD(temp_r0_13, s32 **, 0) = &data_DllPokeList_00012ADC;
         M2C_FIELD(temp_r0_13, s8 *, 0x36) = 0;
         var_r1 = M2C_FIELD(&data_DllPokeList_00011340, s32 *, 0);

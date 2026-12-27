@@ -89,14 +89,17 @@ static inline s32 ihget_ub_main_003BAF14_3_c(u8 * p) { return M2C_FIELD(p, s32 *
 extern "C" void sub_main_003BAF14(u8 *arg0, u32 arg1, u32 arg2) {
     u8 *arg0_s = arg0;
     u8 *arg0_s_s = arg0_s;
-    u32 arg2_c = arg2;
+    arg2 = arg2;
     u8 *var_r0;
-    M2C_FIELD(arg0_s, s32 *, 0x6C) = (s32) (ihget_ub_main_003BAF14_0_c(arg0_s) | 2);
+    s32 h0_0 = (s32) (ihget_ub_main_003BAF14_0_c(arg0_s) | 2);
+    M2C_FIELD(arg0_s, s32 *, 0x6C) = h0_0;
     var_r0 = (u8 *) (ihget_ub_main_003BAF14_1_c(arg0_s) - ihget_ub_main_003BAF14_2_c(arg0_s_s));
     for (;;) {
         u8 * val = (arg0_s_s + 0x3C);
-        if (var_r0 != (val - ihget_ub_main_003BAF14_2_c(arg0_s_s))) {
-            if ((ihget_ub_main_003BAF14_3_c(var_r0) != 0) && (((arg1 | arg2_c) == 0) || ((arg1 <= (u32) var_r0) && ((u32) var_r0 < arg2_c)))) {
+        u8 * h2 = val - ihget_ub_main_003BAF14_2_c(arg0_s_s);
+        u32 h1 = arg2;
+        if (var_r0 != (h2)) {
+            if ((ihget_ub_main_003BAF14_3_c(var_r0) != 0) && (((h1 | arg1) == 0) || ((arg1 <= (u32) var_r0) && ((u32) var_r0 < h1)))) {
                 (*M2C_FIELD(var_r0, s32 (***)(), 0))();
                 var_r0 = (u8 *) (ihget_ub_main_003BAF14_1_c(arg0_s_s) - ihget_ub_main_003BAF14_2_c(arg0_s_s));
             } else {

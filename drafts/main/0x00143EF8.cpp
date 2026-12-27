@@ -14,7 +14,7 @@ extern "C" void sub_main_00143EF8(Unk_main_vtable_005D4CA4 *param_1,int param_2)
   bool in_ZR;
   
   if (!in_ZR) {
-    sub_main_00133634(param_1, param_1->unk_4 + param_2 + -4);
+    sub_main_00133634(param_1, static_cast<u8 *>(static_cast<void *>(&param_1->m_4)) + param_2 + -4);
   }
   _ZN2nn3nex14RecursiveMutex6UnlockEv();
   return;

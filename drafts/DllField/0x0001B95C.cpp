@@ -1,4 +1,3 @@
-//@flags: fpreg
 //! DllField:0x0001B95C sub_DllField_0001B95C
 #include "types.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
@@ -105,6 +104,8 @@ extern FieldEntry data_DllField_000F1E24[];
 extern "C" void sub_DllField_0001B95C(u8 *arg0, s32 arg1) {
     u16 temp_r0;
     u32 var_r4;
+  u8 * arg0_l = arg0;
+  s32 arg1_l = arg1;
     u16 var_r5 = 0;
     u32 temp_r0_2;
     u32 temp_r0_3;
@@ -114,43 +115,65 @@ extern "C" void sub_DllField_0001B95C(u8 *arg0, s32 arg1) {
     u8 *p6;
     u8 temp_r0_4;
     FieldEntry *temp_r6;
-
     var_r4 = 0;
 loop_1:
     temp_r6 = &data_DllField_000F1E24[var_r4];
-    temp_r0 = (u16) var_r4;
+    {
+        u32 var_r4_in = var_r4;
+        temp_r0 = (u16) var_r4_in;
+    }
     if (!((u32) temp_r0 < 0x4CU)) {
-      sub_DllField_00000330(0, 0, 0);
-      var_r5 = 0;
-      goto block_4;
+        sub_DllField_00000330(0, 0, 0);
+        var_r5 = 0;
+        goto block_4;
     }
     var_r5 = data_DllField_000F1E24[temp_r0].id;
 block_4:
     u16 a_72 = var_r5;
-    temp_r0_2 = sub_DllField_0008D428(arg0, a_72);
-    if (temp_r0_2 == -1U) goto block_17;
-    if (temp_r0_2 >= 0x5AU) goto block_19;
-    p3 = M2C_FIELD(arg0, u8 **, 0) + temp_r0_2;
-    if (p3 == 0) goto block_17;
-    if (!(*p3 & 1)) goto block_17;
+    temp_r0_2 = sub_DllField_0008D428(arg0_l, a_72);
+    if (temp_r0_2 == -1U) {
+        goto block_17;
+    }
+    if (temp_r0_2 >= 0x5AU) {
+        goto block_19;
+    }
+    p3 = M2C_FIELD(arg0_l, u8 **, 0) + temp_r0_2;
+    if (p3 == 0) {
+        goto block_17;
+    }
+    if (!(*p3 & 1)) {
+        goto block_17;
+    }
     temp_r0_4 = temp_r6->kind;
     if (!(temp_r0_4 == 1)) {
-      if (temp_r0_4 == 3) goto block_12;
-      goto block_17;
+        if (temp_r0_4 == 3) {
+            goto block_12;
+        }
+        goto block_17;
     }
-    if (temp_r6->key != arg1) goto block_17;
+    if (temp_r6->key != arg1_l) {
+        goto block_17;
+    }
 block_12:
-    if (!(sub_DllField_00000BF8(0x64) >= (u32) M2C_FIELD(arg0, u32 *, 0x10))) {
-      temp_r0_5 = sub_DllField_0008D428(arg0, var_r5);
-      if (temp_r0_5 == -1U) goto block_19;
-      if (temp_r0_5 >= 0x5AU) goto block_19;
-      p6 = M2C_FIELD(arg0, u8 **, 0) + temp_r0_5;
-      if (p6 == 0) goto block_17;
-      *p6 = (u8) (*p6 | 2);
+    if (!(sub_DllField_00000BF8(0x64) >= (u32) M2C_FIELD(arg0_l, u32 *, 0x10))) {
+        temp_r0_5 = sub_DllField_0008D428(arg0_l, var_r5);
+        if (temp_r0_5 == -1U) {
+            goto block_19;
+        }
+        if (temp_r0_5 >= 0x5AU) {
+            goto block_19;
+        }
+        p6 = M2C_FIELD(arg0_l, u8 **, 0) + temp_r0_5;
+        if (p6 == 0) {
+            goto block_17;
+        }
+        *p6 = (u8) (*p6 | 2);
     }
 block_17:
     var_r4 += 1;
-    if (var_r4 < 0x4CU) goto loop_1;
+    if (var_r4 < 0x4CU) {
+        goto loop_1;
+    }
     return;
 block_19:
     sub_DllField_00000330(0, 0, 0);

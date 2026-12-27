@@ -49,7 +49,8 @@ extern "C" void sub_DllTownmap_00000C3C(TownmapFlow *self) {
                 break;
             }
         case 2:
-            self->m_18->m_d4 = 3;
+            TownmapFlowOwner * h2 = self->m_18;
+            h2->m_d4 = 3;
             return;
         case 5:
         case 6:
@@ -70,12 +71,14 @@ extern "C" void sub_DllTownmap_00000C3C(TownmapFlow *self) {
                 }
             }
         }
-        self->m_18->m_d4 = 2;
+        TownmapFlowOwner * h0 = self->m_18;
+        h0->m_d4 = 2;
         return;
     }
+    TownmapFlowOwner * h1 = self->m_18;
     {
         s32 zero = 0;
-        self->m_18->m_d4 = zero;
+        h1->m_d4 = zero;
     }
     return;
 }

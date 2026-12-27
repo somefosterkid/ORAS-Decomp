@@ -90,29 +90,43 @@ extern "C" s32 sub_0017A868(s32 *, s32 *, u8 *);
 static __forceinline void Call1(s32 * a0, s32 * a1, u8 * a2) { sub_0017A868(a0, a1, a2); }
 static __forceinline void Piece1(s32 *arg0, u8 *var_r5) { Call1(arg0 + 2, arg0 + 3, var_r5); }
 extern "C" u8 *sub_main_003C54D8(s32 *arg0, u8 *arg1, s32 arg2) {
+    s32 h8 = 0x2C;
     u8 *var_r5;
-    u8 * temp_r0 = _Z12sub_001235A8jPv(0x2C, *arg0);
+    s32 h12 = (u8)h8;
+    u8 * temp_r0 = _Z12sub_001235A8jPv((u8)h12, *arg0);
+    u8 * h0 = temp_r0;
+    u8 * h2 = temp_r0;
+    arg0 = arg0;
+    u8 * h5 = temp_r0;
+    u8 * h6 = temp_r0;
+    u8 * h9 = temp_r0;
     if (temp_r0 == 0) {
         var_r5 = 0;
     } else {
         M2C_FIELD(temp_r0, s32 *, 0) = 0;
         M2C_FIELD(temp_r0, s32 *, 4) = 0;
-        M2C_FIELD((temp_r0 + 4), u8 **, 4) = arg1;
+        u8 * h11 = arg1;
+        M2C_FIELD((temp_r0 + 4), u8 **, 4) = h11;
         var_r5 = temp_r0;
         M2C_FIELD(temp_r0, s32 **, 0x24) = arg0;
         M2C_FIELD((temp_r0 + 0x24), s32 *, 4) = arg2;
         M2C_FIELD(temp_r0, s8 *, 0x10) = 0;
         M2C_FIELD(temp_r0, s32 *, 0x14) = 0;
-        M2C_FIELD(temp_r0, s8 *, 0x1C) = 0;
-        M2C_FIELD(temp_r0, s8 *, 0x1D) = 0;
-        u8 * arg1_in = arg1;
-        M2C_FIELD(temp_r0, s32 *, 0xC) = (s32) (arg1_in + 4);
-        M2C_FIELD(temp_r0, s32 *, 0x20) = (s32) M2C_FIELD(arg1_in, s32 *, 4);
-        u8 * temp_r1 = M2C_FIELD(temp_r0, u8 * *, 0xC) + 4;
-        M2C_FIELD(temp_r0, s32 *, 0xC) = (s32) (temp_r1 + 4);
-        M2C_FIELD(temp_r0, s32 *, 0x18) = (s32) M2C_FIELD(temp_r1, s32 *, 4);
-        M2C_FIELD(temp_r0, s32 *, 0xC) = (s32) (M2C_FIELD(temp_r0, s32 *, 0xC) + 4);
-    }
+        u8 * h3 = temp_r0;
+        s32 h1 = (s32) (h11 + 4);
+        M2C_FIELD(h5, s8 *, 0x1C) = 0;
+        M2C_FIELD(h6, s8 *, 0x1D) = 0;
+        M2C_FIELD(h2, s32 *, 0xC) = h1;
+        M2C_FIELD(h9, s32 *, 0x20) = (s32) M2C_FIELD(h11, s32 *, 4);
+        u8 * temp_r1 = M2C_FIELD(h3, u8 * *, 0xC) + 4;
+        s32 h7 = (s32) (temp_r1 + 4);
+        h9 = h3;
+        M2C_FIELD(h9, s32 *, 0xC) = h7;
+        u32 h4 = M2C_FIELD(temp_r1, s32 *, 4);
+        { s32 *g_18 = &M2C_FIELD(h9, s32 *, 0x18); (*g_18) = (s32) h4;
+        M2C_FIELD(h0, s32 *, 0xC) = (s32) (M2C_FIELD(h0, s32 *, 0xC) + 4); }
+}
+    var_r5 = var_r5;
     Piece1(arg0, var_r5);
     return var_r5;
 }

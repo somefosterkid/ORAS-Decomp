@@ -55,9 +55,11 @@ extern "C" Unk_sub_main_00393658_Camera *sub_main_00393658(nw::os::IAllocator *a
     }
     Unk_CameraBuilder *b_in = Step1(view, b);
     b_in->m_proj.Reset(proj);
-    Unk_sub_main_00393658_Camera *camera = sub_main_003156BC(b_in, allocator);
+    Unk_CameraBuilder * h0 = b_in;
+    Unk_sub_main_00393658_Camera *camera = sub_main_003156BC(h0, allocator);
     sub_main_00315AD4(&builder);
-    Vec3 pos = *position;
+    const Vec3 * h1 = position;
+    Vec3 pos = *h1;
     camera->m_4C[0][3] = pos.x;
     camera->m_4C[1][3] = pos.y;
     camera->m_4C[2][3] = pos.z;

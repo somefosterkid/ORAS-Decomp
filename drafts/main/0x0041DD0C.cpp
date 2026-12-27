@@ -1,3 +1,4 @@
+//@flags: fpreg
 //! 0x0041DD0C sub_main_0041DD0C
 #include "types.h"
 #include "main/Unk_main_flow_0041D99C_A0.h"
@@ -6,16 +7,17 @@
 
 extern "C" u8 data_005F4548[];
 extern "C" void *sub_main_0043D6EC(void *obj);
-extern "C" __softfp void sub_main_0047D1BC(Unk_47CF00_Set *self, Unk_47CF00_Heap *heap, void *a, void *b, u32 id, f32 f);
+extern "C" __softfp void sub_main_0047D1BC(Unk_47CF00_Set *self, Unk_47CF00_Heap *heap, void *a, void *b, u32 id, void *f);
 extern "C" s32 sub_main_0047D270(Unk_47CF00_Set *self, Unk_47CF00_Heap *heap, void *a, void *b, void *found);
 // the record argument is a pointer (r1 = sp); the header's s32 a1 is not included here
 extern "C" s32 sub_main_004A5A70(s32 a0, Unk_sub_main_0041DD0C_Info *a1, const void *a2);
 
 static __forceinline void Step1(Unk_sub_main_0041DD0C_Info info) { if ( info . m_4 == - 1 ) { info . m_4 = 6 ; info . m_1A = 0xD5 ; } }
 extern "C" __softfp void sub_main_0041DD0C(Unk_main_flow_0041D99C_A0 *self, Unk_47CF00_Heap *heap, void *a, void *b,
-                                           const Unk_sub_main_0041DD0C_Src *src, f32 f, void *obj)
+                                           const Unk_sub_main_0041DD0C_Src *src, void *f, void *obj)
 {
     Unk_main_flow_0041D99C_A0 *self_s = self;
+    Unk_main_flow_0041D99C_A0 *self_s_s = self_s;
     void *data = src->m_4;
     switch (src->m_0) {
     default:
@@ -25,7 +27,7 @@ extern "C" __softfp void sub_main_0041DD0C(Unk_main_flow_0041D99C_A0 *self, Unk_
         if (obj) {
             void *found = sub_main_0043D6EC(obj);
             if (found) {
-                sub_main_0047D270(static_cast<Unk_47CF00_Set *>(self_s->m_4), heap, a, b, found);
+                sub_main_0047D270(static_cast<Unk_47CF00_Set *>(self_s_s->m_4), heap, a, b, found);
                 return;
             }
         }

@@ -27,7 +27,7 @@ static void sub_main_00377E54_body(int *param_1, u8 *param_2, undefined4 param_3
     piVar3 = (int *)sub_main_00394A44();
   }
   (**(code **)(*piVar3 + 0x30))(piVar3,param_2,param_3);
-  (*(Vf60Fn *)(*param_1 + 0x60))(param_1,param_2,piVar3,1,param_4,param_5,param_6);
+  (*(Vf60Fn *) ( * ( u8 * * ) param_1 + 0x60))(param_1,param_2,piVar3,1,param_4,param_5,param_6);
   return;
 }
 

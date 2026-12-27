@@ -1,9 +1,13 @@
+//@flags: fpreg
 //! DllFieldEventPlayer:0x00000830 sub_DllFieldEventPlayer_00000830
 #include "types.h"
-//m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
-typedef long long s64;
-typedef unsigned long long u64;
-typedef double f64;
+#include "DllFieldEventPlayer/Unk_DllFieldEventPlayer_vtable_000042C0.h"
+#include "DllFieldEventPlayer/Unk_DllFieldEventPlayer_CycleCtx.h"
+#include "DllFieldEventPlayer/sub_DllFieldEventPlayer_00000190.h"
+#include "DllFieldEventPlayer/sub_DllFieldEventPlayer_00000198.h"
+#include "DllFieldEventPlayer/sub_DllFieldEventPlayer_000001A0.h"
+#include "DllFieldEventPlayer/sub_DllFieldEventPlayer_000001A8.h"
+#include "DllFieldEventPlayer/sub_DllFieldEventPlayer_000001F8.h"
 /*
  * This header contains macros emitted by m2c in "valid syntax" mode,
  * which can be enabled by passing `--valid-syntax` on the command line.
@@ -26,8 +30,7 @@ typedef s64 M2C_UNK64;
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 
 /* Bitwise (reinterpret) cast */
-template <class T, class U> static inline T M2C_bitcast(U x) { return sizeof(T) == sizeof(U) ? *(T *)&x : (T)x; }
-#define M2C_BITWISE(type, expr) (M2C_bitcast<type>(expr))
+#define M2C_BITWISE(type, expr) ((type)(expr))
 
 /* Unaligned reads */
 #define M2C_LWL(expr) (expr)
@@ -48,20 +51,18 @@ template <class T, class U> static inline T M2C_bitcast(U x) { return sizeof(T) 
 #define M2C_PREFETCH(addr) (0)
 #define M2C_PREFETCH_STORE(addr) (0)
 
-static inline u32 M2C_ror(u32 x, u32 s) { return (x >> (s & 31)) | (x << ((32 - s) & 31)); }
-static inline u32 M2C_rev16(u32 x) { return ((x >> 8) & 0x00FF00FFU) | ((x << 8) & 0xFF00FF00U); }
 #define GLUE_F64(a, b) (0.0)
-#define MULT_HI(a, b) ((s32) (((s64) (s32) (a) * (s32) (b)) >> 32))
-#define MULTU_HI(a, b) ((u32) (((u64) (u32) (a) * (u32) (b)) >> 32))
+#define MULT_HI(a, b) (0)
+#define MULTU_HI(a, b) (0)
 #define DMULT_HI(a, b) (0)
 #define DMULTU_HI(a, b) (0)
-#define CLZ(x) ((u32) __clz((u32) (x)))
+#define CLZ(x) (0)
 #define REVERSE_BITS(x) (0)
-#define ROTATE_RIGHT(x, shift) M2C_ror((u32) (x), (u32) (shift))
-#define ARM_RRX(x, carry) ((u32) (((u32) (x) >> 1) | ((u32) (carry) << 31)))
-#define BSWAP32(x) ((u32) __rev((u32) (x)))
-#define BSWAP16(x) ((s16) M2C_rev16((u32) (x)))
-#define BSWAP16X2(x) M2C_rev16((u32) (x))
+#define ROTATE_RIGHT(x, shift) (0)
+#define ARM_RRX(x, carry) (0)
+#define BSWAP32(x) (0)
+#define BSWAP16(x) (0)
+#define BSWAP16X2(x) (0)
 
 /* Carry/overflow bits from partially-implemented instructions */
 #define M2C_CARRY 0
@@ -83,74 +84,55 @@ static inline u32 M2C_rev16(u32 x) { return ((x >> 8) & 0x00FF00FFU) | ((x << 8)
 #define M2C_CMP_STR(a, b) (0)
 #define M2C_TAS_B(a) (0)
 
+extern "C" void sub_DllFieldEventPlayer_000001E0(Unk_sub_main_003C8288_Arg0 *a0);
+extern "C" void sub_DllFieldEventPlayer_000001B8(s32 a0, s32 a1, s32 a2, s32 a3);
+extern "C" void sub_DllFieldEventPlayer_00000208(s32 a0);
 
-extern "C" s32 sub_DllFieldEventPlayer_00000190(s32);
-extern "C" s32 sub_DllFieldEventPlayer_00000198(u8 **, int, int);
-extern "C" s32 sub_DllFieldEventPlayer_000001A0(void);
-extern "C" s32 sub_DllFieldEventPlayer_000001A8(s32, int, u8);
-extern "C" s32 sub_DllFieldEventPlayer_000001B8(int, int, int, int);
-extern "C" s32 sub_DllFieldEventPlayer_000001E0(s32);
-extern "C" s32 sub_DllFieldEventPlayer_000001F8(s32);
-extern "C" s32 sub_DllFieldEventPlayer_00000208(s32);
-
-
-
-
-
-
-
-
-extern "C" s32 sub_DllFieldEventPlayer_00000830(u8 *arg0, u8 *arg1) {
-    s32 temp_r7;
-    u32 temp_r1;
-    u8 **temp_r0;
-    u8 **temp_r5;
-    u8 **temp_r6;
-
-    temp_r1 = M2C_FIELD(arg0, u32 *, 0x18);
-    temp_r0 = M2C_FIELD(arg0, u8 ***, 0x1C);
-    temp_r7 = M2C_FIELD(temp_r0, s32 *, 0xC);
-    switch (temp_r1) {
-    case 0: goto sw0_0;
-    case 1: goto sw0_1;
-    case 2: goto sw0_2;
-    case 3: goto sw0_3;
-    case 4: goto sw0_4;
-    case 5: goto sw0_5;
-    default: goto block_2;
+// EventPlayerCycleOff object (42C0): state at +0x18, player at +0x1c; ctx is the event context
+extern "C" s32 sub_DllFieldEventPlayer_00000830(Unk_DllFieldEventPlayer_vtable_000042C0 *self, Unk_DllFieldEventPlayer_CycleCtx *ctx)
+{
+    FieldGameSys *gameSys = self->m_1c->m_c;
+    switch (self->m_18) {
+    case 0:
+        sub_DllFieldEventPlayer_000001E0(ctx->m_1c->m_24);
+        self->m_18++;
+        // falls through into case 1
+    case 1: {
+        Unk_DllFieldEventPlayer_vtable_000042C0_Poly *player = self->m_1c;
+        player->vf3(sub_DllFieldEventPlayer_00000190(gameSys), 0);
+        sub_DllFieldEventPlayer_00000198(self->m_1c, 0, 1);
+        sub_DllFieldEventPlayer_000001A8(gameSys, 0xF8, self->m_20);
+        self->m_18++;
+        break;
     }
-block_2:
-    goto block_17;
-sw0_0:
-    sub_DllFieldEventPlayer_000001E0(M2C_FIELD(M2C_FIELD(arg1, u8 **, 0x1C), s32 *, 0x24));
-    M2C_FIELD(arg0, u32 *, 0x18) = (u32) (M2C_FIELD(arg0, u32 *, 0x18) + 1);
-sw0_1:
-    temp_r5 = M2C_FIELD(arg0, u8 ***, 0x1C);
-    M2C_FIELD(M2C_FIELD(temp_r5, u8 **, 0), s32 (**)(u8 **, s32, s32), 0xC)(temp_r5, sub_DllFieldEventPlayer_00000190(temp_r7), 0);
-    sub_DllFieldEventPlayer_00000198(M2C_FIELD(arg0, u8 ***, 0x1C), 0, 1);
-    sub_DllFieldEventPlayer_000001A8(temp_r7, 0xF8, M2C_FIELD(arg0, u8 *, 0x20));
-    goto block_13;
-sw0_2:
-    if (sub_DllFieldEventPlayer_000001F8(temp_r7) == 0) goto block_17;
-    if (M2C_FIELD(M2C_FIELD(arg0, u8 ***, 0x1C), u8 *, 0x24) != 0) goto block_17;
-block_13:
-    M2C_FIELD(arg0, u32 *, 0x18) = (u32) (M2C_FIELD(arg0, u32 *, 0x18) + 1);
-    goto block_17;
-sw0_3:
-    sub_DllFieldEventPlayer_000001A0();
-    goto block_13;
-sw0_4:
-    sub_DllFieldEventPlayer_000001B8(0xA00B1, 0, -1, 0);
-    temp_r6 = M2C_FIELD(arg0, u8 ***, 0x1C);
-    M2C_FIELD(M2C_FIELD(temp_r6, u8 **, 0), s32 (**)(u8 **, s32, s32), 0xC)(temp_r6, sub_DllFieldEventPlayer_00000190(temp_r7), 0);
-    sub_DllFieldEventPlayer_00000198(M2C_FIELD(arg0, u8 ***, 0x1C), 0xB, 1);
-    sub_DllFieldEventPlayer_00000208(M2C_FIELD(M2C_FIELD(arg1, u8 **, 0x48), s32 *, 0x1D0));
-    goto block_13;
-sw0_5:
-    if (M2C_FIELD(temp_r0, u8 *, 0x24) == 0xB) goto block_18;
-block_17:
+    case 2:
+        if (!sub_DllFieldEventPlayer_000001F8(gameSys)) {
+            return 0;
+        }
+        if (self->m_1c->m_24 != 0) {
+            return 0;
+        }
+        self->m_18++;
+        break;
+    case 3:
+        sub_DllFieldEventPlayer_000001A0(self->m_1c);
+        self->m_18++;
+        break;
+    case 4: {
+        sub_DllFieldEventPlayer_000001B8(0xA00B1, 0, -1, 0);
+        Unk_DllFieldEventPlayer_vtable_000042C0_Poly *player = self->m_1c;
+        player->vf3(sub_DllFieldEventPlayer_00000190(gameSys), 0);
+        sub_DllFieldEventPlayer_00000198(self->m_1c, 0xB, 1);
+        sub_DllFieldEventPlayer_00000208(M2C_FIELD(M2C_FIELD(ctx, u8 **, 0x48), s32 *, 0x1D0));
+        self->m_18++;
+        break;
+    }
+    case 5:
+        if (self->m_1c->m_24 == 0xB) {
+            sub_DllFieldEventPlayer_000001A0(self->m_1c);
+            return 1;
+        }
+        break;
+    }
     return 0;
-block_18:
-    sub_DllFieldEventPlayer_000001A0();
-    return 1;
 }

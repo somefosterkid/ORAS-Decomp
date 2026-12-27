@@ -85,13 +85,19 @@ static __forceinline bool CheckPartner(Unk_DllBattle_000D2354_Self *self, u32 po
 extern "C" void sub_DllBattle_000D2354(Unk_DllBattle_000D2354_Self *self, Unk_DllBattle_000D2354_Out *out,
                                        u32 pos, bool flag)
 {
-    Unk_DllBattle_000D2354_Module *module;
+    Unk_DllBattle_000D2354_Self * h3;
+    Unk_DllBattle_000D2354_Self * h6;
     Unk_DllBattle_000D2354_Out *out_c = out;
     bool flag_l = flag;
-    u32 pos_l = pos;
-    out_c->m_0 = IsKind123(self->m_1d);
-    out_c->m_1 = sub_DllBattle_00001F40(GetPoke(self, pos_l)->GetCore()) != 0;
-    out_c->m_3 = !flag_l;
+    u32 h0 = pos;
+    Unk_DllBattle_000D2354_Module *module;
+    u32 pos_l = h0;
+    Unk_DllBattle_000D2354_Self * h2 = self;
+    h6 = self;
+    out_c->m_0 = IsKind123(h6->m_1d);
+    out_c->m_1 = sub_DllBattle_00001F40(GetPoke(h2, pos_l)->GetCore()) != 0;
+    bool h1 = flag_l;
+    out_c->m_3 = !h1;
     Unk_main_vtable_005DE89C *core = GetPoke(self, pos_l)->GetCore();
     {
         module = self->m_14;
@@ -104,15 +110,19 @@ extern "C" void sub_DllBattle_000D2354(Unk_DllBattle_000D2354_Self *self, Unk_Dl
     out_c->m_8 = pos_l != 2;
     out_c->m_9 = CheckPartner(self, pos_l, 2);
     out_c->m_a = pos_l != 1;
-    out_c->m_b = CheckPartner(self, pos_l, 1);
+    Unk_DllBattle_000D2354_Self * h7 = self;
+    out_c->m_b = CheckPartner(h7, pos_l, 1);
     out_c->m_c = !sub_DllBattle_00063DCC(GetPoke(self, pos_l));
     if (out_c->m_5 == 1) {
         out_c->m_d = 4;
     } else {
-        u32 v = self->m_31[pos_l];
-        out_c->m_d = v;
+        h3 = self;
+        Unk_DllBattle_000D2354_Self * h4 = h3;
+        u32 v = h4->m_31[pos_l];
+        Unk_DllBattle_000D2354_Out * h5 = out_c;
+        h5->m_d = v;
         if (v == 4) {
-            out_c->m_d = 0;
+            h5->m_d = 0;
         }
     }
     out_c->m_e = self->m_1f;

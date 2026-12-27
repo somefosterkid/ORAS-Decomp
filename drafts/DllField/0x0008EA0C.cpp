@@ -51,9 +51,10 @@ extern "C" void sub_DllField_0008EA0C(f32 a, f32 b, Unk_DllField_Heading_0008EA0
         self->m_0 = sub_DllField_00000B88(&way);
         n = sub_DllField_00000B78(0);
         dot = n->x * way.x + n->y * way.y + n->z * way.z;
+        s32 h0 = (s32)FloatBits(dot);
         side = n->z * way.x - n->x * way.z;
         self->m_4 = dot;
-        if ((s32)FloatBits(dot) >= 0x3F800000) {
+        if (h0 >= 0x3F800000) {
             angle = 0.0f;
         } else if (FloatBits(dot) >= 0xBF800000U) {
             angle = data_005A5730;

@@ -24,9 +24,11 @@ extern "C" void sub_DllBattle_000A6844(undefined4 param_1,int param_2,undefined4
         return;
     }
     if (ihget_lBattle_000A6844_0_c(iVar1) != 0) {
-        sub_DllBattle_000015A8(data_DllBattle_0000F474.m_8,param_1,ihget_lBattle_000A6844_1_c(iVar1),param_4);
+        int h0_1 = iVar1;
+        sub_DllBattle_000015A8(data_DllBattle_0000F474.m_8,param_1,ihget_lBattle_000A6844_1_c(h0_1));
         return;
     }
-    sub_DllBattle_00001568 (data_DllBattle_0000F474.m_8,param_1,ihget_lBattle_000A6844_2_c(iVar1),ihget_lBattle_000A6844_3_c(iVar1),0);
+    undefined4 h0_0 = ihget_lBattle_000A6844_2_c(iVar1);
+    sub_DllBattle_00001568 (data_DllBattle_0000F474.m_8,param_1,h0_0,ihget_lBattle_000A6844_3_c(iVar1),0);
 }
 

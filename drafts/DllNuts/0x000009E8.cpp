@@ -131,8 +131,9 @@ extern "C" void sub_DllNuts_000009E8(u8 *arg0, s32 arg1, s32 arg2) {
     u8 *temp_ip;
     s32 *temp_r2;
     u8 *temp_r5;
+    u8 * h10 = M2C_FIELD(M2C_FIELD(arg0, u8 **, 0), u8 **, 0x4C);
     u8 *temp_r7;
-    if (!((s32) M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, u8 **, 0), u8 **, 0x4C), s32 *, 4) < 0) && M2C_FIELD(arg0, s32 *, 0xA4) == -1) {
+    if (!((s32) M2C_FIELD(h10, s32 *, 4) < 0) && M2C_FIELD(arg0, s32 *, 0xA4) == -1) {
         var_r0 = 0;
         var_r2 = M2C_FIELD(arg0, s32 *, 0x98);
         if (M2C_FIELD(arg0, u8 *, 0x10) == 1) {
@@ -150,24 +151,31 @@ extern "C" void sub_DllNuts_000009E8(u8 *arg0, s32 arg1, s32 arg2) {
         if (!((s32) M2C_FIELD((((s32 *)((u8 *)&data_DllNuts_00009048 + ((M2C_FIELD(arg0, s32 *, 4)) * 0xF78) + (var_r2 * 0x2C)))), s32 *, 4) <= var_r0)) {
             for (;;) {
                 temp_r0 = sub_DllNuts_00000180(3);
-                if (M2C_FIELD((arg0 + (temp_r0 * 0x1C)), u8 *, 0x10) == 0 && temp_r0 != -1) {
+                s32 h1 = 0x9C;
+                s32 h8 = (u8)temp_r0;
+                if (M2C_FIELD((arg0 + ((s8)h8 * 0x1C)), u8 *, 0x10) == 0 && temp_r0 != -1) {
                     temp_r7 = arg0 + (temp_r0 * 0x1C);
                     count = &M2C_FIELD(temp_r7, s8 *, 0x10);
                     if ((*count) == 0) {
-                        var_r2_2 = M2C_FIELD(arg0, s32 *, 0x98);
-                        temp_r6 = M2C_FIELD(arg0, s32 *, 0xA0) + 1;
+                        s32 h2 = M2C_FIELD(arg0, s32 *, 4);
+                        s32 h4 = M2C_FIELD(arg0, s32 *, 4);
+                        s32 h7 = M2C_FIELD(arg0, s32 *, 4);
+                        u32 h12 = M2C_FIELD(arg0, s32 *, 0xA0) + 1;
+                        temp_r6 = h12;
                         M2C_FIELD(arg0, s32 *, 0xA0) = temp_r6;
+                        var_r2_2 = M2C_FIELD(arg0, s32 *, 0x98);
                         var_ip = var_r2_2;
-                        if ((M2C_FIELD(arg0, s32 *, 4)) == 3) {
-                            var_ip = *((s32 *)((u8 *)(&data_DllNuts_0000CE28) + (M2C_FIELD(arg0, s32 *, 0x9C) * 4)));
+                        if ((h7) == 3) {
+                            var_ip = *((s32 *)((u8 *)(&data_DllNuts_0000CE28) + (M2C_FIELD(arg0, s32 *, h1) * 4)));
                         }
-                        temp_r5 = (u8 *)((s32 *)((u8 *)(&data_DllNuts_00009048) + ((M2C_FIELD(arg0, s32 *, 4)) * 0xF78)));
+                        u8 * h6 = (u8 *)(&data_DllNuts_00009048) + ((h4) * 0xF78);
+                        temp_r5 = (u8 *)((s32 *)(h6));
                         temp_ip = temp_r5 + (var_ip * 0x2C);
                         temp_ip_in = temp_ip;
                         if (M2C_FIELD(temp_ip_in, s32 *, 4) == temp_r6) {
                             M2C_FIELD(arg0, s32 *, 0xA8) = temp_r0;
                         }
-                        if ((M2C_FIELD(arg0, s32 *, 4)) == 3) {
+                        if ((h2) == 3) {
                             var_r2_2 = *((s32 *)((u8 *)(&data_DllNuts_0000CE28) + (M2C_FIELD(arg0, s32 *, 0x9C) * 4)));
                         }
                         var_r0_2 = M2C_FIELD(arg0, s32 *, 0xB0);
@@ -190,8 +198,9 @@ extern "C" void sub_DllNuts_000009E8(u8 *arg0, s32 arg1, s32 arg2) {
                         if (!((s32) M2C_FIELD(temp_r2, s32 *, 4) < (s32) M2C_FIELD(arg0, s32 *, 0xA0))) {
                             var_r0_2 = 0xF;
                         }
+                        s32 h3 = (s32) M2C_FIELD(temp_ip, s32 *, 8);
                         M2C_FIELD(temp_r7, s32 *, 0x18) = var_r0_2;
-                        if (!((s32) M2C_FIELD(arg0, s32 *, 0xA0) < (s32) M2C_FIELD(temp_ip, s32 *, 8))) {
+                        if (!((s32) M2C_FIELD(arg0, s32 *, 0xA0) < h3)) {
                             M2C_FIELD(arg0, s32 *, 0xA4) = temp_r0;
                         }
                         for (;;) {
@@ -219,17 +228,22 @@ extern "C" void sub_DllNuts_000009E8(u8 *arg0, s32 arg1, s32 arg2) {
                     if (M2C_FIELD(arg0, s32 *, 0xA4) != -1) {
                         break;
                     }
+                    u8 * h5 = &M2C_FIELD(arg0, u8 *, 0x10);
+                    s32 * h11 = &M2C_FIELD(arg0, s32 *, 4);
                     var_r0_3 = 0;
-                    g_4 = &M2C_FIELD(arg0, s32 *, 4);
-                    temp_r2_2 = (*g_4);
-                    g_10 = &M2C_FIELD(arg0, u8 *, 0x10);
-                    if ((*g_10) == 1) {
+                    g_4 = h11;
+                    u32 h9 = *g_4;
+                    temp_r2_2 = (h9);
+                    g_10 = h5;
+                    s8 h0 = *g_10;
+                    if ((h0) == 1) {
                         var_r0_3 = 1;
                     }
                     if (M2C_FIELD(arg0, u8 *, 0x2C) == 1) {
                         var_r0_3 += 1;
                     }
-                    if (M2C_FIELD(arg0, u8 *, 0x48) == 1) {
+                    u8 h13 = M2C_FIELD(arg0, u8 *, 0x48);
+                    if (h13 == 1) {
                         var_r0_3 += 1;
                     }
                     var_r1 = M2C_FIELD(arg0, s32 *, 0x98);

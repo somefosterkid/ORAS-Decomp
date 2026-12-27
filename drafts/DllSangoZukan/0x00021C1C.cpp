@@ -22,7 +22,8 @@ extern "C" void sub_DllSangoZukan_00021C1C(Unk_DllSangoZukan_MotionToggle *self)
         if (sub_DllSangoZukan_000009D8(&self->m_614, &self->m_4c)) {
             if (!self->m_620 && sub_DllSangoZukan_000128E0(self->m_610, &req)) {
                 self->m_620 = 1;
-                self->m_624->m_b7 = (self->m_624->m_b7 & 0xFE) | 1;
+                s8 h0 = self->m_624->m_b7;
+                self->m_624->m_b7 = (h0 & 0xFE) | 1;
                 sub_DllSangoZukan_0001279C(self->m_610, &req, self->m_624, 0, 0);
             }
             return;

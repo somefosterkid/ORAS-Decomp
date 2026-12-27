@@ -48,8 +48,8 @@ extern "C" void sub_DllField_00083BD4(Mtx34 *pOut, bool clearTrans, f32 fx, f32 
     sinx = negx ? -sinx : sinx;
     siny = negy ? -siny : siny;
     sinz = negz ? -sinz : sinz;
-    f32 f1 = cosx * sinz;
-    f32 f2 = sinx * cosz;
+    ax = cosx * sinz;
+    rz = sinx * cosz;
     f32 f3 = sinx * sinz;
     f32 f4 = cosx * cosz;
     pOut->m[0][0] = cosz * cosy;
@@ -57,11 +57,11 @@ extern "C" void sub_DllField_00083BD4(Mtx34 *pOut, bool clearTrans, f32 fx, f32 
     pOut->m[2][0] = -siny;
     pOut->m[2][1] = sinx * cosy;
     pOut->m[2][2] = cosx * cosy;
-    pOut->m[0][1] = f2 * siny - f1;
-    pOut->m[1][2] = f1 * siny - f2;
+    pOut->m[0][1] = rz * siny - ax;
+    pOut->m[1][2] = ax * siny - rz;
     pOut->m[0][2] = f4 * siny + f3;
-    pOut->m[1][1] = f3 * siny + f4;
-
+    f32 h0 = f3 * siny + f4;
+    pOut->m[1][1] = h0;
     if (clearTrans) {
         memset(&pOut->m[0][3], 0, sizeof(f32));
         memset(&pOut->m[1][3], 0, sizeof(f32));

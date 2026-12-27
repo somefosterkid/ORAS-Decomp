@@ -31,7 +31,8 @@ static __forceinline Unk_sub_003210BC_Link *FindUnbound(Unk_main_vtable_005DBDD0
 extern "C" void sub_main_003210BC(Unk_main_vtable_005DBDD0 *self, Unk_sub_003210BC_Target *target, u32 unused, bool recursive, u8 enable)
 {
     const Unk_sub_003210BC_Res *res = static_cast<const Unk_sub_003210BC_Res *>(self->m_c);
-    Unk_sub_003210BC_Target * h9 = target;
+    Unk_sub_003210BC_Target * h4 = target;
+    Unk_sub_003210BC_Target * h9 = h4;
     Unk_sub_003210BC_Link *link = 0;
     s32 h1 = res->m_10;
     const Unk_sub_003210BC_Res * h6 = res;
@@ -41,9 +42,9 @@ extern "C" void sub_main_003210BC(Unk_main_vtable_005DBDD0 *self, Unk_sub_003210
         const Unk_sub_003210BC_Res * h5 = h6;
         const Unk_sub_003210BC_Res * h0 = h5;
         const Unk_sub_003210BC_Res * h2 = h0;
-        const u32 h4 = offsets[i];
-        const Unk_sub_003210BC_Content *content = reinterpret_cast<const Unk_sub_003210BC_Content *>(reinterpret_cast<const u8 *>(h2) + h4);
-        if (content->m_15 == 0) {
+        const Unk_sub_003210BC_Content *content = reinterpret_cast<const Unk_sub_003210BC_Content *>(reinterpret_cast<const u8 *>(h2) + offsets[i]);
+        s8 h3 = content->m_15;
+        if (h3 == 0) {
             void *pane = h9->vf12(content->m_0, recursive);
             void * h7 = pane;
             if (h7 != 0) {
@@ -52,7 +53,8 @@ extern "C" void sub_main_003210BC(Unk_main_vtable_005DBDD0 *self, Unk_sub_003210
                     link->m_8 = self;
                     link->m_c = i;
                     link->m_e = enable;
-                    sub_main_0032275C(h7, link);
+                    void * h11 = h7;
+                    sub_main_0032275C(h11, link);
                     ++link;
                 }
                 if (link == 0) {

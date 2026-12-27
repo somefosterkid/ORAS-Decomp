@@ -1,5 +1,6 @@
 //@flags: fpreg
 //! DllBattle:0x00031DE0 sub_DllBattle_00031DE0
+#include "Vec3Op.h"
 #include "types.h"
 #include "Unk_DllBattle_vtable_000E57E0.h"
 #include "DllBattle/Unk_DllBattle_flow_00033140_A0.h"
@@ -53,9 +54,7 @@ static inline void ScaleVec(Vec3 &v, const f32 &s) {
 }
 
 static inline void AddP(Vec3 *o, const Vec3 *a, const Vec3 *b) {
-    o->x = a->x + b->x;
-    o->y = a->y + b->y;
-    o->z = a->z + b->z;
+    *o = Vec3Op(*a) + *b;
 }
 
 static inline void SetView(Unk_DllBattle_vtable_000E57E0 *screen, u32 i, const Vec3 &eye, const Vec3 &tgt) {
@@ -188,7 +187,8 @@ extern "C" void sub_DllBattle_00031DE0(Unk_DllBattle_flow_00033140_A0 *self) {
                 tgt.x = tgtOfs.x + pos.x;
                 tgt.y = tgtOfs.y + pos.y;
                 if (eye.z > 100.0f) {
-                    f32 t = (eyeOfs.z - (eye.z - 100.0f)) / eyeOfs.z;
+                    f32 rcp = 1.0f / eyeOfs.z;
+                    f32 t = (eyeOfs.z - (eye.z - 100.0f)) * rcp;
                     ScaleVec(eyeOfs, t);
                     ScaleVec(tgtOfs, t);
                     AddP(&eye, &eyeOfs, &pos);

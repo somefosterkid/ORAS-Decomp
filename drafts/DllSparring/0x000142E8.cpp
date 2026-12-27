@@ -100,30 +100,35 @@ extern "C" s32 sub_DllSparring_000142E8(Unk_DllSparring_vtable_00019498 *arg0, u
     temp_r5 = M2C_FIELD(arg1, u8 **, 0xC);
     switch (temp_r0) {
         /* irregular */
-    case 0:
+        case 0:
         temp_r0_2 = (*(s32 *)&arg0->m_a4) - 1;
-        (*(s32 *)&arg0->m_a4) = temp_r0_2;
-        if (temp_r0_2 <= 0) {
+        u32 * h1 = &arg0->m_a4;
+        s32 h3 = temp_r0_2;
+        (*(s32 *)h1) = h3;
+        if (h3 <= 0) {
             reinterpret_cast<Unk_DllSparring_vtable_00019498 *>(((u8 *)arg0))->vf45(0x100101, 1);
             reinterpret_cast<Unk_DllSparring_vtable_00019498 *>(((u8 *)arg0))->vf9(1, 0, -1, 1);
             M2C_FIELD(((u8 *)arg0), s32 *, 4) = (s32) (M2C_FIELD(((u8 *)arg0), s32 *, 4) + 1);
-        case 1:
-            if (Hit_000142E8(nw::math::VEC3SquareDist((const Vec3 *)((u8 *)temp_r5 + 0xB0), (const Vec3 *)&arg0->m_10), M2C_FIELD(temp_r5, f32 *, 0x2C) + arg0->m_50)) {
-                    M2C_FIELD(temp_r5, s8 *, 0x98) = 1;
-                    M2C_FIELD(temp_r5, s32 *, 0x9C) = (s32) (M2C_FIELD(temp_r5, s32 *, 0x9C) + 4);
-                    M2C_FIELD(((u8 *)arg0), s32 *, 4) = (s32) (M2C_FIELD(((u8 *)arg0), s32 *, 4) + 1);
+            case 1:
+            u8 * h0 = temp_r5;
+            u8 * h2 = h0;
+            if (Hit_000142E8(nw::math::VEC3SquareDist((const Vec3 *)((u8 *)h0 + 0xB0), (const Vec3 *)&arg0->m_10), M2C_FIELD(h0, f32 *, 0x2C) + arg0->m_50)) {
+                M2C_FIELD(h0, s8 *, 0x98) = 1;
+                s32 h4 = M2C_FIELD(h2, s32 *, 0x9C) + 4;
+                M2C_FIELD(h2, s32 *, 0x9C) = (s32) (h4);
+                u8 * h5 = (u8 *)arg0;
+                M2C_FIELD(((u8 *)arg0), s32 *, 4) = (s32) (M2C_FIELD((h5), s32 *, 4) + 1);
             }
-            goto block_8;
+        } else {
+            /* Duplicate return node #10. Try simplifying control flow for better match */
+            return 0;
+            case 2:
         }
-        /* Duplicate return node #10. Try simplifying control flow for better match */
-        return 0;
-    case 2:
-block_8:
         if (reinterpret_cast<Unk_DllSparring_vtable_00019498 *>(((u8 *)arg0))->vf10() != 0) {
             M2C_FIELD(temp_r5, s32 *, 0xD4) = (s32) (M2C_FIELD(temp_r5, s32 *, 0xD4) - 1);
             return 2;
         }
-    default:
+        default:
         return 0;
     }
 }

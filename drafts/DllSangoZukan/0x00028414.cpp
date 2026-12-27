@@ -95,28 +95,36 @@ extern s32 sub_DllSangoZukan_00027EE4;
 
 extern "C" u8 *sub_DllSangoZukan_00028414(u8 *arg0, u8 *arg1) {
     s32 temp_r1;
-    s8 var_r0;
+    s32 h3 = M2C_FIELD(arg1, s32 *, 0x8);
+    s32 var_r0;
     s32 var_r0_2;
     u8 *temp_r0;
     M2C_FIELD(arg0, s32 **, 0) = &data_DllSangoZukan_000311E8;
-    var_r0 = M2C_FIELD(arg1, s32 *, 0xC);
+    var_r0 = h3;
+    s32 first1 = M2C_FIELD(arg1, s32 *, 4);
     temp_r1 = M2C_FIELD(arg1, s32 *, 0);
     s32 ahead = M2C_FIELD(arg1, s32 *, 0x10);
-    s32 first1 = M2C_FIELD(arg1, s32 *, 4);
     s32 first2 = M2C_FIELD(arg1, s32 *, 8);
-    M2C_FIELD(arg0, s32 *, 0x10) = var_r0;
-    M2C_FIELD(((u8 *) (arg0 + 0x10)), s32 *, 4) = (s32) ahead;
+    M2C_FIELD(arg0, s32 *, 0xc) = var_r0;
+    s32 h0 = (s32) ahead;
+    s32 h6 = h0;
+    s32 h1 = h6;
+    M2C_FIELD(((u8 *) (arg0 + 0x10)), s32 *, 4) = h1;
     M2C_FIELD(((u8 *) (arg0 + 0x10)), s32 *, 8) = 0;
     M2C_FIELD(arg0, s32 *, 0x1C) = 0;
     M2C_FIELD(arg0, u8 **, 0x20) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = temp_r1;
+    s32 h4 = temp_r1;
+    M2C_FIELD(arg0, s32 *, 4) = h4;
     M2C_FIELD(arg0, s32 *, 8) = first1;
     M2C_FIELD(arg0, s32 *, 0xC) = first2;
-    if (!(var_r0 < 1)) {
+    s32 h5 = (u32)var_r0;
+    s32 h7 = M2C_FIELD(arg1, s32 *, 0xC);
+    if (!(h5 < 1)) {
         if (var_r0 > 6) {
-            var_r0 = 6;
+            s32 h2 = 6;
+            var_r0 = h2;
         }
-        M2C_FIELD(arg0, s32 *, 0x10) = M2C_FIELD(arg1, s32 *, 0xC);
+        M2C_FIELD(arg0, s32 *, 0x10) = h7;
     }
     s32 temp_r1_in = temp_r1;
     var_r0_2 = sub_DllSangoZukan_000001F8(var_r0 << 5, temp_r1_in);
@@ -126,8 +134,11 @@ extern "C" u8 *sub_DllSangoZukan_00028414(u8 *arg0, u8 *arg1) {
     M2C_FIELD(arg0, s32 *, 0x1C) = var_r0_2;
     temp_r0 = sub_DllSangoZukan_00000210(0x10, M2C_FIELD(arg0, Unk_main_Heap **, 4));
     if (temp_r0 != 0) {
-        { s32 * *at = &M2C_FIELD(temp_r0, s32 **, 0); *at  = &data_DllSangoZukan_000312C8;
-         }M2C_FIELD(temp_r0, s32 *, 4) = 0;
+        {
+            s32 * *at = &M2C_FIELD(temp_r0, s32 **, 0);
+            *at = &data_DllSangoZukan_000312C8;
+        }
+        M2C_FIELD(temp_r0, s32 *, 4) = 0;
         M2C_FIELD(temp_r0, s32 *, 8) = 0;
         M2C_FIELD(temp_r0, s32 *, 0xC) = 0;
     }

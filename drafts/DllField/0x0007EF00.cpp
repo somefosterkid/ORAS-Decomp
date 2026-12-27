@@ -119,7 +119,7 @@ extern "C" s32 sub_DllField_0007EF00(s32 arg0, u32 arg1, s32 arg2) {
         goto sw0_3;
         case 0:
         temp_r4 = sub_DllField_00002480(arg0);
-        sub_DllField_00002488(sub_DllField_00000B40(arg0), temp_r4);
+        sub_DllField_00002488(sub_DllField_00000B40(arg2), temp_r4);
         if (sub_DllField_00000B48(arg2, arg0) != 0) {
             return 2;
         }

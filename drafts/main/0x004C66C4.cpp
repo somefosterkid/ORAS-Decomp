@@ -92,8 +92,10 @@ extern "C" s32 sub_main_004C9138(void* set, u32 idx);
 
 extern "C" void sub_main_004C66C4(s32 arg0, u8 *arg1, s32 arg2, s32 arg3) {
     s32 temp_r0;
+    void **tbl;
 
-    temp_r0 = sub_main_004C9138(M2C_FIELD((M2C_FIELD(arg1, s32 *, 0x1C) + (arg2 * 8)), void **, 0), arg3);
+    tbl = M2C_FIELD(arg1, void ***, 0x1C);
+    temp_r0 = sub_main_004C9138(tbl[arg2 * 2], arg3);
     if (temp_r0 == 0) {
         sub_00126174(0, 0, 0);
     }

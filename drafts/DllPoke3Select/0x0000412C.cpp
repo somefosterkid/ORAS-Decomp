@@ -66,8 +66,8 @@ extern "C" void sub_DllPoke3Select_0000412C(Unk_DllPoke3SelectVtable_00007A70 *s
         layers[i].m_60 = 0x40;
     }
     desc.m_38 = 6;
-    desc.m_layers = layers;
     desc.m_layerCount = 2;
+    desc.m_layers = layers;
     desc.m_04 = 16;
     void *renderer = sub_DllPoke3Select_000001F4(0x54, args->m_4);
     if (renderer != 0) {

@@ -194,7 +194,7 @@ sw0_0:
         temp_r1_2 = M2C_FIELD(temp_r0_2, s8 *, 0xE54);
         if (!(temp_r1_2 == -1)) {
             return sub_DllField_000A7050(arg0, arg1, arg2);
-            }
+        }
         if ((temp_r1_2 == -1) || (M2C_FIELD(temp_r0_2, u8 *, 0xFC8) != 1)) {
             if (M2C_FIELD(temp_r0_2, u8 *, 0xFC8) == 1) {
                 goto block_35;
@@ -205,17 +205,17 @@ sw0_0:
         switch (temp_r1_3) {
         case 0:
             {
-            goto block_36;
+                goto block_36;
             }
             break;
         case 1:
             {
-            return sub_DllField_000773B8(arg0, arg1, arg2);
+                return sub_DllField_000773B8(arg0, arg1, arg2);
             }
             break;
         case 2:
             {
-            goto block_108;
+                goto block_108;
             }
             break;
         }
@@ -330,12 +330,12 @@ sw0_7:
             switch (temp_r1_6) {
             case 1:
                 {
-                goto block_79;
+                    goto block_79;
                 }
                 break;
             case 2:
                 {
-                goto block_80;
+                    goto block_80;
                 }
                 break;
             }
@@ -359,7 +359,8 @@ sw0_7:
 block_78:
         return 0U;
 block_79:
-        return sub_DllField_000775B0(arg0, arg1, arg2);
+        u8 * h0 = arg0;
+        return sub_DllField_000775B0(h0, arg1, arg2);
 block_80:
         if (M2C_FIELD(arg1, u8 *, 0) == 9) {
             goto block_41;
@@ -428,7 +429,8 @@ block_103:
                 }
             }
 block_108:
-            return sub_DllField_000773B8(arg0, arg1, arg2);
+            u8 * h1 = arg0;
+            return sub_DllField_000773B8(h1, arg1, arg2);
 block_109:
             temp_r0 = M2C_FIELD(arg0, u8 *, 0x14);
             if (temp_r0 != 0) {

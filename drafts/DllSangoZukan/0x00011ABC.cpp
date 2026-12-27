@@ -28,11 +28,10 @@ static inline f32 ClampUpper(f32 v, f32 lo, f32 hi) {
 
 extern "C" void sub_DllSangoZukan_00011ABC(Unk_DllSangoZukan_vtable_00031070 *arg0) {
     s32 step = (s32)arg0->m_1a0;
-    f32 one = 1.0f;
     f32 lo = 0.0f;
     int kHeld1 = 1;
     f32 v = (f32)Advance((s32)arg0->m_12c, step, kHeld1);
-    f32 hi = (f32)arg0->m_134 - one;
+    f32 hi = (f32)arg0->m_134 - 1.0f;
     v = ClampUpper(v, lo, hi);
     f32 cur = arg0->m_130;
     if (!(step <= 0)) {

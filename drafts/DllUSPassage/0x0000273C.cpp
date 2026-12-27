@@ -7,6 +7,12 @@ typedef double f64;
 
 extern f32 data_DllUSPassage_00000000[];
 
+static inline void Part_ub_DllUSPassage_0000273C(f32 *p) {
+    p[1] = 2.0f;
+    p[2] = 567.0f;
+    (p + 3)[0] = 297.0f;
+    (p + 3)[1] = 2.0f;
+}
 extern "C" void sub_DllUSPassage_0000273C(void) {
     data_DllUSPassage_00000000[0] = 0.7f;
     data_DllUSPassage_00000000[1] = 0.7f;
@@ -17,10 +23,7 @@ extern "C" void sub_DllUSPassage_0000273C(void) {
     (data_DllUSPassage_00000000 + 0x10)[2] = -100.0f;
     f32 *p = (data_DllUSPassage_00000000 + 0x10) - 12;
     p[0] = 297.0f;
-    p[1] = 2.0f;
-    p[2] = 567.0f;
-    (p + 3)[0] = 297.0f;
-    (p + 3)[1] = 2.0f;
+    Part_ub_DllUSPassage_0000273C(p);
     (p + 3)[2] = 567.0f;
     (p + 6)[0] = 297.0f;
     (p + 6)[1] = 2.0f;

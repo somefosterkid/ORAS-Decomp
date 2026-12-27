@@ -23,7 +23,7 @@ extern "C" uint sub_main_00349484(uint param_1)
   iVar1 = 0;
   do {
     iVar2 = iVar1 + 1;
-    puVar3 = (undefined4 *)(*(int *)(param_1 + 0x294) + iVar1 * 0x30);
+    puVar3 = (undefined4 *)( * ( u8 * * ) (param_1 + 0x294) + iVar1 * 0x30);
     *puVar3 = uVar4;
     puVar3[1] = uVar5;
     puVar3[2] = uVar6;

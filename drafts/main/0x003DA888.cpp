@@ -1,10 +1,7 @@
 //! 0x003DA888 sub_main_003DA888
 #include "types.h"
-struct Unk_main_Heap;
-//m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
-typedef long long s64;
-typedef unsigned long long u64;
-typedef double f64;
+#include "Unk_main_003FBA14.h"
+#include "main/Unk_003DB7E0.h"
 /*
  * This header contains macros emitted by m2c in "valid syntax" mode,
  * which can be enabled by passing `--valid-syntax` on the command line.
@@ -27,8 +24,7 @@ typedef s64 M2C_UNK64;
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 
 /* Bitwise (reinterpret) cast */
-template <class T, class U> static inline T M2C_bitcast(U x) { return sizeof(T) == sizeof(U) ? *(T *)&x : (T)x; }
-#define M2C_BITWISE(type, expr) (M2C_bitcast<type>(expr))
+#define M2C_BITWISE(type, expr) ((type)(expr))
 
 /* Unaligned reads */
 #define M2C_LWL(expr) (expr)
@@ -49,20 +45,18 @@ template <class T, class U> static inline T M2C_bitcast(U x) { return sizeof(T) 
 #define M2C_PREFETCH(addr) (0)
 #define M2C_PREFETCH_STORE(addr) (0)
 
-static inline u32 M2C_ror(u32 x, u32 s) { return (x >> (s & 31)) | (x << ((32 - s) & 31)); }
-static inline u32 M2C_rev16(u32 x) { return ((x >> 8) & 0x00FF00FFU) | ((x << 8) & 0xFF00FF00U); }
 #define GLUE_F64(a, b) (0.0)
-#define MULT_HI(a, b) ((s32) (((s64) (s32) (a) * (s32) (b)) >> 32))
-#define MULTU_HI(a, b) ((u32) (((u64) (u32) (a) * (u32) (b)) >> 32))
+#define MULT_HI(a, b) (0)
+#define MULTU_HI(a, b) (0)
 #define DMULT_HI(a, b) (0)
 #define DMULTU_HI(a, b) (0)
-#define CLZ(x) ((u32) __clz((u32) (x)))
+#define CLZ(x) (0)
 #define REVERSE_BITS(x) (0)
-#define ROTATE_RIGHT(x, shift) M2C_ror((u32) (x), (u32) (shift))
-#define ARM_RRX(x, carry) ((u32) (((u32) (x) >> 1) | ((u32) (carry) << 31)))
-#define BSWAP32(x) ((u32) __rev((u32) (x)))
-#define BSWAP16(x) ((s16) M2C_rev16((u32) (x)))
-#define BSWAP16X2(x) M2C_rev16((u32) (x))
+#define ROTATE_RIGHT(x, shift) (0)
+#define ARM_RRX(x, carry) (0)
+#define BSWAP32(x) (0)
+#define BSWAP16(x) (0)
+#define BSWAP16X2(x) (0)
 
 /* Carry/overflow bits from partially-implemented instructions */
 #define M2C_CARRY 0
@@ -83,39 +77,25 @@ static inline u32 M2C_rev16(u32 x) { return ((x >> 8) & 0x00FF00FFU) | ((x << 8)
 
 #define M2C_CMP_STR(a, b) (0)
 #define M2C_TAS_B(a) (0)
-
-
-extern "C" s32 sub_main_00108D40(void* a0, void* a1);
-extern "C" u8 *sub_main_001235A8(u32 size, void* heap);
-extern "C" Unk_main_Heap *sub_main_0012BC9C(void* a0);
 extern "C" s32 sub_main_0012BCA4(int);
-extern "C" s32 sub_main_001DBD18(...);
-extern "C" u8 *sub_main_003DB7E0(...);
-extern "C" s32 sub_main_003EAED0(...);
 
+extern "C" void sub_main_003EAED0(u8 *a0, u8 *a1, void *a2, s32 a3, s32 a4, s32 a5, s32 a6);
+extern "C" void sub_main_001DBD18(u8 *a0, u8 *a1, u8 *a2, s32 a3, s32 a4, s32 a5);
+extern "C" Unk_003DB7E0 *sub_main_003DB7E0(Unk_003DB7E0 *obj, Unk_3FBA_Heap *heap);
 
-
-
-
-
-
-extern "C" u8 *sub_main_003DA888(u8 *arg0, u8 *arg1) {
-    s32 temp_r0;
-    void *temp_r7;
-    u8 *var_r4;
-
-    temp_r7 = M2C_FIELD(arg0, void **, 0x18);
-    var_r4 = sub_main_001235A8(0x290, sub_main_0012BC9C(temp_r7));
-    if (var_r4 != 0) {
-        var_r4 = sub_main_003DB7E0(var_r4, sub_main_0012BC9C(temp_r7));
+extern "C" Unk_003DB7E0 *sub_main_003DA888(u8 *arg0, u8 *arg1) {
+    Unk_3FBA_Mgr *mgr = M2C_FIELD(arg0, Unk_3FBA_Mgr **, 0x18);
+    Unk_003DB7E0 *obj = static_cast<Unk_003DB7E0 *>(sub_main_001235A8(sizeof(Unk_003DB7E0), sub_main_0012BC9C(mgr)));
+    if (obj != 0) {
+        obj = sub_main_003DB7E0(obj, sub_main_0012BC9C(mgr));
     }
-    sub_main_00108D40(temp_r7, var_r4);
-    temp_r0 = sub_main_0012BCA4(8);
-    M2C_FIELD(var_r4, s32 *, 0x270) = 0;
-    M2C_FIELD(var_r4, s32 *, 0x27C) = 0;
-    sub_main_003EAED0(var_r4 + 0x248, arg0, var_r4 + 0x28C, M2C_FIELD(var_r4, s32 *, 0x284), (s32) M2C_FIELD(arg1, u8 *, 0), (s32) M2C_FIELD(arg1, u8 *, 1), 0);
-    sub_main_001DBD18(var_r4 + 0x30, arg0, var_r4 + 0x248, M2C_FIELD(arg1, u8 *, 2), (s32) M2C_FIELD(arg1, u8 *, 3), temp_r0);
-    M2C_FIELD(var_r4, u8 **, 0x20) = (u8 *) (var_r4 + 0x30);
-    M2C_FIELD(var_r4, s8 *, 0x28) = 1;
-    return var_r4;
+    sub_main_00108D40(mgr, reinterpret_cast<Unk_3FBA_Event *>(obj));
+    s32 heapSize = sub_main_0012BCA4(8);
+    obj->m_270 = 0;
+    obj->m_27C = 0;
+    sub_main_003EAED0(obj->unk_246 + 2, arg0, &obj->m_28c, obj->m_284, arg1[0], arg1[1], 0);
+    sub_main_001DBD18(obj->unk_2D + 3, arg0, obj->unk_246 + 2, arg1[2], arg1[3], heapSize);
+    obj->m_20 = reinterpret_cast<Unk_003DB7E0_Actor *>(obj->unk_2D + 3);
+    obj->m_28 = 1;
+    return obj;
 }

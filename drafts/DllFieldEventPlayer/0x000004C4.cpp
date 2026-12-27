@@ -144,7 +144,8 @@ sw0_2:
     sub_DllFieldEventPlayer_00000198((M2C_FIELD(arg0, u8 ***, 0x1C)), 0U, 1);
     sub_DllFieldEventPlayer_000001A8(temp_r7, 0xF8, M2C_FIELD(arg0, u8 *, 0x20));
     M2C_FIELD(arg0, s32 *, 0x24) = 0;
-    var_r0 = M2C_FIELD(arg0, u32 *, 0x18) + 1;
+    u32 h0 = M2C_FIELD(arg0, u32 *, 0x18) + 1;
+    var_r0 = h0;
 block_13:
     M2C_FIELD(arg0, u32 *, 0x18) = var_r0;
     goto block_27;

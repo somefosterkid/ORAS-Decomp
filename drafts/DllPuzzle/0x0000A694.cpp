@@ -17,12 +17,12 @@ extern "C" void sub_DllPuzzle_000056C4(int param_1,undefined4 param_2);
 extern "C" void sub_DllPuzzle_00005E14(int param_1);
 extern "C" undefined4 sub_DllPuzzle_0000A694(u8 *param_1)
 {
-    undefined1 uVar1;
+    
     uint uVar2;
-    byte *pbVar3;
-    int iVar4;
-    byte bVar5;
-    bool bVar6;
+    
+    
+    
+    
     undefined4 twinVec[2];
     undefined4 uStack_28;
     undefined4 uStack_24;
@@ -35,8 +35,8 @@ extern "C" undefined4 sub_DllPuzzle_0000A694(u8 *param_1)
         if (*(char *)(param_1_in + 0xa8) == '\0') {
             uVar2 = *(byte *)(param_1_in + 0x45) + 1;
             *(char *)(param_1_in + 0x45) = uVar2 + (uint)((ulonglong)uVar2 * (ulonglong)0xAAAAAAABU >> 0x21) * -3;
-            pbVar3 = *(byte **)(*(int *)(param_1_in + 0xc0) + 0x2c);
-            bVar5 = *pbVar3;
+            byte * pbVar3 = *(byte **)(*(int *)(param_1_in + 0xc0) + 0x2c);
+            byte bVar5 = *pbVar3;
             if (bVar5 == 3) {
                 bVar5 = pbVar3[1];
             }
@@ -46,7 +46,7 @@ extern "C" undefined4 sub_DllPuzzle_0000A694(u8 *param_1)
             if (bVar5 == 0) {
                 *(int *)(param_1_in + 0x98) = *(int *)(param_1_in + 0x98) + 1;
             }
-            iVar4 = *(int *)(param_1_in + 0x9c) + 1;
+            int iVar4 = *(int *)(param_1_in + 0x9c) + 1;
             *(int *)(param_1_in + 0x9c) = iVar4;
             iVar4 = k6_clamp0(iVar4, 99);
             *(int *)(param_1_in + 0x9c) = iVar4;
@@ -59,7 +59,7 @@ extern "C" undefined4 sub_DllPuzzle_0000A694(u8 *param_1)
     sub_DllPuzzle_00005E14(*(undefined4 *)(param_1_in + 0xcc));
     sub_DllPuzzle_00000A20(*(undefined4 *)(*(int *)(param_1_in + 200) + 0x10),0);
     uVar2 = *(uint *)(param_1_in + 0xb4);
-    bVar6 = uVar2 == 3;
+    bool bVar6 = uVar2 == 3;
     if (bVar6) {
         uVar2 = (uint)*(byte *)(param_1_in + 0xa8);
     }
@@ -69,8 +69,8 @@ extern "C" undefined4 sub_DllPuzzle_0000A694(u8 *param_1)
         *(undefined4 *)(param_1_in + 0xbc) = 0;
         *(undefined4 *)(param_1_in + 0x48) = 0;
         *(undefined4 *)(param_1_in + 0x4c) = 0;
-        sub_DllPuzzle_000005F8 (&twinVec[0],**(int **)(param_1_in + 0x40) + 0x1228,*(undefined4 *)(param_1_in + 0xb4));
-        *(undefined4 *)(param_1_in + 0x60) = twinVec[0];
+        { undefined4 ld0 = *(undefined4 *)(param_1_in + 0xb4); sub_DllPuzzle_000005F8 (&twinVec[0],**(int **)(param_1_in + 0x40) + 0x1228,ld0);
+         }*(undefined4 *)(param_1_in + 0x60) = twinVec[0];
         *(undefined4 *)(param_1_in + 100) = uStack_34;
         *(undefined4 *)(param_1_in + 0x68) = uStack_30;
         *(undefined4 *)(param_1_in + 0x6c) = twinVec[1];
@@ -80,7 +80,7 @@ extern "C" undefined4 sub_DllPuzzle_0000A694(u8 *param_1)
         *(undefined4 *)(param_1_in + 0x7c) = uStack_1c;
         *(undefined4 *)(param_1_in + 0x80) = uStack_18;
         *(undefined4 *)(param_1_in + 0x84) = uStack_14;
-        uVar1 = sub_DllPuzzle_00000600 (**(int **)(param_1_in + 0x40) + 0x1228,*(undefined4 *)(param_1_in + 0xb4));
+        undefined1 uVar1 = sub_DllPuzzle_00000600 (**(int **)(param_1_in + 0x40) + 0x1228,*(undefined4 *)(param_1_in + 0xb4));
         *(undefined1 *)(param_1_in + 0x88) = uVar1;
         *(undefined4 *)(param_1_in + 0x8c) = 0;
         *(undefined4 *)(param_1_in + 0x90) = 0;

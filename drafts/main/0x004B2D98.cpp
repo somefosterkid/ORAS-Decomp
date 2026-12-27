@@ -21,17 +21,27 @@ static __forceinline ChildIterator ChildrenEnd(ResSceneNode node) {
 
 extern "C" void sub_main_004B2D98(SceneBuilder *builder, MemorySizeCalculator *calculator, MemorySizeCalculator *deviceCalculator,
     SceneNode *parent, ResSceneNode resource, IAllocator *allocator, IAllocator *deviceAllocator, bool calculateSize) {
-  MemorySizeCalculator * deviceCalculator_l = deviceCalculator;
-  MemorySizeCalculator * calculator_l = calculator;
-    if (resource.IsValid()) {
-        const ResSceneNode node(resource);
-        for (ChildIterator it = ChildrenBegin(node); it != ChildrenEnd(node); ++it) {
-            if (calculateSize) {
-                sub_main_004B2EB4(builder, calculator_l, deviceCalculator_l, 0, resource, 0, 0, true, true);
-            } else {
-                sub_main_004B2EB4(builder, 0, 0, parent, ResSceneNode((*it).m_Data), allocator, deviceAllocator, true, false);
-            }
+    IAllocator *allocator_c = allocator;
+    if (!(resource.IsValid())) {
+        return;
+    }
+    const ResSceneNode node(resource);
+    ChildIterator it = ChildrenBegin(node);
+    if (it != ChildrenEnd(node)) {
+    } else {
+        return;
+    }
+    for (;;) {
+        if (calculateSize) {
+            sub_main_004B2EB4(builder, calculator, deviceCalculator, 0, resource, 0, 0, true, true);
+        } else {
+            sub_main_004B2EB4(builder, 0, 0, parent, ResSceneNode((*it).m_Data), allocator_c, deviceAllocator, true, false);
         }
+        ++it;
+        if (it != ChildrenEnd(node)) {
+            continue;
+        }
+        break;
     }
 }
 

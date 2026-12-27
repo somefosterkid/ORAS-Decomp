@@ -3,7 +3,6 @@
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
-typedef double f64;
 /*
  * This header contains macros emitted by m2c in "valid syntax" mode,
  * which can be enabled by passing `--valid-syntax` on the command line.
@@ -26,8 +25,7 @@ typedef s64 M2C_UNK64;
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 
 /* Bitwise (reinterpret) cast */
-template <class T, class U> static inline T M2C_bitcast(U x) { return sizeof(T) == sizeof(U) ? *(T *)&x : (T)x; }
-#define M2C_BITWISE(type, expr) (M2C_bitcast<type>(expr))
+#define M2C_BITWISE(type, expr) ((type)(expr))
 
 /* Unaligned reads */
 #define M2C_LWL(expr) (expr)
@@ -100,6 +98,7 @@ extern "C" s32 sub_main_0036C7A0(u8 *arg0) {
     s32 temp_r0;
     s32 temp_r0_2;
     u8 *temp_r4;
+
     M2C_FIELD(arg0, s32 **, 0) = &data_005DD5A4;
     temp_r4 = arg0 + 0x10A10;
     M2C_FIELD(arg0, s32 **, 0x10A10) = &data_005DD4E0;
@@ -109,16 +108,16 @@ extern "C" s32 sub_main_0036C7A0(u8 *arg0) {
             sub_main_00146078();
         }
         sub_main_0012403C(M2C_FIELD(temp_r4, s32 *, 0x10) & ~1);
-        M2C_FIELD(temp_r4, s32 *, 0x10) = 0;
+        { s32 *at_2 = &M2C_FIELD(temp_r4, s32 *, 0x10); *at_2 = 0; }
     }
     M2C_FIELD(temp_r4, s32 *, 0x24) = 0;
     temp_r0 = (sub_main_0036EB94(sub_main_001F4238(temp_r4 + 8, 0) - 8) - 0x10000) - 0xA10;
     if (data_0062F820 == 0) {
-        for (;;) {
-            if (M2C_FIELD(&data_006173F0, s32 (**)(s32 *), 0x6C) != 0) {
-                M2C_FIELD(&data_006173F0, s32 (**)(s32 *), 0x6C)(&data_005A55FC);
-            }
+loop_7:
+        if (M2C_FIELD(&data_006173F0, s32 (**)(s32 *), 0x6C) != 0) {
+            M2C_FIELD(&data_006173F0, s32 (**)(s32 *), 0x6C)(&data_005A55FC);
         }
+        goto loop_7;
     }
     data_0062F820 = 0;
     return temp_r0;

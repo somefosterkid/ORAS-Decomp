@@ -137,6 +137,17 @@ static inline void MeasureView(u8 *p, u8 *camera) {
 }
 
 static __forceinline void Piece1(u8 *effect) { M2C_FIELD ( effect , s32 * * , 0 ) = & data_DllField_001072CC ; M2C_FIELD ( effect , s32 * , 8 ) = 0 ; }
+static inline void Part_sub_DllField_0009F160(u8 *track) {
+    if (track != 0) {
+        M2C_FIELD(track, s32 **, 0) = &data_DllField_0010769C;
+        M2C_FIELD(track, u8 *, 4) = 0;
+        M2C_FIELD(track, s32 *, 8) = 0;
+        M2C_FIELD(track, s32 *, 0xC) = 0;
+        M2C_FIELD(track, s32 *, 0x10) = 0;
+        M2C_FIELD(track, u8 *, 0x14) = 0;
+        InitTrack(&M2C_FIELD(track, s16 *, 0x1C));
+    }
+}
 extern "C" void sub_DllField_0009F160(u8 *arg0, u8 *arg1, u8 *arg2) {
     u8 *camera = sub_DllField_000001F8(0x46C, M2C_FIELD(arg2, s32 *, 4));
     if (camera != 0) {
@@ -159,15 +170,7 @@ extern "C" void sub_DllField_0009F160(u8 *arg0, u8 *arg1, u8 *arg2) {
     M2C_FIELD(M2C_FIELD(arg0, u8 **, 0xAA0), f32 *, 0xA8) = 0.0f;
     sub_DllField_00004588(M2C_FIELD(arg0, s32 *, 0x14), 0.0f);
     u8 *track = sub_DllField_000001F8(0x60, M2C_FIELD(arg1, s32 *, 4));
-    if (track != 0) {
-        M2C_FIELD(track, s32 **, 0) = &data_DllField_0010769C;
-        M2C_FIELD(track, u8 *, 4) = 0;
-        M2C_FIELD(track, s32 *, 8) = 0;
-        M2C_FIELD(track, s32 *, 0xC) = 0;
-        M2C_FIELD(track, s32 *, 0x10) = 0;
-        M2C_FIELD(track, u8 *, 0x14) = 0;
-        InitTrack(&M2C_FIELD(track, s16 *, 0x1C));
-    }
+    Part_sub_DllField_0009F160(track);
     M2C_FIELD(arg0, u8 **, 0xAF4) = track;
     u8 *effect = sub_DllField_000001F8(0x14, M2C_FIELD(arg1, s32 *, 4));
     if (effect != 0) {

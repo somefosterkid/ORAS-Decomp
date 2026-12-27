@@ -19,17 +19,36 @@ public:
 };
 extern "C" void sub_main_004D7964(Unk_4D78C8_Obj *self, Unk_4D78C8_Arg *arg, s32 *b, f32 *a)
 {
-    f32 * a_l = a;
-    Unk_4D78C8_Arg * arg_l = arg;
-    Unk_4D78C8_Obj *self_s = self;
+    Unk_4D78C8_Arg * h8;
+    f32 * h7;
+    Unk_4D78C8_Obj * h5 = self;
+    Unk_4D78C8_Arg * h6 = arg;
+    f32 h0 = h6->x;
     f32 val;
     s32 idx;
-    u32 id = arg_l->id & 0xff;
+    f32 h3 = h6->y;
+    s32 * h2 = b;
+    f32 * h1 = a;
+    Unk_4D78C8_Arg * h16 = h6;
+    u32 id = h16->id & 0x107;
     {
         u32 id_in = id;
-        self->Query(&val, &idx, id_in, arg_l->y, arg_l->x, 1);
+        Unk_4D78C8_Obj * h4 = self;
+        h4->Query(&val, &idx, id_in, h3, h0, 1);
     }
     f32 val_t77 = val;
-    u32 fl = arg_l->id;
-    self_s->Query(a_l, b, 1, val_t77 < 0.0f ? -8.0f : 8.0f, 8.0f, fl);
+    Unk_4D78C8_Arg * h17 = h6;
+    h8 = h17;
+    Unk_4D78C8_Arg * h15 = h8;
+    u32 h11 = (u8)h15->id;
+    h1 = h1;
+    f32 h10 = 0.0f;
+    u32 fl = (s16)h11;
+    f32 h12 = val_t77 < h10 ? -8.0f : 8.0f;
+    f32 h14 = 8.0f;
+    Unk_4D78C8_Obj * h13 = h5;
+    h7 = h1;
+    f32 * h18 = h7;
+    s32 * h9 = h2;
+    h13->Query(h18, h9, 1, h12, h14, fl);
 }

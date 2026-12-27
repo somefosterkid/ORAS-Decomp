@@ -14,15 +14,15 @@ extern "C" void sub_main_004CFB20(const Mtx34 *pMtx, Vec3 *pOut, const Vec3 *pPo
 //! 0x004CFB78 sub_main_004CFB78
 extern "C" s32 sub_main_004CFB78(const Mtx34 *pMtx, const Vec3 *pPos, f32 *pSin0, f32 *pCos0, f32 *pSin1, f32 *pCos1, s32 flip, s32 useB)
 {
-    f32* pSin1_c51 = pSin1;
-    
-    f32 *pSin1_c = pSin1_c51;
+    pSin1 = pSin1;
+    f32 *pSin1_c = pSin1;
     Vec3 v;
+    const Mtx34 * h4 = pMtx;
     if (!useB) {
         sub_main_004CF890(pMtx, &v, pPos);
     } else {
-        const Mtx34 * pMtx_c_t33 = pMtx;
-        sub_main_004CFB20(pMtx_c_t33, &v, pPos);
+        h4 = h4;
+        sub_main_004CFB20(h4, &v, pPos);
     }
     if (flip) {
         Vec3 v_t65 = v;
@@ -36,21 +36,28 @@ extern "C" s32 sub_main_004CFB78(const Mtx34 *pMtx, const Vec3 *pPos, f32 *pSin0
     f32 y = v.y;
     f32 z = v.z;
     f32 x = v.x;
+    f32 h0 = (f32) (y * y + z * z);
     if (!(fabsf(((f32) (y * y + z * z))) > data_005A4300[4])) {
         return 0;
     }
-    f32 lenYZ = sqrtf(((f32) (y * y + z * z)));
-    f32 lenYZ_t97 = lenYZ;
-    f32 inv2 = 1.0f / sqrtf(((f32) (y * y + z * z)) + x * x);
+    f32 h7 = 1.0f;
+    f32 lenYZ = sqrtf((h0));
+    f32 inv2 = h7 / sqrtf((h0) + x * x);
+    f32 h3 = h7 / lenYZ;
     {
-        f32 inv = 1.0f / lenYZ_t97;
-        f32 inv_in = inv;
-        *pSin0 = -(y * inv_in);
-        *pCos0 = inv_in * z;
+        h7 = h3;
+        h7 = h7;
+        h0 = h7;
+        *pSin0 = -(y * h0);
+        *pCos0 = z * h7;
     }
     f32 inv2_in = inv2;
-    *pSin1_c = inv2_in * x;
-    f32 lenYZ_t30 = lenYZ;
-    *pCos1 = lenYZ_t30 * inv2;
-    return 1;
+    f32 h8 = lenYZ;
+    f32 lenYZ_t30 = h8;
+    s32 h6 = 1;
+    f32 h2 = inv2;
+    *pSin1_c = x * inv2_in;
+    f32 h1 = h2;
+    *pCos1 = lenYZ_t30 * h1;
+    return h6;
 }

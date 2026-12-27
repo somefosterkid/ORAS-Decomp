@@ -42,19 +42,25 @@ static inline void AnimateVertexColor(Pane *pane, const res::AnimationInfo *info
 // nw::lyt::AnimTransformBasic: applies the curves of content idx to a pane.
 extern "C" void sub_main_003214C8(Unk_main_vtable_005DBDD0 *self, u32 idx, Pane *pane) {
     const res::AnimationContent *content = static_cast<const res::AnimationBlock *>(self->m_c)->GetContent(idx);
-    const u32 *infoOffsets = content->GetInfoOffsets();
-    for (s32 i = 0; i < content->num; ++i) {
-        const res::AnimationInfo *info = res::FromOffset<res::AnimationInfo>(content, infoOffsets[i]);
+    const res::AnimationContent * h2_0 = content;
+    const res::AnimationContent * h2_1 = h2_0;
+    const u32 *infoOffsets = h2_1->GetInfoOffsets();
+    for (s32 i = 0; i < h2_1->num; ++i) {
+        const u32 * h1 = infoOffsets;
+        const res::AnimationInfo *info = res::FromOffset<res::AnimationInfo>(h2_1, h1[i]);
         const u32 *targetOffsets = info->GetTargetOffsets();
         switch (info->kind) {
         case res::ANIMATION_KIND_PANE_SRT:
-            AnimatePaneSrt(pane, info, targetOffsets, self->m_10);
+            Pane * h0 = pane;
+            AnimatePaneSrt(h0, info, targetOffsets, self->m_10);
             break;
         case res::ANIMATION_KIND_VISIBILITY:
-            AnimateVisibility(pane, info, targetOffsets, self->m_10);
+            const res::AnimationInfo * h2_0 = info;
+            AnimateVisibility(pane, h2_0, targetOffsets, self->m_10);
             break;
         case res::ANIMATION_KIND_VERTEX_COLOR:
-            AnimateVertexColor(pane, info, targetOffsets, self->m_10);
+            const u32 * h0_1 = targetOffsets;
+            AnimateVertexColor(pane, info, h0_1, self->m_10);
             break;
         }
     }

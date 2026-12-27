@@ -78,16 +78,18 @@ extern "C" void sub_main_00408944(Unk_main_vtable_005DF63C *self)
 {
     Unk_003B62C8 *party = self->m_4->m_14;
     Unk_main_CalendarSpan span = Unk_main_CalendarSpan::FromMilliSeconds(sub_main_0014643C().m_ms - self->m_38.m_ms);
-    if (span.GetMinutes() >= 60) {
+    Unk_main_CalendarSpan h0 = span;
+    if (h0.GetMinutes() >= 60) {
         s32 n = sub_main_0048AF80(2);
         for (s32 i = 0; i < n; i++) {
-            Unk_main_vtable_005DE8D4 *mon = sub_main_003B63DC(party, sub_main_0048AF80(6));
+            u32 h1 = sub_main_0048AF80(6);
+            Unk_main_vtable_005DE8D4 *mon = sub_main_003B63DC(party, h1);
             if (sub_main_00153310(mon) && !sub_main_004D3024(mon, 2) && Ask2(mon) && sub_main_004D1E84(mon) == 0) {
                 sub_main_003B32A4(mon, 3);
             }
         }
     }
-    for (s32 i = 0; i < span.GetMinutes(); i++) {
+    for (s32 i = 0; i < h0.GetMinutes(); i++) {
         UpdateParty(self, party);
     }
 }

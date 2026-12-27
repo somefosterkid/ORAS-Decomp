@@ -86,10 +86,9 @@ typedef s64 M2C_UNK64;
 extern "C" void sub_main_0032BC0C(u8 *arg0, u8 *arg1, u8 *arg2, u8 *arg3, f32 arg_s0, f32 *arg4) {
     f32 temp_s0;
     f32 temp_s0_2;
-    f32 temp_s2;
     f32 temp_s3;
     f32 temp_s4;
-    f32 temp_s4_2;
+    f32 temp_s2;
     f32 temp_s4_3;
     f32 temp_s5;
     f32 temp_s5_2;
@@ -102,45 +101,61 @@ extern "C" void sub_main_0032BC0C(u8 *arg0, u8 *arg1, u8 *arg2, u8 *arg3, f32 ar
     f32 var_s5;
     f32 var_s5_2;
     var_s1 = 0.0f;
-    temp_s2 = M2C_FIELD(arg0, f32 *, 0x24);
+    u8 * h13 = arg0;
+    temp_s2 = M2C_FIELD(h13, f32 *, 0x24);
     var_s3 = M2C_FIELD(arg3, f32 *, 0);
     var_s4 = M2C_FIELD(arg3, f32 *, 4);
     var_s5 = M2C_FIELD(arg3, f32 *, 8);
-    if (temp_s2 == var_s1) {
+    f32 h0 = temp_s2;
+    if (h0 == var_s1) {
         *arg4 = 1.0f;
         return;
     }
+    f32 h1 = arg_s0;
     if (arg_s0 > var_s1) {
-        temp_s6 = 1.0f / arg_s0;
+        temp_s6 = 1.0f / h1;
         var_s3 *= temp_s6;
         var_s4 *= temp_s6;
         var_s5 *= temp_s6;
     }
-    temp_s0 = (f32) M2C_FIELD(arg2, u8 *, 0x29) * 0.03125f;
+    f32 h2 = 0.03125f;
+    f32 h6 = (f32) M2C_FIELD(arg2, u8 *, 0x29);
+    temp_s0 = h6 * h2;
+    u8 * h12 = arg1;
     if (arg_s0 > var_s1) {
-        f32 ahead = M2C_FIELD(arg1, f32 *, 0x3C);
+        arg_s0 = M2C_FIELD(arg1, f32 *, 0x3C);
+        temp_s6 = M2C_FIELD(arg2, f32 *, 0x10);
+        f32 h7 = M2C_FIELD(arg1, f32 *, 0x40);
         f32 v_14 = M2C_FIELD(arg2, f32 *, 0x14);
+        f32 h9 = M2C_FIELD(arg2, f32 *, 0xC);
         f32 ahead_2 = M2C_FIELD(arg1, f32 *, 0x44);
-        var_s3_2 = -((var_s3 * M2C_FIELD(arg2, f32 *, 0xC)) + (var_s4 * M2C_FIELD(arg2, f32 *, 0x10)) + (var_s5 * v_14));
-        var_s5_2 = -((var_s3 * ahead) + (var_s4 * M2C_FIELD(arg1, f32 *, 0x40)) + (var_s5 * ahead_2));
+        f32 h5 = var_s5;
+        var_s3_2 = -((var_s3 * h9) + (temp_s6 * var_s4) + (v_14 * h5));
+        var_s5_2 = -((arg_s0 * var_s3) + (var_s4 * h7) + (ahead_2 * h5));
     } else {
         temp_s3 = M2C_FIELD(arg2, f32 *, 0xC);
+        f32 h4 = temp_s3 * temp_s3;
         temp_s4 = M2C_FIELD(arg2, f32 *, 0x10);
         temp_s5 = M2C_FIELD((arg2 + 0x10), f32 *, 4);
-        var_s3_2 = -sqrtf((temp_s3 * temp_s3) + (temp_s4 * temp_s4) + (temp_s5 * temp_s5));
-        temp_s4_2 = M2C_FIELD(arg1, f32 *, 0x3C);
-        temp_s5_2 = M2C_FIELD(arg1, f32 *, 0x40);
-        temp_s6_2 = M2C_FIELD((arg1 + 0x40), f32 *, 4);
-        var_s5_2 = sqrtf((temp_s4_2 * temp_s4_2) + (temp_s5_2 * temp_s5_2) + (temp_s6_2 * temp_s6_2));
+        var_s3_2 = -sqrtf((h4) + (temp_s5 * temp_s5) + (temp_s4 * temp_s4));
+        u8 * h8 = h12;
+        f32 temp_s4_2 = M2C_FIELD(h8, f32 *, 0x3C);
+        f32 h3 = temp_s4_2 * temp_s4_2;
+        temp_s5_2 = M2C_FIELD(h8, f32 *, 0x40);
+        temp_s6_2 = M2C_FIELD((h8 + 0x40), f32 *, 4);
+        var_s5_2 = sqrtf((h3) + (temp_s6_2 * temp_s6_2) + (temp_s5_2 * temp_s5_2));
     }
     temp_s0_2 = var_s3_2 * temp_s0;
     temp_s4_3 = var_s5_2 * temp_s0;
-    if (temp_s4_3 > temp_s2) {
+    if (temp_s4_3 > h0) {
     } else {
-        if (temp_s0_2 >= temp_s2) {
+        if (temp_s0_2 >= h0) {
             var_s1 = 65535.0f;
         } else {
-            var_s1 = (temp_s2 - temp_s4_3) / (temp_s2 - temp_s0_2);
+            h2 = h0;
+            f32 h10 = h2 - temp_s0_2;
+            f32 h11 = h2 - temp_s4_3;
+            var_s1 = (h11) / (h10);
         }
     }
     *arg4 = var_s1;

@@ -101,6 +101,7 @@ extern "C" void sub_DllTitle_000197EC(s32 arg0) {
     for (;;) {
         temp_r1 = var_r4;
         rhs = M2C_FIELD(temp_r5, u8 **, 0x14);
+        u8 * h0 = temp_r1;
         if (var_r4 != rhs) {
             var_r0 = M2C_FIELD(temp_r1, u8 **, 0xC);
             if (var_r0 != 0) {
@@ -122,7 +123,7 @@ extern "C" void sub_DllTitle_000197EC(s32 arg0) {
             }
             temp_r0 = M2C_FIELD(M2C_FIELD(temp_r1, u8 **, 0x18), u8 **, 0x10);
             if ((M2C_FIELD(temp_r0, u8 *, 0x68) == 0) && (M2C_FIELD(temp_r0, s32 *, 0x38) == 0)) {
-                sp0 = temp_r1;
+                sp0 = h0;
                 sub_DllTitle_0000F9D4(&sp4, temp_r5, &sp0);
             } else {
                 M2C_FIELD(temp_r0, u8 *, 0x68) = 0U;

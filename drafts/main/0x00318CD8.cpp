@@ -127,7 +127,8 @@ extern "C" u8 *sub_main_00318CD8(u8 *arg0, s32 arg1, u8 *arg2, s32 arg3, f32 arg
     M2C_FIELD(arg0, s32 *, 0x54) = 0;
     temp_r1 = M2C_FIELD(arg2, s32 *, 0x284);
     if (temp_r1 != 0) {
-        var_r0 = arg2 + 0x284 + temp_r1;
+        s32 h0 = 0x284;
+        var_r0 = arg2 + h0 + temp_r1;
     } else {
         var_r0 = (u8 *)var_r6;
     }

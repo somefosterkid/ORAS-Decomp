@@ -12,6 +12,7 @@
 extern "C" __softfp void sub_main_0038E194(Unk_main_0038E194_Owner *owner, Unk_main_0038E194_Context *context,
                                            Unk_main_0038E194_Arg2 *arg2, Unk_main_0038E194_Source *source, f32 value)
 {
+    u32 h3;
     {
         Unk_main_0038E194_Info info;
         for (s32 i = 0; i < source->Num1C(); i++) {
@@ -19,6 +20,7 @@ extern "C" __softfp void sub_main_0038E194(Unk_main_0038E194_Owner *owner, Unk_m
                 Unk_main_Heap *heap = context->m_heap;
                 Unk_main_0038E194_NodeA *node = new (heap) Unk_main_0038E194_NodeA;
                 node->Setup(context, arg2, source, i, &info);
+                const int &k0 = 0;
                 owner->AddNode(node, 0);
                 owner->m_38->m_list0[owner->m_38->m_num0] = node;
                 owner->m_38->m_num0++;
@@ -75,7 +77,7 @@ extern "C" __softfp void sub_main_0038E194(Unk_main_0038E194_Owner *owner, Unk_m
             node->Setup(context, arg2, source, i);
             owner->m_38->m_list4[owner->m_38->m_num4] = node;
             owner->m_38->m_num4++;
-            u32 h3 = owner->m_4;
+            h3 = owner->m_4;
             node->m_14 = 0;
             node->m_18 = h3;
             node->m_10.m_value = value;

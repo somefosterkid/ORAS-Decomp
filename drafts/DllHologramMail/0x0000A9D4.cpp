@@ -28,17 +28,22 @@ static __forceinline void HideParts(HmMailOpenPage *page, const u32 &v)
 extern "C" void sub_DllHologramMail_0000A9D4(HmMailOpenMain *self)
 {
     u8 state;
-    if (sub_DllHologramMail_0000AB08(self) != 0) {
+    u32 h2 = sub_DllHologramMail_0000AB08(self);
+    if (h2 != 0) {
         sub_DllHologramMail_0000652C(self->m_830c, 0);
+        HmMailOpenPage * h0 = self->m_830c->m_88;
         SetText(self->m_830c->m_88, &self->m_c, self->m_8318);
-        sub_DllHologramMail_00006B14(self->m_830c->m_88, 0, 0, self->m_830c->m_88->m_c8);
+        HmMailOpenPage * h3 = self->m_830c->m_88;
+        f32 h1 = h0->m_c8;
+        sub_DllHologramMail_00006B14(h3, 0, 0, h1);
         HideParts(self->m_830c->m_88, 0);
         HmMailOpenPage *page = self->m_830c->m_88;
         const int &k1 = 1;
         sub_DllHologramMail_00000210(page->m_5c, 0, 0x5A, k1);
         page->m_a9 = 0;
         sub_DllHologramMail_00000218(page->m_ac, k1);
-        sub_DllHologramMail_0000802C(self->m_830c->m_88->m_8c, 0);
+        HmMailOpenView * h4 = self->m_830c;
+        sub_DllHologramMail_0000802C(h4->m_88->m_8c, 0);
         self->m_8345 = 0;
         s32 was = sub_DllHologramMail_00000270(0x10);
         if (was == 0) {

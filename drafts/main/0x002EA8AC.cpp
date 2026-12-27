@@ -3,7 +3,7 @@
 #include "nw_gfx_SceneNodeDtor.h"
 
 nw::gfx::ParticleSetDtorView::~ParticleSetDtorView() {
-    for (ParticleSetWorkA *it = m_WorkA.m_Elements, *end = m_WorkA.m_End; end != it; ++it) {
+    for (ParticleSetWorkA *it = m_WorkA.m_Elements, *end = m_WorkA.m_End; it != end; ++it) {
         if (it->m_IsAllocated) {
             m_Allocator->Free(it);
             it->m_Memory = 0;

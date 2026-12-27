@@ -144,7 +144,6 @@ extern "C" void sub_main_0038C488(u8 *arg0, u8 **arg1, s32 arg2, s32 arg3) {
     s32 *var_r0_6;
     s32 *var_r0_8;
     s32 *var_r1;
-    s32 *var_r1_2;
     s32 *var_r1_3;
     s32 *var_r1_5;
     s32 temp_ip;
@@ -153,6 +152,7 @@ extern "C" void sub_main_0038C488(u8 *arg0, u8 **arg1, s32 arg2, s32 arg3) {
     s32 temp_r0_2;
     s32 temp_r0_6;
     s32 temp_r1;
+    s32 *var_r1_2;
     s32 temp_r1_2;
     s32 *temp_r2;
     s32 *temp_r2_2;

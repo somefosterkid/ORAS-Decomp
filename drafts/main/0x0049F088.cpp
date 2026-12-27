@@ -28,7 +28,7 @@ extern void *data_0062F81C;
 extern "C" const s16 data_00580B6C[2][2];
 
 extern "C" {
-void *sub_main_00495278(Unk_main_vtable_005E1930 *self, s32 slot);
+void *sub_main_00495278(Unk_main_vtable_005E1930 *self, u8 slot);
 s32 sub_main_0011CA10(void *a0, s32 index);
 void *sub_main_0012BB4C(Unk_main_Heap *heap, s32 size, s32 align);
 s32 sub_main_004A053C(void *obj, u64 key, s32 *size);
@@ -65,14 +65,16 @@ extern "C" s32 sub_main_0049F088(Unk_main_DressUpLoader *self) {
         case 1:
             {
                 void *model = sub_main_00495278(data_0062F818, self->m_56);
-                s8 v_57 = self->m_57;
+                u8 v_57 = self->m_57;
                 s16 index = data_00580B6C[self->m_56][v_57];
-                u64 key = Unk_main_DressUpKey(data_0062F818->m_c, self->m_56, index);
-                if (sub_main_004A053C(data_0062F81C, key, &self->m_5c)) {
-                    self->m_60[self->m_56][self->m_57] = sub_main_0012BB4C(bufferHeap->m_childHeap, self->m_5c, -4);
-                    sub_main_004A0304(data_0062F81C, &self->m_60[self->m_56][self->m_57], key, &self->m_5c, &self->m_60[self->m_56][self->m_57]);
-                    self->m_55 += 2;
-                    continue;
+                {
+                    u64 key = Unk_main_DressUpKey(data_0062F818->m_c, self->m_56, index);
+                    if (sub_main_004A053C(data_0062F81C, key, &self->m_5c)) {
+                        self->m_60[self->m_56][self->m_57] = sub_main_0012BB4C(bufferHeap->m_childHeap, self->m_5c, -4);
+                        sub_main_004A0304(data_0062F81C, &self->m_60[self->m_56][self->m_57], key, &self->m_5c, &self->m_60[self->m_56][self->m_57]);
+                        self->m_55 += 2;
+                        continue;
+                    }
                 }
                 Step1(self, model, index, bufferHeap, fileHeap);
                 self->m_55++;
@@ -81,7 +83,8 @@ extern "C" s32 sub_main_0049F088(Unk_main_DressUpLoader *self) {
             if (sub_main_0036ECC4(sub_main_00495278(data_0062F818, self->m_56))) {
                 break;
             }
-            sub_main_004A03C8(data_0062F81C, self->m_60[self->m_56][self->m_57], Unk_main_DressUpKey(data_0062F818->m_c, self->m_56, data_00580B6C[self->m_56][self->m_57]), self->m_5c, 0x80, self->m_60[self->m_56][self->m_57]);
+            u32 h0 = self->m_5c;
+            sub_main_004A03C8(data_0062F81C, self->m_60[self->m_56][self->m_57], Unk_main_DressUpKey(data_0062F818->m_c, self->m_56, data_00580B6C[self->m_56][self->m_57]), h0, 0x80, self->m_60[self->m_56][self->m_57]);
             self->m_55++;
         case 3:
             {
@@ -97,13 +100,10 @@ extern "C" s32 sub_main_0049F088(Unk_main_DressUpLoader *self) {
                     sub_main_0036B7D8(&file);
                 }
                 Unk_main_StringTable table(self->m_60[self->m_56][self->m_57]);
-                switch (self->m_57) {
-                case 0:
+                if (self->m_57 == 0) {
                     sub_main_00495344(data_0062F818, self->m_56, self->m_57, sub_main_0012FC88(&table, 1), sub_main_0012FC88(&table, 0), sub_main_0012FC88(&table, 2), sub_main_0012FC88(&table, 3), sub_main_0012FC88(&table, 4), sub_main_0012FC88(&table, 5), sub_main_0012FC88(&table, 6), sub_main_0012FC88(&table, 7), 0, 0, 0, 0);
-                    break;
-                default:
+                } else {
                     sub_main_00495344(data_0062F818, self->m_56, self->m_57, sub_main_0012FC88(&table, 1), sub_main_0012FC88(&table, 0), sub_main_0012FC88(&table, 2), sub_main_0012FC88(&table, 3), sub_main_0012FC88(&table, 4), sub_main_0012FC88(&table, 5), sub_main_0012FC88(&table, 6), sub_main_0012FC88(&table, 7), 0, 0, 0, 0);
-                    break;
                 }
                 self->m_55++;
             }
@@ -112,15 +112,15 @@ extern "C" s32 sub_main_0049F088(Unk_main_DressUpLoader *self) {
                 self->m_55 = 1;
                 continue;
             }
-            if (++self->m_56 < 2) {
+            if (!(++self->m_56 < 2)) {
+                self->m_55++;
+            } else {
                 self->m_57 = 0;
                 self->m_55 = 1;
                 continue;
             }
-            self->m_55++;
         case 5:
             done = 1;
-            break;
         }
         return done;
     }

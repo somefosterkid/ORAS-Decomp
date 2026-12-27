@@ -118,32 +118,34 @@ extern "C" s32 *sub_DllHologramMail_000039CC(Unk_main_vtable_005DCC80 *self, s32
     temp_r0 = sub_DllHologramMail_00000568();
     M2C_FIELD(temp_r0, u8 **, 0x74) = (u8 *) ((u8 *)&data_DllHologramMail_0000EE90 + 0x4C);
     s32 * temp_r0_in = temp_r0;
-    M2C_FIELD(temp_r0, u8 **, 0x84) = (u8 *) ((u8 *)&data_DllHologramMail_0000EE90 + 0x70);
+    M2C_FIELD(temp_r0, u8 **, 0x84) = (u8 *) ((u8 *)&data_DllHologramMail_0000EE90 + 0xbc);
     s32* a_27 = temp_r0;
     M2C_FIELD(a_27, s32 *, 0) = (s32) &data_DllHologramMail_0000EE90;
-    M2C_FIELD(temp_r0_in, s32 *, 0x88) = 0;
-    M2C_FIELD(((s32 *)((u8 *)(temp_r0_in) + 0x88)), s32 *, 4) = 4;
-    M2C_FIELD(temp_r0_in, u8 *, 0x98) = (u8) arg5;
+    s32 * h1 = temp_r0_in;
+    M2C_FIELD(h1, s32 *, 0x88) = 0;
+    M2C_FIELD(((s32 *)((u8 *)(h1) + 0x88)), s32 *, 4) = 4;
+    M2C_FIELD(h1, u8 *, 0x98) = (u8) arg5;
     if (!(arg5 != 2)) {
-        sub_DllHologramMail_00000570(temp_r0_in, arg1, arg3, arg4, 0, 0);
+        sub_DllHologramMail_00000570(h1, arg1, arg3, arg4, 0, 0);
     } else {
         if (!(arg5 != 0)) {
-            M2C_FIELD(temp_r0_in, s32 **, 0x90) = &data_DllHologramMail_0000E22C;
-            M2C_FIELD(temp_r0_in, s32 *, 0x94) = 5;
+            M2C_FIELD(h1, s32 **, 0x90) = &data_DllHologramMail_0000E22C;
+            M2C_FIELD(h1, s32 *, 0x94) = 5;
         } else {
             if (arg5 == 1) {
-                M2C_FIELD(temp_r0_in, s32 **, 0x90) = &data_DllHologramMail_0000E254;
-                M2C_FIELD(temp_r0_in, s32 *, 0x94) = 2;
+                M2C_FIELD(h1, s32 **, 0x90) = &data_DllHologramMail_0000E254;
+                M2C_FIELD(h1, s32 *, 0x94) = 2;
             } else if (arg5 == 3) {
-                M2C_FIELD(temp_r0_in, s32 **, 0x90) = &data_DllHologramMail_0000E02C;
-                M2C_FIELD(temp_r0_in, s32 *, 0x94) = 1;
+                M2C_FIELD(h1, s32 **, 0x90) = &data_DllHologramMail_0000E02C;
+                M2C_FIELD(h1, s32 *, 0x94) = 1;
             }
         }
-        sub_DllHologramMail_00000570(temp_r0_in, arg1, arg3, arg4, M2C_FIELD(temp_r0_in, s32 **, 0x90), M2C_FIELD(temp_r0_in, s32 *, 0x94));
-        sub_DllHologramMail_00000578(temp_r0_in, (s32 *)((u8 *)(temp_r0_in) + 0x74));
-        sub_DllHologramMail_00000580(temp_r0_in, (s32 *)((u8 *)(temp_r0_in) + 0x84));
-        temp_r8 = M2C_FIELD(temp_r0_in, s32 *, 0x8C);
-        if (M2C_FIELD(temp_r0_in, u8 *, 0x98) == 0) {
+        sub_DllHologramMail_00000570(h1, arg1, arg3, arg4, M2C_FIELD(h1, s32 **, 0x90), M2C_FIELD(h1, s32 *, 0x94));
+        s32 * h2 = h1;
+        sub_DllHologramMail_00000578(h2, (s32 *)((u8 *)(h2) + 0x74));
+        sub_DllHologramMail_00000580(h2, (s32 *)((u8 *)(h2) + 0x84));
+        temp_r8 = M2C_FIELD(h2, s32 *, 0x8C);
+        if (M2C_FIELD(h2, u8 *, 0x98) == 0) {
             var_r4 = 0;
             do {
                 u32 var_r4_t12 = var_r4;
@@ -152,13 +154,14 @@ extern "C" s32 *sub_DllHologramMail_000039CC(Unk_main_vtable_005DCC80 *self, s32
                 if (M2C_FIELD(temp_r5, s32 *, 0) == temp_r8) {
                     var_r6 = 0;
                 }
-                sub_DllHologramMail_00000210(sub_DllHologramMail_00000558(temp_r0_in), 0, M2C_FIELD(temp_r5, s32 *, 4), var_r6 ^ 1);
-                sub_DllHologramMail_00000560(temp_r0_in, M2C_FIELD(temp_r5, s32 *, 0), var_r6);
+                s32 * h0 = h2;
+                sub_DllHologramMail_00000210(sub_DllHologramMail_00000558(h0), 0, M2C_FIELD(temp_r5, s32 *, 4), var_r6 ^ 1);
+                sub_DllHologramMail_00000560(h2, M2C_FIELD(temp_r5, s32 *, 0), var_r6);
                 var_r4 += 1;
             } while (var_r4 < 3U);
-            M2C_FIELD(temp_r0_in, s32 *, 0x8C) = temp_r8;
+            M2C_FIELD(h2, s32 *, 0x8C) = temp_r8;
         }
-        sub_DllHologramMail_00000588(temp_r0_in, 1);
+        sub_DllHologramMail_00000588(h2, 1);
     }
-    return temp_r0_in;
+    return h1;
 }

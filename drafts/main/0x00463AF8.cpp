@@ -84,7 +84,7 @@ static inline u32 M2C_rev16(u32 x) { return ((x >> 8) & 0x00FF00FFU) | ((x << 8)
 #define M2C_TAS_B(a) (0)
 
 
-extern "C" s32 sub_00126174(s32 a, s32 b, s32 c);
+extern "C" s32 sub_00126174(s16 a, s32 b, s32 c);
 extern "C" u32 sub_main_0016A7CC(u8 *, u8 *, u32);
 
 
@@ -94,31 +94,47 @@ extern s32 data_0058DE14;
 extern "C" u32 sub_main_00463AF8(u8 *arg0, u8 *arg1, u32 arg2) {
     u8 *arg0_c = arg0;
     u32 var_r0;
+    s32 h6 = 0x58DCD2;
     u32 var_r4;
     u32 var_r5;
     s32 temp_r0;
-  u8 * arg0_l = arg0_c;
-
+    s32 h2 = (s32) arg1;
+    s32 h13 = h2;
+    s32 h1 = h6 + h13;
+    u8 * arg0_l = arg0_c;
     var_r4 = arg2;
     var_r5 = 0;
-    temp_r0 = M2C_FIELD((0x58DCD2 + (s32) arg1), u8 *, 0);
+    u32 h0 = (u32) arg1;
+    temp_r0 = M2C_FIELD((h1), u8 *, 0);
     if (((u32) arg1 < 0xC8U) && ((s32) temp_r0 < 8)) {
-        { u32 rc = M2C_FIELD(((u8 *)&data_0058DE14 + (temp_r0 * 4)), u32 *, 0); var_r5 = rc; }
+        u32 h7 = M2C_FIELD(((u8 *)&data_0058DE14 + (temp_r0 * 4)), u32 *, 0);
+        {
+            var_r5 = h7;
+        }
     }
-    if ((u32) arg1 < 0x64U) {
-        var_r0 = M2C_FIELD((arg0_c + ((s32) arg1 * 4)), u32 *, 4);
+    if (h0 < 0x64U) {
+        s32 h12 = h2;
+        var_r0 = M2C_FIELD((arg0_c + (h12 * 4)), u32 *, 4);
     } else if ((u32) arg1 < 0xC8U) {
-        var_r0 = (u32) M2C_FIELD((arg0_l + ((s32) arg1 * 2)), u16 *, 0xCC);
+        u8 * h8 = arg0_l;
+        var_r0 = (u32) M2C_FIELD((h8 + (h2 * 2)), u16 *, 0xCC);
     } else {
-        sub_00126174(0, 0, 0);
+        s32 h11 = 0;
+        s32 h4 = 0;
+        s32 h3 = 0;
+        sub_00126174(h4, h3, h11);
         var_r0 = 0;
     }
     if (M2C_FIELD(arg0_l, u8 *, 0x260) != 0) {
         var_r4 = var_r0;
     } else {
-        if (var_r4 > var_r5) {
-            u32 var_r5_t68 = var_r5;
-            var_r4 = var_r5_t68;
+        u32 h9 = var_r5;
+        arg2 = h9;
+        u32 h10 = arg2;
+        if (var_r4 > h10) {
+            var_r5 = h10;
+            u32 h5 = var_r5;
+            var_r4 = h5;
         }
         if (var_r0 < var_r4) {
             u32 a_97 = var_r4;

@@ -99,11 +99,11 @@ extern "C" s32 sub_main_003016E0(...);
 
 
 extern "C" s32 sub_main_004013A4(s32 unused, u8 *arg0, s32 arg1, u32 *arg2, s32 arg3, s32 arg4) {
-    s32 temp_r0_2;
+    u16 *temp_r1_6;
     s32 temp_r0_4;
     s32 temp_r4;
-    s32 temp_r5_2;
-    u8 temp_r7;
+    s32 temp_r0_2;
+    s16 temp_r7;
     s32 var_r8;
     u16 *temp_r0;
     u16 *temp_r0_3;
@@ -111,7 +111,7 @@ extern "C" s32 sub_main_004013A4(s32 unused, u8 *arg0, s32 arg1, u32 *arg2, s32 
     u16 *temp_r1_2;
     u16 *temp_r1_3;
     u16 *temp_r1_5;
-    u16 *temp_r1_6;
+    s32 temp_r5_2;
     u16 *temp_r1_7;
     u16 *temp_r1_8;
     u16 *temp_r2_8;
@@ -119,37 +119,36 @@ extern "C" s32 sub_main_004013A4(s32 unused, u8 *arg0, s32 arg1, u32 *arg2, s32 
     u16 temp_r1_9;
     u16 temp_r2;
     u16 temp_r2_2;
+    u16 temp_r3_2;
     u16 temp_r2_3;
     u16 temp_r2_4;
     u16 temp_r2_5;
     u16 temp_r2_6;
     u16 temp_r2_7;
     u16 temp_r2_9;
-    u16 temp_r3;
     u16 temp_r3_10;
-    u16 temp_r3_2;
     u16 temp_r3_4;
+    u16 temp_r3;
     u16 temp_r3_5;
     u16 temp_r3_6;
-    u16 temp_r3_7;
-    u16 temp_r3_8;
     u16 temp_r3_9;
     u32 temp_r5;
     u32 var_ip;
     u32 var_r0;
+    u16 temp_r3_7;
     u32 var_r0_2;
+    u32 var_r0_8;
     u32 var_r0_3;
     u32 var_r0_4;
     u32 var_r0_5;
     u32 var_r0_6;
     u32 var_r0_7;
-    u32 var_r0_8;
     u32 var_r0_9;
     u32 var_r2;
     u32 var_r4;
+    s16 sp400[1];
     u32 var_r5;
     u16 sp0[512];
-    s16 sp400[1];
     temp_r5 = M2C_FIELD(&arg4, u32 *, 0);
     temp_r7 = M2C_FIELD(&arg4, s32 *, 4);
     sub_main_003016E0((u16 (*)[]) &sp0[0], 0x400);
@@ -163,6 +162,7 @@ extern "C" s32 sub_main_004013A4(s32 unused, u8 *arg0, s32 arg1, u32 *arg2, s32 
     return 0;
 block_4:
     var_r4 = 0;
+    u16 * h3 = &sp0[0];
     switch (temp_r5) {
     case 0:
         if (M2C_FIELD(arg0, u8 *, 0) != 0) {
@@ -171,8 +171,10 @@ loop_15:
             temp_r1 = (u16 *)(&(&sp0[0])[var_r4]);
             temp_r2 = M2C_FIELD((arg0 + (var_r0 * 4)), u16 *, 0xE);
             temp_r3 = *temp_r1;
+            s32 h2 = temp_r3 & 0xF800;
+            s32 h4 = (h2) | (temp_r2 & ~0xF800);
             var_r4 += 1;
-            *temp_r1 = (((temp_r3 & 0xF800) | (temp_r2 & ~0xF800)) & ~0xF800) | (temp_r2 & 0xF800);
+            *temp_r1 = ((h4) & ~0xF800) | (temp_r2 & 0xF800);
             if (var_r4 >= 0x200U) {
                 sub_00126174(0, 0, 0);
                 return 0;
@@ -188,8 +190,9 @@ loop_20:
             temp_r1_2 = (u16 *)(&(&sp0[0])[var_r4]);
             temp_r2_2 = M2C_FIELD((arg0 + (var_r0_2 * 4)), u16 *, 0x3E);
             temp_r3_2 = *temp_r1_2;
+            s32 h8 = temp_r3_2 & 0xF800;
             var_r4 += 1;
-            *temp_r1_2 = (((temp_r3_2 & 0xF800) | (temp_r2_2 & ~0xF800)) & ~0xF800) | (temp_r2_2 & 0xF800);
+            *temp_r1_2 = (((h8) | (temp_r2_2 & ~0xF800)) & ~0xF800) | (temp_r2_2 & 0xF800);
             if (var_r4 >= 0x200U) {
                 sub_00126174(0, 0, 0);
                 return 0;
@@ -226,8 +229,9 @@ loop_31:
         temp_r0 = (u16 *)(&(&sp0[0])[var_r4]);
         temp_r1_4 = M2C_FIELD((arg0 + (var_r2 * 4)), u16 *, 0x7A);
         temp_r3_4 = *temp_r0;
+        s32 h9 = (((temp_r3_4 & 0xF800) | (temp_r1_4 & ~0xF800)) & ~0xF800) | (temp_r1_4 & 0xF800);
         var_r4 += 1;
-        *temp_r0 = (((temp_r3_4 & 0xF800) | (temp_r1_4 & ~0xF800)) & ~0xF800) | (temp_r1_4 & 0xF800);
+        *temp_r0 = h9;
         if (var_r4 >= 0x200U) {
             sub_00126174(0, 0, 0);
             return 0;
@@ -241,11 +245,13 @@ loop_31:
         if (M2C_FIELD(arg0, u8 *, 5) != 0) {
             var_r0_4 = 0;
 loop_37:
-            temp_r1_5 = (u16 *)(&(&sp0[0])[var_r4]);
+            u16 * h7 = (u16 *)(&(&sp0[0])[var_r4]);
+            temp_r1_5 = h7;
             temp_r2_4 = M2C_FIELD((arg0 + (var_r0_4 * 4)), u16 *, 0xA2);
             temp_r3_5 = *temp_r1_5;
+            s32 h6 = temp_r3_5 & 0xF800;
             var_r4 += 1;
-            *temp_r1_5 = (((temp_r3_5 & 0xF800) | (temp_r2_4 & ~0xF800)) & ~0xF800) | (temp_r2_4 & 0xF800);
+            *temp_r1_5 = (((h6) | (temp_r2_4 & ~0xF800)) & ~0xF800) | (temp_r2_4 & 0xF800);
             if (var_r4 >= 0x200U) {
                 sub_00126174(0, 0, 0);
                 return 0;
@@ -277,8 +283,9 @@ loop_42:
         }
         var_r0_6 = 0;
 loop_47:
+        u32 h0 = var_r0_6 * 4;
         temp_r1_7 = (u16 *)(&(&sp0[0])[var_r4]);
-        temp_r2_6 = M2C_FIELD((arg0 + (var_r0_6 * 4)), u16 *, 0xBA);
+        temp_r2_6 = M2C_FIELD((arg0 + (h0)), u16 *, 0xBA);
         temp_r3_7 = *temp_r1_7;
         var_r4 += 1;
         *temp_r1_7 = (((temp_r3_7 & 0xF800) | (temp_r2_6 & ~0xF800)) & ~0xF800) | (temp_r2_6 & 0xF800);
@@ -298,9 +305,9 @@ loop_47:
         var_r0_7 = 0;
 loop_53:
         temp_r1_8 = (u16 *)(&(&sp0[0])[var_r4]);
-        temp_r2_7 = M2C_FIELD((arg0 + (var_r0_7 * 4)), u16 *, 0x6E);
-        temp_r3_8 = *temp_r1_8;
         var_r4 += 1;
+        temp_r2_7 = M2C_FIELD((arg0 + (var_r0_7 * 4)), u16 *, 0x6E);
+        u16 temp_r3_8 = *temp_r1_8;
         *temp_r1_8 = (((temp_r3_8 & 0xF800) | (temp_r2_7 & ~0xF800)) & ~0xF800) | (temp_r2_7 & 0xF800);
         if (var_r4 >= 0x200U) {
             sub_00126174(0, 0, 0);
@@ -317,17 +324,20 @@ loop_53:
         }
         var_r0_8 = 0;
 loop_59:
-        temp_r2_8 = (u16 *)(&(&sp0[0])[var_r4]);
-        temp_r1_9 = M2C_FIELD((arg0 + (var_r0_8 * 4)), u16 *, 0x6E);
+        u16 h10 = M2C_FIELD((arg0 + (var_r0_8 * 4)), u16 *, 0x6E);
+        temp_r2_8 = (u16 *)(&(h3)[var_r4]);
+        temp_r1_9 = h10;
         var_r4 += 1;
         temp_r3_9 = *temp_r2_8;
-        *temp_r2_8 = (((temp_r3_9 & 0xF800) | (temp_r1_9 & ~0xF800)) & ~0xF800) | (temp_r1_9 & 0xF800);
+        arg1 = (temp_r3_9 & 0xF800) | (temp_r1_9 & ~0xF800);
+        *temp_r2_8 = ((arg1) & ~0xF800) | (temp_r1_9 & 0xF800);
         if (!(var_r4 < 0x200U)) {
             sub_00126174(0, 0, 0);
             return 0;
         }
         var_r0_8 += 1;
-        if (var_r0_8 < 3U) {
+        u32 h5 = var_r0_8;
+        if (h5 < 3U) {
             goto loop_59;
         }
         break;
@@ -354,8 +364,9 @@ loop_69:
             temp_r2_9 = (&sp0[0])[var_ip];
 loop_71:
             temp_r3_10 = (&sp400[0])[var_r0_9];
-            if ((temp_r3_10 & ~0xF800) == (temp_r2_9 & ~0xF800)) {
-                if ((temp_r3_10 >> 0xB) != (temp_r2_9 >> 0xB)) {
+            u16 h1 = temp_r3_10;
+            if ((h1 & ~0xF800) == (temp_r2_9 & ~0xF800)) {
+                if ((h1 >> 0xB) != (temp_r2_9 >> 0xB)) {
                     goto block_74;
                 }
                 goto block_76;

@@ -131,5 +131,6 @@ static __forceinline s32 Step1(u8 *arg0, s32 arg1, const s32 msg, u8 kept) {
 extern "C" s32 sub_main_0034025C(u8 *arg0, s32 arg1) {
     const s32 msg = 0x6002F;
     u8 kept = 2;
-    return Step1(arg0, arg1, msg, kept);
+    u8 h0 = kept;
+    return Step1(arg0, arg1, msg, h0);
 }

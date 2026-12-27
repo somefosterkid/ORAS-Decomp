@@ -122,11 +122,12 @@ extern "C" s32 sub_DllKawaigari_00039720(u8 *arg0) {
         }
     } else {
         count = &M2C_FIELD(temp_r8, f32 *, 0x160);
-        (*count) = (f32) ((*count) * 0.8f);
+        f32 h7 = 0.8f;
+        (*count) = (f32) ((*count) * h7);
         sub_DllKawaigari_0001F510(&sp0, arg0_c, 1);
         goto block_17;
 block_4:
-        temp_r0_2 = sub_DllKawaigari_00000328(M2C_FIELD(M2C_FIELD(&data_DllKawaigari_0010CD9C, u8 **, 0x48), s32 *, 0x20), "p_BiteCount");
+        temp_r0_2 = sub_DllKawaigari_00000328(M2C_FIELD(M2C_FIELD(&data_DllKawaigari_0010CD9C, u8 **, 0x4), s32 *, 0x20), "p_BiteCount");
         if (!(temp_r0_2 == 0)) {
             if ((s32) *temp_r0_2 >= 4) {
                 goto block_16;
@@ -145,32 +146,38 @@ block_9:
             goto block_16;
         }
 loop_12:
-        temp_r1 = (arg0_c + (var_r4 * 0xC)) + 0x10;
-        temp_r6 = (arg0_c + (var_r4 * 0xC)) + 0x7C;
-        temp_r3 = (arg0_c + (var_r4 * 0xC)) + 0x10;
-        M2C_FIELD((arg0_c + (var_r4 * 0xC)), f32 *, 0x10) = (f32) (M2C_FIELD((arg0_c + (var_r4 * 0xC)), f32 *, 0x10) + M2C_FIELD((arg0_c + (var_r4 * 0xC)), f32 *, 0x34));
-        M2C_FIELD((arg0_c + (var_r4 * 0xC)), f32 *, 0x14) = (f32) (M2C_FIELD((arg0_c + (var_r4 * 0xC)), f32 *, 0x14) + M2C_FIELD((arg0_c + (var_r4 * 0xC)), f32 *, 0x38));
-        temp_r0_3_s10 = (arg0_c + (var_r4 * 0xC)) + 0x10;
-        M2C_FIELD(temp_r1, f32 *, 8) = (f32) (M2C_FIELD(temp_r0_3_s10, f32 *, 0x8) + M2C_FIELD((arg0_c + (var_r4 * 0xC)), f32 *, 0x3C));
-        M2C_FIELD((arg0_c + (var_r4 * 0xC)), f32 *, 0x38) = (f32) (M2C_FIELD((arg0_c + (var_r4 * 0xC)), f32 *, 0x38) - 0.5448139f);
+        f32 h0 = M2C_FIELD((arg0_c + (var_r4 * 0xC)), f32 *, 0x10);
+        u8 * h4 = arg0_c;
+        temp_r1 = (h4 + (var_r4 * 0xC)) + 0x10;
+        u8 * h2 = h4 + (var_r4 * 0xC);
+        u8 * h3 = h2;
+        temp_r6 = (h3) + 0x7C;
+        temp_r3 = (h2) + 0x10;
+        M2C_FIELD((h2), f32 *, 0x10) = (f32) (h0 + M2C_FIELD((h2), f32 *, 0x34));
+        M2C_FIELD((h2), f32 *, 0x14) = (f32) (M2C_FIELD((h2), f32 *, 0x10) + M2C_FIELD((h2), f32 *, 0x38));
+        temp_r0_3_s10 = (h2) + 0x10;
+        M2C_FIELD(temp_r1, f32 *, 8) = (f32) (M2C_FIELD(temp_r0_3_s10, f32 *, 0x8) + M2C_FIELD((h2), f32 *, 0x3C));
+        M2C_FIELD((h2), f32 *, 0x38) = (f32) (M2C_FIELD((h2), f32 *, 0x38) - 0.5448139f);
+        u8 * h5 = (u8 *) ((h2) + 0x58);
         {
-            at_6 = &M2C_FIELD(((u8 *) ((arg0_c + (var_r4 * 0xC)) + 0x58)), f32 *, 0x0);
-            *at_6 = (f32) (M2C_FIELD(((u8 *) ((arg0_c + (var_r4 * 0xC)) + 0x58)), f32 *, 0x0) + M2C_FIELD((arg0_c + (var_r4 * 0xC)), f32 *, 0x7C));
+            at_6 = &M2C_FIELD((h5), f32 *, 0x0);
+            *at_6 = (f32) (M2C_FIELD((h5), f32 *, 0x0) + M2C_FIELD((h2), f32 *, 0x7C));
         }
         M2C_FIELD(temp_r3, f32 *, 4) = (f32) (M2C_FIELD(temp_r3, f32 *, 4) + M2C_FIELD(temp_r6, f32 *, 4));
         M2C_FIELD(temp_r3, f32 *, 8) = (f32) (M2C_FIELD(temp_r3, f32 *, 8) + M2C_FIELD(temp_r6, f32 *, 8));
         v_4 = M2C_FIELD(&data_DllKawaigari_0010CD9C, s32 *, 4);
-        temp_r6_2 = M2C_FIELD((v_4 + (var_r4 * 4)), s32 *, 0x40);
+        temp_r6_2 = M2C_FIELD((v_4 + (var_r4 * 32)), s32 *, 0x40);
         if (!(temp_r6_2 == 0)) {
-            sub_DllKawaigari_00000340(temp_r6_2, M2C_FIELD((arg0_c + (var_r4 * 0xC)), f32 *, 0x10), M2C_FIELD(temp_r1, f32 *, 4), M2C_FIELD(temp_r1, f32 *, 8));
+            sub_DllKawaigari_00000340(temp_r6_2, h0, M2C_FIELD(temp_r1, f32 *, 4), M2C_FIELD(temp_r1, f32 *, 8));
             if (temp_r3 == 0) {
                 goto block_15;
             }
-            sub_DllKawaigari_00000348(temp_r6_2, M2C_FIELD(((u8 *) ((arg0_c + (var_r4 * 0xC)) + 0x58)), f32 *, 0x0), M2C_FIELD(temp_r3, f32 *, 4));
+            sub_DllKawaigari_00000348(temp_r6_2, M2C_FIELD(((u8 *) ((h2) + 0x58)), f32 *, 0x0), M2C_FIELD(temp_r3, f32 *, 4));
         }
 block_15:
         var_r4 += 1;
-        s32 rhs = (s32) M2C_FIELD(&data_DllKawaigari_0010CD9C, s32 *, 0x3C);
+        s32 h1 = M2C_FIELD(&data_DllKawaigari_0010CD9C, s32 *, 0x3C);
+        s32 rhs = (s32) h1;
         if (var_r4 < rhs) {
             goto loop_12;
         }

@@ -53,12 +53,13 @@ extern "C" void sub_DllBattle_000A8A38(Unk_sub_DllBattle_00031424_Ctx *flow, Unk
         rec->m_04 = msg;
         sub_DllBattle_0006D88C(flow, rec);
     }
+    u8 * h0 = flow->m_437c;
     switch (cond_c) {
     case 0x14:
         {
             sub_DllBattle_000A869C(flow, mon, 0);
             u8 id = mon->m_19;
-            Btl_CmdKind12 *rec = static_cast<Btl_CmdKind12 *>(sub_DllBattle_0006FCCC(flow->m_437c, 0x12, id));
+            Btl_CmdKind12 *rec = static_cast<Btl_CmdKind12 *>(sub_DllBattle_0006FCCC(h0, 0x12, id));
             rec->m_4 = id;
             sub_DllBattle_0006D88C(flow, rec);
             break;
@@ -71,7 +72,8 @@ extern "C" void sub_DllBattle_000A8A38(Unk_sub_DllBattle_00031424_Ctx *flow, Unk
             Unk_sub_DllBattle_00031424_Ctx * flow_in = flow;
             Btl_CmdKind22 *rec = static_cast<Btl_CmdKind22 *>(sub_DllBattle_0006FCCC(flow_in->m_437c, 0x22, mon->m_19));
             Btl_CmdKind22 * rec_in = rec;
-            rec_in->m_4 = mon->m_19;
+            s8 h1 = mon->m_19;
+            rec_in->m_4 = h1;
             rec_in->m_5 = 7;
             sub_DllBattle_0006D88C(flow_in, rec_in);
             break;

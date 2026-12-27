@@ -92,7 +92,6 @@ extern "C" void sub_DllSparring_0000EE5C(u8 * arg0, int unused_g6, u8 * arg2, s3
     s16 arg3_c = arg3;
     u32 var_r2;
     u8 *temp_r0;
-
     if (M2C_FIELD(arg2, u8 *, 4) != 0) {
         if (sub_DllSparring_0000AEC4(M2C_FIELD(arg0, s32 *, 0xC), 1, M2C_FIELD(arg2, s32 *, 0), arg3_c) != 0) {
             f32 sp0[4];
@@ -104,16 +103,18 @@ extern "C" void sub_DllSparring_0000EE5C(u8 * arg0, int unused_g6, u8 * arg2, s3
             M2C_FIELD(temp_r0, s8 *, 0xB1) = 0;
             if (flag5 == 0) {
                 var_r2 = 4;
+                M2C_FIELD(temp_r0, s32 *, 0x118) = 0;
             } else {
                 var_r2 = 5;
+                M2C_FIELD(temp_r0, s32 *, 0x118) = 0;
             }
-            M2C_FIELD(temp_r0, s32 *, 0x118) = 0;
             M2C_FIELD(temp_r0, s32 *, 4) = var_r2;
             sp0[2] = 1.0f;
             sp0[3] = 1.0f;
             sp0[0] = 0.2f;
+            f32 * h0 = &sp0[0];
             sp0[1] = 0.6f;
-            M2C_FIELD(M2C_FIELD(temp_r0, u8 **, 0), s32 (**)(u8 *, f32 *, s32), 0xA0)(temp_r0, &sp0[0], 0);
+            M2C_FIELD(M2C_FIELD(temp_r0, u8 **, 0), s32 (**)(u8 *, f32 *, s32), 0xA0)(temp_r0, h0, 0);
         }
         return;
     }

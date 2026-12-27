@@ -139,7 +139,8 @@ extern "C" void sub_DllSubScreenTutorial_00000974(Unk_DllSubScreenTutorial_vtabl
         } else {
             var_r0_3 = 0 - temp_r0;
         }
-        if (((s32) (s16) var_r0_3 >= 0xA0) && (sub_DllSubScreenTutorial_00000230(self->m_78) != 0) && (sub_DllSubScreenTutorial_00000238(self->m_78) != 0)) {
+        if (((s32) (s16) var_r0_3 >= 0xA0) && (sub_DllSubScreenTutorial_00000230(self->m_78, var_r0_3) != 0) && (sub_DllSubScreenTutorial_00000238(self->m_78) != 0)) {
+            Unk_DllSubScreenTutorial_vtable_000022B0 * h0 = self;
             if (!(temp_r0 > 0)) {
                 if (((s32) ((*(s32 *)&self_s->m_8c))) < (s32) ((*(s32 *)&self_s->m_90) - 1)) {
                     var_r1 = ((s32) ((*(s32 *)&self_s->m_8c))) + 1;
@@ -150,7 +151,7 @@ extern "C" void sub_DllSubScreenTutorial_00000974(Unk_DllSubScreenTutorial_vtabl
                 temp_r0_2 = (*(s32 *)&self->m_8c);
                 if (temp_r0_2 >= 1) {
                     var_r1 = temp_r0_2 - 1;
-                    (*(s32 *)&self->m_8c) = var_r1;
+                    (*(s32 *)&h0->m_8c) = var_r1;
                     sub_DllSubScreenTutorial_00000C78(((Unk_DllSubScreenTutorial_vtable_000022B0 *)self), (u32) var_r1);
                 }
             }

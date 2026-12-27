@@ -105,11 +105,33 @@ static __forceinline u8 * Step1(u8 *actor_in, u8 *pk) {
         }
     return pk;
 }
+static __forceinline s32 Step2(u8 *actor_in_self, s32 k2) {
+    for (;;) {
+            u8 *slot = actor_in_self + (k2 << 5) + 0xA30;
+            M2C_FIELD(slot, s32 *, 8) = 0;
+            M2C_FIELD(slot, s32 *, 0) = 0;
+            k2++;
+            M2C_FIELD(slot, s32 *, 0xC) = 0;
+            M2C_FIELD(slot, s32 *, 0x10) = 0;
+            M2C_FIELD(slot, f32 *, 0x14) = 0.0f;
+            M2C_FIELD(slot, f32 *, 0x18) = 0.0f;
+            M2C_FIELD(slot, f32 *, 0x1C) = 0.0f;
+            if (k2 >= 4) {
+                break;
+            }
+        }
+        if (M2C_FIELD(actor_in_self, u16 *, 0x9F6) != 3) {
+            sub_00126174(0, 0, 0);
+            M2C_FIELD(actor_in_self, u16 *, 0x9F6) = 3;
+        }
+    return k2;
+}
 extern "C" s32 sub_main_003F7BF0(u8 *obj)
 {
+    s32 h1 = 0x10;
     u32 idx = 0;
     u8 * obj_in_2 = obj;
-    s32 ret = 0x10 & ~M2C_FIELD(obj_in_2 + 0x3000, u32 *, 0x6B0);
+    s32 ret = h1 & ~M2C_FIELD(obj_in_2 + 0x3000, u32 *, 0x6B0);
     if (ret != 0) {
         return ret;
     }
@@ -190,36 +212,20 @@ extern "C" s32 sub_main_003F7BF0(u8 *obj)
         }
         u8 * actor_in = actor;
         u8 * actor_in_self = actor_in;
-    if (nw::ut::CheckFlag<u32>(M2C_FIELD(actor_in_self, u32 *, 8), 2U)) {
+        if (nw::ut::CheckFlag<u32>(M2C_FIELD(actor_in_self, u32 *, 8), 2U)) {
             u8 **vobj = M2C_FIELD(actor_in_self, u8 ***, 0xA18);
             M2C_FIELD(*vobj, s32 (**)(u8 **, u8 *), 0x18)(vobj, actor_in_self + 0x96C);
             M2C_FIELD(actor_in_self, u8 **, 0xA18) = 0;
             M2C_FIELD(actor_in_self, u32 *, 8) = M2C_FIELD(actor_in_self, u32 *, 8) | 4U;
         }
         if (M2C_FIELD(actor_in_self, u16 *, 0xBC) == 0) {
+            f32 h0 = 0.5f;
             f32 scaled = M2C_FIELD(actor_in_self, f32 *, 0xF0);
             scaled = scaled * 0.055555556f;
-            M2C_FIELD(actor_in_self, f32 *, 0xC4) = sub_main_004F42B0(scaled + 0.5f);
+            M2C_FIELD(actor_in_self, f32 *, 0xC4) = sub_main_004F42B0(scaled + h0);
         }
         s32 k2 = 0;
-        for (;;) {
-            u8 *slot = actor_in_self + (k2 << 5) + 0xA30;
-            M2C_FIELD(slot, s32 *, 8) = 0;
-            M2C_FIELD(slot, s32 *, 0) = 0;
-            k2++;
-            M2C_FIELD(slot, s32 *, 0xC) = 0;
-            M2C_FIELD(slot, s32 *, 0x10) = 0;
-            M2C_FIELD(slot, f32 *, 0x14) = 0.0f;
-            M2C_FIELD(slot, f32 *, 0x18) = 0.0f;
-            M2C_FIELD(slot, f32 *, 0x1C) = 0.0f;
-            if (k2 >= 4) {
-                break;
-            }
-        }
-        if (M2C_FIELD(actor_in_self, u16 *, 0x9F6) != 3) {
-            sub_00126174(0, 0, 0);
-            M2C_FIELD(actor_in_self, u16 *, 0x9F6) = 3;
-        }
+        k2 = Step2(actor_in_self, k2);
         u8 *pk = M2C_FIELD(actor_in_self, u8 **, 0x8A4);
         pk = Step1(actor_in, pk);
         if (actor_in_self == 0) {

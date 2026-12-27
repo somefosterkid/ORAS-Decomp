@@ -95,9 +95,9 @@ extern "C" void sub_main_003AA24C(u8 **arg0, s32 arg1) {
     s32 temp_r0;
     s32 temp_r1;
     s32 var_r4;
-    u8 **temp_r0_3;
     u8 **temp_r0_5;
     u8 **temp_r4;
+    u8 **temp_r0_3;
     u8 *temp_r0_2;
     u8 *temp_r1_2;
     temp_r0 = M2C_FIELD(*arg0, s32 (**)(u8 **), 0x20)(arg0);
@@ -107,12 +107,15 @@ extern "C" void sub_main_003AA24C(u8 **arg0, s32 arg1) {
     if ((s32) M2C_FIELD(&data_006173F0, s32 *, 0xCC) <= temp_r0) {
         goto block_26;
     }
-    s32 rhs = (temp_r0 * 8);
-    if (!(M2C_FIELD((M2C_FIELD(&data_006173F0, s32 *, 0xC8) + rhs), s32 *, 4) & 1)) {
+    s32 h4 = temp_r0 * 8;
+    u32 h0 = M2C_FIELD(&data_006173F0, s32 *, 0xC8);
+    s32 h5 = M2C_FIELD((h0 + h4), s32 *, 4);
+    if (!(h5 & 1)) {
         goto block_26;
     }
     var_r4 = 0;
-    if ((s32) M2C_FIELD(&data_006173F0, s32 *, 0xCC) <= 0) {
+    s32 h1 = M2C_FIELD(&data_006173F0, s32 *, 0xCC);
+    if ((s32) h1 <= 0) {
         goto block_17;
     }
     goto loop_6;
@@ -140,13 +143,15 @@ block_11:
         goto block_15;
     }
     temp_r0_3 = M2C_FIELD(temp_r0_2, u8 ***, 0);
-    if (temp_r0 != M2C_FIELD(temp_r0_3, s32 *, -0x20)) {
+    u8 ** h6 = temp_r0_3;
+    u32 h3 = M2C_FIELD(h6, s32 *, -0x20);
+    if (temp_r0 != h3) {
         goto block_15;
     }
     if (var_r4 < 0) {
         goto loop_27;
     }
-    sub_main_003AA24C(temp_r0_3, arg1);
+    sub_main_003AA24C(h6, arg1);
 block_15:
 loop_16:
     var_r4 += 1;
@@ -169,10 +174,14 @@ block_17:
 block_20:
     M2C_FIELD(*temp_r4, s32 (**)(u8 **), 0x40)(temp_r4);
 block_21:
-    { s32 c79_0 = M2C_FIELD(&data_006173F0, s32 *, 0xC8); temp_r0_5 = M2C_FIELD((c79_0 + (temp_r0 * 8)), u8 ***, 0); }
+    s32 h2 = M2C_FIELD(&data_006173F0, s32 *, 0xC8);
+    {
+        s32 c79_0 = M2C_FIELD(&data_006173F0, s32 *, 0xC8);
+        temp_r0_5 = M2C_FIELD((c79_0 + (temp_r0 * 8)), u8 ***, 0);
+    }
     M2C_FIELD(*temp_r0_5, s32 (**)(u8 **), 0x54)(temp_r0_5);
     M2C_FIELD(*arg0, s32 (**)(u8 **), 0)(arg0);
-    if (M2C_FIELD((M2C_FIELD(&data_006173F0, s32 *, 0xC8) + (temp_r0 * 8)), s32 *, 4) & 2) {
+    if (M2C_FIELD((h2 + (temp_r0 * 8)), s32 *, 4) & 2) {
         goto block_23;
     }
     goto block_24;

@@ -65,7 +65,8 @@ extern "C" s32 sub_DllSparring_00016128(SparringOrbit *self, SparringShotArg *ar
                         self->m_effect = -1;
                     } else {
                         target->m_damage += self->m_damage;
-                        target->m_hitPosition = self->m_position;
+                        SparringOrbit * h2 = self;
+                        target->m_hitPosition = h2->m_position;
                         self->m_step = target->m_shrinkShot ? 3 : 2;
                         VecScale(0.0f, self->m_speed);
                         self->m_positionFrom = self->GetPosition();
@@ -80,7 +81,9 @@ extern "C" s32 sub_DllSparring_00016128(SparringOrbit *self, SparringShotArg *ar
         }
     case 2:
     case 3:
-        if (sub_DllSparring_000092CC(self, self->m_step == 3)) {
+        u32 h0 = self->m_step;
+        u32 h1 = h0;
+        if (sub_DllSparring_000092CC(self, h1 == 3)) {
             result = 2;
             self->m_effect = -1;
         }

@@ -25,7 +25,7 @@ static inline u32 ColorU32(Unk_DrawerColor c) {
     return v;
 }
 static inline bool ColorNe(const Unk_DrawerColor &a, const Unk_DrawerColor &b) { u32 x = ColorU32(a); u32 y = ColorU32(b); return x != y; }
-static inline void SetColors(Unk_main_vtable_005DBEB4 *self, const Unk_DrawerColor *const &colors, const s32 &mode) {
+static inline void SetColors(const s32 &mode, const Unk_DrawerColor *const &colors, Unk_main_vtable_005DBEB4 *self) {
     sub_main_00339C0C(&self->m_674[self->m_27], colors, mode);
     self->m_658.w = (u32)(self->m_27 + 3);
     self->m_27 += 4;
@@ -48,10 +48,9 @@ static __forceinline bool Ask2(u8 done, Unk_main_vtable_005DBEB4 *self) {
 
 extern "C" void sub_main_00338B84(Unk_main_vtable_005DBEB4 *self, const Unk_DrawerStringInfo *info) {
     s32 i;
-    Unk_main_vtable_005DBEB4 * self_in;
-    u32 count;
+    s32 value;
     Unk_DrawerStringBuffer *buf = info->m_44;
-    count = buf->m_4;
+    u32 count = buf->m_4;
     {
         u32 max = buf->m_6;
         buf->m_1c = 0;
@@ -62,7 +61,7 @@ extern "C" void sub_main_00338B84(Unk_main_vtable_005DBEB4 *self, const Unk_Draw
     }
     buf->m_8 = 1;
     Unk_DrawerColor colors[2];
-    self_in = self;
+    Unk_main_vtable_005DBEB4 * self_in = self;
     if (count != 0) {
         self_in->m_690 = 0;
         self_in->m_658.x = 0.0f;
@@ -71,7 +70,7 @@ extern "C" void sub_main_00338B84(Unk_main_vtable_005DBEB4 *self, const Unk_Draw
         buf->Push(data_005B08E8, sizeof(data_005B08E8));
         colors[0] = info->m_18;
         colors[1] = info->m_1c;
-        SetColors(self_in, colors, info->m_20);
+        SetColors(info->m_20, colors, self_in);
         u8 *used = buf->m_c;
         {
             s32 bytes = ((count + 7) & 0xFFFEFFFF) >> 3;
@@ -79,9 +78,9 @@ extern "C" void sub_main_00338B84(Unk_main_vtable_005DBEB4 *self, const Unk_Draw
                 used[--bytes] = 0;
             }
         }
-        u32 border = 0;
         s32 next = 0;
         Unk_DrawerGlyph *glyphs = buf->m_28;
+        u32 border = 0;
         s32 prevFmt = -1;
         s32 filter = -1;
         u32 addr = 0;
@@ -121,7 +120,7 @@ extern "C" void sub_main_00338B84(Unk_main_vtable_005DBEB4 *self, const Unk_Draw
                     border = g->m_28->m_c;
                     buf->Command(border, 0xF0082);
                 }
-                s32 value = g->m_28->m_4->vf25();
+                value = g->m_28->m_4->vf25();
                 if (filter != value) {
                     filter = value;
                     const s32 &k_4 = 0xF0083;
@@ -135,7 +134,7 @@ extern "C" void sub_main_00338B84(Unk_main_vtable_005DBEB4 *self, const Unk_Draw
                         colors[0] = e->m_10;
                         colors[1] = e->m_14;
                         const Unk_DrawerStringInfo *info_in1 = info;
-                        SetColors(self_in, colors, info_in1->m_20);
+                        SetColors(info_in1->m_20, colors, self_in);
                     }
                     self_in->m_658.z = (u32)self_in->m_26;
                     self_in->m_670[self_in->m_26++] = e->m_18;
@@ -159,15 +158,15 @@ extern "C" void sub_main_00338B84(Unk_main_vtable_005DBEB4 *self, const Unk_Draw
         if (buf->m_9 & 2) {
             u32 *cmd = buf->m_10 + buf->m_1c;
             u32 size = buf->m_1c * 4 + 8;
-            if (size & 0xF) {
-                u32 size_in = size;
+            if ((s8)size & 0xF) {
+                s32 size_in = size;
                 s32 n = 4 - (s32)((size_in << 28) >> 30);
                 for (s32 k = 0; k < n; k++) {
                     *cmd++ = 0;
                 }
             }
-            cmd = sub_main_001F9854(cmd, 1);
-            buf->m_1c = cmd - buf->m_10;
+            u32 * h0 = sub_main_001F9854(cmd, 1);
+            buf->m_1c = h0 - buf->m_10;
             sub_00142C0C(buf->m_10, buf->m_1c * 4);
         }
     }

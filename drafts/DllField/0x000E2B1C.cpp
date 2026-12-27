@@ -45,9 +45,10 @@ static __forceinline void *AllocOr(u32 size, Unk_main_Heap *heap, void *(*init)(
     return mem;
 }
 extern "C" void sub_DllField_000E2B1C(Unk_E2B1C_Self *self, Unk_E2B1C_Out *out, Unk_E2B1C_Sys *sys, void *actor,                                       Unk_E2B1C_Owners owners) {
+    Unk_E2B1C_Owners h0 = owners;
     Unk_E2B1C_World *world;
     Unk_SBOwner0 *o0 = owners.m_0;
-    Unk_SBOwner1 *o1 = owners.m_4;
+    Unk_SBOwner1 *o1 = h0.m_4;
     void *actor_c = actor;
     Unk_E2B1C_World *world_n = sys->m_14->m_34;
     Unk_sub_00374E7C *model = sub_DllField_00068450(sys->m_1c, self->vf11());
@@ -83,15 +84,17 @@ extern "C" void sub_DllField_000E2B1C(Unk_E2B1C_Self *self, Unk_E2B1C_Out *out, 
         Vec3 pos;
         Vec3 dir;
         sub_DllField_00000D98(actor_c, &pos.x);
-        sub_DllField_00000D10(actor_c, &dir);
+        void * h1 = actor_c;
+        sub_DllField_00000D10(h1, &dir);
         pos.y += 18.0f;
         sub_DllField_000017A0(out->m_4, &pos);
         f32 arg1_0 = dir.x;
         f32 angle = sub_DllField_00001F58(arg1_0, dir.z);
-        rot.x = 0.0f;
+        f32 h2 = 0.0f;
+        rot.x = h2;
         f32 k = 0.024543693f;
         rot.y = angle * k;
-        rot.z = 0.0f;
+        rot.z = h2;
         sub_DllField_000017B0(out->m_4, &rot);
         out->m_4->vf48(0, out->m_0);
         out->m_4->vf53(0, 1.0f);

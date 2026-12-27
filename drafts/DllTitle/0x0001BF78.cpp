@@ -21,26 +21,35 @@ static __forceinline u8 Margin(u16 total, u16 a, u16 b)
 int Unk_DllTitle_vtable_0001F3B8::Write(u8 *buf)
 {
     int n = sub_DllTitle_0000E65C(this, buf);
+    s32 h0 = n + 1;
     buf[n] = m_14;
-    buf[n + 1] = m_18;
+    buf[h0] = m_18;
     n += 2;
     int n_in = n;
     n += 10;
+    s32 h7 = 4;
     u8 *q = &buf[n_in];
-    PutBE16(q, m_1a);
+    u8 * h1 = q;
+    PutBE16(h1, m_1a);
+    u8 * h3 = &buf[n];
+    u8 * h8 = q;
     {
-        u8 *p = q + 2;
         u16 v = m_1c;
+        u8 *p = h8 + 2;
         const u8 *b = (const u8 *)&v;
         p[0] = b[1];
         p[1] = b[0];
     }
-    PutBE16(q + 4, m_1e);
-    PutBE16(q + 6, m_20);
-    q[8] = m_22;
+    u8 * h2 = q + h7;
+    u8 * h4 = q + 6;
+    u8 * h5 = h2;
+    PutBE16(h5, m_1e);
+    PutBE16(h4, m_20);
+    u8 * h6 = q;
+    h6[8] = m_22;
     q[9] = m_23;
-    buf[n] = m_24 | (m_25 << 4);
-    u8 *p = &buf[n] + 1;
+    buf[n] = (m_25 << h7) | m_24;
+    u8 *p = h3 + 1;
     if (m_2a != 0 && m_2c != 0) {
         if (m_26 != 0 || m_28 != 0) {
             *p++ = m_26;

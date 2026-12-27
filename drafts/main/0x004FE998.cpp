@@ -14,7 +14,7 @@ Vec3 data_006311AC;
 Unk_sub_004FE998_Float4 data_006311B8[4];
 Unk_sub_004FE998_Float4 data_006311F8;
 
-static __forceinline void SetFloat4(Unk_sub_004FE998_Float4 &v, f32 x, f32 y, f32 z, const f32 &w)
+static __forceinline void SetFloat4(Unk_sub_004FE998_Float4 &v, f32 y, f32 x, f32 z, const f32 &w)
 {
     v.x = x;
     v.y = y;
@@ -53,16 +53,14 @@ extern "C" void sub_main_004FE998(void)
         }
     }
     const f32 &k = 0.796f;
-    SetFloat4(data_006311B8[1], 0.929f, 0.941f, k, 0.0f);
+    SetFloat4(data_006311B8[1], 0.941f, 0.929f, k, 0.0f);
     SetFloat4(data_006311B8[2], 1.0f, 1.0f, 1.0f, 0.0f);
     {
         f32 x;
-        f32 z;
-        f32 y;
-        y = 0.635f;
         x = 0.937f;
+        f32 y = 0.635f;
         Unk_sub_004FE998_Float4 &v = data_006311B8[3];
-        z = 0.427f;
+        f32 z = 0.427f;
         v.x = x;
         v.y = y;
         v.z = z;

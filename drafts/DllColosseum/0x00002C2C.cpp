@@ -94,7 +94,7 @@ extern "C" void sub_DllColosseum_000046DC(u8 *, s32, u8 *, u32);
 extern "C" s32 sub_DllColosseum_0000323C(u8 *);
 extern "C" void sub_DllColosseum_0000319C(u8 *, s32, s32);
 extern "C" s32 data_DllColosseum_000065A4[][3];
-extern "C" s32 sub_DllColosseum_000003C0(u8 *);
+extern "C" s32 sub_DllColosseum_000003C0(u8 *, u8 *);
 extern "C" void sub_DllColosseum_00002C2C(u8 *arg0) {
     s32 found;
     s32 i;
@@ -135,7 +135,7 @@ extern "C" void sub_DllColosseum_00002C2C(u8 *arg0) {
     }
     M2C_FIELD(arg0, u8 **, 8) = v;
     u8 * arg1_0 = v;
-    sub_DllColosseum_000003C0(arg1_0);
+    sub_DllColosseum_000003C0(arg1_0, arg0);
     obj = v;
     f8c = M2C_FIELD(arg0, s32 *, 0x8C);
     u8 * arg2_1 = arg0;

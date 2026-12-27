@@ -94,15 +94,16 @@ extern "C" s32 sub_main_00128E4C(s32, s32, u8 *);
 
 
 extern "C" u8 *sub_main_003C53FC(s32 *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    
+    s32 h1 = arg2;
     s32 arg1_s = arg1;
     s32 temp_sb;
     u8 *temp_r0;
     u8 *temp_r0_2;
     u8 *temp_r1;
     u8 *temp_r1_2;
+    s32 h0 = 0x2C;
     u8 *var_r4;
-    temp_r0 = _Z12sub_001235A8jPv(0x2C, *arg0);
+    temp_r0 = _Z12sub_001235A8jPv((s16)h0, *arg0);
     if (temp_r0 == 0) {
         var_r4 = 0;
     } else {
@@ -112,9 +113,9 @@ extern "C" u8 *sub_main_003C53FC(s32 *arg0, s32 arg1, s32 arg2, s32 arg3) {
         M2C_FIELD(temp_r0, s32 *, 4) = 0;
         M2C_FIELD(var_r4, s32 **, 0x24) = arg0;
         M2C_FIELD((var_r4 + 0x24), s32 *, 4) = arg3;
-        temp_r0_2 = _Z17CroSceneHeapAllocPvj(temp_sb, sub_main_0011CA10(arg1, arg2));
+        temp_r0_2 = _Z17CroSceneHeapAllocPvj(temp_sb, sub_main_0011CA10(arg1, h1));
         M2C_FIELD(var_r4, u8 **, 8) = temp_r0_2;
-        sub_main_00128E4C(arg1_s, arg2, temp_r0_2);
+        sub_main_00128E4C(arg1_s, h1, temp_r0_2);
         M2C_FIELD(var_r4, s8 *, 0x10) = 1;
         temp_r1 = M2C_FIELD(var_r4, u8 **, 8);
         M2C_FIELD(var_r4, s32 *, 0x14) = 0;

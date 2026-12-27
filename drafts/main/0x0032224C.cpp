@@ -48,13 +48,13 @@ extern "C" void sub_main_0032224C(Pane *self, DrawInfo *drawInfo) {
                     SinCosDeg(&sinZ, &cosZ, self->m_rotate.z);
                     f32 cosXcosZ = cosX * cosZ;
                     f32 sinXsinY = sinX * sinY;
-                    f32 cosXsinZ = cosX * sinZ;
                     f32 m22 = cosX * cosY;
                     f32 m20 = -(scale.x * sinY);
+                    f32 cosXsinZ = cosX * sinZ;
+                    f32 m10 = scale.x * (cosY * sinZ);
                     f32 m22_in = m22;
                     f32 m01 = scale.y * (sinXsinY * cosZ - cosXsinZ);
                     f32 m00 = scale.x * (cosY * cosZ);
-                    f32 m10 = scale.x * (cosY * sinZ);
                     f32 m02 = cosXcosZ * sinY + sinX * sinZ;
                     f32 m21 = scale.y * (sinX * cosY);
                     f32 m12 = cosXsinZ * sinY - cosZ * sinX;
@@ -79,7 +79,7 @@ extern "C" void sub_main_0032224C(Pane *self, DrawInfo *drawInfo) {
                     f32 sinZ, cosZ;
                     SinCosDeg(&sinZ, &cosZ, self->m_rotate.z);
                     f32 m00 = scale.x * cosZ;
-                    f32 m01 = -(scale.y * sinZ);
+                    f32 m01 = -(sinZ * scale.y);
                     f32 m10 = scale.x * sinZ;
                     f32 m11 = scale.y * cosZ;
                     self->m_localMtx.m[0][0] = m00;
@@ -101,10 +101,10 @@ extern "C" void sub_main_0032224C(Pane *self, DrawInfo *drawInfo) {
             }
         }
     }
-    if (drawInfo->IsInfluencedAlpha() && self->m_parent) {
-        self->m_globalAlpha = static_cast<u8>(self->m_alpha * drawInfo->m_globalAlpha);
-    } else {
+    if (!(drawInfo->IsInfluencedAlpha()) || !(self->m_parent)) {
         self->m_globalAlpha = self->m_alpha;
+    } else {
+        self->m_globalAlpha = static_cast<u8>(self->m_alpha * drawInfo->m_globalAlpha);
     }
     if ((self->m_flag & PANE_FLAG_INFLUENCED_ALPHA) && self->m_alpha != 255) {
         f32 globalAlpha = drawInfo->m_globalAlpha;

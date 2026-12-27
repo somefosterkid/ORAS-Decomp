@@ -130,6 +130,9 @@ extern "C" s32 sub_DllWazaOboe_000057D4(u8 *arg0) {
     u8 *temp_r5_2;
     u8 *temp_r5_3;
     u8 *temp_r5_5;
+    u8 * h1 = arg0;
+    u8 * h2 = arg0;
+    u8 * h0 = arg0;
     if (M2C_FIELD(arg0, u8 *, 0x6D) != 0) {
         M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x4C), u8 **, 0), s32 (**)(...), 8)(M2C_FIELD(arg0, u8 **, 0x4C));
         M2C_FIELD(*M2C_FIELD(arg0, u8 ***, 0x48), s32 (**)(...), 8)(M2C_FIELD(arg0, u8 ***, 0x48));
@@ -167,15 +170,16 @@ block_5:
 block_9:
         temp_r0_4 = M2C_FIELD(arg0, u8 **, 0x44);
         if (!(M2C_FIELD(temp_r0_4, u8 *, 0x92) == 0)) {
-            s32 arg0_166 = M2C_FIELD(arg0, s32 *, 0x38);
+            u8 * h5 = arg0;
+            s32 arg0_166 = M2C_FIELD(h5, s32 *, 0x38);
             sub_DllWazaOboe_00000788(arg0_166, M2C_FIELD(temp_r0_4, s32 *, 0x88));
-            temp_r5_2 = M2C_FIELD(arg0, u8 **, 0x4C);
-            temp_r0_5 = sub_DllWazaOboe_000003C8(M2C_FIELD(arg0, s32 *, 0x38));
+            temp_r5_2 = M2C_FIELD(h5, u8 **, 0x4C);
+            temp_r0_5 = sub_DllWazaOboe_000003C8(M2C_FIELD(h5, s32 *, 0x38));
             M2C_FIELD(temp_r5_2, s32 *, 0x84) = temp_r0_5;
             sub_DllWazaOboe_00000200((u8) temp_r0_5, M2C_FIELD(temp_r5_2, s32 *, 0x24), &data_DllWazaOboe_00007544);
-            M2C_FIELD(arg0, u8 *, 0x6D) = 1U;
-            M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x44), u8 *, 0x92) = 0U;
-            M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x4C), u8 *, 0x94) = 0U;
+            M2C_FIELD(h5, u8 *, 0x6D) = 0U;
+            M2C_FIELD(M2C_FIELD(h5, u8 **, 0x44), u8 *, 0x92) = 0U;
+            M2C_FIELD(M2C_FIELD(h5, u8 **, 0x4C), u8 *, 0x94) = 0U;
             goto block_5;
         }
 block_11:
@@ -218,30 +222,32 @@ block_11:
         if (M2C_FIELD(arg0, u8 **, 0x68) == 0) {
             goto block_37;
         }
-        var_r1_2 = M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x44), u8 *, 0x59);
+        var_r1_2 = M2C_FIELD(M2C_FIELD(h2, u8 **, 0x44), u8 *, 0x59);
         if (var_r1_2 != 1) {
             goto block_36;
         }
 block_23:
         u8 *count = &M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x68), u8 *, 0);
-        u8 *count_s = count;
+        h2 = count;
         (*count) = var_r1_2;
         {
-            u8 *at_11 = &M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x68), u8 *, 1);
+            u8 *at_11 = &M2C_FIELD(M2C_FIELD(h0, u8 **, 0x68), u8 *, 1);
             *at_11 = (u8) M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x44), u8 *, 0x5A);
         }
         goto block_37;
 block_24:
-        (*count_s) = var_r1;
-        M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x68), u8 *, 1) = (u8) M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x4C), u8 *, 0x56);
+        (*h2) = var_r1;
+        s32 h4 = (u8) M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x4C), u8 *, 0x56);
+        M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x4c), u8 *, 1) = h4;
         goto block_37;
 block_25:
         temp_r5_5 = M2C_FIELD(arg0, u8 **, 0x44);
         temp_r6_2 = sub_DllWazaOboe_00000280(M2C_FIELD(temp_r0_3, s32 *, 0x50));
         sub_DllWazaOboe_00000280(M2C_FIELD(temp_r5_5, s32 *, 0x54));
-        sub_DllWazaOboe_00000288(M2C_FIELD(temp_r5_5, s32 *, 0x54), temp_r6_2);
+        u8 h3 = temp_r6_2;
+        sub_DllWazaOboe_00000288(M2C_FIELD(temp_r5_5, s32 *, 0x54), h3);
         sub_DllWazaOboe_00000290(M2C_FIELD(temp_r5_5, s32 *, 0x7C), M2C_FIELD(temp_r5_5, s32 *, 0x24), M2C_FIELD(((s32 *)((u8 *)(&data_DllWazaOboe_000071B4) + (temp_r6_2 * 0x30))), s32 *, 0x20));
-        M2C_FIELD(temp_r5_5, s8 *, 0x91) = 0;
+        M2C_FIELD(temp_r5_5, s8 *, 0x91) = 1;
         M2C_FIELD(temp_r5_5, s8 *, 0x58) = 1;
         temp_r5_6 = M2C_FIELD(&data_DllWazaOboe_00009FC4, s32 *, 0x14);
         if (!((u8)sub_DllWazaOboe_00000280(M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x4C), s32 *, 0x50)) != 4)) {
@@ -249,7 +255,7 @@ block_25:
         } else {
             var_r5_2 = sub_DllWazaOboe_000002B8(temp_r5_6);
         }
-        sub_DllWazaOboe_000035B4(M2C_FIELD(arg0, u8 ***, 0x40), var_r5_2);
+        sub_DllWazaOboe_000035B4(M2C_FIELD(h1, u8 ***, 0x40), var_r5_2);
         sub_DllWazaOboe_000034AC(M2C_FIELD(arg0, u8 ***, 0x48), var_r5_2);
     }
     temp_r0_8 = M2C_FIELD(arg0, u8 **, 0x4C);

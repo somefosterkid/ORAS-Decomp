@@ -61,7 +61,7 @@ static __forceinline s32 MakeClusters(const KawaigariPoint *pts, const s32 &poin
     return count;
 }
 
-extern "C" void sub_DllKawaigari_00002140(KawaigariStroke *strokes, s32 scale, const KawaigariPoint *ofs) {
+extern "C" void sub_DllKawaigari_00002140(KawaigariStroke *strokes, u32 scale, const KawaigariPoint *ofs) {
     s32 k;
     KawaigariStroke *stroke;
     KawaigariStrokeInfo *info;
@@ -76,15 +76,15 @@ extern "C" void sub_DllKawaigari_00002140(KawaigariStroke *strokes, s32 scale, c
     s32 n;
     s32 cx;
     s32 cx_in;
-    s32 cy;
+    u16 cy;
     for (k = 0; k < 3; k++) {
         stroke = &strokes[k];
         info = &stroke->info;
         pts = stroke->points;
         sub_DllKawaigari_000001A8(data_DllKawaigari_00055A80, 0x2800);
-        info_in = &stroke->info;
         seed = &data_DllKawaigari_000E0288[k];
         half = &data_DllKawaigari_000E0224[k];
+        info_in = &stroke->info;
         {
             const KawaigariPoint * arg1_0 = pts;
             const KawaigariPoint * arg1_2 = seed;
@@ -94,9 +94,9 @@ extern "C" void sub_DllKawaigari_00002140(KawaigariStroke *strokes, s32 scale, c
             s32 rc = MakeClusters(arg3_0, (&stroke->info)->numPoints, arg3_2, half);
             count = rc;
         }
-        strokes->info.numClusters = count;
         best = 0;
         most = 0;
+        strokes->info.numClusters = count;
         for (j = 0; j < count; j++) {
             n = data_DllKawaigari_00055A80[j].count;
             if (n > most) {
@@ -106,10 +106,10 @@ extern "C" void sub_DllKawaigari_00002140(KawaigariStroke *strokes, s32 scale, c
         }
         cx = data_DllKawaigari_00055A80[best].x;
         info_in->center.x = cx;
-        cx_in = cx;
         cy = data_DllKawaigari_00055A80[best].y;
+        cx_in = cx;
         info_in->center.y = cy;
-        info_in->screen.x = cx_in * scale + 0x20000;
+        info_in->screen.x = scale * cx_in + 0x20000;
         info_in->screen.y = cy * scale + 0x20000;
         info_in->screen.x = ofs->x + (info_in->screen.x >> 18);
         info_in->screen.y = ofs->y + (info_in->screen.y >> 18);

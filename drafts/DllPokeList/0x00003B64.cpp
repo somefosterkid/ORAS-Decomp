@@ -84,7 +84,7 @@ typedef s64 M2C_UNK64;
 
 
 extern "C" s32 sub_DllPokeList_00000414(s32);
-extern "C" s32 sub_DllPokeList_00008A40(u8 *);
+extern "C" void sub_DllPokeList_00008A40(u8 *);
 
 
 extern s32 data_DllPokeList_000111D0;

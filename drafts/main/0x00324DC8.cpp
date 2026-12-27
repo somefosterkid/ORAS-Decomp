@@ -85,19 +85,25 @@ template <class T, class U> static inline T M2C_bitcast(U x) { return sizeof(T) 
 extern "C" void sub_main_00324DC8(u8 *arg0, u8 *arg1, u8 *arg2) {
     u8 temp_r4;
     u8 *temp_r1;
-  u8 * arg0_l = arg0;
-  u8 * arg1_l = arg1;
-
+    u8 * arg0_l = arg0;
+    u8 * arg1_l = arg1;
     f32 vl0 = M2C_FIELD(arg1_l, f32 *, 0);
     f32 vl1 = M2C_FIELD(arg1_l, f32 *, 4);
-    f32 vl2 = M2C_FIELD(arg2, f32 *, 0);
-    f32 vl3 = M2C_FIELD(arg2, f32 *, 4);
-    temp_r4 = M2C_FIELD(arg0_l, u8 *, 0x26);
+    u8 * h0 = arg2;
+    f32 vl2 = M2C_FIELD(h0, f32 *, 0);
+    f32 vl3 = M2C_FIELD(h0, f32 *, 4);
+    s8 h1 = M2C_FIELD(arg0_l, u8 *, 0x26);
+    temp_r4 = h1;
     temp_r1 = M2C_FIELD(arg0_l, u8 * *, 0x670) + (temp_r4 * 0x10);
     M2C_FIELD(temp_r1, f32 *, 0) = (f32) vl0;
-    M2C_FIELD(temp_r1, f32 *, 4) = (f32) vl1;
-    M2C_FIELD(temp_r1, f32 *, 8) = (f32) vl2;
-    M2C_FIELD(temp_r1, f32 *, 0xC) = (f32) vl3;
+    u8 * h2 = temp_r1;
+    M2C_FIELD(h2, f32 *, 4) = (f32) vl1;
+    M2C_FIELD(h2, f32 *, 8) = (f32) vl2;
+    M2C_FIELD(h2, f32 *, 0xC) = (f32) vl3;
     M2C_FIELD(arg0_l, f32 *, 0x65C) = (f32) temp_r4;
-    { u8 *at_5 = &M2C_FIELD(arg0_l, u8 *, 0x26); *at_5 = (u8) (temp_r4 + 1); }
+    s32 h3 = temp_r4 + 1;
+    {
+        u8 *at_5 = &M2C_FIELD(arg0_l, u8 *, 0x26);
+        *at_5 = (u8) (h3);
+    }
 }

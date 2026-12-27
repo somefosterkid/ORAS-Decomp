@@ -47,7 +47,8 @@ static __forceinline void Store(Unk_Cam_00484114 *cam, const Unk_Mtx_00484114 *m
     cam->m_6c.x = mtx->m[0][3];
     cam->m_6c.y = mtx->m[1][3];
     cam->m_6c.z = mtx->m[2][3];
-    cam->m_78.z = mtx->m[2][2] + cam->m_6c.z;
+    Vec3 copy = cam->m_6c;
+    cam->m_78.z = mtx->m[2][2] + copy.z;
     cam->m_78.x = cam->m_6c.x + mtx->m[0][2];
     cam->m_78.y = cam->m_6c.y + mtx->m[1][2];
     cam->m_84.x = mtx->m[0][1];
@@ -79,11 +80,11 @@ extern "C" bool sub_main_00484114(Unk_Cam_00484114 *cam, Unk_Mtx_00484114 *mtx, 
             t = (f32)cam->m_66 / (f32)cam->m_52;
             switch (cam->m_54) {
             case 1:
-                t = Smooth(t);
+                { f32 rc = Smooth(t); t = rc; }
                 break;
             case 2:
                 if (cam->m_58 != data_005A573C) {
-                    t = sub_main_001911E8(t, cam->m_58);
+                    { f32 rc = sub_main_001911E8(t, cam->m_58); t = rc; }
                 } else {
                     sub_00126174(0, 0, 0);
                 }

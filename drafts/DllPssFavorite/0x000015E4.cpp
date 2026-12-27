@@ -1,3 +1,4 @@
+//@flags: fpreg
 //! DllPssFavorite:0x000015E4 sub_DllPssFavorite_000015E4
 #include "types.h"
 #include "Unk_main_vtable_005DE3BC.h"
@@ -35,29 +36,35 @@ static __forceinline s32 ToSex(s32 value)
 }
 
 extern "C" s32 sub_DllPssFavorite_000015E4(Self *self, Item *item) {
-    u8 *self_t = (u8 *)self;
+    Item * h4 = item;
     u32 i;
-    if (*(char *)(self_t + 0x163d) == '\0') {
+    if (*(char *)((u8 *)self + 0x163d) == '\0') {
         for (i = 0; i < 8; i++) {
-            if (*(char *)(self_t + i + 0x1608) == '\0') {
-                self->m_1608[i] = 1;
-                item->m_29 = 1;
-                item->m_20 = i;
+            char h1 = *(char *)((u8 *)self + i + 0x1608);
+            Self * h3 = self;
+            if (h1 == '\0') {
+                h3->m_1608[i] = 1;
+                h4->m_29 = 1;
+                u32 h8 = i;
+                h4->m_20 = h8;
+                u32 h2 = i;
                 if (self->m_c != 0) {
-                    const Unk_DllPssFavorite_000015E4_Row *row = &data_DllPssFavorite_00003050[i];
+                    u32 arg1_1;
+                    const Unk_DllPssFavorite_000015E4_Row *row = &data_DllPssFavorite_00003050[h2];
                     u8 *data = sub_DllPssFavorite_000002E0()->m_1c->m_0->m_3f10;
                     Record record;
-                    Id id = item->m_8;
-                    Id *id_at = &id;
-                    sub_DllPssFavorite_00000258(&record, sub_DllPssFavorite_00000360(data, id_at));
+                    Id id = h4->m_8;
+                    sub_DllPssFavorite_00000258(&record, sub_DllPssFavorite_00000360(data, &id));
                     sub_DllPssFavorite_00000228(self->m_c, self->m_18, row->m_0, 1);
                     sub_DllPssFavorite_00000228(self->m_c, self->m_18, row->m_4, 0);
                     sub_DllPssFavorite_00000228(self->m_c, self->m_18, row->m_c, 1);
-                    sub_DllPssFavorite_00000228(self->m_c, self->m_18, row->m_8, 1);
+                    u32 h7 = row->m_8;
+                    sub_DllPssFavorite_00000228(self->m_c, self->m_18, h7, 1);
                     {
-                        Unk_DllPssFavorite_000015E4_Work *work = self->m_8;
+                        Self * h5 = self;
+                        Unk_DllPssFavorite_000015E4_Work *work = h5->m_8;
                         const wchar_t *text = sub_DllPssFavorite_00000368(&record);
-                        s32 sex = sub_DllPssFavorite_00000370(&record);
+                        u32 sex = sub_DllPssFavorite_00000370(&record);
                         Unk_main_vtable_005DE3BC name(text, work->m_4);
                         sub_DllPssFavorite_00000380(self->m_c, 0, &name, ToSex(sex), 0);
                     }
@@ -68,14 +75,16 @@ extern "C" s32 sub_DllPssFavorite_000015E4(Self *self, Item *item) {
                     } else if (sub_DllPssFavorite_00000398(&record) != 0) {
                         state = 1;
                     }
-                    sub_DllPssFavorite_00000310(self->m_10, self->m_18, row->m_18, state);
-                    u32 arg1_1 = item->m_18;
+                    const Unk_DllPssFavorite_000015E4_Row * h6 = row;
+                    sub_DllPssFavorite_00000310(self->m_10, self->m_18, h6->m_18, state);
+                    arg1_1 = h4->m_18;
                     sub_DllPssFavorite_000003A0(self->m_1610[i], arg1_1, &record, 0, 0);
-                    u32 pane = i + 0x38;
-                    u32 arg2_2 = i + 0x38;
+                    u32 h9 = i;
+                    u32 pane = h9 + 0x38;
+                    u32 arg2_2 = h9 + 0x38;
                     sub_DllPssFavorite_000003A8(self->m_c, self->m_18, arg2_2, 0);
                     sub_DllPssFavorite_000003B0(self->m_c, self->m_18, pane, 1, 1);
-                    item->m_2a = 1;
+                    h4->m_2a = 1;
                     sub_DllPssFavorite_00000278(&record);
                 }
                 return 1;

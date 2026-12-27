@@ -73,29 +73,31 @@ extern "C" int * sub_DllField_000B0C44(Unk_DllField_vtable_0010A998 *param_1,voi
     }
     sub_DllField_00073838 ((int)xo_r0_in,(Unk_main_vtable_005E1930 *)0xf3,0,(Unk_main_vtable_005DF560 *)0x1);
     sub_DllField_00073838 ((int)xo_r0_in,(Unk_main_vtable_005E1930 *)0xf5,0,(Unk_main_vtable_005DF560 *)0x1);
-    sub_DllField_00073838 ((int)xo_r0_in,(Unk_main_vtable_005E1930 *)0xf4,0,(Unk_main_vtable_005DF560 *)0x1);
-    sub_DllField_00073838 ((int)xo_r0_in,(Unk_main_vtable_005E1930 *)0xd4,0,(Unk_main_vtable_005DF560 *)0x1);
-    sub_DllField_00073838 ((int)xo_r0_in,(Unk_main_vtable_005E1930 *)0x5e,0,(Unk_main_vtable_005DF560 *)0x1);
-    sub_DllField_00071450((int)xo_r0_in,(Unk_main_vtable_005E1930 *)0x54);
+    int * h0 = xo_r0_in;
+    sub_DllField_00073838 ((int)h0,(Unk_main_vtable_005E1930 *)0xf4,0,(Unk_main_vtable_005DF560 *)0x1);
+    sub_DllField_00073838 ((int)h0,(Unk_main_vtable_005E1930 *)0xd4,0,(Unk_main_vtable_005DF560 *)0x1);
+    sub_DllField_00073838 ((int)h0,(Unk_main_vtable_005E1930 *)0x5e,0,(Unk_main_vtable_005DF560 *)0x1);
+    sub_DllField_00071450((int)h0,(Unk_main_vtable_005E1930 *)0x54);
     iVar2 = *(void * *)(param_6 + 0x14);
-    ((void * *)xo_r0_in)[0x3f] = iVar2;
+    ((void * *)h0)[0x3f] = iVar2;
     piVar3 = *(int **)(((u8 *)iVar2) + 0x1c);
-    xo_r0_in[0x40] = (int)piVar3;
-    xo_r0_in[0x41] = *piVar3 + 0x13648;
-    xo_r0_in[0x42] = *piVar3 + 0x16ab8;
-    xo_r0_in[0x44] = piVar3[0x7c];
-    xo_r0_in[0x43] = *piVar3 + 0x3418;
+    h0[0x40] = (int)piVar3;
+    h0[0x41] = *piVar3 + 0x13648;
+    h0[0x42] = *piVar3 + 0x16ab8;
+    h0[0x44] = piVar3[0x7c];
+    int * h1 = h0;
+    h1[0x43] = *piVar3 + 0x3418;
     iVar2 = sub_DllField_000004A8(iVar2);
-    ((void * *)xo_r0_in)[0x3d] = iVar2;
-    iVar4 = sub_DllField_000001F8(0x20,*(void **)(xo_r0_in[1] + 4));
-iVar2 = iVar4;
+    ((void * *)h1)[0x3d] = iVar2;
+    iVar4 = sub_DllField_000001F8(0x20,*(void **)(h1[1] + 4));
+    iVar2 = iVar4;
     if (iVar4 != 0) {
-        uVar5 = sub_DllField_000004F0(*(void **)(xo_r0_in[2] + 0x14));
+        uVar5 = sub_DllField_000004F0(*(void **)(h1[2] + 0x14));
         uVar5_c = uVar5;
-        iVar2 = sub_DllField_00004ED0(iVar4,*(undefined4 *)(xo_r0_in[1] + 4),uVar5_c,10);
+        iVar2 = sub_DllField_00004ED0(iVar4,*(undefined4 *)(h1[1] + 4),uVar5_c,10);
     }
-    ((void * *)xo_r0_in)[0x82] = iVar2;
-    sub_DllField_00004ED8(iVar2,*(void **)(xo_r0_in[1] + 4));
-    return xo_r0_in;
+    ((void * *)h1)[0x82] = iVar2;
+    sub_DllField_00004ED8(iVar2,*(void **)(h1[1] + 4));
+    return h1;
 }
 

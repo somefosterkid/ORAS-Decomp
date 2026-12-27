@@ -57,23 +57,28 @@ extern "C" void sub_DllSparring_000133F8(s32 arg0, const SparringRec *arg1, u32 
                 break;
             case 1:
                 in->m_rec[1] = *arg1;
-                in->m_result[1] = sub_DllSparring_00009490(&in->m_rec[1]);
+                SparringRec * h0 = &in->m_rec[1];
+                in->m_result[1] = sub_DllSparring_00009490(h0);
                 break;
             case 2:
+                SparringRec * h3 = in->m_rec;
                 in->m_rec[2] = *arg1;
-                in->m_result[2] = sub_DllSparring_00009490(&in->m_rec[2]);
+                in->m_result[2] = sub_DllSparring_00009490(&h3[2]);
                 break;
             case 3:
                 in->m_rec[3] = *arg1;
-                in->m_result[3] = sub_DllSparring_00009490(&in->m_rec[3]);
+                SparringRec * h4 = in->m_rec;
+                in->m_result[3] = sub_DllSparring_00009490(&h4[3]);
                 break;
             case 4:
+                SparringRec * h1 = in->m_rec;
                 in->m_rec[4] = *arg1;
-                in->m_result[4] = sub_DllSparring_00009490(&in->m_rec[4]);
+                in->m_result[4] = sub_DllSparring_00009490(&h1[4]);
                 break;
             case 5:
                 in->m_rec[5] = *arg1;
-                in->m_result[5] = sub_DllSparring_00009490(&in->m_rec[5]);
+                SparringRec * h2 = in->m_rec;
+                in->m_result[5] = sub_DllSparring_00009490(&h2[5]);
                 break;
             default:
                 sub_DllSparring_00000238(0, 0, 0);

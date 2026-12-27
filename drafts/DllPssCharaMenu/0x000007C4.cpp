@@ -229,7 +229,7 @@ sw0_7:
     sub_DllPssCharaMenu_00002544(((u8 *)arg0));
     if (M2C_FIELD(((u8 *)arg0), u8 ***, 0xC) == 0) goto block_49;
     {
-    arg0->m_38.m_0[1] = (s32) M2C_FIELD(sub_DllPssCharaMenu_000001F8(), s32 *, 0x28);
+    { u8 *p_3c = sub_DllPssCharaMenu_000001F8(); s32 v_3c = M2C_FIELD(p_3c, s32 *, 0x28); arg0->m_38.m_0[1] = v_3c; }
     arg0->m_38.m_0[2] = sub_DllPssCharaMenu_00000200();
     u32 v38 = (u32) M2C_FIELD(M2C_FIELD(((u8 *)arg0), u8 **, 4), s32 *, 0xC);
     arg0->m_38.m_0[3] = 0;

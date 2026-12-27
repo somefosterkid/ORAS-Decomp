@@ -22,6 +22,7 @@ extern "C" u32 sub_main_004183EC(Unk_main_Obj_004183EC *self) {
     Unk_Rec48_002CD3C4 header;
     Unk_Rec16_002CD7D4 twinVec[2];
     Unk_Rec20_002CD2B4 entry;
+    s8 h1;
     if (!sub_main_002CD3C4(self->m_8, &header, self->m_1c) || header.m_22 == 0) {
         return 0;
     }
@@ -44,10 +45,13 @@ extern "C" u32 sub_main_004183EC(Unk_main_Obj_004183EC *self) {
     if (!ReadEntry(&twinVec[1], self->m_8, self->m_1c, entry)) {
         return 0;
     }
-    u32 end2 = twinVec[1].m_4 + twinVec[1].m_C;
-    if (((u32) (twinVec[0].m_C + twinVec[0].m_4)) > end2) {
-        return ((u32) (twinVec[0].m_C + twinVec[0].m_4));
+    s32 h0 = twinVec[0].m_C;
+    s32 h4 = twinVec[1].m_4;
+    h1 = twinVec[0].m_4;
+    s32 h2 = twinVec[1].m_C;
+    if (((s32) (h1 + h0)) > h4 + (u32)h2) {
+        return ((u32) ((s8)h1 + h0));
     } else {
-        return end2;
+        return h2 + twinVec[1].m_4;
     }
 }

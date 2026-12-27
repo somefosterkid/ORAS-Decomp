@@ -119,6 +119,7 @@ extern s32 sub_main_003EF894;
 extern s32 sub_main_003EFA40;
 
 extern "C" s32 sub_main_003D06B4(u8 *arg0, u8 *arg1, s32 arg2, s32 arg3) {
+    s32 h0 = 0;
     s32 (*temp_r1)();
     s32 (*temp_r2)(u8 *);
     s32 (*var_ip)(u8 **, s32 *, s32 *, s32);
@@ -180,7 +181,10 @@ block_18:
             temp_r1();
 block_21:
             var_r1 = M2C_FIELD(arg0, u8 *, 0x48);
-            { s32 arg4_2 = 0x20; var_r2 = M2C_FIELD(*temp_r5, s32 (**)(u8 **, u8), arg4_2); }
+            {
+                s32 arg4_2 = 0x20;
+                var_r2 = M2C_FIELD(*temp_r5, s32 (**)(u8 **, u8), arg4_2);
+            }
             var_r0 = temp_r5;
 block_22:
             s32 var_r1_in = var_r1;
@@ -241,10 +245,10 @@ block_45:
         fn(temp_r0_3, M2C_FIELD(arg0, u8 *, 0x1C));
         goto block_25;
 block_48:
+        var_r1_2 = 0;
         var_r2_2 = 0;
         var_ip = M2C_FIELD(*temp_r0_3, s32 (**)(u8 **, s32 *, s32 *, s32), 0x18);
-        var_r1_2 = 0;
-        var_ip(temp_r0_3, var_r1_2, var_r2_2, 0);
+        var_ip(temp_r0_3, var_r1_2, var_r2_2, (s16)h0);
     } else {
         var_ip = M2C_FIELD(temp_r1_3, s32 (**)(u8 **, s32 *, s32 *, s32), 0x18);
         var_r2_2 = &sub_main_003EF894;

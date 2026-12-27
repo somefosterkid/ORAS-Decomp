@@ -84,7 +84,7 @@ extern "C" void sub_DllBattle_00000578(Unk_DllBattle_Stream *stream, void *value
 extern "C" void sub_DllBattle_00001C50(Unk_DllBattle_Stream *stream, Vec3 *values, int count);
 extern "C" void sub_DllBattle_0005AA20(Unk_DllBattle_EffHost *, u32, u32, const f32 *, f32 *, f32 *, void *, u32, u32);
 extern "C" void sub_DllBattle_0005D04C(void *, Unk_DllBattle_EffObj *, u32, f32 *, int);
-extern "C" u32 sub_DllBattle_0007466C(Unk_DllBattle_vtable_000E57E0 *mgr, u32 id, int a, int b);
+extern "C" u32 sub_DllBattle_0007466C(Unk_DllBattle_vtable_000E57E0 *mgr, u32 id, int a, u16 b);
 
 typedef void (*EffBlobFn)(Unk_DllBattle_EffObj *, void *, s32);
 typedef void (*EffScalarFn)(Unk_DllBattle_EffObj *, double);
@@ -99,25 +99,26 @@ static __forceinline void *VSlot(Unk_DllBattle_EffObj *o, s32 slot)
 
 extern "C" void sub_DllBattle_0008AEB4(Unk_DllBattle_Stream *stream, Unk_DllBattle_EffHost *fx, u8 *ctx)
 {
+    bool kHeld1 = true;
     u32 wE, wB, wA;
     Vec3 vC, vD, sum, out;
     f32 fc[3];
     u8 blob[12];
     Unk_DllBattle_EffObj *a0;
-    u32 uVar3;
     s32 iVar6;
     s32 i;
     s32 n;
+    u32 uVar3;
     u8 *sb;
     uVar3 = M2C_FIELD(ctx, u32 *, 0xc);
     iVar6 = M2C_FIELD(ctx, s32 *, 0x8) - M2C_FIELD(ctx, s32 *, 0x4);
-    const s32 &k = 1;
+    const s32 &k = kHeld1;
     u32 *wA_at = &wA;
     sub_DllBattle_00000578(stream, wA_at, k);
-    sub_DllBattle_00000578(stream, &wB, 1);
-    sub_DllBattle_00001C50(stream, &vC, 1);
-    sub_DllBattle_00001C50(stream, &vD, 1);
-    sub_DllBattle_00000578(stream, &wE, 1);
+    sub_DllBattle_00000578(stream, &wB, kHeld1);
+    sub_DllBattle_00001C50(stream, &vC, kHeld1);
+    sub_DllBattle_00001C50(stream, &vD, kHeld1);
+    sub_DllBattle_00000578(stream, &wE, kHeld1);
     sb = (u8 *)fx + uVar3 * 4;
     n = M2C_FIELD(sb, s32 *, 0x2d8);
     Unk_DllBattle_EffHost * fx_in_2 = fx;
@@ -134,13 +135,13 @@ extern "C" void sub_DllBattle_0008AEB4(Unk_DllBattle_Stream *stream, Unk_DllBatt
         if (uVar3 < 10 && a0 != 0) {
             sum.x = vC.x + vD.x;
             sum.y = vC.y + vD.y;
-            sum.z = vC.z + vD.z;
+            sum.z = vD.z + vC.z;
             sub_DllBattle_0005AA20(fx_in_2, uVar1, wB, &sum.x, &out.x, fc, blob, wE, 0);
             out.x = out.x + sum.x;
             out.y = out.y + sum.y;
             out.z = out.z + sum.z;
-            if ((wE & 1) != 0) {
-                ((EffBlobFn)VSlot(a0, 17))(a0, blob, 1);
+            if ((wE & kHeld1) != 0) {
+                ((EffBlobFn)VSlot(a0, 17))(a0, blob, kHeld1);
                 ((EffScalarFn)VSlot(a0, 23))(a0, (double)fc[0]);
             }
             if (iVar6 == 0) {

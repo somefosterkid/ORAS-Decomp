@@ -94,51 +94,73 @@ extern "C" s32 sub_DllUSGymWater_000001A8(int, int, int, s32);
 
 
 extern "C" u8 sub_DllUSGymWater_00000428(u8 *arg0) {
-s16 sp0[24];
+    f32 ld0;
+    u8 *h7;
+    u8 var_r0;
+    s32 temp_sb;
+    s32 var_r4;
+    u8 *temp_r7;
+    s32 temp_r8;
+    s32 temp_r0;
+    s32 h2;
+    f32 h0;
+    f32 h5;
+    s32 h3;
+    f32 h6;
+    f32 h4;
+    f32 h9;
+    s32 h1;
+    u8 *h8;
+    u8 **temp_r0_2;
+    s16 sp0[24];
     s32 sp30;
-    
-    
-    
-    
-    
-    
-    
-    u8 var_r0 = M2C_FIELD(arg0, u8 *, 0x28);
+    h7 = arg0;
+    var_r0 = M2C_FIELD(h7, u8 *, 0x28);
     switch (var_r0) {
-        /* irregular */
     case 1:
         break;
     case 0:
-        if (M2C_FIELD(arg0, u8 **, 0x20) != 0) {
-            s32 temp_sb = sub_DllUSGymWater_00000180(M2C_FIELD(arg0, u8 **, 0x18));
-            s32 var_r4 = 0;
-            u8 * temp_r7 = M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x18), u8 **, 0x10C);
-            s32 temp_r8 = M2C_FIELD(temp_r7, s32 *, 0x7C);
+        if (M2C_FIELD(h7, u8 **, 0x20) != 0) {
+            temp_sb = sub_DllUSGymWater_00000180(M2C_FIELD(h7, u8 **, 0x18));
+            var_r4 = 0;
+            temp_r7 = M2C_FIELD(M2C_FIELD(h7, u8 **, 0x18), u8 **, 0x10C);
+            temp_r8 = M2C_FIELD(temp_r7, s32 *, 0x7C);
             do {
-                s32 temp_r0 = sub_DllUSGymWater_00000188(temp_sb, *(s32 *)(M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x20), s32 *, 0x14) + (var_r4 * 0x10)));
-                if (temp_r0 != 0) {
+                temp_r0 = sub_DllUSGymWater_00000188(temp_sb, *(s32 *)(M2C_FIELD(M2C_FIELD(h7, u8 **, 0x20), s32 *, 0x14) + (var_r4 * 0x10)));
+                h2 = temp_r0;
+                if (h2 != 0) {
                     sp0[0] = 0;
                     M2C_FIELD(sp0, f32 *, 0x4) = 0.0f;
-                    M2C_FIELD(sp0, f32 *, 0x8) = 0.0f;
-                    M2C_FIELD(sp0, f32 *, 0xC) = 0.0f;
-                    M2C_FIELD(sp0, f32 *, 0x14) = 0.0f;
-    M2C_FIELD(sp0, s32 *, 0x18) = 0;
-                    M2C_FIELD(sp0, f32 *, 0x1C) = 1.0f;
-                    M2C_FIELD(sp0, f32 *, 0x20) = 0.0f;
-                    { f32 ld0 = M2C_FIELD(sp0, f32 *, 0x20); sub_DllUSGymWater_00000190(&sp30, temp_r8, temp_r7, &sp0[0], ld0, M2C_FIELD(sp0, f32 *, 0x20));
-                     }sub_DllUSGymWater_00000198(temp_r0, &sp30);
-                    sub_DllUSGymWater_000001A0(temp_r0);
+                    h0 = 1.0f;
+                    h5 = 0.0f;
+                    h3 = temp_r8;
+                    h6 = 0.0f;
+                    M2C_FIELD(sp0, f32 *, 0x8) = h5;
+                    M2C_FIELD(sp0, f32 *, 0xC) = h6;
+                    h4 = 0.0f;
+                    M2C_FIELD(sp0, f32 *, 0x14) = h4;
+                    M2C_FIELD(sp0, f32 *, 0x18) = 0;
+                    M2C_FIELD(sp0, f32 *, 0x1C) = h0;
+                    h9 = 0.0f;
+                    M2C_FIELD(sp0, f32 *, 0x20) = h9;
+                    h1 = h3;
+                    h8 = temp_r7;
+                    {
+                        ld0 = M2C_FIELD(sp0, f32 *, 0x50);
+                        sub_DllUSGymWater_00000190(&sp30, h1, h8, &sp0[0], ld0, M2C_FIELD(sp0, f32 *, 0x20));
+                    }
+                    sub_DllUSGymWater_00000198(h2, &sp30);
+                    sub_DllUSGymWater_000001A0(h2);
                 }
                 var_r4 += 1;
             } while (var_r4 < 3);
-            u8 ** temp_r0_2 = M2C_FIELD(arg0, u8 ***, 0x24);
+            temp_r0_2 = M2C_FIELD(h7, u8 ***, 0x24);
             if (temp_r0_2 != 0) {
                 M2C_FIELD(*temp_r0_2, s32 (**)(u8 **, s32, f32), 0xD4)(temp_r0_2, 0, 1.0f);
             }
             sub_DllUSGymWater_000001A8(0xA00FA, 0, -1, 0);
-            M2C_FIELD(arg0, u8 *, 0x28) = (u8) (M2C_FIELD(arg0, u8 *, 0x28) + 1);
+            M2C_FIELD(h7, u8 *, 0x28) = (u8) (M2C_FIELD(h7, u8 *, 0x28) + 1);
         }
-        /* fallthrough */
     default:
         var_r0 = 0;
         break;

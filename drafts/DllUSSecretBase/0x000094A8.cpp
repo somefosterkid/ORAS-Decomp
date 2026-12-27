@@ -51,11 +51,12 @@ struct SecretBaseRec {
 };
 
 extern "C" void sub_DllUSSecretBase_000094A8(Unk_DllUSSecretBase_flow_0000728C_A0 *arg0) {
-    s32 temp_r0;
-    s32 var_r0;
     s32 sp88[3];
     Vec3 spBC;
-    if (arg0->m_7c == 4) {
+    switch (arg0->m_7c) {
+    default:
+        break;
+    case 4:
         Vec3 arr[3];
         SecretBaseRec rec;
         Vec3 v78;
@@ -63,8 +64,6 @@ extern "C" void sub_DllUSSecretBase_000094A8(Unk_DllUSSecretBase_flow_0000728C_A
         Vec3 sp94;
         Vec3 spA0;
         Vec3 spC8;
-        u32 var_r4;
-        u32 var_r4_2;
         sub_DllUSSecretBase_000004C0(&spA0, sub_DllUSSecretBase_000003A0(((u8 *)arg0)), 0, 0x6F);
         sub_DllUSSecretBase_000004C0(&sp94, sub_DllUSSecretBase_000003A0(((u8 *)arg0)), 0, 0x71);
         sub_DllUSSecretBase_000004C8(&v78, sub_DllUSSecretBase_000003A0(((u8 *)arg0)), 0, 0x6F);
@@ -72,7 +71,7 @@ extern "C" void sub_DllUSSecretBase_000094A8(Unk_DllUSSecretBase_flow_0000728C_A
         spBC.Set(0.0f, 0.0f, 0.0f);
         CopyBlockTo<u32, 3>((u32 *) &sp88[0], (const u32 *) &data_DllUSSecretBase_00011450);
         sub_DllUSSecretBase_00000458(arr, &sub_DllUSSecretBase_00010F1C, 0xC, 3);
-        var_r4 = 0;
+        u32 var_r4 = 0;
         do {
             Vec3 spAC;
             sub_DllUSSecretBase_000004C0(&spAC, sub_DllUSSecretBase_000003A0(((u8 *)arg0)), 0, sp88[var_r4]);
@@ -80,7 +79,7 @@ extern "C" void sub_DllUSSecretBase_000094A8(Unk_DllUSSecretBase_flow_0000728C_A
             var_r4 += 1;
         } while (var_r4 < 3U);
         sub_DllUSSecretBase_00000480(sub_DllUSSecretBase_000003A0(((u8 *)arg0)), 0, 0x73, &spBC);
-        var_r4_2 = 0;
+        u32 var_r4_2 = 0;
         do {
             sub_DllUSSecretBase_00000480(sub_DllUSSecretBase_000003A0(((u8 *)arg0)), 0, sp88[var_r4_2], &arr[var_r4_2]);
             var_r4_2 += 1;
@@ -95,14 +94,15 @@ extern "C" void sub_DllUSSecretBase_000094A8(Unk_DllUSSecretBase_flow_0000728C_A
         sub_DllUSSecretBase_000003E8();
         rec.m_4c = sub_DllUSSecretBase_000004E0();
         rec.m_50 = arg0->m_90;
-        var_r0 = sub_DllUSSecretBase_000001C8(0xE0, M2C_FIELD(arg0->m_80, void **, 4));
+        s32 var_r0 = sub_DllUSSecretBase_000001C8(0xE0, M2C_FIELD(arg0->m_80, void **, 4));
         if (var_r0 != 0) {
             var_r0 = sub_DllUSSecretBase_000004E8(var_r0, &rec, 1);
         }
         arg0->m_9c = var_r0;
         sub_DllUSSecretBase_000004F0(var_r0, 0);
+        break;
     }
-    temp_r0 = arg0->m_9c;
+    s32 temp_r0 = arg0->m_9c;
     if (temp_r0 == 0) {
         return;
     }

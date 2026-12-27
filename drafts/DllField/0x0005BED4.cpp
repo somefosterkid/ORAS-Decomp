@@ -27,13 +27,17 @@ static __forceinline s32 Call1(s32 * const &a0) { return sub_DllField_00000C10(a
 extern "C" s32 sub_DllField_0005BED4(s32 arg0, u8 *arg1) {
     s32 type = reinterpret_cast<const s32 *>(arg1)[1];
     Unk_DllField_EffectWork *sys = sub_DllField_00001048();
-    void *heap = sys->m_0c->m_18;
-    FieldMgr48 *mgr = sys->m_0c->m_48;
+    Unk_DllField_EffectWork * h1 = sys;
+    void *heap = h1->m_0c->m_18;
+    Unk_DllField_EffectWork * h3 = h1;
+    FieldMgr48 *mgr = h3->m_0c->m_48;
+    FieldMgr48 * h2 = mgr;
     s32 model = Call1(&data_005F46D0);
-    Unk_DllFieldEventPlayer_vtable_00004400 *event = new ((Unk_main_Heap*)(sub_DllField_00000C18(heap))) Unk_DllFieldEventPlayer_vtable_00004400((void*)(sub_DllField_00000C18(heap)));
+    void * h0 = heap;
+    Unk_DllFieldEventPlayer_vtable_00004400 *event = new ((Unk_main_Heap*)(sub_DllField_00000C18(h0))) Unk_DllFieldEventPlayer_vtable_00004400((void*)(sub_DllField_00000C18(h0)));
     event->m_14 = model;
-    sub_DllField_00000C28(heap, event);
-    sub_DllField_000030C8(event, mgr->Get164(), (u8) type);
-    sub_DllField_00002940(sys);
+    sub_DllField_00000C28(h0, event);
+    sub_DllField_000030C8(event, h2->Get164(), (u8) type);
+    sub_DllField_00002940(h3);
     return 0;
 }

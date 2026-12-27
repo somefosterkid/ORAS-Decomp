@@ -50,6 +50,7 @@ static __forceinline void Step1(Unk_main_vtable_005E0EF0 * &self, Unk_004713FC_P
 }
 static __forceinline void Call2(Unk_main_vtable_005E0EF0 * const &a0, u16 a1, const u8 &a2, u8 a3, Unk_main_Heap * a4) { sub_main_00471DF4(a0, a1, a2, a3, a4); }
 extern "C" void sub_main_004713FC(Unk_main_vtable_005E0EF0 *self, const Unk_004713FC_Request *request, Unk_004713FC_Owner *owner, void *a3, const Unk_004713FC_ParamData *param, Unk_004713FC_Shared *shared) {
+    void * const &a3_ref = a3;
     Unk_004713FC_Request req = *request;
     if (param != 0) {
         sub_00145334(&self->m_35c, param, 0x39);
@@ -80,7 +81,7 @@ extern "C" void sub_main_004713FC(Unk_main_vtable_005E0EF0 *self, const Unk_0047
         Unk_004713FC_ParamData &pp = self->m_35c;
         self->m_335 = self->m_36c;
         self->m_c = owner;
-        self->m_10 = a3;
+        self->m_10 = a3_ref;
         self->m_398v = res;
         Unk_004713FC_Request * r_ = sub_main_00475794(self, self->m_36c);
         Unk_004713FC_ParamData * arg3_3 = &pp;

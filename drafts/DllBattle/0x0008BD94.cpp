@@ -61,7 +61,7 @@ typedef s64 M2C_UNK64;
 
 struct BtlWords3 { u32 w[3]; };
 
-extern "C" void sub_DllBattle_0008BD94(undefined4 param_1,u8 *param_2,u8 *param_3)
+extern "C" void sub_DllBattle_0008BD94(s32 param_1,u8 *param_2,u8 *param_3)
 {
   int iVar1;
   int iVar2;

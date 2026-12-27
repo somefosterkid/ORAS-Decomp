@@ -101,8 +101,7 @@ extern "C" void sub_main_003AA8FC(Vec4 *arg0, Unk_main_vtable_005E1930 *arg1, Mt
     Mtx44 mtxC;
     Vec3 spD0;
     Vec3 spDC;
-  Vec4 * arg0_l = arg0;
-
+    Vec4 * arg0_l = arg0;
     _ZN9Unk_Mtx34aSERKS_(&mtxA);
     mtxA.m[3][2] = 0.0f;
     mtxA.m[3][1] = 0.0f;
@@ -112,9 +111,10 @@ extern "C" void sub_main_003AA8FC(Vec4 *arg0, Unk_main_vtable_005E1930 *arg1, Mt
     spDC.Set(0.0f, 0.0f, 0.0f);
     sub_main_002DB98C(&mtxA, &mtxA);
     sub_main_002DB98C(&mtxB, arg2);
+    f32 h0 = 1.0f;
     sub_main_001236DC(&mtxC, &mtxA, &mtxB);
     sub_main_00195FF4(&sp0, &mtxC, &spD0);
-    f32 inv0 = 1.0f / sp0.w;
+    f32 inv0 = h0 / sp0.w;
     f32 ax = sp0.x * inv0;
     f32 ay = sp0.y * inv0;
     f32 az = sp0.z * inv0;
@@ -123,15 +123,15 @@ extern "C" void sub_main_003AA8FC(Vec4 *arg0, Unk_main_vtable_005E1930 *arg1, Mt
     f32 inv1 = 1.0f / sp0.w;
     f32 bx = sp0.x * inv1;
     f32 by = sp0.y * inv1;
-    f32 bz = sp0.z * inv1;
     f32 bw = sp0.w * inv1;
-    f32 dx = ax - bx;
+    f32 bz = sp0.z * inv1;
     f32 dz = az - bz;
     f32 dy = ay - by;
     f32 dw = aw - bw;
+    f32 dx = ax - bx;
     f32 inv = 1.0f / sqrtf((dx * dx) + (dy * dy) + (dz * dz) + (dw * dw));
     arg0_l->x = dx * inv;
-    arg0_l->y = dy * inv;
+    arg0_l->y = inv * dy;
     arg0_l->z = dz * inv;
-    arg0_l->w = dw * inv;
+    arg0_l->w = inv * dw;
 }

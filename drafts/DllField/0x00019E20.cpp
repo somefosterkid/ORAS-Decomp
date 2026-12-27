@@ -72,7 +72,7 @@ extern "C" u32 sub_DllField_00000DE0(void *a0, u32 a1);
 extern "C" s32 sub_DllField_00000DE8(u32 a0);
 extern "C" s32 sub_DllField_00000DF0(void *a0);
 extern "C" s32 sub_DllField_00000DF8(void *a0, u32 a1, s32 a2);
-extern "C" void sub_DllField_00000E00(void *ev, void *self, void *a2, void *actor, s32 kind);
+extern "C" void sub_DllField_00000E00(void *ev, void *self, void *a2, void *actor, s8 kind);
 extern "C" void sub_DllField_0008E904(FieldMoveQuery *q);
 extern "C" const Unk_DllField_0009224C * sub_DllField_0008F0B4(FieldMoveQuery *q, Unk_DllField_0009224C *out);
 extern "C" void sub_DllField_0008F530(FieldMoveQuery *q, f32 x, f32 z);
@@ -117,8 +117,14 @@ static __forceinline f32 Abs(f32 v)
     return !(v < 0.0f) ? v : -v;
 }
 
+static __forceinline Unk_DllField_00019E20_Event * Step1(void *owner) {
+    Unk_DllField_00019E20_Event *ev = (Unk_DllField_00019E20_Event *)sub_DllField_000001F8(sizeof(Unk_DllField_00019E20_Event), sub_DllField_00000C18(owner));
+    return ev;
+}
 extern "C" s32 sub_DllField_00019E20(Unk_DllField_vtable_00107254 *self, void *owner, void *arg2, void *actor)
 {
+    void * owner_self = owner;
+    void * h0 = actor;
     if (self->m_15 != 3 && self->m_15 != 0) {
         return 0;
     }
@@ -167,7 +173,7 @@ extern "C" s32 sub_DllField_00019E20(Unk_DllField_vtable_00107254 *self, void *o
         return 0;
     }
     s32 kind = GetKind(id);
-    sub_DllField_00000D08(actor, &query);
+    sub_DllField_00000D08(h0, &query);
     if (kind == 6) {
         if (sub_DllField_00000C30(actor) == 0) {
             sub_DllField_0008F530(&query, 0.0f, 18.0f);
@@ -189,16 +195,16 @@ extern "C" s32 sub_DllField_00019E20(Unk_DllField_vtable_00107254 *self, void *o
         return 0;
     }
     void *work = sub_DllField_00000C10(data_005F46D0, 0);
-    Unk_DllField_00019E20_Event *ev = (Unk_DllField_00019E20_Event *)sub_DllField_000001F8(sizeof(Unk_DllField_00019E20_Event), sub_DllField_00000C18(owner));
+    Unk_DllField_00019E20_Event *ev = Step1(owner);
     if (ev) {
-        ev = (Unk_DllField_00019E20_Event *)sub_DllField_00000C20(ev, sub_DllField_00000C18(owner));
+        ev = (Unk_DllField_00019E20_Event *)sub_DllField_00000C20(ev, sub_DllField_00000C18(owner_self));
         Unk_DllField_00019E20_Event * ev_in = ev;
         ev_in->m_0 = data_DllField_00001010;
         ev_in->m_18 = 0;
     }
     ev->m_14 = work;
-    sub_DllField_00000C28(owner, ev);
+    sub_DllField_00000C28(owner_self, ev);
     s32 kept = 1;
     sub_DllField_00000E00(ev, self_in, arg2, actor, GetKind(id));
-    return kept;
+    return (s16)kept;
 }

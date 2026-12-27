@@ -1,14 +1,15 @@
+//@flags: fpreg
 //! DllPuzzle:0x0000649C sub_DllPuzzle_0000649C
 #include "types.h"
 #include "DllPuzzle/PuzzleFlowSetup.h"
 
-extern "C" void *sub_DllPuzzle_000001C8(void *owner);
-extern "C" void *sub_DllPuzzle_00000288(u32 size, PuzzleFlowSource *heap);
+extern "C" void *sub_DllPuzzle_00000288(u32 size, void *heap);
 extern "C" void sub_DllPuzzle_000002D8(u32 a, u32 b, u32 c);
 extern "C" void *sub_DllPuzzle_00000738(void *mem);
-extern "C" void *sub_DllPuzzle_00000740(void *mem, u32 a, u32 b, u32 c, u32 d, u32 e);
-extern "C" s32 sub_DllPuzzle_00000748(void *obj, s32 id);
-extern "C" void sub_DllPuzzle_00000750(void *obj, s32 value, s32 id, s32 d);
+extern "C" void *sub_DllPuzzle_00000740(void *mem, s32 a, s32 b, s32 c, s32 d, s32 e);
+extern "C" void *sub_DllPuzzle_000001C8(void *owner);
+extern "C" s32 sub_DllPuzzle_00000748(void *obj, s32 key);
+extern "C" void sub_DllPuzzle_00000750(void *obj, s32 res, s32 id, s32 flag);
 extern "C" void sub_DllPuzzle_00000758(void *obj, PuzzleFlowRequest *req);
 extern "C" s32 data_DllPuzzle_0000D310[];
 
@@ -40,7 +41,7 @@ extern "C" void sub_DllPuzzle_0000649C(PuzzleFlowSetup *self) {
             sub_DllPuzzle_000002D8(0, 0, 0);
         }
         PuzzleFlowSlot &slot = self->m_44[i];
-        self->m_44[i].m_10 = data_DllPuzzle_0000D310[i + kind * 2];
+        slot.m_10 = data_DllPuzzle_0000D310[i + kind * 2];
         PuzzleFlowParams *params = self->m_34;
         void *owner = params->m_14;
         PuzzleFlowSource *target = params->m_4;
@@ -52,11 +53,12 @@ extern "C" void sub_DllPuzzle_0000649C(PuzzleFlowSetup *self) {
             }
             PuzzleFlowRequest req(0x12);
             req.m_8 = slot.m_10;
+            void **h0 = slot.m_0;
             req.m_10 = target->vf13();
             req.m_14 = target->vf13();
             req.m_18 = target->vf13();
             req.m_1c = 0x80;
-            req.m_20 = &slot.m_0[2];
+            req.m_20 = static_cast<void *>(&h0[2]);
             req.m_24 = &slot.m_c;
             sub_DllPuzzle_00000758(obj, &req);
         }

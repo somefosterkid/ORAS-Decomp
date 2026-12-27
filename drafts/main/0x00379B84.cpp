@@ -24,11 +24,12 @@ extern "C" void sub_main_00379B84(int param_1,undefined4 param_2,uint param_3)
     iVar8 = 0;
     iStack_38[1] = param_2;
     do {
+        s32 h0 = iVar8 * 0xc;
         uVar6 = 0;
-        iVar7 = param_1 + iVar8 * 0xc;
+        iVar7 = param_1 + h0;
         do {
             piVar1 = *(int **)(iVar7 + uVar6 * 4 + 0x180);
-            if ((piVar1 != (int *)0x0) && (((int)param_3 < 0 || (uVar6 == param_3)))) {
+            if ((piVar1 != (int *)0x0) && (((int)param_3 < 0 || (param_3 == uVar6)))) {
                 piVar2 = (int *)(**(code **)(*piVar1 + 0x24))(piVar1);
                 piVar1 = data_006172DC;
                 if (piVar2 != (int *)0x0) {
@@ -49,8 +50,8 @@ LAB_00379984:
                     piVar1 = (int *)(iVar5 + off);
                     int rel = *piVar1;
                     int * piVar1_in = piVar1;
-                    iStack_38[0] = (rel == 0) ? 0 : (int)piVar1_in + rel;
-                    sub_main_0030F0A8(iStack_38,iStack_38[1]);
+                    iStack_38[0] = (rel == 0) ? 0 : (u16)((int)piVar1_in + rel);
+                    sub_main_0030F0A8(iStack_38,iStack_38[1], piVar1_in);
                     iVar4 = iVar4 + 1;
                 } while (iVar4 < 3);
                 *(undefined4 *)(iVar5 + 0x2b0) = 0;

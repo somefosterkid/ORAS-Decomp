@@ -47,8 +47,6 @@ typedef s64 M2C_UNK64;
 #define M2C_PREFETCH(addr) (0)
 #define M2C_PREFETCH_STORE(addr) (0)
 
-static inline u32 M2C_ror(u32 x, u32 s) { return (x >> (s & 31)) | (x << ((32 - s) & 31)); }
-static inline u32 M2C_rev16(u32 x) { return ((x >> 8) & 0x00FF00FFU) | ((x << 8) & 0xFF00FF00U); }
 #define GLUE_F64(a, b) (0.0)
 #define MULT_HI(a, b) ((s32) (((s64) (s32) (a) * (s32) (b)) >> 32))
 #define MULTU_HI(a, b) ((u32) (((u64) (u32) (a) * (u32) (b)) >> 32))
@@ -84,24 +82,26 @@ static inline u32 M2C_rev16(u32 x) { return ((x >> 8) & 0x00FF00FFU) | ((x << 8)
 
 
 
+//! DllTitle:0x0001B844 sub_DllTitle_0001B844
 extern "C" u8 *sub_DllTitle_0001B844(u8 *arg0) {
-    u8 *arg0_c = arg0;
-    u8 *temp_r2_2;
+    u8 *temp_r1_3;
     u8 *temp_r0;
-    u8 *temp_r1;
+    u8 *temp_r2_2;
+    u8 *arg0_c = arg0;
+    u8 *temp_r2;
+    u8 *var_r0_2;
     u8 *temp_r1_c;
     u8 *temp_r1_2;
-    u8 *temp_r1_3;
-    u8 *temp_r2;
     u8 *var_r0;
-    u8 *var_r0_2;
-    u8 *var_r2;
+    u8 *temp_r1;
     var_r0 = arg0_c;
     temp_r1 = M2C_FIELD(var_r0, u8 **, 0);
     temp_r1_c = temp_r1;
     temp_r2 = M2C_FIELD(temp_r1_c, u8 **, 4);
-    if (temp_r1_c != temp_r2) {
-        var_r0_2 = temp_r1_c;
+    u8 * h2 = temp_r1_c;
+    h2 = h2;
+    if (h2 != temp_r2) {
+        var_r0_2 = h2;
         if (temp_r2 != M2C_FIELD(temp_r2, u8 **, 4)) {
             do {
                 var_r0_2 = M2C_FIELD(var_r0_2, u8 **, 4);
@@ -111,25 +111,28 @@ extern "C" u8 *sub_DllTitle_0001B844(u8 *arg0) {
         /* Duplicate return node #3. Try simplifying control flow for better match */
         return var_r0_2;
     }
-    u8 * var_r0_in = var_r0;
-    if (temp_r1_c == var_r0_in) {
-        var_r0_2 = M2C_FIELD(var_r0_in, u8 **, 8);
-        var_r2 = M2C_FIELD(var_r0_2, u8 **, 4);
-        if (var_r0_in != var_r2) {
+    arg0 = var_r0;
+    u8 * h3 = arg0;
+    temp_r1_c = h3;
+    if (temp_r1_c == h2) {
+        temp_r1 = temp_r1_c;
+        u8 * h1 = M2C_FIELD(temp_r1, u8 **, 8);
+        u8 * h4 = h1;
+        temp_r1_2 = M2C_FIELD(h4, u8 **, 4);
+        if (temp_r1 != temp_r1_2) {
             do {
-                temp_r0 = var_r2;
-                var_r2 = M2C_FIELD(var_r2, u8 **, 4);
-            } while (var_r0_in != var_r2);
+                temp_r0 = temp_r1_2;
+                temp_r1_2 = M2C_FIELD(temp_r1_2, u8 **, 4);
+            } while (temp_r1 != temp_r1_2);
             return temp_r0;
         }
-        return var_r0_2;
+        return h4;
     }
-loop_8:
-    temp_r1_3 = var_r0;
-    var_r0 = M2C_FIELD(var_r0, u8 **, 8);
-    temp_r2_2 = M2C_FIELD(var_r0, u8 **, 4);
-    if ((temp_r2_2 != var_r0) && (temp_r2_2 != temp_r1_3)) {
-        goto loop_8;
+    for (;;) {
+        temp_r1_3 = var_r0;
+        var_r0 = M2C_FIELD(var_r0, u8 **, 8);
+        temp_r2_2 = M2C_FIELD(var_r0, u8 **, 4);
+        if ((temp_r2_2 != var_r0) && (temp_r2_2 != temp_r1_3)) continue;
+        return var_r0;
     }
-    return var_r0;
 }

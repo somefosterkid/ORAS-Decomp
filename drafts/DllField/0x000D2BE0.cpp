@@ -6,18 +6,18 @@
 extern "C" s32 sub_DllField_000D2BE0(Unk_DllField_000D2BE0* state) {
     s32 zero = 0;
     s32 one = 1;
-    s32 result = zero;
+    u16 result = zero;
     Unk_DllField_000D2BE0_Group* group = state->m_1BC;
-    Unk_DllField_000D2BE0_Group *group_s = group;
-    
-    if (group_s->m_100 == 0) {
-        sub_DllField_000D60E0(group_s);
-        if (group_s->IsReady()) {
+    s32 h1 = one;
+    if (group->m_100 == 0) {
+        sub_DllField_000D60E0(group);
+        if (group->IsReady()) {
+            u16 h0 = 1;
             sub_DllField_000D653C(group);
             group->m_100 = one;
             group->m_104 = zero;
-            group->m_10B = one;
-            result = 1;
+            result = h0;
+            group->m_10B = h1;
         }
     } else if (group->m_100 == 1) {
         if (group->m_10B == 0) {
@@ -40,8 +40,8 @@ extern "C" s32 sub_DllField_000D2BE0(Unk_DllField_000D2BE0* state) {
         }
     }
     if (state->NeedsCode()) {
-        u32 code = state->GetCode();
-        switch (code) {
+        u16 code = state->GetCode();
+        switch ((u16)code) {
         case 0:
             return 0;
         case 1:
@@ -79,7 +79,8 @@ extern "C" s32 sub_DllField_000D2BE0(Unk_DllField_000D2BE0* state) {
     Unk_DllField_000D2BE0* state_in = state;
     state_in->m_164 = state_in->m_14C;
     Unk_main_CueReader* reader = sub_DllField_00000B30(state_in->m_104, sub_DllField_00003970(state_in->m_104));
-    u32 saved = sub_main_0012FE30(reader);
+    Unk_main_CueReader * h2 = reader;
+    u32 saved = sub_main_0012FE30(h2);
     state_in->m_14C.m_4 = sub_DllField_00002588(reader);
     state_in->m_14C.m_8 = sub_DllField_00003A10(reader);
     state_in->m_14C.m_C = sub_DllField_00002620(reader, state_in->m_E4);

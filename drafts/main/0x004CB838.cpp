@@ -1,3 +1,4 @@
+//@flags: fpreg
 //! 0x004CB838 sub_main_004CB838
 #include "types.h"
 #include "InlineCopy.h"
@@ -92,16 +93,7 @@ extern "C" s32 sub_main_004CB8A0(u8 **);
 extern s32 data_005A55FC;
 extern s32 data_006173F0;
 
+static __forceinline void Piece1(u8 **arg0, u8 *const &arg1) { if ( sub_main_004CB8A0 ( arg0 ) == 1 ) { u8 * temp_r0 = sub_main_004B97C8 ( M2C_FIELD ( * arg0 , s32 ( * * ) ( u8 * * ) , 0x54 ) ( arg0 ) ) ; CopyBlockTo < u32 , 3 > ( ( u32 * ) & M2C_FIELD ( arg1 , s32 * , 0 ) , ( const u32 * ) & M2C_FIELD ( temp_r0 , s32 * , 0 ) ) ; } else { for ( ; ; ) { if ( M2C_FIELD ( & data_006173F0 , s32 ( * * ) ( s32 * ) , 0x6C ) != 0 ) { M2C_FIELD ( & data_006173F0 , s32 ( * * ) ( s32 * ) , 0x6C ) ( & data_005A55FC ) ; } } } }
 extern "C" void sub_main_004CB838(u8 **arg0, u8 *arg1) {
-    u8 *temp_r0;
-    if (sub_main_004CB8A0(arg0) == 1) {
-        temp_r0 = sub_main_004B97C8(M2C_FIELD(*arg0, s32 (**)(u8 **), 0x54)(arg0));
-        CopyBlockTo<u32, 3>((u32 *) &M2C_FIELD(arg1, s32 *, 0), (const u32 *) &M2C_FIELD(temp_r0, s32 *, 0));
-    } else {
-        for (;;) {
-            if (M2C_FIELD(&data_006173F0, s32 (**)(s32 *), 0x6C) != 0) {
-                M2C_FIELD(&data_006173F0, s32 (**)(s32 *), 0x6C)(&data_005A55FC);
-            }
-        }
-    }
+    Piece1(arg0, arg1);
 }

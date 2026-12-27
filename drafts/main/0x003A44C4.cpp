@@ -48,10 +48,12 @@ static __forceinline void SetString(Unk_TextRec *rec, const u16 *str)
 
 extern "C" void sub_main_003A44C4(s32 x, s32 y, const u16 *str, const f32 *color, Unk_TextFont *font)
 {
+    s32 h2_0 = y;
     Unk_TextRec rec;
     sub_main_0054CF08(&rec);
     Unk_TextWork *work = data_006173F0.m_48->m_work;
     Unk_TextDrawer *drawer = &work->m_68c;
+    Unk_TextSourceHolder * h0 = work->m_c;
     s32 value = work->m_d24;
     if (font == 0) {
         font = work->m_670;
@@ -60,24 +62,27 @@ extern "C" void sub_main_003A44C4(s32 x, s32 y, const u16 *str, const f32 *color
             return;
         }
     }
-    Unk_TextSource *source = work->m_c->m_1c;
+    Unk_TextSource *source = h0->m_1c;
     if (source != 0) {
         sub_main_00152618(source->vf4());
     }
     sub_main_0017C064(data_006173F0.m_48, 0);
     drawer->vf3(0);
-    sub_main_003392AC(drawer, &data_006173F0.m_48->m_work->m_600);
     s32 x_in = x;
+    sub_main_003392AC(drawer, &data_006173F0.m_48->m_work->m_600);
     sub_main_00339300(drawer, &data_006173F0.m_48->m_work->m_640);
-    s32 y_in = y;
+    s32 y_in = h2_0;
     Unk_TextFont * font_in = font;
     SetPos(rec.m_2c, (f32)x_in, (f32)y_in);
     rec.m_3c = font_in;
     rec.m_44 = value;
     rec.m_24 = data_006173F0.m_48->m_work->m_d38;
     sub_main_003380BC(&rec);
-    SetString(&rec, str);
-    sub_main_00338B84(drawer, &rec);
+    const u16 * h2_1 = str;
+    SetString(&rec, h2_1);
+    Unk_TextDrawer * h1 = drawer;
+    Unk_TextDrawer * h1_1 = h1;
+    sub_main_00338B84(h1_1, &rec);
     SetColor(&rec, color);
     sub_main_00338134(&rec, 0);
     drawer->vf5(0);

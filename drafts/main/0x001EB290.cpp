@@ -22,16 +22,18 @@ extern "C" s32 sub_main_001EB290(Unk_Slots_001EB290 *self)
     switch (state) {
     case 0:
         {
+            s32 arg;
             Unk_Work_001EB290 *work = self->m_04;
             Unk_Work_001EB290 * work_in = work;
-            s32 arg = self->m_0c;
+            s32 h0_0 = 2;
+            arg = self->m_0c;
             {
                 u8 *slot = self->m_slots[((s32) index)];
                 sub_main_001EA688(work_in, work_in->m_10, 1, ((s32) index));
                 const s32 &k = 0xF;
                 s32 arg_in = arg;
                 if (sub_main_0036D4BC(work_in->m_00, arg_in, 0xF, work_in->m_10, slot, sizeof(self->m_slots[0])) != 0) {
-                    sub_main_0033A2A8(2);
+                    sub_main_0033A2A8(h0_0);
                 } else {
                     sub_main_0011F074(0, 0, 0);
                 }
@@ -46,7 +48,8 @@ extern "C" s32 sub_main_001EB290(Unk_Slots_001EB290 *self)
                 u32 type = sub_main_004E9EAC(work->m_00);
                 work->m_0e = type;
                 sub_main_0011C448(2);
-                if (sub_main_00117FF0((u8)type) != 0) {
+                s8 h2 = (u8)type;
+                if (sub_main_00117FF0((u8)h2) != 0) {
                     void *unused = work->m_00->m_468;
                     (void)unused;
                 }
@@ -55,17 +58,19 @@ extern "C" s32 sub_main_001EB290(Unk_Slots_001EB290 *self)
                     state = 3;
                     return 1;
                 }
-                switch ((u8)type) {
+                u8 h1 = (u8)type;
+                switch (h1) {
                 case 0:
-                    self->m_used[index] = 2;
+                    u8 * h0 = self->m_used;
+                    h0[index] = 2;
                     sub_main_001EBAEC(self, index);
                     break;
                 case 1:
-                    self->m_used[index] = (u8)type;
+                    self->m_used[index] = h1;
                     sub_main_001EBAEC(self, index);
                     break;
                 case 3:
-                    self->m_used[index] = 1;
+                    self->m_used[index] = 0;
                     sub_main_001EBAEC(self, index);
                     break;
                 case 2:
@@ -93,5 +98,6 @@ extern "C" s32 sub_main_001EB290(Unk_Slots_001EB290 *self)
         self->m_101cb9 = 1;
         return 1;
     }
-    return 0;
+    s32 h0_1 = 0;
+    return h0_1;
 }

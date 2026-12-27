@@ -1,5 +1,6 @@
 //@flags: fpreg
 //! DllField:0x0008CA44 sub_DllField_0008CA44
+#include "Vec3Op.h"
 #include "types.h"
 #include "Vec3.h"
 #include "DllField/FieldMoveClamp.h"
@@ -45,9 +46,11 @@ extern "C" void sub_DllField_0008CA44(FieldMoveClamp *self, FieldMoveSource *sou
             self->m_frames = (s32)source->GetFrameCount();
         }
         if (++self->m_frame < self->m_frames) {
-            Lerp(self->m_pos, self->m_start, self->m_end, (f32)self->m_frame / (f32)self->m_frames);
+            Vec3Op copy = self->m_end;
+            Lerp(self->m_pos, self->m_start, copy, (f32)self->m_frame / (f32)self->m_frames);
         } else {
-            self->m_pos = self->m_end;
+            Vec3Op copy = self->m_end;
+            self->m_pos = copy;
         }
     }
     for (u32 i = 0; i < self->m_list->m_count; i++) {
@@ -76,7 +79,8 @@ extern "C" void sub_DllField_0008CA44(FieldMoveClamp *self, FieldMoveSource *sou
                 if (side == 0) {
                     self->m_pos.x = area.m_minX;
                 } else if (side == 1) {
-                    self->m_pos.x = area.m_maxX;
+                    Vec3 copy = self->m_pos;
+                    copy.x = area.m_maxX;
                 } else if (side == 2) {
                     self->m_pos.z = area.m_minZ;
                 } else {

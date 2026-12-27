@@ -115,13 +115,21 @@ extern "C" s32 sub_DllFieldEventPokeRideAction_000007DC(u8 * arg0, u8 * arg1, s3
     u8 *temp_r7_2;
     s32 temp_fp = M2C_FIELD(M2C_FIELD((arg0_c + 0x18), u8 **, 0xC), s32 *, 0xC);
     s32 temp_r0 = M2C_FIELD(M2C_FIELD(arg1_c, u8 **, 0x1C), s32 *, 0x20);
-    s8 sp0 = temp_r0;
     switch (M2C_FIELD(arg0_c, u32 *, 0x18)) {
-    default:
-        return 0;
+    case 1:
+        goto case_1;
+    case 2:
+        goto case_2;
+    case 3:
+        goto case_3;
+    case 4:
+        goto case_4;
+    case 6:
+        goto case_6;
     case 0:
         if ((temp_r0_2 = M2C_FIELD(arg0_c, s32 *, 0x28)) == 0) {
-            u32 const &c0 = 2U; M2C_FIELD(arg0_c, u32 *, 0x18) = c0;
+            u32 const &c0 = 2U;
+            M2C_FIELD(arg0_c, u32 *, 0x18) = c0;
         } else {
             sub_DllFieldEventPokeRideAction_00000278(temp_r0_2, arg0_c + 0x34C);
             if (!(data_DllFieldEventPokeRideAction_00002610 & 1) && (sub_DllFieldEventPokeRideAction_00000280(&data_DllFieldEventPokeRideAction_00002610) != 0)) {
@@ -148,7 +156,10 @@ extern "C" s32 sub_DllFieldEventPokeRideAction_000007DC(u8 * arg0, u8 * arg1, s3
             M2C_FIELD(temp_r7, s32 *, 4) = 0x80;
             M2C_FIELD(temp_r7_2, u8 **, 4) = (u8 *) (arg0_c + 0x40);
             M2C_FIELD(temp_r7_2, s32 *, 8) = 0;
-            { s8 rc = sub_DllFieldEventPokeRideAction_00000290(M2C_FIELD(arg0_c, s32 *, 0x20), &data_DllFieldEventPokeRideAction_00000000); temp_r0_3 = rc; }
+            {
+                s8 rc = sub_DllFieldEventPokeRideAction_00000290(M2C_FIELD(arg0_c, s32 *, 0x20), &data_DllFieldEventPokeRideAction_00000000);
+                temp_r0_3 = rc;
+            }
             temp_r0_3_c = temp_r0_3;
             M2C_FIELD(arg0_c, s8 *, 0x2C) = temp_r0_3_c;
             M2C_FIELD(arg0_c, s8 *, 0x2D) = 0;
@@ -157,36 +168,38 @@ extern "C" s32 sub_DllFieldEventPokeRideAction_000007DC(u8 * arg0, u8 * arg1, s3
                 sub_DllFieldEventPokeRideAction_00000298(0, 0, 0);
             }
             M2C_FIELD(arg0_c, u32 *, 0x18) = 1U;
-        case 1:
+case_1:;
             M2C_FIELD(arg0_c, u32 *, 0x18) = 2U;
-        case 2:
+case_2:;
             if (sub_DllFieldEventPokeRideAction_000002D8(arg0_c, arg1_c, arg0_c + 0x34C) != 0) {
                 sub_DllFieldEventPokeRideAction_000002A8(temp_fp, 0x80, sub_DllFieldEventPokeRideAction_000002A0(temp_fp));
                 M2C_FIELD(arg0_c, u32 *, 0x18) = 3U;
-            case 3:
+case_3:;
                 sub_DllFieldEventPokeRideAction_00000614(arg0_c, temp_r0, M2C_FIELD(arg0_c, s32 *, 0x28));
                 if (sub_DllFieldEventPokeRideAction_000002B0(temp_fp) != 0) {
                     sub_DllFieldEventPokeRideAction_000002A8(temp_fp, 0x70, sub_DllFieldEventPokeRideAction_000002A0(temp_fp));
                     M2C_FIELD(arg0_c, u32 *, 0x18) = 4U;
-                case 4:
+case_4:;
                     sub_DllFieldEventPokeRideAction_00000614(arg0_c, temp_r0, M2C_FIELD(arg0_c, s32 *, 0x28));
                     if (M2C_FIELD(arg0_c, s32 *, 0x28) != 0) {
-                        { u32 *at_24 = &M2C_FIELD(arg0_c, u32 *, 0x18); *at_24 = 5U; }
+                        {
+                            u32 *at_24 = &M2C_FIELD(arg0_c, u32 *, 0x18);
+                            *at_24 = 5U;
+                        }
                     } else {
                         M2C_FIELD(arg0_c, u32 *, 0x18) = 6U;
                     }
                 }
             }
         }
-        /* Duplicate return node #31. Try simplifying control flow for better match */
         return 0;
     case 5:
-        if (sub_DllFieldEventPokeRideAction_00000614(arg0_c, temp_r0, M2C_FIELD(arg0_c, s32 *, 0x28)) != 0) {
-            M2C_FIELD(arg0_c, u32 *, 0x18) = 6U;
-        case 6:
-            return 1;
+        if (sub_DllFieldEventPokeRideAction_00000614(arg0_c, temp_r0, M2C_FIELD(arg0_c, s32 *, 0x28)) == 0) {
+            break;
         }
-        /* Duplicate return node #31. Try simplifying control flow for better match */
-        return 0;
+        M2C_FIELD(arg0_c, u32 *, 0x18) = 6U;
+case_6:;
+        return 1;
     }
+    return 0;
 }

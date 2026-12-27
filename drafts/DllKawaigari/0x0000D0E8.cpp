@@ -28,25 +28,27 @@ static __forceinline s32 Step1(s32 srcW, s16 cx, s16 cy) {
     return base;
 }
 extern "C" void sub_DllKawaigari_0000D0E8(u8 *workPixels, u8 *smallPixels, u8 *srcPixels, s32 srcW, s32 srcH, const KgPixelRect *rect, KgMtx33 *outA, KgMtx33 *outB) {
+    s16 t;
     s32 scale = 1;
-    KgImage work(72, 60, workPixels);
+    KgImage work(72, 60, srcPixels);
     KgImage small(36, 30, smallPixels);
     KgPoint16 q0(0, 0);
     KgPoint16 q1(0, 0);
+    q0.x = 10;
     q0.y = 13;
-    q0.x = 12;
     q1.y = 13;
     q1.x = 23;
-    s16 l = rect->m_left;
-    s16 t = rect->m_top;
-    s16 r = rect->m_right;
     s16 b = rect->m_bottom;
+    t = rect->m_top;
+    u16 l = rect->m_left;
+    s16 r = rect->m_right;
     KgPoint16 p0(l, t);
     KgPoint16 p1(r, b);
     s32 refW = q1.x - q0.x;
     s32 dx = r - l;
+    s32 h0 = b - t;
     s32 w = dx < 0 ? l - r : dx;
-    s32 h = ((s32) (b - t)) < 0 ? t - b : ((s32) (b - t));
+    s32 h = ((s32) (b - t)) < 0 ? t - b : ((s32) (h0));
     u32 sq = w * w + h * h;
     s32 sh = sub_DllKawaigari_0002203C(sq);
     if (sh & 1) {
@@ -68,10 +70,10 @@ extern "C" void sub_DllKawaigari_0000D0E8(u8 *workPixels, u8 *smallPixels, u8 *s
         s32 base = Step1(arg1_0, cx, arg1_2);
         for (s32 y = 0; y < 72; y++) {
             for (s32 x = 0; x < 60; x++) {
-                s32 pos = scale * srcW * y + scale * (x - 36 * srcW - 30);
+                s32 pos = srcW * scale * y + scale * (x - 36 * srcW - 30);
                 pos += base;
                 s32 sum = SumBlock(srcPixels + pos, srcW, scale);
-                work.m_data[work.m_width * (y - 6) + (x + 6)] = sub_DllKawaigari_000001B0(sum, scale * scale);
+                work.m_data[(y - 6) * work.m_width + (x + 6)] = sub_DllKawaigari_000001B0(sum, scale * scale);
             }
         }
     } else {
@@ -81,12 +83,16 @@ extern "C" void sub_DllKawaigari_0000D0E8(u8 *workPixels, u8 *smallPixels, u8 *s
     }
     sub_DllKawaigari_000102F8(&small, &work, p0, p1, q0, q1, outA, outB);
     if (scale >= 2) {
+        s32 h1 = 0;
+        s32 h2 = 0;
         outB->m[0][2] -= 0x12000;
-        outB->m[1][2] -= 0xf000;
-        s32 *m = &outB->m[0][0];
-        for (s32 i = 0; i < 9; i++) {
+        outB->m[1][2] -= 0xf0a4;
+        s32 *m = &outB->m[h2][h1];
+        s32 i = 0;
+        do {
             m[i] *= scale;
-        }
+            i++;
+        } while (i < 9);
         outB->m[0][2] += cx << 11;
         outB->m[1][2] += cy << 11;
     }

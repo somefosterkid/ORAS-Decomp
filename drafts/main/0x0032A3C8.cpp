@@ -106,7 +106,8 @@ typedef long long longlong;
 typedef unsigned long long undefined8;
 extern "C" int sub_main_0050B95C(int, int, int, int);
 //! 0x0032A3C8 sub_main_0032A3C8
-static __forceinline void Piece1(u8 * temp_r5, s32 v1_1) { sub_main_0050C140( v1_1 , 3, temp_r5 + 0x164); }
+static __forceinline void Piece1(u8 * temp_r5, s32 v1_1) { u8*temp_r5_c = temp_r5;
+ u8 * temp_r5_t73 = temp_r5_c; u8 * temp_r5_t73_t8 = temp_r5_t73; sub_main_0050C140( v1_1 , 3, temp_r5_t73_t8 + 0x164); }
 extern "C" void sub_main_0032A3C8(u8 *arg0, u8 *arg1, u8 *arg2, s32 arg3, u32 arg4, u8 *arg5) {
     s8 uVar7;
     undefined4 uVar8;
@@ -126,7 +127,7 @@ extern "C" void sub_main_0032A3C8(u8 *arg0, u8 *arg1, u8 *arg2, s32 arg3, u32 ar
     u8 * temp_r5_in = temp_r5;
     if (M2C_FIELD(temp_r5_in, u8 *, 0x2DF) != 0) {
         M2C_FIELD(temp_r5_in, u8 *, 0x2DF) = 0U;
-        sub_main_00320BF8(temp_r5_in, 0, arg2, arg3);
+        { s32 arg6_1 = 0; sub_main_00320BF8(temp_r5_in, arg6_1, arg2, arg3); }
     }
     if (arg5 != 0) {
         temp_r6 = M2C_FIELD(temp_r5, s32 *, 0x1BC);
@@ -163,7 +164,7 @@ extern "C" void sub_main_0032A3C8(u8 *arg0, u8 *arg1, u8 *arg2, s32 arg3, u32 ar
                     }
                     sub_main_0050C0FC(temp_r8_c + 1, M2C_FIELD(temp_r6_2, f32 *, 8), M2C_FIELD((temp_r6_2 + 8), f32 *, 4), 0.0f, 1.0f);
                     sub_main_0050C0FC(temp_r8_c + 2, M2C_FIELD(temp_r6_2, f32 *, 0x10), M2C_FIELD((temp_r6_2 + 0x10), f32 *, 4), 0.0f, 1.0f);
-                    sub_main_0050C0FC(temp_r8_c + 3, M2C_FIELD(temp_r6_2, f32 *, 0x18), M2C_FIELD((temp_r6_2 + 0x18), f32 *, 4), 0.0f, 1.0f);
+                    { f32 arg6_4 = 1.0f; f32 arg6_3 = 0.0f; sub_main_0050C0FC(temp_r8_c + 3, M2C_FIELD(temp_r6_2, f32 *, 0x18), M2C_FIELD((temp_r6_2 + 0x18), f32 *, 4), arg6_3, arg6_4); }
                 }
             }
             var_r4 += 1;

@@ -32,13 +32,14 @@ extern "C" const BtlPlaceArg data_DllContestOhirome_00003094;
 extern "C" const BtlPlaceArg data_DllContestOhirome_000030D8;
 
 static __forceinline void Call1(Unk_main_Sheet0034CE9C * a0, const s32 &a1) { sub_DllContestOhirome_000003D0(a0, a1); }
+//! DllContestOhirome:0x0000245C sub_DllContestOhirome_0000245C
 extern "C" void sub_DllContestOhirome_0000245C(Unk_DllContestOhirome_vtable_00003530 *self) {
     void *res;
     {
-        u32 zero = 0;
-        Unk_DllContestOhirome_vtable_00003530 * arg1_0;
         Unk_OhiromeUi_Screen *screen = self->m_c->m_1c;
         Unk_main_Heap13 *heap = self->m_4->m_sys.m_heap;
+        u32 zero = 0;
+        Unk_DllContestOhirome_vtable_00003530 * arg1_0;
         void *work = screen->m_6c;
         void *layout = screen->m_80;
         {
@@ -47,7 +48,8 @@ extern "C" void sub_DllContestOhirome_0000245C(Unk_DllContestOhirome_vtable_0000
             self->m_30 = id;
             screen->m_a18 = id;
         }
-        SparringArchive *archive = ::new (heap) SparringArchive(heap, 0xfa, 1);
+        Unk_main_Heap13 * heap_t81 = heap;
+        SparringArchive *archive = ::new (heap_t81) SparringArchive(heap_t81, 0xfa, 1);
         self->m_10 = ::new (heap) Unk_ContestFx;
         {
             BtlPlaceArg arg;
@@ -81,9 +83,10 @@ extern "C" void sub_DllContestOhirome_0000245C(Unk_DllContestOhirome_vtable_0000
         Unk_main_Heap *sheetHeap = sys->m_heap;
         void *device = sys->m_device;
         Unk_main_Sheet0034CE9C *sheet;
+        arg1_0 = self;
         self->m_20 = sheet = ::new (sheetHeap) Unk_main_Sheet0034CE9C(sheetHeap, device, 1, -1);
         sys = &self->m_4->m_sys;
-        sub_DllContestOhirome_000003C8(sheet, sys->m_heap, zero, self->m_1c, data_DllContestOhirome_00003070.m_4, data_DllContestOhirome_00003070.m_8, data_DllContestOhirome_00003070.m_c, data_DllContestOhirome_00003070.m_10, data_DllContestOhirome_00003070.m_14, data_DllContestOhirome_00003070.m_18, data_DllContestOhirome_00003070.m_1c, 0);
+        sub_DllContestOhirome_000003C8(sheet, sys->m_heap, (s16)zero, self->m_1c, data_DllContestOhirome_00003070.m_4, data_DllContestOhirome_00003070.m_8, data_DllContestOhirome_00003070.m_c, data_DllContestOhirome_00003070.m_10, data_DllContestOhirome_00003070.m_14, data_DllContestOhirome_00003070.m_18, data_DllContestOhirome_00003070.m_1c, 0);
         arg1_0 = self;
         Unk_DllContestOhirome_vtable_00003530 * arg1_0_l = arg1_0;
         Call1(arg1_0_l->m_20, zero);

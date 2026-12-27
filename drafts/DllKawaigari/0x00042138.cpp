@@ -1,4 +1,4 @@
-//@flags: fpreg
+//@flags: fpregNoai
 //! DllKawaigari:0x00042138 sub_DllKawaigari_00042138
 #include "types.h"
 #include "Vec3.h"
@@ -19,17 +19,17 @@ static __forceinline Unk_DllKawaigari_Obj1D4 *Create(void *heap)
     return obj;
 }
 
-static __forceinline void CopyPair(Unk_DllKawaigari_Float8 *dst, const Unk_DllKawaigari_Float8 *src)
+static __forceinline void CopyPair(Unk_DllKawaigari_Float8 *dst, const Unk_DllKawaigari_Float8 &a, const Unk_DllKawaigari_Float8 &b)
 {
-    dst[0] = src[0];
-    dst[1] = src[1];
+    dst[0] = a;
+    dst[1] = b;
 }
 
 extern "C" void sub_DllKawaigari_00042138(Unk_DllKawaigari_this_00042138 *self)
 {
     Vec3 vecs[3][3];
     Unk_DllKawaigari_Float8 param[2];
-    CopyPair(param, data_DllKawaigari_000E0D58.m_318);
+    CopyPair(param, data_DllKawaigari_000E0D58.m_318[0], data_DllKawaigari_000E0D58.m_318[1]);
     vecs[0][0].Set(0.0f, 0.0f, 1.0f);
     vecs[0][1].Set(0.0f, 1.0f, 0.0f);
     vecs[0][2].Set(0.0f, 0.0f, 0.0f);

@@ -92,7 +92,7 @@ extern "C" s32 sub_main_003A30A8(int, int, int, int);
 extern "C" s32 sub_main_003A3284(...);
 extern "C" s32 sub_main_003A3498(s32, f32, f32);
 extern "C" f32 sub_main_003A36D8(s32, int);
-extern "C" s32 *sub_main_003A44C4(s32, s32, s32, s32 *, f32);
+extern "C" s32 *sub_main_003A44C4(s32, s32, u8, s32 *, f32);
 extern "C" u8 *sub_main_003A7FF4(void);
 extern "C" f32 sub_main_00419158(int);
 
@@ -112,29 +112,35 @@ extern s32 data_005F4F24;
 extern s32 data_00630DEC;
 
 extern "C" void sub_main_003432B8(u8 *arg0, s32 arg1, s32 arg2) {
-    f32 temp_s16;
+    s32 h0 = arg2;
     f32 temp_s17;
     f32 temp_s18;
     f32 temp_s18_c;
+    f32 temp_s16;
     s16 temp_r0_2;
     s32 temp_r5;
-
     if ((M2C_FIELD(arg0, u8 *, 0x15) != 0) && (M2C_FIELD(arg0, u8 *, 0x14) == 0)) {
         temp_s18 = M2C_FIELD(sub_main_003A7FF4(), f32 *, 4);
         temp_s18_c = temp_s18;
-        temp_r5 = (0x78 - M2C_FIELD(arg0, s16 *, 6)) + arg2 + 3;
+        u32 h3 = (0x78 - M2C_FIELD(arg0, s16 *, 6)) + h0 + 3;
+        temp_r5 = h3;
         temp_s16 = sub_main_00419158(-1) * data_0058BA28;
         temp_s17 = sub_main_00419158(-1) * data_0058BA2C;
         if (!(M2C_FIELD(&data_005F4F14, s32 *, 0x10) & 1) && (sub_main_003031FE(&data_005F4F24) != 0)) {
             M2C_FIELD(&data_00630DEC, f32 *, 0) = 1.0f;
-            M2C_FIELD(&data_00630DEC, Vec3 *, 4).Set(0.8f, 0.17f, 1.0f);
+            f32 h1 = 0.8f;
+            M2C_FIELD(&data_00630DEC, Vec3 *, 4).Set(h1, 0.17f, 1.0f);
             sub_00126174(&data_005F4F24);
         }
         sub_main_003A30A8(0x19, 0, 0x10E, 0xF0);
         sub_main_003A3498(sub_main_00175A58(arg1), temp_s16, temp_s17);
         if (M2C_FIELD(arg0, u16 *, 0x2E) == 0) {
             temp_r0_2 = (s16) (s32) sub_main_003A36D8(sub_main_001F6628(M2C_FIELD(arg0, u8 **, 0x24)), 0);
-            { u16 *at_1 = &M2C_FIELD(arg0, u16 *, 0x2E); *at_1 = (u16) temp_r0_2; }
+            {
+                u16 *at_1 = &M2C_FIELD(arg0, u16 *, 0x2E);
+                s32 h2 = (u16) temp_r0_2;
+                *at_1 = h2;
+            }
             if ((s32) temp_r0_2 < 0x10E) {
                 M2C_FIELD(arg0, s16 *, 0x30) = (s16) (0x10E - temp_r0_2);
             }

@@ -98,7 +98,7 @@ extern "C" void sub_DllField_0007C8F0(FieldMoveMapData *map, Vec3 *pos);
 extern "C" void sub_DllField_00082E74(FieldMoveMapData *map, Vec3 *pos);
 extern "C" const s32 data_DllField_000F4A10[];
 
-static __forceinline bool IsSameCell(s32 exists, f32 px, f32 pz, f32 wx, f32 wz)
+static __forceinline bool IsSameCell(s32 exists, f32 px, const f32 &pz, f32 wx, const f32 &wz)
 {
     return exists && wx == px && pz == wz;
 }

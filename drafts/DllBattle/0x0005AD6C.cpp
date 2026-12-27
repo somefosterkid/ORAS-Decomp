@@ -1,3 +1,4 @@
+// HELD helper Outline() was cut only to move registers. Not landable without evidence for the helper.
 //@flags: fpregO2
 //! DllBattle:0x0005AD6C sub_DllBattle_0005AD6C
 #include "types.h"
@@ -88,6 +89,15 @@ extern "C" u8 *sub_DllBattle_00000CB0(...);
 extern s32 sub_DllBattle_0007CCAC;
 
 //! DllBattle:0x0005AD6C sub_DllBattle_0005AD6C
+static __forceinline void Outline(u8 * arg0, u8 * &temp_r0, int k78)
+{
+    temp_r0 = sub_DllBattle_00000CB0(arg0 + 4, &sub_DllBattle_0007CCAC, k78, 0xA);
+    if (temp_r0 == 0) {
+        sub_DllBattle_000003B8(0, 0, 0);
+    }
+    M2C_FIELD(arg0, s32 *, 0x3C) = (s32) (M2C_FIELD(arg0, s32 *, 0x3C) + 1);
+}
+
 extern "C" void sub_DllBattle_0005AD6C(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     u8 *temp_r0;
     u8 *temp_r0_2;
@@ -95,11 +105,7 @@ extern "C" void sub_DllBattle_0005AD6C(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
 
     int k78 = 0x14;
 
-    temp_r0 = sub_DllBattle_00000CB0(arg0 + 4, &sub_DllBattle_0007CCAC, k78, 0xA);
-    if (temp_r0 == 0) {
-        sub_DllBattle_000003B8(0, 0, 0);
-    }
-    M2C_FIELD(arg0, s32 *, 0x3C) = (s32) (M2C_FIELD(arg0, s32 *, 0x3C) + 1);
+    Outline(arg0, temp_r0, k78);
     temp_r0_2 = M2C_FIELD(temp_r0, u8 **, 0x10);
     M2C_FIELD(temp_r0_2, u8 **, 4) = arg0;
     M2C_FIELD(temp_r0_2, s32 *, 0) = (s32) M2C_FIELD(arg0, s32 *, 0);

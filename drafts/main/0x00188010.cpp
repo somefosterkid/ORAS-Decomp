@@ -108,7 +108,7 @@ extern "C" s32 sub_main_00188010(Unk_main_flow_00188090_A0 *self, s32 arg1, u32 
             }
             temp_r8 = M2C_FIELD(temp_r5, u32 *, 8);
             temp_r6 = M2C_FIELD(temp_r5, s32 (**)(Unk_main_vtable_005DC73C *, s32, s32), 0xC);
-            temp_sb = M2C_FIELD((((Unk_main_vtable_005DC73C *) &M2C_FIELD(temp_r5, u8 *, 0xC))), s32 *, 4);
+            temp_sb = M2C_FIELD((( &M2C_FIELD(temp_r5, u8 *, 0xC))), s32 *, 4);
             sub_main_0018CA80(temp_r5);
             sub_main_0018CA18((Unk_main_struct_001805D8 *) temp_r5);
             if (temp_r6 != 0) {

@@ -92,8 +92,8 @@ extern "C" s32 sub_main_00170414(u8 *);
 
 extern "C" void sub_main_0032FA34(s32 arg0, s32 arg1) {
     u8 *val;
-    s32 arg1_c = arg1;
-    s32 temp_r0;
+    s32 h0 = arg1;
+    s32 arg1_c = h0;
     s32 temp_sl;
     s32 var_r8;
     u8 *temp_r5;
@@ -106,9 +106,10 @@ extern "C" void sub_main_0032FA34(s32 arg0, s32 arg1) {
         temp_r5 = (u8 *) (arg0 + ((u8)var_r8 * 0xC));
         var_r4 = M2C_FIELD(temp_r5, u8 **, 4);
         for (;;) {
-            val = (temp_r5 + 4);
+            u8 * h1 = temp_r5;
+            val = (h1 + 4);
             if (var_r4 != val) {
-                temp_r0 = M2C_FIELD(var_r4, s32 *, 0x14);
+                s32 temp_r0 = M2C_FIELD(var_r4, s32 *, 0x14);
                 temp_r6 = var_r4;
                 var_r4 = M2C_FIELD(var_r4, u8 **, 0);
                 if (temp_r0 == arg1_c) {

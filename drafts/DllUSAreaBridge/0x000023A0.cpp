@@ -95,6 +95,11 @@ static inline void TwinHeld(u8 * temp_r0, int kHeld)
     M2C_FIELD(temp_r0, s16 *, 8) = kHeld;
 }
 
+static inline void Part_DllUSAreaBridge_000023A0(s32 temp_r1, u8 *temp_r4) {
+    M2C_FIELD(((temp_r4 + 0x100) + 0x94), s32 *, 4) = (s32) M2C_FIELD(&data_DllUSAreaBridge_00000000, s32 *, 0x18);
+    M2C_FIELD(temp_r4, u16 *, 0x19C) = (u16) M2C_FIELD(&data_DllUSAreaBridge_00000000, u16 *, 0x1C);
+    M2C_FIELD(temp_r4, s32 *, 0x19E) = temp_r1;
+}
 extern "C" void sub_DllUSAreaBridge_000023A0(void) {
     u8 *temp_r0_2;
     s32 sp0;
@@ -257,9 +262,7 @@ extern "C" void sub_DllUSAreaBridge_000023A0(void) {
     M2C_FIELD(temp_r4, s32 *, 0x190) = (s32) M2C_FIELD(&data_DllUSAreaBridge_00000000, s16 *, 0x10);
     M2C_FIELD(temp_r4, s32 *, 0x184) = (M2C_FIELD(temp_r4, s32 *, 0xC));
     M2C_FIELD((temp_r4 + 0x100), s32 *, 0x94) = (s32) M2C_FIELD(&data_DllUSAreaBridge_00000000, s32 *, 0x14);
-    M2C_FIELD(((temp_r4 + 0x100) + 0x94), s32 *, 4) = (s32) M2C_FIELD(&data_DllUSAreaBridge_00000000, s32 *, 0x18);
-    M2C_FIELD(temp_r4, u16 *, 0x19C) = (u16) M2C_FIELD(&data_DllUSAreaBridge_00000000, u16 *, 0x1C);
-    M2C_FIELD(temp_r4, s32 *, 0x19E) = temp_r1;
+    Part_DllUSAreaBridge_000023A0(temp_r1, temp_r4);
     M2C_FIELD(temp_r4, s32 *, 0x1A2) = temp_r2;
     M2C_FIELD(temp_r4, s32 *, 0x1AE) = (s32) M2C_FIELD(&data_DllUSAreaBridge_00000000, s16 *, 0x10);
     M2C_FIELD(temp_r4, s32 *, 0x1B2) = (s32) M2C_FIELD(&data_DllUSAreaBridge_00000000, s32 *, 0x14);
@@ -343,7 +346,13 @@ extern "C" void sub_DllUSAreaBridge_000023A0(void) {
     M2C_FIELD(temp_ip, s32 *, 0x24) = temp_r1;
     M2C_FIELD((temp_ip + 0x24), s32 *, 4) = temp_r2;
     M2C_FIELD(temp_r4, s32 **, 0x10) = &data_DllUSAreaBridge_00003060;
-    { s32 *at = &M2C_FIELD((temp_r4 + 0x10), s32 *, 4); *at  = 4;
-     }{ u8 * *at_2 = &M2C_FIELD(temp_r4, u8 **, 0x18); *at_2  = (u8 *) (temp_r4 + 0x20);
-     }M2C_FIELD((temp_r4 + 0x18), s32 *, 4) = 0x1A;
+    {
+        s32 *at = &M2C_FIELD((temp_r4 + 0x10), s32 *, 4);
+        *at = 4;
+    }
+    {
+        u8 * *at_2 = &M2C_FIELD(temp_r4, u8 **, 0x18);
+        *at_2 = (u8 *) (temp_r4 + 0x20);
+    }
+    M2C_FIELD((temp_r4 + 0x18), s32 *, 4) = 0x1A;
 }

@@ -34,6 +34,7 @@ extern "C" undefined4 sub_DllField_00099D74(undefined4 *param_1)
     uint uVar4;
     iVar1 = param_1[0x17];
     *(undefined1 *)(param_1 + 0x14) = 0xc;
+    undefined4 * h0 = param_1;
     if (iVar1 == 0) {
         uVar4 = 0;
         undefined4 zero = 0;
@@ -44,7 +45,10 @@ extern "C" undefined4 sub_DllField_00099D74(undefined4 *param_1)
             }
             uVar4 = uVar4 + 1;
         } while (uVar4 < 3);
-        { int rc = sub_DllField_00004930(); iVar1 = rc; }
+        {
+            int rc = sub_DllField_00004930();
+            iVar1 = rc;
+        }
         if (iVar1 == 0) {
             return 0;
         }
@@ -52,7 +56,8 @@ extern "C" undefined4 sub_DllField_00099D74(undefined4 *param_1)
         if (iVar1 == 0) {
             return 0;
         }
-        iVar1 = sub_DllField_00004940(*(undefined4 *)(*(int *)(param_1[0xb] + 0x1c) + 0x24));
+        int h1 = sub_DllField_00004940(*(undefined4 *)(*(int *)(param_1[0xb] + 0x1c) + 0x24));
+        iVar1 = h1;
         if (iVar1 == 0) {
             return 0;
         }
@@ -85,7 +90,7 @@ extern "C" undefined4 sub_DllField_00099D74(undefined4 *param_1)
             sub_DllField_00004948(uVar2);
         }
         uVar2 = 1;
-        param_1[0x17] = uVar2;
+        h0[0x17] = uVar2;
     } else {
         if (iVar1 != 1) {
             if (iVar1 != 2) {

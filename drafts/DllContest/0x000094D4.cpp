@@ -97,12 +97,15 @@ extern "C" s32 sub_DllContest_000094D4(Unk_DllContestVtable_000150D0 *self, u32 
     void *temp_r0;
     u8 *temp_r1;
     u8 *temp_r5;
+    s32 h6;
+    s32 h5;
     temp_r0 = self->m_4;
     sp0 = 0;
     var_r3 = 1;
     temp_r1 = M2C_FIELD(temp_r0, u8 **, 0x38);
+    void * h0 = temp_r0;
     {
-        s32 *g_40 = &M2C_FIELD(temp_r0, s32 *, 0x40);
+        s32 *g_40 = &M2C_FIELD(h0, s32 *, 0x40);
         sp4 = g_40[0];
         {
             {
@@ -112,19 +115,30 @@ extern "C" s32 sub_DllContest_000094D4(Unk_DllContestVtable_000150D0 *self, u32 
             }
             var_r0 = 1;
             do {
+                h5 = 0xCE9;
                 self_in = self;
-                if (self_in->m_34 == M2C_FIELD((self_in->m_8 + var_r0), u8 *, 0xCE9)) {
-                    var_r3 = var_r0;
+                u32 h10 = self_in->m_34;
+                h6 = var_r0;
+                if (h10 == M2C_FIELD((self_in->m_8 + (u8)var_r0), u8 *, h5)) {
+                    var_r3 = h6;
                     break;
                 }
                 var_r0 += 1;
             } while ((u32) var_r0 < 5U);
             var_sb = 0;
-            temp_fp = var_r3 - 1;
-            while (var_sb < (u32) temp_fp) {
-                temp_r5 = (u8 *) (sp4 + (M2C_FIELD((self_in->m_8 + var_sb), u8 *, 0xCEA) * 4));
+            s16 h11 = var_r3;
+            temp_fp = h11 - 1;
+            while ((s16)var_sb < (u32) temp_fp) {
+                Unk_DllContestVtable_000150D0 * h8 = self_in;
+                s32 h1 = M2C_FIELD((h8->m_8 + (u16)var_sb), u8 *, 0xCEA);
+                u32 h4 = h1 * 4;
+                temp_r5 = (u8 *) (sp4 + (h4));
                 for (var_r4 = 0; (u32) var_r4 < 4U; var_r4++) {
-                    if (M2C_FIELD((temp_r7 + (M2C_FIELD((temp_r6 + (sub_DllContest_000002E0(M2C_FIELD(temp_r5, u8 **, 0x2C), (u8) var_r4) * 8)), u8 *, -6) * 4)), u8 *, 1) == arg1) {
+                    s32 h2 = (u16)var_r4;
+                    s32 h3 = M2C_FIELD((temp_r6 + (sub_DllContest_000002E0(M2C_FIELD(temp_r5, u8 **, 0x2C), (u8) h2) * 8)), u8 *, -6) * 4;
+                    s32 h7 = temp_r7 + (h3);
+                    s32 h9 = h7;
+                    if (M2C_FIELD((h9), u8 *, 1) == arg1) {
                         sp0 = (s32) (s16) (sp0 + 1);
                         break;
                     }

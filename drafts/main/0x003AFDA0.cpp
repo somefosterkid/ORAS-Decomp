@@ -13,6 +13,12 @@ static __forceinline void Add_003AFDA0(Unk_main_Vec3_003AFDA0 &out, Unk_main_Vec
 }
 
 static __forceinline void Part1(Unk_main_Spring_003AFDA0 *obj1, f32 val_1) { obj1 -> m_c *= val_1 ; }
+static inline void Part_sub_main_003AFDA0(Unk_main_Vec3_003AFDA0 force, Unk_main_Spring_003AFDA0 *self_in) {
+    force.y -= self_in->m_30;
+    force /= self_in->m_2c;
+    self_in->m_c += force;
+    Part1(self_in, self_in->m_24);
+}
 extern "C" void sub_main_003AFDA0(Unk_main_Spring_003AFDA0 *self, const Unk_main_Vec3_003AFDA0 *target) {
     Unk_main_Vec3_003AFDA0 goal;
     Add_003AFDA0(goal, *target, self->m_18);
@@ -21,9 +27,6 @@ extern "C" void sub_main_003AFDA0(Unk_main_Spring_003AFDA0 *self, const Unk_main
     Unk_main_Spring_003AFDA0 * self_in_2 = self;
     force *= self_in_2->m_28;
     Unk_main_Spring_003AFDA0 * self_in = self_in_2;
-    force.y -= self_in->m_30;
-    force /= self_in->m_2c;
-    self_in->m_c += force;
-    Part1(self_in, self_in->m_24);
+    Part_sub_main_003AFDA0(force, self_in);
     self_in->m_0 += self_in->m_c;
 }

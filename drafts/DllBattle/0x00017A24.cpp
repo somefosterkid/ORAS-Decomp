@@ -82,6 +82,12 @@ typedef s64 M2C_UNK64;
 
 extern "C" s32 sub_DllBattle_00073A64(u8 *, u32, s32);
 
+static inline s32 Part_sub_DllBattle_00017A24(int kHeld8, u32 var_r0) {
+    if (!(var_r0 < kHeld8)) {
+        return 1;
+    }
+    return 0;
+}
 extern "C" s32 sub_DllBattle_00017A24(s32 *arg0, u32 *arg1) {
     int kHeld8;
     u32 *arg1_c = arg1;
@@ -93,58 +99,51 @@ extern "C" s32 sub_DllBattle_00017A24(s32 *arg0, u32 *arg1) {
     var_r0 = *arg1_c;
     kHeld8 = 8;
     if (!(var_r0 >= kHeld8)) {
-        goto loop_3;
+    } else {
+        goto block_18;
     }
-    goto block_18;
-loop_3:
+loop_3:;
     var_r3 = 0;
     u32 odd = var_r0 & 1;
     temp_r1 = (u32) ((var_r0 + (var_r0 >> 0x1F)) << 0x17) >> 0x18;
-    u32 temp_r1_s2 = temp_r1;
     u32 temp_r1_s = temp_r1;
     if (!(temp_r1 >= 4U)) {
         var_r0_2 = 0;
         goto loop_6;
     }
     goto block_11;
-loop_6:
-    if (!(M2C_FIELD(((u8 *)arg0 + var_r0_2), u8 *, 0x7EC) == temp_r1_s2)) {
-        if (M2C_FIELD(((u8 *)arg0 + var_r0_2), u8 *, 0x7ED) == temp_r1_s2) {
-            goto block_9;
+loop_6:;
+    if (!(M2C_FIELD(((u8 *)arg0 + var_r0_2), u8 *, 0x7EC) == temp_r1)) {
+        if (M2C_FIELD(((u8 *)arg0 + var_r0_2), u8 *, 0x7ED) != temp_r1) {
+            goto block_10;
         }
-        goto block_10;
     }
-block_9:
     goto block_13;
-block_10:
+block_10:;
     var_r0_2 += 2;
     if (var_r0_2 < 0xAU) {
         goto loop_6;
     }
-block_11:
+block_11:;
     var_r0 = *arg1_c + 1;
     *arg1_c = var_r0;
     if (var_r3 != 0) {
         goto block_18;
     }
     goto block_17;
-block_13:
+block_13:;
     if (!(!odd)) {
-var_r0_3 = (s32 *)((u8 *)arg0 + 0x400 + 0x28);
-        goto block_16;
+        var_r0_3 = (s32 *)((u8 *)arg0 + 0x400 + 0x28);
+    } else {
+        var_r0_3 = (s32 *)((u8 *)(arg0) + 0x88);
     }
-    var_r0_3 = (s32 *)((u8 *)(arg0) + 0x88);
-block_16:
     sub_DllBattle_00073A64((u8 *)var_r0_3, temp_r1_s, *arg0);
     var_r3 = 1;
     goto block_11;
-block_17:
+block_17:;
     if ((u32)((s32)var_r0) < (u32)((s32)kHeld8)) {
         goto loop_3;
     }
-block_18:
-    if (!(var_r0 < kHeld8)) {
-        return 1;
-    }
-    return 0;
+block_18:;
+    return Part_sub_DllBattle_00017A24(kHeld8, var_r0);
 }

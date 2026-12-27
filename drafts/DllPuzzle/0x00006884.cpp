@@ -44,19 +44,23 @@ extern "C" void sub_DllPuzzle_00006884(Unk_DllPuzzle_MoveBoard_00006884 *self, s
         self->m_pieces84[index].m_state = 3;
         s32 index_in = index;
         sub_DllPuzzle_00000380(&self->m_layouts4, self->m_1638, self->m_pieces84[index_in].m_60);
+        f32 h2 = self->m_pieces84[index_in].m_from40.x;
         s32 length_in = length;
-        Unk_DllPuzzle_Vec2_00006884 pos = MakeVec2( (self->m_pieces84[index_in].m_to48.x - self->m_pieces84[index_in].m_from40.x) * (f32)frame / (f32)length_in + self->m_pieces84[index_in].m_from40.x, (self->m_pieces84[index_in].m_to48.y - self->m_pieces84[index_in].m_from40.y) * (f32)frame / (f32)length_in + self->m_pieces84[index_in].m_from40.y);
-        f32 s = SinRad((f32)frame * 3.14159274f / (f32)length_in);
-        pos.x += self->m_pieces84[index_in].m_amp50.x * s;
-        s = SinRad((f32)frame * 3.14159274f / (f32)length_in);
-        pos.y += self->m_pieces84[index_in].m_amp50.y * s;
+        Unk_DllPuzzle_Vec2_00006884 pos = MakeVec2( (self->m_pieces84[index_in].m_to48.x - h2) * (f32)frame / (f32)length_in + h2, (self->m_pieces84[index_in].m_to48.y - self->m_pieces84[index_in].m_from40.y) * (f32)frame / (f32)length_in + self->m_pieces84[index_in].m_from40.y);
+        f32 h0 = 3.14159274f;
+        f32 h3 = h0;
+        f32 s = SinRad((f32)frame * h3 / (f32)length_in);
+        s32 h4 = index_in;
+        pos.x += self->m_pieces84[h4].m_amp50.x * s;
+        s = SinRad((f32)frame * h0 / (f32)length_in);
+        pos.y += s * self->m_pieces84[index_in].m_amp50.y;
         Unk_DllPuzzle_Mtx34_00006884 mtx;
         Call1(&mtx, &self->m_pieces84[index].m_mtx10);
         mtx.m[0][3] = pos.x;
         mtx.m[1][3] = 5.0f;
         mtx.m[2][3] = pos.y;
         if (frame == length_in) {
-            if (self->m_pieces84[index].m_c == self->m_pieces84[index].m_8) {
+            if (self->m_pieces84[index].m_8 == self->m_pieces84[index].m_c) {
                 mtx.m[1][3] = 0.0f;
                 sub_DllPuzzle_000067F0(self, self->m_pieces84[index].m_4, 0);
                 self->m_pieces84[index].m_state = 0;
@@ -64,8 +68,9 @@ extern "C" void sub_DllPuzzle_00006884(Unk_DllPuzzle_MoveBoard_00006884 *self, s
                     self->m_1670++;
                     self->m_1674 = 0;
                 }
+                f32 h1 = -pos.x;
                 if (sub_DllPuzzle_000003B0(self->m_163c, data_DllPuzzle_0000D0BC[index].m_panes[0]) == 0) {
-                    sub_DllPuzzle_000003F0(&self->m_layouts4, self->m_163c, data_DllPuzzle_0000D0BC[index].m_anim, Vec3Init(-pos.x, pos.y, 0.0f));
+                    sub_DllPuzzle_000003F0(&self->m_layouts4, self->m_163c, data_DllPuzzle_0000D0BC[index].m_anim, Vec3Init(h1, pos.y, 0.0f));
                     sub_DllPuzzle_00000388(&self->m_layouts4, self->m_163c, data_DllPuzzle_0000D0BC[index].m_anim);
                     sub_DllPuzzle_000003C0(&self->m_layouts4, self->m_163c, data_DllPuzzle_0000D0BC[index].m_panes[0], 0, 1);
                     sub_DllPuzzle_000003C0(&self->m_layouts4, self->m_163c, data_DllPuzzle_0000D0BC[index_in].m_panes[1], 0, 1);

@@ -81,7 +81,7 @@ typedef s64 M2C_UNK64;
 #define M2C_TAS_B(a) (0)
 
 
-extern "C" s32 sub_DllLangSelect_00000180(u32 a, u32 b, u32 c, u8);
+extern "C" s32 sub_DllLangSelect_00000180(u32 a, u16 b, u8 c, u8);
 extern "C" s32 sub_DllLangSelect_00000188(s32, int, int, s32, int);
 
 
@@ -104,7 +104,7 @@ extern "C" s32 sub_DllLangSelect_00000F54(u8 *arg0) {
         M2C_FIELD(temp_r4, s8 *, 0x18) = 1;
         return 6;
     default:
-        sub_DllLangSelect_00000180(kHeld0, kHeld0, kHeld0, temp_r3);
+        sub_DllLangSelect_00000180((u8)kHeld0, kHeld0, kHeld0, temp_r3);
         return 9;
     case 2:
         temp_r4_2 = *M2C_FIELD(arg0, u8 ***, 0x18);

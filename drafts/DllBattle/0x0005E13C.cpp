@@ -47,6 +47,8 @@ static __forceinline Unk_DllBattle_Node5E13C *GetNode(Unk_DllBattle_LinkSet5E13C
 
 extern "C" void sub_DllBattle_0005E13C(Unk_DllBattle_LinkSet5E13C *set, s32 reset)
 {
+    Unk_DllBattle_LinkSet5E13C * h0 = set;
+    Unk_DllBattle_LinkSet5E13C *h0_s = h0;
     if (!(set->m_12c)) {
         return;
     }
@@ -63,25 +65,29 @@ extern "C" void sub_DllBattle_0005E13C(Unk_DllBattle_LinkSet5E13C *set, s32 rese
             SetLinks(set->m_154[1], 0, 0);
             break;
         case 1:
+            Unk_DllBattle_Node5E13C * * h5 = set->m_154;
             SetLinks(set->m_154[0], set->m_154[2], 0);
             SetLinks(set->m_154[2], 0, set->m_154[0]);
             SetLinks(set->m_154[4], 0, 0);
-            SetLinks(set->m_154[5], 0, 0);
+            SetLinks(h5[5], 0, 0);
             SetLinks(set->m_154[3], 0, set->m_154[1]);
             SetLinks(set->m_154[1], set->m_154[3], 0);
             break;
         case 2:
-            SetLinks(set->m_154[0], set->m_154[2], 0);
+            SetLinks(h0->m_154[0], h0_s->m_154[2], 0);
+            Unk_DllBattle_Node5E13C * * h4 = set->m_154;
             SetLinks(set->m_154[2], set->m_154[4], set->m_154[0]);
+            Unk_DllBattle_Node5E13C * * h1 = set->m_154;
             SetLinks(set->m_154[4], 0, set->m_154[2]);
-            SetLinks(set->m_154[5], 0, set->m_154[3]);
-            SetLinks(set->m_154[3], set->m_154[5], set->m_154[1]);
+            SetLinks(set->m_154[5], 0, h4[3]);
+            SetLinks(h1[3], set->m_154[5], set->m_154[1]);
             SetLinks(set->m_154[1], set->m_154[3], 0);
             break;
         }
     }
     const u32 *second = data_DllBattle_000E30F4[1];
-    for (int i = 0; i < 6; i++) {
+    int i = 0;
+    while (i < 6) {
         Unk_DllBattle_Source5E13C *src = GetSource(set, i);
         Unk_DllBattle_Node5E13C *node;
         if (src && src->v38() && (node = GetNode(set, i)) != 0) {
@@ -101,6 +107,7 @@ extern "C" void sub_DllBattle_0005E13C(Unk_DllBattle_LinkSet5E13C *set, s32 rese
                 Set2(params->m_3c, 0.0f, 1.0f);
             }
         }
+        i++;
     }
     const f32 (*rate0)[3] = data_DllBattle_000E310C[0];
     const f32 (*rate1)[3] = data_DllBattle_000E310C[1];
@@ -110,11 +117,12 @@ extern "C" void sub_DllBattle_0005E13C(Unk_DllBattle_LinkSet5E13C *set, s32 rese
         if (node) {
             u8 type = node->m_17c;
             Unk_DllBattle_Node5E13C *a = node->m_174;
-            Unk_DllBattle_Node5E13C *b = node->m_178;
             Unk_DllBattle_Params5E13C *params = &node->m_188;
+            Unk_DllBattle_Node5E13C *b = node->m_178;
             if (a) {
                 u8 other = a->m_17c;
-                node->m_184 = rate0[type][other];
+                u8 h3 = other;
+                node->m_184 = rate0[type][h3];
                 const Unk_DllBattle_Params5E13C &from = a->m_188;
                 u8 type_in = type;
                 Copy3(params->m_18, from.m_00);

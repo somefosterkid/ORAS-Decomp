@@ -102,10 +102,10 @@ extern "C" void sub_DllTrainerCase_00002F00(Unk_DllTrainerCase_vtable_00004698 *
     undefined4 param_2_c86;
     undefined4 param_2_c10;
     undefined4 *puVar1;
-    int iVar2;
+    
     Unk_DllTrainerCase_Rec78 *pUVar3;
-    Unk_DllTrainerCase_Rec7C *pUVar4;
-    uint uVar5;
+    
+    
     undefined4 uVar6;
     undefined4 uVar7;
     undefined2 uStack_28;
@@ -120,8 +120,9 @@ extern "C" void sub_DllTrainerCase_00002F00(Unk_DllTrainerCase_vtable_00004698 *
     int k86 = 1;
     Unk_DllTrainerCase_vtable_00004698*param_1_c2 = param_1_t93;
     undefined4 auStack_d8[9];
+    Unk_DllTrainerCase_Rec7C * h2 = (Unk_DllTrainerCase_Rec7C *)0x0;
     undefined4 auStack_b4[5];
-    pUVar4 = (Unk_DllTrainerCase_Rec7C *)0x0;
+    Unk_DllTrainerCase_Rec7C * pUVar4 = h2;
     if (sub_DllTrainerCase_000001E0(0x4c,*(undefined4 *)((int)param_1_c2->m_74 + 4)) != 0) {
         pUVar3 = (Unk_DllTrainerCase_Rec78 *)sub_DllTrainerCase_00000568();
     } else {
@@ -129,7 +130,7 @@ extern "C" void sub_DllTrainerCase_00002F00(Unk_DllTrainerCase_vtable_00004698 *
     }
     param_1_c2->m_78 = pUVar3;
     sub_DllTrainerCase_00000570(pUVar3,param_1_c2->m_74,0);
-    iVar2 = sub_DllTrainerCase_000001E0(0x40,*(undefined4 *)((int)param_1_c2->m_74 + 8));
+    int iVar2 = sub_DllTrainerCase_000001E0(0x40,*(undefined4 *)((int)param_1_c2->m_74 + 8));
     if (iVar2 != 0) {
         {
             pUVar4 = (Unk_DllTrainerCase_Rec7C *)sub_DllTrainerCase_00000410(iVar2,0,0,0,1,0);
@@ -138,17 +139,19 @@ extern "C" void sub_DllTrainerCase_00002F00(Unk_DllTrainerCase_vtable_00004698 *
     param_1_c2->m_7c = pUVar4;
     auStack_d8[3] = k92;
     auStack_d8[8] = 8;
-    auStack_d8[2] = 0x80;
+    auStack_d8[2] = 0xb8;
     auStack_d8[0] = 0;
     auStack_d8[1] = 0;
     undefined1 auStack_a0_in = auStack_a0;
     auStack_d8[4] = k92;
     auStack_d8[5] = k92;
     auStack_d8[6] = 0xc0;
-    auStack_d8[7] = 0x20;
-    Piece1(param_1_c2, auStack_d8, auStack_a0_in);
-    Unk_DllTrainerCase_Rec7C*a_75 = param_1_c2->m_7c;
-    sub_DllTrainerCase_00000588 (*(undefined4 *)((int)param_1_c2->m_74 + 0x38),*(undefined4 *)((int)param_1_c2->m_74 + 0xc), *(undefined4 *)((int)param_1_c2->m_74 + 0x10),a_75,0xffffffff);
+    auStack_d8[7] = 0x80;
+    Unk_DllTrainerCase_vtable_00004698 * h1 = param_1_c2;
+    Piece1(h1, auStack_d8, auStack_a0_in);
+    
+    u32 h3 = (int)param_1_c2->m_74;
+    sub_DllTrainerCase_00000588 (*(undefined4 *)((int)param_1_c2->m_74 + 0x38),(s8)*(undefined4 *)((int)param_1_c2->m_74 + 0xc), *(undefined4 *)(h3 + 0x10),(param_1_c2->m_7c),0xffffffff);
     iVar2 = sub_DllTrainerCase_000004A8(param_1_c2->m_78->m_38,((u32) (param_1_c2->m_7c->m_4)),0,0xfffffffe);
     if (iVar2 == 0) {
         sub_DllTrainerCase_00000590(0, 0, 0);
@@ -171,7 +174,7 @@ extern "C" void sub_DllTrainerCase_00002F00(Unk_DllTrainerCase_vtable_00004698 *
     iVar2 = sub_DllTrainerCase_000001E0(0x28,*(undefined4 *)((int)param_1_c2->m_74 + 4));
     if (iVar2 != 0) {
         int iVar2_t95 = iVar2;
-        uVar5 = sub_DllTrainerCase_000005B0 (iVar2_t95,*(undefined4 *)((int)param_1_c2->m_74 + 4),*(undefined4 *)param_1_c2->unk_90, auStack_b4);
+        uint uVar5 = sub_DllTrainerCase_000005B0 (iVar2_t95,*(undefined4 *)((int)param_1_c2->m_74 + 4),*(undefined4 *)param_1_c2->unk_90, auStack_b4);
     }
     param_1_c2->m_8c = 0;
     Step1(param_2, uVar6, uVar7, uStack_28, uStack_24, k86, param_1_c2);

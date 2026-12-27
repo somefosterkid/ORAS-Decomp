@@ -44,11 +44,15 @@ static inline void SetMode(Unk_SBGrid *g, u32 v)
     sub_DllUSSecretBase_00008A48(g);
 }
 
+static inline void Part_DllUSSecretBase_00001694(Unk_SBGrid *self, Unk_main_Heap *heap) {
+    void *m4 = sub_DllUSSecretBase_000001C8(0x1c, heap);
+    self->m_a4 = m4 ? sub_DllUSSecretBase_000001E8(m4) : 0;
+}
 extern "C" void sub_DllUSSecretBase_00001694(Unk_SBGrid *self, Unk_main_Heap *heap, void *a, void *b, const Unk_SBResList *list)
 {
     Unk_SBGrid *self_s = self;
     const Unk_SBResList * list_self = list;
-    s32 kept2 = 3;
+    s32 kept2 = 4;
     const s32 type = kept2;
     s32 kept1 = 1;
     s32 one = kept1;
@@ -69,8 +73,7 @@ extern "C" void sub_DllUSSecretBase_00001694(Unk_SBGrid *self, Unk_main_Heap *he
     void *m0 = sub_DllUSSecretBase_000001C8(0x10, heap);
     self->m_a0 = m0 ? sub_DllUSSecretBase_00000218(m0) : 0;
     self->m_a0->vf3(a, b, list->Find(2), 0);
-    void *m4 = sub_DllUSSecretBase_000001C8(0x1c, heap);
-    self->m_a4 = m4 ? sub_DllUSSecretBase_000001E8(m4) : 0;
+    Part_DllUSSecretBase_00001694(self, heap);
     self->m_a4->vf3(a, b, list->Find(0), 0);
     self->m_9c->vf66(b, self->m_a0, 0, 0, -2, one);
     self->m_9c->vf66(b, self->m_a4, 0, one, -2, one);
@@ -78,8 +81,7 @@ extern "C" void sub_DllUSSecretBase_00001694(Unk_SBGrid *self, Unk_main_Heap *he
     for (u32 i = 0; i < 5; i++) {
         for (u32 j = 0; j < 5; j++) {
             Unk_SBNode *n = new (heap) Unk_SBNode(kept2);
-            Unk_SBNode * arg1_0 = n;
-            sub_DllUSSecretBase_000030E4(arg1_0, heap, a, b, list);
+            sub_DllUSSecretBase_000030E4(n, heap, a, b, list);
             self->m_38[i][j] = n;
         }
     }

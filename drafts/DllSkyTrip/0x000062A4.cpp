@@ -45,8 +45,8 @@ extern const Unk_DllSkyTrip_TexelOffset data_DllSkyTrip_0000DB90[9];
 static __forceinline f32 SetOffset(Unk_DllSkyTrip_TexelOffset &o, f32 u, f32 v) {
     Unk_DllSkyTrip_Uv t;
     t.x = u;
-    t.y = v;
     o.m_uv = t;
+    t.y = v;
 }
 
 static __forceinline void Bind(Unk_DllSkyTrip_vtable_0000DF70 *obj, Unk_View *view) {
@@ -84,9 +84,9 @@ extern "C" void sub_DllSkyTrip_000062A4(Unk_DllSkyTrip_vtable_0000DFA0 *self) {
         surfaces[i].m_30 = 0x80;
         surfaces[i].m_34 = 0x80;
         surfaces[i].m_38 = 0x80;
+        surfaces[i].m_60 = 0x40;
         surfaces[i].m_14 = 0x10;
         surfaces[i].m_18 = 0x10;
-        surfaces[i].m_60 = 0x40;
     }
     viewDesc.m_0 = 0x80;
     viewDesc.m_4 = 0x10;

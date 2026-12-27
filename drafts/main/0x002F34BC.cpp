@@ -85,8 +85,8 @@ extern "C" void sub_main_002F34BC(nw::gfx::Unk_ParticleCommandCache *cache, nw::
         command[5] = 0x801F02BB;
         command[6] = 0;
         command[7] = 0;
-        command[8] = base >> 3;
-        command[9] = 0x80000000 | ((count * 3 + 2) & 0xff) << 20 | 0xf0000 | 0x200;
+        command[8] = (s32)base >> 3;
+        command[9] = 0x80000000 | ((count * 3 + 28) & 0xff) << 20 | 0xf0000 | 0x200;
         command[10] = 0;
         command[11] = (count - 1) << 28;
         u32 *registerWords = &command[4];
@@ -136,7 +136,7 @@ extern "C" void sub_main_002F34BC(nw::gfx::Unk_ParticleCommandCache *cache, nw::
                 command[pos + 3] = value[2] << 16 | value[1] >> 8;
                 command[pos + 4] = value[0] | value[1] << 24;
                 command[pos + 5] = 0;
-                *fixedWord |= 1 << (index + 16);
+                *fixedWord |= 1 << (index + 8);
                 index++;
                 pos += 6;
             }
@@ -190,8 +190,8 @@ extern "C" void sub_main_002F34BC(nw::gfx::Unk_ParticleCommandCache *cache, nw::
     draw[2] = 0;
     draw[3] = 0;
     draw[4] = 0;
-    draw[5] = 0;
     draw[6] = 0;
+    draw[5] = 0;
     draw[7] = 0x20229;
     draw[8] = 0;
     draw[9] = 0x20253;

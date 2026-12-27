@@ -89,18 +89,16 @@ extern "C" s32 sub_DllBattle_0007A934(...);
 
 
 //! DllBattle:0x00080070 sub_DllBattle_00080070
+static __forceinline u8 * Value1(u8 *var_r4_1, u32 var_r6_1) { u8 *r = var_r4_1 + ( var_r6_1 * 0xE ); return r; }
 extern "C" s32 sub_DllBattle_00080070(u8 *arg0, s32 *arg1) {
     u8 *arg0_c = arg0;
     s32 temp_r6;
     s32 temp_r6_2;
     u32 temp_r0;
     u32 temp_r0_3;
-    u32 var_r8;
-    u8 temp_r5;
     u8 temp_r7;
     u8 temp_sl;
     s16 temp_sl_c;
-    u32 var_r6;
     u8 *temp_r0_2;
     u8 *temp_r0_4;
     u8 *temp_sb;
@@ -111,7 +109,7 @@ extern "C" s32 sub_DllBattle_00080070(u8 *arg0, s32 *arg1) {
         sub_DllBattle_000003A8(0, 0, 0);
     }
     temp_r6_2 = M2C_FIELD(arg0_c, s32 *, 8);
-    temp_r5 = M2C_FIELD((temp_r6 + temp_r0), u8 *, 0x7EC);
+    u8 temp_r5 = M2C_FIELD((temp_r6 + temp_r0), u8 *, 0x7EC);
     if ((u32) temp_r5 >= 4U) {
         sub_DllBattle_000003A8(0, 0, 0);
     }
@@ -121,7 +119,7 @@ extern "C" s32 sub_DllBattle_00080070(u8 *arg0, s32 *arg1) {
     temp_sl_c = temp_sl;
     u8 temp_r5_t41 = temp_r5;
     temp_r0_3 = sub_DllBattle_00075B9C(M2C_FIELD(arg0_c, s32 *, 0), temp_r5_t41);
-    var_r8 = temp_r0_3;
+    u32 var_r8 = temp_r0_3;
     if (!(temp_r0_3 < (u32) temp_sl_c)) {
         return 0;
     }
@@ -134,11 +132,12 @@ extern "C" s32 sub_DllBattle_00080070(u8 *arg0, s32 *arg1) {
         if (sub_DllBattle_0007A934(var_r4, 0xD) != 0) {
             u8 * var_r4_t32 = var_r4;
             temp_r7 = M2C_FIELD(var_r4_t32, u8 *, 0x152);
-            for (var_r6 = 0; var_r6 < temp_r7; var_r6++) {
+            for (u32 var_r6 = 0; var_r6 < temp_r7; var_r6++) {
+                u8 * arg2_0 = var_r4;
                 if ((u32) M2C_FIELD(var_r4, u8 *, 0x152) <= (u32) (u8)var_r6) {
                     sub_DllBattle_000003A8(0, 0, 0);
                 }
-                temp_r0_4 = var_r4 + (var_r6 * 0xE);
+                temp_r0_4 = Value1(arg2_0, var_r6);
                 if ((M2C_FIELD(temp_r0_4, u8 *, 0x11F) - M2C_FIELD(temp_r0_4, u8 *, 0x11E)) & 0xFF) {
                     return 1;
                 }

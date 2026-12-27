@@ -1,5 +1,6 @@
 //! 0x00312F90 sub_main_00312F90
 #include "types.h"
+#include "nw_ut_Flag_g6t897.h"
 #include "main/Unk_main_ModelSetup_00312F90.h"
 
 extern "C" Unk_main_00312F90_Result sub_main_002F740C(Unk_main_00312F90_Model *model, Unk_main_00312F90_Allocator *allocator);
@@ -14,7 +15,7 @@ extern "C" Unk_main_00312F90_Object *sub_main_00308788(Unk_main_00312F90_Allocat
 static __forceinline Unk_main_00312F90_Result CreateObject(Unk_main_00312F90_Model *model, Unk_main_00312F90_Allocator *allocator)
 {
     Unk_main_00312F90_Result result;
-    if ((model->m_1F7 & 1) == 0) {
+    if (!nw::ut::CheckFlag<u32>(model->m_1F7, 1U)) {
         Unk_main_00312F90_Object *object;
         s32 type = model->m_218->m_10;
         if (type == 0 || type == 0x1000) {
@@ -33,8 +34,7 @@ static __forceinline Unk_main_00312F90_Result CreateObject(Unk_main_00312F90_Mod
     return result;
 }
 
-extern "C" Unk_main_00312F90_Result sub_main_00312F90(Unk_main_00312F90_Model *model, Unk_main_00312F90_Allocator *allocator)
-{
+static __forceinline Unk_main_00312F90_Result Body_model(Unk_main_00312F90_Model * const &model, Unk_main_00312F90_Allocator * const &allocator) {
     Unk_main_00312F90_Result result;
     result |= sub_main_002F740C(model, allocator);
     if (result.IsFailure()) {
@@ -63,4 +63,9 @@ extern "C" Unk_main_00312F90_Result sub_main_00312F90(Unk_main_00312F90_Model *m
     }
     result |= CreateObject(model_s, allocator);
     return result;
+}
+
+extern "C" Unk_main_00312F90_Result sub_main_00312F90(Unk_main_00312F90_Model *model, Unk_main_00312F90_Allocator *allocator)
+{
+    return Body_model(model, allocator);
 }

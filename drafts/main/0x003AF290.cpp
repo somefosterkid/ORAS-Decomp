@@ -78,7 +78,7 @@ extern "C" void sub_main_003AF290(Unk_Updater3AF *self, Unk_NodeMtx3AF *node, s3
             world = NodeMtx(node, ofs);
             {
                 parent = node->m_B4;
-                *world = *NodeMtx(parent, ofs);
+                *world = *NodeMtx(parent, count);
                 Vec3 t;
                 sub_main_004CFFF4(world, &t, node->m_B0);
                 world->m[0][3] += t.x;
@@ -147,8 +147,8 @@ extern "C" void sub_main_003AF290(Unk_Updater3AF *self, Unk_NodeMtx3AF *node, s3
                     *lowerWorld = *world_in;
                 }
                 lowerWorld->m[0][3] = world->m[0][3] + world->m[0][0] * upperLen;
-                lowerWorld->m[1][3] = world->m[1][3] + world->m[1][0] * upperLen;
                 lowerWorld->m[2][3] = world_in->m[2][3] + world_in->m[2][0] * upperLen;
+                lowerWorld->m[1][3] = world->m[1][3] + world->m[1][0] * upperLen;
                 if (!(end->m_C5 & 0x10)) {
                     endWorld = NodeMtx(end, ofs);
                     *endWorld = *lowerWorld;

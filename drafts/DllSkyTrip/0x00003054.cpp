@@ -44,9 +44,12 @@ static __forceinline Vec3 Sub(const Vec3 &a, Vec3 b)
 static __forceinline Vec3 Copy(const Vec3 &a)
 {
     Vec3 r;
-    r.x = a.x;
-    r.y = a.y;
-    r.z = a.z;
+    f32 x_v = a.x;
+    f32 y_v = a.y;
+    f32 z_v = a.z;
+    r.x = x_v;
+    r.y = y_v;
+    r.z = z_v;
     return r;
 }
 

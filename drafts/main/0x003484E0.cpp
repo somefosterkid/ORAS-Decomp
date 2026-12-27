@@ -86,19 +86,8 @@ extern "C" u8 **sub_main_0041A21C(u8 **, s32, s32, u16, s32, int);
 
 
 
-//! 0x003484E0 sub_main_003484E0
-static inline void TwinHeld(u8 * arg0, s16 arg2, u8 ** temp_r0_2, int kHeld)
-{
-    if ((u32) arg2 >= 2U) {
-        temp_r0_2 = M2C_FIELD(arg0, u8 ***, 0x1C);
-        M2C_FIELD(*temp_r0_2, s32 (**)(u8 **, s32), 8)(temp_r0_2, kHeld);
-    }
-}
-
 extern "C" void sub_main_003484E0(u8 *arg0, s32 arg1, s16 arg2) {
     int k70 = 0x50;
-    u8 **temp_r0;
-    u8 **temp_r0_2;
     u8 **temp_r0_3;
     u8 **var_r0;
 
@@ -114,7 +103,16 @@ extern "C" void sub_main_003484E0(u8 *arg0, s32 arg1, s16 arg2) {
     }
     s8 k93 = k70;
     M2C_FIELD(*(M2C_FIELD(arg0, u8 ***, 0x1C)), s32 (**)(u8 **, s32), 8)((M2C_FIELD(arg0, u8 ***, 0x1C)), k93);
-    TwinHeld(arg0, arg2, temp_r0_2, 82);
+    u8 **part;
+    int id;
+    bool second = (u32) arg2 >= 2U;
+    if (second) {
+        part = M2C_FIELD(arg0, u8 ***, 0x1C);
+        id = 0x52;
+    }
+    if (second) {
+        M2C_FIELD(*part, s32 (**)(u8 **, s32), 8)(part, id);
+    }
     temp_r0_3 = M2C_FIELD(arg0, u8 ***, 0x1C);
     M2C_FIELD(*temp_r0_3, s32 (**)(u8 **, s32), 0x10)(temp_r0_3, arg1);
     M2C_FIELD(arg0, s8 *, 0x60) = 4;

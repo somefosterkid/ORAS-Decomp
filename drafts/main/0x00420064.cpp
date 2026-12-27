@@ -12,8 +12,10 @@ extern "C" undefined4 sub_main_00420064(void)
     undefined4 uVar1;
     int ua_r4;
     bool in_ZR;
+    int h0 = ua_r4;
     if (in_ZR) {
-        (**(code **)(**(int **)(ua_r4 + 0x1c) + 0x18))(*(int **)(ua_r4 + 0x1c));
+        s32 h1 = h0 + 0x1c;
+        (**(code **)(**(int **)(h0 + 0x1c) + 0x18))(*(int **)(h1));
         return 0;
     }
     *(int *)(ua_r4 + 4) = *(int *)(ua_r4 + 4) + 1;

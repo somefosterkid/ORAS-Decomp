@@ -56,7 +56,7 @@ static __forceinline void Unk_Aim(Unk_Mtx34 *m, const Unk_Joint3C00 *j) {
     Unk_SinCosPair b;
     b.c = y * inv2;
     b.s = -(h * inv2);
-    sub_main_003A8C88(m, b);
+    sub_main_003A8C88(m, b.s, b.c);
     Unk_SinCosPair c;
     c.s = d;
     c.c = len;

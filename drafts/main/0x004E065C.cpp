@@ -64,8 +64,9 @@ extern "C" void sub_main_004E065C(MoveModelBase *self, s32 unused_1, Vec3 *outPo
         }
         if (outBack != 0) {
             outBack->x = 0.0f;
+            f32 h0 = 0.0f;
             outBack->y = 0.0f;
-            outBack->z = 0.0f;
+            outBack->z = h0;
         }
     }
 }

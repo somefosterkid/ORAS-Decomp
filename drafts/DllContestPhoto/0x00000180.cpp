@@ -118,9 +118,8 @@ extern "C" void sub_DllContestPhoto_00000180(u8 *arg0, u32 *pix) {
     void *heapB = M2C_FIELD(res, void **, 4);
     u32 w_c = w;
     const u32 h = 0x200;
-    
     void *heapA = M2C_FIELD(res, void **, 8);
-    const u32 fmt = 0xE000;
+    const u32 fmt = 0x80;
     void * heapB_in = heapB;
     u32 *pix_s = pix;
     u32 * pix_in = pix_s;
@@ -136,7 +135,6 @@ extern "C" void sub_DllContestPhoto_00000180(u8 *arg0, u32 *pix) {
     u32 size0 = sub_DllContestPhoto_000005A0(0);
     u8 * r_ = (u8 *)sub_DllContestPhoto_00000598(heapA, size0, 0x80);
     void *buf1 = r_;
-    
     u8 * arg1_0 = r_;
     u32 arg1_2 = size0;
     sub_DllContestPhoto_000005A8(arg1_0, buf1, arg1_2, 0);

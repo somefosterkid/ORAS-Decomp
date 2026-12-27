@@ -180,7 +180,8 @@ loop_6:
             goto loop_6;
         }
     }
-    if (!((u32) M2C_FIELD(temp_ip, u8 *, 0x29) <= (u32) var_r1)) {
+    s32 h1 = (u32) var_r1;
+    if (!((u32) M2C_FIELD(temp_ip, u8 *, 0x29) <= h1)) {
         temp_s16 = data_DllPokeList_00011218.m_0;
         temp_s17 = data_DllPokeList_00011218.m_4;
         sub_DllPokeList_00008A40(arg0);
@@ -189,7 +190,9 @@ loop_6:
         M2C_FIELD(arg0, s32 *, 0x44) = 0;
         return 0;
     }
-    temp_r0_2 = sub_DllPokeList_00001F80((M2C_FIELD(arg0, u8 **, 0x1C)));
+    u8* a_72 = arg0;
+    s32 h0 = sub_DllPokeList_00001F80((M2C_FIELD(a_72, u8 **, 0x1C)));
+    temp_r0_2 = h0;
     if (temp_r0_2 == 1) {
         goto block_20;
     }

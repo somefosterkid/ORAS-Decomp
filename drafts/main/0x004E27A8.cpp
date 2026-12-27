@@ -17,11 +17,6 @@ typedef unsigned long long u64;
 
 
 /* Unknown types */
-typedef s32 M2C_UNK;
-typedef s8  M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-typedef s64 M2C_UNK64;
 
 /* Unknown field access, like `*(type_ptr) &expr->unk_offset` */
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
@@ -90,25 +85,13 @@ extern "C" s32 sub_main_004DF91C(u8 *, s32, Vec3 *);
 
 
 #include "field/mmodel/MoveModel.h"
-typedef u8 undefined;
-typedef u8 undefined1;
-typedef u16 undefined2;
-typedef u32 undefined3;
-typedef u32 undefined4;
-typedef u8 byte;
-typedef u16 ushort;
-typedef u32 uint;
-typedef u32 ulong;
-typedef signed char sbyte;
 typedef int code(...);   // a function Ghidra could not type: called with whatever the call passes
-typedef unsigned long long ulonglong;
-typedef long long longlong;
-typedef unsigned long long undefined8;
-extern u8 data_004E28D8[];
-extern float data_004E28DC;
-extern float data_004E28E0;
 //! 0x004E27A8 sub_main_004E27A8
+static __forceinline u8 Value1(u8 var_r0_1, s32 num1, s32 num2) { u8 r = M2C_FIELD ( ( num1 + var_r0_1 ) , u8 * , num2 ); return r; }
+static __forceinline s32 Step1(s32 var_r1, u8 var_r0, u8 sp18, u32 var_r2) { for ( ; ; ) { var_r1 += 1 ; var_r0 = Value1(var_r0, 0x581C4A, 0); if ( var_r0 == sp18 ) { break ; } var_r2 += 1 ; if ( var_r2 >= 8U ) { break ; } } if ( var_r1 > 4 ) { var_r1 -= 8 ; } return var_r1; }
+static __forceinline void Call1(Vec3 * const &a0, Vec3 * const &a1) { sub_main_001484D4(a0, a1); }
 extern "C" void sub_main_004E27A8(u8 *arg0, s32 arg1, u8 *arg2, u8 *arg3, u8 *arg4) {
+    s32 arg1_c = arg1;
     Vec3 sp0;
     Vec3 spC;
     u8 sp18;
@@ -119,27 +102,14 @@ extern "C" void sub_main_004E27A8(u8 *arg0, s32 arg1, u8 *arg2, u8 *arg3, u8 *ar
     s32 var_r1;
     u32 var_r2;
     u8 var_r0;
-    u8 *temp_r6;
-    sub_main_004DF91C(arg0, arg1, &spC);
-    temp_r6 = arg0 + 0x1C;
+    sub_main_004DF91C(arg0, arg1_c, &spC);
     sp0 = M2C_FIELD(arg0, Vec3 *, 0x1C);
     sub_main_003F189C(&spC, &sp18);
     sub_main_003F189C(&sp0, &sp1C);
     var_r0 = sp1C;
     var_r1 = 0;
     var_r2 = 0;
-loop_1:
-    var_r1 += 1;
-    var_r0 = M2C_FIELD((0x581C4A + var_r0), u8 *, 0);
-    if (var_r0 != sp18) {
-        var_r2 += 1;
-        if (var_r2 < 8U) {
-            goto loop_1;
-        }
-    }
-    if (var_r1 > 4) {
-        var_r1 -= 8;
-    }
+    var_r1 = Step1(var_r1, var_r0, sp18, var_r2);
     if (var_r1 > 0) {
         spC.x = -sp0.z;
         spC.y = 0.0f;
@@ -149,22 +119,19 @@ loop_1:
         spC.y = 0.0f;
         spC.z = -sp0.x;
     }
-    sub_main_001484D4((&spC), &spC);
+    Call1((&spC), &spC);
     M2C_FIELD(arg2, Vec3 *, 0x0) = M2C_FIELD(&spC, Vec3 *, 0x0);
     if (arg3 != 0) {
         temp_r0_c = ((M2C_FIELD(&spC, f32 *, 0)));
         temp_r1_c = (M2C_FIELD(&spC, f32 *, 4));
         temp_r2_c = ((M2C_FIELD(&spC, f32 *, 8)));
         M2C_FIELD(arg3, Vec3 *, 0) = M2C_FIELD(&spC, Vec3 *, 0);
-        f32 first1 = (f32) (temp_r2_c * 18.0f);
         {
-            f32 first2 = (f32) (18.0f * temp_r0_c);
-            M2C_FIELD(arg3, f32 *, 8) = first1;
-            M2C_FIELD(arg3, f32 *, 0) = first2;
+ f32 first1 = ( f32 ) ( temp_r2_c * 18.0f ) ; {  M2C_FIELD ( arg3 , f32 * , 8 ) = first1 ; M2C_FIELD ( arg3 , f32 * , 0 ) = (( f32 ) ( 18.0f * temp_r0_c )) ; } M2C_FIELD ( arg3 , f32 * , 4 ) = ( f32 ) ( temp_r1_c * 18.0f ) ; 
         }
-        M2C_FIELD(arg3, f32 *, 4) = (f32) (temp_r1_c * 18.0f);
     }
-    if (arg4 != 0) {
+    if (arg4 == 0) {
+    } else {
         {
             f32 *rt_4 = &M2C_FIELD(arg4, f32 *, 0);
             rt_4[0] = 0.0f;

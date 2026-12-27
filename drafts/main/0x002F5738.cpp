@@ -109,7 +109,8 @@ extern "C" void sub_main_002F5738(u8 *arg0, u8 *arg1) {
             data_006AD54C.m_0 = 1.0f;
             data_006AD54C.m_4 = 0.0f;
             data_006AD54C.m_8 = 0.0f;
-            data_006AD54C.m_c = 0.0f;
+            f32 h0 = 0.0f;
+            data_006AD54C.m_c = h0;
             data_006AD54C.m_10 = 0.0f;
             data_006AD54C.m_14 = 1.0f;
             data_006AD54C.m_18 = 0.0f;

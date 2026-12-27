@@ -105,30 +105,29 @@ typedef unsigned long long undefined8;
 static __forceinline s32 Call1(s32 * const &a0, const s32 &a1) { return sub_main_0030F800(a0, a1); }
 extern "C" s32 sub_main_003120D8(s32 ** arg0, s32 unused1, s32 arg2) {
     s32** arg0_c54 = arg0;
-    s32 *var_r0;
     s32 *var_r0_3;
     s32 *var_r5;
     s32 *var_r8;
     s32 temp_r0;
     s32 temp_r1;
-    s32 temp_r2;
     s32 temp_r2_3;
     s32 temp_r2_2;
     s32 temp_r6;
     s32 var_r0_6;
     s32 var_r4;
     s32 *var_r0_2;
-    s32 *var_r0_4;
     u8 *var_r0_5;
     var_r4 = 0;
     var_r5 = *arg0_c54;
-    if ((var_r5 != 0) && (0x400000A2 & ~*var_r5)) {
+    if (var_r5 == 0 || !(0x400000A2 & ~*var_r5)) {
+    } else {
         var_r5 = 0;
     }
     if (temp_r2_3 != 0) {
-        temp_r2 = M2C_FIELD(var_r5, s32 *, 0x118);
+        s32 temp_r2 = M2C_FIELD(var_r5, s32 *, 0x118);
+        const s32 * h2 = (const s32 *) ((u8 *)var_r5 + 0x118);
         var_r8 = 0;
-        var_r0 = (s32 *) nw::gfx::ResOffsetRef<void>((const s32 *) ((u8 *)var_r5 + 0x118)).m_Data;
+        s32 *var_r0 = (s32 *) nw::gfx::ResOffsetRef<void>(h2).m_Data;
         if ((var_r0 != 0) && !(*var_r0 & 0x40000000)) {
             var_r0 = 0;
         }
@@ -136,26 +135,32 @@ extern "C" s32 sub_main_003120D8(s32 ** arg0, s32 unused1, s32 arg2) {
         s32 arg2_in_2 = arg2;
         temp_r6 = sub_main_0030F800(var_r0, arg2);
         s32 temp_r6_in = temp_r6;
-        if ((M2C_FIELD(var_r5, s32 *, 0x118)) != 0) {
-            {
-                s32 * const &jt1 = (s32 *)((u8 *)var_r5 + 0x118 + temp_r1) ; void * var_r0_2 = jt1;
-            }
-        } else {
+        if ((M2C_FIELD(var_r5, s32 *, 0x118)) == 0) {
             {
                 s32 * const &jt2 = 0;
                 var_r0_2 = jt2;
             }
+        } else {
+            {
+                s32 * const &jt1 = (s32 *)((u8 *)var_r5 + 0x118 + temp_r1) ;
+            }
         }
         {
             s32 *sp0;
-            if ((var_r0_2 != 0) && ((s32)(temp_r6_in & 0x80000000) >= 0)) {
-                var_r0_3 = (s32 *) nw::gfx::ResOffsetRef<void>((const s32 *) ((u8 *)var_r5 + 0x118)).m_Data;
+            s32 h1 = M2C_FIELD(var_r5, s32 *, 0x11C);
+            u8 * h0 = (u8 *)var_r5;
+            u8 * h4 = h0 + 0x118;
+            if (var_r0_2 != 0 && (s32)(temp_r6_in & 0x80000000) >= 0) {
+                var_r0_3 = (s32 *) nw::gfx::ResOffsetRef<void>((const s32 *) (h4)).m_Data;
                 sp0 = var_r0_3;
                 var_r4 = sub_main_0030E530(&sp0);
+                temp_r2_2 = h1;
+                var_r4 |= temp_r6_in;
+            } else {
+                temp_r2_2 = h1;
+                var_r4 |= temp_r6_in;
             }
-            temp_r2_2 = M2C_FIELD(var_r5, s32 *, 0x11C);
-            var_r4 |= temp_r6_in;
-            var_r0_4 = (s32 *) nw::gfx::ResOffsetRef<void>((const s32 *) ((u8 *)var_r5 + 0x11C)).m_Data;
+            s32 *var_r0_4 = (s32 *) nw::gfx::ResOffsetRef<void>((const s32 *) ((u8 *)var_r5 + 0x11C)).m_Data;
             if (var_r0_4 != 0) {
                 var_r0_5 = (u8 *) nw::gfx::ResOffsetRef<void>((const s32 *) ((u8 *)var_r5 + 0x11C)).m_Data;
                 temp_r2_3 = M2C_FIELD(var_r0_5, s32 *, 8);
@@ -169,7 +174,8 @@ extern "C" s32 sub_main_003120D8(s32 ** arg0, s32 unused1, s32 arg2) {
                         var_r0_6 = (s32) var_r8;
                     }
                     temp_r0 = Call1((s32 *) var_r0_6, arg2_in_2);
-                    if ((s32)(temp_r0 & 0x80000000) >= 0) {
+                    u32 h3 = temp_r0 & 0x80000000;
+                    if ((s32)(h3) >= 0) {
                         var_r4 |= sub_main_0030E530(&sp0);
                     }
                     var_r4 |= temp_r0;

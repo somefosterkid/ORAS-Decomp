@@ -23,7 +23,7 @@ static __forceinline s32 Step1(s32 moved, Unk_main_vtable_005DDF40_Item *item, U
     return moved;
 }
 extern "C" bool sub_main_0038DD24(Unk_main_vtable_005DDF40 *self, Unk_main_BoundNode *node, s32 kind, s32 from, s32 to) {
-  Unk_main_BoundNode * node_l = node;
+    Unk_main_BoundNode * node_l = node;
     s32 moved = 0;
     Unk_main_vtable_005DDF40_Entry *entry = &self->m_entries[to];
     Unk_main_vtable_005DDF40_Item *item = entry->m_item;
@@ -68,7 +68,8 @@ extern "C" bool sub_main_0038DD24(Unk_main_vtable_005DDF40 *self, Unk_main_Bound
     case 10:
         {
             Unk_main_BoundNode *copy = 0;
-            Unk_main_BoundPool::Node *added = Append(lists->m_kind9);
+            Unk_main_BoundLists * h1 = lists;
+            Unk_main_BoundPool::Node *added = Append(h1->m_kind9);
             if (added != 0) {
                 copy = added;
                 copy->Copy(*static_cast<Unk_main_BoundNode *>(node_l));
@@ -81,7 +82,7 @@ extern "C" bool sub_main_0038DD24(Unk_main_vtable_005DDF40 *self, Unk_main_Bound
                     }
                     moved = 1;
                 } else {
-                    Remove(lists->m_kind9, added);
+                    Remove(h1->m_kind9, added);
                 }
             }
         }
@@ -108,9 +109,10 @@ extern "C" bool sub_main_0038DD24(Unk_main_vtable_005DDF40 *self, Unk_main_Bound
         }
         break;
     case 6:
+        Unk_main_BoundLists * h0 = lists;
         {
             Unk_main_BoundFlagNode *copy = 0;
-            Unk_main_BoundFlagPool::Node *added = Append(lists->m_kind6);
+            Unk_main_BoundFlagPool::Node *added = Append(h0->m_kind6);
             if (added != 0) {
                 copy = added;
                 copy->Copy(*static_cast<Unk_main_BoundFlagNode *>(node_l));

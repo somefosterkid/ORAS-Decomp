@@ -111,6 +111,7 @@ extern "C" void sub_DllPssMainMenu_00000440(u8 *arg0, u32 arg1, u32 arg2) {
     u8 **temp_r0;
     u8 **temp_r0_2;
     s32 kind;
+    u8 * h0 = arg0_s;
     if (!(sub_DllPssMainMenu_00000180(arg0, arg1, arg2) != 0)) {
         M2C_FIELD(arg0, s8 *, 0x24) = 4;
         sub_DllPssMainMenu_000012C8(arg0, 0x14F, 3);
@@ -137,7 +138,7 @@ extern "C" void sub_DllPssMainMenu_00000440(u8 *arg0, u32 arg1, u32 arg2) {
         } else {
             sub_DllPssMainMenu_000001B0(sub_DllPssMainMenu_000001A8(M2C_FIELD(arg0_s, s32 *, 4)), 0, &sp8[0], 0, 0);
             kind = 0x1A;
-            M2C_FIELD(arg0_s, s32 *, 0x30) = (s32) M2C_FIELD(sub_DllPssMainMenu_000001A8(M2C_FIELD(arg0_s, s32 *, 4)), s32 *, 0x28);
+            M2C_FIELD(h0, s32 *, 0x30) = (s32) M2C_FIELD(sub_DllPssMainMenu_000001A8(M2C_FIELD(h0, s32 *, 4)), s32 *, 0x28);
             M2C_FIELD(arg0_s, s32 *, 0x34) = sub_DllPssMainMenu_000001B8();
             M2C_FIELD(arg0_s, s32 *, 0x2C) = (s32) *M2C_FIELD(arg0_s, s32 **, 0x20);
             {

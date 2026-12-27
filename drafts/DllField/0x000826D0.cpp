@@ -14,20 +14,33 @@ extern char data_DllField_000F6FD0[];
 extern "C" u8 data_DllField_000F7000[];
 extern "C" u8 data_DllField_000F7010[];
 
+static __forceinline float Step1(float param_1, u8 *param_2, float param_1_s, unsigned char cVar1, int iVar2, float fVar5, float &fVar6) {
+    if (cVar1 == '\x02') {
+        (**(code **)(**(int **)(param_2 + 0x54) + 0xe8))(*(int **)(param_2 + 0x54),9);
+        fVar5 = param_1;
+        (**(code **)(**(int **)(param_2 + 0x54) + 0xd0))(*(int **)(param_2 + 0x54),9);
+        fVar5 = fVar5 - param_1_s;
+    } else if (cVar1 == '\x03') {
+        fVar5 = *(float *)(param_2 + 0x60);
+    } else if ((cVar1 == '\x01' || cVar1 == '\x04') && (fVar5 = fVar6, iVar2 = (**(code **)(**(int **)(param_2 + 0x54) + 200))(*(int **)(param_2 + 0x54),5), fVar6 = fVar5, iVar2 != 0)) {
+        (**(code **)(**(int **)(param_2 + 0x54) + 0xd0))(*(int **)(param_2 + 0x54),5);
+        fVar5 = param_1_s;
+    }
+    return fVar5;
+}
 extern "C" void sub_DllField_000826D0(float param_1,u8 *param_2,undefined4 param_3,undefined1 param_4,int param_5)
 {
-    float param_1_s = param_1;
     unsigned char cVar1;
     int iVar2;
     u32 uVar3;
     uint uVar4;
     float fVar5;
+    fVar5 = 0.0;
     float fVar6;
     cVar1 = *(char *)(param_2 + 0x58);
     fVar6 = 8.0;
-    fVar5 = 0.0;
     *(undefined1 *)(param_2 + 0x58) = param_4;
-    switch (param_4) {
+    switch ((s8)param_4) {
     default:
         return;
     case 0:
@@ -122,7 +135,8 @@ extern "C" void sub_DllField_000826D0(float param_1,u8 *param_2,undefined4 param
             uVar3 = 0;
             for (;;) {
                 if (*(uint *)(uVar3 * 4 + data_DllField_000F7000) == uVar4) {
-                    (**(code **)(**(int **)(param_2 + 0x54) + 0x108)) (*(int **)(param_2 + 0x54),param_3,*(undefined4 *)(param_2 + uVar4 * 4),0,uVar4, 0xffffffff,0);
+                    uint h1 = uVar4;
+                    (**(code **)(**(int **)(param_2 + 0x54) + 0x108)) (*(int **)(param_2 + 0x54),param_3,*(undefined4 *)(param_2 + h1 * 4),0,h1, 0xffffffff,0);
                     (**(code **)(**(int **)(param_2 + 0x54) + 0x100))(*(int **)(param_2 + 0x54),1,uVar4);
                     (**(code **)(**(int **)(param_2 + 0x54) + 0xd4))(*(int **)(param_2 + 0x54),uVar4);
                     (**(code **)(**(int **)(param_2 + 0x54) + 0xcc))(*(int **)(param_2 + 0x54),uVar4);
@@ -134,23 +148,14 @@ extern "C" void sub_DllField_000826D0(float param_1,u8 *param_2,undefined4 param
                     break;
                 }
             }
-            uVar4 = uVar4 + 1;
+            u32 h0 = uVar4 + 1;
+            uVar4 = h0;
             if (0x14 <= uVar4) {
                 return;
             }
         } while (true);
     case 4:
-        if (cVar1 == '\x02') {
-            (**(code **)(**(int **)(param_2 + 0x54) + 0xe8))(*(int **)(param_2 + 0x54),9);
-            fVar5 = param_1;
-            (**(code **)(**(int **)(param_2 + 0x54) + 0xd0))(*(int **)(param_2 + 0x54),9);
-            fVar5 = fVar5 - param_1_s;
-        } else if (cVar1 == '\x03') {
-            fVar5 = *(float *)(param_2 + 0x60);
-        } else if ((cVar1 == '\x01' || cVar1 == '\x04') && (fVar5 = fVar6, iVar2 = (**(code **)(**(int **)(param_2 + 0x54) + 200))(*(int **)(param_2 + 0x54),5), fVar6 = fVar5, iVar2 != 0)) {
-            (**(code **)(**(int **)(param_2 + 0x54) + 0xd0))(*(int **)(param_2 + 0x54),5);
-            fVar5 = param_1_s;
-        }
+        fVar5 = Step1(param_1, param_2, param_1, cVar1, iVar2, fVar5, fVar6);
         if (param_5 == 2) {
             fVar5 = fVar6;
         }

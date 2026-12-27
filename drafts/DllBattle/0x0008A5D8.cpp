@@ -24,7 +24,7 @@ struct BtlSideTable {
   s32 cnt[5];
 };
 
-extern "C" void sub_DllBattle_0008A5D8(undefined4 param_1, BtlSideTable *param_2, u8 *param_3)
+extern "C" void sub_DllBattle_0008A5D8( u32 param_1, BtlSideTable *param_2, u8 *param_3)
 {
   BtlWords3 a;
   BtlWords3 b;

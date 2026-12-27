@@ -101,46 +101,53 @@ typedef unsigned long long ulonglong;
 typedef long long longlong;
 typedef unsigned long long undefined8;
 extern uint * data_00071468;
+static inline void Part_sub_DllBattle_0006D9E0(s32 arg1, s32 arg0_s, u32 *temp_r0_2, u32 var_r4) {
+    M2C_FIELD(((u32 *)((u8 *)(&data_DllBattle_000073D4) + (var_r4 * 2))), s16 *, 4) = arg0_s;
+    M2C_FIELD(temp_r0_2, s32 *, 0xC4) = arg1;
+}
 extern "C" void sub_DllBattle_0006D9E0(s16 arg0, s32 arg1, s32 arg2, s32 arg3) {
     s16 arg0_s = arg0;
     u16 temp_r0;
     u32 *temp_r0_2;
     u32 var_r4;
-
     const int kHeld0 = 0;
-    if (!(arg0 == kHeld0)) {
-      if (arg0 == 1) goto block_3;
-      goto block_4;
+    if (arg0 != kHeld0 && arg0 != 1) {
+    } else {
+        goto block_11;
     }
-block_3:
-    goto block_11;
-block_4:
+block_4:;
     var_r4 = data_DllBattle_000073D4;
-    if (var_r4 >= 0x60U) goto block_9;
-loop_5:
-    temp_r0 = M2C_FIELD(((u32 *)((u8 *)(&data_DllBattle_000073D4) + (var_r4 * 2))), u16 *, 4);
-    const int &k0 = kHeld0;
-    if (!(temp_r0 == kHeld0)) {
-      if (temp_r0 != arg0) goto block_12;
-    sub_DllBattle_000003A8(kHeld0, kHeld0, kHeld0);
+    if (!(var_r4 >= 0x60U)) {
+loop_5:;
+        temp_r0 = M2C_FIELD(((u32 *)((u8 *)(&data_DllBattle_000073D4) + (var_r4 * 2))), u16 *, 4);
+        const int &k0 = kHeld0;
+        if (!(temp_r0 == kHeld0)) {
+            if (temp_r0 != arg0) {
+                goto block_12;
+            }
+            sub_DllBattle_000003A8(kHeld0, kHeld0, kHeld0);
+        }
+        if (var_r4 < 0x60U) {
+            goto block_10;
+        }
     }
-    if (var_r4 < 0x60U) goto block_10;
-block_9:
+block_9:;
     sub_DllBattle_000003A8(kHeld0, kHeld0, kHeld0);
     var_r4 = kHeld0;
-block_10:
+block_10:;
     temp_r0_2 = &(&data_DllBattle_000073D4)[var_r4];
-    M2C_FIELD(((u32 *)((u8 *)(&data_DllBattle_000073D4) + (var_r4 * 2))), s16 *, 4) = arg0_s;
-    M2C_FIELD(temp_r0_2, s32 *, 0xC4) = arg1;
-M2C_FIELD(temp_r0_2, s32 *, 0x3C4) = arg2;
-M2C_FIELD(temp_r0_2, s32 *, 0x244) = arg3;
-M2C_FIELD(((u8 *)(&data_DllBattle_000073D4) + var_r4), s8 *, 0x544) = 3;
+    Part_sub_DllBattle_0006D9E0(arg1, arg0_s, temp_r0_2, var_r4);
+    M2C_FIELD(temp_r0_2, s32 *, 0x3C4) = arg2;
+    M2C_FIELD(temp_r0_2, s32 *, 0x244) = arg3;
+    M2C_FIELD(((u8 *)(&data_DllBattle_000073D4) + var_r4), s8 *, 0x544) = 3;
     return;
-block_11:
+block_11:;
     sub_DllBattle_000003A8(kHeld0, kHeld0, kHeld0);
     goto block_4;
-block_12:
+block_12:;
     var_r4 += 1;
-    if (var_r4 < 0x60U) goto loop_5;
+    if (var_r4 < 0x60U) {
+        goto loop_5;
+    }
     goto block_9;
 }

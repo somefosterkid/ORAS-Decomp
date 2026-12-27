@@ -22,7 +22,7 @@ static __forceinline Unk_main_00486560 *NewWindow(void *heap) {
     void *mem = sub_DllSequence_00000248(sizeof(Unk_main_00486560), heap);
     Unk_main_00486560 *obj = (Unk_main_00486560 *)mem;
     if (mem != 0) {
-        obj = sub_DllSequence_00000A38(mem);
+        return sub_DllSequence_00000A38(mem);
     }
     return obj;
 }
@@ -36,10 +36,7 @@ static __forceinline Unk_DllSequence_Cam_00012D14 *NewCam(void *heap) {
     return obj;
 }
 
-extern "C" void sub_DllSequence_00012D14(Unk_DllSequence_this_00012D14 *self) {
-    if (self->m_C->m_170 != 0) {
-        sub_DllSequence_00000220(0, 0, 0);
-    }
+static inline void Part_sub_DllSequence_00012D14(Unk_DllSequence_this_00012D14 *self) {
     self->m_C->m_170 = NewWindow(self->m_C->m_0);
     {
         Unk_DllSequence_Work_00012D14 * v_C = self->m_C;
@@ -76,15 +73,17 @@ extern "C" void sub_DllSequence_00012D14(Unk_DllSequence_this_00012D14 *self) {
         }
         if (item->m_36D == 1) {
             {
-                Unk_DllSequence_Work_00012D14 * *g_c = &self->m_C;
-                Unk_DllSequence_Work_00012D14 *work = (*g_c);
+                Unk_DllSequence_Work_00012D14 *work = (*(&self->m_C));
                 if (work->m_134 > 0) {
                     s32 i = 0;
                     do {
                         if (work->m_130[i].m_0 == work->m_44->m_0 && work->m_130[i].m_2 == work->m_44->m_2) {
-                            { f32 *g_29c = &item->m_29C; (*g_29c) += work->m_130[i].m_4;
-                            break; }
-}
+                            {
+                                f32 *g_29c = &item->m_29C;
+                                (*g_29c) += work->m_130[i].m_4;
+                                break;
+                            }
+                        }
                     } while (work->m_134 > ++i);
                 }
             }
@@ -95,8 +94,7 @@ extern "C" void sub_DllSequence_00012D14(Unk_DllSequence_this_00012D14 *self) {
         sub_DllSequence_00000A58(self->m_C->m_170, item);
         self->m_C->m_178.x = size.x;
         {
-            Unk_DllSequence_Work_00012D14 * *g_c = &self->m_C;
-            (*g_c)->m_178.y = size.y;
+            (*(&self->m_C))->m_178.y = size.y;
         }
     }
     self->m_C->m_180.x = self->m_48.x;
@@ -104,4 +102,18 @@ extern "C" void sub_DllSequence_00012D14(Unk_DllSequence_this_00012D14 *self) {
     if (self->m_C->m_94 != 0) {
         self->m_C->m_170->m_30 = 0;
     }
+}
+//! DllSequence:0x00012D14 sub_DllSequence_00012D14
+extern "C" void sub_DllSequence_00012D14(Unk_DllSequence_this_00012D14 *self) {
+    
+    Unk_DllSequence_this_00012D14 * self_t25 = self;
+    
+    Unk_DllSequence_this_00012D14 * self_t93 = self_t25;
+    
+    Unk_main_00486560* v_17040 = self_t93->m_C->m_170;
+    
+    if ((*(&v_17040)) != 0) {
+        sub_DllSequence_00000220(0, 0, 0);
+    }
+    Part_sub_DllSequence_00012D14(self);
 }

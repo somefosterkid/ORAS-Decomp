@@ -105,38 +105,44 @@ static __forceinline void ResetNode(Unk_SBNode *n)
 extern "C" void sub_DllUSSecretBase_00008688(u8 *self) {
     u32 var_fp;
     u32 var_r5;
-    u32 var_r5_2;
-    u32 var_r7;
     u8 ***var_r4;
-    u8 ***var_r4_2;
-    u8 **temp_r0;
     u8 **temp_r0_2;
     u8 **temp_r0_3;
-    u8 **temp_r0_4;
-    u8 **temp_r0_5;
-    u8 **temp_r0_6;
-    u8 **temp_r0_7;
+    u8 **temp_r0;
+    f32 h1;
+    u8 ** h3 = M2C_FIELD(self, u8 ***, 0x9C);
     u8 *temp_r6;
     u8 *temp_r8;
-
-    temp_r0 = M2C_FIELD(self, u8 ***, 0x9C);
+    u8 ** h4 = h3;
+    temp_r0 = h4;
     if (temp_r0 != 0) {
         M2C_FIELD(*temp_r0, s32 (**)(u8 **), 4)(temp_r0);
-        { u8 ***at_0 = &M2C_FIELD(self, u8 ***, 0x9C); *at_0 = 0; }
+        {
+            u8 ***at_0;
+            at_0 = &M2C_FIELD(self, u8 ***, 0x9C);
+            *at_0 = 0;
+        }
     }
     temp_r0_2 = M2C_FIELD(self, u8 ***, 0xA0);
     if (temp_r0_2 != 0) {
         M2C_FIELD(*temp_r0_2, s32 (**)(u8 **), 4)(temp_r0_2);
-        { u8 ***at_1 = &M2C_FIELD(self, u8 ***, 0xA0); *at_1 = 0; }
+        {
+            u8 ***at_1 = &M2C_FIELD(self, u8 ***, 0xA0);
+            *at_1 = 0;
+        }
     }
     temp_r0_3 = M2C_FIELD(self, u8 ***, 0xA4);
     if (temp_r0_3 != 0) {
         M2C_FIELD(*temp_r0_3, s32 (**)(u8 **), 4)(temp_r0_3);
-        { u8 ***at_2 = &M2C_FIELD(self, u8 ***, 0xA4); *at_2 = 0; }
+        {
+            u8 ***at_2 = &M2C_FIELD(self, u8 ***, 0xA4);
+            *at_2 = 0;
+        }
     }
     var_r5 = 0;
     var_r4 = (u8 ***) (self + 0xA8);
     do {
+        u8 **temp_r0_4;
         temp_r0_4 = *var_r4;
         if (temp_r0_4 != 0) {
             M2C_FIELD(*temp_r0_4, s32 (**)(u8 **), 4)(temp_r0_4);
@@ -146,24 +152,38 @@ extern "C" void sub_DllUSSecretBase_00008688(u8 *self) {
         var_r4++;
     } while (var_r5 < 3U);
     for (u32 ii = 0; ii < 5; ii++) {
+        u32 var_r7;
         for (u32 var_r7 = 0; var_r7 < 5; var_r7++) {
-            temp_r8 = self + (ii * 0x14) + (var_r7 * 4);
+            u32 h2 = var_r7;
+            temp_r8 = self + (ii * 0x14) + (h2 * 4);
             temp_r6 = M2C_FIELD(temp_r8, u8 **, 0x38);
+            u8 * h5 = temp_r6;
             if (temp_r6 != 0) {
+                u8 **temp_r0_6;
+                u8 **temp_r0_5;
+                u8 ***var_r4_2;
+                u32 var_r5_2;
                 temp_r0_5 = M2C_FIELD(temp_r6, u8 ***, 0x34);
                 if (temp_r0_5 != 0) {
                     M2C_FIELD(*temp_r0_5, s32 (**)(u8 **), 4)(temp_r0_5);
-                    { u8 ***at_3 = &M2C_FIELD(temp_r6, u8 ***, 0x34); *at_3 = 0; }
+                    {
+                        u8 ***at_3 = &M2C_FIELD(temp_r6, u8 ***, 0x34);
+                        *at_3 = 0;
+                    }
                 }
                 temp_r0_6 = M2C_FIELD(temp_r6, u8 ***, 0x38);
                 if (temp_r0_6 != 0) {
                     M2C_FIELD(*temp_r0_6, s32 (**)(u8 **), 4)(temp_r0_6);
-                    { u8 ***at_4 = &M2C_FIELD(temp_r6, u8 ***, 0x38); *at_4 = 0; }
+                    {
+                        u8 ***at_4 = &M2C_FIELD(temp_r6, u8 ***, 0x38);
+                        *at_4 = 0;
+                    }
                 }
                 u8 *temp_r6_s3C = temp_r6 + 0x3C;
                 var_r4_2 = (u8 ***) temp_r6_s3C;
                 var_r5_2 = 0;
                 do {
+                    u8 **temp_r0_7;
                     temp_r0_7 = *var_r4_2;
                     if (temp_r0_7 != 0) {
                         M2C_FIELD(*temp_r0_7, s32 (**)(u8 **), 4)(temp_r0_7);
@@ -172,16 +192,21 @@ extern "C" void sub_DllUSSecretBase_00008688(u8 *self) {
                     var_r5_2 += 1;
                     var_r4_2++;
                 } while (var_r5_2 < 3U);
-                Unk_SBNode *nd = (Unk_SBNode *)temp_r6;
+                Unk_SBNode *nd = (Unk_SBNode *)h5;
                 ResetNode(nd);
                 delete nd;
-                { u8 **at_5 = &M2C_FIELD(temp_r8, u8 **, 0x38); *at_5 = 0; }
+                {
+                    u8 **at_5 = &M2C_FIELD(temp_r8, u8 **, 0x38);
+                    *at_5 = 0;
+                }
             }
         }
     }
     M2C_FIELD(self, s8 *, 4) = 3;
     M2C_FIELD(self, s32 *, 8) = 0;
-    *reinterpret_cast<Vec3 *>(self + 0xC) = Vec3Init(0.0f, 0.0f, 0.0f);
+    h1 = 0.0f;
+    f32 h0 = 0.0f;
+    *reinterpret_cast<Vec3 *>(self + 0xC) = Vec3Init(h0, h1, 0.0f);
     M2C_FIELD(self, s16 *, 0x30) = 0;
     M2C_FIELD(self, s16 *, 0x32) = 0;
     M2C_FIELD(self, s32 *, 0xB4) = 0;

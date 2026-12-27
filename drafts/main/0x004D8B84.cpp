@@ -107,7 +107,8 @@ extern "C" const Unk_main_TriggerEvent *sub_main_004D8B84(const Unk_main_WarpTab
                 }
                 return event;
             }
-            if (*sub_main_0011FBB8(works, event->m_4) != event->m_2) {
+            void * h0 = works;
+            if (*sub_main_0011FBB8(h0, event->m_4) != event->m_2) {
                 continue;
             }
             if (index != 0) {

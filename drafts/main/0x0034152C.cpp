@@ -27,7 +27,7 @@ static inline void GetAnswers(const Unk_Rec28_004E7328 *rec, u8 *answers) {
     answers[5] = rec->m_answer5;
 }
 
-static __forceinline void AddAnswer(Unk_main_vtable_005DCEC4 *lines, const u8 &index, const u8 &question, const u8 &answer, s32 selectable) {
+static __forceinline void AddAnswer(Unk_main_vtable_005DCEC4 *lines, u8 index, u8 question, u8 answer, s32 selectable) {
     Unk_main_ProfileLinePos pos = lines->NextPos();
     lines->Add(new (lines->m_4->m_4) Unk_main_vtable_005DCED4(pos, lines->m_30, question, answer, selectable, index));
 }
@@ -38,21 +38,21 @@ extern "C" void sub_main_0034152C(Unk_main_vtable_005DCDF8 *self, s32 selectable
     GetQuestions(rec, questions);
     GetAnswers(rec, answers);
     for (u32 i = 0; i < 6; i++) {
-        if (selectable == 0 && questions[i] == 0) {
-            continue;
-        }
-        if (questions[i] >= 17 || answers[i] >= data_0058BC9E[questions[i]] || questions[i] == 8) {
+        if ((selectable == 0 && questions[i] == 0) || questions[i] >= 17 || answers[i] >= data_0058BC9E[questions[i]] || questions[i] == 8) {
             continue;
         }
         if (self->m_80) {
-            if (questions[i] == 6) {
+            switch (questions[i]) {
+            case 6:
                 if (answers[i] == 3 || answers[i] == 5 || answers[i] == 0) {
                     continue;
                 }
-            } else if (questions[i] == 16) {
+                break;
+            case 16:
                 if (answers[i] == 2 || answers[i] == 3) {
                     continue;
                 }
+                break;
             }
         }
         AddAnswer(self->m_7c, i, questions[i], answers[i], selectable);

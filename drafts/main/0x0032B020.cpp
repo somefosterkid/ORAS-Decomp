@@ -107,6 +107,7 @@ extern "C" void sub_main_0032B020(u8 *arg0, u8 *arg1, u8 *arg2, s32 arg3, s32 ar
     u8 *temp_r7;
     u8 *temp_r8;
     temp_r8 = arg1 + 0xC;
+    u8 *temp_r8_s = temp_r8;
     var_r4 = arg4;
     if (var_r4 & 1) {
         M2C_FIELD(arg5, f32 *, 0) = 0.0f;
@@ -180,6 +181,6 @@ extern "C" void sub_main_0032B020(u8 *arg0, u8 *arg1, u8 *arg2, s32 arg3, s32 ar
                 { f32 *at_9 = &M2C_FIELD(arg5, f32 *, 0x18); *at_9 = var_s0_2; }
             }
             var_r6 = *(u8 **)var_r6;
-        } while (var_r6 != (temp_r8 + 4));
+        } while (var_r6 != (temp_r8_s + 4));
     }
 }

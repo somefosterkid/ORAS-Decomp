@@ -90,7 +90,6 @@ extern "C" s32 sub_main_0017CA44(...);
 
 
 extern "C" s32 sub_main_004A73D8(u8 *arg0, s32 *arg1, s32 arg2) {
-    u8 *arg0_c = arg0;
     s32 sp1C;
     s32 sp24;
     Unk_Rec8_0017CA44 rec_38;
@@ -128,10 +127,10 @@ block_4:
 block_5:
     if (!((u32) var_r4 < 0x20U)) {
         sub_00126174(0, 0, 0);
-        var_r0 = M2C_FIELD(arg0_c, u8 *, 0x101C90);
+        var_r0 = M2C_FIELD(arg0, u8 *, 0x101C90);
     } else {
 loop_7:
-        var_r0 = M2C_FIELD((arg0_c + var_r4), u8 *, 0x101C90);
+        var_r0 = M2C_FIELD((arg0 + var_r4), u8 *, 0x101C90);
     }
     if (!(var_r0 != 2)) {
         arg1[var_sb] = var_r4;
@@ -153,11 +152,12 @@ loop_7:
             if (!(var_r8 >= var_sb)) {
                 do {
                     temp_r0_2 = arg1[var_r8];
+                    u8 * h2 = arg0;
                     if (!(temp_r0_2 < 0x20U)) {
                         sub_00126174(0, 0, 0);
-                        var_r4_2 = arg0_c + 0x10;
+                        var_r4_2 = arg0 + 0x10;
                     } else {
-                        var_r4_2 = arg0_c + (temp_r0_2 * 0x80E4) + 0x10;
+                        var_r4_2 = h2 + (temp_r0_2 * 0x80E4) + 0x10;
                     }
                     {
                         u8 rc = M2C_FIELD(var_r4_2, u8 *, 2);
@@ -169,10 +169,11 @@ loop_7:
                     sp24 = temp_r1;
                     temp_r0_4 = arg1[var_r6];
                     if (!(temp_r0_4 < 0x20U)) {
-                        sub_00126174(0, 0, 0);
-                        var_r5 = arg0_c + 0x10;
+                        s32 h0 = 0;
+                        sub_00126174(0, h0, 0);
+                        var_r5 = arg0 + 0x10;
                     } else {
-                        var_r5 = arg0_c + (temp_r0_4 * 0x80E4) + 0x10;
+                        var_r5 = arg0 + (temp_r0_4 * 0x80E4) + 0x10;
                     }
                     temp_r0_5 = M2C_FIELD(var_r5, u8 *, 2);
                     const s32 &k = 0;
@@ -193,8 +194,9 @@ loop_7:
                         if (((sp24 ^ var_r1) | var_r2) != 0) {
                             goto block_25;
                         }
+                        u32 h1 = (u32) M2C_FIELD(var_r4_2, u16 *, 0);
                         var_r1 = (u32) M2C_FIELD(var_r5, u16 *, 0);
-                        if ((u32) M2C_FIELD(var_r4_2, u16 *, 0) >= var_r1) {
+                        if (h1 >= var_r1) {
                             goto block_25;
                         }
                     }

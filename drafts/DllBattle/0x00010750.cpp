@@ -26,7 +26,7 @@ static __forceinline Unk_DllBattle_00010750_Mon *GetMon(const Unk_DllBattle_0001
     return index < party->m_18 ? party->m_0[index] : 0;
 }
 
-static __forceinline bool IsEffective(u8 type, s32 target, u32 limit)
+static __forceinline bool IsEffective(const u8 &type, const s32 &target, const u32 &limit)
 {
     if (sub_DllBattle_00076D1C(type, target) <= limit) return 1; return 0;
 }
@@ -85,7 +85,8 @@ extern "C" u32 sub_DllBattle_00010750(Unk_DllBattle_00010750_Self *self, Unk_Dll
             Unk_DllBattle_00010750_Info info;
             sub_DllBattle_0007ACEC(&info, &mon->m_172[turn][(u8)(num - 1)]);
             u8 found;
-            if (FindTarget(self, info.m_4, &found, 6)) {
+            Unk_DllBattle_00010750_Self * h0 = self;
+            if (FindTarget(h0, info.m_4, &found, 6)) {
                 *out = found;
                 return 1;
             }

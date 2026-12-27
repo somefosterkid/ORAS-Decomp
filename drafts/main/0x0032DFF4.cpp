@@ -104,13 +104,14 @@ extern "C" void sub_main_0032DFF4(u8 *arg0) {
     s32 off38;
     s32 off3c;
     s32 off40;
-    temp_s1 = M2C_FIELD(arg0, u32 *, 0xC);
     temp_r1 = M2C_FIELD(arg0, s32 *, 0x3C);
     temp_r2 = M2C_FIELD(arg0, s32 *, 0x38);
     temp_s0 = M2C_FIELD(arg0, u32 *, 0x14);
     temp_r0 = M2C_FIELD(arg0, s32 *, 0x40);
+    u32 h6 = M2C_FIELD(arg0, u32 *, 0xC);
     temp_r0_c = temp_r0;
-    M2C_FIELD(arg0, u8 *, 0x10C) = (u8) M2C_FIELD(arg0, u8 *, 0x2C);
+    temp_s1 = h6;
+    { u8 *g_10c = &M2C_FIELD(arg0, u8 *, 0x10C); (*g_10c) = (u8) M2C_FIELD(arg0, u8 *, 0x2C);
     M2C_FIELD(arg0, s32 *, 0x100) = temp_r2;
     Piece1(arg0, temp_s0, temp_r0_c, temp_r1);
     M2C_FIELD(arg0, u32 *, 0xF8) = temp_s1;
@@ -123,17 +124,22 @@ extern "C" void sub_main_0032DFF4(u8 *arg0) {
     } else {
         var_s1 = kept1;
     }
-    off40 = temp_r0_c * 4;
-    off3c = temp_r1 * 4;
-    off38 = temp_r2 * 4;
-    var_r1 = (v_30 + 0x1F) & ~0x1F;
     count = (s32) M2C_FIELD(arg0, u8 *, 0x10D);
+    s32 h3 = temp_r2 * 4;
+    s32 h1 = temp_r0_c * 4;
+    off40 = h1;
+    s32 h2 = temp_r1 * 4;
+    off3c = h2;
+    off38 = h3;
+    var_r1 = (v_30 + 0x1F) & ~0x1F;
     span1 = (u32) (var_s1 * 0.20458265f) * 0x280;
     if (M2C_BITWISE(s32, (f32) temp_s0) > kHeld409C6A7F) {
         var_s2 = (f32) temp_s0;
     }
     var_r0 = 0;
-    span2 = (u32) (var_s2 * 0.20458265f) * 0x280;
+    u32 h7 = (u32) (var_s2 * 0.20458265f) * 0x280;
+    span2 = h7;
+    u8 * h5 = arg0;
     if (count > 0) {
         do {
             s32 *q;
@@ -141,21 +147,23 @@ extern "C" void sub_main_0032DFF4(u8 *arg0) {
             s32 b;
             s32 c;
             s32 d;
-            u8 *p4 = arg0 + (var_r0 * 4);
+            u8 *p4 = h5 + (var_r0 * 4);
+            s32 * h0 = (s32 *) (arg0 + (var_r0 * 8) + 0x64);
             a = var_r1 + span1;
             M2C_FIELD(p4, s32 *, 0x44) = var_r1;
             b = a + span2;
-            M2C_FIELD(p4, s32 *, 0x54) = a;
-            q = (s32 *) (arg0 + (var_r0 * 8) + 0x64);
+            u8 * h4 = p4;
+            M2C_FIELD(h4, s32 *, 0x54) = a;
+            q = h0;
             c = b + off38;
             q[0] = b;
             q[1] = c;
             d = c + off3c;
-            M2C_FIELD(p4, s32 *, 0x84) = d;
+            M2C_FIELD(h4, s32 *, 0x84) = d;
             var_r0 += 1;
             var_r1 = d + off40;
         } while ((s32) M2C_FIELD(arg0, u8 *, 0x10D) > var_r0);
     }
     sub_main_0032E37C(arg0);
-    M2C_FIELD(arg0, s8 *, 0x10E) = 1;
+    M2C_FIELD(arg0, s8 *, 0x10E) = 1; }
 }

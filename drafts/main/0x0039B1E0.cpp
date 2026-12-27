@@ -52,24 +52,33 @@ static __forceinline bool Push(Unk_DrawList_0039B1E0 *list, Unk_DrawItem_0039B1E
 }
 
 extern "C" void sub_main_0039B1E0(Unk_DrawSource_0039B1E0 *self, Unk_DrawList_0039B1E0 *list, const Unk_DrawView_005418D4 *view) {
+    s32 h7;
+    Unk_DrawSource_0039B1E0 * h1 = self;
     for (s32 i = 0; i < 4; i++) {
-        Unk_DrawSource_0039B1E0 *model = self;
-        Unk_DrawItemRange_0039B1E0 range = self->m_28->m_48[i];
-        Unk_DrawItem_0039B1E0 *item = range.m_begin;
-        Unk_DrawItem_0039B1E0 *end = range.m_end;
+        Unk_DrawSource_0039B1E0 * h3 = h1;
+        Unk_DrawSource_0039B1E0 * h0 = h3;
+        Unk_DrawSource_0039B1E0 *model = h1;
+        Unk_DrawItemRange_0039B1E0 range = h0->m_28->m_48[i];
+        Unk_DrawItemRange_0039B1E0 h4 = range;
+        Unk_DrawItem_0039B1E0 *item = h4.m_begin;
+        Unk_DrawItem_0039B1E0 *end = h4.m_end;
         for (; item < end; ++item) {
             if (IsVisible(model, item)) {
                 if (!Push(list, item, model)) {
                     return;
                 }
                 f32 depth = 0.0f;
-                u8 type = self->m_78[item->m_0];
-                Unk_DrawKey_0039B1E0 *key = &(list->m_end - 1)->m_key;
-                Unk_DrawItem_0039B1E0 * item_in = item;
-                if (data_005A4A14[type] != 0) {
-                    depth = ItemDepth(self, item_in, view);
+                Unk_DrawEntry_0039B1E0 * h6 = list->m_end;
+                u8 * h2 = h0->m_78;
+                Unk_DrawKey_0039B1E0 *key = &(h6 - 1)->m_key;
+                Unk_DrawItem_0039B1E0 * h5 = item;
+                h7 = item->m_0;
+                u8 type = h2[h7];
+                u8 h8 = type;
+                if (data_005A4A14[h8] != 0) {
+                    depth = ItemDepth(h0, h5, view);
                 }
-                key->Set(MakeKey(model, item_in, type, depth));
+                key->Set(MakeKey(model, item, h8, depth));
             }
         }
     }

@@ -33,7 +33,8 @@ extern "C" s32 sub_DllKawaigari_000127E0(Unk_DllKawaigari_this_000127E0 *self, s
         Unk_DllKawaigari_Record_000127E0 *cur = &self->m_8[i];
         Unk_DllKawaigari_Record_000127E0 *prev = &self->m_8[i - 1];
         Unk_DllKawaigari_Record_000127E0 * prev_in = prev;
-        if (!(cur->m_24 / (cur->m_1c - cur->m_14) < 5)) {
+        if (cur->m_24 / (cur->m_1c - cur->m_14) < 5) {
+        } else {
             if (prev_in->m_1c < cur->m_1c) {
                 prev_in->m_1c = cur->m_1c;
                 prev_in->m_c = cur->m_c;
@@ -52,8 +53,7 @@ extern "C" s32 sub_DllKawaigari_000127E0(Unk_DllKawaigari_this_000127E0 *self, s
         Unk_DllKawaigari_Record_000127E0 *next = &self->m_3c8[i + 1];
         if (cur->m_24 / (cur->m_18 - cur->m_1c) < 5) {
             continue;
-        }
-        if (next->m_1c < cur->m_1c) {
+        } else if (next->m_1c < cur->m_1c) {
             cur->m_1c = next->m_1c;
             cur->m_c = next->m_c;
         }

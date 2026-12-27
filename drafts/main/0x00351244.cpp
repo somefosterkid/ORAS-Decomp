@@ -85,7 +85,7 @@ static inline u32 M2C_rev16(u32 x) { return ((x >> 8) & 0x00FF00FFU) | ((x << 8)
 #define M2C_TAS_B(a) (0)
 
 
-extern "C" s32 sub_main_0012FA94(s32, int);
+extern "C" s32 sub_main_0012FA94(s32, u8);
 extern "C" s32 sub_main_0014D098(...);
 
 
@@ -111,6 +111,7 @@ static inline void TwinHeld(s32 var_r2, s32 temp_r4, s32 temp_r6_2, s32 var_r3, 
 }
 
 extern "C" void sub_main_00351244(u8 *arg0) {
+    u8 *temp_r5_2;
     s32 var_r2;
     s32 temp_r0;
     s32 temp_r4;
@@ -119,27 +120,27 @@ extern "C" void sub_main_00351244(u8 *arg0) {
     s32 temp_r6_2;
     s32 temp_r7;
     s32 var_r3;
-    u8 *temp_r5_2;
     u8 *temp_r6;
-    temp_r6 = M2C_FIELD(arg0, u8 **, 8);
+    u8 * arg0_l = arg0;
+    temp_r6 = M2C_FIELD(arg0_l, u8 **, 8);
     {
-        s32 rc = M2C_FIELD(M2C_FIELD(arg0, u8 **, 0), s32 (**)(u8 *), 0x14)(arg0);
+        s32 rc = M2C_FIELD(M2C_FIELD(arg0_l, u8 **, 0), s32 (**)(u8 *), 0x14)(arg0_l);
         temp_r7 = rc;
     }
-    temp_r0 = M2C_FIELD(arg0, s32 *, 4);
+    temp_r0 = M2C_FIELD(arg0_l, s32 *, 4);
     if (M2C_FIELD(temp_r6, s32 *, 4) == 0) {
         const s32 &k = 0;
         temp_r5 = sub_main_0012FA94(temp_r0, 0);
         temp_r5_c = temp_r5;
         {
             s32 arg1_2 = 0;
-            sub_main_0014D098(temp_r7, M2C_FIELD(arg0, s32 *, 4), 0, temp_r5_c, sub_main_0012FA94(M2C_FIELD(arg0, s32 *, 4), 2));
+            sub_main_0014D098(temp_r7, M2C_FIELD(arg0_l, s32 *, 4), 0, temp_r5_c, sub_main_0012FA94(M2C_FIELD(arg0_l, s32 *, 4), 2));
         }
     } else {
-        sub_main_0014D098(temp_r7, M2C_FIELD(arg0, s32 *, 4), 1, sub_main_0012FA94(temp_r0, 1), 0);
+        sub_main_0014D098(temp_r7, M2C_FIELD(arg0_l, s32 *, 4), 1, sub_main_0012FA94(temp_r0, 1), 0);
     }
-    temp_r5_2 = M2C_FIELD(arg0, u8 **, 0x1A0);
+    temp_r5_2 = M2C_FIELD(arg0_l, u8 **, 0x1A0);
     if ((temp_r5_2 != 0)) {
-        TwinHeld(var_r2, temp_r4, temp_r6_2, var_r3, temp_r5_2, temp_r6, arg0, 1);
+        TwinHeld(var_r2, temp_r4, temp_r6_2, var_r3, temp_r5_2, temp_r6, arg0_l, 1);
     }
 }

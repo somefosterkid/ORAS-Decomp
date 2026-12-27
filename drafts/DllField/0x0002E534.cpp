@@ -41,6 +41,7 @@ static __forceinline void SetAnim(Unk_DllField_0002E534_Self *self, void *anim, 
 }
 
 extern "C" s32 sub_DllField_0002E534(Unk_DllField_0002E534_Self *self, Unk_DllField_0002E534_Arg1 *arg1) {
+    void *face;
     FieldMgr48 *world;
     void *sys;
     Unk_DllField_0002E534_Model *model;
@@ -63,7 +64,7 @@ extern "C" s32 sub_DllField_0002E534(Unk_DllField_0002E534_Self *self, Unk_DllFi
             sub_DllField_00001B30(self->m_18, self->m_38, self->m_34, 4, move);
             void *look = self->m_50;
             sub_DllField_00001B30(self->m_18, self->m_38, self->m_34, 3, look);
-            void *face = self->m_6c;
+            face = self->m_6c;
             sub_DllField_00001B30(self->m_18, self->m_38, self->m_34, 2, face);
             Unk_DllField_0002E534_Key keys[2];
             keys[1].Set(4, 0);
@@ -87,7 +88,8 @@ extern "C" s32 sub_DllField_0002E534(Unk_DllField_0002E534_Self *self, Unk_DllFi
             sub_DllField_00001B40(self->m_7c, &dir);
             sub_DllField_00000BE0(self->m_7c);
             Vec3 up;
-            up.Set(0.0f, 1.0f, 0.0f);
+            
+            up.Set((f32)0.0f, 1.0f, 0.0f);
             Unk_DllField_0002E534_Mtx33 mtx;
             sub_DllField_00000FE0(&mtx, &dir, &up);
             model = self->m_3c;

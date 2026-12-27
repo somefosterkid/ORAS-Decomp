@@ -95,61 +95,69 @@ static __forceinline u32 Handle(Unk_DllNuts_flow_000022CC_A0 *self) {
 }
 typedef unsigned long long u64;
 extern "C" void sub_DllNuts_00002600(Unk_DllNuts_flow_000022CC_A0 *self, Unk_DllSparring_vtable_00019638 *arg1) {
+    Unk_DllNuts_flow_000022CC_A0 * h3 = self;
     u64 ret;
     u32 hi;
-    u32 a;
+    u8 a;
+    u8 *cur;
     u32 b;
+    f32 px;
     u8 *entry;
     u32 i;
     Unk_DllNuts_flow_000022CC_A0 *self_in;
-    u8 *cur;
     f32 x;
     f32 y;
     u8 *obj;
     u8 *sizep;
-    f32 w;
-    f32 px;
-    f32 py;
     f32 h;
     f32 bottom;
+    f32 py;
     f32 top;
     f32 left;
     f32 right;
     ret = sub_DllNuts_00000328(Handle(self));
+    f32 w;
     hi = (u32) (ret >> 32);
+    Unk_DllSparring_vtable_00019638 * h1 = arg1;
     if ((u32) ret != 0) {
         a = sub_DllNuts_00000318(Handle(self));
+        self_in = self;
         b = sub_DllNuts_00000320(Handle(self));
         {
             Vec3 v;
-            v.Set((f32) a, (f32) b, 0.0f);
+            f32 h0 = 0.0f;
+            v.Set((f32) a, (f32) b, h0);
             v.x = v.x - 160.0f;
             v.y = 120.0f - v.y;
             entry = (u8 *) self + self->m_184 * 0x24;
             M2C_FIELD(entry, Vec3 *, 0x2C).Set(v.x + self->m_188, v.y + self->m_18c, v.z + self->m_190);
         }
-        self_in = self;
         for (i = 0; i < 3; i++) {
+            f32 h6;
             cur = (u8 *) self_in + self_in->m_184 * 0x24;
             x = M2C_FIELD(cur, f32 *, 0x2C);
             y = M2C_FIELD(cur, f32 *, 0x30);
             obj = sub_DllNuts_00000330(self_in->m_c, data_DllNuts_0000D110[i]);
             sizep = obj + 0x48;
             w = M2C_FIELD(sizep, f32 *, 0);
-            px = M2C_FIELD(obj, f32 *, 0x28);
-            py = M2C_FIELD(obj, f32 *, 0x2C);
             h = M2C_FIELD(sizep, f32 *, 4);
+            px = M2C_FIELD(obj, f32 *, 0x28);
+            f32 h2 = 0.5f;
+            f32 h4 = 0.5f;
+            py = M2C_FIELD(obj, f32 *, 0x2C);
             bottom = py + h * 0.5f;
-            top = py - h * 0.5f;
-            left = px - w * 0.5f;
-            right = px + w * 0.5f;
+            top = py - h * h2;
+            h6 = px - w * h4;
+            left = h6;
+            f32 h5 = w;
+            right = px + h4 * h5;
             if (x > left && x < right && y < bottom && y > top) {
                 break;
             }
         }
-        sub_DllNuts_00002348(self, arg1, (s32) i);
+        sub_DllNuts_00002348(self, h1, (s32) i);
         return;
     }
     sub_DllNuts_000022CC(self, hi);
-    self->m_18 = 0;
+    h3->m_18 = 0;
 }

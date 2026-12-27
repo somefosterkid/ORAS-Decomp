@@ -3,10 +3,12 @@
 #include "DllBattle/Unk_DllBattle_ArgReader.h"
 
 void Unk_DllBattle_ArgReader::argSpawnList2(Unk_DllBattle_FxObj* o, const Unk_DllBattle_ArgCtx* c) {
-    s32 list = c->m_c;
-    s32 target;
-    char name[0x14] = {0};
     u32 a;
+    Unk_DllBattle_FxObj* h4;
+    h4 = o;
+    s32 list = c->m_c;
+    u32 target;
+    char name[0x14] = {0};
     float pos[3];
     float turn[3];
     sub_003C4E88(this, (u32*)&target, 1);
@@ -17,33 +19,50 @@ void Unk_DllBattle_ArgReader::argSpawnList2(Unk_DllBattle_FxObj* o, const Unk_Dl
     turn[0] *= 0.017453292f;
     turn[1] *= 0.017453292f;
     turn[2] *= 0.017453292f;
-    for (s32 i = 0, n = o->m_2d8[list]; i < n; i++) {
-        if (i >= o->m_2d8[list]) return;
-        Unk_DllBattle_FxEntity* e = o->m_300[list][i];
-        if (e == 0) return;
-        switch (target) {
-        case -1:
-            e->vf43(0, 0);
-            break;
-        case 100:
-        {
-            Unk_DllBattle_FxEntity* t = o->m_118[o->m_6d4];
-            e->vf43(t, name);
-        }
-            break;
-        case 101:
-        {
-            Unk_DllBattle_FxEntity* t = o->m_118[o->m_6d8];
-            e->vf43(t, name);
-        }
-            break;
-        default:
-        {
-            Unk_DllBattle_FxEntity* t = o->m_350[target][i];
-            e->vf43(t, name);
-        }
-            break;
-        }
-        e->vf45(pos, turn, a);
+    s32 i = 0, n = o->m_2d8[list];
+    if (i < n) {
+        do {
+            s32 h0 = list;
+            if (i >= o->m_2d8[h0]) {
+                return;
+            }
+            Unk_DllBattle_FxEntity* e = o->m_300[h0][i];
+            if (e == 0) {
+                return;
+            }
+            switch (target) {
+            case -1:
+                e->vf43(0, 0);
+                break;
+            case 100:
+                s32 h1 = o->m_6d4;
+                {
+                    Unk_DllBattle_FxEntity* t = o->m_118[h1];
+                    Unk_DllBattle_FxEntity * h5 = t;
+                    e->vf43(h5, name);
+                }
+                break;
+            case 101:
+                Unk_DllBattle_FxObj* h9 = o;
+                {
+                    u32 h2 = h4->m_6d8;
+                    Unk_DllBattle_FxObj* h7 = h9;
+                    Unk_DllBattle_FxObj * h8 = h7;
+                    Unk_DllBattle_FxEntity* t = h8->m_118[h2];
+                    e->vf43(t, name);
+                }
+                break;
+            default:
+                {
+                    Unk_DllBattle_FxObj* h6 = o;
+                    Unk_DllBattle_FxEntity* t = h6->m_350[target][i];
+                    Unk_DllBattle_FxEntity * h3 = t;
+                    e->vf43(h3, name);
+                }
+                break;
+            }
+            e->vf45(pos, turn, a);
+            i++;
+        } while (i < n);
     }
 }

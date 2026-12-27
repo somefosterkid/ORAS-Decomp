@@ -26,8 +26,9 @@ static __forceinline u32 MakeActPri(u32 action, u8 waza, u32 special, u32 agilit
 static __forceinline void SetWazaPri(BtlServerFlow *flow, BtlActEntry *entry, u32 waza)
 {
     Unk_DllBattle_Bits_00070FD0 *state = &flow->m_state;
+    BtlActEntry * entry_in = entry;
     u32 saved = sub_DllBattle_00070FD0(state);
-    Unk_DllBattle_PokeParam *poke = entry->m_poke;
+    Unk_DllBattle_PokeParam *poke = entry_in->m_poke;
     u32 base = sub_DllBattle_000004A0(waza, 6) + 7;
     u32 waza_in = waza;
     u32 id = sub_DllBattle_00000440(waza_in);
@@ -40,7 +41,7 @@ static __forceinline void SetWazaPri(BtlServerFlow *flow, BtlActEntry *entry, u3
     sub_DllBattle_000716F0(flow, 0x11);
     u32 value = sub_DllBattle_00071668(0x19);
     sub_DllBattle_000715CC();
-    entry->m_pri.m_raw = MakeActPri(entry->m_pri.m_action, value, entry->m_pri.m_special, entry->m_pri.m_agility);
+    entry_in->m_pri.m_raw = MakeActPri(entry_in->m_pri.m_action, value, entry_in->m_pri.m_special, entry_in->m_pri.m_agility);
     state->m_raw = saved;
 }
 
@@ -119,53 +120,58 @@ extern "C" u32 sub_DllBattle_00066B74(BtlServerFlow *flow, u32 index)
     u32 i;
     for (i = index; i < flow->m_108c; i++) {
         u32 kind = flow->m_actions[i].m_code.m_kind;
-        if (result == 6 && kind != 6) {
-            Resort(flow, &flow->m_actions[i], i);
+        if (result == 6 && kind == 6) {
+            result = sub_DllBattle_0006C34C(flow, &flow->m_actions[i]);
+        } else {
+            if (result == 6) {
+                Resort(flow, &flow->m_actions[i], i);
+            }
+            result = sub_DllBattle_0006C34C(flow, &flow->m_actions[i]);
         }
-        result = sub_DllBattle_0006C34C(flow, &flow->m_actions[i]);
         s32 r = sub_DllBattle_0006C034(flow);
         if (sub_DllBattle_0006B990(flow)) {
             flow->m_18 = 4;
             return i + 1;
         }
-        if (flow->m_18 == 6 || flow->m_18 == 1) {
+        if (!(flow->m_18 != 6 && flow->m_18 != 1)) {
             return i + 1;
-        }
-        if (r != 0) {
+        } else if (r != 0) {
             flow->m_18 = 3;
             return i + 1;
-        }
-        if (flow->m_18 != 5 && flow->m_18 != 0) {
+        } else if (flow->m_18 != 5 && flow->m_18 != 0) {
             sub_DllBattle_000003A8(0, 0, 0);
         }
     }
-    if (flow->m_18 == 0) {
-        BtlServerFlow * arg1_0 = flow;
-        s32 r = sub_DllBattle_0001D1B4(arg1_0);
+    switch (flow->m_18) {
+    default:
+        break;
+    case 0:
+        s32 r = sub_DllBattle_0001D1B4(flow);
         if (sub_DllBattle_0006B990(flow)) {
             flow->m_18 = 4;
             return flow->m_108c;
         }
-        if (r != 0) {
-            flow->m_18 = 3;
+        if (r == 0) {
+            {
+                u32 any = flow->m_ca4.m_0;
+                if ((any | HasEntry(&flow->m_ca4, &flow->m_120c)) != 0) {
+                    BtlFlowIdList *list = &flow->m_dda;
+                    sub_DllBattle_0006BD08(flow, list);
+                    for (u32 i_2 = 0; i_2 < list->m_count; i_2++) {
+                        u8 id = list->m_id[i_2];
+                        BtlPartyList_Party *party = flow->m_8->Get(id);
+                        sub_DllBattle_00071F78(flow->m_cmd, 0x2d, list->m_id[i_2]);
+                        sub_DllBattle_00076970(flow->m_4, party, list->m_id[i_2]);
+                    }
+                    flow->m_18 = 2;
+                } else {
+                    flow->m_18 = 0;
+                }
+            }
             return flow->m_108c;
         }
-        {
-            u32 any = flow->m_ca4.m_0;
-            if ((any | HasEntry(&flow->m_ca4, &flow->m_120c)) == 0) {
-                flow->m_18 = 0;
-            } else {
-                BtlFlowIdList *list = &flow->m_dda;
-                sub_DllBattle_0006BD08(flow, list);
-                for (u32 i = 0; i < list->m_count; i++) {
-                    u8 id = list->m_id[i];
-                    BtlPartyList_Party *party = flow->m_8->Get(id);
-                    sub_DllBattle_00071F78(flow->m_cmd, 0x2d, list->m_id[i]);
-                    sub_DllBattle_00076970(flow->m_4, party, list->m_id[i]);
-                }
-                flow->m_18 = 2;
-            }
-        }
+        flow->m_18 = 3;
+        return flow->m_108c;
     }
     return flow->m_108c;
 }

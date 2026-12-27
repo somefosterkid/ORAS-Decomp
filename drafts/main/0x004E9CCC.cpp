@@ -86,33 +86,45 @@ static inline u32 M2C_rev16(u32 x) { return ((x >> 8) & 0x00FF00FFU) | ((x << 8)
 extern "C" u32 sub_main_004E76C8(const void *);
 
 
-extern "C" s32 sub_00126174(s32 a, s32 b, s32 c);
-extern "C" s32 sub_main_0011F074(u32 a, u32 b, u32 c);
+extern "C" s32 sub_00126174(s16 a, u8 b, s32 c);
+extern "C" s32 sub_main_0011F074(u32 a, u8 b, u32 c);
 
 
 //! 0x004E9CCC sub_main_004E9CCC
 extern "C" u32 sub_main_004E9CCC(u8 *arg0) {
+    s32 h5;
+    s32 h7;
     u8* arg0_c50 = arg0;
     u8 * arg0_c50_t46 = arg0_c50;
     u8* arg0_c15 = arg0_c50_t46;
     u32 count = 0;
     u32 i = 0;
-    const int kHeld330 = 0x330;
+    const int kHeld330 = 0x320;
     do {
         u16 idx = i;
+        s32 h4 = (u32) idx;
         if (M2C_FIELD(arg0_c15, u8 **, 4) == 0) {
-            sub_main_0011F074(0, 0, 0);
+            h5 = 0;
+            s32 h1;
+            h1 = h5;
+            sub_main_0011F074(h5, h1, (u8)h5);
         }
-        if ((u32) idx < 3U) {
-            if (((u32) (M2C_FIELD(M2C_FIELD(arg0_c15, u8 **, 4) + ((idx * 0x34) + 0x338), u16 *, 0) - 1) <= 0x2D0U) && !(((u32) (sub_main_004E76C8(M2C_FIELD(arg0_c15, u8 **, 4) + ((idx * 0x34) + 0x330)) << 0x10) >> 0x18) & kHeld330)) {
+        if (h4 < 3U) {
+            s32 h0 = (idx * 0x34) + 0x338;
+            s32 h3 = 0x18;
+            h7 = 0;
+            u32 h8 = (u32) (M2C_FIELD(M2C_FIELD(arg0_c15, u8 **, 4) + (h0), u16 *, h7) - 1);
+            s8 h6 = kHeld330;
+            if ((h8 <= 0x2D0U) && !(((u32) (sub_main_004E76C8(M2C_FIELD(arg0_c15, u8 **, 4) + ((idx * 0x34) + 0x330)) << 0x10) >> h3) & h6)) {
                 count += 1;
             }
         }
         i += 1;
     } while (i < 3U);
     if (count == 0) {
-        s32 kept = 0;
-sub_00126174(kept, kept, kept);
+        s8 kept = 0;
+        u32 h9 = (u8)kept;
+        sub_00126174(h9, (s8)kept, kept);
     }
     return count;
 }

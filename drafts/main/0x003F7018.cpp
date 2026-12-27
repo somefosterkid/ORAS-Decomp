@@ -101,7 +101,7 @@ extern "C" u32 sub_main_003F7018(u8 *arg0, s32 arg1) {
     u8 *temp_r1_2;
     u8 *temp_r6;
     var_r0 = 1 & ~M2C_FIELD((arg0 + 0x3000), s32 *, 0x6B0);
-    if (var_r0 == 0) {
+    if (nw::ut::CheckFlag<u32>(M2C_FIELD((arg0 + 0x3000), s32 *, 0x6B0), 1U)) {
         temp_r6 = arg0 + 0x3400;
         temp_r6_s2BC = temp_r6 + 0x2BC;
         {

@@ -95,11 +95,15 @@ extern "C" void sub_main_0036C990(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     arg0_c21 = arg0;
     s32 arg2_c = arg2;
     s32 arg3_c44;
-    arg3_c44 = arg3;
+    s32 h1 = arg3;
+    arg3_c44 = h1;
     if (!((sub_main_0036C84C() == 2))) {
         return;
     }
-    if (((sub_main_001F7AD4(), M2C_FIELD(arg0_c21, s32 *, 0x468) = sub_main_001F5CCC(arg1), temp_r0 = sub_main_0036BD98(arg0_c21 + 0x400 + 0x68), (temp_r0 == 0)) || (temp_r0 == 1))) {
-        sub_main_0036C84C(arg0_c21, arg1, arg2_c, arg3_c44);
+    s32 h0 = 0x400;
+    s32 h2 = arg1;
+    if (((sub_main_001F7AD4(), M2C_FIELD(arg0_c21, s32 *, 0x468) = sub_main_001F5CCC(arg1), temp_r0 = sub_main_0036BD98(arg0_c21 + h0 + 0x68), (temp_r0 == 0)) || (temp_r0 == 1))) {
+        s32 h4 = arg2_c;
+        sub_main_0036C84C(arg0_c21, h2, h4, arg3_c44);
     }
 }

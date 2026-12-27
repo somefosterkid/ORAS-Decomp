@@ -14,14 +14,19 @@ extern "C" s16 data_00586EA8[8];
 extern "C" s16 data_00586EB8[8];
 
 
+//! 0x003F2848 sub_main_003F2848
 extern "C" void sub_main_003F2848(u8 *arg0, u32 arg1) {
-    u32 arg1_s = arg1;
+    u32 arg1_c2 = arg1;
+    u32 arg1_c = arg1_c2;
+    u32 arg1_s = arg1_c;
     s32 sp0[14];
     s16 var_r5;
     s16 var_r6;
     s32 temp_r5;
     u8 *temp_r2;
+    u8 *temp_r2_c;
     f32 vs0 = M2C_FIELD(arg0, f32 *, 0xC4);
+    u8 *temp_r2_c2;
     f32 vs9 = M2C_FIELD(arg0, f32 *, 0xE4);
     f32 vs1 = M2C_FIELD(arg0, f32 *, 0xC8);
     f32 vs2 = M2C_FIELD(arg0, f32 *, 0xCC);
@@ -49,7 +54,10 @@ extern "C" void sub_main_003F2848(u8 *arg0, u32 arg1) {
         var_r5 = 0;
     }
     temp_r2 = M2C_FIELD(arg0, u8 **, 0x8A0);
-    sub_main_0019C570(sp0, M2C_FIELD(temp_r2, s32 *, 0x7C), temp_r2, arg0 + 0xBC);
+    temp_r2_c2 = temp_r2;
+    temp_r2_c = temp_r2_c2;
+    u8* a_22 = temp_r2_c;
+    sub_main_0019C570(sp0, M2C_FIELD(a_22, s32 *, 0x7C), temp_r2_c, arg0 + 0xBC);
     temp_r5 = sub_main_0019C580(sp0, var_r6, var_r5);
     sub_main_0019C558((u32) sp0, arg0 + 0xBC);
     if (temp_r5 == 0) {

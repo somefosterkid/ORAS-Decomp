@@ -32,7 +32,7 @@ extern "C" void sub_main_003BB610(undefined1 *param_1,byte *param_2,int param_3,
         int iVar4 = iVar5 / 3;
         pbVar7 = param_2;
         do {
-            *puVar3 = *(undefined1 *)(iVar2 + (uint)(*pbVar7 >> 2));
+            *puVar3 = *(iVar2 + (uint)(*pbVar7 >> 2));
 puVar3[1] = *(undefined1 *)(iVar2 + ((*pbVar7 & 3) << 4 | (uint)((pbVar7[1] & 0xf0) >> 4)));
 puVar3[2] = *(undefined1 *)(iVar2 + ((pbVar7[1] & 0xf) << 2 | (uint)((pbVar7[2] & 0xc0) >> 6)));
             

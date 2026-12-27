@@ -84,10 +84,12 @@ extern "C" void *sub_main_0012BB30(void *heap, s32 size, s32 align, s32 flag);
 extern "C" void *sub_main_00394C3C(Unk_DllBattle_Pair_003953D0 *a1, Unk_DllBattle_Pair_003953D0 *a2, void *m40);
 extern "C" void sub_main_00394F78(Unk_DllBattle_SetupRec *self, Unk_DllBattle_Pair_003953D0 *a1, Unk_DllBattle_Pair_003953D0 *a2);
 static __forceinline void Piece1(Unk_main_003953D0 *self) { self -> m_0 = 0 ; self -> m_4 = 0 ; }
+static inline void Part_sub_main_003953D0(Unk_main_003953D0 *self) {
+    self->m_18 = 0;
+    self->m_1c = 0;
+}
 extern "C" Unk_main_003953D0 *sub_main_003953D0(Unk_main_003953D0 *self, Unk_main_003953D0_Env *a,                                                 Unk_main_003953D0_Env *b, const Unk_DllBattle_Desc88 *src) {
-    Unk_main_003953D0_Env *a_s = a;
-    Unk_DllBattle_SetupRec *self_t = (Unk_DllBattle_SetupRec *)self;
-    Unk_DllBattle_Pair_003953D0 *a_t = (Unk_DllBattle_Pair_003953D0 *)a_s;
+    Unk_DllBattle_Pair_003953D0 *a_t = (Unk_DllBattle_Pair_003953D0 *)a;
     Unk_DllBattle_Pair_003953D0 *b_t = (Unk_DllBattle_Pair_003953D0 *)b;
     Unk_main_003953D0_Env *b_in;
     b_in = b;
@@ -102,8 +104,7 @@ extern "C" Unk_main_003953D0 *sub_main_003953D0(Unk_main_003953D0 *self, Unk_mai
     self->m_c = 0;
     self->m_10 = 0;
     self->m_14 = 0;
-    self->m_18 = 0;
-    self->m_1c = 0;
+    Part_sub_main_003953D0(self);
     self->m_20 = 0;
     self->m_24 = 0;
     self->m_28 = 0;
@@ -129,7 +130,7 @@ extern "C" Unk_main_003953D0 *sub_main_003953D0(Unk_main_003953D0 *self, Unk_mai
         Panic();
     }
     Unk_DllBattle_Desc88 desc;
-    desc.m_0 = 0x100;
+    desc.m_0 = 0x8;
     desc.m_4 = 8;
     desc.m_8 = 0x100;
     desc.m_c = 0x100;
@@ -169,7 +170,8 @@ extern "C" Unk_main_003953D0 *sub_main_003953D0(Unk_main_003953D0 *self, Unk_mai
             sub_main_0015EBB0(p, 0x20, 0xff);
             self->m_40 = p;
         }
-        self->m_38 = 1;
+        Unk_main_003953D0 * h3 = self;
+        h3->m_38 = 1;
     }
     switch (desc.m_38) {
     case 0:
@@ -180,22 +182,25 @@ extern "C" Unk_main_003953D0 *sub_main_003953D0(Unk_main_003953D0 *self, Unk_mai
         break;
     }
     if (self->m_3c & 1) {
-        sub_main_00394E5C(self, a, b);
+        Unk_main_003953D0_Env * h2 = a;
+        sub_main_00394E5C(self, h2, b);
     }
     if (self->m_3c & 2) {
         sub_main_00395220(self, a, b);
     }
-    if ((self_t->m_3c & 4) != 0) {
-        sub_main_00394F78(self_t, a_t, b_t);
+    if ((((Unk_DllBattle_SetupRec *)self)->m_3c & 4) != 0) {
+        sub_main_00394F78((Unk_DllBattle_SetupRec *)self, a_t, b_t);
     }
-    if ((self_t->m_3c & 8) != 0) {
-        self_t->m_50 = sub_main_00394C3C(a_t, b_t, self_t->m_40);
+    if ((((Unk_DllBattle_SetupRec *)self)->m_3c & 8) != 0) {
+        Unk_DllBattle_Pair_003953D0 * h1 = b_t;
+        ((Unk_DllBattle_SetupRec *)self)->m_50 = sub_main_00394C3C(a_t, h1, ((Unk_DllBattle_SetupRec *)self)->m_40);
     }
     if (self->m_3c & 0x10) {
         sub_main_00395094(self, a, b);
     }
     if (self->m_3c & 0x20) {
-        self->m_60 = sub_main_00394D5C(a, b, self->m_40);
+        Unk_main_003953D0_Env * h0 = a;
+        self->m_60 = sub_main_00394D5C(h0, b, self->m_40);
     }
     return self;
 }

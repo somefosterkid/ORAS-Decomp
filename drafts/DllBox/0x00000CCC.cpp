@@ -39,8 +39,8 @@ extern "C" __softfp void sub_DllBox_000125DC(Unk_DllBoxNumberWindow *window, Unk
 
 static __forceinline void SetPool(Unk_DllBoxNumberView *view, Unk_DllBoxNumberPool *pool, u32 count) {
     Unk_DllBoxNumberView *view_s = view;
-    view->m_504 = pool;
-    view_s->m_508 = count;
+    view_s->m_504 = pool;
+    view->m_508 = count;
 }
 
 static __forceinline void Step1(Unk_DllBoxNumberMenu * &menu, Unk_DllBoxNumberView * &view) {
@@ -68,7 +68,8 @@ extern "C" s32 sub_DllBox_00000CCC(Unk_DllBoxNumberMenu *menu) {
     if (sub_DllBox_000001A8(view->m_0->m_4) != 0) {
         s32 next = 7;
         s32 message = 0;
-        switch (cursor->m_0->m_24) {
+        s32 h0 = cursor->m_0->m_24;
+        switch (h0) {
         case 3:
             cursor->m_8 = 1;
             break;

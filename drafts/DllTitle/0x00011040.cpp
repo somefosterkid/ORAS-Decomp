@@ -415,16 +415,31 @@ static __forceinline void Erase(Unk_DllTitle_00011040_Ring *ring, u32 first, u32
 
 extern "C" s32 sub_DllTitle_00011040(Unk_DllTitle_00011040_Obj *self)
 {
-    if (self->m_44.m_4 != 0) {
-        u32 total = 0;
-        Unk_DllTitle_00011040_Ring* p_2c32 = &self->m_2c;
-        for (Unk_DllTitle_00011040_Iter it(&(*p_2c32), 0), end(&(*p_2c32), self->m_2c.m_C); it != end; ++it.m_i) {
-            total += (*it).m_4->m_C;
+    Unk_DllTitle_00011040_Data * h7 = self->m_44.m_4;
+    Unk_DllTitle_00011040_Ring* p_2c32;
+    bool h3;
+    Unk_DllTitle_00011040_Ptr * h4;
+    if (h7 != 0) {
+        u8 total = 0;
+        p_2c32 = &self->m_2c;
+        Unk_DllTitle_00011040_Ring * h5 = p_2c32;
+        Unk_DllTitle_00011040_Iter it(&(*h5), 0), end(&(*h5), self->m_2c.m_C);
+        if (it != end) {
+            do {
+                total += (*it).m_4->m_C;
+                ++it.m_i;
+            } while (end != it);
         }
-        if (!sub_DllTitle_000113F4(&self->m_1c, &self->m_44)) {
+        h4 = &self->m_44;
+        u16 h6 = (u16)total;
+        h3 = sub_DllTitle_000113F4(&self->m_1c, h4);
+        if (!h3) {
             return 0;
         }
-        Erase(&self->m_4, total, total + self->m_44.m_4->m_C);
+        s32 h2 = self->m_44.m_4->m_C;
+        Unk_DllTitle_00011040_Ring * h1 = &self->m_4;
+        u32 h0 = h6 + h2;
+        Erase(h1, total, h0);
         self->m_44.Reset();
     }
     return 1;

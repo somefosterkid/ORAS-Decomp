@@ -16,6 +16,7 @@ extern "C" void sub_DllField_00004F60(Unk_DllField_NaviPlayer *player, u32 a1, U
 extern "C" void sub_DllField_00003A48(Unk_DllField_NaviPlayer *player, Unk_DllField_NaviCue *cue, s32 a2, s32 a3, s32 a4);
 
 extern "C" s32 sub_DllField_000ADD40(Unk_DllField_ZukanNaviStep *self) {
+    Unk_DllField_ZukanNaviStep * h0 = self;
     u32 idx;
     if (self->m_58 == 1) {
         if (!sub_DllField_00000740(sub_DllField_00002268(sub_DllField_000004A8(self->m_10->m_8->m_14), 0))) {
@@ -42,9 +43,9 @@ extern "C" s32 sub_DllField_000ADD40(Unk_DllField_ZukanNaviStep *self) {
                 Unk_DllField_NaviData4 *data = self->m_10->m_4;
                 Unk_DllField_NaviCue cue;
                 s32 val = 0;
-                  sub_DllField_00004F60(self->m_48, sub_DllField_00004F58(self->m_4c, idx_in), &cue, val, val, val, 0xFF, data->m_4);
+                sub_DllField_00004F60(self->m_48, sub_DllField_00004F58(self->m_4c, idx_in), &cue, val, val, val, 0xFF, data->m_4);
                 if (kind == 2) {
-                    sub_DllField_00003A48(self->m_48, &cue, 0xFE, 0xD, 0);
+                    sub_DllField_00003A48(h0->m_48, &cue, 0xFE, 0xD, 0);
                 } else if (kind == 3) {
                     sub_DllField_00003A48(self->m_48, &cue, 0xFE, 0xC, 0);
                 } else {

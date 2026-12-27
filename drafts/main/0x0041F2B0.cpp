@@ -89,7 +89,8 @@ extern "C" s32 sub_main_00354E80(s32, s32, u32);
 
 
 extern "C" void sub_main_0041F2B0(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    s32 arg1_c = arg1;
+    s32 h1 = arg1;
+    bool arg1_c = h1;
     s32 temp_r0;
     s32 temp_r0_2;
     s32 temp_r7;
@@ -99,9 +100,10 @@ extern "C" void sub_main_0041F2B0(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
         return;
     }
     temp_r0 = M2C_FIELD(arg0, s32 *, 0x20);
+    u32 h0 = temp_r5;
     if (temp_r0 != 0) {
         temp_r7 = 1 << (temp_r5 & 7);
-        if (!(M2C_FIELD((temp_r0 + (temp_r5 >> 3)), u8 *, 0) & temp_r7)) {
+        if (!(M2C_FIELD((temp_r0 + (h0 >> 3)), u8 *, 0) & temp_r7)) {
             goto block_5;
         }
         goto block_7;

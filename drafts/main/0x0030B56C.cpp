@@ -20,7 +20,8 @@ extern "C" void sub_main_0030B56C(const CurveAnimVec2* a, CurveTarget* o, u32 ar
     s32 frames = 0;
     const s8* flags = 0;
     const f32* keys = 0;
-    if (c) {
+    if (!c) {
+    } else {
         frames = c->m_08;
         flags = CurveOffsetPtr<s8>(c->m_18);
         stride = c->m_10;

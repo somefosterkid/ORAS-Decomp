@@ -17,13 +17,21 @@ extern "C" const s32 data_0057BE78[];
 
 static __forceinline void SetPos(Vec3 *v, f32 x, f32 y, f32 z)
 {
-    v->x = x;
-    v->y = y;
-    v->z = z;
+    v->Set(x, y, z);
 }
 
 static __forceinline Unk_main_Pane_00357F58 * Call1(Unk_main_Menu_00357F58 * a0, s32 a1) { return sub_main_004C9138(a0 ->m_74, a1); }
 static __forceinline Unk_main_Pane_00357F58 * Call2(Unk_main_Menu_00357F58 * a0, s32 a1) { return sub_main_004C9138(a0 ->m_74, a1); }
+static inline void Part_sub_main_00357F58(u32 num, Unk_main_Menu_00357F58 *self_in) {
+    sub_main_00357D1C(self_in, num);
+    sub_main_00358690(self_in);
+    Unk_main_Pane_00357F58 *cursor = sub_main_004C9138(self_in->m_74, 5);
+    cursor->m_b7 = cursor->m_b7 & 0xFE;
+    s8 m60 = self_in->m_60;
+    if (self_in->m_61 == 1) {
+        sub_main_00371E90(self_in->m_74, self_in->m_60);
+    }
+}
 extern "C" void sub_main_00357F58(Unk_main_Menu_00357F58 *self, u32 sel)
 {
     const f32 depth = 0.0f;
@@ -38,9 +46,9 @@ extern "C" void sub_main_00357F58(Unk_main_Menu_00357F58 *self, u32 sel)
     f32 width = (f32)max;
     const f32 margin = 20.0f;
     u32 shown = !(self->m_88 > 4) ? self->m_88 : 4;
-    for (u32 i = 0; i < shown; i++) {
+    for (u32 i_2 = 0; i_2 < shown; i_2++) {
         const f32 margin_in = margin;
-        Unk_main_Pane_00357F58 *p = sub_main_004C8CE0(self->m_74, data_0057BE78[i]);
+        Unk_main_Pane_00357F58 *p = sub_main_004C8CE0(self->m_74, data_0057BE78[i_2]);
         {
             f32 width_in = width;
             p->m_48.x = width_in;
@@ -101,16 +109,9 @@ extern "C" void sub_main_00357F58(Unk_main_Menu_00357F58 *self, u32 sel)
         p->m_b7 = (p->m_b7 & 0xFE) | 1;
     }
     Unk_main_Menu_00357F58 * self_in = self;
-    for (u32 i = num; i < 4; i++) {
-        Unk_main_Pane_00357F58 *p = Call1(self_in, data_0057BE78[i]);
+    for (u32 i_3 = num; i_3 < 4; i_3++) {
+        Unk_main_Pane_00357F58 *p = Call1(self_in, data_0057BE78[i_3]);
         p->m_b7 = p->m_b7 & 0xFE;
     }
-    sub_main_00357D1C(self_in, num);
-    sub_main_00358690(self_in);
-    Unk_main_Pane_00357F58 *cursor = sub_main_004C9138(self_in->m_74, 5);
-    cursor->m_b7 = cursor->m_b7 & 0xFE;
-    s8 m60 = self_in->m_60;
-    if (self_in->m_61 == 1) {
-        sub_main_00371E90(self_in->m_74, self_in->m_60);
-    }
+    Part_sub_main_00357F58(num, self_in);
 }

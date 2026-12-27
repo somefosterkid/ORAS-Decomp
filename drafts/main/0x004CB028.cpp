@@ -24,7 +24,7 @@ extern "C" undefined4 sub_main_004CB028(int *param_1,int *param_2)
   f32 iVar9;
   f32 iVar10;
   
-  piVar2 = (int *)(**(code **)(*param_1 + 0x24))(param_1);
+  piVar2 = (int *)(**(code **)( * ( u8 * * ) param_1 + 0x24))(param_1);
   piVar1 = data_006172DC;
   if (!(!(!(!(!(!(piVar2 != (int *)0x0))))))) {
       piVar3 = (int *)(**(code **)(*piVar2 + 8))(piVar2);

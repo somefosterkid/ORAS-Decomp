@@ -130,25 +130,31 @@ static inline u8 **Find(u8 *list, u16 key) {
 }
 extern "C" void sub_main_003A0564(u8 *arg0) {
     s32 state = M2C_FIELD(arg0, s32 *, 0xA8);
-    if (state == 4 || state == 0) return;
+    if (state == 4 || state == 0) {
+        return;
+    }
     if (state == 1) {
         state = 2;
         M2C_FIELD(arg0, s32 *, 0xA8) = 2;
     }
     if (state != 2) {
-        if (state != 3) return;
-        u8 **o = M2C_FIELD(arg0, u8 ***, 0x34);
+        if (state != 3) {
+            return;
+        }
         const int &four = 4;
-        if (o == 0 || M2C_FIELD(*o, s32 (**)(u8 **, u8 *), 0xC)(o, arg0) != 0)
+        if (M2C_FIELD(arg0, u8 ***, 0x34) == 0 || M2C_FIELD(*M2C_FIELD(arg0, u8 ***, 0x34), s32 (**)(u8 **, u8 *), 0xC)(M2C_FIELD(arg0, u8 ***, 0x34), arg0) != 0) {
             M2C_FIELD(arg0, s32 *, 0xA8) = four;
+        }
         return;
     }
-        if (!Step(arg0 + 0x74)) return;
-        M2C_FIELD(arg0, s32 *, 0xA8) = 3;
-        {
-            u16 *kp = M2C_FIELD(arg0, u16 **, 0x2C);
-            u8 *list = M2C_FIELD(arg0, u8 **, 0x38);
-            u16 key = kp ? *kp : 0;
-            M2C_FIELD(arg0, u8 ***, 0x34) = Find(list, key);
-        }
+    if (!Step(arg0 + 0x74)) {
+        return;
+    }
+    M2C_FIELD(arg0, s32 *, 0xA8) = 3;
+    {
+        u16 *kp = M2C_FIELD(arg0, u16 **, 0x2C);
+        u8 *list = M2C_FIELD(arg0, u8 **, 0x38);
+        u16 key = kp ? *kp : 0;
+        M2C_FIELD(arg0, u8 ***, 0x34) = Find(list, key);
+    }
 }

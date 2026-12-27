@@ -113,6 +113,7 @@ extern "C" s32 sub_main_001E7790(Unk_sub_main_001E7790_Self *self) {
     Unk_sub_main_001E7790_Owner *owner = self->m_0;
     const Unk_sub_main_001E7790_Set &src = owner->m_ef0;
     CopySet(self->m_3c, src);
+    u8 * h0 = self->m_0->m_1eb28;
     Unk_sub_main_001E7790_Self *arg1_0 = self;
     {
         Unk_sub_main_001E7790_Block &d = arg1_0->m_120;
@@ -121,7 +122,7 @@ extern "C" s32 sub_main_001E7790(Unk_sub_main_001E7790_Self *self) {
     }
     const Unk_sub_main_001E7790_Pair &pair = self->m_0->m_3418.m_44;
     SetPair(self->m_178, pair);
-    if (sub_main_004E8F50(self->m_0->m_1eb28)) {
+    if (sub_main_004E8F50(h0)) {
         __align(8) u32 data[5];
         sub_main_004EAA5C(window, data);
         sub_main_004421F8(self->m_1a4, sub_main_004E8F3C(self->m_0->m_1eb28), 0xc80, data, 1);
@@ -130,7 +131,8 @@ extern "C" s32 sub_main_001E7790(Unk_sub_main_001E7790_Self *self) {
         sub_main_0040805C(data_0062F7C4->m_58, 10);
     }
     Unk_sub_main_001E7790_Out *v_1e4 = self->m_1e4;
-    v_1e4->m_0 = sub_main_00466474(self->m_0->m_16ab8);
+    Unk_sub_main_001E7790_Owner * h1 = self->m_0;
+    v_1e4->m_0 = sub_main_00466474(h1->m_16ab8);
     u32 value = sub_main_00466474(self->m_0->m_16ab8);
     sub_main_004079B4(self->m_1f0, value);
     return sub_main_00419CEC(sub_main_004EA29C(self->m_0->m_14f68));

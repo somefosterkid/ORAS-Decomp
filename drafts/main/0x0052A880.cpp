@@ -46,8 +46,6 @@ typedef s64 M2C_UNK64;
 #define M2C_PREFETCH(addr) (0)
 #define M2C_PREFETCH_STORE(addr) (0)
 
-static inline u32 M2C_ror(u32 x, u32 s) { return (x >> (s & 31)) | (x << ((32 - s) & 31)); }
-static inline u32 M2C_rev16(u32 x) { return ((x >> 8) & 0x00FF00FFU) | ((x << 8) & 0xFF00FF00U); }
 #define GLUE_F64(a, b) (0.0)
 #define MULT_HI(a, b) ((s32) (((s64) (s32) (a) * (s32) (b)) >> 32))
 #define MULTU_HI(a, b) ((u32) (((u64) (u32) (a) * (u32) (b)) >> 32))
@@ -91,23 +89,36 @@ extern s32 data_00687C70;
 extern s32 data_00687CAC;
 
 extern "C" s32 sub_main_0052A880(s32 arg0) {
-    s32 temp_r5; s32 *temp_r5_p;
+    s32 *temp_r5_p;
     u8 *temp_r0;
     u8 *temp_r0_2;
-
     sub_main_00160294(&data_00687CAC);
+    u8 * h11 = (u8 *)(&data_00687C34);
+    u8 * h4 = (u8 *)(*((s32 *)(h11 + (arg0 * 4))));
     temp_r5_p = &data_00687C34 - 15;
-    temp_r0 = (u8 *)(*((s32 *)((u8 *)(&data_00687C34) + (arg0 * 4))));
+    temp_r0 = h4;
+    s32 h0 = arg0;
+    s32 * h13 = temp_r5_p;
+    s32 * h1 = h13;
     if (temp_r0 != 0) {
+        s32 h8 = arg0;
+        s32 h6 = h8;
         temp_r0_2 = M2C_FIELD(temp_r0, u8 **, 8);
-        *(s32 *)((u8 *)temp_r5_p + (arg0 * 4)) = *(s32 *)((u8 *)temp_r5_p + (arg0 * 4)) - 1;
-        *((s32 *)((u8 *)(&data_00687C34) + (arg0 * 4))) = (s32)(temp_r0_2);
-        if (temp_r0_2 != 0) {
-            M2C_FIELD(temp_r0_2, s32 *, 4) = 0;
+        u8 * h7 = (u8 *)h1;
+        s32 * h2 = (s32 *)(h7 + (h6 * 4));
+        s32 h3 = arg0;
+        u32 h12 = *(s32 *)(h7 + (h3 * 4)) - 1;
+        *h2 = h12;
+        u8 * h5 = temp_r0_2;
+        u8 * h9 = h11 + (h0 * 4);
+        *((s32 *)(h9)) = (s32)(h5);
+        u8 * h10 = h5;
+        if (h5 != 0) {
+            M2C_FIELD(h10, s32 *, 4) = 0;
         } else {
             *((s32 *)((u8 *)(&data_00687C70) + (arg0 * 4))) = 0;
         }
     }
     _ZN2nn3nex14RecursiveMutex6UnlockEv(&data_00687CAC);
-    return temp_r5_p[arg0];
+    return h13[arg0];
 }

@@ -22,6 +22,9 @@ extern "C" int sub_main_004EA3C4(int, int, uint*);
 //! 0x004EA32C sub_main_004EA32C
 extern "C" int sub_main_004EA32C(undefined4 param_1, Unk_main_vtable_005DF560 *param_2, uint *param_3)
 {
+    Unk_main_vtable_005DF560 * h12 = param_2;
+    uint h1;
+    param_2 = h12;
     u32 uVar1;
     u32 iVar2;
     u32 iVar2_c;
@@ -33,30 +36,43 @@ extern "C" int sub_main_004EA32C(undefined4 param_1, Unk_main_vtable_005DF560 *p
     Unk_main_vtable_005DF560 * param_2_l = param_2;
     Unk_main_vtable_005DF560* a_72 = param_2_l;
     uVar7 = sub_main_003B7B10(a_72,0xb);
-    iVar2 = sub_main_004EA3C4(param_1,(int)uVar7,param_3);
-    iVar2_c = iVar2;
+    undefined4 h5 = param_1;
+    int h6 = (int)uVar7;
+    uint * h13 = param_3;
+    iVar2 = sub_main_004EA3C4(h5,h6,h13);
+    u32 h11 = iVar2;
+    iVar2_c = h11;
+    uint h0 = *param_3;
     uVar4 = 0xffffffff;
     uVar3 = 0;
-    if (IsIndexValid(0, *param_3)) {
+    if (IsIndexValid(0, h0)) {
         do {
             puVar6 = (ushort *)(iVar2_c + uVar3 * 4);
-            pUVar5 = (Unk_main_vtable_005DF560 *)(uint)*puVar6;
-            if (pUVar5 == param_2_l) {
-                return iVar2_c + uVar3 * 4;
-            }
-            if (uVar4 == 0xffffffff) {
-                uVar1 = 0;
-                if (pUVar5 != (Unk_main_vtable_005DF560 *)0x0) {
-                    uVar1 = puVar6[1];
+            uint h10 = (uint)*puVar6;
+            pUVar5 = (Unk_main_vtable_005DF560 *)h10;
+            Unk_main_vtable_005DF560 * h4 = pUVar5;
+            u32 h3 = iVar2_c;
+            if (h4 == param_2_l) {
+                uint h8 = uVar3;
+                return h3 + h8 * 4;
+            } else {
+                ushort * h7 = puVar6;
+                if (uVar4 == 0xffffffff) {
+                    uVar1 = 0;
+                    if (h4 != (Unk_main_vtable_005DF560 *)0x0) {
+                        uVar1 = h7[1];
+                    }
+                    if (h4 == (Unk_main_vtable_005DF560 *)0x0 || uVar1 == 0) {
+                        uVar4 = uVar3;
+                    }
                 }
-                if (pUVar5 == (Unk_main_vtable_005DF560 *)0x0 || uVar1 == 0) {
-                    uVar4 = uVar3;
-                }
+                s32 h9 = uVar3 + 1;
+                uVar3 = h9;
             }
-            uVar3 = uVar3 + 1;
         } while (uVar3 < *param_3);
         uVar3 = uVar4;
-        if (uVar4 != 0xffffffff) {
+        h1 = uVar4;
+        if (h1 != 0xffffffff) {
             return iVar2_c + uVar3 * 4;
         }
     }

@@ -59,6 +59,7 @@ extern "C" void sub_main_0056D6CC(Unk_MatAnim *anim, Unk_MatState **states, u16 
         }
         Unk_MatState *state = &(*states)[idx];
         const Unk_MatTrack *track = anim->m_tracks[i];
+        s32 h0 = 0;
         switch (track->m_type) {
         case 5:
             {
@@ -82,7 +83,8 @@ extern "C" void sub_main_0056D6CC(Unk_MatAnim *anim, Unk_MatState **states, u16 
                     state->m_texState.SetScale(1, value_c);
                     break;
                 case 0x19:
-                    state->m_texState.SetScale(2, value_c);
+                    Unk_MatState * h1_1 = state;
+                    h1_1->m_texState.SetScale(2, value_c);
                     break;
                 case 0x15:
                     state->m_texState.SetTrans(0, value_c);
@@ -108,17 +110,18 @@ extern "C" void sub_main_0056D6CC(Unk_MatAnim *anim, Unk_MatState **states, u16 
                     state->m_texState.GetXf(1)->m_rotate = value_c[0];
                     break;
                 case 0x1a:
-                    state->m_texState.GetXf(2)->m_rotate = value_c[0];
+                    state->m_texState.GetXf(2)->m_rotate = value_c[h0];
                     break;
                 }
                 break;
             }
         case 6:
+            const Unk_MatTrack * h1_0 = track;
             {
                 f32 value_c[1];
-                EvalTrack<1>(track, frame_l, value_c);
+                EvalTrack<1>(h1_0, frame_l, value_c);
                 const Unk_MatTexEntry *tex = GetTex(value_c[0], *textures);
-                switch (track->m_target) {
+                switch (h1_0->m_target) {
                 case 0xd:
                     state->SetTexture(0, tex->m_format, tex->m_ref[0].m_addr, tex->m_ref[0].m_size);
                     break;

@@ -10,9 +10,12 @@ static __forceinline void Request(Unk_DllField_Work591E4 *work, u8 a, u16 b, u8 
 {
     Vec3 pos;
     u16 f_in = f;
-    pos.x = (f32)(x * 18 + 9);
-    pos.y = 0.0f;
-    pos.z = (f32)(z * 18 + 9);
+    f32 x_v = (f32)(x * 18 + 9);
+    f32 y_v = 0.0f;
+    f32 z_v = (f32)(z * 18 + 9);
+    pos.x = x_v;
+    pos.y = y_v;
+    pos.z = z_v;
     sub_DllField_000988D8(work->m_sys0C->m_mgr48->m_obj1D4, a, b, c, d, e, f_in, &pos);
 }
 

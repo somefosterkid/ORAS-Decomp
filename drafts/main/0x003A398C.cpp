@@ -146,5 +146,7 @@ static u8 * sub_main_003A398C_body(u8 *arg0, u8 *arg1, s32 k0) {
 }
 
 extern "C" u8 *sub_main_003A398C(u8 *arg0, u8 *arg1) {
-    return sub_main_003A398C_body(arg0, arg1, 32);
+    u8 * h0 = arg1;
+    u8 * h1 = sub_main_003A398C_body(arg0, h0, 32);
+    return h1;
 }

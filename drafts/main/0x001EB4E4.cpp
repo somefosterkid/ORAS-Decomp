@@ -24,8 +24,14 @@ static __forceinline void Load(Unk_Work_001EB4E4 *work, void *handle, u32 index)
     }
 }
 
+static inline void Part_sub_main_001EB4E4_r(Unk_sub_main_001EB4E4_Arg0 * self) {
+    sub_00126174(0, 0, 0);
+    self->m_101cba = 1;
+    self->m_state = 5;
+}
 extern "C" s32 sub_main_001EB4E4(Unk_sub_main_001EB4E4_Arg0 *self)
 {
+    bool h0 = 0;
     switch (self->m_state) {
     case 0:
         if (!(self->m_index >= 0x20)) {
@@ -88,13 +94,19 @@ extern "C" s32 sub_main_001EB4E4(Unk_sub_main_001EB4E4_Arg0 *self)
                     self->m_state = 3;
                     break;
                 case 1:
+                    Part_sub_main_001EB4E4_r(self);
+                    return 1;
                 case 2:
+                    Part_sub_main_001EB4E4_r(self);
+                    return 1;
                 case 3:
+                    Part_sub_main_001EB4E4_r(self);
+                    return 1;
                 case 4:
+                    Part_sub_main_001EB4E4_r(self);
+                    return 1;
                 default:
-                    sub_00126174(0, 0, 0);
-                    self->m_101cba = 1;
-                    self->m_state = 5;
+                    Part_sub_main_001EB4E4_r(self);
                     return 1;
                 case 5:
                     self->m_101cb8 = 1;
@@ -122,13 +134,12 @@ extern "C" s32 sub_main_001EB4E4(Unk_sub_main_001EB4E4_Arg0 *self)
                     self->m_state = 5;
                     return 1;
                 }
-                if (result > 0) {
-                    sub_00126174(0, 0, 0);
-                    self->m_101cba = 1;
-                    self->m_state = 5;
+                if (result <= h0) {
+                    self->m_status[self->m_index] = 2;
+                } else {
+                    Part_sub_main_001EB4E4_r(self);
                     return 1;
                 }
-                self->m_status[self->m_index] = 2;
                 sub_main_001EBAEC(self, self->m_index);
                 self->m_state = 0;
             }

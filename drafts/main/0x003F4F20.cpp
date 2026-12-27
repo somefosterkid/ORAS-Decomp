@@ -85,13 +85,10 @@ extern "C" s32 sub_0014EA9C(u32 a, u32 b, u32 c);
 
 extern "C" void sub_main_003F4F20(u8 *arg0, u32 arg1) {
     u32 temp_ip;
-    u32 temp_r0;
     u32 temp_r0_2;
     u32 var_r2;
     u8 temp_r1;
-
-    s32 kept = 0;
-if (arg1 < 0xFFFFU) {
+    if (arg1 < 0xFFFFU) {
         temp_ip = M2C_FIELD(arg0, u32 *, 0xC);
         var_r2 = 0;
         while (temp_ip > var_r2) {
@@ -99,11 +96,14 @@ if (arg1 < 0xFFFFU) {
                 temp_r0_2 = (M2C_FIELD(arg0, u32 *, 8)) + (var_r2 * 0x28);
                 if (temp_r0_2 != 0) {
                     temp_r1 = M2C_FIELD(temp_r0_2, u8 *, 0x14);
-                    if ((temp_r1 != 0) && (temp_r1 != 5)) {
-                        M2C_FIELD(temp_r0_2, s8 *, 0x1C) = 4;
+                    if (temp_r1 == 0) {
+                        M2C_FIELD(temp_r0_2, s8 *, 0x1C) = 0;
+                        M2C_FIELD(temp_r0_2, s32 *, 0x20) = 0;
+                    } else if (temp_r1 == 5) {
+                        M2C_FIELD(temp_r0_2, s8 *, 0x1C) = 0;
+                        M2C_FIELD(temp_r0_2, s32 *, 0x20) = 0;
                     } else {
-                        M2C_FIELD(temp_r0_2, s8 *, 0x1C) =  kept;
-                        M2C_FIELD(temp_r0_2, s32 *, 0x20) =  kept;
+                        M2C_FIELD(temp_r0_2, s8 *, 0x1C) = 4;
                     }
                 }
             } else {

@@ -68,7 +68,8 @@ extern "C" void sub_DllBattle_00061BA0(Unk_DllBattle_61BA0_This_00061BA0 *self) 
         Unk_DllBattle_61BA0_Res_00061BA0 *res;
         s32 start;
         s32 length;
-        if (self->m_4 != 0) {
+        u8 h0 = self->m_4;
+        if (h0 != 0) {
             return;
         }
         Unk_DllBattle_61BA0_Obj_00061BA0 *obj;

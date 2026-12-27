@@ -27,17 +27,22 @@ extern "C" undefined4 sub_DllTownmap_00009F54(u8 *param_1,int param_2)
         bVar2 = false;
         bVar8 = 0xff;
         uVar9 = (u32)(*(float *)(param_1 + 0x9c) + 1.600000000e+02f);
-        uVar10 = (u32)(1.200000000e+02f - *(float *)(param_1 + 0xa0));
+        f32 h0 = 1.200000000e+02f - *(float *)(param_1 + 0xa0);
+        uVar10 = (u32)(h0);
         ua_r11 = 0xffffffff;
         uVar9 = uVar9 & 0xffff;
         uVar10 = uVar10 & 0xffff;
         for (uVar7 = 0; uVar7 < (uint)sub_DllTownmap_000003B0(*(undefined4 *)(param_1 + 0x7c)); uVar7++) {
             iVar3 = sub_DllTownmap_000003B8(*(undefined4 *)(param_1 + 0x7c),uVar7);
-            { undefined4 rc = sub_DllTownmap_000005D0(param_1); uVar4 = rc; }
-            iVar5 = sub_DllTownmap_00000950 (uVar4,0,*(undefined2 *)(iVar3 + 4),uVar9,uVar10,1);
+            {
+                undefined4 rc = sub_DllTownmap_000005D0(param_1);
+                uVar4 = rc;
+            }
+            { int rc = sub_DllTownmap_00000950 (uVar4,0,*(undefined2 *)(iVar3 + 4),uVar9,uVar10,1); iVar5 = rc; }
             bVar1 = 0;
+            int h1 = iVar3;
             if (iVar5 != 0) {
-                bVar1 = *(byte *)(iVar3 + 0xf);
+                bVar1 = *(byte *)(h1 + 0xf);
             }
             if (iVar5 != 0 && bVar1 < bVar8) {
                 ua_r11 = (uint)*(ushort *)(iVar3 + 4);
@@ -55,7 +60,10 @@ extern "C" undefined4 sub_DllTownmap_00009F54(u8 *param_1,int param_2)
             }
             if (param_2 == 0 || uVar9 == ua_r11) {
                 if (*(int **)(param_1 + 0xe8) != (int *)0x0) {
-                    { int * ha = *(int **)(param_1 + 0xe8); (**(code **)(**(int **)(param_1 + 0xe8) + 0xc))(ha); }
+                    {
+                        int * ha = *(int **)(param_1 + 0xe8);
+                        (**(code **)(**(int **)(param_1 + 0xe8) + 0xc))(ha);
+                    }
                 }
                 return 1;
             }

@@ -105,23 +105,27 @@ extern "C" u8 *sub_main_004345F0(u8 *arg0, s32 arg1, s32 arg2) {
     M2C_FIELD(temp_r0, s32 **, 0) = &data_005DB290;
     M2C_FIELD(temp_r0, s32 *, 8) = 0;
     temp_r4 = arg0 + 0x159C;
-    M2C_FIELD(arg0, s32 *, 0x1594) = 0;
+    s32 h0 = 0x1594;
+    s32 h1 = 0x1598;
+    M2C_FIELD(arg0, s32 *, h0) = 0;
     temp_r1 = arg0 + 0x1000;
-    M2C_FIELD(arg0, s32 *, 0x1598) = 0;
+    M2C_FIELD(arg0, s32 *, h1) = 0;
+    s32 h3 = 0x28A8;
     M2C_FIELD(arg0, s32 *, 0x159C) = 0;
     M2C_FIELD(temp_r1, s32 *, 0x5A0) = 0x7530;
     u8 *temp_r1_5a0 = temp_r1 + 0x5A0;
     M2C_FIELD((temp_r1_5a0), s32 *, 4) = 0;
-    u8 *temp_2aac = arg0 + 0x28A8 + 0x204;
+    u8 *temp_2aac = arg0 + h3 + 0x204;
+    s32 h2 = 0x2AAC;
     {
         s32 *at = &M2C_FIELD(arg0, s32 *, 0x2AB0);
         *at = 0;
     }
-    M2C_FIELD(arg0, s8 *, 0x2AAC) = 0;
+    M2C_FIELD(arg0, s8 *, h2) = 0;
     M2C_FIELD(arg0, s32 *, 0x2AB4) = 0;
     s32 val_2 = 0x1300;
     u8 * val = arg0 + 0x1400 + 0x1A8;
-    M2C_FIELD(arg0, s32 *, 0x28A8) = 0;
+    M2C_FIELD(arg0, s32 *, h3) = 0;
     sub_main_003016E0(val, val_2);
     sub_main_003016E0(temp_r4 + 0x1000 + 0x310, 0x200);
     return arg0;

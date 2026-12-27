@@ -1,3 +1,4 @@
+//@flags: fpreg
 //! 0x0040BC54 sub_main_0040BC54
 #include "types.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
@@ -131,6 +132,30 @@ extern "C" u32 sub_main_004E6AF0(Unk_sub_004E6AF0_Arg0 *);
 
 //! 0x0040BC54 sub_main_0040BC54
 static __forceinline s32 Call1(u8 *const &a0, u32 a1) { return sub_main_004E5FAC(a0, a1); }
+static inline void AddMoved(s32 self, u32 index, u8 *slot) {
+    s32 count = M2C_FIELD(slot, s32 *, 0x10);
+    u8 *list = slot + 8;
+    s32 out = self + 0x98;
+    for (s32 i = 0; i < count; i++) {
+        Unk_sub_00410C28_Arg0 rec;
+        Unk_sub_004E6AF0_Arg0 *e = sub_main_004E600C(sub_main_004E5FAC(list, i));
+        if (sub_main_004E6AF0(e) != 0) {
+            sub_main_00410C78(&rec);
+            sub_main_00410BBC(&rec);
+            sub_main_00410C28(&rec, index);
+            sub_main_00410C40((Unk_sub_00410C40_Arg0 *)&rec, i);
+            sub_main_00410BCC((Unk_sub_00410BCC_Arg0 *)&rec, sub_main_004E69E4(e));
+            s32 v = sub_main_004E6A90(e);
+            sub_main_00410BE8(&rec, &v);
+            sub_main_00410C58((Unk_Bits18 *)&rec, sub_main_004E5C38(&e->pad_0[0x14]));
+            sub_main_004E56B0(self, out, &rec);
+        }
+    }
+}
+static inline s32 CheckFirst(u8 *slot, u32 index) {
+    u8 *list = slot + 8;
+    return M2C_FIELD(slot, s32 *, 0x3C) != 0 ? sub_main_0040FEA0(list, index, sub_main_00414EE0(index)) : 0;
+}
 extern "C" s32 sub_main_0040BC54(s32 arg0, u32 arg1) {
     u32 arg1_c ;
     arg1_c = arg1;
@@ -155,13 +180,7 @@ extern "C" s32 sub_main_0040BC54(s32 arg0, u32 arg1) {
     temp_r4 = (u8 *) (arg0 + (arg1_c * 0x48));
     if (sub_main_004E5EE8(temp_r4 + 8) != 0) {
         sub_main_0040B558(arg0, arg1_c);
-        s32 held1 = M2C_FIELD(temp_r4, s32 *, 0x3C);
-        if (held1 == 0) {
-            var_sb = 0;
-        } else {
-            u8 * arg2_0 = temp_r4 + 8;
-            var_sb = sub_main_0040FEA0(arg2_0, arg1_c, sub_main_00414EE0(arg1_c));
-        }
+        var_sb = CheckFirst(temp_r4, arg1_c);
         temp_sl = temp_r4 + 8;
         temp_r6 = sub_main_004101BC(temp_sl, arg1_c, sub_main_00413660(arg1_c));
         temp_r6_c = temp_r6;
@@ -203,27 +222,7 @@ extern "C" s32 sub_main_0040BC54(s32 arg0, u32 arg1) {
             }
         } else {
 block_23:
-            { s32 rc = M2C_FIELD(temp_r4, s32 *, 0x10); temp_r6_2 = rc; }
-            s32 dst = arg0 + 0x98;
-            var_r4 = 0;
-            if (temp_r6_2 > 0) {
-                do {
-                    temp_r0_3 = sub_main_004E600C(Call1(temp_r4 + 8, var_r4));
-                    if (sub_main_004E6AF0(temp_r0_3) != 0) {
-                        sub_main_00410C78(&sp0);
-                        sub_main_00410BBC(&sp0);
-                        sub_main_00410C28(&sp0, arg1_c);
-                        sub_main_00410C40((Unk_sub_00410C40_Arg0 *) &sp0, var_r4);
-                        sub_main_00410BCC((Unk_sub_00410BCC_Arg0 *) &sp0, sub_main_004E69E4(temp_r0_3));
-                        sp8 = sub_main_004E6A90(temp_r0_3);
-                        sub_main_00410BE8(&sp0, &sp8);
-                        u8 *list1 = temp_r0_3->pad_0;
-                        sub_main_00410C58((Unk_Bits18 *) &sp0, sub_main_004E5C38(&list1[0x14]));
-                        sub_main_004E56B0(arg0, dst, &sp0);
-                    }
-                    var_r4 += 1;
-                } while ((s32) var_r4 < temp_r6_2);
-            }
+            AddMoved(arg0, arg1_c, temp_r4);
             var_r0 = sub_main_0040B930(arg0, arg1_c);
             if ((var_r5 = var_r0) == 0) {
                 M2C_FIELD((arg0 + arg1_c), s8 *, 6) = 0;

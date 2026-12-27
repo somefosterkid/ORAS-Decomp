@@ -45,24 +45,25 @@ extern "C" s32 sub_DllBox_00003EDC(Unk_DllBox_00003EDC_Arg0 *arg0)
     s32 index = FindSlot(state, (s16)sel->m_20, state->m_520);
     if (index == 0x1E) {
         sub_DllBox_000001D0(0x6000C, 0, -1, 0);
+        s32 ret_3 = 4;
         sub_DllBox_00011A14(state->m_000, 0x1A, &arg0->m_54, state->m_520, 0);
-        arg0->m_40 = 0x27;
-        return 4;
+        arg0->m_40 = 4;
+        return ret_3;
     }
     if (sel->m_20 == 0xFF) {
         if (sub_DllBox_00000190(sel->m_00->m_08, 3) != 0) {
             sub_DllBox_000001D0(0x6000C, 0, -1, 0);
-            s32 ret = 0x27;
+            s32 ret = 4;
             sub_DllBox_00011A14(state->m_000, 7, &arg0->m_54, state->m_520, 0);
-            arg0->m_40 = 0x27;
+            arg0->m_40 = 4;
             return ret;
         }
         Call1(&arg0->m_50->m_504, arg0->m_50->m_520, (s16)sel->m_20, sel->m_1E);
         if (sub_DllBox_00000188(state->m_520, 2) != 0) {
             sub_DllBox_000001D0(0x6000C, 0, -1, 0);
-            s32 ret_2 = 0x27;
+            s32 ret_2 = 4;
             sub_DllBox_00011A14(state->m_000, 6, &arg0->m_54, state->m_520, 0);
-            arg0->m_40 = 0x27;
+            arg0->m_40 = 4;
             return ret_2;
         }
     }

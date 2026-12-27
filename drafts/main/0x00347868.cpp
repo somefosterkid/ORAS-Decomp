@@ -125,7 +125,8 @@ extern "C" void sub_main_00347868(u8 *arg0, u8 *arg1, s32 arg2) {
         M2C_FIELD(temp_sl_2, s32 *, 4) = (s32) ahead;
         M2C_FIELD(temp_sl_2, s32 *, 8) = (s32) M2C_FIELD(arg1, s32 *, 12);
         *(u8 *)(M2C_FIELD(arg0, s32 *, 0x20) + ((s32) ((temp_r6_2 * 0x1C) + 0x10))) = 0;
-        *(s32 *)(M2C_FIELD(arg0, s32 *, 0x20) + ((temp_r6_2 * 0x1C) + 0x18)) = 0;
+        s32 * h0 = (s32 *)(M2C_FIELD(arg0, s32 *, 0x20) + ((temp_r6_2 * 0x1C) + 0x18));
+        *h0 = 0;
         M2C_FIELD(arg0, s32 *, 0x24) = (s32) (M2C_FIELD(arg0, s32 *, 0x24) + 1);
         if (M2C_FIELD(arg1, u8 *, 0xC) != 0) {
             M2C_FIELD(arg0, u32 *, 0x28) = temp_r6_2;

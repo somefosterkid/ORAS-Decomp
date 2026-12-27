@@ -55,9 +55,10 @@ extern "C" s32 sub_DllBattle_00006380(Unk_DllBattle_00006380_Work *w, s32 *seq) 
         if (w->m_94 == 0) {
             Step1(w);
         }
-        if (w->m_0->m_10->m_48 != 0) {
-            w->m_93 = 1;
-            sub_DllBattle_0003DA0C(w->m_c8);
+        Unk_DllBattle_00006380_Work * h1 = w;
+        if (h1->m_0->m_10->m_48 != 0) {
+            h1->m_93 = 1;
+            sub_DllBattle_0003DA0C(h1->m_c8);
             ++*seq_s;
         } else {
             *seq_s += 2;
@@ -70,11 +71,11 @@ extern "C" s32 sub_DllBattle_00006380(Unk_DllBattle_00006380_Work *w, s32 *seq) 
         break;
     case 2:
         if (Finish(w, seq_s)) {
-            return 1;
         }
         break;
     default:
-        return 1;
+        s32 h0 = 1;
+        return h0;
     }
-    return 0;
+    return 1;
 }

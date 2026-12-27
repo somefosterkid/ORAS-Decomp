@@ -144,9 +144,8 @@ extern "C" s32 sub_DllField_000496AC(u8 *arg0) {
     }
     if (sub_DllField_00002120(M2C_FIELD(arg0, u8 **, 0), 1) == 0 && sub_DllField_00001F18(M2C_FIELD(arg0, u8 **, 0), 0x10000000) != 0) {
         s32 sp0[15];
-        u8 *t;
         sub_DllField_00002128(M2C_FIELD(arg0, u8 **, 0), 0x10000000);
-        t = M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, u8 **, 0), u8 **, 0x8B4), u8 **, 0x18);
+        u8 *t = M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, u8 **, 0), u8 **, 0x8B4), u8 **, 0x18);
         sub_DllField_00086FA0(sp0, M2C_FIELD(t, void **, 0x7C), t, p + 0x10);
         sub_DllField_0008F530(sp0, M2C_FIELD(p, f32 *, 0x3C), M2C_FIELD(p, f32 *, 0x40));
         sub_DllField_00002118(M2C_FIELD(arg0, u8 **, 0), sp0);
@@ -158,23 +157,28 @@ extern "C" s32 sub_DllField_000496AC(u8 *arg0) {
     }
     sub_DllField_00001F00(M2C_FIELD(arg0, u8 **, 0), 0x41);
     sub_DllField_00001AB8(M2C_FIELD(arg0, u8 **, 0));
+    bool h3 = 4;
     {
         s32 spA[5];
         s32 sp18[14];
         s32 sp50[14];
         s32 sp88[15];
+        s32 h2 = spA[h3];
         u8 *obj = M2C_FIELD(arg0, u8 **, 0);
         u8 *t = M2C_FIELD(M2C_FIELD(obj, u8 **, 0x8B4), u8 **, 0x18);
-        u8 *t_18 = t + 0x18;
-        u8 * t_in = t;
+        u8 * h5 = t;
+        u8 *t_18 = h5 + 0x18;
+        u8 * t_in = h5;
         sub_DllField_0008F6EC(sp18, M2C_FIELD(t_18, void **, 0x64), t_in);
-        sub_DllField_0008F6EC(sp50, M2C_FIELD(t_18, void **, 0x7C), t);
+        s32 * h0 = &spA[2];
+        u8 * h1 = t_18;
+        sub_DllField_0008F6EC(sp50, M2C_FIELD(t_in, void **, 0x7C), h5);
         sub_DllField_00000DC0(obj, sp18);
-        sub_DllField_00086FA0(sp88, M2C_FIELD(t_18, void **, 0x7C), t, p + 0x10);
+        sub_DllField_00086FA0(sp88, M2C_FIELD(t_in, void **, 0x7C), h5, p + 0x10);
         sub_DllField_0008A710(sp88, sp50);
-        sub_DllField_0008A7D8(sp18, &spA[1], &spA[2]);
+        sub_DllField_0008A7D8(sp18, &spA[1], h0);
         sub_DllField_0008A7D8(sp50, &spA[3], &spA[4]);
-        if (spA[3] != spA[1] || spA[4] != spA[2]) {
+        if (spA[3] != spA[1] || h2 != spA[2]) {
             sub_DllField_00001D68(M2C_FIELD(arg0, u8 **, 0), 0x40);
         }
     }

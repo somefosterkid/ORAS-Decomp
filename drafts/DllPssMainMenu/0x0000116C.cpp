@@ -86,7 +86,7 @@ extern "C" s32 sub_DllPssMainMenu_000001E0(u8 *a0, Unk_main_Heap * a1);
 extern "C" s32 sub_DllPssMainMenu_000001F0(u8 *a0);
 extern "C" s32 sub_DllPssMainMenu_000001C8(void *a0, s32);
 extern "C" s32 sub_DllPssMainMenu_000001E8(void *a0, s32 a1);
-extern "C" void sub_DllPssMainMenu_000012C8(Unk_DllPssMainMenu_vtable_000033D0 *self, s32 msg, s32 arg);
+extern "C" void sub_DllPssMainMenu_000012C8(Unk_DllPssMainMenu_vtable_000033D0 *self, s32 msg, s16 arg);
 
 static __forceinline s32 Call1(u8 * const &a0, Unk_main_Heap * const &a1) { return sub_DllPssMainMenu_000001E0(a0, a1); }
 static __forceinline void Set3(Unk_DllPssMainMenu_vtable_000033D0 *o, u8 v, bool a, bool b) {
@@ -98,29 +98,30 @@ static __forceinline void Piece1(Unk_DllPssMainMenu_vtable_000033D0 *self, s32 v
 extern "C" void sub_DllPssMainMenu_0000116C(Unk_DllPssMainMenu_vtable_000033D0 *self) {
     s32 flag = sub_DllPssMainMenu_00000180();
     if (flag == 0) {
-        self->m_24 = 4;
+        { u8 st = 4; self->m_24 = st; }
         Piece1(self, 3);
         return;
     }
     if (sub_DllPssMainMenu_00000228(flag) != 0) {
-        self->m_24 = 4;
+        { u8 st = 4; self->m_24 = st; }
         sub_DllPssMainMenu_000012C8(self, 0x153, 3);
         return;
     }
     u8 *temp_r0 = M2C_FIELD(sub_DllPssMainMenu_000001D8(), u8 **, 0x1C);
     u8 *base = M2C_FIELD(temp_r0, u8 **, 0);
     u32 kind = M2C_FIELD(temp_r0, u32 *, 0x14);
-    u8 * base_in = base;
-    s32 found = sub_DllPssMainMenu_000002D8(base_in + 0x2F400 + 0x398, self->m_8.field_4);
+    u8 *table = base + 0x2F798;
+    s32 found = sub_DllPssMainMenu_000002D8(table, self->m_8.field_4);
     if (sub_DllPssMainMenu_000001F8(kind) >= 6U && found == 0) {
-        self->m_24 = 4;
+        { u8 st = 4; self->m_24 = st; }
         sub_DllPssMainMenu_000012C8(self, 0xA9, 3);
         return;
     }
     if (Call1(M2C_FIELD(sub_DllPssMainMenu_000001D8(), u8 **, 0x1C), self->m_8.field_4) == 0) {
-        self->m_24 = 4;
+        { u8 st = 4; self->m_24 = st; }
         u8 *temp_r0_2 = M2C_FIELD(sub_DllPssMainMenu_000001D8(), u8 **, 0x1C);
-        if (sub_DllPssMainMenu_000001F0(temp_r0_2) == 0) {
+        u8 * h0 = temp_r0_2;
+        if (sub_DllPssMainMenu_000001F0(h0) == 0) {
             sub_DllPssMainMenu_000012C8(self, 0xA8, 3);
         } else {
             sub_DllPssMainMenu_000012C8(self, 0xAA, 3);

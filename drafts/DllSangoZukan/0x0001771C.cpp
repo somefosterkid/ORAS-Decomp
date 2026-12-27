@@ -28,12 +28,13 @@ extern "C" void sub_DllSangoZukan_0001771C(Unk_DllSangoZukan_0001771C *self) {
             s32 startCol = !(row & 1) ? col + 21 : col - 21;
             s32 col_in1 = col;
             self_l->m_b80[index] = col_in1 * 20 - 190;
+            f32 h0 = 1.0f;
+            s32 startCol_in1 = startCol;
             f32 x = startCol * 20 - 190;
             f32 y = 110 - row * 20;
-            s32 startCol_in1 = startCol;
             self_l->m_16c8[index] = startCol_in1 >= 0 ? -1 : 1;
             SetTranslate(self_l->m_38[index], x, y, 0.0f);
-            SetScale(self_l->m_38[index], 1.0f, 1.0f);
+            SetScale(self_l->m_38[index], h0, h0);
         }
     }
 }

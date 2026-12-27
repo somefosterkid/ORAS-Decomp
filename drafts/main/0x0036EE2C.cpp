@@ -107,18 +107,20 @@ extern "C" void sub_main_0036EE2C(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, void *
     s32 arg1_in = arg1;
     sp10[0] = 0;
     Piece1(arg0, arg1_in, &sp4);
-    void * temp_r5_in = temp_r5;
     u8 * arg6_0 = arg0;
-    sub_main_001288DC(arg6_0, spC, sp4, temp_r5_in, sp10);
+    sub_main_001288DC(arg6_0, 0, sp4, temp_r5, sp10);
     if (sp10[0] > 0) {
         s32 arg3_in = arg3_c;
-        { void * rc = sub_main_00132378(temp_r5_in); temp_r6_2_p = rc; }
-        if ((temp_r5_in != 0) && (temp_r6_2_p <= arg4)) {
-            sub_main_0014B918(temp_r5_in, temp_r6, arg3_in, M2C_FIELD(arg0, s32 *, 4));
+        {
+            void * rc = sub_main_00132378(temp_r5);
+            temp_r6_2_p = rc;
+        }
+        if (temp_r5 != 0 && temp_r6_2_p <= arg4) {
+            sub_main_0014B918(temp_r5, temp_r6, arg3_in, M2C_FIELD(arg0, s32 *, 4));
             if (arg5 != 0) {
                 *(void * *)arg5 = temp_r6_2_p;
             }
         }
     }
-    Piece2(temp_r5_in);
+    Piece2(temp_r5);
 }

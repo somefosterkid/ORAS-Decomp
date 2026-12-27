@@ -89,40 +89,43 @@ extern "C" s32 sub_DllField_00000AC8(u8 *, Vec3 *);
 extern "C" s32 sub_DllField_000171A0(u8 *arg0) {
     Vec3 sp0;
     f32 temp_s0;
-    
     f32 temp_s1_2;
-    
     f32 temp_s2_2;
-    
-    
     f32 temp_s5;
+    f32 h6;
     sub_DllField_00000AC8(arg0 + 0x20, &sp0);
     sp0.z = 0.0f;
-    u8 * arg0_in_2 = arg0;
-    u8* a_72 = arg0_in_2;
+    f32 h5 = sp0.y;
+    u8* a_72 = arg0;
     f32 temp_s2 = M2C_FIELD(a_72, f32 *, 0x88) - sp0.x;
-    f32 temp_s1 = M2C_FIELD(arg0_in_2, f32 *, 0x8C) - sp0.y;
-    
-    f32 temp_s4 = M2C_FIELD((arg0_in_2 + 0x94), f32 *, 4) - sp0.y;
-    f32 temp_s3 = M2C_FIELD(arg0_in_2, f32 *, 0x94) - sp0.x;
+    f32 temp_s1 = M2C_FIELD(arg0, f32 *, 0x8C) - h5;
+    u8 * h4 = arg0;
+    f32 temp_s4 = M2C_FIELD((h4 + 0x94), f32 *, 4) - sp0.y;
+    f32 temp_s3 = M2C_FIELD(h4, f32 *, 0x94) - sp0.x;
     {
-        f32 fma3 = temp_s3 * temp_s2;
-        temp_s5 = ((fma3) + (temp_s4 * temp_s1) + (sp0.z * sp0.z)) / ((temp_s2 * temp_s2) + (temp_s1 * temp_s1) + (sp0.z * sp0.z));
+        h6 = sp0.z;
+        f32 h0 = (temp_s2 * temp_s2) + (temp_s1 * temp_s1) + (sp0.z * sp0.z);
+        f32 fma3 = temp_s2 * temp_s3;
+        temp_s5 = ((fma3) + (temp_s1 * temp_s4) + (h6 * h6)) / (h0);
     }
     {
-        f32 fma0 = temp_s2 * temp_s5;
-        temp_s2_2 = (fma0) - temp_s3;
+        temp_s2 = temp_s5 * temp_s2;
+        temp_s2_2 = (temp_s2) - temp_s3;
     }
     {
         f32 fma1 = temp_s1 * temp_s5;
         temp_s1_2 = (fma1) - temp_s4;
     }
     {
-        f32 fma2 = 0.0f * temp_s5;
-        temp_s0 = (fma2) - 0.0f;
+        h6 = 0.0f;
+        temp_s4 = h6 * temp_s5;
+        f32 h2 = temp_s4;
+        temp_s0 = (h2) - 0.0f;
     }
-    if (M2C_BITWISE(s32, sqrtf((temp_s2_2 * temp_s2_2) + (temp_s1_2 * temp_s1_2) + (temp_s0 * temp_s0))) < 0x41700000) {
+    f32 h3 = temp_s1_2;
+    if (M2C_BITWISE(s32, sqrtf((temp_s2_2 * temp_s2_2) + (h3 * h3) + (temp_s0 * temp_s0))) < 0x41700000) {
         return 1;
     }
-    return 0;
+    s32 h1 = 0;
+    return h1;
 }

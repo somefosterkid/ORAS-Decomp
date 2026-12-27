@@ -84,15 +84,24 @@ static inline u32 M2C_rev16(u32 x) { return ((x >> 8) & 0x00FF00FFU) | ((x << 8)
 
 
 
-extern "C" void sub_main_003A91C8(u8 *arg0, f32 arg_s0, f32 arg_s1) {
-    
+static inline void Part_sub_main_003A91C8(u8 *arg0, f32 arg_s0) {
     f32 temp_s0;
     f32 temp_s0_c;
+    f32 temp_s1_4;
+    f32 temp_s1_4_c;
+    temp_s1_4 = arg_s0 - M2C_FIELD(arg0, f32 *, 8);
+    temp_s1_4_c = temp_s1_4;
+    f32 ahead = M2C_FIELD(arg0, f32 *, 0);
+    f32 ahead_2 = M2C_FIELD(arg0, f32 *, 4);
+    f32 val = M2C_FIELD(arg0, f32 *, 0xC);
+    temp_s0 = arg_s0 - ahead;
+    temp_s0_c = temp_s0;
+    M2C_FIELD(arg0, f32 *, 0x20) = (f32) (sqrtf((temp_s1_4_c * temp_s1_4_c) + (((f32) (0.0f - val)) * ((f32) (0.0f - val)))) + sqrtf((((f32) (0.0f - ahead_2)) * ((f32) (0.0f - ahead_2))) + ((temp_s0_c * temp_s0_c))));
+}
+extern "C" void sub_main_003A91C8(u8 *arg0, f32 arg_s0, f32 arg_s1) {
     f32 temp_s1;
     f32 temp_s1_2;
     f32 temp_s1_3;
-    f32 temp_s1_4;
-    f32 temp_s1_4_c;
     f32 temp_s3;
     temp_s3 = arg_s0 * arg_s0;
     M2C_FIELD(arg0, f32 *, 0x10) = arg_s0;
@@ -117,12 +126,5 @@ extern "C" void sub_main_003A91C8(u8 *arg0, f32 arg_s0, f32 arg_s1) {
         M2C_FIELD(arg0, f32 *, 0) = temp_s1_3;
         M2C_FIELD(arg0, f32 *, 8) = (f32) -temp_s1_3;
     }
-    temp_s1_4 = arg_s0 - M2C_FIELD(arg0, f32 *, 8);
-    temp_s1_4_c = temp_s1_4;
-    f32 ahead = M2C_FIELD(arg0, f32 *, 0);
-    f32 ahead_2 = M2C_FIELD(arg0, f32 *, 4);
-    f32 val = M2C_FIELD(arg0, f32 *, 0xC);
-    temp_s0 = arg_s0 - ahead;
-    temp_s0_c = temp_s0;
-    M2C_FIELD(arg0, f32 *, 0x20) = (f32) (sqrtf((temp_s1_4_c * temp_s1_4_c) + (((f32) (0.0f - val)) * ((f32) (0.0f - val)))) + sqrtf((((f32) (0.0f - ahead_2)) * ((f32) (0.0f - ahead_2))) + ((temp_s0_c * temp_s0_c))));
+    Part_sub_main_003A91C8(arg0, arg_s0);
 }

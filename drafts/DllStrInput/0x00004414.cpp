@@ -54,22 +54,25 @@ static __forceinline void Search(Unk_DllStrInput_4414 *self, Unk_DllStrInput_441
 }
 
 extern "C" s32 sub_DllStrInput_00004414(Unk_DllStrInput_4414 *self) {
+    Unk_DllStrInput_4414_Obj * h10;
     Unk_DllStrInput_4414_Seq *seq = &self->m_4;
     Unk_DllStrInput_4414_State *state = self->m_64;
     switch (seq->m_1c) {
     case 0:
-        state->m_20 = 0;
+        Unk_DllStrInput_4414_State * h3 = state;
+        h3->m_20 = 0;
         seq->m_1c = 1;
     case 1:
         if (!(!IsDone(state))) {
-            seq->m_1c = 3;
+            seq->m_1c = 1;
         } else {
             Unk_DllStrInput_4414_Data *data = state->m_0;
             s32 key = data_DllStrInput_00007750[state->m_20];
             void *window = seq->m_8;
             Unk_DllStrInput_4414_Heap *heap = self->m_6c;
             for (u32 i = 0; i < 7; i++) {
-                if (data_DllStrInput_0000740C[i].m_0 == key) {
+                s32 h8 = key;
+                if (data_DllStrInput_0000740C[i].m_0 == h8) {
                     data->m_28 = sub_DllStrInput_00000410(data_DllStrInput_0000740C[i].m_4);
                     sub_DllStrInput_00000418(window, heap, data->m_28, 0);
                     Unk_DllStrInput_4414_Params params;
@@ -89,17 +92,24 @@ extern "C" s32 sub_DllStrInput_00004414(Unk_DllStrInput_4414 *self) {
     case 2:
         {
             Unk_DllStrInput_4414_Data *data = state->m_0;
-            void *window = seq->m_8;
             Unk_DllStrInput_4414_Heap *heap = self->m_6c;
+            void *window = seq->m_8;
+            Unk_DllStrInput_4414_Seq * h0 = seq;
+            Unk_DllStrInput_4414_State * h6 = state;
             if (sub_DllStrInput_00000428(window, &data->m_20)) {
-                sub_DllStrInput_00000430(window, data->m_28);
+                u32 h2 = data->m_28;
+                sub_DllStrInput_00000430(window, h2);
                 Unk_DllStrInput_4414_Obj *obj = (Unk_DllStrInput_4414_Obj *)sub_DllStrInput_000001A8(sizeof(Unk_DllStrInput_4414_Obj), heap);
                 if (obj) {
-                    obj = sub_DllStrInput_00000438(obj, data->m_20, heap);
+                    u32 h9 = data->m_20;
+                    obj = sub_DllStrInput_00000438(obj, h9, heap);
                 }
-                data->m_1c = obj;
-                Search(self, state, seq);
-                Unk_DllStrInput_4414_Data *done = state->m_0;
+                h10 = obj;
+                data->m_1c = h10;
+                Unk_DllStrInput_4414_State * h1 = state;
+                Unk_DllStrInput_4414_State * h4 = h6;
+                Search(self, h4, h0);
+                Unk_DllStrInput_4414_Data *done = h1->m_0;
                 delete done->m_1c;
                 sub_DllStrInput_000002E8(done->m_20);
             }
@@ -118,7 +128,8 @@ extern "C" s32 sub_DllStrInput_00004414(Unk_DllStrInput_4414 *self) {
             seq->m_1c = 5;
             break;
         case 2:
-            sub_DllStrInput_00000458(state->m_0->m_18, 0);
+            u32 h5 = state->m_0->m_18;
+            sub_DllStrInput_00000458(h5, 0);
             sub_DllStrInput_00000460(sub_DllStrInput_00000448());
             sub_DllStrInput_00000228(0x6000C, 0, -1, 0);
             state->m_24 = 1;

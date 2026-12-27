@@ -111,7 +111,7 @@ extern "C" s32 sub_DllKawaigari_00012EE4(KgImage *dst, KgImage *src, KgPoint16 p
                     u32 fy = y & 0x7ff;
                     u32 top = (0x800 - fx) * p[0] + fx * p[1];
                     u32 bottom = (0x800 - fx) * p[width] + fx * p[width + 1];
-                    *out++ = (top * (0x800 - fy) + bottom * fy + 0x200000) >> 22;
+                    *out++ = (top * (0x800 - fy) + fy * bottom + 0x200000) >> 22;
                 }
                 x += colX_in;
                 y += colY;

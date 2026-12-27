@@ -79,13 +79,12 @@ static __forceinline void MakeRot(Vec3 *out, const Vec3 *v, f32 angle) {
 }
 
 extern "C" void sub_DllField_000A25E4(Unk_DllField_000A25E4 *self, void *target, s32 checkFront, f32 limit) {
+    f32 frac;
     if (target == 0) {
         return;
     }
-    
     Vec3 pos;
     Vec3 targetPos;
-    
     sub_DllField_00000D98(self->m_C, &pos.x);
     sub_DllField_00000D98(target, &targetPos.x);
     Vec3 dir;
@@ -111,15 +110,13 @@ extern "C" void sub_DllField_000A25E4(Unk_DllField_000A25E4 *self, void *target,
         }
         Vec3 targetFront;
         sub_DllField_00001378(target, &targetFront);
-        
         for (s32 i = 0; i < 2; i++) {
-            
             Vec3 back;
             NegVec(back, move);
             f32 t = Acos(back.x * targetFront.x + back.y * targetFront.y + back.z * targetFront.z) * 1.27323949f;
             s32 n = (s32)t;
             f32 whole = (f32)n;
-            f32 frac = t - whole;
+            frac = t - whole;
             f32 half = whole + 0.49f;
             f32 turn = half * 0.785398185f;
             if (first) {
@@ -128,9 +125,7 @@ extern "C" void sub_DllField_000A25E4(Unk_DllField_000A25E4 *self, void *target,
                 }
                 SetVec(move, dir.x, dir.y, dir.z);
                 first = false;
-                
             } else {
-
                 if (frac > 0.49f) {
                     f32 angle = turn;
                     if (targetFront.z * back.x - targetFront.x * back.z < 0.0f) {
@@ -146,7 +141,6 @@ extern "C" void sub_DllField_000A25E4(Unk_DllField_000A25E4 *self, void *target,
                 }
                 break;
             }
-            
         }
         sub_DllField_0008F9DC(self->m_C, &move, &move);
         sub_DllField_00001F88(self->m_C, &move);

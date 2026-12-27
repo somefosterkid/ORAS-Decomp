@@ -118,7 +118,6 @@ extern "C" void sub_main_00166704(u8 *arg0, s32 arg1, s32 arg2) {
     u32 var_r8;
     u8 *temp_r0;
     u8 *temp_r0_3;
-
     temp_r0 = M2C_FIELD(arg0, u8 **, 0x104);
     if (temp_r0 == 0) {
         goto block_3;
@@ -135,9 +134,10 @@ block_5:
     if (arg1 == 0) {
         goto block_22;
     }
+    u16 h0 = M2C_FIELD(arg0, u16 *, 0xF8);
     temp_r4 = arg1 + 1;
     temp_sb = temp_r4 * 2;
-    if (temp_sb <= (u32) M2C_FIELD(arg0, u16 *, 0xF8)) {
+    if (temp_sb <= (u32) h0) {
         goto block_22;
     }
     M2C_FIELD(M2C_FIELD(arg0, u8 **, 0), s32 (**)(u8 *), 0x80)(arg0);

@@ -199,15 +199,17 @@ extern "C" s32 sub_DllPuzzle_0000B564(u8 *arg0) {
             sub_DllPuzzle_00000238(temp_r7, 1.0f);
             sub_DllPuzzle_00000240(temp_r7);
             M2C_FIELD(temp_r6, s32 *, 0x10) = 0;
-            temp_r7_2 = M2C_FIELD(temp_r6, u8 **, 8);
-            sub_DllPuzzle_00000248(temp_r7_2, temp_r8, 0, 0, -1, 0);
-            sub_DllPuzzle_00000250(temp_r8, M2C_FIELD(temp_r7_2, s32 *, 0x1D0), 0);
-            sub_DllPuzzle_00000258(temp_r8, M2C_FIELD(temp_r7_2, void **, 0x1D0), 1);
-            sub_DllPuzzle_00000250(temp_r8, M2C_FIELD(temp_r7_2, s32 *, 0x1DC), 0);
-            sub_DllPuzzle_00000258(temp_r8, M2C_FIELD(temp_r7_2, void **, 0x1DC), 2);
-            sub_DllPuzzle_00000190(temp_r8, M2C_FIELD(temp_r7_2, s32 *, 0x1D0), 1, -1);
-            M2C_FIELD(temp_r6, u8 *, 0x14) = 1U;
-            sub_DllPuzzle_00000180(M2C_FIELD(temp_r6, u8 **, 8));
+            u8 * h0 = temp_r6;
+            temp_r7_2 = M2C_FIELD(h0, u8 **, 8);
+            void * h1 = temp_r8;
+            sub_DllPuzzle_00000248(temp_r7_2, h1, 0, 0, -1, 0);
+            sub_DllPuzzle_00000250(h1, M2C_FIELD(temp_r7_2, s32 *, 0x1D0), 0);
+            sub_DllPuzzle_00000258(h1, M2C_FIELD(temp_r7_2, void **, 0x1D0), 1);
+            sub_DllPuzzle_00000250(h1, M2C_FIELD(temp_r7_2, s32 *, 0x1DC), 0);
+            sub_DllPuzzle_00000258(h1, M2C_FIELD(temp_r7_2, void **, 0x1DC), 2);
+            sub_DllPuzzle_00000190(h1, M2C_FIELD(temp_r7_2, s32 *, 0x1D0), 1, -1);
+            M2C_FIELD(h0, u8 *, 0x14) = 1U;
+            sub_DllPuzzle_00000180(M2C_FIELD(h0, u8 **, 8));
         }
 block_17:
         var_r4 += 1;

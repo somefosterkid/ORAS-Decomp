@@ -118,10 +118,13 @@ static __forceinline void Step1(MoveModelBase *self, const Vec3 *moveDir, Vec3 *
         outZero->z = 0.0f;
     }
 }
-extern "C" void sub_main_004E2928(MoveModelBase *self, const Vec3 *moveDir, Vec3 *outStep, Vec3 *outDir, Vec3 *outZero, s32 unused_6, Vec3 *outCopy)
-{
-    Vec3 *outZero_c = outZero;
+static inline void Part_sub_main_004E2928(MoveModelBase *self, const Vec3 *moveDir, Vec3 *outStep, Vec3 *outDir, Vec3 *outCopy, Vec3 *outZero_c) {
     Vec3 pos;
     Vec3 * arg1_4 = outCopy;
     Step1(self, moveDir, outStep, outZero_c, arg1_4, outDir, pos, self);
+}
+extern "C" void sub_main_004E2928(MoveModelBase *self, const Vec3 *moveDir, Vec3 *outStep, Vec3 *outDir, Vec3 *outZero, s32 unused_6, Vec3 *outCopy)
+{
+    Vec3 pos;
+    Part_sub_main_004E2928(self, moveDir, outStep, outDir, outCopy, outZero);
 }

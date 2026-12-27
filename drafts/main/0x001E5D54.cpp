@@ -76,7 +76,8 @@ extern "C" s32 sub_main_001E5D54(Unk_sub_main_001E5D54_Self *self, Unk_sub_main_
     case 4:
         *sub_main_003FE270(self->m_24, self->m_20) = self->m_28;
         if (self->m_28 == 0) {
-            self->m_1c->m_b7c = self->m_2c.m_14b;
+            Unk_sub_main_001E5D54_Obj * h0 = self->m_1c;
+            h0->m_b7c = self->m_2c.m_14b;
             self->m_1c->m_ae1 = 1;
             sub_main_001E400C(self->m_1c, Max(self->m_2c.m_0->m_8, self->m_2c.m_4->m_8));
         }

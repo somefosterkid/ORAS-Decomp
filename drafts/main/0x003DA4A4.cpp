@@ -88,7 +88,7 @@ extern "C" void sub_main_003DA4A4(u8 *param_1,int param_2,u8 *param_3,uint param
     iVar4 = sub_main_001235A8(0x1c,uStack_3c);
     if (iVar4 != 0) {
         int arg1_0 = iVar4;
-        uVar6 = sub_main_001129FC(arg1_0,uStack_3c);
+        uVar6 = sub_main_001129FC(arg1_0,(s8)uStack_3c);
     }
     *(undefined4 *)(param_1 + 0x270) = uVar6;
     if (!(!param_5_c)) {
@@ -126,9 +126,10 @@ extern "C" void sub_main_003DA4A4(u8 *param_1,int param_2,u8 *param_3,uint param
     }
     p_data_003DA8801 = &data_003DA880;
     uVar6 = (*p_data_003DA8801);
-    cVar3 = *(char *)(param_3_c72 + 0x8b);
+    u8 * h0 = param_3_c72;
+    cVar3 = *(char *)(h0 + 0x8b);
     iStack_34 = param_1;
-    iStack_2c = param_3_c72;
+    iStack_2c = h0;
     switch (cVar3) {
     case '\x01':
         iVar4 = *(int *)(param_1 + 0x20);
@@ -152,10 +153,12 @@ extern "C" void sub_main_003DA4A4(u8 *param_1,int param_2,u8 *param_3,uint param
         *(undefined4 *)(param_1 + 0x280) = uVar6_t3;
         break;
     case '\x04':
-        uVar7 = *(uint *)(*(int *)(param_1 + 0x20) + 0xa8);
+        int h2 = *(int *)(param_1 + 0x20);
+        u8 * h1 = param_1 + 0x2b;
+        uVar7 = *(uint *)(h2 + 0xa8);
         *(uint *)(*(int *)(param_1 + 0x20) + 0xa8) = uVar7 | 0x20000;
         *(uint *)(*(int *)(param_1 + 0x20) + 0xa8) = uVar7 | 0x20100;
-        *(undefined1 *)(param_1 + 0x2b) = 1;
+        *(undefined1 *)(h1) = 1;
         uVar6 = sub_main_003C79E0(piVar10[9]);
         uVar6_t3 = uVar6;
         *(undefined4 *)(param_1 + 0x280) = uVar6_t3;
@@ -168,11 +171,11 @@ extern "C" void sub_main_003DA4A4(u8 *param_1,int param_2,u8 *param_3,uint param
         param_1_t->m_2b = 1;
         break;
     }
-    if ((*(uint *)(param_3_c72 + 0xa0) & 2) != 0) {
+    if ((*(uint *)(h0 + 0xa0) & 2) != 0) {
         *(undefined1 *)(param_1 + 0x2a) = 1;
         *(uint *)(*(int *)(param_1 + 0x20) + 0xa8) = *(uint *)(*(int *)(param_1 + 0x20) + 0xa8) | 1;
         iVar4 = *(int *)(param_1 + 0x20);
-        uVar6 = sub_main_004034F4(*(undefined4 *)(param_3_c72 + 0x7c));
+        uVar6 = sub_main_004034F4(*(undefined4 *)(h0 + 0x7c));
         iVar4_in = iVar4;
         bVar1_t36 = bVar1;
         a_39 = uVar6;
@@ -180,7 +183,8 @@ extern "C" void sub_main_003DA4A4(u8 *param_1,int param_2,u8 *param_3,uint param
         *(undefined1 *)(iVar4_in + 10) = (undefined1)(uStack_48[0] >> 16);
     }
     iVar4 = 0;
-    if (*(char *)(*(int *)(param_1 + 0x80) + 0x18) != '\0') {
+    u32 h3 = *(int *)(param_1 + 0x80) + 0x18;
+    if (*(char *)(h3) != '\0') {
         afret1 = sub_main_004D38E0(*(int *)(param_1 + 0x80),0);
         iVar4 = sub_main_00153310(afret1);
     }

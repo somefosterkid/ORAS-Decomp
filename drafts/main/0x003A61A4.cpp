@@ -98,13 +98,15 @@ extern "C" s32 sub_main_003A61A4(Unk_main_vtable_005DE3CC *self, u8 *arg1, s32 a
         self->m_94 = 1;
     }
     if (self->m_3e != 0) {
-        self->m_2d = 1;
+        { u8 st = 1; self->m_2d = st; }
         self->m_94 = 1;
         return 4;
     }
     temp_r1 = self->m_24 + 1;
+    u8 h2 = self->m_23;
     self->m_24 = temp_r1;
-    u32 rhs = (u32) self->m_23;
+    u32 rhs = (u32) h2;
+    u8 * h4 = arg1;
     if (!((u32) temp_r1 <= rhs)) {
         self->m_24 = 0;
         temp_r1_2 = sub_main_003A6FD4(self, &sp0);
@@ -114,7 +116,28 @@ extern "C" s32 sub_main_003A61A4(Unk_main_vtable_005DE3CC *self, u8 *arg1, s32 a
             {
                 f32 *at = &M2C_FIELD(self, f32 *, 0x68);
             }
-            { s32 w0 = (s32) self->m_40.m_4[0]; s32 w1 = (s32) self->m_40.m_4[1]; s32 w2 = (s32) self->m_40.m_4[2]; s32 w3 = (s32) self->m_40.m_4[3]; s32 w4 = (s32) self->m_40.m_4[4]; s32 w5 = (s32) self->m_40.m_4[5]; s32 w6 = (s32) self->m_40.m_4[6]; s32 w7 = (s32) self->m_40.m_4[7]; s32 w8 = (s32) self->m_40.m_4[8]; self->m_68.m_4[0] = w0; self->m_68.m_4[1] = w1; self->m_68.m_4[2] = w2; self->m_68.m_4[3] = w3; self->m_68.m_4[4] = w4; self->m_68.m_4[5] = w5; self->m_68.m_4[6] = w6; self->m_68.m_4[7] = w7; self->m_68.m_4[8] = w8; }
+            {
+                s32 w1 = (s32) self->m_40.m_4[1];
+                s32 w2 = (s32) self->m_40.m_4[2];
+                s32 w3 = (s32) self->m_40.m_4[3];
+                s32 w4 = (s32) self->m_40.m_4[4];
+                s32 w5 = (s32) self->m_40.m_4[5];
+                s32 w6 = (s32) self->m_40.m_4[6];
+                s32 w7 = (s32) self->m_40.m_4[7];
+                s32 w8 = (s32) self->m_40.m_4[8];
+                s32 w0 = (s32) self->m_40.m_4[0];
+                self->m_68.m_4[0] = w0;
+                u32 * h1 = self->m_68.m_4;
+                self->m_68.m_4[1] = w1;
+                h1[2] = w2;
+                u32 * h0 = h1;
+                h1[3] = w3;
+                h1[4] = w4;
+                h1[5] = w5;
+                h1[6] = w6;
+                h1[7] = w7;
+                h0[8] = w8;
+            }
             temp_r0 = self->m_68.m_0;
             if (temp_r0 != 0xBE00) {
                 if (temp_r0 == 0xBE01) {
@@ -125,11 +148,11 @@ extern "C" s32 sub_main_003A61A4(Unk_main_vtable_005DE3CC *self, u8 *arg1, s32 a
 block_9:
             self->m_21 += 1;
             self->m_22 += 1;
-            var_r0 = 2;
             {
                 s8 *at_2 = &M2C_FIELD(arg1, s8 *, 0);
                 *at_2 = 1;
             }
+            var_r0 = 2;
 block_10:
             self->m_2d = var_r0;
         } else {
@@ -137,7 +160,7 @@ block_10:
             if (self->m_3c == 0) {
                 goto block_14;
             }
-            M2C_FIELD(arg1, s8 *, 0) = 1;
+            M2C_FIELD(h4, s8 *, 0) = 1;
             self->m_2d = 6;
         }
         self->m_94 = 1;

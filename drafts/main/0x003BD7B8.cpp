@@ -109,10 +109,11 @@ extern "C" const u8 *sub_main_003BD7B8(u8 *self, const u8 *stream, u8 *table, s3
         M2C_FIELD(entry, s32 *, 8) = RecordAt(table, *stream++);
         s32 rate = (s8) *stream++;
         M2C_FIELD(entry, f32 *, 0x1C) = (f32) rate * 0.1f;
-for (s32 j = 0;;) {
-M2C_FIELD(entry + j * 4, s32 *, 0xC) = RecordAt(table, *stream++);
+        for (s32 j = 0; ; ) {
+            M2C_FIELD(entry + j * 4, s32 *, 0xC) = RecordAt(table, *stream++);
             j++;
-            if (j >= 3) {
+            if (j < 3) {
+            } else {
                 break;
             }
         }

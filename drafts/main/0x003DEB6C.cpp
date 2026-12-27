@@ -73,7 +73,8 @@ extern "C" void sub_main_003DEB6C(Unk_Event_003DEB6C *self, Unk_FSSys2 *sys)
             break;
         }
         total = self->m_28->m_78[0] + self->m_28->m_88[0];
-        if (self->m_2c->m_00 == 1) {
+        Unk_Entries_003DEB6C * h0 = self->m_2c;
+        if (h0->m_00 == 1) {
             if (self->m_2c->m_07 != 1) {
                 for (u32 i = 0; i < self->m_2c->m_07 - 1; i++) {
                     total += self->m_28->m_78[i + 1] + self->m_28->m_88[i + 1];
@@ -87,22 +88,24 @@ extern "C" void sub_main_003DEB6C(Unk_Event_003DEB6C *self, Unk_FSSys2 *sys)
         count = 10;
     } else if (score >= 1800.0f) {
         count = 9;
-    } else if (score >= 1400.0f) {
+    } else if (!(score >= 1400.0f)) {
+        if (score >= 1050.0f) {
+            count = 7;
+        } else if (score >= 750.0f) {
+            count = 6;
+        } else if (score >= 500.0f) {
+            count = 5;
+        } else if (score >= 300.0f) {
+            count = 4;
+        } else if (score >= 150.0f) {
+            count = 3;
+        } else if (score >= 50.0f) {
+            count = 2;
+        } else if (score >= 0.0f) {
+            count = 1;
+        }
+    } else {
         count = 8;
-    } else if (score >= 1050.0f) {
-        count = 7;
-    } else if (score >= 750.0f) {
-        count = 6;
-    } else if (score >= 500.0f) {
-        count = 5;
-    } else if (score >= 300.0f) {
-        count = 4;
-    } else if (score >= 150.0f) {
-        count = 3;
-    } else if (score >= 50.0f) {
-        count = 2;
-    } else if (score >= 0.0f) {
-        count = 1;
     }
     u32 chance = 0;
     switch (self->m_28->m_9c) {

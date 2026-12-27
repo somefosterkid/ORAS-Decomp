@@ -86,7 +86,7 @@ typedef s64 M2C_UNK64;
 extern "C" s32 sub_DllDendouPC_000001B8(s32, s16);
 extern "C" s32 sub_DllDendouPC_000001C0(...);
 extern "C" s32 sub_DllDendouPC_000001C8(int, int, int, s32);
-extern "C" s32 sub_DllDendouPC_000001D0(s32, s32, int, int, int);
+extern "C" s32 sub_DllDendouPC_000001D0(s16, s32, int, int, int);
 extern "C" Unk_DllBattle_Obj8 *sub_DllDendouPC_000001D8(s32, int);
 extern "C" s32 sub_DllDendouPC_000001E0(Unk_DllBattle_Obj8* pane, u32 id, f32 v);
 extern "C" s32 sub_DllDendouPC_000015D8(u8 *, u8);
@@ -120,7 +120,7 @@ extern "C" s32 sub_DllDendouPC_000007CC(Unk_DllDendouPC_flow_000007CC_A0 *arg0) 
         M2C_FIELD(M2C_FIELD(((u8 *)arg0), u8 **, 0), s16 *, 2) = 0;
         arg0->m_20 = 7;
         s32 ret_2 = 2;
-        sub_DllDendouPC_000001C0(2, 0, 8, 0);
+        sub_DllDendouPC_000001C0(4, 0, 8, 0);
         arg0->m_24 = 1;
         return ret_2;
     case 2:
@@ -137,7 +137,7 @@ extern "C" s32 sub_DllDendouPC_000007CC(Unk_DllDendouPC_flow_000007CC_A0 *arg0) 
                 s32 val = 0x6002E;
                 sub_DllDendouPC_000001C8(val, 0, -1, 0);
             }
-            (*(s16 *)&arg0->m_1a) = 1;
+            ((*(s16 *)&arg0->m_1a)) = 1;
             (*(s16 *)&arg0->m_18) = 0x38;
             temp_r4 = *temp_r5_2;
             {

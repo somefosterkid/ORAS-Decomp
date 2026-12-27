@@ -11,15 +11,17 @@ extern int * data_006172DC;
 //! 0x00388D58 sub_main_00388D58
 extern "C" void sub_main_00388D58(int *param_1, int param_2, int param_3, float in_s0)
 {
+  int param_3_c7;
   int iVar4;
   int *piVar2;
   int *piVar3;
   int iVar5;
 
   
-  piVar2 = (int *)(**(code **)(*param_1 + 0x24))(param_1);
+  piVar2 = (int *)(**(code **)( * ( u8 * * ) param_1 + 0x24))(param_1);
   int *piVar1;
-    piVar1 = (int *)&data_006172DC;
+    int** p_data_006172DC70 = &data_006172DC;
+    piVar1 = (int *)&(*p_data_006172DC70);
   int kHeld0 = 0;
   if (piVar2 != 0) {
     piVar3 = (int *)(**(code **)(*piVar2 + 8))(piVar2);
@@ -34,7 +36,9 @@ LAB_00388b24:
   
   int k59 = 0x16c;
   
-  iVar4 = param_3 * 0x58 + k59 + iVar5;
+  param_3_c7 = param_3;
+  
+  iVar4 = param_3_c7 * 0x58 + k59 + iVar5;
   if (*(float *)(iVar4 + 0x18) != in_s0) {
     *(float *)(iVar4 + 0x18) = in_s0;
     *(undefined1 *)(iVar4 + 0x24) = 1;

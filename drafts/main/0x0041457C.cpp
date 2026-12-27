@@ -3,7 +3,7 @@
 #include "types.h"
 #include "main/Unk_main_FileStream_0041457C.h"
 
-extern "C" s32 sub_main_00414050(u16 *dst, s32 cap, s32 quiet, u32 a1, u32 a2);
+extern "C" s32 sub_main_00414050(u16 *dst, s32 cap, u8 quiet, u32 a1, u32 a2);
 extern "C" u16 *sub_main_001003CC(u16 *dst, const u16 *src);
 extern "C" u32 sub_main_001003E8(const u16 *s);
 extern "C" void sub_main_0041351C(u16 *dst, s32 cap, u32 a1, u32 a2);

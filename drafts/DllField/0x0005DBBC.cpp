@@ -95,23 +95,17 @@ extern "C" s32 sub_DllField_00003180(...);
 
 
 
-//! DllField:0x0005DBBC sub_DllField_0005DBBC
 extern "C" s32 sub_DllField_0005DBBC(s32 arg0, u8 *arg1) {
-    s32 *temp_r0_2;
     s32 *var_r4;
-    s32 temp_r0;
     s32 temp_r6;
     u8 temp_r7;
     u8 *temp_r5;
-
     temp_r7 = (u8) M2C_FIELD(arg1, s32 *, 4);
     temp_r5 = M2C_FIELD(M2C_FIELD(sub_DllField_00001048(), u8 **, 0xC), u8 **, 0x48);
     temp_r6 = M2C_FIELD(M2C_FIELD(temp_r5, u8 **, 0x60), s32 *, 0x18);
     var_r4 = (__typeof__(var_r4))(void*)new ((Unk_main_Heap*)(sub_DllField_00000C18(temp_r6))) Unk_DllUSGymFighting_vtable_00001154((void*)(sub_DllField_00000C18(temp_r6)));
     sub_DllField_00000C28(temp_r6, var_r4);
-    
-    s32 * var_r4_t4 = var_r4;
-    s32 * var_r4_t4_t2 = var_r4_t4;
-    sub_DllField_00003180(var_r4_t4_t2, temp_r5, temp_r7);
+    s32 * arg3_0 = var_r4;
+    sub_DllField_00003180(arg3_0, temp_r5, temp_r7);
     return 0;
 }

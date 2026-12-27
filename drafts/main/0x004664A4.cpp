@@ -89,16 +89,18 @@ extern "C" void sub_main_004664A4(u8 *arg0, u32 arg1, u32 arg2) {
     u32 var_r2;
     u32 var_r3;
     u32 var_r3_2;
-
+    s32 h2 = 0x20;
+    s32 h1 = 2;
+    s32 h0 = 1;
     var_r2 = arg2;
     var_r3 = 0;
     if (arg1 != 0) {
         goto block_2;
     }
-    var_r3 = M2C_FIELD(arg0, s32 *, 4) & 1;
+    var_r3 = M2C_FIELD(arg0, s32 *, 4) & h0;
     goto block_14;
 block_2:
-    if (arg1 != 1) {
+    if (arg1 != h0) {
         goto block_4;
     }
     var_r3_2 = M2C_FIELD(arg0, s32 *, 4) << 0x1E;
@@ -135,7 +137,7 @@ block_14:
     if (var_r3 != 0) {
         goto block_55;
     }
-        var_ip = M2C_FIELD(arg0, f32 *, 4);
+    var_ip = M2C_FIELD(arg0, f32 *, 4);
     if (var_r2 != -1U) {
         goto block_17;
     }
@@ -144,7 +146,7 @@ block_17:
     if (arg1 == 0) {
         goto block_23;
     }
-    if (!(var_ip & 1)) {
+    if (!(var_ip & h0)) {
         goto block_21;
     }
     if (var_r2 > (u32) ((u32) (var_ip << 0x17) >> 0x1D)) {
@@ -153,12 +155,12 @@ block_17:
     var_ip = ROTATE_RIGHT(ROTATE_RIGHT(var_ip, 9) + 0x20000000, 0x17);
     M2C_FIELD(arg0, s32 *, 4) = var_ip;
 block_21:
-    if (arg1 == 1) {
+    if (arg1 == h0) {
         goto block_29;
     }
     goto block_24;
 block_23:
-    var_ip = (var_ip & ~0x1C0) | 1 | (0x1C0 & (var_r2 << 6));
+    var_ip = (var_ip & ~0x1C0) | h0 | (0x1C0 & (var_r2 << 6));
     M2C_FIELD(arg0, s32 *, 4) = var_ip;
 block_24:
     if (!(var_ip & 2)) {
@@ -175,7 +177,7 @@ block_27:
     }
     goto block_30;
 block_29:
-    var_ip = (var_ip & ~0xE00) | 2 | (0xE00 & (var_r2 << 9));
+    var_ip = (var_ip & ~0xE00) | h1 | (0xE00 & (var_r2 << 9));
     M2C_FIELD(arg0, s32 *, 4) = var_ip;
 block_30:
     if (!(var_ip & 4)) {
@@ -193,7 +195,7 @@ block_33:
     goto block_36;
 block_35:
     var_ip = (var_ip & ~0x7000) | 4 | (0x7000 & (var_r2 << 0xC));
-    M2C_FIELD(arg0, s32 *, 4) = var_ip;
+    M2C_FIELD(arg0, s32 *, 4) = (s16)var_ip;
 block_36:
     if (!(var_ip & 8)) {
         goto block_39;
@@ -224,7 +226,7 @@ block_45:
     if (arg1 == 5) {
         goto block_47;
     }
-    var_r1 = var_ip;
+    var_r1 = (u8)var_ip;
     goto block_48;
 block_47:
     goto block_56;
@@ -232,7 +234,7 @@ block_48:
     goto block_50;
 block_49:
     var_r1 = (var_ip & ~0x1C0000) | 0x10 | (0x1C0000 & (var_r2 << 0x12));
-    M2C_FIELD(arg0, s32 *, 4) = var_r1;
+    M2C_FIELD(arg0, s32 *, 4) = (s16)var_r1;
 block_50:
     if (!(var_r1 & 0x20)) {
         goto block_55;
@@ -249,6 +251,7 @@ block_54:
 block_55:
     return;
 block_56:
-    var_r1_2 = (var_ip & ~0xE00000) | 0x20 | (0xE00000 & (var_r2 << 0x15));
+    u32 h3 = var_r2;
+    var_r1_2 = (u16)((var_ip & ~0xE00000) | h2) | (0xE00000 & (h3 << 0x15));
     goto block_54;
 }

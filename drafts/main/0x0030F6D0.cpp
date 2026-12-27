@@ -9,12 +9,12 @@ extern "C" void sub_main_0030F76C(nw::gfx::ResMode *self);
 //! 0x0030F6D0 sub_main_0030F6D0
 extern "C" void sub_main_0030F6D0(nw::gfx::ResMode *self, s32 mode) {
     s32 mode_c82 = mode;
-    s32 mode_c = mode_c82;
-    self->m_Data->m_Mode = mode_c;
+    mode = mode_c82;
+    self->m_Data->m_Mode = mode;
     nw::gfx::ModeTargetRef ref = sub_main_004B94C8(self);
     u32 bit2[6] = { 0, 1, 0, 0, 1, 1 };
-    ref.m_Target->SetModeBit2(bit2[mode_c]);
+    ref.m_Target->SetModeBit2((s8)bit2[mode]);
     u32 bit24[6] = { 0, 0, 0, 1, 0, 1 };
-    ref.m_Target->SetModeBit24(bit24[mode_c]);
+    ref.m_Target->SetModeBit24(bit24[mode]);
     sub_main_0030F76C(self);
 }

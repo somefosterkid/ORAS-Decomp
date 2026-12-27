@@ -24,7 +24,7 @@ static __forceinline s64 GetFileSize(const s32 &id)
     }
     return data_DllTitle_00022DA0.m_slots[id].m_60;
 }
-static __forceinline undefined4 Step1(s8 param_2, u8 *param_1, uint param_3) {
+static __forceinline undefined4 Step1(u8 *param_1, s8 param_2, uint param_3) {
     uint param_3_s = param_3;
     uint uVar1;
     undefined4 uVar2;
@@ -85,7 +85,7 @@ static __forceinline undefined4 Step1(s8 param_2, u8 *param_1, uint param_3) {
                     *at_1 = *(int *)(param_1 + 0x68) + 1;
                 }
                 u8 * param_1_in = param_1;
-                int held1 = *(int *)(param_1_in + 0x68);
+                u8 held1 = *(int *)(param_1_in + 0x68);
                 if (held1 == 0x10) {
                     *(undefined4 *)(param_1_in + 0x68) = 0;
                 }
@@ -100,6 +100,6 @@ static __forceinline undefined4 Step1(s8 param_2, u8 *param_1, uint param_3) {
 extern "C" undefined4 sub_DllTitle_000139A0(u8 *param_1,int param_2,uint param_3)
 {
     uint arg1_2 = param_3;
-    return Step1(param_2, param_1, arg1_2);
+    return Step1(param_1, param_2, arg1_2);
 }
 

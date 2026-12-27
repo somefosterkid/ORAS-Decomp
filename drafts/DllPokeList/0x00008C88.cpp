@@ -34,8 +34,10 @@ static __forceinline void Step1(Unk_DllPokeList_ListParam *p, PokeListWork * &w,
 }
 extern "C" void sub_DllPokeList_00008C88(PokeListCursor *m, Unk_DllPokeList_ListParam *p)
 {
+    void *part;
     Unk_DllPokeList_ListParam *p_s = p;
-    sub_DllPokeList_00007DAC(m->m_24->m_3c, p_s->m_00);
+    Unk_DllPokeList_ListParam * h2 = p_s;
+    sub_DllPokeList_00007DAC(m->m_24->m_3c, h2->m_00);
     sub_DllPokeList_000037F8(m, p);
     {
         PokeListWork *w = m->m_24;
@@ -59,8 +61,10 @@ extern "C" void sub_DllPokeList_00008C88(PokeListCursor *m, Unk_DllPokeList_List
             sub_DllPokeList_0000029C(&w->m_14, sub_DllPokeList_000001A4(&w->m_3c->m_c, 0), 0x15b);
             u32 value = p->m_08;
             s32 h = sub_DllPokeList_000003E4(&w->m_14, 1);
-            sub_DllPokeList_000005B4(w->m_8->m_4, value, h);
-            sub_DllPokeList_000006CC(&w->m_14, sub_DllPokeList_000001A4(&w->m_3c->m_c, 0), 0x9e, h);
+            PokeListMsgData * h0 = w->m_8->m_4;
+            sub_DllPokeList_000005B4(h0, value, h);
+            s32 h1 = h;
+            sub_DllPokeList_000006CC(&w->m_14, sub_DllPokeList_000001A4(&w->m_3c->m_c, 0), 0x9e, h1);
         } else {
             sub_DllPokeList_000001CC(&w->m_14, sub_DllPokeList_000001A4(&w->m_3c->m_c, 0), 0x15b);
         }
@@ -74,7 +78,7 @@ extern "C" void sub_DllPokeList_00008C88(PokeListCursor *m, Unk_DllPokeList_List
             if (i == 0) {
                 sub_DllPokeList_00000484(w->m_58, on ^ 1);
             }
-            void *part = w->m_3c->m_c.m_20[i];
+            part = w->m_3c->m_c.m_20[i];
             if (part != 0) {
                 if (on) {
                     sub_DllPokeList_000004BC(part);

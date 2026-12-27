@@ -3,9 +3,11 @@
 #include "Unk_FloatCurve.h"
 
 typedef Unk_CurveKeyHermite64 Key;
+typedef Unk_FloatCurve<Key> Curve;
 
 static __forceinline f32 Value(const Unk_FloatCurveBase* curve, const Key* key) {
-    return (f32)key->value * curve->valueScale + curve->valueOffset;
+    f32 offset = curve->valueOffset;
+    return (f32)key->value * curve->valueScale + offset;
 }
 
 static __forceinline f32 Frame(const Unk_FloatCurveBase* curve, const Key* key) {
@@ -30,13 +32,12 @@ static __forceinline void SetHermite(Unk_FloatSegment* segment, f32 start, f32 e
     f32 difference = v0 - v1;
     f32 length = end - start;
     f32 inverse = 1.0f / length;
-    segment->coef[2] = (-2.0f * length * m0 - 3.0f * difference - length * m1) * (inverse * inverse);
+    f32 rhs = length;
+segment->coef[2] = (-2.0f * rhs * m0 - 3.0f * difference - length * m1) * (inverse * inverse);
     segment->coef[3] = (2.0f * difference + length * m0 + length * m1) * (inverse * inverse * inverse);
 }
 
-//! 0x00544978 sub_main_00544978
-extern "C" bool sub_main_00544978(Unk_FloatSegment* segment, const Unk_FloatCurve<Key>* curve, const Key* key, f32 offset,
-                              f32 frame) {
+extern "C" bool sub_main_00544978(Unk_FloatSegment* segment, const Curve* curve, const Key* key, f32 offset, f32 frame) {
     const Key* next = key - 1;
     f32 base = curve->startFrame;
     f32 start = base - Frame(curve, key) + offset;
@@ -46,10 +47,8 @@ extern "C" bool sub_main_00544978(Unk_FloatSegment* segment, const Unk_FloatCurv
     }
     segment->key = next;
     switch (curve->interpolation) {
-    case 0:
-    {
-        const Key* first = key;
-        f32 v0 = Value(curve, first);
+    case 0: {
+        f32 v0 = Value(curve, key);
         segment->startFrame = start;
         segment->coef[1] = 0.0f;
         segment->coef[2] = 0.0f;

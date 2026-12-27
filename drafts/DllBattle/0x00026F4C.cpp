@@ -123,32 +123,34 @@ extern "C" int sub_DllBattle_00026F4C(BtlServerFlow *flow, Unk_DllBattle_PokePar
     BtlActEntry *list[4];
     if (i != 3 && !FlagGet(poke->m_166, 10) && poke->m_20c == 0x1f) {
         u8 id = poke->m_19;
-        u32 num = 0;
+        i = 0;
         for (u32 j = 0; j < 3; j++) {
             u32 other = data_DllBattle_000DB28A[j];
             if (other != waza) {
                 BtlActEntry *act = FindPartner(flow, id, other);
-                list[num] = act;
+                list[i] = act;
                 if (act) {
-                    if (++num >= 4) {
+                    if (++i >= 4) {
                         break;
                     }
                 }
             }
         }
-        if (num != 0) {
+        u8 h1 = i;
+        u8 h0 = (u8)h1;
+        if (h0 != 0) {
             {
-                Unk_DllBattle_PokeParam *target = FirstActor(flow, list, num);
+                Unk_DllBattle_PokeParam *target = FirstActor(flow, list, i);
                 targetId = target->m_19;
                 FlagSet(poke->m_166, 10);
                 target->m_20c = id;
                 target->m_20a = waza;
             }
             const s32 &k = 0x480;
-            u8 targetId_in = targetId;
-            sub_DllBattle_0007132C(flow->m_cmd, 0x6a, k, id, targetId_in, 0xffff0000);
+            targetId = targetId;
+            sub_DllBattle_0007132C(flow->m_cmd, 0x6a, k, id, targetId, 0xffff0000);
             BtlServerFlow *owner = flow;
-            BtlActEntry *next = FindPoke(owner, targetId_in, true);
+            BtlActEntry *next = FindPoke(owner, targetId, true);
             if (next && !next->m_done) {
                 sub_DllBattle_00070548(owner, next, 0);
             }

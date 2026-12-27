@@ -48,7 +48,7 @@ extern "C" int sub_DllField_00049A70(FieldTween *self)
     f32 dy = sub_DllField_00000E20(n) * 18 + (y1 - y0);
     {
         f32 ty = p->m_22 + dy;
-        sub_DllField_0008F530(&a, (f32)p->m_1e * ((f32) (p->m_20 + dx)) / (f32)p->m_1c, (f32)p->m_1e * ty / (f32)p->m_1c);
+        sub_DllField_0008F530(&a, ((f32) (p->m_20 + dx)) * (f32)p->m_1e / (f32)p->m_1c, (f32)p->m_1e * ty / (f32)p->m_1c);
     }
     sub_DllField_00002118(self->m_0, &a);
     if (sub_DllField_00002120(self->m_0, 1) == 0 && sub_DllField_00001F18(self->m_0, 0x10000000) != 0) {

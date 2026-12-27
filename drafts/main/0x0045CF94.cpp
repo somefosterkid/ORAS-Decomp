@@ -1,3 +1,4 @@
+//@flags: O2
 //! 0x0045CF94 sub_main_0045CF94
 #include "types.h"
 
@@ -29,7 +30,6 @@ extern "C" void sub_main_0045CF94(u8 *param_1,undefined4 param_2,int param_3)
                 *puVar3 = uVar1;
                 if (*puVar5 < uVar1) {
                     *puVar5 = uVar1;
-                    return;
                 }
             }
             break;
@@ -61,25 +61,24 @@ extern "C" void sub_main_0045CF94(u8 *param_1,undefined4 param_2,int param_3)
                 *puVar3 = uVar1;
                 if (*puVar5 < uVar1) {
                     *puVar5 = uVar1;
-                    return;
                 }
             }
-            break;
+            return;
         }
     case 3:
         param_1_c = param_1_c + uVar4 * 2;
         puVar3 = (ushort *)(param_1_c + 0x1dc);
         uVar1 = *puVar3;
         puVar5 = (ushort *)(param_1_c + 0x1e0);
-        if (uVar1 < 9999) {
-            *puVar3 = uVar1 + 1;
-            ushort uVar1_in = uVar1;
-            if (*puVar5 < (ushort)(uVar1_in + 1)) {
-                *puVar5 = uVar1_in + 1;
-            }
+        if (uVar1 >= 9999) {
             return;
         }
-        break;
+        *puVar3 = uVar1 + 1;
+        ushort uVar1_in = uVar1;
+        if (*puVar5 < (ushort)(uVar1_in + 1)) {
+            *puVar5 = uVar1_in + 1;
+        }
+        return;
     case 4:
         {
             u8 *base = param_1_c + uVar4 * 2;

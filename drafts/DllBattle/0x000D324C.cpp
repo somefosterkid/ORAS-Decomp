@@ -81,7 +81,7 @@ typedef s64 M2C_UNK64;
 #define M2C_TAS_B(a) (0)
 
 
-extern "C" u8 sub_DllBattle_00001D68(s32);
+extern "C" s8 sub_DllBattle_00001D68(s32);
 
 extern s32 data_DllBattle_00002320;
 extern s32 data_DllBattle_000DA270;
@@ -103,32 +103,39 @@ typedef unsigned long long undefined8;
 extern u8 data_000D32F8[];
 extern u8 data_000D3300[];
 extern "C" s32 sub_DllBattle_000D324C(u8 * arg0, s32 arg1) {
+    u8 * h6 = arg0;
     s32 var_r0;
     u32 var_r0_2;
     u8 var_r5;
     s32 *temp_r3;
-    u8 * arg0_l = arg0;
+    u8 * arg0_l = h6;
+    u8 * h0 = (u8 *)(&data_DllBattle_000DA270);
     var_r0_2 = 0;
 loop_1:
-    temp_r3 = (s32 *)((u8 *)(&data_DllBattle_000DA270) + (var_r0_2 * 0x10));
+    u8 * h3 = h0;
+    temp_r3 = (s32 *)(h3 + (var_r0_2 * 0x10));
     if (M2C_FIELD(temp_r3, u8 *, 0) == arg1) {
         var_r5 = var_r0_2;
         goto block_5;
     }
     if (M2C_FIELD(temp_r3, u8 *, 0x10) == arg1) {
-        var_r5 = var_r0_2 + 1;
+        s32 h2 = (s16)(var_r0_2 + 1);
+        s32 h5 = h2;
+        var_r5 = h5;
 block_5:
-        if ((u32) var_r5 < 6U) {
+        u32 h4 = (u32) var_r5;
+        if ((s32)h4 < (s32)6U) {
             goto block_6;
         }
         goto block_9;
     }
     var_r0_2 += 2;
-    if (var_r0_2 >= 6U) {
+    u32 h1 = var_r0_2;
+    if (h1 >= 6U) {
         var_r5 = 8;
 block_6:
         s32* p_data_DllBattle_0000232032 = &data_DllBattle_00002320;
-        if (!(((u32) var_r5 < 7U) && (M2C_FIELD(((u8 *)&(*p_data_DllBattle_0000232032) + (M2C_FIELD(arg0_l, u8 *, 0xD6) * 0x1518) + (M2C_FIELD(arg0_l, u8 *, 0xD7) * 0x168) + var_r5), u8 *, 1) == sub_DllBattle_00001D68(M2C_FIELD(arg0_l, s32 *, 0xF0))))) {
+        if (!(((u32) var_r5 < 7U) && (M2C_FIELD(((u8 *)&(*p_data_DllBattle_0000232032) + (M2C_FIELD(arg0_l, u8 *, 0xD6) * 0x1518) + (M2C_FIELD(arg0_l, u8 *, 0xD7) * 0x168) + var_r5), u8 *, 1) == (u8)sub_DllBattle_00001D68(M2C_FIELD(arg0_l, s32 *, 0xF0))))) {
 block_9:
             var_r0 = 0;
         } else {

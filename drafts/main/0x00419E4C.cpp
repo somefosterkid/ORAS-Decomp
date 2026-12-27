@@ -90,10 +90,16 @@ extern "C" void sub_main_00419E4C(MessageTagFit *self, void *arg1, s32 type)
     u16 *str = self->m_text->m_str;
     while (*str != 0) {
         if (*str == 0x10) {
-            if (TagGroup(str) == 0xBD && TagIndex(str) == 6) {
-                FitWidthTag(self, str);
+            if (TagGroup(str) == 0xBD) {
+                if (TagIndex(str) == 6) {
+                    FitWidthTag(self, str);
+                    str = (u16 *)sub_main_0014E040(str);
+                } else {
+                    str = (u16 *)sub_main_0014E040(str);
+                }
+            } else {
+                str = (u16 *)sub_main_0014E040(str);
             }
-            str = (u16 *)sub_main_0014E040(str);
         } else {
             str++;
         }

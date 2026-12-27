@@ -36,6 +36,8 @@ static __forceinline f32 Advance(f32 from, f32 size, f32 scale)
 
 extern "C" void sub_main_00337D64(nw::font::TextWriter *self, const Unk_FontGlyph *glyph, f32 x)
 {
+  f32 x_l = x;
+    nw::font::TextWriter * h1 = self;
     f32 y = self->mCursorY - glyph->m_13 * self->mScaleY;
     f32 halfX = self->mScaleX * 0.5f;
     f32 halfY = self->mScaleY * 0.5f;
@@ -45,15 +47,16 @@ extern "C" void sub_main_00337D64(nw::font::TextWriter *self, const Unk_FontGlyp
     f32 bottom = (glyph->m_a - (glyph->m_e + glyph->m_7) - 0.5f) / glyph->m_a;
     nw::font::DispStringBuffer *buffer = self->mStringBuffer;
     if (buffer != 0) {
+        u32 h5 = buffer->m_capacity;
         f32 width = (glyph->m_4.m_1 + 1.0f) * self->mScaleX;
-        f32 height = (-1.0f - glyph->m_7) * self->mScaleY;
         u32 index = buffer->m_count;
-        if (buffer->m_capacity > index) {
+        f32 height = (-1.0f - glyph->m_7) * self->mScaleY;
+        if (h5 > index) {
             buffer->m_count = index + 1;
             nw::font::GlyphRecord *record = GetGlyph(self->mStringBuffer, index);
             record->m_width = width;
             record->m_height = height;
-            record->m_x = x - halfX;
+            record->m_x = x_l - halfX;
             record->m_y = y - halfY;
             record->m_colorStart = self->mTextColors[0];
             record->m_colorEnd = self->mTextColors[1];
@@ -69,23 +72,25 @@ extern "C" void sub_main_00337D64(nw::font::TextWriter *self, const Unk_FontGlyp
     f32 width = glyph->m_4.m_1 + 0.5f;
     f32 height = glyph->m_7 + 0.5f;
     {
-        f32 x1 = x + width * self->mScaleX;
+        f32 x1 = x_l + width * self->mScaleX;
         f32 y0 = y - halfY;
         f32 y1 = y + height * self->mScaleY;
         SetPosition(vertices[0], x1, y0);
-        SetPosition(vertices[1], ((f32) (x - halfX)), y0);
-        SetPosition(vertices[2], ((f32) (x - halfX)), y1);
+        SetPosition(vertices[1], ((f32) (x_l - halfX)), y0);
+        SetPosition(vertices[2], ((f32) (x_l - halfX)), y1);
         SetPosition(vertices[3], x1, y1);
     }
     vertices[0].m_color = self->mVertexColors[0];
     vertices[1].m_color = self->mVertexColors[1];
     vertices[2].m_color = self->mVertexColors[2];
     vertices[3].m_color = self->mVertexColors[3];
-    vertices[0].m_u = right;
+    f32 h4 = right;
+    vertices[0].m_u = h4;
     vertices[0].m_v = top;
     vertices[1].m_u = left;
     vertices[1].m_v = top;
-    vertices[2].m_u = left;
+    f32 h3 = left;
+    vertices[2].m_u = h3;
     vertices[2].m_v = bottom;
     vertices[3].m_u = right;
     vertices[3].m_v = bottom;
@@ -97,13 +102,14 @@ extern "C" void sub_main_00337D64(nw::font::TextWriter *self, const Unk_FontGlyp
             const u8 *image = glyph->m_0;
             load = Exchange(self->mDrawer->m_loadedImage, image);
         } else {
-            texture = glyph->m_14->m_0;
+            const Unk_FontGlyph * h0 = glyph;
+            texture = h0->m_14->m_0;
             if (texture == 0) {
                 sub_main_00154E2C(1, &texture);
-                glyph->m_14->m_0 = texture;
+                h0->m_14->m_0 = texture;
                 load = true;
             } else {
-                load = glyph->m_12 != 0;
+                load = h0->m_12 != 0;
             }
         }
         sub_main_00140A38(0xDE1, texture);
@@ -111,8 +117,8 @@ extern "C" void sub_main_00337D64(nw::font::TextWriter *self, const Unk_FontGlyp
             sub_main_00339EF8(glyph->m_8, glyph->m_a, glyph->m_10, glyph->m_0, self->mFont->GetTextureWrap(), self->mFont->GetTextureFilter());
         }
     }
-    if (self->mDrawer->m_depth != self->mCursorZ) {
-        sub_main_0050C1B0(self->mDrawer, self->mCursorZ);
+    if (h1->mDrawer->m_depth != h1->mCursorZ) {
+        sub_main_0050C1B0(h1->mDrawer, h1->mCursorZ);
     }
     sub_main_0050B4D0(6, 0, 4);
 }

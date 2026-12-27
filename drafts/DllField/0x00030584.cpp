@@ -91,40 +91,34 @@ extern "C" s32 sub_DllField_00030670(u8 *, u8 *, s32, s32);
 
 
 #include "DllField/FieldSysChain.h"
+static inline bool IsModelReady(u8 *arg0, u32 idx) {
+    u32 n = sub_DllField_00001BE8((&M2C_FIELD(arg0, u8 ***, 0x40))[idx]);
+    for (u32 i = 0; i < n; i++) {
+        u8 **m = (&M2C_FIELD(arg0, u8 ***, 0x40))[idx];
+        if (M2C_FIELD(*m, s32 (**)(u8 **, u32), 0x60)(m, i) == 0) { return false; }
+    }
+    return true;
+}
 extern "C" s32 sub_DllField_00030584(u8 *arg0, u8 *arg1, s32 arg2, s32 arg3) {
-    s32 temp_r0;
-    s32 temp_r4;
-    u32 temp_r0_2;
-    u32 var_r4;
-    u8 **temp_r0_3;
-    u8 **temp_r0_4;
-    u8 *temp_r8;
-
-    temp_r0 = M2C_FIELD(arg0, s32 *, 0x28);
-    temp_r8 = M2C_FIELD(arg1, u8 **, 0x48);
-    if (!(temp_r0 == 0)) {
-      if (temp_r0 == 1) goto block_7;
-      if (!(temp_r0 != 2)) {
+    u8 *mgr = M2C_FIELD(arg1, u8 **, 0x48);
+    s32 step = M2C_FIELD(arg0, s32 *, 0x28);
+    bool done = false;
+    switch (step) {
+    case 0:
+        done = sub_DllField_00030670(arg0, arg1, arg2, arg3) == 1;
+        if (done) { sub_DllField_00000328(0xA00A0, 0, -1, 0); }
+        break;
+    case 1:
+        done = IsModelReady(arg0, 0);
+        if (done) {
+        s32 scene = M2C_FIELD(((FieldMgr48 *) mgr)->Get100(), s32 *, 0x34);
+        M2C_FIELD(*M2C_FIELD(arg0, u8 ***, 0x40), s32 (**)(u8 **, s32), 0x1C)(M2C_FIELD(arg0, u8 ***, 0x40), 0);
+        sub_DllField_00001BF0(scene, M2C_FIELD(arg0, u8 ***, 0x40));
+        }
+        break;
+    case 2:
         return 1;
-      }
-      goto block_14;
     }
-    if (sub_DllField_00030670(arg0, arg1, arg2, arg3) != 1) goto block_14;
-    sub_DllField_00000328(0xA00A0, 0, -1, 0);
-    goto block_13;
-block_7:
-    for (u32 j = 0; j < 1; j++) {
-      temp_r0_2 = sub_DllField_00001BE8((&M2C_FIELD(arg0, u8 ***, 0x40))[j]);
-      for (var_r4 = 0; var_r4 < temp_r0_2; var_r4++) {
-        temp_r0_3 = (&M2C_FIELD(arg0, u8 ***, 0x40))[j];
-        if (M2C_FIELD(*temp_r0_3, s32 (**)(u8 **, u32), 0x60)(temp_r0_3, var_r4) == 0) return 0;
-    }
-    }
-    temp_r4 = M2C_FIELD(((FieldMgr48 *) temp_r8)->Get100(), s32 *, 0x34);
-    M2C_FIELD(*(M2C_FIELD(arg0, u8 ***, 0x40)), s32 (**)(u8 **, s32), 0x1C)((M2C_FIELD(arg0, u8 ***, 0x40)), 0);
-    sub_DllField_00001BF0(temp_r4, M2C_FIELD(arg0, u8 ***, 0x40));
-block_13:
-    M2C_FIELD(arg0, s32 *, 0x28) = (s32) (M2C_FIELD(arg0, s32 *, 0x28) + 1);
-block_14:
+    if (done) { M2C_FIELD(arg0, s32 *, 0x28) = M2C_FIELD(arg0, s32 *, 0x28) + 1; }
     return 0;
 }

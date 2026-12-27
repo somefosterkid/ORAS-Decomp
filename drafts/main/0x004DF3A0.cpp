@@ -34,11 +34,12 @@ static void sub_main_004DF3A0_body(MoveModelBase *self, const Vec3 *moveDir, Vec
 }
 
 extern "C" void sub_main_004DF3A0(MoveModelBase *self, const Vec3 *moveDir, Vec3 *outStep, Vec3 *outDir, Vec3 *outZero) {
-  Vec3 *outStep_c = outStep;
-  MoveModelBase * self_l = self;
-  Vec3 * outStep_l = outStep_c;
-  Vec3 * outDir_l = outDir;
-  Vec3 * outZero_l = outZero;
-    const Vec3 *moveDir_c = moveDir;
-    sub_main_004DF3A0_body(self_l, moveDir_c, outStep_l, outDir_l, outZero_l, 0);
+    Vec3 * const &outZero_ref = outZero;
+    
+    MoveModelBase * self_l = self;
+    Vec3 * outStep_l = outStep;
+    Vec3 * outDir_l = outDir;
+    Vec3 * outZero_l = outZero_ref;
+    
+    sub_main_004DF3A0_body(self_l, moveDir, outStep_l, outDir_l, outZero_l, 0);
 }

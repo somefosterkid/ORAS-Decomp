@@ -41,16 +41,19 @@ static __forceinline void Settle(Unk_main_struct_00349DEC *s, f32 cur, f32 diff,
 
 static __forceinline void Part1(Unk_main_struct_00349DEC *obj1, f32 val_2, f32 cur_1, f32 val_1) { obj1 -> m_c4 = ( cur_1 < val_1 ) ? val_1 : val_2 ; }
 extern "C" void sub_main_0034A2DC(Unk_main_struct_00349DEC *arg0) {
+    f32 h1;
     u32 frames;
     f32 start;
     f32 cur;
-    f32 diff;
-    frames = arg0->m_ac;
     f32 kept1 = 0.0f;
+    f32 diff;
+    f32 start_in;
+    frames = arg0->m_ac;
+    f32 h5 = kept1;
     if (!(arg0->m_b0 > frames)) {
         {
             f32 *g_c8 = &arg0->m_c8;
-            (*g_c8) = kept1;
+            (*g_c8) = h5;
             arg0->m_a9 = 0;
             arg0->m_cc = 0;
             arg0->m_c4 = arg0->m_b4;
@@ -59,18 +62,29 @@ extern "C" void sub_main_0034A2DC(Unk_main_struct_00349DEC *arg0) {
     }
     frames = frames + 1;
     start = arg0->m_c4;
+    f32 h11 = (f32) frames;
+    f32 h7 = (f32) frames;
     arg0->m_ac = frames;
-    u32 frames_in = frames;
+    f32 h0 = arg0->m_b8;
     f32 k = 0.5f;
-    cur = arg0->m_b8 + ((arg0->m_bc + arg0->m_c0 * k * ((f32) frames_in)) * ((f32) frames_in));
-    diff = cur - start;
-    arg0->m_c4 = cur;
+    f32 h12 = arg0->m_c0;
+    h12 = h12 * k;
+    f32 h3 = arg0->m_bc + (h11) * (h12);
+    cur = h0 + ((h7) * (h3));
+    f32 h13 = cur;
+    diff = h13 - start;
+    arg0->m_c4 = h13;
     arg0->m_c8 = diff;
-    f32 start_in = start;
+    k = start;
+    start_in = k;
+    h12 = arg0->m_94;
+    f32 h2 = arg0->m_94;
     if (!(!(arg0->m_94 > start_in) && !(arg0->m_98 < start_in))) {
     } else {
-        if (arg0->m_94 > cur || arg0->m_98 < cur) {
-            if (arg0->m_a0 != 0) {
+        h1 = h12;
+        if (h2 > h13 || arg0->m_98 < h13) {
+            s32 h10 = arg0->m_a0;
+            if (h10 != 0) {
                 sub_main_00349E78(arg0);
                 arg0->m_a9 = 2;
                 return;
@@ -78,9 +92,12 @@ extern "C" void sub_main_0034A2DC(Unk_main_struct_00349DEC *arg0) {
             arg0->m_c8 = kept1;
             arg0->m_a9 = 0;
             arg0->m_cc = 0;
-            Part1(arg0, arg0->m_98, cur, arg0->m_94);
+            kept1 = arg0->m_98;
+            Part1(arg0, kept1, h13, h1);
             return;
         }
     }
-    Settle(arg0, cur, diff, start);
+    f32 h8 = h13;
+    f32 h4 = h8;
+    Settle(arg0, h4, diff, k);
 }

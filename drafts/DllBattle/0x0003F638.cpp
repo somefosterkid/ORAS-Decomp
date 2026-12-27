@@ -91,35 +91,33 @@ extern "C" s32 sub_DllBattle_0005CC30(u8 *);
 
 extern s32 data_DllBattle_00109364;
 
+static inline void Part_sub_DllBattle_0003F638(s32 arg1, u8 *temp_r4_c) {
+    sub_DllBattle_0005BC68(temp_r4_c);
+    M2C_FIELD(temp_r4_c, s8 *, 8) = 0;
+    M2C_FIELD(temp_r4_c, s8 *, 0x1CD) = 0;
+    M2C_FIELD(temp_r4_c, s32 *, 0x1C8) = arg1;
+}
 //! DllBattle:0x0003F638 sub_DllBattle_0003F638
 extern "C" void sub_DllBattle_0003F638(u8 *arg0, s32 arg1, s32 arg2, s8 arg3, s32 arg4) {
-    s32 arg2_c = arg2;
     int k28 = 0x190;
-    
-    
     s8 arg3_c = arg3;
+    s32 arg2_c = arg2;
     u8 *temp_r0;
     u8 *temp_r4;
-    u8 *temp_r4_c;
-
     s32* p_data_DllBattle_0010936436 = &data_DllBattle_00109364;
-
     if (M2C_FIELD(&(*p_data_DllBattle_0010936436), s32 *, 0x64) != 0xAD2) {
-        M2C_FIELD(&(*p_data_DllBattle_0010936436), s32 *, 0x64) = 0xAD2;
+        s32 const &c0 = 0xAD2; M2C_FIELD(&(*p_data_DllBattle_0010936436), s32 *, 0x64) = c0;
     }
     temp_r0 = arg0 + 0x400;
     M2C_FIELD(temp_r0, s32 *, 0x36C) = arg1;
     M2C_FIELD((temp_r0 + 0x36C), s32 *, 4) = arg4;
     temp_r4 = M2C_FIELD(arg0, u8 **, k28);
-    temp_r4_c = temp_r4;
-    sub_DllBattle_0005BC68(temp_r4_c);
-    M2C_FIELD(temp_r4_c, s8 *, 8) = 0;
-    M2C_FIELD(temp_r4_c, s8 *, 0x1CD) = 0;
-    M2C_FIELD(temp_r4_c, s32 *, 0x1C8) = arg1;
-    M2C_FIELD(temp_r4_c, s8 *, 0x1CC) = arg3_c;
+    u8 *temp_r4_c = temp_r4;
+    Part_sub_DllBattle_0003F638(arg1, temp_r4_c);
+    { s8 *g_1cc = &M2C_FIELD(temp_r4_c, s8 *, 0x1CC); (*g_1cc) = arg3_c;
     M2C_FIELD(temp_r4_c, s8 *, 0x1D0) = 1;
     M2C_FIELD(temp_r4_c, s32 *, 0x1D4) = arg2_c;
     sub_DllBattle_0004DE0C(temp_r4_c + 0x144, temp_r4_c + 0x1C8);
     sub_DllBattle_0004DCB4(temp_r4_c + 0x144);
-    sub_DllBattle_0005CC30(M2C_FIELD(arg0, u8 **, 0x190));
+    sub_DllBattle_0005CC30(M2C_FIELD(arg0, u8 **, 0x190)); }
 }

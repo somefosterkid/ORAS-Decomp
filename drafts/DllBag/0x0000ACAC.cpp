@@ -15,16 +15,8 @@ extern "C" void sub_DllBag_0000CA08(DllBagListHost *, u16);
 extern "C" void sub_DllBag_0000CA88(DllBagSelectSelf *);
 extern "C" void sub_DllBag_0000CC90(DllBagListHost *, s32, s32 *);
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-extern "C" void sub_DllBag_0000ACAC(DllBagSelectSelf *self, s32 step) {
-    u8 *self_t = (u8 *)self;
+static inline void Part_sub_DllBag_0000ACAC(DllBagSelectSelf *self, s32 step, u8 *self_t, DllBagSelectCtx *panel, DllBagFlagBlock *blk) {
     s32 i;
-    DllBagSelectCtx *panel = self->m_58;
-    sub_DllBag_0000C104(self, self->m_8.m_34);
-    DllBagListHost *cur = panel->m_0;
-    u16 id = (u16)self->m_8.m_34;
-    sub_DllBag_000001C0(cur->m_8, 1, id + 5, 0);
-    sub_DllBag_000001C8(cur->m_8, 1, id, 1, 1);
-    DllBagFlagBlock *blk = &self->m_8;
     DllBagFlagBlock *blk_s = blk;
     s32 idx = sub_DllBag_000004E0(self->m_8.m_0->m_38);
     do {
@@ -56,4 +48,15 @@ extern "C" void sub_DllBag_0000ACAC(DllBagSelectSelf *self, s32 step) {
     sub_DllBag_0000CA88(self);
     sub_DllBag_0000C0A0(self);
     sub_DllBag_00000268(0x60006, 0, -1, 0);
+}
+extern "C" void sub_DllBag_0000ACAC(DllBagSelectSelf *self, s32 step) {
+    u8 *self_t = (u8 *)self;
+    DllBagSelectCtx *panel = self->m_58;
+    sub_DllBag_0000C104(self, self->m_8.m_34);
+    DllBagListHost *cur = panel->m_0;
+    u16 id = (u16)self->m_8.m_34;
+    sub_DllBag_000001C0(cur->m_8, 1, id + 5, 0);
+    sub_DllBag_000001C8(cur->m_8, 1, id, 1, 1);
+    DllBagFlagBlock *blk = &self->m_8;
+    Part_sub_DllBag_0000ACAC(self, step, self_t, panel, blk);
 }

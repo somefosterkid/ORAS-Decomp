@@ -110,7 +110,8 @@ static inline void Change(Unk_DllField_E74C *self, const s32 &mode) {
     }
 }
 extern "C" s32 sub_DllField_0000E74C(u8 *arg0, s32 arg1) {
-    Unk_DllField_E74C *arg0_t = (Unk_DllField_E74C *)arg0;
+  u8 * arg0_l = arg0;
+    Unk_DllField_E74C *arg0_t = (Unk_DllField_E74C *)arg0_l;
     u32 arg1_t = (u32)arg1;
     u32 i;
     if (arg0_t->m_78) {

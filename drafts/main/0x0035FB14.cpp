@@ -73,18 +73,22 @@ extern "C" void sub_main_0035FB14(Unk_main_0035FB14Obj *self)
     for (u32 i = 0; i < 20; i++) {
         Unk_main_0035FB14Rec *rec = &self->m_48[i];
         const Unk_data_0057BA44 *entry = &data_0057BA44[i];
-        sub_main_004C9138(self->m_c, entry->m_4)->m_b4 = 0xff;
         const Unk_data_0057BA44 * entry_in = entry;
+        sub_main_004C9138(self->m_c, entry->m_4)->m_b4 = 0xff;
         const s32 held1 = M2C_FIELD(entry_in, const s32 *, 8);
         sub_main_004C9138(self->m_c, held1)->m_b4 = 0xff;
         s32 first = M2C_FIELD(entry, const s32 *, 0);
+        const Unk_data_0057BA44 * h2 = entry;
         if (rec->m_c == 0 || rec->m_c == 1 || rec->m_c == 6) {
             SetVisible(sub_main_004C9138(self->m_c, first), false);
         } else {
+            void * h0 = self->m_c;
+            s32 h1 = true ? 1 : 0;
             {
-                Unk_main_0035FB14Pane *pane = sub_main_004C9138(self->m_c, first);
-                pane->m_b7 = (u8)((pane->m_b7 & 0xFE) | (true ? 1 : 0));
+                Unk_main_0035FB14Pane *pane = sub_main_004C9138(h0, first);
+                pane->m_b7 = (u8)((pane->m_b7 & 0xFE) | (h1));
             }
+            const Unk_data_0057BA44 * h3 = entry;
             if (rec->m_c == 2) {
                 SetVisible(sub_main_004C9138(self->m_c, entry->m_4), true);
                 SetVisible(sub_main_004C9138(self->m_c, M2C_FIELD(entry, const s32 *, 8)), false);
@@ -95,7 +99,7 @@ extern "C" void sub_main_0035FB14(Unk_main_0035FB14Obj *self)
                 SetColor(0, sub_main_004C8A18(self->m_c, entry->m_4), 0, 0, 0x40);
             } else {
                 SetVisible(sub_main_004C9138(self->m_c, entry->m_4), false);
-                SetVisible(sub_main_004C9138(self->m_c, M2C_FIELD(entry, const s32 *, 8)), true);
+                SetVisible(sub_main_004C9138(self->m_c, M2C_FIELD(h3, const s32 *, 8)), true);
                 const s32 held1 = M2C_FIELD(entry, const s32 *, 8);
                 SetColor(0, sub_main_004C8A18(self->m_c, held1), 0, 0, 0x40);
                 switch (rec->m_c) {
@@ -103,7 +107,8 @@ extern "C" void sub_main_0035FB14(Unk_main_0035FB14Obj *self)
                     SetColor(0xff, sub_main_004C8A18(self->m_c, entry->m_4), 0xff, 0xff, 0xff);
                     break;
                 case 5:
-                    SetColor(0, sub_main_004C8A18(self->m_c, entry->m_4), 0, 0, 0x40);
+                    const s32 &k = 0x40;
+                    SetColor(0, sub_main_004C8A18(self->m_c, h2->m_4), 0, 0, k);
                     break;
                 }
             }

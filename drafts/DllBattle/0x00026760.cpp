@@ -109,47 +109,50 @@ extern "C" s32 sub_DllBattle_00026760(BtlServerFlow *flow, BtlWazaRef *waza, Unk
     }
     u32 option = 0;
     bool weaker = IsHalved(flow->m_db8);
-    u32 count = 0;
-    for (u32 i = 0; i < flow->m_db8->m_0; i++) {
-        s32 before = sub_DllBattle_0007399C(attacker);
-        s32 ratio;
-        if (weaker && i != 0) {
-            ratio = 0x800;
-        } else {
-            if (i == 0) {
-                ReserveBoth(flow, rec);
+    {
+        u32 count = 0;
+        u32 i = 0;
+        while (i < flow->m_db8->m_0) {
+            s32 before = sub_DllBattle_0007399C(attacker);
+            s32 ratio;
+            if (weaker && i != 0) {
+                ratio = 0x800;
             } else {
-                PutWazaEffect(flow->m_cmd, flow->m_db4->m_2, flow->m_db4->m_3, waza->m_waza, i, 1);
+                if (i == 0) {
+                    ReserveBoth(flow, rec);
+                } else {
+                    PutWazaEffect(flow->m_cmd, flow->m_db4->m_2, flow->m_db4->m_3, waza->m_waza, i, 1);
+                }
+                ratio = 0x1000;
             }
-            ratio = 0x1000;
+            sub_DllBattle_00064BE0(flow, flow->m_1270, attacker, targets, waza, rate, ratio, i == 0 ? &flow->m_4668 : 0);
+            total += ApplyDamage(flow, waza, attacker, targets, flow->m_1270, flow->m_db8, option);
+            count++;
+            CmdPacketBuf *buf = flow->m_cmd;
+            sub_DllBattle_000677E0(buf, 0x70);
+            Put(buf, 1);
+            Put(buf, 0);
+            if (!sub_DllBattle_0007A934(target, 0xd) || !sub_DllBattle_0007A934(attacker, 0xd)) {
+                break;
+            }
+            const u32 &value = 1;
+            Step2(flow, target, value);
+            if (sub_DllBattle_0007399C(attacker) == 2 && before != 2) {
+                break;
+            }
+            if (flow->m_db8->m_2 && !sub_DllBattle_00067880(flow, attacker, target, waza, 0)) {
+                break;
+            }
+            i++;
         }
-        sub_DllBattle_00064BE0(flow, flow->m_1270, attacker, targets, waza, rate, ratio, i == 0 ? &flow->m_4668 : 0);
-        s32 before_in = before;
-        total += ApplyDamage(flow, waza, attacker, targets, flow->m_1270, flow->m_db8, option);
-        count++;
-        CmdPacketBuf *buf = flow->m_cmd;
-        sub_DllBattle_000677E0(buf, 0x70);
-        Put(buf, 1);
-        Put(buf, 0);
-        if (!sub_DllBattle_0007A934(target, 0xd) || !sub_DllBattle_0007A934(attacker, 0xd)) {
-            break;
+        if (count != 0) {
+            if (flow->m_db8->m_5 < 7) {
+                sub_DllBattle_0007132C(flow->m_cmd, 0x69, 0x52, 0xffff0000);
+            } else if (flow->m_db8->m_5 > 7) {
+                sub_DllBattle_0007132C(flow->m_cmd, 0x69, 0x51, 0xffff0000);
+            }
+            sub_DllBattle_0007132C(flow->m_cmd, 0x69, 0x21, count, 0xffff0000);
         }
-        const u32 &value = 1;
-        Step2(flow, target, value);
-        if (sub_DllBattle_0007399C(attacker) == 2 && before_in != 2) {
-            break;
-        }
-        if (flow->m_db8->m_2 && !sub_DllBattle_00067880(flow, attacker, target, waza, 0)) {
-            break;
-        }
-    }
-    if (count != 0) {
-        if (flow->m_db8->m_5 < 7) {
-            sub_DllBattle_0007132C(flow->m_cmd, 0x69, 0x52, 0xffff0000);
-        } else if (flow->m_db8->m_5 > 7) {
-            sub_DllBattle_0007132C(flow->m_cmd, 0x69, 0x51, 0xffff0000);
-        }
-        sub_DllBattle_0007132C(flow->m_cmd, 0x69, 0x21, count, 0xffff0000);
     }
     Step1(flow, attacker, partner, target);
     flow->m_1092 = 0x1f;

@@ -38,8 +38,9 @@ extern "C" s32 sub_DllField_0002F594(Unk_DllField_2F594_Self *self, Unk_DllField
         {
             if (sub_DllField_00001530(party) == 0) {
                 sub_DllField_00000330(0, 0, 0);
+                s32 h0 = 0;
                 self->m_2c = 4;
-                return 0;
+                return h0;
             }
             if (sub_DllField_00001530(party) == 1) {
                 for (u32 i = 0; i < 4; i++) {
@@ -80,8 +81,7 @@ extern "C" s32 sub_DllField_0002F594(Unk_DllField_2F594_Self *self, Unk_DllField
             s32 x;
             s32 y;
             void *p = mgr->m_100->m_aa4;
-            void * arg1_0 = p;
-            sub_DllField_00001BC8(arg1_0, &x, &y, pos, sub_DllField_00000F40((arg->m_48)->m_100->m_18, 0));
+            sub_DllField_00001BC8(p, &x, &y, pos, sub_DllField_00000F40((arg->m_48)->m_100->m_18, 0));
             self->m_30 = (f32)(x - 0xC8);
             self->m_34 = (f32)(0x78 - y);
             self->m_38 = 0.0f;

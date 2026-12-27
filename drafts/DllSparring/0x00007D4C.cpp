@@ -95,7 +95,8 @@ extern "C" void sub_DllSparring_00007D4C(Unk_DllSparring_00007D4C *self, Unk_Dll
         self->m_30 = sub_DllSparring_000005B8(self->m_8, res, 0x4b, env_self, -1, &idA, 1, 1, &cfg, 0);
         self->m_34 = sub_DllSparring_000005B8(self->m_8, res, 0x4e, env_self, -1, &idB, 1, 1, &cfg, 0);
     }
-    sub_DllSparring_000005C0(self->m_8, self->m_30, 0, env_self);
+    Unk_DllSparring_00007D4C_Env * h0 = env_self;
+    sub_DllSparring_000005C0(self->m_8, self->m_30, 0, h0);
     sub_DllSparring_000005C0(self->m_8, self->m_34, 0, env_self);
     delete res;
     sub_DllSparring_000005C8(self->m_8, self->m_0, 1, env_self, 1, 2, 1, 1);

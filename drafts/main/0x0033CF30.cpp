@@ -82,7 +82,7 @@ typedef s64 M2C_UNK64;
 #define M2C_TAS_B(a) (0)
 
 
-extern "C" s32 sub_main_003613D0(s32, s32, s32, f32 *);
+extern "C" s32 sub_main_003613D0(s32, s32, s8, f32 *);
 extern "C" s32 sub_main_004C6634(Vec3 *, s32, s32, s32);
 extern "C" u8 *sub_main_004C8C24(...);
 extern "C" u8 *sub_main_004C9138(...);
@@ -106,6 +106,8 @@ typedef unsigned long long ulonglong;
 typedef long long longlong;
 typedef unsigned long long undefined8;
 extern "C" void sub_main_0033CF30(u8 *arg0, s32 arg1, s32 arg2) {
+    s32 h4;
+    s32 h1 = arg1;
     s32 arg2_c = arg2;
     Vec3 sp0;
     Vec3 spC;
@@ -113,31 +115,43 @@ extern "C" void sub_main_0033CF30(u8 *arg0, s32 arg1, s32 arg2) {
     u8 *temp_r1_c;
     u8 *temp_r0;
     u8 *var_r4;
-
-    sub_main_004C9138(arg1, arg2_c);
-    s32 arg1_s = arg1;
-    { u8 * rc = sub_main_004C9138(arg1_s, arg2_c); var_r4 = rc; }
-  temp_r1 = sub_main_004C8C24(arg1_s);
-  temp_r1_c = temp_r1;
+    sub_main_004C9138(h1, arg2_c);
+    s32 arg1_s = h1;
+    s32 h7 = arg2_c;
+    {
+        arg1 = arg1_s;
+        h1 = arg1;
+        u8 * rc = sub_main_004C9138(h1, h7);
+        var_r4 = rc;
+    }
+    temp_r1 = sub_main_004C8C24(arg1_s);
     temp_r0 = var_r4 + 0x28;
     sp0 = M2C_FIELD(var_r4, Vec3 *, 0x28);
+    temp_r1_c = temp_r1;
     for (;;) {
-    var_r4 = M2C_FIELD(var_r4, u8 **, 0xC);
-    if (!(var_r4 == 0)) {
-      if (var_r4 == temp_r1_c) goto block_4;
-      goto block_5;
-    }
+        var_r4 = M2C_FIELD(var_r4, u8 **, 0xC);
+        if (!(var_r4 == 0)) {
+            if (var_r4 == temp_r1_c) {
+                goto block_4;
+            }
+            goto block_5;
+        }
 block_4:
-    Vec3* a_97 = &spC;
-    sub_main_004C6634(a_97, M2C_FIELD(arg0, s32 *, 0x5C), 0, 0x79);
-    sp0.x -= spC.x;
-    sp0.y -= spC.y;
-    sp0.z -= spC.z;
-    sub_main_003613D0(M2C_FIELD(arg0, s32 *, 0x5C), 0, 0xC1, &sp0.x);
-    return;
+        Vec3* a_97 = &spC;
+        u32 h2 = M2C_FIELD(arg0, s32 *, 0x5C);
+        sub_main_004C6634(a_97, h2, 0, 0x79);
+        f32 * h5 = &sp0.x;
+        sp0.x -= spC.x;
+        sp0.y -= spC.y;
+        sp0.z -= spC.z;
+        h4 = M2C_FIELD(arg0, s32 *, 0x5C);
+        sub_main_003613D0(h4, 193, 0xC1, h5);
+        return;
 block_5:
-    sp0.x += M2C_FIELD(var_r4, f32 *, 0x28);
-    sp0.y += M2C_FIELD(var_r4, f32 *, 0x2C);
-    sp0.z += M2C_FIELD(var_r4, f32 *, 0x30);
+        u8 * h0 = var_r4;
+        sp0.x += M2C_FIELD(h0, f32 *, 0x28);
+        f32 h3 = M2C_FIELD(var_r4, f32 *, 0x2C);
+        sp0.y += h3;
+        sp0.z += M2C_FIELD(var_r4, f32 *, 0x30);
     }
 }

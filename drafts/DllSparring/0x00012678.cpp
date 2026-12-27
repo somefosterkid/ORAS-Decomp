@@ -150,7 +150,8 @@ extern "C" s32 sub_DllSparring_00012678(Unk_DllSparring_12D38 *self, Unk_DllSpar
             self->m_110 += 2.0f;
             self->m_110 = self->m_110 > 128.0f ? 128.0f : self->m_110;
             Vec3 pos = self->vf38();
-            self->m_1C.x = self->m_150.x + SinDeg(self->m_FC) * self->m_110;
+            f32 h0 = SinDeg(self->m_FC);
+            self->m_1C.x = self->m_150.x + h0 * self->m_110;
             self->m_1C.y = self->m_150.y + CosDeg(self->m_FC) * self->m_110;
             Scale(self->m_40, 1.08f);
             Vec3 dir;

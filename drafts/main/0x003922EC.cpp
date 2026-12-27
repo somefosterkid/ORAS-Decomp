@@ -121,7 +121,7 @@ extern "C" Unk_main_Globals006173F0 data_006173F0;
 extern s32 data_005DDC74;
 
 static __forceinline Unk_main_vtable_005DDF40_Node * Step1(Unk_main_vtable_005DDF40_List * &temp_r4, Unk_main_vtable_005DDF40_Node *var_r5, u32 &temp_r7) {
-    temp_r7 = (u32) MULTU_HI(0xAAAAAAAB, (((Unk_main_vtable_005DDF40_Node *) &M2C_FIELD(var_r5, u8 *, -((int)temp_r4->m_nodes))))) >> 4;
+    temp_r7 = ((u32) ((((Unk_main_vtable_005DDF40_Node *) &M2C_FIELD(var_r5, u8 *, -((int)temp_r4->m_nodes))))) / 24U);
     Unk_main_vtable_005DDF40_Node * var_r5_in = var_r5;
     return var_r5_in;
 }

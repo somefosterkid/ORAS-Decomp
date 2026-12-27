@@ -98,6 +98,11 @@ extern Words3 data_00672DC4;
 extern s32 data_00672E40;
 
 static __forceinline void Piece1(u8 *p4) { M2C_FIELD ( p4 , s8 * , 0xBC4 ) = 0xFF ; }
+static inline void Part_sub_DllField_000A0530(u8 *c) {
+    M2C_FIELD(c, s16 *, 2) = 0;
+    M2C_FIELD(c, f32 *, 4) = 0.0f;
+}
+static __forceinline void Piece2(u8 *c, u8 *b, f32 val1, s32 val1_1, s32 val1_2) { M2C_FIELD ( c , f32 * , 0x34 ) = val1 ; u8 * d = b + 0x1400 ; M2C_FIELD ( d , s32 * , 0x28 ) = val1_1 ; M2C_FIELD ( d , s32 * , 0x2C ) = val1_2 ; }
 extern "C" void sub_DllField_000A0530(u8 *arg0) {
     bool kHeld1 = true;
     s8 kept = kHeld1;
@@ -121,8 +126,7 @@ extern "C" void sub_DllField_000A0530(u8 *arg0) {
     u8 *c = b + 0x13F0;
     M2C_FIELD(b, s8 *, 0x13EC) = 0;
     M2C_FIELD(c, s16 *, 0) = 0;
-    M2C_FIELD(c, s16 *, 2) = 0;
-    M2C_FIELD(c, f32 *, 4) = 0.0f;
+    Part_sub_DllField_000A0530(c);
     M2C_FIELD(c, f32 *, 8) = 0.0f;
     M2C_FIELD(c, f32 *, 0xC) = 0.0f;
     M2C_FIELD(c, f32 *, 0x10) = 0.0f;
@@ -134,10 +138,7 @@ extern "C" void sub_DllField_000A0530(u8 *arg0) {
     M2C_FIELD(c, f32 *, 0x28) = 0.0f;
     M2C_FIELD(c, f32 *, 0x2C) = 0.0f;
     M2C_FIELD(c, s32 *, 0x30) = 0;
-    M2C_FIELD(c, f32 *, 0x34) = 0.0f;
-    u8 *d = b + 0x1400;
-    M2C_FIELD(d, s32 *, 0x28) = 0xF;
-    M2C_FIELD(d, s32 *, 0x2C) = 0;
+    Piece2(c, b, 0.0f, 0xF, 0);
     M2C_FIELD(c, s32 *, 0x40) = 0;
     M2C_FIELD(b, s8 *, 0x1434) = kHeld1;
     M2C_FIELD(b, s32 *, 0x24) = 0;

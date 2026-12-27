@@ -78,10 +78,12 @@ extern "C" void sub_DllBattle_0001F384(Unk_DllBattle_BtlSetup *self, Unk_DllBatt
             return;
         }
         if (sub_DllBattle_0007A934(mon, 0xd) != 0) {
+            u16 h0 = arg->m_0;
             u8 id = mon->m_19;
             if (sub_DllBattle_0006B824(self, atk, mon) == 0) {
                 u32 blocked = 0;
                 u32 v = sub_DllBattle_0007A85C(mon);
+                s32 h1 = 1;
                 if (v != 0x12) {
                     sub_DllBattle_000718D0();
                     const s32 &k_3 = 3;
@@ -89,7 +91,7 @@ extern "C" void sub_DllBattle_0001F384(Unk_DllBattle_BtlSetup *self, Unk_DllBatt
                     sub_DllBattle_0007180C(4, mon->m_19);
                     sub_DllBattle_0007180C(0x22, v);
                     sub_DllBattle_00071748(0x43, 1);
-                    sub_DllBattle_00071748(0x50, 1);
+                    sub_DllBattle_00071748(0x50, h1);
                     sub_DllBattle_000716F0(self, 0xa5);
                     if (sub_DllBattle_00071668(0x43) != 0) {
                         blocked = 1;
@@ -105,8 +107,8 @@ extern "C" void sub_DllBattle_0001F384(Unk_DllBattle_BtlSetup *self, Unk_DllBatt
                     }
                 }
             }
-            if (self->m_4->m_10->m_1 == 2 && (arg->m_0 == 0 || sub_DllBattle_000004A8(arg->m_0, 0xb) == 0)) {
-                u16 a = sub_DllBattle_0007969C(self->m_4, self->m_8, atk->m_19);
+            if (self->m_4->m_10->m_1 == 2 && (arg->m_0 == 0 || sub_DllBattle_000004A8(h0, 0xb) == 0)) {
+                s16 a = sub_DllBattle_0007969C(self->m_4, self->m_8, atk->m_19);
                 if (sub_DllBattle_0006D13C(a, sub_DllBattle_0007969C(self->m_4, self->m_8, mon->m_19)) == 0) {
                     sub_DllBattle_0007132C(self->m_c, 0x6a, 0xd5, mon->m_19, 0xFFFF0000u);
                     continue;
@@ -216,7 +218,7 @@ extern "C" void sub_DllBattle_0001F384(Unk_DllBattle_BtlSetup *self, Unk_DllBatt
                             u8 mid = mon->m_19;
                             Unk_DllBattle_DmgRec rec;
                             rec.m_0 = arg->m_0;
-                            rec.m_2 = hp;
+                            rec.m_2 = (s8)hp;
                             rec.m_4 = arg->m_6;
                             rec.m_5 = aid;
                             rec.m_6 = slot;
@@ -238,7 +240,8 @@ extern "C" void sub_DllBattle_0001F384(Unk_DllBattle_BtlSetup *self, Unk_DllBatt
                     hit.m_4 = arg->m_2;
                     sub_DllBattle_0006A408(self, mon, 0, &hit);
                 } else if ((self->m_437c & 0x40000000) == 0) {
-                    sub_DllBattle_0007132C(self->m_c, 0x6a, 0xd5, mon->m_19, 0xFFFF0000u);
+                    const s32 &k_4 = 0x6a;
+                    sub_DllBattle_0007132C(self->m_c, k_4, 0xd5, (s8)mon->m_19, 0xFFFF0000u);
                 }
                 self->m_437c = saved;
             }

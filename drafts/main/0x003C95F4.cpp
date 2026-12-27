@@ -30,7 +30,8 @@ extern "C" s32 sub_main_003C95F4(const RailVec3 *p, Unk_RailEnd_003C95F4 *a, Unk
         f32 along = length * t;
         Vec3 e0, e1, e2;
         sub_main_003C9018(a, b, c, &va, w, along, -half, &e0, &e1, &e2);
-        sub_main_003C9018(a, b, c, &vb, w, along, half, &e0, &e1, &e2);
+        f32 h0 = half;
+        sub_main_003C9018(a, b, c, &vb, w, along, h0, &e0, &e1, &e2);
         if (isnan(va.x) || isnan(va.y) || isnan(va.z)) {
             sub_main_003C9018(a, b, c, &va, w, along, -half, &e0, &e1, &e2);
         }
@@ -52,7 +53,7 @@ extern "C" s32 sub_main_003C95F4(const RailVec3 *p, Unk_RailEnd_003C95F4 *a, Unk
         out->m_along = start;
         out->m_across = across;
         f32 bestAlong = sub_003D4184(start);
-        s32 n = margin;
+        u32 n = margin;
         out->m_along = bestAlong;
         *dist = data_005A430C;
         f32 bestAcross = out->m_across;

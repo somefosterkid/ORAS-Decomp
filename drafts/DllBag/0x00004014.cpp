@@ -8,7 +8,7 @@ extern "C" void sub_DllBag_00000218(u32 a, u32 b, u32 c);
 extern "C" void sub_DllBag_00000270(s32 a0, s32 a1, s32 a2, s32 a3);
 extern "C" void *sub_DllBag_00000320(void *a0);
 extern "C" void sub_DllBag_00000328(void *a0);
-extern "C" u16 sub_DllBag_000003E8(void *a0, u32 a1);
+extern "C" s8 sub_DllBag_000003E8(void *a0, u32 a1);
 extern "C" s32 sub_DllBag_000004F8(void *a0);
 extern "C" s32 sub_DllBag_00000500(void *a0, u16 a1);
 extern "C" void *sub_DllBag_00000508(void *a0, u32 a1);
@@ -42,6 +42,7 @@ static __forceinline void Unk_Release(Unk_DllBag_this_00004014 *self) {
 }
 
 extern "C" s32 sub_DllBag_00004014(Unk_DllBag_this_00004014 *self) {
+    u8 h0 = *self->m_8;
     Unk_DllBag_4014_Work *work = self->m_58;
     switch (work->m_128) {
     case 0:
@@ -150,16 +151,16 @@ extern "C" s32 sub_DllBag_00004014(Unk_DllBag_this_00004014 *self) {
                 sub_DllBag_00012A30(work->m_0, work->m_58.m_0, work->m_58.m_6, work->m_4c.m_0, &self->m_5c);
                 sub_DllBag_00009158(work->m_0, 5, work->m_58.m_0, work->m_bc.m_48, work->m_bc.m_4a, &self->m_5c);
                 sub_DllBag_000090F0(self);
-                if (*self->m_8 == 1 || *self->m_8 == 6) {
-                    work->m_128 = 9;
-                    return Unk_Wait(self, 0x1b, 1);
+                if (h0 != 1 && h0 != 6) {
+                    s32 next = work->m_bc.m_54;
+                    work->m_128 = 0;
+                    if (next != 0x1f) {
+                        return Unk_Wait(self, next, 1);
+                    }
+                    return Unk_Wait(self, next, 0);
                 }
-                s32 next = work->m_bc.m_54;
-                work->m_128 = 0;
-                if (next != 0x1f) {
-                    return Unk_Wait(self, next, 1);
-                }
-                return Unk_Wait(self, next, 0);
+                work->m_128 = 9;
+                return Unk_Wait(self, 0x1b, 1);
             }
             sub_DllBag_00009158(work->m_0, 6, work->m_58.m_0, work->m_bc.m_48, 0, &self->m_5c);
             sub_DllBag_000090F0(self);

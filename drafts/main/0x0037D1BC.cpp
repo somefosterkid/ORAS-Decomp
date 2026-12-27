@@ -11,9 +11,13 @@ extern "C" s32 sub_main_0031DAB8(Unk_main_Desc_0037D1BC *desc);
 extern "C" void sub_main_0031D5FC(void *obj, void *mem, Unk_main_Desc_0037D1BC *desc);
 extern "C" Unk_main_Bits_0037D1BC *sub_main_003A8064(Unk_main_Bits_0037D1BC *bits, Unk_main_Heap *heap, u32 count);
 
-static __forceinline void *Alloc_0037D1BC(Unk_main_Heap *heap, u32 size, s32 align) {
+static __forceinline void *Alloc_0037D1BC(Unk_main_Heap * const &heap, u32 size, s32 align) {
     return sub_0012BB30(heap, size, align, 1);
 }
+static __forceinline void * Alloc_0037D1BCVia(Unk_main_Heap *heap, u32 size, s32 align) {
+    return Alloc_0037D1BC(heap, size, align);
+}
+
 
 static __forceinline void *AllocDefault_0037D1BC(u32 size, Unk_main_Heap *heap) {
     u32 size_in = size;
@@ -39,7 +43,7 @@ extern "C" void sub_main_0037D1BC(Unk_main_Obj_0037D1BC *self, Unk_main_Env_0037
     desc.m_4 = params.m_8;
     Unk_main_Env_0037D1BC * env_in = env;
     s32 val = 4;
-    self->m_4 = Alloc_0037D1BC(env_in->m_4, sub_main_0031DAB8(&desc), val);
+    self->m_4 = Alloc_0037D1BCVia(env_in->m_4, sub_main_0031DAB8(&desc), val);
     sub_main_0031D5FC(self->m_8, self->m_4, &desc);
     self->m_7c = 0;
     self->m_70 = 0;
@@ -70,7 +74,7 @@ extern "C" void sub_main_0037D1BC(Unk_main_Obj_0037D1BC *self, Unk_main_Env_0037
             s32 val_2 = 8;
             self->m_8c[i] = static_cast<Unk_main_Elem420_0037D1BC **>( AllocDefault_0037D1BC(val_2 * sizeof(Unk_main_Elem420_0037D1BC *), env2->m_4));
             for (u32 j = 0; j < 8; j++) {
-                self->m_8c[i][j] = static_cast<Unk_main_Elem420_0037D1BC *>( Alloc_0037D1BC(env2->m_4, sizeof(Unk_main_Elem420_0037D1BC), 0x10));
+                self->m_8c[i][j] = static_cast<Unk_main_Elem420_0037D1BC *>( Alloc_0037D1BCVia(env2->m_4, sizeof(Unk_main_Elem420_0037D1BC), 0x10));
             }
         }
     }

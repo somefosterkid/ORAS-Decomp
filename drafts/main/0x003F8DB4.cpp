@@ -74,7 +74,7 @@ extern "C" void sub_main_003F8DB4(u8 *param_1,undefined4 param_2,undefined4 para
         (**(code **)(*piVar2 + 0xc))(piVar2,param_1 + 0x8c0);
         piVar2 = (int *)sub_main_0019C5E8(*(undefined2 *)(param_1 + 0x14));
         *(int **)(param_1 + 0xa14) = piVar2;
-        (**(code **)(*piVar2 + 0xc))(piVar2,param_1 + 0x8dc);
+        (**(code **) ( * ( u8 * * ) piVar2 + 0xc))(piVar2,param_1 + 0x8dc);
         *(uint *)(param_1 + 4) = *(uint *)(param_1 + 4) | 2;
         *(uint *)(param_1 + 8) = ((int)0x4001820) | *(uint *)(param_1 + 8);
     }

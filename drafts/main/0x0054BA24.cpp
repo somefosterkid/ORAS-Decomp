@@ -42,7 +42,8 @@ extern "C" f32 sub_main_0054BA24(Unk_Dequant *arg0, f32 arg_s0) {
     frac = num / den;
     v0 = bias + ((f32) (rec[1] + (rec[2] << 8)) * scale);
     {
-        f32 fma0 = v0 * (1.0f - frac);
+        f32 h0 = 1.0f - frac;
+        f32 fma0 = v0 * (h0);
         return (fma0) + (((f32) (bias + ((f32) (next[1] + (next[2] << 8)) * scale))) * frac);
     }
 }

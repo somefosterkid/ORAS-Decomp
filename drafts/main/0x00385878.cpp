@@ -118,7 +118,7 @@ extern "C" s32 sub_main_00385878(s32 unused, u32 arg0, u32 arg1, s32 arg2, s32 a
     s32 var_r2_2;
     s32 var_r2_3;
     s32 var_r2_4;
-    u32 temp_ip_7;
+    u8 temp_ip_7;
     u32 temp_r0;
     u32 temp_r1;
     u32 temp_r2_4;
@@ -203,15 +203,16 @@ extern "C" s32 sub_main_00385878(s32 unused, u32 arg0, u32 arg1, s32 arg2, s32 a
                 temp_r3 = arg0 - 0xC;
                 do {
                     temp_ip = var_r1 * 4;
+                    s32 h0 = 4;
                     temp_r4 = 0xF << temp_ip;
                     if (arg4 & temp_r4) {
                         val_8 = M2C_FIELD(unused, u8 **, 4);
                         M2C_FIELD((val_8 + (temp_r3 * 0x24) + (var_r1 * 8)), s8 *, 0xC) = (s8) ((u32) (arg1 & temp_r4) >> temp_ip);
                     }
-                    temp_ip_2 = (var_r1 + 3) * 4;
+                    temp_ip_2 = (var_r1 + 3) * h0;
                     temp_r4_2 = 0xF << temp_ip_2;
                     if (arg4 & temp_r4_2) {
-                        M2C_FIELD((M2C_FIELD(unused, u8 **, 4) + (temp_r3 * 0x24) + (var_r1 * 8)), s8 *, 0xD) = (s8) ((u32) (arg1 & temp_r4_2) >> temp_ip_2);
+                        M2C_FIELD((M2C_FIELD(unused, u8 **, h0) + (temp_r3 * 0x24) + (var_r1 * 8)), s8 *, 0xD) = (s8) ((u32) (arg1 & temp_r4_2) >> temp_ip_2);
                     }
                     var_r1 += 1;
                 } while (var_r1 < 3);

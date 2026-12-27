@@ -14,7 +14,7 @@ extern "C" undefined4 *sub_DllContest_0000D94C(undefined4 *param_1,int param_2)
   int k26 = 4;
   int k47 = k26;
   undefined4 *param_1_c = param_1;
-  undefined4 uVar1;
+  s32 uVar1;
   void *vtbl = (void *)&data_DllContest_000150D0;
   
   param_1_c[1] = 0;

@@ -58,19 +58,18 @@ static __forceinline void SetTint(Unk_DllBoxList *self, u32 a, u32 b, Unk_main_C
             col.b = 0x40;
         }
         ColorRgba out = col;
-        sub_DllBox_00000568(self->m_4, a, b, 1, &out);
+        ColorRgba *out_at = &out;
+        sub_DllBox_00000568(self->m_4, a, b, 1, out_at);
     }
 }
 
 static __forceinline bool IsGreyed(Unk_DllBoxDispatch *dispatch, Unk_main_CueReader *reader, const Unk_DllBoxListCondition *const &cond)
 {
     if (sub_DllBox_00000180(reader) == 0) {
-        const Unk_DllBoxListCondition * cond_in = cond;
-    const Unk_DllBoxListCondition *cond_in_s = cond_in;
-        if (cond_in->m_0 != 0 && sub_DllBox_0000DE94(dispatch, reader, cond_in_s->m_0) == 0) {
+        if (cond->m_0 != 0 && sub_DllBox_0000DE94(dispatch, reader, cond->m_0) == 0) {
             return true;
         }
-        if (cond_in_s->m_4 == 1 && sub_DllBox_00000198(reader) == 0) {
+        if (cond->m_4 == 1 && sub_DllBox_00000198(reader) == 0) {
             return true;
         }
     }
@@ -89,25 +88,26 @@ extern "C" void sub_DllBox_000125DC(Unk_DllBoxList *self, Unk_DllBoxDispatch *di
         if (sub_DllBox_00000180(reader) != 0) {
             sub_DllBox_000001B8(self->m_4, 2, entries[i].m_0, 0);
             sub_DllBox_000004D0(self->m_4, 2, entries[i].m_0, 0xff);
-            sub_DllBox_00000478(reader, pos);
         } else {
-            if (record != 0) {
+            switch (record) {
+            default:
                 const Unk_DllBoxListEntry * entries_c = entries;
                 SetSlot(&self->m_458[entries_c[i].m_4], reader, msg, entries_c[i].m_0);
-            } else {
+                break;
+            case 0:
                 sub_DllBox_00000380(self->m_14, entries[i].m_4, reader, 0, sub_DllBox_00000378(msg, entries[i].m_0), 0, 0, 0);
             }
             sub_DllBox_000001B8(self->m_4, 2, entries[i].m_0, 1);
-            SetTint(self, 2, entries[i].m_0, reader, mode, d);
+            Unk_DllBoxList* a_97 = self;
+            SetTint(a_97, 2, entries[i].m_0, reader, mode, d);
             if (IsGreyed(dispatch, reader, cond)) {
-                s32 val = 2;
                 const s32 &k = 0x80;
-                sub_DllBox_000004D0(self->m_4, val, entries[i].m_0, k);
+                sub_DllBox_000004D0(self->m_4, 2, entries[i].m_0, k);
             } else {
                 sub_DllBox_000004D0(self->m_4, 2, entries[i].m_0, 0xff);
             }
-            sub_DllBox_00000478(reader, pos);
         }
+        sub_DllBox_00000478(reader, pos);
     }
     for (; shown < total; shown++) {
         sub_DllBox_000001B8(self->m_4, 2, entries[shown].m_0, 0);

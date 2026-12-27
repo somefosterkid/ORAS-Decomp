@@ -75,21 +75,26 @@ static __forceinline void PlaceIcon(SkyTripIconObj *obj, const f32 &px, f32 pz)
 static __forceinline SkyTripObj * Call1(SkyTripMgr * const &a0, const s32 &a1, const u32 &a2, const u32 &a3) { return sub_DllSkyTrip_00008334(a0, a1, a2, a3, 0, 0); }
 extern "C" void sub_DllSkyTrip_0000159C(SkyTripMgr *mgr)
 {
-    Unk_sub_main_004E8F88_Arg0_Arr *list = &sub_DllSkyTrip_00000260()->m_1C->m_0->m_27ED8;
+    SkyTripGameHolder * h2 = sub_DllSkyTrip_00000260()->m_1C;
+    s32 h1 = 0;
+    Unk_sub_main_004E8F88_Arg0_Arr *list = &h2->m_0->m_27ED8;
     Unk_sub_main_004E8F88_Arg0_Arr *list_s = list;
-    sub_DllSkyTrip_000014A4(mgr, sub_DllSkyTrip_00000268(list));
+    SkyTripMgr * h3 = mgr;
+    sub_DllSkyTrip_000014A4(h3, sub_DllSkyTrip_00000268(list));
     u16 count = sub_DllSkyTrip_00000270(list_s);
     for (u16 i = 0; i < count; i++) {
         u32 id = sub_DllSkyTrip_00000280(list_s, i);
-        const SkyTripMapData *data = M2C_FIELD(mgr, SkyTripMapData **, 0);
+        const SkyTripMapData *data = M2C_FIELD(mgr, SkyTripMapData **, h1);
         const SkyTripMapEntry *e = data->Entries();
         const u32 n = data->m_8;
         for (u32 j = 0; j < n; j++) {
             const SkyTripMapEntry &ent = e[j];
-            if (ent.m_20 != 0 && ent.m_14 == id) {
-                u8 kind = static_cast<u8>(ent.m_18);
-                SkyTripIconObj *obj = static_cast<SkyTripIconObj *>(Call1(mgr, data_DllSkyTrip_0000D008[kind], kind, id));
-                PlaceIcon(obj, ent.m_24 + ent.m_2C * 0.5f, ent.m_28 + ent.m_30 * 0.5f);
+            u32 h0 = ent.m_20;
+            if (h0 != 0 && ent.m_14 == id) {
+                u32 kind = static_cast<u8>(ent.m_18);
+                SkyTripIconObj *obj = static_cast<SkyTripIconObj *>(Call1(mgr, data_DllSkyTrip_0000D008[kind], (s16)kind, id));
+                f32 h4 = 0.5f;
+                PlaceIcon(obj, ent.m_24 + h4 * ent.m_2C, ent.m_28 + ent.m_30 * 0.5f);
                 break;
             }
         }

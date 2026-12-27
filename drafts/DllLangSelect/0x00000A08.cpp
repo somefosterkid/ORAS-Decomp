@@ -31,9 +31,10 @@ static __forceinline void SetMessage(Unk_DllLangSelect_00000A08_View *view, cons
 
 static __forceinline void Select(Unk_DllLangSelect_00000A08_Work *work, s32 step, s32 id)
 {
+    Unk_DllLangSelect_00000A08_Work *work_s = work;
     Unk_DllLangSelect_00000A08_Work * work_in = work;
     sub_DllLangSelect_00000190(work_in->m_0->m_4, 1, id, 1, 1);
-    work->m_14 = step;
+    work_s->m_14 = step;
 }
 
 static __forceinline void PlaySe(u32 se)
@@ -67,6 +68,9 @@ static __forceinline s32 IsItemDone(Unk_DllLangSelect_00000A08_Work *work, s32 i
     return sub_DllLangSelect_00000240(work->m_0->m_4, 1, item + 8);
 }
 extern "C" s32 sub_DllLangSelect_00000A08(Unk_DllLangSelect_00000A08_Self *self) {
+    bool h5 = 8;
+    Unk_DllLangSelect_00000A08_View * h0;
+    s32 h1 = 0x62;
     Unk_DllLangSelect_00000A08_Work *work;
     Unk_DllLangSelect_00000A08_View *view;
     u32 cursor;
@@ -76,11 +80,15 @@ extern "C" s32 sub_DllLangSelect_00000A08(Unk_DllLangSelect_00000A08_Self *self)
     switch (work->m_14) {
     case 0:
         if (IsItemDone(work, work->m_10 + 2)) {
-            view = work->m_0;
+            Unk_DllLangSelect_00000A08_Work * h4 = work;
+            view = h4->m_0;
             sub_DllLangSelect_00000188(view->m_4, 0, 3, data_DllLangSelect_000020D8[2], 0);
+            u8 * h6 = work->m_8;
+            h0 = work->m_0;
             view->m_18 = 0;
-            view = work->m_0;
-            sub_DllLangSelect_00000188(view->m_4, 1, 0x43, data_DllLangSelect_00002008[work->m_8[work->m_10]], 0);
+            u8 h3 = h6[work->m_10];
+            view = h0;
+            sub_DllLangSelect_00000188(view->m_4, 1, 0x43, data_DllLangSelect_00002008[h3], 0);
             sub_DllLangSelect_00000190(view->m_4, 1, 0, 1, 1);
             sub_DllLangSelect_00000190(view->m_4, 1, 3, 1, 1);
             sub_DllLangSelect_00000190(view->m_4, 1, 4, 1, 1);
@@ -120,7 +128,7 @@ extern "C" s32 sub_DllLangSelect_00000A08(Unk_DllLangSelect_00000A08_Self *self)
         case 3:
             PlaySe(0x60001);
             if (work->m_12 == 0) {
-                Select(work, 2, 8);
+                Select(work, 9, 8);
             } else {
                 sub_DllLangSelect_00000190(work->m_0->m_4, 1, 9, 1, 1);
                 work->m_14 = 3;
@@ -135,13 +143,13 @@ extern "C" s32 sub_DllLangSelect_00000A08(Unk_DllLangSelect_00000A08_Self *self)
         break;
     case 2:
         if (IsDone(work, 8)) {
+            s32 h2 = 0xB;
             self->m_0->m_3 = work->m_8[work->m_10];
             work->m_14 = 0;
-            self->m_10 = 0xB;
-            s32 ret = 8;
+            self->m_10 = (u16)h2;
             sub_DllLangSelect_00000248(2, 0, 8, 0);
             self->m_14 = 1;
-            return ret;
+            return h5;
         }
         break;
     case 3:
@@ -152,7 +160,7 @@ extern "C" s32 sub_DllLangSelect_00000A08(Unk_DllLangSelect_00000A08_Self *self)
             sub_DllLangSelect_00000190(view->m_4, 1, 1, 1, 1);
             sub_DllLangSelect_00000190(view->m_4, 1, 2, 1, 1);
             sub_DllLangSelect_00000190(view->m_4, 1, 4, 1, 1);
-            SetMessage(view, 0x62);
+            SetMessage(view, h1);
             view = w->m_0;
             sub_DllLangSelect_00000188(view->m_4, 0, 3, data_DllLangSelect_000020D8[1], 0);
             view->m_18 = 0;

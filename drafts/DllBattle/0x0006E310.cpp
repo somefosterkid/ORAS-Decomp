@@ -91,32 +91,36 @@ extern s32 data_DllBattle_000DB25F;
 extern "C" void sub_DllBattle_0006E310(u8 * arg1, u8 * arg0) {
     u32 temp_r1;
     u32 var_r0_2;
-    u32 temp_r1_2;
+    s32 temp_r1_2;
     u32 var_r0;
     u8 *temp_r5;
-  u8 * arg0_l = arg0;
     int kHeld1 = 1;
-    if (M2C_FIELD(arg0_l, s32 *, 0x84) & 7) {
-        sub_DllBattle_0006F304(arg0_l, arg1, 0x1A, 0);
-        u8 *count = &M2C_FIELD(arg1, u8 *, 0x167);
+    u8 * h1 = arg1;
+    if (M2C_FIELD(arg0, s32 *, 0x84) & 7) {
+        sub_DllBattle_0006F304(arg0, h1, 0x1A, 0);
+        u8 *count = &M2C_FIELD(h1, u8 *, 0x167);
         (*count) = (u8) ((*count) | 8);
     }
-    var_r0 = sub_DllBattle_0007A85C(arg1);
+    var_r0 = sub_DllBattle_0007A85C(h1);
+    u8 * h4 = arg0;
     if (var_r0 != 0x12) {
-        temp_r5 = arg1 + 0x100 + 0x69;
+        temp_r5 = h1 + 0x100 + 0x69;
 loop_5:
         temp_r1 = var_r0 >> 3;
         u8 * temp_r5_in = temp_r5;
-        *(temp_r5_in + temp_r1) = *(temp_r5_in + temp_r1) & ~(kHeld1 << (var_r0 & 7));
+        s8 h2 = *(temp_r5_in + temp_r1);
+        *(temp_r5_in + temp_r1) = (s16)(h2 & ~(kHeld1 << ((s16)var_r0 & 7)));
         u32 var_r0_t59 = var_r0;
-        s32 arg2_0 = M2C_FIELD(arg0_l, s32 *, 0xC);
-        sub_DllBattle_00071F78(arg2_0, 0x1C, M2C_FIELD(arg1, u8 *, 0x19), var_r0_t59);
+        s32 arg2_0 = M2C_FIELD(h4, s32 *, 0xC);
+        sub_DllBattle_00071F78(arg2_0, 0x1C, M2C_FIELD(h1, u8 *, 0x19), var_r0_t59);
         var_r0_2 = 0;
 loop_6:
         temp_r1_2 = *((u8 *)&data_DllBattle_000DB25F + var_r0_2);
         u8 val = (u8) (kHeld1 << (temp_r1_2 & 7));
-        if ((*(arg1 + 0x100 + 0x69 + (temp_r1_2 >> 3))) & val) {
-            var_r0 = *((u8 *)&data_DllBattle_000DB25F + var_r0_2);
+        u8 * h0 = (u8 *)&data_DllBattle_000DB25F;
+        s32 h3 = temp_r1_2 >> 3;
+        if ((*(h1 + 0x100 + 0x69 + (h3))) & val) {
+            var_r0 = *(h0 + var_r0_2);
             if (var_r0 == 0x12) {
             } else {
                 goto loop_5;

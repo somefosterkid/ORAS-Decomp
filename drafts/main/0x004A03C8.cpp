@@ -16,7 +16,6 @@ extern "C" uint * sub_main_004A03C8(u8 *param_1,undefined4 param_2,uint param_3,
     uint h5 = param_3;
     undefined4 *uStack_30_at;
     u8 *param_1_c;
-    uint *puVar1;
     uint *puVar2;
     int *piVar3;
     int *piVar4;
@@ -41,15 +40,16 @@ extern "C" uint * sub_main_004A03C8(u8 *param_1,undefined4 param_2,uint param_3,
         piVar5 = h24;
         do {
             piVar3 = (int *)piVar5[7];
-            while (piVar3 != piVar5 + 6) {
+            for (;;) {
+                if (piVar3 != piVar5 + 6) {
+                } else {
+                    break;
+                }
                 int h6 = piVar3[2];
                 u32 h16 = piVar3[3];
                 bool h9 = h16 != param_4;
                 uint h8 = h20;
-                if (h9 || h6 != h8) {
-                    int * h17 = (int *)piVar3[1];
-                    piVar3 = h17;
-                } else {
+                if (!h9 && h6 == h8) {
                     if (piVar3 != (int *)0x0) {
                         uint * h4 = (uint *)0x1;
                         puVar2 = h4;
@@ -57,6 +57,9 @@ extern "C" uint * sub_main_004A03C8(u8 *param_1,undefined4 param_2,uint param_3,
                         goto L15;
                     }
                     break;
+                } else {
+                    int * h17 = (int *)piVar3[1];
+                    piVar3 = h17;
                 }
             }
             int * h10 = (int *)*piVar5;
@@ -92,7 +95,7 @@ L15:
     uint h2 = h19;
     if (puVar6 != (uint *)0x0) {
         uint h26 = puVar6[3];
-        puVar1 = (uint *)h26;
+        uint *puVar1 = (uint *)h26;
         puVar2 = puVar6 + 2;
         for (;;) {
             if (puVar1 != puVar2) {
@@ -116,8 +119,7 @@ L15:
             }
         }
     }
-    int * piVar5_in = piVar5;
-    int * arg1_0 = piVar5_in;
+    int * arg1_0 = piVar5;
     uint * arg1_1 = puVar2;
     undefined4 h15 = h7;
     h15 = h15;

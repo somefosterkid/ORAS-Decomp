@@ -9,7 +9,7 @@ typedef int code(...);   // a function Ghidra could not type: called with whatev
 typedef unsigned long long ulonglong; typedef long long longlong; typedef unsigned long long undefined8;
 extern "C" int sub_DllBattle_00001930(...);
 extern "C" void sub_DllBattle_00062D88(int *param_1,int param_2,int param_3);
-static void sub_DllBattle_00090F28_body(undefined4 param_1, int *param_2) {
+static void sub_DllBattle_00090F28_body( u32 param_1, int *param_2) {
     int iVar1;
   int *piVar2;
   

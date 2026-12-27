@@ -140,13 +140,14 @@ extern "C" void sub_main_0049958C(Unk_main_BlobTable *arg0, s32 arg1, s32 arg2, 
     if ((s32) sp54 <= 0) {
         goto block_18;
     }
+    u32 h1 = (u32) spC;
     if (!(spC & 1)) {
         var_r1 = 1;
         goto block_5;
     }
     var_r1 = 2;
 block_5:
-    temp_r3 = (s16) (var_r1 + ((s32) (spC + ((u32) spC >> 0x1F)) >> 1)) * arg2_l;
+    temp_r3 = (s16) (var_r1 + ((s32) (spC + (h1 >> 0x1F)) >> 1)) * arg2_l;
     *arg3_l = M2C_FIELD((sp50 + (temp_r3 * 2)), u16 *, 0) + 7;
     var_r0 = 0;
 loop_6:
@@ -162,11 +163,13 @@ loop_6:
         }
         goto block_16;
     }
-    temp_r1_2 = (&sp10[0])[var_r0];
+    s16 ** h0 = &sp10[0];
+    temp_r1_2 = (h0)[var_r0];
     if (!(temp_r1_2 == 0)) {
         *temp_r1_2 = -1;
     }
-    temp_r1_3 = (&sp30[0])[var_r0];
+    s16 ** h2 = &sp30[0];
+    temp_r1_3 = (h2)[var_r0];
     if (!(temp_r1_3 == 0)) {
         *temp_r1_3 = -1;
     }

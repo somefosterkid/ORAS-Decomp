@@ -106,25 +106,32 @@ extern "C" void sub_DllField_00090BA8(u8 *self, s32 active) {
     Vec4 inner;
     Vec4 twinVec[2];
     Vec3 copy;
-    float const &c0 = 0.0f; twinVec[1].x = c0;
-    float const &c1 = 0.0f; twinVec[1].y = c1;
-    float const &c2 = 0.0f; twinVec[1].z = c2;
-    float const &c3 = 0.0f; twinVec[1].w = c3;
+    float const &c0 = 0.0f;
+    twinVec[1].x = c0;
+    float const &c1 = 0.0f;
+    twinVec[1].y = c1;
+    float const &c2 = 0.0f;
+    twinVec[1].z = c2;
+    float const &c3 = 0.0f;
+    twinVec[1].w = c3;
     sub_DllField_00004738(self_s, self_s + 0x88, &pos);
     sub_DllField_00004708(self_s + 0x20, &twinVec[0]);
     sub_DllField_00000AE0(self_s + 0x20, &twinVec[1]);
     f32 width = Abs(twinVec[1].z - twinVec[1].x);
-    f32 height = Abs(twinVec[1].w - twinVec[1].y);
+    f32 height = Value1((twinVec[1].w - twinVec[1].y));
     pos.x -= width;
-    pos.y += height;
+    f32 h2 = height;
+    pos.y += h2;
     if (self_s[0x69] == 2 || self_s[0x69] == 3) {
         if (pos.y < 12.0f) {
-            float const &c4 = 12.0f; pos.y = c4;
+            float const &c4 = 12.0f;
+            pos.y = c4;
         } else {
             f32 limit = height - 12.0f;
             f32 y = pos.y;
+            f32 h4 = limit;
             if (IsUnder(limit, y)) {
-                y = limit;
+                y = h4;
             }
             pos.y = y;
         }
@@ -143,19 +150,22 @@ extern "C" void sub_DllField_00090BA8(u8 *self, s32 active) {
             if (IsUnder(pos.x + twinVec[0].x, M2C_FIELD(self_s, f32 *, 0x94) + 15.0f)) {
                 M2C_FIELD(self_s, s32 *, 0xEC) = ((s32) ((f32) old - speed));
                 if (old > 0 && M2C_FIELD(self_s, s32 *, 0xEC) < 0) {
-                    s32 const &c5 = 0; M2C_FIELD(self_s, s32 *, 0xEC) = c5;
+                    s32 const &c5 = 0;
+                    M2C_FIELD(self_s, s32 *, 0xEC) = c5;
                 }
             } else {
                 M2C_FIELD(self_s, s32 *, 0xEC) = (s32) ((f32) old + speed);
                 s32 held1 = M2C_FIELD(self_s, s32 *, 0xEC);
                 if (old < 0 && held1 > 0) {
-                    s32 const &c6 = 0; M2C_FIELD(self_s, s32 *, 0xEC) = c6;
+                    s32 const &c6 = 0;
+                    M2C_FIELD(self_s, s32 *, 0xEC) = c6;
                 }
             }
             M2C_FIELD(self_s, s32 *, 0xEC) = M2C_FIELD(self_s, s32 *, 0xEC) > 0x28 ? 0x28 : M2C_FIELD(self_s, s32 *, 0xEC);
             M2C_FIELD(self, s32 *, 0xEC) = M2C_FIELD(self, s32 *, 0xEC) <= -0x28 ? -0x28 : M2C_FIELD(self, s32 *, 0xEC);
         } else {
-            s32 const &c7 = 0; M2C_FIELD(self, s32 *, 0xEC) = c7;
+            s32 const &c7 = 0;
+            M2C_FIELD(self, s32 *, 0xEC) = c7;
         }
     } else if (self[0x69] == 2 || self[0x69] == 3) {
         M2C_FIELD(self, s32 *, 0xEC) = 0;
@@ -166,14 +176,18 @@ extern "C" void sub_DllField_00090BA8(u8 *self, s32 active) {
     area.z = 0.0f;
     area.w = 0.0f;
     inner.x = 0.0f;
+    f32 h3 = 0.0f;
     inner.y = 0.0f;
-    inner.z = 0.0f;
+    inner.z = h3;
     inner.w = 0.0f;
-    sub_DllField_00000AE0(self + 0x20, &area);
-    sub_DllField_00004740(self + 0x20, &inner);
+    u8 * h5 = self;
+    sub_DllField_00000AE0(h5 + 0x20, &area);
+    sub_DllField_00004740(h5 + 0x20, &inner);
     f32 total = area.z - area.x;
+    u8 h1 = h5[0x69];
     f32 margin = (inner.z - inner.x) * 1.2f;
-    if (self[0x69] == 0 || self[0x69] == 1) {
+    u8 h0 = h5[0x69];
+    if (h1 == 0 || h0 == 1) {
         if (IsUnder((total - margin), pos.x)) {
             pos.x = (total - margin);
         } else {
@@ -182,7 +196,7 @@ extern "C" void sub_DllField_00090BA8(u8 *self, s32 active) {
     }
     copy = pos;
     {
-        sub_DllField_00004720((self + 0x20), &copy);
+        sub_DllField_00004720((h5 + 0x20), &copy);
     }
-    sub_DllField_000909A8(self, &pos, 1);
+    sub_DllField_000909A8(h5, &pos, 1);
 }

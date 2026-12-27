@@ -1,4 +1,3 @@
-//@flags: fpreg
 //! DllField:0x0000FEB0 sub_DllField_0000FEB0
 #include "types.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
@@ -104,21 +103,20 @@ extern "C" s32 sub_DllField_0000FEB0(u8 *arg0, s32 arg1, s32 arg2) {
     s32 arg1_c = arg1;
     u8 state = M2C_FIELD(arg0, u8 *, 0x48);
 
-    u8 kept = 3;
 switch (state) {
     case 0:
         sub_DllField_0000FD48(arg0);
-        return 1;
+        break;
     case 1: {
         if (M2C_FIELD(arg0, u8 *, 0x49) == 0) {
             if (M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x44), u8 *, 0x52) == 0) {
-                return 1;
+                break;
             }
             const u32 &limit = 30000;
             u32 cnt = M2C_FIELD(arg0, u32 *, 0x40) + 1;
             M2C_FIELD(arg0, u32 *, 0x40) = cnt;
             if (cnt < 0xAU) {
-                return 1;
+                break;
             }
             sub_DllField_00000808(arg0 + 0x38);
             if (((sub_DllField_00000818(arg0 + 0x38)) - (sub_DllField_00000818(arg0 + 0x30))) >= limit) {
@@ -126,7 +124,7 @@ switch (state) {
                 M2C_FIELD(arg0_s, u8 *, 0x49) = 1;
             } else {
                 if (M2C_FIELD(arg0_s, u8 *, 0x49) == 0) {
-                    return 1;
+                    break;
                 }
             }
         }
@@ -137,24 +135,24 @@ switch (state) {
             sub_DllField_00000568(1, 4, 1, 0);
         }
         M2C_FIELD(arg0_s, u8 *, 0x48) = 2;
-        return 1;
+        break;
     }
       case 2: {
           u8 kept = 3;
         if (sub_DllField_00000550(state, arg1_c, arg2) != 0) {
             M2C_FIELD(arg0_s, u8 *, 0x48) =  kept;
         }
-        return 1;
+        break;
       }
     case 3: {
         u8 *p = M2C_FIELD(arg0_s, u8 **, 0x44);
         if (M2C_FIELD(p, u8 *, 0x53) != 0 && M2C_FIELD(p, u8 *, 0x54) != 0) {
-            return 1;
+            break;
         }
         void *obj = M2C_FIELD(p, void **, 0x14);
         if (obj != 0) {
             if (sub_DllField_00000820(obj) == 0) {
-                return 1;
+                break;
             }
         }
         u8 **vobj = M2C_FIELD(arg0_s, u8 ***, 0x10);
@@ -164,11 +162,9 @@ switch (state) {
         }
         sub_DllField_00000270(arg0_s + 0x14);
         M2C_FIELD(arg0_s, u8 *, 0x48) = 4;
-        return 0;
     }
     case 4:
         return 0;
-    default:
-        return 1;
     }
+    return 1;
 }

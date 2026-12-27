@@ -19,17 +19,20 @@ extern "C" void sub_main_004DF9F8(u8 *param_1,undefined4 param_2,Vec3 *param_3,V
     Vec3 vStack_1c;
     Vec3 * param_4_l = param_4;
     u8 * param_1_in = param_1;
-    const f32 zero_f = 0.0f;
     const u32 flag_bit = 0x4000000U;
     vStack_28 = ihget_ub_main_004DF9F8_0_c(param_1_in);
     if (param_4_l != (Vec3 *)0x0) {
         *param_4_l = vStack_28;
     }
-    if (!(vStack_28.y * vStack_28.y + (vStack_28.x * vStack_28.x) + vStack_28.z * vStack_28.z <= 0.0f)) {
-        sub_main_001484D4(&vStack_28.x,&vStack_28.x);
+    const f32 zero_f = 0.0f;
+    f32 h0_0 = vStack_28.y * vStack_28.y + (vStack_28.x * vStack_28.x);
+    if (!(h0_0 + vStack_28.z * vStack_28.z <= 0.0f)) {
+        f32 * h0_1 = &vStack_28.x;
+        sub_main_001484D4(h0_1,h0_1);
         vStack_1c = vStack_28;
     } else {
-        if (nw::ut::CheckFlag<u32>(ihget_ub_main_004DF9F8_1_c(param_1_in), 0x4000000U)) {
+        u32 h0_1 = 0x4000000U;
+        if (nw::ut::CheckFlag<u32>(ihget_ub_main_004DF9F8_1_c(param_1_in), h0_1)) {
             sub_main_004DEBA4(param_1_in,&vStack_1c);
         } else {
             vStack_1c = ihget_ub_main_004DF9F8_2_c(param_1_in);
@@ -37,7 +40,8 @@ extern "C" void sub_main_004DF9F8(u8 *param_1,undefined4 param_2,Vec3 *param_3,V
     }
     *param_3 = vStack_1c;
     vStack_28.x = -vStack_28.x;
-    vStack_28.y = -vStack_28.y;
+    f32 h0_2 = -vStack_28.y;
+    vStack_28.y = h0_2;
     vStack_28.z = -vStack_28.z;
     if (param_5 != (float *)0x0) {
         *(Vec3 *)param_5 = vStack_28;

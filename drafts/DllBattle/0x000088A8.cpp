@@ -9,22 +9,24 @@ typedef int code(...);   // a function Ghidra could not type: called with whatev
 typedef unsigned long long ulonglong; typedef long long longlong; typedef unsigned long long undefined8;
 extern "C" void sub_DllBattle_000003A8(u32 a, u32 b, u32 c);
 //! DllBattle:0x000088A8 sub_DllBattle_000088A8
+static inline int ihget_lBattle_000088A8_0_c(int p) { return *(int *)(p + 0x84); }
 extern "C" undefined4 sub_DllBattle_000088A8(u8 *param_1,undefined4 param_2,uint *param_3)
 {
+    u8 *param_1_c = param_1;
     uint uVar1;
     uint uVar2;
     uint uVar3;
     int iVar4;
     uVar2 = *param_3;
-    iVar4 = *(int *)(param_1 + 8);
+    iVar4 = *(int *)(param_1_c + 8);
     if (0x18 <= (uVar2 & 0xff)) {
         sub_DllBattle_000003A8(0, 0, 0);
     }
     iVar4 = iVar4 + (uVar2 & 0xff) * 4;
-    if (*(int *)(iVar4 + 0x84) == 0) {
+    if (ihget_lBattle_000088A8_0_c(iVar4) == 0) {
         sub_DllBattle_000003A8(0, 0, 0);
     }
-    iVar4 = *(int *)(iVar4 + 0x84);
+    iVar4 = ihget_lBattle_000088A8_0_c(iVar4);
     uVar3 = param_3[2];
     if ((uVar2 = param_3[1] & 0xffff) < 6) {
         uVar1 = 1;

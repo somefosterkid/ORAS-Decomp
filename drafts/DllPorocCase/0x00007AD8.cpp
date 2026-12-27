@@ -1,3 +1,4 @@
+//@flags: O2
 //! DllPorocCase:0x00007AD8 sub_DllPorocCase_00007AD8
 #include "types.h"
 
@@ -9,9 +10,8 @@ typedef unsigned long long ulonglong; typedef long long longlong; typedef unsign
 
 extern "C" void sub_DllPorocCase_00007AD8(undefined4 *param_1,undefined4 *param_2)
 {
-  undefined4 *param_1_c = param_1;
-  *param_1_c = *param_2;
-  *(undefined2 *)(param_1_c + 1) = *(undefined2 *)(param_2 + 1);
+  *param_1 = *param_2;
+  *(undefined2 *)(param_1 + 1) = *(undefined2 *)(param_2 + 1);
   return;
 }
 

@@ -30,7 +30,7 @@ extern "C" undefined4 * sub_main_003825F8(undefined4 *param_1)
             piVar2 = *(int **)(iVar1 + iVar3 * 4);
           }
           if (iVar1 != 0 && piVar2 != (int *)0x0) {
-            (**(code **)(*piVar2 + 4))(piVar2);
+            (**(code **)( * ( u8 * * ) piVar2 + 4))(piVar2);
             *(undefined4 *)(param_1_c[2] + iVar3 * 4) = 0;
           }
           iVar3 = iVar3 + 1;

@@ -46,7 +46,7 @@ extern "C" s32 sub_DllKawaigari_00012438(Unk_DllKawaigari_00012438_Self *self, c
         prev = cur;
         cur = next;
     } while (--n != 0);
-    s32 nRight = 0;
+    u16 nRight = 0;
     s32 max = diff[0];
     for (s32 i = 1; i < 31; i++) {
         s32 v = diff[i];
@@ -77,59 +77,65 @@ extern "C" s32 sub_DllKawaigari_00012438(Unk_DllKawaigari_00012438_Self *self, c
         }
     }
     max = diff[31];
-    s32 nLeft = 0;
+    s8 nLeft = 0;
     for (s32 i = 30; i > 0; i--) {
         s32 v = diff[i];
-        if (v >= max) {
-            max = v;
+        s32 h2 = v;
+        if (h2 >= max) {
+            max = h2;
         }
-        if (v >= 0) {
-            s32 min = diff[i - 1];
-            if (min < 0) {
-                s32 j = i - 1;
-                s32 rise = v - min;
-                for (; j > -1; j--) {
-                    if (min <= diff[j]) {
-                        break;
-                    }
-                    min = diff[j];
+        if (v < 0) {
+            continue;
+        }
+        s32 min = diff[i - 1];
+        if (min < 0) {
+            s32 j = i - 1;
+            s32 rise = v - min;
+            for (; j > -1; j--) {
+                if (min <= diff[j]) {
+                    break;
                 }
-                Unk_DllKawaigari_00012438_Peak *peak = &left[nLeft];
-                peak->m_8 = max;
-                peak->m_10 = i;
-                peak->m_0 = rise;
-                peak->m_4 = Abs(min);
-                peak->m_c = self_c->m_300[i];
-                Unk_DllKawaigari_00012438_Peak * peak_in = peak;
-                s32 j_in = j;
-                Part2(peak_in, peak_in->m_0, peak_in->m_8, peak_in->m_4);
-                if (i > center) {
-                    peak_in->m_14 += 0xA000000;
-                }
-                nLeft++;
-                i = j_in + 1;
-                max = diff[j_in];
+                min = diff[j];
             }
+            Unk_DllKawaigari_00012438_Peak *peak = &left[nLeft];
+            s32 h0 = self_c->m_300[i];
+            peak->m_8 = max;
+            peak->m_10 = i;
+            peak->m_0 = rise;
+            peak->m_4 = Abs(min);
+            peak->m_c = h0;
+            Unk_DllKawaigari_00012438_Peak * peak_in = peak;
+            s32 j_in = j;
+            Part2(peak_in, peak_in->m_0, peak_in->m_8, peak_in->m_4);
+            s32 h1 = center;
+            if (i > h1) {
+                peak_in->m_14 += 0xA000000;
+            }
+            nLeft++;
+            i = j_in + 1;
+            s32 * h5 = diff;
+            max = h5[j_in];
         }
     }
-    s32 bestCost = 0x7F000000;
+    n = 0x7F000000;
     for (s32 k = 0; k < nLeft; k++) {
         pair.m_14 = left[k];
         for (s32 l = 0; l < nRight; l++) {
             pair.m_2c = right[l];
             if (pair.m_14.m_10 < pair.m_2c.m_10) {
                 pair.m_0 = self_c->m_514;
-                pair.m_4 = pair.m_2c.m_10 - pair.m_14.m_10;
+                u32 h4 = pair.m_2c.m_10;
+                pair.m_4 = h4 - pair.m_14.m_10;
                 pair.m_8 = (pair.m_14.m_10 + pair.m_2c.m_10) / 2;
-                pair.m_10 = ((Abs(pair.m_4 - 8) + Abs(pair.m_0 - pair.m_8)) << 23) + (pair.m_14.m_14 >> 2) + (pair.m_2c.m_14 >> 2);
-                if (pair.m_10 < bestCost) {
+                pair.m_10 = ((Abs(pair.m_4 - 8) + Abs(pair.m_0 - pair.m_8)) << 23) + (pair.m_2c.m_14 >> 2) + (pair.m_14.m_14 >> 2);
+                if (pair.m_10 < n) {
                     sub_DllKawaigari_000001B8(&best, &pair, sizeof(best));
-                    bestCost = pair.m_10;
+                    n = pair.m_10;
                 }
             }
         }
     }
-    if (bestCost >= 0x7F000000) {
+    if (n >= 0x7F000000) {
         return -1;
     }
     sub_DllKawaigari_000001B8(&self_c->m_5a8, &best, sizeof(best));

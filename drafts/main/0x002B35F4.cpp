@@ -53,9 +53,10 @@ static __forceinline bool Step(Unk_main_MatchState** cursor, u16 c) {
 extern "C" s8 sub_main_002B35F4(Unk_main_MatchState** cursor, Unk_main_Matcher* matcher, const u16* str) {
     bool prevSpace = true;
     s32 skip = 0;
-    *cursor = matcher->m_start;
+    Unk_main_Matcher* h1_1 = matcher;
+    *cursor = h1_1->m_start;
     sub_main_002B328C(cursor, 0x11);
-    for (; *str != 0; str++) {
+    while (*str != 0) {
         if (skip <= 0) {
             skip = LineBreakLength(str);
             if (skip != -1) {
@@ -63,16 +64,21 @@ extern "C" s8 sub_main_002B35F4(Unk_main_MatchState** cursor, Unk_main_Matcher* 
             }
         }
         bool space = IsSpaceChar(*str);
-        s32 teq;
-        sub_main_002B328C(cursor, (teq = (space) ^ prevSpace, teq != 0) ? 4 : 8);
-        prevSpace = space;
+        bool space_self = space;
+    s32 teq;
+        Unk_main_MatchState** h0 = cursor;
+        sub_main_002B328C(h0, (teq = prevSpace ^ (space), teq != 0) ? 4 : 8);
+        prevSpace = space_self;
         if (Step(cursor, *str)) {
             return 0;
-        }
-        if (skip != -1 && --skip == 0) {
-            sub_main_002B328C(cursor, 1);
+        } else {
+            if ((u8)skip != -1 && --skip == 0) {
+                sub_main_002B328C(cursor, 1);
+            }
+            str++;
         }
     }
-    sub_main_002B328C(cursor, (prevSpace ? 8 : 4) | 0x62);
+    Unk_main_MatchState** h1_0 = cursor;
+    sub_main_002B328C(h1_0, (prevSpace ? 8 : 4) | 0x62);
     return (*cursor)->m_2c;
 }

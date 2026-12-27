@@ -101,6 +101,7 @@ extern "C" void sub_main_002F4150(u8 *arg0, u8 **arg1) {
             if (temp_r0_2 == temp_r5) {
                 M2C_FIELD(arg0, s8 *, 0x13) = 0;
             } else {
+                u8* a_97 = temp_r5;
                 if ((temp_r0_2 != 0) && ((s32) M2C_FIELD(temp_r0_2, s32 *, 0x10) >= 0) && ((s32) M2C_FIELD(temp_r5, s32 *, 0x10) < 0)) {
                     M2C_FIELD(arg0, s8 *, 0x12) = kHeld1;
                     sub_main_002F40C4(arg0 + 0x100, 0x1015, M2C_FIELD(arg0, s32 *, 0x14));
@@ -111,7 +112,6 @@ extern "C" void sub_main_002F4150(u8 *arg0, u8 **arg1) {
                     M2C_FIELD(arg0_s, s8 *, 0xEB) = kHeld1;
                     M2C_FIELD(arg0_s, s32 *, 0x1C) = 0;
                 }
-                u8* a_97 = temp_r5;
                 var_r1 = (u32) (sub_main_002F5FD4(M2C_FIELD(arg0_s, u8 **, 8), a_97) >> 32);
                 M2C_FIELD(arg0_s, s8 *, 0x13) = kHeld1;
             }
@@ -127,11 +127,11 @@ extern "C" void sub_main_002F4150(u8 *arg0, u8 **arg1) {
             vfn(var_r0, arg0_in, M2C_FIELD(arg0_in, u8 **, 0x20));
         }
         s8 kept = 0;
-M2C_FIELD(arg0_s, s8 *, 0xEC) =  kept;
-        M2C_FIELD(arg0_s, s8 *, 0xE9) =  kept;
-        M2C_FIELD(arg0_s, s8 *, 0xE8) =  kept;
-        M2C_FIELD(arg0_s, s8 *, 0xEA) =  kept;
-        M2C_FIELD(arg0_s, s8 *, 0xEB) =  kept;
+        M2C_FIELD(arg0_s, s8 *, 0xEC) = kept;
+        M2C_FIELD(arg0_s, s8 *, 0xE9) = kept;
+        M2C_FIELD(arg0_s, s8 *, 0xE8) = kept;
+        M2C_FIELD(arg0_s, s8 *, 0xEA) = kept;
+        M2C_FIELD(arg0_s, s8 *, 0xEB) = kept;
         M2C_FIELD(arg0_s, u8 **, 0x24) = (u8 *) M2C_FIELD(arg0_s, u8 **, 0x20);
     }
 }

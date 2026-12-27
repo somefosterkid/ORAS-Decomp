@@ -51,12 +51,13 @@ extern "C" void sub_main_003AE880(Unk_Sampler3AE *self) {
         created = true;
     }
     Unk_Player3AE * player_in = player;
+    f32 h0 = nextFrac;
     if (created | (fabsf(frac) <= data_005A4300[4])) {
         Sample(player_in, player_in->m_10 + 1.0f, keep);
     } else {
         f32 half = step.f * 0.5f;
         bool up = fabsf(1.0f - nextFrac) <= half;
-        if (up || fabsf(nextFrac) <= half) {
+        if (up || fabsf(h0) <= half) {
             memcpy(out, keep, (self->m_48 * 9 + player_in->m_22) * sizeof(f32));
             if (up) {
                 target = nextWhole + 1.0f;

@@ -47,8 +47,6 @@ typedef s64 M2C_UNK64;
 #define M2C_PREFETCH(addr) (0)
 #define M2C_PREFETCH_STORE(addr) (0)
 
-static inline u32 M2C_ror(u32 x, u32 s) { return (x >> (s & 31)) | (x << ((32 - s) & 31)); }
-static inline u32 M2C_rev16(u32 x) { return ((x >> 8) & 0x00FF00FFU) | ((x << 8) & 0xFF00FF00U); }
 #define GLUE_F64(a, b) (0.0)
 #define MULT_HI(a, b) ((s32) (((s64) (s32) (a) * (s32) (b)) >> 32))
 #define MULTU_HI(a, b) ((u32) (((u64) (u32) (a) * (u32) (b)) >> 32))
@@ -86,49 +84,57 @@ static inline u32 M2C_rev16(u32 x) { return ((x >> 8) & 0x00FF00FFU) | ((x << 8)
 
 //! 0x003A7708 sub_main_003A7708
 extern "C" s32 sub_main_003A7708(u16 *arg0, u16 *arg1) {
+    s32 h9;
     s32 temp_r3;
     s32 var_r2_2;
     u16 *var_r0;
     u16 *var_r1;
-    u16 var_r2;
-
+    u32 var_r2;
     var_r0 = arg0;
     var_r1 = arg1;
     if ((var_r2 = *var_r0) == *var_r1) {
-loop_3:
-        if (var_r2 == 0x10) {
-            u32 size = var_r0[1] + 2;
-            temp_r3 = (u8 *)(var_r0 + size) - (u8 *)var_r0;
-            var_r2_2 = 1;
-            if ((s32) ((temp_r3 >> 1) + 1) > 1) {
-loop_7:
-                var_r1 = (u16 *)((u8 *)(var_r1) + 2);
-                var_r0 = (u16 *)((u8 *)(var_r0) + 2);
-                if (*var_r0 == *var_r1) {
-                    var_r2_2 += 1;
-                    if ((s32) ((temp_r3 >> 1) + 1) <= var_r2_2) {
-                        goto block_9;
+        for (;;) {
+            u16 h5 = (s16)var_r2;
+            if (h5 == 0x10) {
+                u8 * h2 = (u8 *)var_r0;
+                u32 size = var_r0[1] + 2;
+                temp_r3 = (u8 *)(var_r0 + size) - h2;
+                var_r2_2 = 1;
+                s32 h6 = 1;
+                if ((s32) ((temp_r3 >> 1) + h6) > 1) {
+                    for (;;) {
+                        u32 h1 = (temp_r3 >> 1) + 1;
+                        s32 h3 = (s32) (h1);
+                        var_r1 = (u16 *)((u8 *)(var_r1) + 2);
+                        var_r0 = (u16 *)((u8 *)(var_r0) + 2);
+                        u16 h7 = *var_r0;
+                        h9 = (u16)*var_r1;
+                        if (h9 == h7) {
+                            var_r2_2 += 1;
+                            if (h3 <= var_r2_2) goto block_9;
+                            continue;
+                        }
+                        /* Duplicate return node #11. Try simplifying control flow for better match */
+                        return 0;
                     }
-                    goto loop_7;
                 }
-                /* Duplicate return node #11. Try simplifying control flow for better match */
-                return 0;
+                goto block_10;
             }
-            goto block_10;
-        }
 block_9:
-        if (*var_r0 != 0) {
+            if (*var_r0 != 0) {
 block_10:
-            var_r0 = (u16 *)((u8 *)(var_r0) + 2);
-            var_r2 = *var_r0;
-            var_r1 = (u16 *)((u8 *)(var_r1) + 2);
-            if (var_r2 != *var_r1) {
-                /* Duplicate return node #11. Try simplifying control flow for better match */
-                return 0;
+                var_r0 = (u16 *)((u8 *)(var_r0) + 2);
+                var_r2 = *var_r0;
+                var_r1 = (u16 *)((u8 *)(var_r1) + 2);
+                s32 h4 = *var_r1;
+                if (h4 != (u16)var_r2 & 0xffff) {
+                    /* Duplicate return node #11. Try simplifying control flow for better match */
+                    return 0;
+                }
+                continue;
             }
-            goto loop_3;
+            return 1;
         }
-        return 1;
     }
     return 0;
 }

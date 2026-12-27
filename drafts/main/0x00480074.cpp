@@ -27,8 +27,9 @@ extern "C" bool sub_main_00480074(Vec3 *out, Unk_sub_main_00476EC0_Arg0 *obj, s3
     box[0].x = 0.0f;
     box[0].y = 0.0f;
     box[0].z = 0.0f;
+    f32 h4 = 0.0f;
     box[0].w = 0.0f;
-    box[1].x = 0.0f;
+    box[1].x = h4;
     box[1].y = 0.0f;
     box[1].z = 0.0f;
     box[1].w = 0.0f;
@@ -36,7 +37,8 @@ extern "C" bool sub_main_00480074(Vec3 *out, Unk_sub_main_00476EC0_Arg0 *obj, s3
         return false;
     }
     out[0].x = box[0].x;
-    out[0].y = box[0].y;
+    f32 h2 = box[0].y;
+    out[0].y = h2;
     out[0].z = box[0].z;
     out[1].x = box[1].x;
     out[1].y = box[1].y;
@@ -45,17 +47,20 @@ extern "C" bool sub_main_00480074(Vec3 *out, Unk_sub_main_00476EC0_Arg0 *obj, s3
     const s32 &k = 1;
     const Mtx33f * arg1_4 = base;
     Mtx33f * arg1_0 = mtx_at;
-    sub_main_003F0AA4(arg1_0, 0, Vec3Init(angle, 0.0f, 0.0f), k, arg1_4);
+    f32 h3 = 0.0f;
+    f32 h0 = angle;
+    sub_main_003F0AA4(arg1_0, 0, Vec3Init(h0, 0.0f, 0.0f), k, arg1_4);
+    f32 h1 = out[0].x;
     Vec3 pts[4];
-    pts[0].Set(out[0].x, 0.0f, 0.0f);
+    pts[0].Set(h1, 0.0f, 0.0f);
     pts[1].Set(out[1].x, 0.0f, 0.0f);
-    pts[2].Set(0.0f, 0.0f, out[0].z);
+    pts[2].Set(h3, 0.0f, out[0].z);
     pts[3].Set(0.0f, 0.0f, out[1].z);
     for (u32 i = 0; i < 4; i++) {
         sub_00195BC0(&pts[i], &mtx, &pts[i]);
     }
-    Vec3 mn = pts[0];
     Vec3 mx = pts[0];
+    Vec3 mn = pts[0];
     for (s32 i = 1; i < 4; i++) {
         if (mn.x > pts[i].x) {
             mn.x = pts[i].x;

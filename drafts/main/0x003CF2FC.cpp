@@ -12,16 +12,18 @@ static __forceinline void SubFrom(GridPoint *pos, GridPoint o) {
 
 extern "C" void sub_main_003CF2FC(Unk_Path003CF52C *path, GridSize size, GridPoint origin, GridPoint start,
                                   GridPoint goal, const u8 *cells) {
-    if (size.w * size.h > path->m_24) {
+    Unk_Path003CF52C * h0 = path;
+    if (size.w * size.h > h0->m_24) {
         sub_00126174(0, 0, 0);
-        size.w = path->m_24;
+        size.w = h0->m_24;
         size.h = 1;
     }
     path->m_00 = cells;
     path->m_0C = size;
     path->m_04 = origin;
     path->m_14 = start;
-    path->m_1C = goal;
+    Unk_Path003CF52C * h1 = path;
+    h1->m_1C = goal;
     for (u32 i = 0; i < path->m_24; i++) {
         Unk_PathNode003CF52C &node = path->m_2C[i];
         node.m_00 = 1;

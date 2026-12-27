@@ -6,7 +6,7 @@ typedef long long s64;
 typedef unsigned long long u64;
 typedef double f64;
 #include "DllBattle/Unk_DllBattle_ActHost.h"
-#include "DllBattle/Unk_DllBattle_struct_00005E64_A1.h"
+#include "DllBattle/Unk_DllBattle_PokeParam.h"
 #include "Unk_main_vtable_005DF560.h"
 #include "DllBattle/Unk_DllBattle_NodeList.h"
 /*
@@ -103,7 +103,7 @@ extern "C" s32 sub_DllBattle_0007180C(...);
 extern "C" s32 sub_DllBattle_000718D0(void);
 extern "C" u32 sub_DllBattle_00077DCC(s32, Unk_main_vtable_005DF560 *);
 extern "C" s32 sub_DllBattle_0007A770(u8);
-extern "C" u32 sub_DllBattle_0007A934(Unk_DllBattle_struct_00005E64_A1 *self, u32);
+extern "C" u32 sub_DllBattle_0007A934(Unk_DllBattle_PokeParam *self, u32);
 extern "C" Unk_DllBattle_NodeMgr data_DllBattle_001092B0;
 
 
@@ -152,6 +152,15 @@ static __forceinline bool Ask3(Unk_DllBattle_ActHost *var_r0) {
     return false;
 }
 
+static __forceinline u8 * Step1(u8 * &arg1, Unk_main_vtable_005DF560 *temp_r5, s32 var_r8, u8 *at) {
+    u8 *temp_r4_2;
+    temp_r4_2 = arg1 + (var_r8 * 6);
+    {
+        at = &M2C_FIELD(temp_r4_2, u8 *, 0xA);
+        *at = (u8) temp_r5->m_19;
+    }
+    return temp_r4_2;
+}
 extern "C" void sub_DllBattle_00064BE0(Unk_DllBattle_ActHost *self, u8 *arg1, Unk_main_vtable_005DF560 *arg2, Unk_main_vtable_005DF560 *arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
     Unk_DllBattle_ActHost *sp2C;
     Unk_DllBattle_ActHost *sp0;
@@ -196,6 +205,7 @@ extern "C" void sub_DllBattle_00064BE0(Unk_DllBattle_ActHost *self, u8 *arg1, Un
     u8 var_r1_3;
     u8 var_r1_5;
     u8 *temp_r4_2;
+    u8 *at;
     sp0 = self;
     sp8 = arg2;
     spC = arg3;
@@ -208,7 +218,8 @@ extern "C" void sub_DllBattle_00064BE0(Unk_DllBattle_ActHost *self, u8 *arg1, Un
     sp20 = (Unk_DllBattle_ActHost *)(&M2C_FIELD(arg2, u8 *, 0x169));
 loop_1:
     u32 val_2 = (u32) arg3->unk_28[0x46];
-    if (!((u32) (temp_r1 = arg3->unk_28[0x48]) >= val_2)) {
+    Unk_main_vtable_005DF560 * h0 = arg2;
+    if (!((u32) (temp_r1 = arg2->unk_28[0x48]) >= val_2)) {
         s32 var_r1_7;
         arg3->unk_28[0x48] = temp_r1 + 1;
         temp_r5 = M2C_FIELD((((Unk_main_vtable_005DF560 *) &M2C_FIELD(arg3, u8 *, (temp_r1 * 4)))), Unk_main_vtable_005DF560 **, 0);
@@ -238,18 +249,15 @@ block_8:
         } else {
             sub_DllBattle_000715CC(temp_r0_2);
         }
-        temp_r4_2 = arg1 + (var_r8 * 6);
-        {
-            u8 *at = &M2C_FIELD(temp_r4_2, u8 *, 0xA);
-            *at = (u8) temp_r5->m_19;
-        }
+        temp_r4_2 = Step1(arg1, temp_r5, var_r8, at);
         arg1 = (u8 *)(sp2C);
         sp0 = 0;
-        var_sl = sub_DllBattle_000004A0(M2C_FIELD(arg4, u16 *, 0), 7);
+        s32 held1 = M2C_FIELD(arg4, u16 *, 0);
+        var_sl = sub_DllBattle_000004A0(held1, 7);
         if (var_sl != 6) {
             sp8 = 0;
             var_r0 = sp20;
-            var_r1 = arg2->unk_154[1];
+            var_r1 = h0->unk_154[1];
             if (Ask3(var_r0)) {
                 var_r1 += 2;
                 if ((u32) var_r1 <= 3U) {
@@ -361,7 +369,7 @@ block_39:
 block_43:
         if (arg7 != 0) {
             sp0 = (Unk_DllBattle_ActHost *) (arg7);
-            temp_sb = arg3->m_19;
+            temp_sb = arg2->m_19;
             u8 ahead = M2C_FIELD(temp_r4_2, u8 *, 0xB);
             temp_sl_3 = ahead;
             temp_r4_3 = temp_r5->m_19;
@@ -401,7 +409,7 @@ block_56:
             goto block_76;
 block_60:
             Unk_main_vtable_005DF560 * temp_r5_in = temp_r5;
-            temp_r0_4 = sub_DllBattle_0007A934((Unk_DllBattle_struct_00005E64_A1 *) temp_r5_in, 0xDU);
+            temp_r0_4 = sub_DllBattle_0007A934((Unk_DllBattle_PokeParam *) temp_r5_in, 0xDU);
             if (!((u32) var_sl_2 <= temp_r0_4)) {
                 var_sl_2 = temp_r0_4;
             }

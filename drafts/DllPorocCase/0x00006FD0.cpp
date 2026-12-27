@@ -408,14 +408,14 @@ extern "C" void sub_DllPorocCase_00006FD0(u8 *arg0) {
             }
             temp_r0_10 = sub_DllPorocCase_0000091C(M2C_FIELD(arg0, void **, 0x118));
             if (!(temp_r0_10 == 0)) {
-                if (temp_r0_10 == 2) {
-                    M2C_FIELD(arg0, s8 *, 0x11D) = 3;
-                    goto block_91;
+                if (temp_r0_10 != 2) {
+                    if (temp_r0_10 != 3) {
+                        goto block_91;
+                    }
+                    goto block_60;
                 }
-                if (temp_r0_10 != 3) {
-                    goto block_91;
-                }
-                goto block_60;
+                M2C_FIELD(arg0, s8 *, 0x11D) = 3;
+                goto block_91;
             }
             if ((s32) M2C_FIELD(arg0, s16 *, 0x11E) < 0) {
                 goto block_72;

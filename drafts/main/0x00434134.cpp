@@ -34,19 +34,21 @@ extern "C" u32 sub_main_00434134(Unk_sub_main_00434134_Arg0 *self, void *heap, u
     } else {
         recordSize = sizeof(Unk_sub_main_00434134_RecordL);
     }
-    u32 size = recordSize * count_l + (length + 6);
+    u32 h0 = length;
+    u32 h1 = count_l;
+    u32 size = recordSize * h1 + (h0 + 6);
     self->m_1374 = static_cast<u8 *>(CroSceneHeapAlloc(heap_l, size));
     memcpy(self->m_1374, self->m_8, length);
     u32 recordSize_in_2 = recordSize;
     u32 length_in = length;
-    u32 size_in = size;
-    u32 offset = length_in + 6;
+    size = size;
+    u32 offset = length_in + 2;
     memcpy(self->m_1374 + length, &value, sizeof(value));
     memcpy(self->m_1374 + (length + 2), &self->m_10A, sizeof(self->m_10A));
     {
-        u32 recordSize_in = recordSize_in_2;
+        u8 recordSize_in = recordSize_in_2;
         memcpy(self->m_1374 + (length + 2), &swapped, sizeof(swapped));
-        for (u32 i = 0; i < count_l; i++) {
+        for (u32 i = 0; i < h1; i++) {
             if (!(self->m_10A != 0x100 && self->m_10A != 0x600)) {
                 memcpy(self->m_1374 + offset, &self->m_large110[i], recordSize_in);
             } else {
@@ -55,5 +57,5 @@ extern "C" u32 sub_main_00434134(Unk_sub_main_00434134_Arg0 *self, void *heap, u
             offset += recordSize_in;
         }
     }
-    return size_in;
+    return size;
 }

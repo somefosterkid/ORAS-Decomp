@@ -56,23 +56,26 @@ extern "C" void sub_DllBattle_000805FC(Unk_DllBattle_ArgReader *reader, Unk_DllB
 {
     s32 type;
     s32 unused;
-  Unk_DllBattle_vtable_000E57E0 * self_l = self;
+    Unk_DllBattle_vtable_000E57E0 * self_l = self;
     s32 frames = args->m_4.m_end - args->m_4.m_begin;
     sub_DllBattle_00000578(reader, &type, 1);
     sub_DllBattle_00000578(reader, &unused, 1);
     if (frames == 0) {
         frames = 0x28;
     }
-    self_l->m_6dc = 0;
+    Unk_DllBattle_vtable_000E57E0 * h0 = self_l;
+    h0->m_6dc = 0;
     u8 index;
-    while (NextIndex(self_l, type, &index)) {
-        Unk_DllBattle_000805FC_Entry *entry = EntryAt(self_l->m_190, index);
+    while (NextIndex(h0, type, &index)) {
+        Unk_DllBattle_Sub190 * h1 = h0->m_190;
+        Unk_DllBattle_000805FC_Entry *entry = EntryAt(h1, index);
+        s32 h2 = frames;
         if (entry) {
-            StartEntry(entry, frames);
+            StartEntry(entry, h2);
         }
     }
-    if (self_l->vf56() == 0) {
-        switch (self_l->m_74c) {
+    if (h0->vf56() == 0) {
+        switch (h0->m_74c) {
         case 1:
             sub_DllBattle_00000240(0xD0021, 0, -1, 0);
             break;
@@ -84,7 +87,7 @@ extern "C" void sub_DllBattle_000805FC(Unk_DllBattle_ArgReader *reader, Unk_DllB
             break;
         }
     }
-    if (self_l->m_839 != 0) {
-        self_l->m_83c = sub_DllBattle_00000490(10) + 0x14;
+    if (h0->m_839 != 0) {
+        h0->m_83c = sub_DllBattle_00000490(10) + 0x14;
     }
 }

@@ -5,6 +5,15 @@
 #include "Unk_main_vtable_005DDC08.h"
 #include "Unk_main_vtable_005DF9A4.h"
 
+// whether entry i of n exists
+static __forceinline bool IsIndexValid(u32 i, u32 n) {
+    if (i >= n) {
+        return false;
+    }
+    return true;
+}
+
+
 // Ghidra's names for its types (an autoport draft: the types and offsets are its guesses)
 typedef u8 undefined; typedef u8 undefined1; typedef u16 undefined2; typedef u32 undefined3; typedef u32 undefined4;
 typedef u8 byte; typedef u16 ushort; typedef u32 uint; typedef u32 ulong; typedef signed char sbyte;
@@ -20,6 +29,7 @@ extern "C" int sub_main_00438DD4(...);
 extern "C" undefined4 sub_main_0043964C(int, int, int);
 extern "C" void sub_main_003E0C1C(u8 *param_1,u8 *param_2)
 {
+    int * h0 = *(int **)(*(int *)(param_2 + 0x1c) + 0x8);
     int iVar1;
     undefined4 uVar2;
     int iVar3;
@@ -33,14 +43,16 @@ extern "C" void sub_main_003E0C1C(u8 *param_1,u8 *param_2)
     undefined4 uStack_20;
     undefined4 uStack_1c;
     piVar8 = (int *)0x0;
-    if (*(byte *)(param_1 + 0x20) == '\0') {
-        piVar8 = *(int **)(*(int *)(param_2 + 0x1c) + 0x194);
+    byte h1 = *(byte *)(param_1 + 0x20);
+    if (h1 == '\0') {
+        u32 h3 = *(int *)(param_2 + 0x1c) + 0x194;
+        piVar8 = *(int **)(h3);
 LAB_003e094c:
         if (piVar8 != (int *)0x0) {
             goto LAB_003e0964;
         }
-    } else if (*(byte *)(param_1 + 0x20) == '\x01') {
-        piVar8 = *(int **)(*(int *)(param_2 + 0x1c) + 0x198);
+    } else if (h1 == '\x01') {
+        piVar8 = h0;
         goto LAB_003e094c;
     }
     sub_main_0011F074(0,0, 0);
@@ -63,11 +75,12 @@ LAB_003e0964:
     *(undefined4 *)(param_1 + 0x134) = uVar2;
     (**(code **)*piVar8)(auStack_50,piVar8);
     undefined4 uStack_20_c = uStack_20;
+    Unk_main_vtable_005D66D0 * h2 = *(Unk_main_vtable_005D66D0 **)(param_2 + 0x38);
     u8 * param_1_in = param_1;
-    iVar1 = sub_main_0016BD98(*(Unk_main_vtable_005D66D0 **)(param_2 + 0x38),(int *)auStack_50, 0);
+    iVar1 = sub_main_0016BD98(h2,(int *)auStack_50, 0);
     uVar6 = 0;
     iVar3 = (**(code **)(*piVar8 + 8))(piVar8);
-    if (iVar3 != 0) {
+    if (IsIndexValid(0, iVar3)) {
         uint uVar7;
         do {
             (**(code **)(*piVar8 + 4))(auStack_28,piVar8,uVar6);

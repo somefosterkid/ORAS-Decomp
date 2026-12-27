@@ -1,9 +1,11 @@
 //@flags: fpreg
 //! DllField:0x0005C1B8 sub_DllField_0005C1B8
 #include "types.h"
-//m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
-typedef long long s64;
-typedef unsigned long long u64;
+#include "HeapNew.h"
+#include "DllField/FieldHeap.h"
+#include "DllField/sub_DllField_00002478.h"
+#include "DllField/Unk_DllField_GameManager_000B06B4.h"
+#include "DllField/Unk_DllField_PmnGameData.h"
 /*
  * This header contains macros emitted by m2c in "valid syntax" mode,
  * which can be enabled by passing `--valid-syntax` on the command line.
@@ -48,17 +50,17 @@ typedef s64 M2C_UNK64;
 #define M2C_PREFETCH_STORE(addr) (0)
 
 #define GLUE_F64(a, b) (0.0)
-#define MULT_HI(a, b) ((s32) (((s64) (s32) (a) * (s32) (b)) >> 32))
-#define MULTU_HI(a, b) ((u32) (((u64) (u32) (a) * (u32) (b)) >> 32))
+#define MULT_HI(a, b) (0)
+#define MULTU_HI(a, b) (0)
 #define DMULT_HI(a, b) (0)
 #define DMULTU_HI(a, b) (0)
-#define CLZ(x) ((u32) __clz((u32) (x)))
+#define CLZ(x) (0)
 #define REVERSE_BITS(x) (0)
-#define ROTATE_RIGHT(x, shift) M2C_ror((u32) (x), (u32) (shift))
-#define ARM_RRX(x, carry) ((u32) (((u32) (x) >> 1) | ((u32) (carry) << 31)))
-#define BSWAP32(x) ((u32) __rev((u32) (x)))
-#define BSWAP16(x) ((s16) M2C_rev16((u32) (x)))
-#define BSWAP16X2(x) M2C_rev16((u32) (x))
+#define ROTATE_RIGHT(x, shift) (0)
+#define ARM_RRX(x, carry) (0)
+#define BSWAP32(x) (0)
+#define BSWAP16(x) (0)
+#define BSWAP16X2(x) (0)
 
 /* Carry/overflow bits from partially-implemented instructions */
 #define M2C_CARRY 0
@@ -80,90 +82,69 @@ typedef s64 M2C_UNK64;
 #define M2C_CMP_STR(a, b) (0)
 #define M2C_TAS_B(a) (0)
 
+extern "C" {
+Unk_DllField_GameManager_000B06B4 *sub_DllField_000002A8(void);
+Unk_DllField_Heap *sub_DllField_00000278(s32 id);
+void *sub_DllField_000001F8(u32 size, Unk_main_Heap *heap);
+void *sub_DllField_000010A8(void *p, s32 kind);
+Unk_DllField_Obj_00002478 *sub_DllField_00002E90(void *block, Unk_DllField_Heap *heap, void *sel);
+void sub_DllField_00000330(u32 a, u32 b, u32 c);
+u32 sub_DllField_00000B38(void *mon, u32 mode);
+u32 sub_DllField_00000B40(void *mon);
+u32 sub_DllField_00001038(void *mon);
+u32 sub_DllField_00002D28(u8 v);
+u32 sub_DllField_00002D30(u8 v);
+u32 sub_DllField_000030F0(u8 v);
+u32 sub_DllField_000030F8(u8 v);
+}
 
-extern "C" s32 sub_DllField_000001F8(u32 size, void* heap);
-extern "C" void *sub_DllField_00000278(int);
-extern "C" u8 *sub_DllField_000002A8(void);
-extern "C" s32 sub_DllField_00000330(u32 a, u32 b, u32 c);
-extern "C" s32 sub_DllField_00000B38(u8 **, int);
-extern "C" s32 sub_DllField_00000B40(u8 **);
-extern "C" s32 sub_DllField_00001038(u8 **);
-extern "C" s32 sub_DllField_000010A8(s32, u32);
-extern "C" u8 **sub_DllField_00002478(...);
-extern "C" s32 sub_DllField_00002D28(int);
-extern "C" s32 sub_DllField_00002D30(int);
-extern "C" u8 **sub_DllField_00002E90(s32, void *, s32);
-extern "C" s32 sub_DllField_000030F0(int);
-extern "C" s32 sub_DllField_000030F8(int);
+extern "C" s32 sub_DllField_0005C1B8(s32 unused, u8 *args)
+{
+    u16 kind = (u16)M2C_FIELD(args, u32 *, 4);
+    u32 box = M2C_FIELD(args, u32 *, 8);
+    u32 slot = M2C_FIELD(args, u32 *, 12);
+    Unk_DllField_GameManager_000B06B4 *gm = sub_DllField_000002A8();
+    Unk_DllField_GameData_000B06B4 *gd = gm->m_1c;
+    void *m14 = M2C_FIELD(gd, void **, 0x14);
+    Unk_DllField_Heap *heap = sub_DllField_00000278(8);
+    u8 *part = M2C_FIELD(gd, u8 **, 0) + 0x2F400 + 0x398;
+    Unk_DllField_Obj_00002478 *obj;
+    s32 result;
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-extern "C" s32 sub_DllField_0005C1B8(s32 arg0, u8 *arg1) {
-    s32 *temp_r6;
-    s32 temp_r0;
-    s32 temp_r0_2;
-    s32 temp_r4_2;
-    s32 temp_r6_2;
-    s32 temp_r8;
-    void *temp_sb;
-    s32 var_r4;
-    u16 temp_r4;
-    u32 temp_r5;
-    u32 temp_r7;
-    u8 **var_r0;
-    u8 **var_r5;
-    temp_r5 = M2C_FIELD(arg1, u32 *, 8);
-    temp_r7 = M2C_FIELD((arg1 + 8), u32 *, 4);
-    temp_r4 = (u16) M2C_FIELD(arg1, s32 *, 4);
-    temp_r6 = M2C_FIELD(sub_DllField_000002A8(), s32 **, 0x1C);
-    temp_r8 = M2C_FIELD(temp_r6, s32 *, 0x14);
-    temp_sb = sub_DllField_00000278(8);
-    s32 base = M2C_FIELD(temp_r6, s32 *, 0) + 0x2F400 + 0x398;
-    if (temp_r5 != 0xFE) {
-        if (temp_r5 == 0xFF || temp_r5 >= 0x1FU || temp_r7 >= 0x1EU) {
+    if (box != 0xFE) {
+        if (box == 0xFF || box >= 0x1F || slot >= 0x1E) {
             sub_DllField_00000330(0, 0, 0);
             return 0;
         }
-        var_r0 = sub_DllField_00002478(M2C_FIELD(temp_r6, s32 *, 0) + 0x2F400 + 0x398, temp_r5, temp_r7, temp_sb);
-        if ((var_r5 = var_r0) == 0) {
+        obj = sub_DllField_00002478(part, box, slot, heap);
+        if (obj == 0) {
             sub_DllField_00000330(0, 0, 0);
             return 0;
         }
     } else {
-        temp_r0 = sub_DllField_000010A8(temp_r8, temp_r7);
-        if (temp_r0 == 0) {
+        void *found = sub_DllField_000010A8(m14, slot);
+        if (found == 0) {
             sub_DllField_00000330(0, 0, 0);
             return 0;
         }
-        temp_r0_2 = sub_DllField_000001F8(0x10, temp_sb);
-        if (temp_r0_2 != 0) {
-            var_r0 = sub_DllField_00002E90(temp_r0_2, temp_sb, temp_r0);
-            var_r5 = var_r0;
-            if (var_r5 == 0) {
-                return 0;
-            }
-        } else {
+        void *block = sub_DllField_000001F8(0x10, heap);
+        if (block == 0) {
+            return 0;
+        }
+        obj = sub_DllField_00002E90(block, heap, found);
+        if (obj == 0) {
             return 0;
         }
     }
-    if (sub_DllField_00000B38(var_r0, 2) != 0) {
-        var_r4 = 1;
-    } else if ((sub_DllField_00002D30((u8) temp_r4) != 0 || (temp_r6_2 = sub_DllField_00002D28((u8) temp_r4)) == sub_DllField_00000B40(var_r5)) && (sub_DllField_000030F0((u8) temp_r4) != 0 || (temp_r4_2 = sub_DllField_000030F8((u8) temp_r4)) == sub_DllField_00001038(var_r5))) {
-        var_r4 = 3;
+
+    if (sub_DllField_00000B38(obj, 2) != 0) {
+        result = 1;
+    } else if ((sub_DllField_00002D30((u8)kind) != 0 || sub_DllField_00002D28((u8)kind) == sub_DllField_00000B40(obj)) &&
+               (sub_DllField_000030F0((u8)kind) != 0 || sub_DllField_000030F8((u8)kind) == sub_DllField_00001038(obj))) {
+        result = 3;
     } else {
-        var_r4 = 2;
+        result = 2;
     }
-    M2C_FIELD(*var_r5, s32 (**)(u8 **), 8)(var_r5);
-    return var_r4;
+    obj->vf2();
+    return result;
 }

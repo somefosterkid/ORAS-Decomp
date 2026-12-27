@@ -158,8 +158,8 @@ extern "C" void sub_DllSangoZukan_0001A530(u8 *arg0) {
     u8 *temp_r4;
     u8 *temp_r4_2;
     u8 *temp_r5;
-    s32 kept = 2;
     sub_DllSangoZukan_00000360(*M2C_FIELD(arg0, void ***, 0x284), 1);
+    s32 kept = 2;
     sub_DllSangoZukan_00000368(M2C_FIELD(M2C_FIELD(arg0, s32 **, 0x284), s32 *, 0), 1);
     sub_DllSangoZukan_00000370(M2C_FIELD(M2C_FIELD(arg0, s32 **, 0x284), s32 *, 0), 0);
     sp4 = sub_DllSangoZukan_00000378(M2C_FIELD(M2C_FIELD(arg0, s32 **, 0x284), s32 *, 0), 0);
@@ -204,8 +204,8 @@ block_15:
         }
         M2C_FIELD(arg0, u8 *, 0x31C) = 0U;
     }
-    M2C_FIELD(temp_r0_2, s32 *, 0xBFC) = 0;
     sp14 = 0.0f;
+    M2C_FIELD(temp_r0_2, s32 *, 0xBFC) = 0;
     var_r8 = 0;
     var_r7 = 0;
     sp10 = 0;

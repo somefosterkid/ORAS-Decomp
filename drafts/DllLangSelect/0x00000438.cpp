@@ -132,7 +132,7 @@ static inline void TwinHeld(s32 * var_r0, u32 var_r4, u8 * temp_r5, u8 * temp_r6
         sub_DllLangSelect_00000190(M2C_FIELD(temp_r5, s32 *, 4), 1, 1, 1, 1);
         sub_DllLangSelect_00000190(M2C_FIELD(temp_r5, s32 *, 4), 1, 2, 1, 1);
         sub_DllLangSelect_00000190(M2C_FIELD(temp_r5, s32 *, 4), 1, 4, 1, 1);
-        sub_DllLangSelect_00001030(M2C_FIELD(temp_r6, u8 **, 0), M2C_FIELD(sb0, u16 *, 0x10));
+        sub_DllLangSelect_00001030(M2C_FIELD(temp_r6, u8 **, 0), M2C_FIELD(sb0, u16 *, 8));
     }
 }
 

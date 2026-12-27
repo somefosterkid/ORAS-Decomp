@@ -96,32 +96,38 @@ extern "C" u8 *sub_DllField_00005B80(s32);
 //! DllField:0x000E01A8 sub_DllField_000E01A8
 extern "C" void sub_DllField_000E01A8(s32 arg0, u8 *arg1) {
     u8* arg1_c85 = arg1;
-    f32 temp_s17;
-    f32 temp_s0;
     f32 temp_s16;
+    f32 temp_s0;
+    f32 temp_s0_c;
     u8 *temp_r0;
     s32 temp_r6;
     u16 temp_r1;
     u16 temp_r1_c2;
-    s8 temp_r1_c;
-    s8 temp_r4;
+    u8 temp_r1_c;
+    u32 temp_r4;
+    f32 temp_s17;
     f32 temp_s1;
+    u8 *arg1_sC = arg1 + 0xC;
     u8 *temp_r0_2;
     temp_r6 = M2C_FIELD(arg1, s32 *, 0);
-    u8 *arg1_sC = arg1 + 0xC;
     u8 * arg1_sC_in = arg1_sC;
     if (sub_DllField_000013B8(M2C_FIELD(arg1_sC_in, s32 *, 0x0), arg1) != 0) {
         goto block_13;
     }
     temp_r0 = sub_DllField_00005B80(M2C_FIELD(arg1_sC, s32 *, 0x0));
     temp_s16 = M2C_FIELD(temp_r0, f32 *, 4);
-    temp_s17 = M2C_FIELD((temp_r0 + 0xC), f32 *, 0x0);
-    temp_r4 = M2C_FIELD(temp_r0, u16 *, 0);
-    temp_r0_2 = sub_DllField_00000B50(temp_r6);
-    temp_r1 = M2C_FIELD(temp_r0_2, u16 *, 0);
+    u8 * h1 = temp_r0;
+    temp_s17 = M2C_FIELD((h1 + 0xC), f32 *, 0x0);
+    s32 h3 = M2C_FIELD(h1, u16 *, 0);
+    temp_r0_2 = sub_DllField_00000B50((s8)temp_r6);
+    u8 h2 = (s8)M2C_FIELD(temp_r0_2, u16 *, 0);
+    temp_r1 = h2;
+    temp_r4 = h3;
     temp_r1_c2 = temp_r1;
-    temp_r1_c = temp_r1_c2;
+    u16 h0 = temp_r1_c2;
+    temp_r1_c = h0;
     temp_s0 = M2C_FIELD(temp_r0_2, f32 *, 4);
+    temp_s0_c = temp_s0;
     u8 *temp_r0_2_sC = temp_r0_2 + 0xC;
     temp_s1 = M2C_FIELD(temp_r0_2_sC, f32 *, 0x0);
     if (!(temp_r4 != 0)) {
@@ -134,20 +140,23 @@ block_4:
     sub_DllField_00000330(0, 0, 0);
     return;
 block_5:
-    if (!(!(temp_s16 > temp_s0))) {
+    f32 h5 = temp_s0_c;
+    if (!(!(temp_s16 > h5))) {
         sub_DllField_00001380(temp_r6, 0xD, 3);
         return;
     }
-    if (!(temp_s16 >= temp_s0)) {
+    if (!(temp_s16 >= h5)) {
         sub_DllField_00001380(temp_r6, 0xD, 2);
         return;
     }
+    f32 h6 = temp_s1;
+    temp_s1 = h6;
     if (!(!(temp_s17 > temp_s1))) {
         sub_DllField_00001380(temp_r6, 0xD, 1);
         return;
     }
     if (!(temp_s17 >= temp_s1)) {
-        sub_DllField_00001380(temp_r6, 0xD, 0);
+        sub_DllField_00001380((s8)temp_r6, 0xD, 0);
         return;
     }
 block_13:

@@ -467,8 +467,8 @@ extern "C" void sub_main_004FC120(void) {
     data_0062FC34.s0[0].w10_10 = 1;
     data_0062FC34.s0[0].w12_29 = 1;
     data_0062FC34.s0[0].w12_11 = 0x15;
-    data_0062FC34.s0[0].w14_5 = 3;
     data_0062FC34.s0[0].w14_10 = 1;
+    data_0062FC34.s0[0].w14_5 = 3;
     data_0062FC34.s0[1].w0_29 = 1;
     data_0062FC34.s0[1].w0_11 = 0x11;
     data_0062FC34.s0[1].w2_5 = 1;

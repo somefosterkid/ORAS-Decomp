@@ -12,7 +12,7 @@ extern "C" int sub_DllBattle_00000578(int, int *, int);
 extern "C" int sub_DllBattle_00001C50(...);
 extern "C" void sub_DllBattle_0005D04C(...);
 //! DllBattle:0x00091CB4 sub_DllBattle_00091CB4
-extern "C" void sub_DllBattle_00091CB4(undefined4 param_1,u8 *param_2,u8 *param_3)
+extern "C" void sub_DllBattle_00091CB4( u32 param_1,u8 *param_2,u8 *param_3)
 {
   float *pfVar1;
   int iVar3;

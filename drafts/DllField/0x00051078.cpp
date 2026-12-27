@@ -30,33 +30,40 @@ static inline undefined4 Part_sub_DllField_00051078(bool bVar1, undefined4 uVar3
     }
 }
 extern "C" undefined4 sub_DllField_00051078(undefined4 param_1,u8 *param_2) {
+    u8 * h7 = param_2;
     bool bVar1;
     int iVar2;
     undefined4 uVar3;
     uint uVar4;
     uint uVar5;
+    int h0;
+    u8 * h2 = h7 + 8;
     int *piVar6;
     int *piVar6_in;
     uVar5 = *(uint *)(param_2 + 4);
-    uVar4 = *(uint *)(param_2 + 8);
+    uVar4 = *(uint *)(h2);
     iVar2 = sub_DllField_00001048();
     iVar2 = *(int *)(iVar2 + 0xc);
     piVar6 = *(int **)(iVar2 + 0x1c);
     uVar3 = sub_DllField_00000278(8);
     bVar1 = false;
     if (uVar5 != 0xfe || uVar4 < 6) {
+        s32 h4 = 6;
         if (uVar5 != 0xfe) {
             bVar1 = true;
-            if (uVar5 != 0xff || uVar4 < 6) {
-                if (uVar5 == 0xff) {
-                    piVar6 = (int *)sub_DllField_000027A0((u8 *)&data_00003994 + *piVar6,uVar4,uVar3);
-                } else {
+            h0 = *piVar6;
+            if (uVar5 != 0xff || (u8)uVar4 < h4) {
+                if (uVar5 != 0xff) {
+                    u8 h3 = (s8)*piVar6;
+                    param_2 = (u8 *)&data_0002F798 + (u8)h3;
                     if (!(uVar5 < 0x1f) || uVar4 >= 0x1e) {
                         sub_DllField_00000330(0, 0, 0);
                         sub_DllField_00000330(0,0,0);
                         return 0;
                     }
-                    piVar6 = (int *)sub_DllField_00002478((u8 *)&data_0002F798 + *piVar6,uVar5,uVar4,uVar3);
+                    piVar6 = (int *)sub_DllField_00002478(param_2,uVar5,uVar4,uVar3);
+                } else {
+                    piVar6 = (int *)sub_DllField_000027A0((u8 *)&data_00003994 + h0,uVar4,uVar3);
                 }
             } else {
                 sub_DllField_00000330(0, 0, 0);
@@ -64,7 +71,9 @@ extern "C" undefined4 sub_DllField_00051078(undefined4 param_1,u8 *param_2) {
                 return 0;
             }
         } else {
-            piVar6 = (int *)sub_DllField_000010A8(*(undefined4 *)(*(int *)(iVar2 + 0x1c) + 0x14),uVar4);
+            u32 h5 = *(int *)(iVar2 + 0x1c) + 0x14;
+            u32 h6 = h5;
+            piVar6 = (int *)sub_DllField_000010A8(*(undefined4 *)(h6),uVar4);
         }
     } else {
         sub_DllField_00000330(0, 0, 0);

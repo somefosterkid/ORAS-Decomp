@@ -1,9 +1,7 @@
 //! 0x00330F3C sub_main_00330F3C
 #include "types.h"
-//m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
-typedef long long s64;
-typedef unsigned long long u64;
 #include "armintr.h"
+#include "main/sub_main_00330F3C.h"
 /*
  * This header contains macros emitted by m2c in "valid syntax" mode,
  * which can be enabled by passing `--valid-syntax` on the command line.
@@ -26,8 +24,7 @@ typedef s64 M2C_UNK64;
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 
 /* Bitwise (reinterpret) cast */
-template <class T, class U> static inline T M2C_bitcast(U x) { return sizeof(T) == sizeof(U) ? *(T *)&x : (T)x; }
-#define M2C_BITWISE(type, expr) (M2C_bitcast<type>(expr))
+#define M2C_BITWISE(type, expr) ((type)(expr))
 
 /* Unaligned reads */
 #define M2C_LWL(expr) (expr)
@@ -49,17 +46,17 @@ template <class T, class U> static inline T M2C_bitcast(U x) { return sizeof(T) 
 #define M2C_PREFETCH_STORE(addr) (0)
 
 #define GLUE_F64(a, b) (0.0)
-#define MULT_HI(a, b) ((s32) (((s64) (s32) (a) * (s32) (b)) >> 32))
-#define MULTU_HI(a, b) ((u32) (((u64) (u32) (a) * (u32) (b)) >> 32))
+#define MULT_HI(a, b) (0)
+#define MULTU_HI(a, b) (0)
 #define DMULT_HI(a, b) (0)
 #define DMULTU_HI(a, b) (0)
-#define CLZ(x) ((u32) __clz((u32) (x)))
+#define CLZ(x) (0)
 #define REVERSE_BITS(x) (0)
-#define ROTATE_RIGHT(x, shift) M2C_ror((u32) (x), (u32) (shift))
-#define ARM_RRX(x, carry) ((u32) (((u32) (x) >> 1) | ((u32) (carry) << 31)))
-#define BSWAP32(x) ((u32) __rev((u32) (x)))
-#define BSWAP16(x) ((s16) M2C_rev16((u32) (x)))
-#define BSWAP16X2(x) M2C_rev16((u32) (x))
+#define ROTATE_RIGHT(x, shift) (0)
+#define ARM_RRX(x, carry) (0)
+#define BSWAP32(x) (0)
+#define BSWAP16(x) (0)
+#define BSWAP16X2(x) (0)
 
 /* Carry/overflow bits from partially-implemented instructions */
 #define M2C_CARRY 0
@@ -81,23 +78,28 @@ template <class T, class U> static inline T M2C_bitcast(U x) { return sizeof(T) 
 #define M2C_CMP_STR(a, b) (0)
 #define M2C_TAS_B(a) (0)
 
+// the ADC-style clamp of the sound's priority: usat(byte + s32, 7)
+static __forceinline s32 Piece1(u8 v1_1, s32 v2_1) { return __usat(v1_1 + v2_1, 7); }
 
-
-static __forceinline s32 Piece1(u8 v1_1, s32 v2_1) { return __usat( v1_1 + v2_1 , 7); }
-extern "C" u8 *sub_main_00330F3C(u8 *arg0) {
-    s32 temp_r2;
-    u8 *var_r0;
-    s32 var_r3;
+// walks the player's list of sounds (sentinel at +0x4) and returns the sound with the lowest value
+extern "C" Unk_main_vtable_005DC398 *sub_main_00330F3C(Unk_SoundPlayerLimit *player, s32 playable, s32 count) {
     u8 *var_r1;
-    var_r1 = M2C_FIELD(arg0, u8 **, 4);
+    Unk_main_vtable_005DC398 *var_r0;
+    s32 var_r3;
     var_r3 = 0x80;
+    s32 temp_r2;
+    var_r1 = M2C_FIELD(player, u8 **, 4);
     var_r0 = 0;
     for (;;) {
-        if ((arg0 + 4) != var_r1) {
+        s32 h1 = 4;
+        u8 * h2 = (u8 *)player + h1;
+        if (var_r1 != (h2)) {
             temp_r2 = Piece1(M2C_FIELD(var_r1, u8 *, -0x73), M2C_FIELD(var_r1, s32 *, -0xBC));
             if (var_r3 > temp_r2) {
-                var_r0 = var_r1 - 0x10C;
+                // the node sits at +0x10C of the sound object
                 var_r3 = temp_r2;
+                u8 * h0 = var_r1 - 0x10C;
+                var_r0 = (Unk_main_vtable_005DC398 *)(h0);
             }
             var_r1 = M2C_FIELD(var_r1, u8 **, 0);
         } else {

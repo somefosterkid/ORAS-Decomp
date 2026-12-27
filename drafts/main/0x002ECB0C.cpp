@@ -101,7 +101,6 @@ extern s32 data_0062B138;
 extern "C" void sub_main_002ECB0C(u8 *arg0, u8 **arg1, u8 *arg2, s32 arg3) {
     u8 ** arg1_l = arg1;
     u8 * arg0_l = arg0;
-    
     s32 *var_r0;
     s32 *temp_r0_5;
     s32 *var_r0_2;
@@ -156,6 +155,7 @@ extern "C" void sub_main_002ECB0C(u8 *arg0, u8 **arg1, u8 *arg2, s32 arg3) {
             s32 * rc = (s32 *)((u8 *)(var_r4) + (M2C_FIELD(arg2, s32 *, 0x2C) * 4));
             temp_r7 = rc;
         }
+        s32 h0 = arg3;
         if (var_r4 != temp_r7) {
             do {
                 temp_r0_2 = *var_r4;
@@ -163,7 +163,8 @@ extern "C" void sub_main_002ECB0C(u8 *arg0, u8 **arg1, u8 *arg2, s32 arg3) {
                     s32 * rc = (s32 *)((Unk_RelPtr *)(var_r4))->Ref().m_Data;
                     var_r0_2 = rc;
                 }
-                if ((var_r6 != 0) && (*var_r0_2 != 0)) {
+                u32 h1 = *var_r0_2;
+                if ((var_r6 != 0) && (h1 != 0)) {
                     temp_r1_2 = *var_r4;
                     var_r2 = (u8 **)((Unk_RelPtr *)(var_r4))->Ref().m_Data;
                     sub_main_002EC648(arg0_l, var_r6, var_r2);
@@ -180,11 +181,12 @@ extern "C" void sub_main_002ECB0C(u8 *arg0, u8 **arg1, u8 *arg2, s32 arg3) {
                 var_r0_3 = (u8 *)((Unk_RelPtr *)(var_r4))->Ref().m_Data;
                 temp_r1_3 = M2C_FIELD(var_r0_3, s32 *, 0x10);
                 var_r0_4 = (u8 *)((Unk_RelPtr *)(var_r0_3 + 0x10))->Ref().m_Data;
-                temp_r0_5 = (s32 *)(var_r0_4 + (arg3 * 4));
+                temp_r0_5 = (s32 *)(var_r0_4 + (h0 * 4));
+                u8 * h2 = (u8 *)(var_r4);
                 temp_r1_4 = *temp_r0_5;
                 var_r1 = (u8 **)((Unk_RelPtr *)(temp_r0_5))->Ref().m_Data;
                 sub_main_002F4258(M2C_FIELD(arg0_l, u8 **, 8), var_r1);
-                var_r4 = (s32 *)((u8 *)(var_r4) + 4);
+                var_r4 = (s32 *)(h2 + 4);
             } while (var_r4 != temp_r7);
         }
     }

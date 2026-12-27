@@ -86,12 +86,27 @@ template <class T, class U> static inline T M2C_bitcast(U x) { return sizeof(T) 
 extern "C" s32 sub_DllBattle_0007611C(u8 *, int);
 extern s32 data_DllBattle_00109364;
 
-extern "C" void sub_DllBattle_00047DD4(u8 *arg0, u32 arg1, s8 arg2, u8 *arg3) {
-    u8 k0 = 0xff;
+static inline void Part_sub_DllBattle_00047DD4(u8 *arg0, u32 arg1, s8 arg2, u8 *arg3, u32 var_r6) {
     s32 var_r4;
-    u32 var_r6;
     u8 temp_r0_2;
     u8 *temp_r7;
+    var_r4 = 0;
+    do {
+        temp_r7 = arg0 + var_r4;
+        if (M2C_FIELD(temp_r7, u8 *, 0x6CE) != 0xFF) {
+            var_r4 += 1;
+        } else if (temp_r0_2 = M2C_FIELD(M2C_FIELD(arg0, u8 **, 0), u8 (**)(u8 *, u8), 0x150)(arg0, M2C_FIELD((arg3 + var_r6), u8 *, 0)), var_r6 += 1, M2C_FIELD(temp_r7, u8 *, 0x6CE) = temp_r0_2, (var_r6 < arg1)) {
+            var_r4 += 1;
+        } else {
+            break;
+        }
+    } while (var_r4 < 6);
+    M2C_FIELD(arg0, s8 *, 0x74C) = arg2;
+    M2C_FIELD(arg0, s32 *, 0x6BC) = 0;
+}
+extern "C" void sub_DllBattle_00047DD4(u8 *arg0, u32 arg1, s8 arg2, u8 *arg3) {
+    u8 k0 = 0xff;
+    u32 var_r6;
     if (M2C_FIELD(&data_DllBattle_00109364, s32 *, 0x64) != 0xC33) {
         M2C_FIELD(&data_DllBattle_00109364, s32 *, 0x64) = 0xC33;
     }
@@ -105,17 +120,7 @@ extern "C" void sub_DllBattle_00047DD4(u8 *arg0, u32 arg1, s8 arg2, u8 *arg3) {
         sub_DllBattle_0007611C((arg0 + 0x600 + 0xCE), k0);
     }
     var_r6 = 0;
-    var_r4 = 0;
-    do {
-        temp_r7 = arg0 + var_r4;
-        if (M2C_FIELD(temp_r7, u8 *, 0x6CE) != 0xFF || (temp_r0_2 = M2C_FIELD(M2C_FIELD(arg0, u8 **, 0), u8 (**)(u8 *, u8), 0x150)(arg0, M2C_FIELD((arg3 + var_r6), u8 *, 0)), var_r6 += 1, M2C_FIELD(temp_r7, u8 *, 0x6CE) = temp_r0_2, (var_r6 < arg1))) {
-            var_r4 += 1;
-        } else {
-            break;
-        }
-    } while (var_r4 < 6);
-    M2C_FIELD(arg0, s8 *, 0x74C) = arg2;
-    M2C_FIELD(arg0, s32 *, 0x6BC) = 0;
+    Part_sub_DllBattle_00047DD4(arg0, arg1, arg2, arg3, var_r6);
     if (M2C_FIELD(M2C_FIELD(arg0, u8 **, 0), s32 (**)(u8 *), 0xDC)(arg0) != 0) {
         M2C_FIELD(arg0, s32 *, 0x6BC) = 0x64;
     }

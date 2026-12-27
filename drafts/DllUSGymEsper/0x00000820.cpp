@@ -13,8 +13,8 @@ extern "C" bool sub_DllUSGymEsper_00000820(GymEsperStep* self) {
     case 0:
         self->m_20->m_actors[0]->SetSpeed(data_DllUSGymEsper_00002064.m_anim[self->m_25], 1.0f);
         const s32 &k = 0xa0171;
-        f_DllUSGymEsper_000001C0(k, 0, -1, 0);
-        self->m_state++;
+        { int k0 = 0; f_DllUSGymEsper_000001C0(k, 0, -1, k0);
+         }self->m_state++;
         break;
     case 1:
         if (self->m_20->m_actors[0]->IsAnimEnd(data_DllUSGymEsper_00002064.m_anim[self->m_25]) && f_DllUSGymEsper_00000238(0xa0171, -1)) {
@@ -31,9 +31,9 @@ extern "C" bool sub_DllUSGymEsper_00000820(GymEsperStep* self) {
                 f32 x = from.m_pos.x - from.m_target.x;
                 f32 y = from.m_pos.y - from.m_target.y;
                 f32 z = from.m_pos.z - from.m_target.z;
-    diff.x = x;
-    diff.y = y;
-    diff.z = z;
+                diff.x = x;
+                diff.y = y;
+                diff.z = z;
             }
             GymEsperCamParam to;
             to.m_24 = 1;
@@ -59,13 +59,18 @@ extern "C" bool sub_DllUSGymEsper_00000820(GymEsperStep* self) {
         if (f_DllUSGymEsper_00000280(&self->m_28->m_move)) {
             const GymEsperAnimSpeed* speeds = data_DllUSGymEsper_00002064.m_speed[self->m_25];
             GymEsperMain* main = self->m_20;
-            for (s32 i = 0; i < 3; i++) {
+            s32 i = 0;
+            for (;;) {
+                if (i >= 3) {
+                    break;
+                }
                 if (speeds[i].m_index >= 0) {
                     main->m_actors[0]->SetSpeed(speeds[i].m_index, speeds[i].m_speed);
                 }
+                i++;
             }
-            f_DllUSGymEsper_000001C0(0xa0172, 0, -1, 0);
-            self->m_state++;
+            { int k1 = -1; f_DllUSGymEsper_000001C0(0xa0172, 0, k1, 0);
+             }self->m_state++;
         }
         break;
     case 3:

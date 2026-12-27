@@ -116,8 +116,8 @@ extern s32 data_DllField_000F4960;
 extern u8 data_DllField_000F49E8;
 extern u8 *data_DllField_00142190;
 
-extern "C" void sub_DllField_000E1750(s32 unused, u8 *arg1, u8 *arg2, s32 arg3, u8 *arg4, s32 arg5) {
-    s32 arg3_c = arg3;
+extern "C" void sub_DllField_000E1750(s32 unused, u8 *arg1, u8 *arg2, s8 arg3, u8 *arg4, s32 arg5) {
+    s16 arg3_c = arg3;
     void *spC;
     Unk_Rec16_DllField_00068484 rec_10;
     s32 sp20[2];
@@ -243,8 +243,10 @@ block_20:
     temp_r0_10 = M2C_FIELD(arg1, u8 ***, 0xC);
     M2C_FIELD(*temp_r0_10, s32 (**)(u8 **, s32), 0x40)(temp_r0_10, 1);
     temp_r0_11 = data_DllField_00142190;
+    u32 * h1 = &M2C_FIELD(arg1, u32 *, 0x18);
     if (((temp_r0_11 != 0) || (sub_DllField_00000420(0, 0, 0), (data_DllField_00142190 != 0))) && (temp_r0_12 = M2C_FIELD(temp_r0_11, u8 **, 0x18), (temp_r0_12 != 0))) {
-        CopyBlockTo<u32, 3>(&M2C_FIELD(arg1, u32 *, 0x18), &M2C_FIELD(temp_r0_12, u32 *, 0));
+        s32 h0 = 0;
+        CopyBlockTo<u32, 3>(h1, &M2C_FIELD(temp_r0_12, u32 *, h0));
     } else {
         sub_DllField_00000D98(arg3_c, arg1 + 0x18);
     }

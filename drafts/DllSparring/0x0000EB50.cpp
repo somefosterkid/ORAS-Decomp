@@ -95,9 +95,12 @@ static inline void Cross(Vec3 *out, const Vec3 *a, const Vec3 *b)
     f32 z = b->y * a->x - a->y * b->x;
     f32 y = a->z * b->x - a->x * b->z;
     f32 x = a->y * b->z - a->z * b->y;
-    out->x = x;
-    out->y = y;
-    out->z = z;
+    f32 x_v = x;
+    f32 y_v = y;
+    f32 z_v = z;
+    out->x = x_v;
+    out->y = y_v;
+    out->z = z_v;
 }
 static inline void Normalize(Vec3 *v) { sub_DllSparring_0000DF10(v, v); }
 

@@ -92,7 +92,7 @@ extern "C" u8 *sub_main_003CC010(u16);
 
 
 
-extern "C" void sub_main_0045AAC8(u8 *arg0, s16 arg1) {
+static __forceinline void Body_arg0(u8 * const &arg0, s16 arg1) {
     s32 var_r4;
     u32 var_r3;
     u8 *temp_r0;
@@ -111,15 +111,21 @@ extern "C" void sub_main_0045AAC8(u8 *arg0, s16 arg1) {
     u8 * temp_r2_in = temp_r2;
     M2C_FIELD(temp_r2_in, s16 *, 2) = arg1;
     do {
-        M2C_FIELD(var_r0, s16 *, 0) = 0xFF;
-        M2C_FIELD(var_r0, s16 *, 2) = 0;
-        M2C_FIELD(var_r0, s16 *, 4) = 0;
-        { s8 *g_6 = &M2C_FIELD(var_r0, s8 *, 6); (*g_6) = 0;
-        M2C_FIELD(var_r0, s16 *, 8) = 0;
-        var_r3 += 1;
-        M2C_FIELD(var_r0, s16 *, 0xA) = 0;
-        var_r0 += 0xC; }
-} while (var_r3 < 0x1CU);
+        {
+            s16 *at = &M2C_FIELD(var_r0, s16 *, 0);
+            at[0] = 0xFF;
+            at[1] = 0;
+            at[2] = 0;
+        }
+        {
+            s8 *g_6 = &M2C_FIELD(var_r0, s8 *, 6);
+            (*g_6) = 0;
+            M2C_FIELD(var_r0, s16 *, 8) = 0;
+            var_r3 += 1;
+            M2C_FIELD(var_r0, s16 *, 0xA) = 0;
+            var_r0 += 0xC;
+        }
+    } while (var_r3 < 0x1CU);
     M2C_FIELD(temp_r2, s8 *, 0x154) = 0;
     M2C_FIELD(temp_r2, s8 *, 0x155) = 0;
     M2C_FIELD(temp_r2, s8 *, 0x156) = 0;
@@ -142,4 +148,8 @@ extern "C" void sub_main_0045AAC8(u8 *arg0, s16 arg1) {
         M2C_FIELD(temp_r5, u16 *, 0x10) = (u16) M2C_FIELD(temp_r0_2, u16 *, 0xA);
         M2C_FIELD(temp_r5, u8 *, 0x12) = (u8) M2C_FIELD(temp_r0_2, u8 *, 0xC);
     } while ((u32) var_r4 < 5U);
+}
+
+extern "C" void sub_main_0045AAC8(u8 *arg0, s16 arg1) {
+    Body_arg0(arg0, arg1);
 }

@@ -35,10 +35,13 @@ extern "C" void sub_main_003BF244(Unk_Collider_003BF244 *self, Unk_Updater_003BF
         sub_00126174("...", count);
         return;
     }
-    for (s32 i = 0; i < count; i++, ball++) {
-        const Mtx34 &m = ball->m_0->m_30;
+    s32 i = 0;
+    while (i < count) {
+        Unk_Node_003BF244 * h0 = ball->m_0;
+        const Mtx34 &m = h0->m_30;
         f32 d = ball->m_8;
         SetVec(pos[i], m.m[2][3] + m.m[2][0] * d, m.m[1][3] + m.m[1][0] * d, m.m[0][3] + m.m[0][0] * d);
+        i++, ball++;
     }
     f32 radius = self->m_4;
     ball = list->m_0;
@@ -46,14 +49,16 @@ extern "C" void sub_main_003BF244(Unk_Collider_003BF244 *self, Unk_Updater_003BF
         const Mtx34 &bm = ball->m_0->m_30;
         f32 ax = bm.m[0][0];
         f32 ay = bm.m[1][0];
+        s32 h2 = 0;
         f32 az = bm.m[2][0];
         cx = node->m_30.m[0][3] + node->m_30.m[0][0] * offset;
-        f32 cy = node->m_30.m[1][3] + node->m_30.m[1][0] * offset;
+        s32 h1 = 1;
+        f32 cy = node->m_30.m[1][3] + offset * node->m_30.m[h1][0];
         f32 offset_in1 = offset;
-        cz = node->m_30.m[2][3] + node->m_30.m[2][0] * offset_in1;
+        cz = node->m_30.m[2][3] + node->m_30.m[2][h2] * offset_in1;
         f32 r = ball->m_4 + radius;
         {
-            f32 inv = 1.0f / Sqrt(ax * ax + ay * ay + az * az);
+            f32 inv = 1.0f / Sqrt((ax * ax) + (az * az) + (ay * ay));
             az *= inv;
             f32 inv_in1 = inv;
             ay *= inv_in1;

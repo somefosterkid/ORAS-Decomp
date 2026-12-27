@@ -15,24 +15,29 @@ static __forceinline void Erase(Unk_RegistryArray *a, Unk_RegistryObject *object
     }
 }
 static __forceinline void Release(Unk_RegistryBits *const &bits, u32 i) {
-    u32 i_s = i;
-    if (bits->m_size > i) {
+    u32 i_s2 = i;
+    u32 i_s = i_s2;
+    if (bits->m_size > i_s2) {
         bits->m_data[i >> 3] &= ~(1 << (i_s & 7));
     }
 }
 //! 0x0037A420 sub_main_0037A420
 extern "C" s32 sub_main_0037A420(int unused_g6, Unk_RegistryObject * object, s32 arg0, Unk_RegistryList * list) {
+    Unk_RegistryList * h3;
     Unk_RegistryList *list_c = list;
     if (object->m_type == list_c->m_type) {
         s32 slot = object->m_slot;
+        Unk_RegistryObject * h2 = object;
         if (slot >= 0) {
             s32 ret = 1;
-            Erase(list_c->m_objects, object);
-            Release(list_c->m_slots, slot);
-            object->m_slot = -1;
-            s32 ret_in = ret;
-            return ret_in;
+            h3 = list_c;
+            Erase(h3->m_objects, h2);
+            s32 h1 = slot;
+            Release(list_c->m_slots, h1);
+            h2->m_slot = -1;
+            return ret;
         }
     }
-    return 0;
+    s32 h0 = 0;
+    return h0;
 }

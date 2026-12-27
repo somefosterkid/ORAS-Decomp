@@ -128,8 +128,9 @@ extern "C" u8 *sub_DllBattlePartySelect_0000121C(s32 arg0, u8 *arg1) {
     s32 kept = 0xA1;
     temp_r0 = sub_DllBattlePartySelect_00000340(arg0, arg1, M2C_FIELD(arg1, s32 *, 0x10), M2C_FIELD(arg1, s32 *, 0x10));
     temp_r0_c = temp_r0;
+    s32 * h0 = (s32 *)((u8 *)(&data_DllBattlePartySelect_000023C0) + 0x48);
     M2C_FIELD(temp_r0_c, s32 **, 0) = &data_DllBattlePartySelect_000023C0;
-    M2C_FIELD(temp_r0_c, u8 **, 0x74) = (u8 *) ((s32 *)((u8 *)(&data_DllBattlePartySelect_000023C0) + 0x48));
+    M2C_FIELD(temp_r0_c, u8 **, 0x74) = (u8 *) (h0);
     M2C_FIELD((temp_r0_c + 0x74), u8 **, 4) = arg1;
     M2C_FIELD((temp_r0_c + 0x74), s32 *, 8) = 0;
     M2C_FIELD(temp_r0_c, s32 *, 0x88) = 0;

@@ -116,6 +116,7 @@ extern "C" void sub_DllContest_000051A0(u8 *arg0) {
     s32 temp_sb;
     s32 temp_sb_c2;
     s32 temp_sb_c;
+    u8 * h6 = arg0;
     {
         s32 sp14;
         s32 sp8;
@@ -124,7 +125,7 @@ extern "C" void sub_DllContest_000051A0(u8 *arg0) {
         u32 var_r0;
         u8 *temp_r8;
         u8 temp_r7_2;
-        u8 var_r4;
+        s8 var_r4;
         u8 *temp_r0;
         u8 *temp_r0_2;
         u8 *temp_r4;
@@ -132,16 +133,18 @@ extern "C" void sub_DllContest_000051A0(u8 *arg0) {
         u8 *temp_r6;
         u8 *temp_r7;
         {
-            u8 * rc = M2C_FIELD(arg0, u8 **, 4);
+            u8 * rc = M2C_FIELD(h6, u8 **, 4);
             temp_r0 = rc;
         }
         temp_r1 = M2C_FIELD(arg0, u32 *, 8);
+        u8 * h3 = M2C_FIELD(temp_r0, u8 **, 0x24);
         {
             u8 * rc = M2C_FIELD(temp_r0, u8 **, 0x1C);
             temp_r6 = rc;
         }
-        temp_r7 = M2C_FIELD(temp_r0, u8 **, 0x30);
-        temp_r8 = M2C_FIELD(temp_r0, u8 **, 0x24);
+        u8 * h2 = temp_r0;
+        temp_r7 = M2C_FIELD(h2, u8 **, 0x30);
+        temp_r8 = h3;
         temp_sb = M2C_FIELD(temp_r6, s32 *, 0x190);
         temp_sb_c2 = temp_sb;
         temp_sb_c = temp_sb_c2;
@@ -173,11 +176,13 @@ extern "C" void sub_DllContest_000051A0(u8 *arg0) {
 block_2:
         return;
 sw0_0:
-        sub_DllContest_0000B830(temp_r7, *temp_r8, 1);
+        u8 * h4 = temp_r8;
+        sub_DllContest_0000B830(temp_r7, *h4, 1);
         goto block_33;
 sw0_1:
+        u8 * h5 = temp_r7;
         if (sub_DllContest_00000200(M2C_FIELD(temp_r7, s32 *, 0x18), 0x1B) != 0) {
-            sub_DllContest_00000208(M2C_FIELD(temp_r7, s32 *, 0x18), 0x1B);
+            sub_DllContest_00000208(M2C_FIELD(h5, s32 *, 0x18), 0x1B);
             sub_DllContest_0000B830(temp_r7, *temp_r8, 2);
             goto block_33;
 sw0_2:
@@ -203,7 +208,8 @@ sw0_4:
             if (!(temp_r7_2 == M2C_FIELD(M2C_FIELD(temp_r6, u8 **, 0x104), u8 *, 0x17C))) {
                 M2C_FIELD(M2C_FIELD(temp_r6, u8 **, 0), s32 (**)(u8 *, s32 *, s32 *, f32 *), 0x140)(temp_r6, &sp8, &sp14, &sp20);
                 sub_DllContest_00000228(M2C_FIELD(temp_r6, u8 **, 0x194), &sp8, &sp14, sp20, 0xA, 0, 0);
-                var_r0 = M2C_FIELD(arg0, u32 *, 8) + 1;
+                u32 h0 = M2C_FIELD(arg0, u32 *, 8) + 1;
+                var_r0 = h0;
                 goto block_41;
             }
             sub_DllContest_00000210(temp_r6, 0x3C2);
@@ -228,10 +234,12 @@ sw0_6:
             var_r0 = M2C_FIELD(arg0, u32 *, 8) + 1;
             goto block_41;
 sw0_7:
-            sub_DllContest_0000B7E0(temp_r6);
+            u8 * h1 = temp_r6;
+            sub_DllContest_0000B7E0(h1);
             if (!(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, u8 **, 4), u8 **, 0x40), u8 *, 4) != 1)) {
                 s32 r_ = sub_DllContest_00000238(M2C_FIELD(temp_r4, s32 *, 0xC), 0x88, M2C_FIELD(temp_r4, s32 *, 0x18));
-                sub_DllContest_00000248(r_, temp_sb_c, M2C_FIELD(temp_r4, s32 *, 0x18), 0);
+                u8 * h7 = temp_r4;
+                sub_DllContest_00000248(r_, temp_sb_c, M2C_FIELD(h7, s32 *, 0x18), 0);
             }
 block_33:
             var_r0 = M2C_FIELD(arg0, u32 *, 8) + 1;
@@ -252,9 +260,9 @@ block_38:
 sw0_9:
         temp_r0_2 = M2C_FIELD(temp_r0, u8 **, 0x40);
         if (M2C_FIELD(temp_r0_2, u8 *, 4) != 1) {
+            var_r0 = 0;
             u8 * arg0_in = arg0;
             M2C_FIELD(arg0_in, s8 *, 0xC) = 4;
-            var_r0 = 0;
 block_41:
             M2C_FIELD(arg0, u32 *, 8) = var_r0;
             return;
@@ -271,7 +279,8 @@ block_41:
             temp_r4_2 = M2C_FIELD(arg0, u8 **, 4);
             temp_r0_3 = sub_DllContest_000001C0(0xC, M2C_FIELD(temp_r4_2, void **, 0x14));
             if (!(temp_r0_3 == 0)) {
-                u8 * const &c0 = 0; M2C_FIELD(temp_r0_3, u8 **, 4) = c0;
+                u8 * const &c0 = 0;
+                M2C_FIELD(temp_r0_3, u8 **, 4) = c0;
                 M2C_FIELD(temp_r0_3, s32 **, 0) = &data_DllContest_000150F0;
                 M2C_FIELD(temp_r0_3, s32 *, 8) = 0;
             }

@@ -30,8 +30,8 @@ extern "C" void sub_DllBattle_00029BC8(Unk_DllBattle_Effect29BC8_Self *self)
     param.m_38 = self->m_4->m_1c;
     param.m_3c = self->m_4->m_20;
     param.m_48 = 0;
-    param.m_51 = 0;
     param.m_40 = self->m_4->m_6c;
+    param.m_51 = 0;
     CopyBlockTo<f32, 8>(param.m_8, data_DllBattle_00109364.m_34c);
     param.m_28 = data_DllBattle_00109364.m_36c;
     if (self->m_4->v90() != 5) {

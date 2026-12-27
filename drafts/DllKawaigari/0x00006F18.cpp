@@ -149,8 +149,8 @@ extern "C" s32 sub_DllKawaigari_00006F18(KgTextViews *self, s32 flag) {
         KgTextViews * self_in_5 = self;
         self_in_5->x0 = 4;
         self->view[2].num0 = data_DllKawaigari_000EB8F8.num0;
-        self->view[2].rec = data_DllKawaigari_000EB8F8.rec;
         self->view[2].list = data_DllKawaigari_000EB8F8.list;
+        self->view[2].rec = data_DllKawaigari_000EB8F8.rec;
         self->view[2].num1 = data_DllKawaigari_000EB8F8.num1;
         self->view[2].x10 = data_DllKawaigari_000EB8F8.x558;
         for (s32 i = 0; i < 136; i++) {

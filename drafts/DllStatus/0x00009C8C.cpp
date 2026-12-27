@@ -110,7 +110,6 @@ extern "C" u8 * data_DllStatus_00015530;
 //! DllStatus:0x00009C8C sub_DllStatus_00009C8C
 extern "C" void sub_DllStatus_00009C8C(s32 arg0, u16 arg1) {
     s32 arg0_c = arg0;
-    u16 arg1_c45;
     s16 temp_r6_2;
     s16 temp_r6_5;
     s32 temp_r0_2;
@@ -122,7 +121,7 @@ extern "C" void sub_DllStatus_00009C8C(s32 arg0, u16 arg1) {
     u32 temp_r6;
     u8 *temp_sl;
     temp_sl = sub_DllStatus_00000200((void *)(arg0_c + 8), 0U);
-    arg1_c45 = arg1;
+    u16 arg1_c45 = arg1;
     temp_r6 = sub_DllStatus_00000A50(arg1_c45);
     sub_DllStatus_00000358(sub_DllStatus_00000348(arg0_c + 8), 0, 4, 1, 1);
     sub_DllStatus_00000388(sub_DllStatus_00000348(arg0_c + 8), 0, 4, (f32) temp_r6);

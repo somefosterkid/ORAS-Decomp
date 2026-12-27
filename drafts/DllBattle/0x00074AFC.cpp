@@ -15,6 +15,7 @@ static inline void TwinHeld(u8 *alive, int kHeld)
 
 extern "C" u32 sub_DllBattle_00074AFC(void *self, Unk_DllBattle_00074AFC_Work *work)
 {
+    s32 d0;
     u8 total[2];
     u8 alive[2];
     TwinHeld(alive, 0);
@@ -52,13 +53,14 @@ found:
                         Unk_DllBattle_00074AFC_Poke *p = party_in1->m_0[j];
                         if (sub_DllBattle_00000828(p->m_0, 2) != 0) {
                             continue;
-                        }
-                        Unk_DllBattle_00074AFC_Poke * p_in = p;
-                        if (sub_DllBattle_0007A934(p_in, 0xD) != 0) {
-                            n++;
+                        } else {
+                            Unk_DllBattle_00074AFC_Poke * p_in = p;
+                            if (sub_DllBattle_0007A934(p_in, 0xD) != 0) {
+                                n++;
+                            }
                         }
                     }
-                    alive[side] = alive[side] + (u8)n;
+                    alive[side] = alive[side] + (s8)n;
                 }
                 total[side] += party_in1->m_18;
             }
@@ -70,7 +72,8 @@ found:
     if (((u8) alive[me]) == 0 && ((u8) alive[me_in1 ^ 1]) != 0) {
         return 0;
     }
-    if (((u8) alive[me_in1 ^ 1]) == 0 && ((u8) alive[me_in1]) != 0) {
+    bool h0 = ((u8) alive[me_in1 ^ 1]) == 0;
+    if (h0 && ((u8) alive[me_in1]) != 0) {
         return 1;
     }
     u8 mode = work_in1->m_4->m_10->m_0;
@@ -98,7 +101,7 @@ found:
                 }
             }
         } else {
-            s32 d0 = total[0] - alive[0];
+            d0 = total[0] - alive[0];
             s32 kept1 = 1;
             if (d0 < ((s32) (total[1] - alive[1]))) {
                 win = 0;
@@ -108,15 +111,17 @@ found:
                 void * self_c = self_in;
                 sub_DllBattle_0002E4E4(self_c, work_in1, &x[0], &y[0], 0);
                 sub_DllBattle_0002E4E4(self_c, work_in1, &x[1], &y[1], 1);
-                if (y[0] > y[1]) {
+                if (y[0] > (u32)y[1]) {
                     win = 0;
                 } else if (y[0] < y[1]) {
                     win = 1;
                 } else {
-                    if (x[0] > x[1]) {
+                    s32 h2 = 1;
+                    if (x[0] > (u32)x[h2]) {
                         win = 0;
-                    } else if (x[0] < x[1]) {
-                        win = kept1;
+                    } else if (x[0] < x[h2]) {
+                        s32 h1 = kept1;
+                        win = h1;
                     } else {
                         return 2;
                     }
@@ -125,7 +130,7 @@ found:
                 win = kept1;
             }
         }
-        if (win == me_in1) {
+        if (win == me_in1 & 0xffff) {
             return 1;
         }
         ret = 0;

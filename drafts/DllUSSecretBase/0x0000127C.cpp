@@ -33,11 +33,13 @@ extern "C" void sub_DllUSSecretBase_0000127C(undefined4 *param_1)
     param_1_in[1] = 0;
     *(f32 *)(param_1_in + 2) = 0.0f;
     f32 uVar1_in_2 = uVar1;
+    undefined2 * h1 = (undefined2 *)(param_1_in + 0xb);
     f32 uVar1_in = uVar1_in_2;
     param_1_in[3] = G6_fbits(uVar1_in);
+    s32 h0 = (int)param_1_in + 0x2e;
     param_1_in[4] = G6_fbits(uVar1_in_2);
-    *(undefined2 *)(param_1_in + 0xb) = 0;
-    *(undefined2 *)((int)param_1_in + 0x2e) = 0;
+    *h1 = 0;
+    *(undefined2 *)(h0) = 0;
     param_1_in[0xf] = 0;
     /* WARNING: Could not recover jumptable at 0x000001b8. Too many branches */
     /* WARNING: Treating indirect jump as call */

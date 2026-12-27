@@ -85,8 +85,9 @@ extern "C" s32 sub_00126174(int, int, int);
 extern "C" s32 sub_main_0011F074(u32 a, u32 b, u32 c);
 
 
-static inline bool Test(const u8 *bits, u32 i) { return (bits[i >> 3] & (1 << (i & 7))) != 0; }
+static inline bool Test(const u8 *bits, u32 i) { if (!((bits[i >> 3] & (1 << (i & 7))) != 0)) return 0; return 1; }
 //! 0x004EB63C sub_main_004EB63C
+static inline s32 ihget_ub_main_004EB63C_0_c(u8 * p) { return M2C_FIELD(p, s32 *, 4); }
 extern "C" u16 sub_main_004EB63C(u8 *arg0) {
     
     
@@ -94,14 +95,14 @@ extern "C" u16 sub_main_004EB63C(u8 *arg0) {
     
     
 
-    if (M2C_FIELD(arg0, s32 *, 4) != 0x2F120F17) {
+    if (ihget_ub_main_004EB63C_0_c(arg0) != 0x2F120F17) {
         sub_main_0011F074(0, 0, 0);
     }
     int var_r4 = 1;
     u32 var_r7 = 0;
     do {
         u16 temp_r5 = var_r4;
-        if (M2C_FIELD(arg0, s32 *, 4) != 0x2F120F17) {
+        if (ihget_ub_main_004EB63C_0_c(arg0) != 0x2F120F17) {
             sub_main_0011F074(0, 0, 0);
         }
         if ((!temp_r5) || (temp_r5 > 0x2D1)) {

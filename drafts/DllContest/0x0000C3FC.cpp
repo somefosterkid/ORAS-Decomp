@@ -50,40 +50,51 @@ extern "C" int sub_DllContest_0000C3FC(Unk_ContestStepTask *t, s32 bonus)
         }
         break;
     case 2:
+        Unk_ContestStepTask * h0 = t;
+        Unk_ContestStepTask * h1 = t;
         if (t->m_58 == 0) {
             Unk_ContestStepTarget *s = t->m_80;
             sub_DllContest_00000238(s->m_C, 0x65, s->m_18);
-            sub_DllContest_00000248(t->m_7C, s->m_18, 0);
-            t->m_points = 0;
+            Unk_ContestStepTarget * h2 = s;
+            sub_DllContest_00000248(h1->m_7C, h2->m_18, 0);
+            t->m_points = 1;
         } else {
             Unk_ContestFlagMask skip(0x4c);
-            for (u32 i = 0; i < t->m_count; i++) {
+            u32 i = 0;
+            while (i < t->m_count) {
                 u32 entry = t->GetEntryIndex(i);
                 u32 flags = t->GetEntry(entry).m_flags;
                 if (!skip.Any(flags)) {
-                    s32 points = t->m_points;
-                    if (flags & 0xc0000) {
+                    s32 points = h0->m_points;
+                    s32 h3 = flags & 0xc0000;
+                    u32 flags_in1 = flags;
+                    if (h3) {
                         points = bonus;
                     }
-                    u32 flags_in1 = flags;
                     if (flags_in1 & 1) {
-                        u32 arg3_3 = entry;
-                        sub_DllContest_0000A244(t, -(points * 2), t->m_base + i, arg3_3);
+                        u16 arg3_3 = (u8)entry;
+                        s32 h5 = points * 2;
+                        u32 h6 = i;
+                        sub_DllContest_0000A244(t, -(h5), t->m_base + h6, arg3_3);
                     } else {
-                        int arg2_1 = -points;
+                        s32 h8 = points;
+                        int arg2_1 = -h8;
                         sub_DllContest_0000A244(t, arg2_1, t->m_base + i, entry);
                     }
                 }
+                i++;
             }
         }
         t->m_step++;
         break;
     case 3:
-        if (t->m_58 != 0) {
+        u32 h7 = t->m_58;
+        Unk_ContestStepTask * h4 = t;
+        if (h7 != 0) {
             t->m_step++;
         } else if (sub_DllContest_000001F0(t->m_7C) == 0) {
             sub_DllContest_000001F8(t->m_7C);
-            t->m_step++;
+            h4->m_step++;
         }
         break;
     case 4:

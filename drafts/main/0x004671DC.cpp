@@ -106,7 +106,7 @@ static __forceinline bool Ask1(u16 temp_r5) {
 }
 
 extern "C" void sub_main_004671DC(u8 *arg0, u8 *arg1, u32 arg2) {
-  u32 arg2_l = arg2;
+    u32 arg2_l = arg2;
     u8 *arg0_c = arg0;
     s32 var_r2;
     s32 temp_sb;
@@ -120,7 +120,8 @@ extern "C" void sub_main_004671DC(u8 *arg0, u8 *arg1, u32 arg2) {
     u8 *temp_r0_2;
     u8 *temp_r1;
     var_sl = arg2_l;
-    if (!(M2C_FIELD(arg0_c, s32 *, 4) == 0x2F120F17)) {
+    u8 * h5 = arg0_c;
+    if (!(M2C_FIELD(h5, s32 *, 4) == 0x2F120F17)) {
         sub_main_0011F074(0, 0, 0);
     }
     if (M2C_FIELD(arg1, u8 *, 5) != 0) {
@@ -130,25 +131,35 @@ extern "C" void sub_main_004671DC(u8 *arg0, u8 *arg1, u32 arg2) {
         u16 rc = M2C_FIELD(arg1, u16 *, 0);
         temp_r5 = rc;
     }
-    temp_sb = M2C_FIELD(arg1, s32 *, 8);
+    u8 h8 = M2C_FIELD(arg0, u8 *, 3);
+    u8 * h2 = arg1;
+    u8 * h3 = h2;
+    u32 h10 = M2C_FIELD(h3, s32 *, 8);
+    temp_sb = h10;
     {
-        u8 rc = M2C_FIELD(arg1, u8 *, 2);
+        u8 rc = M2C_FIELD(h3, u8 *, 2);
         temp_r7 = rc;
     }
-    temp_r8 = M2C_FIELD(arg0, u8 *, 3);
-    temp_r4 = M2C_FIELD(arg1, s8 *, 4);
+    temp_r8 = h8;
+    temp_r4 = M2C_FIELD(h3, s8 *, 4);
     if (temp_r5 == 0) {
         goto block_33;
     }
     if ((u32) temp_r5 > 0x2D1U) {
         goto block_33;
     }
-    if (!(sub_main_004EB490(arg0_c, temp_r5) != 0)) {
-        sub_main_004675E4(arg0_c, temp_r5, temp_r8, temp_r4, (s32) temp_r7);
+    u16 h0 = temp_r5;
+    u8 * h6 = arg0_c;
+    s32 h11 = sub_main_004EB490(h6, temp_r5);
+    if (!(h11 != 0)) {
+        u16 h7 = h0;
+        u8 h12 = temp_r8;
+        sub_main_004675E4(h6, h7, h12, temp_r4, (s32) temp_r7);
     }
     u8 temp_r8_c = temp_r8;
+    u16 h1 = temp_r5;
     if (!Ask1(temp_r5)) {
-        if (sub_main_004EB40C(arg0_c, temp_r5, 0) != 0) {
+        if (sub_main_004EB40C(arg0_c, h1, 0) != 0) {
             goto block_10;
         }
         M2C_FIELD(arg0_c, s32 *, 0x684) = temp_sb;
@@ -219,7 +230,9 @@ block_33:
     sub_main_0014EA9C(0, 0, 0);
     return;
 block_34:
-    *(temp_r0_2 + (temp_r1_2 >> 3)) = *(temp_r0_2 + (temp_r1_2 >> 3)) | (1 << (temp_r1_2 & 7));
+    s32 h4 = 1 << (temp_r1_2 & 7);
+    u8 h9 = *(temp_r0_2 + (temp_r1_2 >> 3));
+    *(temp_r0_2 + (temp_r1_2 >> 3)) = h9 | (h4);
 block_35:
     return;
 }

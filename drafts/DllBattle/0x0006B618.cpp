@@ -6,7 +6,7 @@ typedef u8 undefined; typedef u8 undefined1; typedef u16 undefined2; typedef u32
 typedef u8 byte; typedef u16 ushort; typedef u32 uint; typedef u32 ulong; typedef signed char sbyte;
 typedef int code(...);   // a function Ghidra could not type: called with whatever the call passes
 typedef unsigned long long ulonglong; typedef long long longlong; typedef unsigned long long undefined8;
-extern "C" void sub_DllBattle_000003A8(u32 a, u32 b, u32 c);
+extern "C" void sub_DllBattle_000003A8(u32 a, u32 b, u16 c);
 
 // slot table: current index, 16-bit ids, 32-bit values, one state byte per slot
 struct BattleSlotTable {
@@ -92,23 +92,30 @@ static inline s32 FindSlot(Unk_DllBattle_KeyTable *tbl, uint id)
 
 extern "C" undefined4 sub_DllBattle_0006B618(uint param_1,uint param_2)
 {
+  uint param_2_l = param_2;
     if (param_1 == 0 || param_1 == 1) {
-        sub_DllBattle_000003A8(0, 0, 0);
+        u8 h4 = 0;
+        bool h5 = (u16)h4;
+        sub_DllBattle_000003A8(h5, h4, h4);
     }
     Unk_DllBattle_KeyTable *tbl = &data_DllBattle_000073D4;
     s32 idx = FindSlot(tbl, param_1);
+    uint h1 = param_2_l;
     if (idx >= 0) {
         byte bVar1 = tbl->m_state[idx];
+        Unk_DllBattle_KeyTable * h3 = tbl;
         if (bVar1 == 0 || bVar1 == 1) {
-              tbl->m_keys[idx] = (u16)param_1;
-              tbl->m_values[idx] = param_2;
+            u16 h0 = (u16)param_1;
+            h3->m_keys[idx] = h0;
+            tbl->m_values[idx] = h1;
             if (tbl->m_state[idx] == 1) {
                 tbl->m_state[idx] = 2;
             }
             return 1;
         }
         if (bVar1 == 4 || bVar1 == 3) {
-            sub_DllBattle_000003A8(0, 0, 0);
+            s32 h2 = 0;
+            sub_DllBattle_000003A8((s8)h2, (u16)h2, h2);
         }
     }
     return 0;

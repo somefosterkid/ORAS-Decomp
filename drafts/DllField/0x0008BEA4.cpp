@@ -90,11 +90,11 @@ extern "C" s32 sub_DllField_0008BEA4(Unk_DllField_this_0007F258 *self, s32 arg1,
     u8 *prev;
     u8 *next;
     u8 *n2;
-
     if (arg1 < 0x18) {
         const s32 &zero = 0;
+        Unk_DllField_this_0007F258 * h0 = self;
         if (arg1 >= 0) {
-            elem = (u8 *)((u32 *)self + arg1 * 5) + 0x8C;
+            elem = (u8 *)((u32 *)h0 + arg1 * 5) + 0x8C;
             if ((M2C_FIELD(elem, s8 *, 8) >= 0) && (M2C_FIELD(elem, s32 *, 0) == arg2)) {
                 if (self->m_26C == elem) {
                     self->m_26C = M2C_FIELD(elem, u8 **, 0x10);

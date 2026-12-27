@@ -1,3 +1,4 @@
+//@flags: fpreg
 //! 0x0030C338 sub_main_0030C338
 #include "types.h"
 
@@ -10,43 +11,58 @@ typedef unsigned long long ulonglong; typedef long long longlong; typedef unsign
 template <class P, class A0> static inline int ihvc_0xc(P p, A0 a0) { return (**(code **)(*p + 0xc))(p, a0); }
 extern "C" void sub_main_0030C338(int *param_1,u8 *param_2)
 {
-    u8 *iVar1;
+    u32 h4;
+    u8 * h3 = param_2;
+    u8 *pc;
     int iVar2;
     u8 *iVar3;
-    u8 *pa;
     u8 *pb;
-    u8 *pc;
     int offa;
     int offb;
     int offc;
-    int * param_1_l = param_1;
-    iVar3 = 0;
-    pa = param_2 + 0xc;
+    u8 * h10 = param_2;
+    u8 * pa = h10 + 0xc;
     offa = *(int *)pa;
-    if (offa != 0 && offa + pa != 0) {
-        ihvc_0xc(param_1_l, offa + pa);
+    h10 = pa;
+    iVar3 = 0;
+    if (offa != 0 && offa + h10 != 0) {
+        u8 * h11 = offa + h10;
+        ihvc_0xc(param_1, h11);
     }
-    pb = param_2 + 200;
-    offb = *(int *)pb;
-    if (offb != 0 && offb + pb != 0) {
-        ihvc_0xc(param_1_l, offb + pb);
+    pb = h3 + 200;
+    h4 = *(int *)pb;
+    offb = h4;
+    bool h5 = offb != 0 && offb + pb != 0;
+    int * h0 = param_1;
+    if (h5) {
+        ihvc_0xc(h0, offb + pb);
     }
     pc = param_2 + 0xc4;
-    offc = *(int *)pc;
+    u8 * h1 = param_2;
+    int h8 = *(int *)pc;
+    offc = h8;
     if (offc != 0 && offc + pc != 0) {
-        iVar1 = offc + pc + 0x10;
+        u8 * h6 = offc + pc + 0x10;
+        u8 * iVar1 = h6;
         iVar2 = *(int *)iVar1;
-        if (iVar2 != 0 && iVar2 + iVar1 != 0) {
-            ihvc_0xc(param_1_l, iVar2 + iVar1);
+        h10 = iVar1;
+        bool h12 = iVar2 != 0 && iVar2 + h10 != 0;
+        int * h7 = param_1;
+        if (h12) {
+            ihvc_0xc(h7, iVar2 + h10);
         }
-        offc = *(int *)(param_2 + 0xc4);
-        int * arg1_0 = param_1_l;
+        offc = *(int *)(h1 + 0xc4);
+        int * arg1_0 = param_1;
+        h6 = h1 + 0xc4;
         if (offc != 0) {
-            u8 * val = (param_2 + 0xc4);
-            iVar3 = offc + val;
+            param_2 = h6;
+            h3 = (param_2);
+            u8 * h2 = h3;
+            pb = h2;
+            iVar3 = offc + pb;
         }
         ihvc_0xc(arg1_0, iVar3);
     }
-    (**(code **)(*param_1_l + 0xc))(param_1_l,param_2);
+    (**(code **)(*param_1 + 0xc))(param_1,h1);
     return;
 }

@@ -144,12 +144,13 @@ extern "C" void sub_DllBattle_0007F0AC(s32 arg0, u8 *arg1) {
             }
             M2C_FIELD(ent, s8 *, 0x35) = 0;
         } else {
+            s32 h0 = 0x35;
             list = M2C_FIELD(arg1, u8 ***, 0x190);
             ent = M2C_FIELD(list + sp0, u8 **, 0x8E4);
             if (ent == 0) {
                 continue;
             }
-            M2C_FIELD(ent, s8 *, 0x35) = 1;
+            M2C_FIELD(ent, s8 *, h0) = 1;
             if (M2C_FIELD(ent, u8 *, 0x10) != 0) {
                 M2C_FIELD(ent, u8 *, 0x10) = 0U;
                 M2C_FIELD(ent, s8 *, 0x44) = 1;

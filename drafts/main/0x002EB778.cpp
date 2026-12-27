@@ -195,8 +195,10 @@ extern "C" u8 *sub_main_002EB778(u8 *arg0) {
         temp_r5 = M2C_FIELD(temp_r4_2, u8 ***, 4);
         if ((temp_r6_c != 0) && (temp_r1_2 = temp_r1 + temp_r6_c, (temp_r1_2 != 0))) {
             M2C_FIELD(*temp_r5, s32 (**)(u8 **, u8 *), 0xC)(temp_r5, temp_r1_2);
+            M2C_FIELD(*temp_r5, s32 (**)(u8 **, u8 *), 0xC)(temp_r5, temp_r6);
+        } else {
+            M2C_FIELD(*temp_r5, s32 (**)(u8 **, u8 *), 0xC)(temp_r5, temp_r6);
         }
-        M2C_FIELD(*temp_r5, s32 (**)(u8 **, u8 *), 0xC)(temp_r5, temp_r6);
     }
     temp_r8 = temp_r4_2 - 0x174;
     M2C_FIELD(temp_r4_2, s32 **, -0x174) = &data_005DBC38;

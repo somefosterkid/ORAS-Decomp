@@ -73,11 +73,11 @@ void Unk_DllSangoStaffroll_vtable_00006650::ScrollOut()
         CheckAllOut(this);
     }
     {
-        StaffrollTextBox *text;
         for (s32 i = 0; i < 20; i++) {
-            text = this->m_texts[i];
-            StaffrollTextBox * text_l = text;
-            if (text_l->m_used && IsAbove(text_l)) {
+            s32 h0 = this->m_texts[i]->m_used;
+            s32 h2 = h0;
+            s32 h1 = h2;
+            if (h1 && IsAbove(this->m_texts[i])) {
                 this->m_texts[i]->Hide();
             }
         }

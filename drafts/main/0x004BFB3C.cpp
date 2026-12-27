@@ -87,27 +87,35 @@ extern "C" s32 sub_main_003024B4(s32, u8 *);
 
 
 extern "C" s32 sub_main_004BFB3C(u8 *arg0, u32 arg1, s32 arg2) {
-    s32 temp_r0_3;
-    u32 temp_r1;
+    u32 h6 = arg1;
+    u8 * h1 = arg0;
     s32 var_r1;
-    u16 temp_r2;
+    s32 temp_r0_3;
     s32 temp_r1_2;
+    u32 temp_r1;
+    u16 temp_r2;
     u8 *temp_r0_4;
+    u8 * h7 = h1;
     u8 *temp_r4;
     u8 *temp_r4_2;
     u8 *var_r4;
     u8 *var_r5;
     u8 *var_r8;
-    s32 arg2_l = arg2;
+    s32 h4 = arg2;
+    s32 h5 = h4;
+    s32 arg2_l = h5;
     if (arg1 > 1U) {
         var_r5 = 0;
     } else {
-        var_r5 = M2C_FIELD((arg0 + (arg1 * 8)), s32 *, 4) + arg0;
+        u32 h0 = h6 * 8;
+        u8 * h2 = M2C_FIELD((h7 + (h0)), s32 *, 4) + h7;
+        var_r5 = h2;
     }
     var_r8 = 0;
     if (M2C_FIELD(var_r5, u32 *, 0) < (u32) M2C_FIELD(var_r5, u32 *, 4)) {
         u8 *temp_r0_2;
-        temp_r0_2 = var_r5 + (M2C_FIELD(var_r5, u32 *, 0) * 0x14);
+        u8 * h3 = var_r5;
+        temp_r0_2 = h3 + (M2C_FIELD(h3, u32 *, 0) * 0x14);
         temp_r0_3 = sub_main_002FF220(arg2_l);
         var_r4 = temp_r0_2 + 8;
         if (!(M2C_FIELD(temp_r0_2, u16 *, 8) & 1)) {
@@ -133,15 +141,17 @@ extern "C" s32 sub_main_004BFB3C(u8 *arg0, u32 arg1, s32 arg2) {
         if (temp_r4 != 0) {
             temp_r1_2 = M2C_FIELD(temp_r4, s32 *, 0);
             if (temp_r1_2 != -1) {
-                temp_r0_4 = M2C_FIELD(arg0, u32 *, 4) + arg0;
+                temp_r0_4 = M2C_FIELD(h1, u32 *, 4) + h1;
                 if (temp_r0_4 != 0) {
-                    var_r8 = temp_r0_4 + M2C_FIELD((temp_r0_4 + (temp_r1_2 * 0xC)), s32 *, 8);
+                    arg1 = M2C_FIELD((temp_r0_4 + (temp_r1_2 * 0xC)), s32 *, 8);
+                    var_r8 = temp_r0_4 + arg1;
                 }
             }
             if (sub_main_003024B4(arg2_l, var_r8) == 0) {
                 {
                     s32 *g_4 = &M2C_FIELD(temp_r4, s32 *, 4);
-                    return (*g_4);
+                    s32 * h8 = g_4;
+                    return (*h8);
                 }
             }
             goto block_18;

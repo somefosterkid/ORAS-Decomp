@@ -9,8 +9,12 @@ typedef double f64;
 extern "C" s32 sub_main_0012FA94(s32, int);
 extern "C" s32 sub_main_0048F3F0(u8 *);
 extern "C" s32 sub_main_004902C4(u8 *);
-extern "C" s32 sub_main_004CBE44(s32, f32 *, f32 *, s32, f32, f32);
+extern "C" void sub_main_004CBE44(s32, f32 *, f32 *, s32, f32, f32);
 
+static inline void Part_sub_main_00491AE0(u8 *arg0) {
+    sub_main_0048F3F0(arg0);
+    sub_main_004902C4(arg0);
+}
 extern "C" void sub_main_00491AE0(u8 *arg0) {
     f32 v[3];
     f32 p[3];
@@ -27,6 +31,5 @@ extern "C" void sub_main_00491AE0(u8 *arg0) {
     ((f32 *)(arg0 + 0x10))[0] = x;
     ((f32 *)(arg0 + 0x10))[1] = y_in;
     ((f32 *)(arg0 + 0x10))[2] = z;
-    sub_main_0048F3F0(arg0);
-    sub_main_004902C4(arg0);
+    Part_sub_main_00491AE0(arg0);
 }

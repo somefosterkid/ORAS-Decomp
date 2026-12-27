@@ -1,5 +1,6 @@
 //@flags: fpreg
 //! DllField:0x0001D974 sub_DllField_0001D974
+#include "Vec3Op.h"
 #include "types.h"
 #include "Vec3.h"
 #include "DllField/Unk_DllField_vtable_00107254.h"
@@ -41,7 +42,7 @@ static __forceinline void ScaleVec(Vec3 &out, const f32 &x, const f32 &y, const 
     out.z = z * s;
 }
 
-static __forceinline void AddVec(Vec3 &out, Vec3 a, const Vec3 &b)
+static __forceinline void AddVec(Vec3 &out, Vec3Op a, const Vec3 &b)
 {
     out.x = AddF(a.x, b.x);
     out.y = AddF(a.y, b.y);
@@ -60,9 +61,8 @@ extern "C" void sub_DllField_0001D974(Unk_DllField_SlideCam_0001D974 *self, Unk_
         self->m_startYaw0C = sub_DllField_00000F60(yaw);
     }
     self->m_scale78 = 1.0f;
-    f32 dt_in = dt;
     if (!self->m_done04) {
-        self->m_time08 += dt_in;
+        self->m_time08 += dt;
         if (!(self->m_time08 >= 1.5f)) {
             f32 rate = sub_DllField_00000FD0(self->m_time08);
             f32 diff = sub_DllField_00000F60(self->m_yaw58 - self->m_startYaw0C) * rate;

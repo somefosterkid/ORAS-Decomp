@@ -47,8 +47,6 @@ typedef s64 M2C_UNK64;
 #define M2C_PREFETCH(addr) (0)
 #define M2C_PREFETCH_STORE(addr) (0)
 
-static inline u32 M2C_ror(u32 x, u32 s) { return (x >> (s & 31)) | (x << ((32 - s) & 31)); }
-static inline u32 M2C_rev16(u32 x) { return ((x >> 8) & 0x00FF00FFU) | ((x << 8) & 0xFF00FF00U); }
 #define GLUE_F64(a, b) (0.0)
 #define MULT_HI(a, b) ((s32) (((s64) (s32) (a) * (s32) (b)) >> 32))
 #define MULTU_HI(a, b) ((u32) (((u64) (u32) (a) * (u32) (b)) >> 32))
@@ -102,50 +100,56 @@ typedef unsigned long long ulonglong;
 typedef long long longlong;
 typedef unsigned long long undefined8;
 extern "C" void sub_main_0039D01C(u8 *arg0, u32 arg1, s32 arg2) {
+    arg0 = arg0;
     s32 first = 1;
     for (u32 i = 0; i < arg1; i++) {
-        u8 *list0 = M2C_FIELD(arg0, u8 **, 0x88);
-        u8 **p = M2C_FIELD(list0, u8 ***, 4);
-        u8 **end = M2C_FIELD((list0 + 4), u8 ***, 4);
-        if (p != end) {
-            do {
+        u8 **p = M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x88), u8 ***, 4);
+        u8 ** h6 = M2C_FIELD((M2C_FIELD(arg0, u8 **, 0x88) + 4), u8 ***, 4);
+        if (h6 != p) {
+            while (p != h6) {
                 u8 *obj = *p;
                 u8 *t = obj + 0x24C;
-                f32 v = M2C_FIELD(t, f32 (**)(s32, f32, f32, f32), 0x1C)(M2C_FIELD(obj, s32 *, 0x26C), M2C_FIELD(t, f32 *, 0x14), M2C_FIELD((t + 0x14), f32 *, 4), M2C_FIELD(obj, f32 *, 0x254) + M2C_FIELD(obj, f32 *, 0x25C));
-                p = (u8 **)((u8 *)(p) + 4);
+                f32 h1 = M2C_FIELD(obj, f32 *, 0x254) + M2C_FIELD(obj, f32 *, 0x25C);
+                f32 v = M2C_FIELD(t, f32 (**)(s32, f32, f32, f32), 0x1C)(M2C_FIELD(obj, s32 *, 0x26C), M2C_FIELD(t, f32 *, 0x14), M2C_FIELD((t + 0x14), f32 *, 4), h1);
+                u8 * h2 = (u8 *)(p);
+                p = (u8 **)(h2 + 4);
                 M2C_FIELD(t, f32 *, 0xC) = (f32) M2C_FIELD(t, f32 *, 8);
                 M2C_FIELD(t, f32 *, 8) = v;
-            } while (p != end);
+            }
         }
         u8 *list1 = M2C_FIELD(arg0, u8 **, 0x8C);
         u8 **q = M2C_FIELD(list1, u8 ***, 4);
         u8 **qend = M2C_FIELD((list1 + 4), u8 ***, 4);
-        if (q != qend) {
-            do {
+        if (qend != q) {
+            while (q != qend) {
                 u8 *obj = *q;
+                u8 *h4_s = obj;
                 s32 v_17C = M2C_FIELD(obj, s32 *, 0x17C);
+                f32 h3 = M2C_FIELD(obj, f32 *, 0x164);
                 u8 *t = obj + 0x15C;
-                u8 * t_in = t;
-                f32 v = M2C_FIELD(obj, f32 (**)(s32, f32, f32, f32), 0x178)(v_17C, M2C_FIELD(obj, f32 *, 0x170), M2C_FIELD((obj + 0x170), f32 *, 4), M2C_FIELD(obj, f32 *, 0x164) + M2C_FIELD(obj, f32 *, 0x16C));
-                M2C_FIELD(t_in, f32 *, 0xC) = (f32) M2C_FIELD(t_in, f32 *, 8);
-                M2C_FIELD(t_in, f32 *, 8) = v;
-                sub_main_002FBD98(obj, arg2);
+                f32 h7 = M2C_FIELD(t, f32 *, 0x10);
+                f32 v = M2C_FIELD(h4_s, f32 (**)(s32, f32, f32, f32), 0x178)(v_17C, M2C_FIELD(h4_s, f32 *, 0x170), M2C_FIELD((obj + 0x170), f32 *, 4), h7 + h3);
+                f32 h9 = M2C_FIELD(t, f32 *, 8);
+                M2C_FIELD(t, f32 *, 0xC) = (f32) h9;
+                M2C_FIELD(t, f32 *, 8) = v;
+                sub_main_002FBD98(h4_s, arg2);
                 q = (u8 **)((u8 *)(q) + 4);
-            } while (q != qend);
+            }
         }
         u8 *list2 = M2C_FIELD(arg0, u8 **, 0x88);
         u8 **r = M2C_FIELD(list2, u8 ***, 4);
         u8 **rend = M2C_FIELD(list2, u8 ***, 8);
-        if (r != rend) {
-            do {
+        if (rend != r) {
+            while (r != rend) {
                 u8 *obj = *r;
                 u32 count = M2C_FIELD(obj, u32 *, 0x224);
                 for (u32 j = 0; j < count; j++) {
+                    s32 h8 = M2C_FIELD(obj, s32 *, 0x22C);
                     s32 flag = (first != 0) ? 1 : 0;
-                    sub_main_002E81AC(*(s32 *)(M2C_FIELD(obj, s32 *, 0x22C) + (j * 4)), arg2, flag);
+                    sub_main_002E81AC(*(s32 *)(h8 + (j * 4)), arg2, flag);
                 }
                 r = (u8 **)((u8 *)(r) + 4);
-            } while (r != rend);
+            }
         }
         first = 0;
     }

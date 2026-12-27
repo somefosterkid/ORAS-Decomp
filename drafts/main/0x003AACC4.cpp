@@ -18,8 +18,9 @@ static inline f32 Dot(const Vec4Val &a, const Vec4Val &b) {
 
 // is *point inside the triangle a, b, c: every edge must turn the same way as the plane normal
 extern "C" s32 sub_main_003AACC4(const Vec4Val *a, const Vec4Val *b, const Vec4Val *c, const Vec4Val *point, const Vec4Val *normal) {
+    const Vec4Val h0 = *b;
     {
-        f32 side = Dot(*normal, Cross(*a - *point, *b - *point));
+        f32 side = Dot(*normal, Cross(*a - *point, h0 - *point));
         if (side < 0.0f) {
             return 0;
         }

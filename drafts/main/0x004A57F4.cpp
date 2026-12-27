@@ -16,10 +16,15 @@ static inline void TwinHeld(undefined4 * param_1, int kHeld)
   param_1[0x86a] = kHeld;
 }
 
+static inline void Part_sub_main_004A57F4(undefined4 *param_1) {
+    param_1[0x86f] = 0xffffffff;
+    param_1[0x868] = 0;
+    *(undefined1 *)(param_1 + 0x870) = 0xff;
+    param_1[0x871] = 0;
+}
 extern "C" undefined4 * sub_main_004A57F4(s32 unused, undefined1 param_2, undefined4 * param_1) {
     undefined4 uVar1;
     uint uVar2;
-    s16 iVar3;
     int iVar4;
     s16 iVar5;
     *(undefined1 *)(param_1 + 1) = param_2;
@@ -70,7 +75,7 @@ extern "C" undefined4 * sub_main_004A57F4(s32 unused, undefined1 param_2, undefi
     *(undefined1 *)(((uint)&data_005E1BF4) + (int)param_1) = 0;
     *(undefined1 *)(uVar2 + (int)param_1) = 0;
     do {
-        iVar3 = 0;
+        s16 iVar3 = 0;
         do {
             param_1[iVar5 * 0x18 + iVar3 + 0x7d8] = 0;
             param_1[iVar5 * 0x18 + iVar3 + 0x7e0] = 0;
@@ -86,10 +91,7 @@ extern "C" undefined4 * sub_main_004A57F4(s32 unused, undefined1 param_2, undefi
     param_1[0x86c] = 0;
     param_1[0x86d] = 0;
     param_1[0x86e] = 0;
-    param_1[0x86f] = 0xffffffff;
-    param_1[0x868] = 0;
-    *(undefined1 *)(param_1 + 0x870) = 0xff;
-    param_1[0x871] = 0;
+    Part_sub_main_004A57F4(param_1);
     param_1[0x872] = 0;
     return param_1;
 }

@@ -21,7 +21,7 @@ void sub_main_00374C80(Unk_Anim46FE44 *anim, Unk_Ctx46FE44 ctx, void *data, s32 
 void sub_main_0037447C(Unk_Anim46FE44 *anim, Unk_Ctx46FE44 ctx, void *data, s32 a, s32 b);
 s32 sub_main_004C98B8(Unk_Anim46FE44 *anim);
 void *sub_main_0012BB4C(void *heap, u32 size, s32 align);
-void sub_main_00300CDC(void *dst, const void *src, u32 size);
+void sub_main_00300CDC(void *dst, const void *src, s8 size);
 u32 sub_main_0011CA10(u64 id);
 void sub_main_00128E4C(u64 id, void *dst);
 void sub_main_0011F074(u32 a, u32 b, u32 c);
@@ -115,7 +115,7 @@ extern "C" void sub_main_0046FE44(Unk_main_Obj46FE44 *self, const u64 *id, const
                 sub_main_00374310(self->m_1b8, sub_main_0012FC88(&self->m_214, 0));
                 Unk_Range46FE44 range;
                 range.m_0 = 0x10000;
-                range.m_4 = 0x20000;
+                range.m_4 = 0x1fcc0;
                 sub_main_00374768(self->m_1b8, self->m_c.m_0, self->m_c.m_4, &range, self->m_c.m_0);
                 sub_main_00374C80(self->m_1b8, self->m_c, 0, 0);
             } else {
@@ -181,8 +181,9 @@ extern "C" void sub_main_0046FE44(Unk_main_Obj46FE44 *self, const u64 *id, const
             desc.m_0 = 0x21;
             desc.m_4 = 0;
             desc.m_8 = 4;
-            desc.m_c = 0;
-            sub_00126174(self->m_1cc, &desc);
+            desc.m_c = 65536;
+            Unk_Anim46FE44 * h1 = self->m_1cc;
+            sub_00126174(h1, &desc);
             void *mem = sub_001235A8(sizeof(Unk_Chara46FE44), self->m_c.m_4->m_4);
             Unk_Chara46FE44 *chara = static_cast<Unk_Chara46FE44 *>(mem);
             if (mem) {
@@ -217,9 +218,10 @@ extern "C" void sub_main_0046FE44(Unk_main_Obj46FE44 *self, const u64 *id, const
             if (self->m_448) {
                 sub_main_00489264(self->m_1d4, 0, self->m_448->m_1c);
                 const s32 &k = 1;
-                sub_main_00489264(self->m_1d4, k, self->m_448->m_20);
-                sub_main_00489264(self->m_1d4, 2, self->m_448->m_24);
-                sub_main_00489264(self->m_1d4, 3, self->m_448->m_28);
+                Unk_Chara46FE44 * h2 = self->m_1d4;
+                sub_main_00489264(h2, k, self->m_448->m_20);
+                sub_main_00489264(h2, 2, self->m_448->m_24);
+                sub_main_00489264(h2, 3, self->m_448->m_28);
             }
         }
         if (self->m_3d4) {
@@ -256,11 +258,13 @@ extern "C" void sub_main_0046FE44(Unk_main_Obj46FE44 *self, const u64 *id, const
         self->m_324 = 0;
         if (self->m_1b0) {
             Unk_Rec46FE44 rec;
+            Unk_Setting46FE44 * h0 = self->m_448;
             sub_main_00396570(&rec);
+            Unk_Anim46FE44 * h3 = self->m_1d8;
             rec.m_0 = 0;
             self->m_1d8 = NewAnim(self->m_c.m_4->m_4);
-            sub_main_0037447C(self->m_1d8, self->m_c, self->m_1b0, 0, 0);
-            sub_main_00374C80(self->m_1d8, self->m_c, self->m_448->m_18, 0);
+            sub_main_0037447C(h3, self->m_c, self->m_1b0, 0, 0);
+            sub_main_00374C80(self->m_1d8, self->m_c, h0->m_18, 0);
             sub_main_003744B4(self->m_1d8);
             sub_00126174(self->m_1d8);
             self->m_1dc = NewModel(self->m_c.m_4->m_4);
@@ -283,7 +287,7 @@ extern "C" void sub_main_0046FE44(Unk_main_Obj46FE44 *self, const u64 *id, const
             for (s32 i = 0; i < self->m_324; i++) {
                 sub_main_00396D44(self->m_1dc, self->m_c, i, &desc);
                 self->m_328[i] = static_cast<Unk_Ids46FE44 *>(sub_00123574(sizeof(Unk_Ids46FE44), self->m_c.m_0->m_4));
-                self->m_328[i]->m_0 = sub_main_004CD358(self->m_1dc, i, "PressDir");
+                self->m_328[i]->m_0 = (u8)sub_main_004CD358(self->m_1dc, i, "PressDir");
                 self->m_328[i]->m_4 = sub_main_004CD358(self->m_1dc, i, "UserMatrix0");
                 self->m_328[i]->m_8 = sub_main_004CD358(self->m_1dc, i, "UserMatrix1");
                 self->m_328[i]->m_c = sub_main_004CD358(self->m_1dc, i, "UserMatrix2");

@@ -69,8 +69,7 @@ static __forceinline s32 Start(Unk_sub_main_003663C4_Work *work)
     }
 }
 
-extern "C" s32 sub_main_003663C4(Unk_sub_main_003663C4_Work *work) {
-    Unk_main_vtable_005DF560 *rec;
+static inline s32 Part_sub_main_003663C4(Unk_sub_main_003663C4_Work *work, s32 h1) {
     u32 value;
     u32 id;
     switch (work->m_4) {
@@ -78,7 +77,7 @@ extern "C" s32 sub_main_003663C4(Unk_sub_main_003663C4_Work *work) {
         return Start(work);
     case 1:
         {
-            rec = work->m_0->m_c;
+            Unk_main_vtable_005DF560 *rec = work->m_0->m_c;
             id = 5;
             if (work->m_0->m_10 == 0) {
                 id = 0x1f;
@@ -86,24 +85,31 @@ extern "C" s32 sub_main_003663C4(Unk_sub_main_003663C4_Work *work) {
             if (sub_main_003F5C2C(rec->m_8b4, rec, id, 0) != 0) {
                 sub_main_0019BFB8(sub_main_0019BFB0(GetActor(rec), 0), 0);
                 value = sub_main_004DBFB8(rec);
-                work->m_c = value;
-                SetEntry(work->m_10[0], 0x91, value);
-                SetEntry(work->m_10[1], 0x92, value);
-                sub_main_003F8634(rec, work->m_10, 2);
-                sub_main_0019BFA0(GetTarget(work->m_0->m_c), 0x17);
-                work->m_4++;
+                Unk_sub_main_003663C4_Work * h2 = work;
+                h2->m_c = value;
+                SetEntry(h2->m_10[0], 0x91, value);
+                Unk_sub_main_003663C4_Entry * h0 = work->m_10;
+                SetEntry(h0[1], 0x92, value);
+                sub_main_003F8634(rec, h2->m_10, 2);
+                sub_main_0019BFA0(GetTarget(h2->m_0->m_c), 0x17);
+                h2->m_4++;
             }
             break;
         }
     case 2:
         sub_main_0019BFB8(sub_main_0019BFB0(GetActor(work->m_0->m_c), 0), 1);
         work->m_4 = 0;
-        return 1;
+        return 3;
     case 3:
         if (work->m_0->m_26 == 0) {
-            work->m_4 = 1;
+            work->m_4 = h1;
         }
         break;
     }
-    return 0;
+    s32 h3 = 0;
+    return h3;
+}
+extern "C" s32 sub_main_003663C4(Unk_sub_main_003663C4_Work *work) {
+    s32 h1 = 1;
+    return Part_sub_main_003663C4(work, h1);
 }

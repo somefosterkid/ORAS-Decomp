@@ -113,7 +113,6 @@ extern "C" s32 sub_DllField_000958A4(s32 arg0, u8 *arg1) {
     u8 *temp_r0_c;
     u8 *temp_r5;
     s8 var_r8;
-    s8 var_fp;
     u8 *temp_r6;
     u8 *temp_r6_c;
     s8 var_sl;
@@ -127,6 +126,7 @@ extern "C" s32 sub_DllField_000958A4(s32 arg0, u8 *arg1) {
         temp_r7 = rc;
     }
     var_sl = (M2C_FIELD(arg1, s32 *, 0x14) != 0) ? 1 : 0;
+    s32 var_fp;
     sp4 = M2C_FIELD(arg1, s32 *, 0x10);
     if (M2C_FIELD(arg1, s32 *, 0x18) != 0) {
         var_r8 = 1;
@@ -138,16 +138,16 @@ extern "C" s32 sub_DllField_000958A4(s32 arg0, u8 *arg1) {
         var_fp = rc;
     }
     s32 var_r1;
-    
-    s32 ahead = M2C_FIELD(arg1_c73, s32 *, 0x20);
+    s8 ahead = M2C_FIELD(arg1_c73, s32 *, 0x20);
     var_r1 = M2C_FIELD(arg1_c73, s32 *, 0x24);
     var_r0 = (ahead != 0) ? 1 : 0;
     var_r1 = (var_r1 != 0) ? 1 : 0;
+    s16 h2 = (s16)sub_DllField_00000278(0xC);
     sp0 = var_r0;
     sp8 = var_r1;
     temp_r5 = M2C_FIELD(sub_DllField_00001048(), u8 **, 0xC);
     temp_s16 = M2C_FIELD(temp_r5, f32 *, 0x64);
-    temp_r0 = sub_DllField_000017E8(M2C_FIELD(*sub_DllField_00000278(0xC), s32 (**)(...), 0x34)(sub_DllField_00000278(0xC)), 0x14);
+    temp_r0 = sub_DllField_000017E8(M2C_FIELD(*sub_DllField_00000278(0xC), s32 (**)(...), 0x34)(h2), 0x14);
     temp_r0_c = temp_r0;
     M2C_FIELD(temp_r0_c, f32 *, 4) = temp_s16;
     int k3 = 0xF7580;
@@ -156,16 +156,18 @@ extern "C" s32 sub_DllField_000958A4(s32 arg0, u8 *arg1) {
     M2C_FIELD(temp_r0_c, s8 *, 0xC) = var_sl_t31;
     M2C_FIELD(temp_r0_c, s8 *, 0xD) = var_r8;
     M2C_FIELD(temp_r0_c, s8 *, 0xE) = var_fp;
-    M2C_FIELD(temp_r0_c, s8 *, 0xF) = (s8) var_r0;
+    u8 h1 = (s8) var_r0;
+    M2C_FIELD(temp_r0_c, s8 *, 0xF) = h1;
     M2C_FIELD(temp_r0_c, s8 *, 0x10) = (s8) var_r1;
-    s32 temp_r7_in = temp_r7;
     temp_r0_2 = sub_DllField_0007E840(M2C_FIELD(temp_r5, s32 *, 0x18));
+    s32 temp_r7_in = temp_r7;
     temp_r5_2 = temp_r0_2;
     sp0 = 0;
     sub_DllField_00002AB0(temp_r0_2, 0x1A, temp_r0_c, &sub_DllField_00096BA8, 0);
     if (M2C_FIELD(temp_r0_c, u8 *, 0) != 0) {
         sp0 = 0;
-        sub_DllField_00002AB8(temp_r5_2, (u16) temp_sb_c, (u16) temp_r7_in, (u16) sp4, 0);
+        s32 h0 = temp_r7_in;
+        sub_DllField_00002AB8(temp_r5_2, (u16) temp_sb_c, (u16) h0, (u16) sp4, 0);
     }
     return 0;
 }

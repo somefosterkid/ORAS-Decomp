@@ -82,7 +82,9 @@ static __forceinline bool IsFirst(Unk_DllTrialHouseResult_6BC_Self *self)
 
 extern "C" s32 sub_DllTrialHouseResult_000006BC(Unk_DllTrialHouseResult_6BC_Self *self)
 {
-    Unk_DllTrialHouseResult_6BC_Work *work = self->m_2c;
+    Unk_DllTrialHouseResult_6BC_Self * h1 = self;
+    Unk_DllTrialHouseResult_6BC_Self *h1_s = h1;
+    Unk_DllTrialHouseResult_6BC_Work *work = h1->m_2c;
     u32 state = Check(work->m_4);
     switch (state) {
     case 0:
@@ -95,16 +97,17 @@ extern "C" s32 sub_DllTrialHouseResult_000006BC(Unk_DllTrialHouseResult_6BC_Self
     case 6:
     case 7:
     case 8:
-        return sub_DllTrialHouseResult_00001848(self, state);
+        return sub_DllTrialHouseResult_00001848(h1, state);
     case 9:
+        Unk_DllTrialHouseResult_6BC_Msg * h0 = work->m_4;
         {
-            u32 rank = sub_DllTrialHouseResult_000001E8(work->m_4->m_14);
+            u32 rank = sub_DllTrialHouseResult_000001E8(h0->m_14);
             if (sub_DllTrialHouseResult_000001F0(work->m_4->m_18) != rank && rank != 8) {
                 SetRank(work->m_4, rank);
                 Show(work->m_0, work->m_4);
                 if (rank <= 4) {
                     sub_DllTrialHouseResult_00000200(0x60004, 0, -1, 0);
-                    sub_DllTrialHouseResult_00001578(work->m_0, self->m_23, rank, self->m_10, self->m_34);
+                    sub_DllTrialHouseResult_00001578(work->m_0, h1->m_23, rank, h1->m_10, h1->m_34);
                 }
             }
             break;
@@ -115,31 +118,31 @@ extern "C" s32 sub_DllTrialHouseResult_000006BC(Unk_DllTrialHouseResult_6BC_Self
             Show(work->m_0, work->m_4);
             u32 rank = sub_DllTrialHouseResult_000001F0(work->m_4->m_18);
             if (rank <= 4) {
-                sub_DllTrialHouseResult_00001578(work->m_0, self->m_23, rank, self->m_10, self->m_34);
+                sub_DllTrialHouseResult_00001578(work->m_0, h1_s->m_23, rank, h1_s->m_10, h1_s->m_34);
             }
             break;
         }
     case 11:
-        self->m_26 = sub_DllTrialHouseResult_000001F0(work->m_4->m_18);
-        self->m_28 = data_DllTrialHouseResult_000030F0[Find(self->m_26)].m_10;
-        if (self->m_28 != -1) {
-            if (IsFirst(self)) {
+        h1_s->m_26 = sub_DllTrialHouseResult_000001F0(work->m_4->m_18);
+        h1_s->m_28 = data_DllTrialHouseResult_000030F0[Find(h1_s->m_26)].m_10;
+        if (h1_s->m_28 != -1) {
+            if (IsFirst(h1_s)) {
                 sub_DllTrialHouseResult_00000200(0x6000C, 0, -1, 0);
             } else {
                 sub_DllTrialHouseResult_00000200(0x60001, 0, -1, 0);
             }
-            self->m_28 += 0x17;
-            sub_DllTrialHouseResult_00000208(work->m_0->m_4, 0, self->m_28, 1, 1);
+            h1_s->m_28 += 0x17;
+            sub_DllTrialHouseResult_00000208(work->m_0->m_4, 0, h1_s->m_28, 1, 1);
             return 4;
         }
         break;
     case 12:
-        self->m_26 = 8;
-        self->m_28 = data_DllTrialHouseResult_000030F0[Find(self->m_26)].m_10;
-        if (self->m_28 != -1) {
+        h1_s->m_26 = 8;
+        h1_s->m_28 = data_DllTrialHouseResult_000030F0[Find(h1_s->m_26)].m_10;
+        if (h1_s->m_28 != -1) {
             sub_DllTrialHouseResult_00000200(0x60003, 0, -1, 0);
-            self->m_28 += 0x17;
-            sub_DllTrialHouseResult_00000208(work->m_0->m_4, 0, self->m_28, 1, 1);
+            h1_s->m_28 += 0x17;
+            sub_DllTrialHouseResult_00000208(work->m_0->m_4, 0, h1_s->m_28, 1, 1);
             return 4;
         }
         break;

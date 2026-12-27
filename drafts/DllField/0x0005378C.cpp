@@ -57,9 +57,9 @@ extern "C" s32 sub_DllField_0005378C(void *ctx, Unk_5378C_Script *script) {
     Unk_5378C_Root *root;
     void *anim;
     void *obj;
-    u16 value;
     bool flag;
     sub_DllField_000022E8(ctx, script->m_4, &args);
+    u16 value;
     switch (args->m_cmd) {
     default:
         sub_DllField_00000330(0, 0, 0);
@@ -81,15 +81,16 @@ extern "C" s32 sub_DllField_0005378C(void *ctx, Unk_5378C_Script *script) {
             work->m_anim = anim;
             work->m_4 = value;
             obj = sub_DllField_0007E840(root->m_0c->m_18);
-            sub_DllField_00002AB0(obj, 7, work, &sub_DllField_00096148, 0);
-            sub_DllField_00002AB8(obj, a, b, 0, 0);
-            sub_DllField_00002AC0(obj, flag ? 0 : 4);
+            void * h1 = obj;
+            sub_DllField_00002AB0(h1, 7, work, &sub_DllField_00096148, 0);
+            sub_DllField_00002AB8(h1, a, b, 0, 0);
+            sub_DllField_00002AC0(h1, flag ? 0 : 4);
             return false;
         }
     case 0x4D:
         {
             kind = args->m_4;
-            a = args->m_8;
+            u16 h0 = args->m_8;
             const u32 &size = sizeof(Unk_5378C_WorkM);
             root = sub_DllField_00001048();
             anim = sub_DllField_000010A8(root->m_0c->m_1c->m_14, kind);
@@ -97,8 +98,8 @@ extern "C" s32 sub_DllField_0005378C(void *ctx, Unk_5378C_Script *script) {
             work->m_anim = anim;
             obj = sub_DllField_0007E840(root->m_0c->m_18);
             sub_DllField_00002AB0(obj, 9, work, &sub_DllField_00096C6C, 0);
-            sub_DllField_00002AB8(obj, a, 0, 0, 0);
+            sub_DllField_00002AB8(obj, h0, 0, 0, 0);
             return false;
-    }
+        }
     }
 }

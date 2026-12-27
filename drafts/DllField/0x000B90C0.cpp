@@ -158,11 +158,11 @@ extern "C" s32 sub_DllField_000B90C0(Self *self) {
         Part *part = sub_DllField_000051B0(self_l->m_6c);
         Key key;
         key = sub_DllField_000005A0(self_l->m_6c);
-        
-        if (!(self_l->m_40->vf8(key, part->m_0) && sub_DllField_000005C0(self_l->m_6c) != 0x17)) {
+        Part * h7 = part;
+        if (!(self_l->m_40->vf8(key, h7->m_0) && sub_DllField_000005C0(self_l->m_6c) != 0x17)) {
             busy = true;
         } else {
-            Mgr *field = self_l->m_68;
+            Mgr * field = self_l->m_68;
             Key now;
             now = self_l->m_40->vf0();
             Part *cur = sub_DllField_000051B0(sub_DllField_00000878(field, now));
@@ -173,11 +173,14 @@ extern "C" s32 sub_DllField_000B90C0(Self *self) {
                 if (!sub_DllField_00000768(sub_DllField_000005C8(field), at)) {
                     Unit *unit = sub_DllField_00000878(field, at);
                     if (unit && sub_DllField_000005B0(unit) && sub_DllField_000005C0(unit) == 0x1A) {
-                        Source *src = sub_DllField_00003DC0(unit);
+                        Unit * h0 = unit;
+                        Source *src = sub_DllField_00003DC0(h0);
                         Key to;
-                        to.m_0 = src->m_4;
+                        Key h2 = to;
+                        h2.m_0 = src->m_4;
                         to.m_8.x = src->m_8.x;
-                        to.m_8.y = src->m_8.y;
+                        Key h1 = to;
+                        h1.m_8.y = src->m_8.y;
                         if (self_l->m_40->vf8(to, src->m_0) && sub_DllField_00005298(self_l->m_40)) {
                             busy = true;
                         }
@@ -188,9 +191,11 @@ extern "C" s32 sub_DllField_000B90C0(Self *self) {
     } else {
         busy = true;
     }
+    Unk_DllField_000B90C0_Window * h4 = window;
     if (!busy && sub_DllField_000005C0(self_l->m_6c) == 0x18) {
+        Unk_DllField_000B90C0_Window * window_in_2;
         Key key;
-        Unk_DllField_000B90C0_Window * window_in_2 = window;
+        window_in_2 = h4;
         key = sub_DllField_000005A0(sub_DllField_000005C8(mgr));
         if (!sub_DllField_00003D20(self_l->m_6c, key)) {
             busy = true;
@@ -233,8 +238,10 @@ extern "C" s32 sub_DllField_000B90C0(Self *self) {
         param->f.m_10 = 3;
         param->f.m_28 = 0xAB;
         param->f.m_0 = self_l->m_58;
-        param->f.m_2c = 0;
-        param->f.m_2d = 0;
+        Param * h3 = param;
+        h3->f.m_2c = 0;
+        Param * h5 = param;
+        h5->f.m_2d = 0;
         self_l->m_20 = sub_DllField_00003C78(self_l->m_1c, param);
     }
     self_l->m_20->vf2(self_l->m_1c);

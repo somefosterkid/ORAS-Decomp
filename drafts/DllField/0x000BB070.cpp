@@ -1,5 +1,6 @@
 //@flags: fpreg
 //! DllField:0x000BB070 sub_DllField_000BB070
+#include "Vec3Op.h"
 #include "types.h"
 #include "DllField/Unk_000BB070.h"
 
@@ -14,9 +15,9 @@ extern "C" Unk_000BB070_Part *sub_DllField_00003CF0(Unk_FieldUnit_0016BD7C *unit
 extern "C" void sub_DllField_00003CF8(Unk_main_struct_00441D6C *a0, s32 id, s32 a2, Vec4 *pos, s32 a4);
 extern "C" Unk_000BB070_Node *sub_DllField_000051C0(Unk_FieldUnit_0016BD7C *unit);
 
-static __forceinline void SetPos(Vec4 &dst, const Vec3 &src)
+static __forceinline void SetPos(Vec4 &dst, const Vec3Op &src)
 {
-    Vec3 v = src;
+    Vec3Op v = src;
     dst.x = v.x;
     dst.z = v.y;
     dst.w = v.z;

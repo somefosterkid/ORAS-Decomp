@@ -25,20 +25,22 @@ static __forceinline u8 *GetNode(const Unk_InterestTable003C31B0 *table, s32 ind
 #define LARGE(K, F) Unk_Interest003C31B0(heap, Unk_InterestConst003C31B0<K>(), Unk_InterestConst003C31B0<F>(), data)
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 extern "C" u8 *sub_main_003C31B0(Unk_InterestTable003C31B0 *table, u8 *data, void *heap,                                  Unk_Interest003C31B0 **out, Unk_InterestNode003C31B0 **outNode) {
-    u8 *table_t;
-    u8 **outNode_t;
-    s32 var_r1;
-    u8 temp_r2_c;
-    u8 *var_r4;
-    table_t = (u8 *)table;
-    outNode_t = (u8 **)outNode;
-    temp_r2_c = (M2C_FIELD(data, u8 *, 1));
-    var_r4 = data;
-    var_r1 = M2C_FIELD(table_t, s32 *, 0x40);
-    if (!((s32) M2C_FIELD(table_t, u8 *, 0x48) <= (s32) temp_r2_c)) {
-        var_r1 += temp_r2_c * M2C_FIELD(table_t, u16 *, 0x4C);
+    
+    
+    
+    
+    
+    u8 * table_t = (u8 *)table;
+    u8 ** outNode_t = (u8 **)outNode;
+    u8 temp_r2_c = (M2C_FIELD(data, u8 *, 1));
+    s32 h0 = (s32) temp_r2_c;
+    u8 * var_r4 = data;
+    s32 var_r1 = M2C_FIELD(table_t, s32 *, 0x40);
+    if (!((s32) M2C_FIELD(table_t, u8 *, 0x48) <= h0)) {
+        var_r1 += M2C_FIELD(table_t, u16 *, 0x4C) * temp_r2_c;
     }
-    *outNode = reinterpret_cast<Unk_InterestNode003C31B0 *>(var_r1);
+    s32 h3 = var_r1;
+    *outNode = reinterpret_cast<Unk_InterestNode003C31B0 *>(h3);
     switch (data[0]) {
     case 1:
         *out = new (heap) SMALL(1, 0);
@@ -85,7 +87,9 @@ extern "C" u8 *sub_main_003C31B0(Unk_InterestTable003C31B0 *table, u8 *data, voi
         sub_00126174("...", (u8)data[0]);
         break;
     }
-    (*out)->m_c = *outNode;
-    (*outNode)->m_118 = *out;
+    Unk_Interest003C31B0 * h1 = *out;
+    (h1)->m_c = *outNode;
+    
+    ((*outNode))->m_118 = *out;
     return data;
 }

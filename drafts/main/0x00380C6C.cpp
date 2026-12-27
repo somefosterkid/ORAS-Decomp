@@ -102,7 +102,7 @@ extern "C" Unk_main_vtable_005DDC08 *sub_main_00380C6C(Unk_main_vtable_005DDC08 
     var_r3 = 0;
     temp_r0->m_4 = 0;
     do {
-        temp_r2 = (u8 *)(((Unk_main_vtable_005DDC08 *) &M2C_FIELD(temp_r0, u8 *, (var_r3 * 0x10))));
+        temp_r2 = (u8 *)(( &M2C_FIELD(temp_r0, u8 *, (var_r3 * 0x10))));
         var_r3 += 1;
         M2C_FIELD(temp_r2, s32 *, 0x10) = 0;
         temp_r2_2 = temp_r2 + 0x10;

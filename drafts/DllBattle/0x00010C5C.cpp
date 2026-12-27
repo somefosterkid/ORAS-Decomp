@@ -106,6 +106,7 @@ extern "C" s32 sub_DllBattle_0007B274(s32);
 static __forceinline void Piece1(u16 v1_1) { f_DllBattle_0002B170( v1_1 , 1, 0, 0, 0); }
 static __forceinline void Part1(u8 *obj1, u8 temp_r6_1) { u8 *temp_r1; temp_r1 = M2C_FIELD ( obj1 , u8 * * , 0 ) ; if ( ! ( M2C_FIELD ( temp_r1 , u8 * , 0x812 ) != 7 ) ) { M2C_FIELD ( temp_r1 , u8 * , 0x812 ) = temp_r6_1 ; } }
 extern "C" s32 sub_DllBattle_00010C5C(u8 *arg0, u32 *arg1) {
+    s32 h1 = 0x38;
     u32 temp_r0;
     u32 var_r0;
     u8 temp_r1_2;
@@ -149,9 +150,11 @@ sw0_0:
             return 1;
         }
         temp_r0_2 = M2C_FIELD(arg0, u8 **, 0);
+        u8 * h0 = M2C_FIELD(temp_r0_2, u8 **, 0x10);
+        s32 h2 = M2C_FIELD(h0, s32 *, 0x40);
         M2C_FIELD(temp_r0_2, s8 *, 0x7D8) = 1;
         M2C_FIELD(temp_r0_2, s8 *, 0x7D9) = 1;
-        M2C_FIELD(temp_r0_2, s32 *, 0x7E0) = (s32) M2C_FIELD(M2C_FIELD(temp_r0_2, u8 **, 0x10), s32 *, 0x40);
+        M2C_FIELD(temp_r0_2, s32 *, 0x7E0) = (s32) h2;
         sub_DllBattle_00000470(0xA);
         sub_DllBattle_00076568(M2C_FIELD(arg0, s32 *, 0xC8), 1);
         goto block_17;
@@ -177,11 +180,12 @@ sw0_2:
         temp_r1_2 = M2C_FIELD(temp_r0_3, u8 *, 0x815);
         temp_r1_2 = temp_r1_2 & 1;
         var_r4 = temp_r1_2 ^ 1;
-        temp_r1_3 = var_r4 + 2;
+        s32 h3 = (temp_r1_2 & 1) ^ 1;
+        temp_r1_3 = (s8)(var_r4 + 2);
         if (!(sub_DllBattle_00076784(temp_r0_3, temp_r1_3) == 0)) {
             var_r4 = temp_r1_3;
         }
-        if (((temp_r1_2 & 1) ^ 1) == var_r4) {
+        if ((h3) == var_r4) {
             goto block_33;
         }
         f_DllBattle_0002B170(0x2ACU);
@@ -197,13 +201,13 @@ sw0_3:
         temp_r0_4 = M2C_FIELD(arg0, u8 **, 0);
         temp_r1_4 = M2C_FIELD(temp_r0_4, u8 *, 0x815) & 1;
         var_r7 = temp_r1_4 ^ 1;
-        temp_r1_4 = var_r7 + 2;
+        temp_r1_4 = (s8)(var_r7 + 2);
         if (!(sub_DllBattle_00076784(temp_r0_4, temp_r1_4) == 0)) {
             var_r7 = temp_r1_4;
         }
         u8 * val = M2C_FIELD(arg0, u8 **, 0);
         u8 * val_in = val;
-        Piece1(M2C_FIELD((val_in + (var_r7 * 0x38) + 0x800 + 0x38), u16 *, 0x16));
+        Piece1(M2C_FIELD((val_in + (var_r7 * 0x38) + 0x800 + h1), u16 *, 0x16));
         f_DllBattle_0002B170(0x2ABU);
         sub_DllBattle_00075AEC(arg0, temp_r6_2, 1);
         var_r0 = 4;

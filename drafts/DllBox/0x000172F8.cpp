@@ -28,6 +28,9 @@ static __forceinline bool GetPos(Unk_DllBox_slot_000172F8 *slot, u16 *x, u16 *y)
 }
 
 extern "C" s32 sub_DllBox_000172F8(Unk_DllBox_menu_000172F8 *menu) {
+    s32 dy;
+    s32 dx;
+    u16 h5;
     Unk_DllBox_cursor_000172F8 *cursor = &menu->m_04;
     Unk_DllBox_view_000172F8 *view = menu->m_50;
     s32 *step = &view->m_558;
@@ -47,22 +50,30 @@ extern "C" s32 sub_DllBox_000172F8(Unk_DllBox_menu_000172F8 *menu) {
             break;
         }
     case 1:
-        if (GetPos(view->m_4, &twinVec[0], &twinVec[1])) {
-            s32 dx = menu->m_50->m_528 - twinVec[0];
+        u16 * h6 = &twinVec[0];
+        if (GetPos(view->m_4, h6, &twinVec[1])) {
+            Unk_DllBox_view_000172F8 * h7 = menu->m_50;
+            u16 h1 = h7->m_52a;
+            u16 h2 = menu->m_50->m_528;
+            h5 = twinVec[1];
+            s16 h9 = twinVec[0];
+            dx = h2 - h9;
             if (dx < 0) {
                 dx = -dx;
             }
-            s32 dy = menu->m_50->m_52a - twinVec[1];
+            dy = h1 - h5;
             if (dy < 0) {
                 dy = -dy;
             }
-            if (dx + dy >= 4) {
+            s32 h11 = dx + dy;
+            if (h11 >= 4) {
                 s32 item = (s16)cursor->m_20;
                 if (item == 0xFF) {
                     item = 0xFD;
                 }
                 view->m_8.m_4f4 = cursor->m_1e;
-                view->m_8.m_4f5 = item;
+                s32 h15 = item;
+                view->m_8.m_4f5 = h15;
                 view->m_8.m_4f6 = 1;
                 view->m_8.m_4f7 = 1;
                 Unk_DllBox_struct_0000E0C4_A1 * arg1_0 = &view->m_8;
@@ -82,23 +93,30 @@ extern "C" s32 sub_DllBox_000172F8(Unk_DllBox_menu_000172F8 *menu) {
             sub_DllBox_00010568(view->m_0, &view->m_8, 4);
             *step = view->m_558 + 1;
         }
-        if (GetPos(view->m_4, &twinVec[0], &twinVec[1])) {
+        u16 * h13 = &twinVec[0];
+        u16 * h10 = &twinVec[1];
+        if (GetPos(view->m_4, h13, h10)) {
             view->m_528 = twinVec[0];
             view->m_52a = twinVec[1];
         }
         sub_DllBox_000198A4(view->m_0, &view->m_8, view->m_528, view->m_52a);
         break;
     case 3:
+        Unk_DllBox_cursor_000172F8 * h4 = cursor;
+        Unk_DllBox_cursor_000172F8 * h14 = cursor;
         {
             sub_DllBox_0001145C(view->m_0, cursor->m_24, 1, 1, 1, 1);
             Unk_DllBox_window_000172F8 *win = view->m_0;
             const s32 &k_4 = 0;
             sub_DllBox_000001B8(win->m_4, 2, 0x10C, k_4);
             sub_DllBox_000001B8(win->m_4, 2, 0x10E, k_4);
-            if (cursor->m_20 == 0xFF) {
-                sub_DllBox_000118B4(menu, 1, cursor->m_1e);
+            u16 h3 = h14->m_20;
+            Unk_DllBox_cursor_000172F8 * h12 = h4;
+            u16 h8 = h3;
+            if (h8 == 0xFF) {
+                sub_DllBox_000118B4(menu, 1, h12->m_1e);
             } else {
-                sub_DllBox_000118B4(menu, 0, cursor->m_1e);
+                sub_DllBox_000118B4(menu, 0, h12->m_1e);
             }
             view->m_544 = 3;
             view->m_548 = -1;

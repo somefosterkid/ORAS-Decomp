@@ -14,8 +14,7 @@ extern "C" void sub_main_003CF078(undefined1 *param_1)
     {
         undefined4 *rt_0;
         *param_1_c = 1;
-        {
-            undefined4 word0 = (undefined4) (0xffffffff);
+        { u32 word0 = (undefined4) (0xffffffff);
             rt_0 = (undefined4 *)(param_1_c + 4);
             undefined4 word1 = (undefined4) (0xffffffff);
             rt_0[0] = word0;

@@ -82,7 +82,7 @@ typedef s64 M2C_UNK64;
 #define M2C_TAS_B(a) (0)
 
 
-extern "C" s32 sub_DllDendouDemo_00000228(s32, int, int);
+extern "C" s32 sub_DllDendouDemo_00000228(s32, s8, int);
 extern "C" s32 sub_DllDendouDemo_00002074(s32, u8 *);
 
 
@@ -114,7 +114,9 @@ extern "C" void sub_DllDendouDemo_00001544(u8 *arg0, f32 arg_s0) {
     do {
         temp_r5 = temp_r6 + (var_r4 * 0xC);
         if ((M2C_FIELD(temp_r5, f32 *, 0x30) == arg_s0) && (M2C_FIELD(temp_r5, u16 *, 0x2C) == 0xFF)) {
-            if ((var_r0 = M2C_FIELD(temp_r6, u32 *, 0x24)) >= (u32) M2C_FIELD(temp_r6, u8 *, 0x20)) {
+            u8 h3 = M2C_FIELD(temp_r6, u8 *, 0x20);
+            var_r0 = (u16)M2C_FIELD(temp_r6, u32 *, 0x24);
+            if (var_r0 >= (u32) h3) {
                 M2C_FIELD(temp_r6, u32 *, 0x24) = 0U;
                 var_r0 = 0;
                 var_r0_c = var_r0;
@@ -127,20 +129,25 @@ extern "C" void sub_DllDendouDemo_00001544(u8 *arg0, f32 arg_s0) {
             temp_sl = (u8 *) (M2C_FIELD(temp_r7_c, s32 *, 0x10) + (temp_r0 * 0x34));
             temp_r0_2 = M2C_FIELD(temp_sl, s32 *, 0x24);
             if (temp_r0_2 != 0) {
-                sub_DllDendouDemo_00000228(temp_r0_2, 1, 1);
+                s32 h1 = 1;
+                sub_DllDendouDemo_00000228(temp_r0_2, h1, 1);
             }
-            M2C_FIELD(temp_sl, s8 *, 0x28) = 1;
+            M2C_FIELD(temp_sl, s8 *, 0x28) = 0;
             temp_r0_3 = M2C_FIELD(temp_r7_c, s32 *, 0x10);
-            temp_r1 = (u8 *) ((s32 *)((u8 *)(&data_DllDendouDemo_000040BC) + (temp_r8 * 0xC)));
+            s32 * h4 = (s32 *)((u8 *)(&data_DllDendouDemo_000040BC) + (temp_r8 * 0xC));
+            temp_r1 = (u8 *) (h4);
             temp_r0_3 = M2C_FIELD(temp_r7_c, s32 *, 0x10);
             temp_r1_2 = (u8 *) (temp_r0_3 + (temp_r0 * 0x34));
+            s32 h0 = 4;
             temp_lr = temp_r1_2 + 0x2C;
             temp_r2 = *(&data_DllDendouDemo_000040BC + (temp_r8 * 4));
             M2C_FIELD(temp_r1_2, s32 *, 0x2C) = (s32) M2C_FIELD(temp_r1, s32 *, 0);
-            CopyBlockTo<u32, 2>((u32 *) &M2C_FIELD(temp_lr, s32 *, 4), (const u32 *) &M2C_FIELD(temp_r1, s32 *, 4));
+            CopyBlockTo<u32, 2>((u32 *) &M2C_FIELD(temp_lr, s32 *, 4), (const u32 *) &M2C_FIELD(temp_r1, s32 *, h0));
             M2C_FIELD(temp_r1_2, f32 *, 0x38) = 0.0f;
-            s32 temp_r2_t77 = temp_r2;
-            M2C_FIELD(temp_r1_2, s32 *, 0x3C) = temp_r2_t77;
+            s32 h2 = temp_r2;
+            s32 temp_r2_t77 = h2;
+            s32 h5 = temp_r2_t77;
+            M2C_FIELD(temp_r1_2, s32 *, 0x3C) = h5;
             u8* a_6 = temp_r1_2;
             M2C_FIELD(a_6, f32 *, 0x40) = 0.0f;
             M2C_FIELD(temp_r1_2, s32 *, 0x44) = temp_r2;
@@ -152,7 +159,7 @@ extern "C" void sub_DllDendouDemo_00001544(u8 *arg0, f32 arg_s0) {
             if (temp_r0_4 != 0xFF) {
                 temp_r8_2 = (u8 *) (M2C_FIELD(M2C_FIELD(temp_r6, u8 **, 0), s32 *, 0x10) + (temp_r0_4 * 0x34));
                 if ((temp_r0_5 = M2C_FIELD(temp_r8_2, s32 *, 0x24)) != 0) {
-                    sub_DllDendouDemo_00000228(temp_r0_5, 0, 1);
+                    sub_DllDendouDemo_00000228(temp_r0_5, 1, 1);
                 }
                 M2C_FIELD(temp_r8_2, s8 *, 0x28) = 0xFF;
                 M2C_FIELD(temp_r5, u16 *, 0x2C) = 0xFFU;

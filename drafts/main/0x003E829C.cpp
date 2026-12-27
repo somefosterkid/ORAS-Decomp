@@ -138,6 +138,7 @@ extern "C" s32 sub_main_00406E94(...);
 
 
 extern "C" void sub_main_003E829C(u8 *arg0, u8 *arg1) {
+    s32 h2;
     s32 temp_r4;
     u16 temp_r8;
     u32 var_r0;
@@ -147,18 +148,22 @@ extern "C" void sub_main_003E829C(u8 *arg0, u8 *arg1) {
     u16 *temp_r5;
     u16 temp_r1_2;
     s32 *temp_r1;
+    h2 = 0xAA4;
+    s32 h4 = M2C_FIELD(arg0, s32 *, 0);
     s32 *temp_r3;
-    sub_main_0011FB38(M2C_FIELD(arg0, s32 *, 0) + 0x13140, 0xAA4);
-    u8 *p28 = M2C_FIELD(arg0, u8 **, 0x28);
+    sub_main_0011FB38(h4 + 0x13140, h2);
+    { u8 * rc = M2C_FIELD(arg0, u8 **, 0x28); arg0 = rc; }
     u8 *t1 = (u8 *)data_005862E4;
     u32 n1 = 0x4e;
-    temp_r8 = M2C_FIELD(p28, u16 *, 0xC);
-    temp_r4 = sub_main_004C6C78(arg1) + 0x13140;
+    { u16 rc = M2C_FIELD(arg0, u16 *, 0xC); temp_r8 = rc; }
+    u8 * h0 = arg1;
+    temp_r4 = sub_main_004C6C78(h0) + 0x13140;
     var_r0 = 0;
     do {
         temp_r3 = (s32 *)(t1 + var_r0 * 0xA);
+        s32 h1 = temp_r4;
         if (M2C_FIELD(temp_r3, u16 *, 8) == temp_r8 && (M2C_FIELD(temp_r3, u16 *, 2) & 2)) {
-            sub_main_00406E94(temp_r4, M2C_FIELD(((s32 *)((u8 *)t1 + var_r0 * 0xA)), u16 *, 0));
+            sub_main_00406E94(h1, M2C_FIELD(((s32 *)((u8 *)t1 + var_r0 * 0xA)), u16 *, 0));
             break;
         }
         var_r0 += 1;
@@ -169,7 +174,8 @@ extern "C" void sub_main_003E829C(u8 *arg0, u8 *arg1) {
     found = 0;
     for (;;) {
         temp_r1 = (s32 *)(t2 + var_r0 * 4);
-        if (M2C_FIELD(temp_r1, u8 *, 2) != 0 && M2C_FIELD(temp_r1, u16 *, 0) == temp_r8) {
+        s32 * h5 = temp_r1;
+        if (M2C_FIELD(h5, u8 *, 2) != 0 && M2C_FIELD(h5, u16 *, 0) == temp_r8) {
             found = 1;
             break;
         }
@@ -198,7 +204,7 @@ extern "C" void sub_main_003E829C(u8 *arg0, u8 *arg1) {
             var_r7 += 1;
         } while (var_r7 < 0x2A);
     }
-    u8 *p60 = M2C_FIELD(arg1, u8 **, 0x60);
     s32 zero = 0;
-    M2C_FIELD(M2C_FIELD(p60, u8 **, 0x4C), s32 *, 0x70) = zero;
+    u8 * h3 = M2C_FIELD(arg1, u8 **, 0x60);
+    M2C_FIELD(M2C_FIELD(h3, u8 **, 0x4C), s32 *, 0x70) = zero;
 }

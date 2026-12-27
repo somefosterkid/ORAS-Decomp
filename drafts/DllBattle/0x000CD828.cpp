@@ -92,9 +92,10 @@ extern "C" s32 sub_DllBattle_00071668(int);
 extern s32 sub_DllBattle_000CCF84;
 
 extern "C" void sub_DllBattle_000CD828(Unk_DllBattle_struct_0004EEFC *self, Unk_main_vtable_005DF560 *arg1, Unk_main_vtable_005DF560 *arg2, Unk_main_vtable_005DF560 *arg3) {
-    Unk_DllBattle_struct_0004EEFC *self_c = self;
-    if ((sub_DllBattle_00071668(2) == (s32)(arg2)) && (M2C_FIELD(arg3, u8 **, 0) == 0)) {
-        self_c->m_c = (u32) &sub_DllBattle_000CCF84;
-        M2C_FIELD(arg3, u8 **, 0) = (u8 *)1;
+    s32 h0_0 = 2;
+    Unk_main_vtable_005DF560 * h0_1 = arg3;
+    if ((sub_DllBattle_00071668(h0_0) == (s32)(arg2)) && (M2C_FIELD(arg3, u8 **, 0) == 0)) {
+        self->m_c = (u32) &sub_DllBattle_000CCF84;
+        M2C_FIELD(h0_1, u8 **, 0) = (u8 *)1;
     }
 }

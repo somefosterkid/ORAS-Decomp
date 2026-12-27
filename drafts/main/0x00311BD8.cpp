@@ -97,8 +97,8 @@ static __forceinline void Step2(Unk_Alloc_00311BD8 *alloc, f32 value, const u32 
         regs_in[6].u = 0;
         regs_in[7].u = 0;
         regs_in[8].u = 0;
-        regs_in[9].u = 0;
         regs_in[10].u = 0;
+        regs_in[9].u = 0;
         regs_in[0].u = 0x3F800000;
         Unk_Obj_00311BD8 * obj_in = obj;
         regs_in[11].u = 0;

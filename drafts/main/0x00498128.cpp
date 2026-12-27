@@ -16,7 +16,7 @@ static __forceinline bool AllFound(const s16 *found, s32 num)
 
 extern "C" s32 sub_main_00498128(Unk_main_DressUpPartTableB *table, s32 a0, s32 a1, s32 a2, s32 a3, s32 a4)
 {
-  s32 a0_l = a0;
+    s32 a0_l = a0;
     s16 kinds[4] = { a0_l, a1, a2, a3 };
     for (s16 i = 0; i < 4; i++) {
         if (kinds[i] == -1) {
@@ -59,7 +59,7 @@ extern "C" s32 sub_main_00498128(Unk_main_DressUpPartTableB *table, s32 a0, s32 
             }
             for (s16 k = 0; k < count; k++) {
                 for (s16 j = 0; j < num; j++) {
-                    if (kinds[j] == list[k]) {
+                    if (list[k] == kinds[j]) {
                         found[j] = 1;
                         break;
                     }
@@ -82,5 +82,6 @@ extern "C" s32 sub_main_00498128(Unk_main_DressUpPartTableB *table, s32 a0, s32 
             break;
         }
     }
-    return result;
+    a2 = result;
+    return a2;
 }

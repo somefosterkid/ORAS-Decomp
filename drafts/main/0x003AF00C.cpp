@@ -56,7 +56,6 @@ static __forceinline void ScaleColumns(Mtx34 *m, const Vec3 s)
 
 extern "C" void sub_main_003AF00C(Unk_Updater3AF *self)
 {
-    f32 c;
     f32 e;
     void *keys = self->m_28;
     Unk_NodeMtx3AF *node = static_cast<Unk_NodeMtx3AF *>(self->m_40);
@@ -65,43 +64,45 @@ extern "C" void sub_main_003AF00C(Unk_Updater3AF *self)
         sub_main_003ADDE4(self, node, static_cast<u8 *>(keys), kind);
         const Vec3 *t = node->m_B0;
         node->m_00.m[0][3] = t->x;
-        node->m_00.m[1][3] = t->y;
+        const Vec3 * h1 = t;
+        node->m_00.m[1][3] = h1->y;
         node->m_00.m[2][3] = t->z;
         RotateZYX(&node->m_00, node->m_94);
+        s32 h0 = 0;
         if (node->m_C7 != 0) {
             {
                 Mtx34 *m = &node->m_00;
                 const Vec3 s = node->m_A0;
-    f32 x = s.x;
-    f32 a = m->m[0][0];
-    f32 b = m->m[1][0];
-    c = m->m[2][0];
-    a = a * x;
-    b = x * b;
-    c = x * c;
-    f32 y = s.y;
-    f32 z = s.z;
-    m->m[0][0] = a;
-    m->m[1][0] = b;
-    m->m[2][0] = c;
-    f32 d = m->m[0][1];
-    e = m->m[1][1];
-    f32 f = m->m[2][1];
-    d = d * y;
-    e = e * y;
-    f = y * f;
-    m->m[0][1] = d;
-    m->m[1][1] = e;
-    m->m[2][1] = f;
-    f32 g = m->m[0][2];
-    f32 h = m->m[1][2];
-    f32 i = m->m[2][2];
-    g = g * z;
-    h = z * h;
-    i = i * z;
-    m->m[0][2] = g;
-    m->m[1][2] = h;
-    m->m[2][2] = i;
+                f32 x = s.x;
+                f32 a = m->m[0][0];
+                f32 b = m->m[1][0];
+                f32 c = m->m[2][0];
+                a = a * x;
+                b = b * x;
+                c = x * c;
+                f32 y = s.y;
+                f32 z = s.z;
+                m->m[0][0] = a;
+                m->m[1][0] = b;
+                m->m[2][0] = c;
+                f32 d = m->m[0][1];
+                e = m->m[1][1];
+                f32 f = m->m[2][1];
+                d = d * y;
+                e = e * y;
+                f = y * f;
+                m->m[0][1] = d;
+                m->m[1][1] = e;
+                m->m[2][1] = f;
+                f32 g = m->m[h0][2];
+                f32 h = m->m[1][2];
+                f32 i = m->m[2][2];
+                g = g * z;
+                h = h * z;
+                i = i * z;
+                m->m[0][2] = g;
+                m->m[1][2] = h;
+                m->m[2][2] = i;
             }
         }
         self->v_20(reinterpret_cast<u8 *>(node) + self->m_4C, kind, 0);

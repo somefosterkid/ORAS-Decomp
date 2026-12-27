@@ -121,9 +121,9 @@ extern "C" void sub_DllField_0007AE48(u16 *arg0, u16 arg1) {
     u32 sp7C;
     u16 sp0[60];
     if (*arg0 != arg1) {
+        sp7C = 0;
         sp84 = 0;
         sp88 = 0;
-        sp7C = 0;
         temp_r0 = sub_DllField_00004228(arg1, &sp0, 6, &sp7C);
         var_r5 = Step1(arg0, temp_r0, sp7C);
         var_r6 = 0;
@@ -131,6 +131,7 @@ extern "C" void sub_DllField_0007AE48(u16 *arg0, u16 arg1) {
             if (M2C_FIELD(var_r5, u8 *, 0) == 0) {
                 var_r1 = &sp0[0];
                 var_r0 = 0;
+                u32 h2 = temp_r0;
                 if (IsIndexValid(0, temp_r0)) {
 loop_8:
                     if (M2C_FIELD(var_r5, u16 *, 8) == *var_r1) {
@@ -138,7 +139,7 @@ loop_8:
                     } else {
                         var_r0 += 1;
                         var_r1 = (u16 *)((u8 *)(var_r1) + 0x14);
-                        if (temp_r0 <= var_r0) {
+                        if (h2 <= var_r0) {
                             goto block_11;
                         }
                         goto loop_8;
@@ -156,15 +157,16 @@ block_11:
             var_r6 += 1;
             var_r5 += 0xC;
         } while (var_r6 < 6U);
+        var_r2 = 0;
         var_r0_2 = 0;
         var_r3 = &sp0[0];
-        var_r2 = 0;
         while (var_r2 < temp_r0) {
             if (*((u8 *)&sp84 + var_r2) != 1) {
                 if (var_r0_2 < 6U) {
                     var_r1_2 = (u8 *)arg0 + var_r0_2 * 0xC + 8;
                     do {
-                        if (M2C_FIELD(var_r1_2, u8 *, 0) != 0) {
+                        u8 h0 = M2C_FIELD(var_r1_2, u8 *, 0);
+                        if (h0 != 0) {
                             var_r0_2 += 1;
                             M2C_FIELD(var_r1_2, u16 *, 0xA) = (u16) *var_r3;
                             goto block_26;
@@ -181,7 +183,8 @@ block_26:
             var_r2 += 1;
             var_r3 = (u16 *)((u8 *)(var_r3) + 0x14);
         }
-        *arg0 = arg1;
+        u16 h1 = arg1;
+        *arg0 = h1;
         return;
     }
 }

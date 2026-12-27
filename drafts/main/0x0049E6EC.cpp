@@ -15,9 +15,7 @@ static inline void TwinHeld(undefined4 * param_1, int kHeld)
   param_1[3] = kHeld;
 }
 
-extern "C" undefined4 * sub_main_0049E6EC(undefined4 *param_1,s8 param_2)
-{
-  undefined4 uVar1;
+extern "C" undefined4 * sub_main_0049E6EC(undefined4 *param_1,s8 param_2) { u32 uVar1 ;
   s16 iVar3;
   int iVar4;
   int iVar5;

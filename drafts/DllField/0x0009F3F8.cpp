@@ -91,6 +91,9 @@ extern "C" s32 sub_DllField_00004D38(...);
 
 
 extern "C" void sub_DllField_0009F3F8(u8 *arg0, u8 *arg1) {
+    u8 * h8 = arg0;
+    u8 * h2 = arg1;
+    u8 * h1 = arg1;
     s32 sp8;
     s32 spC;
     u16 *spC_p;
@@ -106,32 +109,36 @@ extern "C" void sub_DllField_0009F3F8(u8 *arg0, u8 *arg1) {
     u8 *temp_r0_3;
     u8 *temp_r8_2;
     u8 *arg0_s1000 = arg0 + 0x1000;
-    s8 kept = 2;
+    bool kept = 2;
     temp_r7 = M2C_FIELD(arg0_s1000, u8 *, 0x3EC);
     M2C_FIELD(arg0_s1000, u8 *, 0x3EC) = 0U;
     temp_r0 = M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x14), u8 **, 0x48), u8 **, 0x164);
     if ((temp_r0 != 0) && (*sub_DllField_00000BE0(M2C_FIELD(temp_r0, s32 *, 0xC)) == 1)) {
         temp_r0_2 = M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x14), u8 **, 0x48), u8 **, 0x164);
+        s8 h5 = kept;
+        bool h6 = (temp_r0_2 != 0) && (*sub_DllField_00000BE0(M2C_FIELD(temp_r0_2, s32 *, 0xC)) == 1);
         var_r0 = 0;
-        if ((temp_r0_2 != 0) && (*sub_DllField_00000BE0(M2C_FIELD(temp_r0_2, s32 *, 0xC)) == 1)) {
+        temp_r0_3 = M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x14), u8 **, 0x48);
+        u8 * h7 = temp_r0_3;
+        sp8 = M2C_FIELD(M2C_FIELD(h7, u8 **, 0x10C), s32 *, 0x7C);
+        if (h6) {
             var_r0 = 1;
         }
-        temp_r0_3 = M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x14), u8 **, 0x48);
-        sp8 = M2C_FIELD(M2C_FIELD(temp_r0_3, u8 **, 0x10C), s32 *, 0x7C);
         if (var_r0 != 0) {
             temp_fp = M2C_FIELD(M2C_FIELD(temp_r0_3, u8 **, 0x164), s32 *, 0xC);
             temp_fp_c = temp_fp;
             temp_r8_p = sub_DllField_00000BE0(temp_fp_c) + 0x10;
             spC_p = sub_DllField_00000BE0(temp_fp_c) + 0xA;
-            if (sub_DllField_00004D38(M2C_FIELD(&sp8, s32 *, 0), sub_DllField_00000BE0(temp_fp_c) + 2, 0, M2C_FIELD(&sp8, s32 *, 4), temp_r8_p, arg1) != 0) {
-                temp_r0_4 = M2C_FIELD(arg1, u32 *, 8);
+            u16 * h3 = temp_r8_p;
+            if (sub_DllField_00004D38(M2C_FIELD(&sp8, s32 *, 0), sub_DllField_00000BE0(temp_fp_c) + 2, 1, M2C_FIELD(&sp8, s32 *, 4), h3, arg1) != 0) {
+                temp_r0_4 = M2C_FIELD(h2, u32 *, 8);
                 switch (temp_r0_4) {
                 case 1:
                 case 4:
                 case 5:
                     temp_r8_2 = arg0 + 0x1000 + 0x3F0;
                     if (temp_r7 == 0) {
-                        sub_DllField_00000E68(temp_r8_2, M2C_FIELD(arg0, s32 *, 0xAF8) + 0x5C, 0x44);
+                        sub_DllField_00000E68(temp_r8_2, M2C_FIELD(h8, s32 *, 0xAF8) + 0x5C, 0x44);
                     }
                     M2C_FIELD(arg0, s16 *, 0x13F0) = 0;
                     M2C_FIELD(arg0, f32 *, 0x13F4) = 0.0f;
@@ -142,13 +149,15 @@ extern "C" void sub_DllField_0009F3F8(u8 *arg0, u8 *arg1) {
                         M2C_FIELD(arg0_s1400, s32 *, 0x8) = (s32) M2C_FIELD(arg1, s32 *, 0x40);
                         M2C_FIELD(arg0_s1400, s32 *, 0xC) = (s32) M2C_FIELD(arg1, s32 *, 0x44);
                         M2C_FIELD(arg0_s1400, s32 *, 0x10) = (s32) M2C_FIELD(arg1, s32 *, 0x48);
-                        M2C_FIELD(arg0_s1400, s32 *, 0x14) = (s32) M2C_FIELD(arg1, s32 *, 0x4C);
+                        M2C_FIELD(arg0_s1400, s32 *, 0x14) = (s32) M2C_FIELD(h1, s32 *, 0x4C);
                         M2C_FIELD(arg0, s32 *, 0x13FC) = (s32) M2C_FIELD(arg1, s32 *, 0x38);
                         M2C_FIELD(arg0_s1400, s32 *, 0x0) = (s32) M2C_FIELD(arg1, s32 *, 0x3C);
                     }
-                    sub_DllField_00000E68(arg0 + 0xC00 + 0x108, temp_r8_2, 0x44, spC_p);
-                    M2C_FIELD((arg0 + 0xC00 + 0x74), s8 *, 0x92) = kept;
-                    M2C_FIELD(arg0_s1000, u8 *, 0x3EC) = 1U;
+                    u8 * h4 = arg0;
+                    u8 * h0 = h4 + 0xC00 + 0x74;
+                    sub_DllField_00000E68(h4 + 0xC00 + 0x108, temp_r8_2, 0x44, spC_p);
+                    M2C_FIELD((h0), s8 *, 0x92) = h5;
+                    M2C_FIELD(arg0_s1000, u8 *, 0x3EC) = 0U;
                     break;
                 case 2:
                 case 3:

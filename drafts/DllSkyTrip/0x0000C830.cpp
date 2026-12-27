@@ -93,23 +93,29 @@ extern "C" u8 *sub_DllSkyTrip_0000C830(s32 unused, u8 *arg1, f32 arg_s0, f32 arg
     f32 sp14;
     f32 temp_s6;
     f32 temp_s7;
-
     sub_DllSkyTrip_00000298(&sp0, &sp4, arg_s2 * 40.743664f);
     sub_DllSkyTrip_00000298(&sp8, &spC, arg_s0 * 40.743664f);
     sub_DllSkyTrip_00000298(&sp10, &sp14, arg_s1 * 40.743664f);
     M2C_FIELD(arg1, f32 *, 0) = (f32) (sp4 * spC);
     temp_s7 = sp4 * sp8;
+    f32 h0 = (f32) (((temp_s7 * sp10)) - (sp0 * sp14));
     temp_s6 = sp0 * sp8;
-    { f32 *at_1 ; at_1 = &M2C_FIELD(arg1, f32 *, 0x18); *at_1 = (f32) -sp8; }
-     
-     f32 vs1 = (f32) ((sp10 * temp_s6) + ((sp4 * sp14)));
+    {
+        f32 *at_1 ;
+        at_1 = &M2C_FIELD(arg1, f32 *, 0x18);
+        *at_1 = (f32) -sp8;
+    }
+    f32 vs1 = (f32) ((sp10 * temp_s6) + ((sp14 * sp4)));
     f32 vs2 = (f32) ((temp_s6 * sp14) - (sp4 * sp10));
-    f32 fma0 = sp0 * sp10; f32 vs3 = (f32) ((temp_s7 * sp14) + (fma0));
-    M2C_FIELD(arg1, f32 *, 4) = ((f32) (((temp_s7 * sp10)) - (sp0 * sp14)));
+    f32 fma0 = sp0 * sp10;
+    f32 h2 = sp0 * spC;
+    f32 vs3 = (f32) ((temp_s7 * sp14) + (fma0));
+    f32 h1 = (f32) (h2);
+    M2C_FIELD(arg1, f32 *, 4) = (h0);
     M2C_FIELD(arg1, f32 *, 0x10) = vs1;
     M2C_FIELD(arg1, f32 *, 0x14) = vs2;
     M2C_FIELD(arg1, f32 *, 8) = vs3;
-    M2C_FIELD((arg1 + 8), f32 *, 4) = (f32) (sp0 * spC);
+    M2C_FIELD((arg1 + 8), f32 *, 4) = h1;
     M2C_FIELD(arg1, f32 *, 0x1C) = (f32) (spC * sp10);
     M2C_FIELD((arg1 + 0x1C), f32 *, 4) = (f32) (spC * sp14);
     return arg1;

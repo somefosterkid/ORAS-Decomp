@@ -46,7 +46,8 @@ extern "C" s32 sub_DllKawaigari_00009568(s32 arg0, Unk_DllKawaigari_Extrema *sel
         Unk_DllKawaigari_Extremum &cur = list[i];
         Unk_DllKawaigari_Extremum &prev = (&cur)[-1];
         s32 value = cur.m_value;
-        if (sub_DllKawaigari_000001B0(cur.m_height, value - cur.m_leftValue) >= 5) {
+        if (!(sub_DllKawaigari_000001B0(cur.m_height, value - cur.m_leftValue) >= 5)) {
+        } else {
             if (value > prev.m_value) {
                 prev.m_value = value;
                 prev.m_center = cur.m_center;
@@ -65,7 +66,8 @@ extern "C" s32 sub_DllKawaigari_00009568(s32 arg0, Unk_DllKawaigari_Extrema *sel
         Unk_DllKawaigari_Extremum &cur = list[i];
         Unk_DllKawaigari_Extremum &next = (&cur)[1];
         s32 value = cur.m_value;
-        if (sub_DllKawaigari_000001B0(cur.m_height, cur.m_rightValue - value) >= 5) {
+        if (!(sub_DllKawaigari_000001B0(cur.m_height, cur.m_rightValue - value) >= 5)) {
+        } else {
             if (value > next.m_value) {
                 cur.m_value = next.m_value;
                 cur.m_center = next.m_center;

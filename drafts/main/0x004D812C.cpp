@@ -270,7 +270,7 @@ block_8:
     return 1;
 sw0_0:
     sub_main_004D93B8(&sp0, temp_r4);
-    M2C_FIELD(arg1, Vec4 *, 0x0) = sp0;
+    { Vec4 *at_8 = &M2C_FIELD(arg1, Vec4 *, 0x0); *at_8 = sp0; }
     goto block_27;
 sw0_1:
     sub_main_004D93B8(&sp0, temp_r4 + 4);

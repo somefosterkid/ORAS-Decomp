@@ -34,8 +34,10 @@ extern "C" u32 sub_main_0036F624(Unk_main_CroLoader *self, const void *path, s32
     if ((s32)(sub_main_001FC678(&info, file) & 0x80000000) < 0) {
         Panic();
     }
-    void *buf = sub_main_0012BB30(heap, info.m_10, 8, 1);
-    void *buf_s = buf;
+    void * h0 = heap;
+    void *buf = sub_main_0012BB30(h0, info.m_10, 8, 1);
+    void * h1 = buf;
+    void *buf_s = h1;
     void * file_c = file;
     u32 module = sub_main_001FC51C(file_c, fileSize, buf_s, info.m_10, 1, a2, 0);
     if (module == 0) {
@@ -43,7 +45,7 @@ extern "C" u32 sub_main_0036F624(Unk_main_CroLoader *self, const void *path, s32
     }
     self->m_10[self->m_24] = module;
     self->m_18[self->m_24] = file;
-    self->m_14[self->m_24] = buf;
+    self->m_14[self->m_24] = h1;
     self->m_24++;
     return module;
 }

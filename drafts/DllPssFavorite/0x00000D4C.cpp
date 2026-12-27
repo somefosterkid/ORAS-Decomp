@@ -142,7 +142,8 @@ extern "C" void sub_DllPssFavorite_00000D4C(u8 *arg0, s32 arg2, u8 *arg1) {
     spE0 = sub_DllPssFavorite_00000248(M2C_FIELD(arg0_l, s32 *, 0x84));
     temp_r0 = sub_DllPssFavorite_00000250(M2C_FIELD(arg0_l, s32 *, 0x84));
     temp_r0_c = temp_r0;
-    var_r5 = 0;
+    s32 h0 = 0;
+    var_r5 = h0;
     if ((s32)((s64) temp_r0_c) <= (s32)0) {
         goto block_8;
     }

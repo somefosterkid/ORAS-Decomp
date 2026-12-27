@@ -6,7 +6,7 @@ typedef long long s64;
 typedef unsigned long long u64;
 typedef double f64;
 #include "DllBattle/Unk_DllBattle_flow_0001CC18_A1.h"
-#include "DllBattle/Unk_DllBattle_struct_00005E64_A1.h"
+#include "DllBattle/Unk_DllBattle_PokeParam.h"
 #include "Unk_main_vtable_005DF560.h"
 
 // true if entry i exists
@@ -97,7 +97,7 @@ template <class T, class U> static inline T M2C_bitcast(U x) { return sizeof(T) 
 
 extern "C" extern void sub_DllBattle_000003A8(u32 a, u32 b, u32 c);
 extern "C" s32 sub_DllBattle_00078818(u8, Unk_DllBattle_flow_0001CC18_A1 *self, s32);
-extern "C" u32 sub_DllBattle_0007A934(Unk_DllBattle_struct_00005E64_A1 *self, u32);
+extern "C" u32 sub_DllBattle_0007A934(Unk_DllBattle_PokeParam *self, u32);
 extern "C" u8 sub_DllBattle_00031648(Unk_DllBattle_flow_0001CC18_A1 *self, Unk_main_vtable_005DF560 *arg1, u8 arg2, Unk_main_vtable_005DF560 *arg3) {
     s32 var_r0;
     u8 var_r0_2;
@@ -126,10 +126,10 @@ extern "C" u8 sub_DllBattle_00031648(Unk_DllBattle_flow_0001CC18_A1 *self, Unk_m
 block_2:
     goto block_32;
 sw0_0:
-    Unk_DllBattle_struct_00005E64_A1 * val = (Unk_DllBattle_struct_00005E64_A1 *) arg1;
-    Unk_DllBattle_struct_00005E64_A1 * val_in = val;
+    Unk_DllBattle_PokeParam * val = (Unk_DllBattle_PokeParam *) arg1;
+    Unk_DllBattle_PokeParam * val_in = val;
     temp_r4 = sub_DllBattle_0007A934(val_in, 0xDU);
-    s32 h0 = sub_DllBattle_0007A934((Unk_DllBattle_struct_00005E64_A1 *) arg1, 0xEU);
+    s32 h0 = sub_DllBattle_0007A934((Unk_DllBattle_PokeParam *) arg1, 0xEU);
     s32 h1 = h0;
     if (!(temp_r4 != h1)) {
         var_r0_2 = kHeld1;

@@ -92,6 +92,8 @@ extern "C" s32 sub_main_0013DA98(Unk_main_vtable_005DE7FC **, s32, Unk_main_vtab
 extern "C" u32 data_0062F7D4;
 
 extern "C" void sub_main_0012DB70(Unk_main_vtable_005DE7FC **arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+    s32 h0 = arg2;
+    arg1 = arg1;
     Unk_main_vtable_005DE7FC *temp_sb;
     s32 temp_r3;
     s32 temp_s16;
@@ -100,6 +102,7 @@ extern "C" void sub_main_0012DB70(Unk_main_vtable_005DE7FC **arg0, s32 arg1, s32
     s32 var_r4;
     s32 var_r7;
     var_r4 = arg2;
+    arg0 = arg0;
     temp_sb = *arg0;
     temp_s16 = arg4;
     temp_s17 = arg5;
@@ -124,7 +127,7 @@ block_5:
     var_r2 = 1;
     goto block_10;
 block_6:
-    if (!(arg2 == 0)) {
+    if (!(h0 == 0)) {
         if (arg3 == 1) {
             goto block_9;
         }
@@ -133,7 +136,12 @@ block_6:
 block_9:
     var_r2 = 0;
 block_10:
+    s32 h2 = 8;
+    s32 h5 = 0xFF00;
     Unk_main_vtable_005DE7FC ** arg6_0 = arg0;
-    sub_main_0013DA98(arg6_0, arg1, *arg0, ((temp_r3 << 8) & 0xFF00 & ~0xFF00) | ((((temp_r3 & ~0xC) | (var_r2 * 4)) << 8) & 0xFF00), 0);
+    u32 h1 = var_r2 * 4;
+    s32 h4 = temp_r3 & ~0xC;
+    s32 h3 = (temp_r3 << h2) & h5 & ~0xFF00;
+    sub_main_0013DA98(arg6_0, arg1, *arg0, (h3) | ((((h4) | (h1)) << h2) & 0xFF00), 0);
     return;
 }

@@ -32,7 +32,6 @@ extern "C" void sub_DllTownmap_00000738(void *lyt, s32 a1, u32 pane, const Unk_D
 static __forceinline void Hide(void *p, s32 v) { if (p != 0) sub_DllTownmap_000005F0(p, v); }
 extern "C" void sub_DllTownmap_00005394(Unk_DllTownmap_view_00005394 *self, u16 arg1, u16 arg2, s32 arg3, f32 arg4)
 {
-    const int kHeld166 = 0x166;
     if (self->m_98 != 0) {
         sub_DllTownmap_000002E8(sub_DllTownmap_000006D0(self->m_98));
         self->m_98 = 0;
@@ -41,9 +40,10 @@ extern "C" void sub_DllTownmap_00005394(Unk_DllTownmap_view_00005394 *self, u16 
     sub_DllTownmap_000002F0(&param, &data_DllTownmap_0000EAC0, sizeof(param));
     param.m_0 = self->m_A8->m_4;
     param.m_4 = sub_DllTownmap_000003F0(self, 1);
+    u16 arg2_in = arg2;
     param.m_44 = &self->m_78;
     self->m_32CE = arg1;
-    self->m_32D0 = arg2;
+    self->m_32D0 = arg2_in;
     self->m_32CA = 0xFFFF;
     self->m_32CC = 0;
     const u32 n = self->m_32B0;
@@ -61,7 +61,9 @@ extern "C" void sub_DllTownmap_00005394(Unk_DllTownmap_view_00005394 *self, u16 
                             self->m_32CC++;
                         }
                         k++;
-                        if (!(k < count)) break;
+                        if (!(k < count)) {
+                            break;
+                        }
                     }
                 }
             }
@@ -74,55 +76,64 @@ extern "C" void sub_DllTownmap_00005394(Unk_DllTownmap_view_00005394 *self, u16 
     }
     param.m_10 = self->m_32CC;
     void *mem = sub_DllTownmap_00000640(5 * sizeof(Vec3), self->m_A8->m_4, 1);
-    Vec3 *positions = mem ? static_cast<Vec3 *>(sub_DllTownmap_00000710(mem, data_DllTownmap_0000D404, sizeof(Vec3), 5)) : 0;
-    for (u32 i = 0; i < 5; i++) {
-        Vec3 pos;
-        Vec3 * positions_in = positions;
-        sub_DllTownmap_00000718(&pos, self->m_5C, 1, data_DllTownmap_0000E004[i][0]);
-        positions_in[i] = pos;
-        {
-            s32 j = 0;
-            if (j < 6) {
-                for (;;) {
-                    sub_DllTownmap_00000278(self->m_5C, 1, data_DllTownmap_0000E090[i].m_10[j][0], 0);
-                    sub_DllTownmap_00000278(self->m_5C, 1, data_DllTownmap_0000E090[i].m_10[j][1], 0);
-                    j++;
-                    if (!(j < 6)) break;
+    {
+        Vec3 *positions = mem ? static_cast<Vec3 *>(sub_DllTownmap_00000710(mem, data_DllTownmap_0000D404, sizeof(Vec3), 5)) : 0;
+        for (u32 i = 0; i < 5; i++) {
+            Vec3 pos;
+            Vec3 * positions_in = positions;
+            sub_DllTownmap_00000718(&pos, self->m_5C, 1, data_DllTownmap_0000E004[i][0]);
+            positions_in[i] = pos;
+            {
+                s32 j = 0;
+                if (j < 6) {
+                    for (;;) {
+                        sub_DllTownmap_00000278(self->m_5C, 1, data_DllTownmap_0000E090[i].m_10[j][0], 0);
+                        sub_DllTownmap_00000278(self->m_5C, 1, data_DllTownmap_0000E090[i].m_10[j][1], 0);
+                        j++;
+                        if (!(j < 6)) {
+                            break;
+                        }
+                    }
                 }
             }
         }
-    }
-    param.m_4C = self->m_90;
-    param.m_50 = self->m_94;
-    void *obj = sub_DllTownmap_000001D8(0xE0, self->m_88->m_4);
-    if (obj != 0) {
-        { void * rc = sub_DllTownmap_00000720(obj, &param, 0); obj = rc; }
-    }
-    self->m_98 = obj;
-    sub_DllTownmap_00000728(obj, -160.0f, 130.0f, 105.0f, -75.0f);
-    s32 rest = self->m_32CC < 3 ? 0 : self->m_32CC - 3;
-    if (rest != 0) {
-        self->m_A0 = 1;
-    } else {
-        self->m_A0 = 0;
-    }
-    sub_DllTownmap_00000730(self->m_9C, rest);
-    Hide(self->m_94, 0);
-    {
-        u32 i = 0;
-        if (i < 5) {
-            for (;;) {
-                Unk_DllTownmap_view_00005394_Pos pos;
-                sub_DllTownmap_00000268(&pos, self->m_5C, 1, data_DllTownmap_0000E004[i][0]);
-                pos.x = positions[i].x;
-                sub_DllTownmap_00000738(self->m_5C, 1, data_DllTownmap_0000E004[i][0], &pos);
-                i++;
-                if (!(i < 5)) break;
+        param.m_4C = self->m_90;
+        param.m_50 = self->m_94;
+        void *obj = sub_DllTownmap_000001D8(0xE0, self->m_88->m_4);
+        if (obj != 0) {
+            {
+                void * rc = sub_DllTownmap_00000720(obj, &param, 0);
+                obj = rc;
             }
         }
+        self->m_98 = obj;
+        sub_DllTownmap_00000728(obj, -160.0f, 130.0f, 105.0f, -75.0f);
+        s32 rest = self->m_32CC < 3 ? 0 : self->m_32CC - 3;
+        if (rest != 0) {
+            self->m_A0 = 1;
+        } else {
+            self->m_A0 = 0;
+        }
+        sub_DllTownmap_00000730(self->m_9C, rest);
+        Hide(self->m_94, 0);
+        {
+            u32 i = 0;
+            if (i < 5) {
+                for (;;) {
+                    Unk_DllTownmap_view_00005394_Pos pos;
+                    sub_DllTownmap_00000268(&pos, self->m_5C, 1, data_DllTownmap_0000E004[i][0]);
+                    pos.x = positions[i].x;
+                    sub_DllTownmap_00000738(self->m_5C, 1, data_DllTownmap_0000E004[i][0], &pos);
+                    i++;
+                    if (!(i < 5)) {
+                        break;
+                    }
+                }
+            }
+        }
+        sub_DllTownmap_00000678(positions);
     }
-    sub_DllTownmap_00000678(positions);
-    sub_DllTownmap_00000370(self->m_5C, 1, kHeld166, 0);
+    sub_DllTownmap_00000370(self->m_5C, 1, 0x166, 0);
     sub_DllTownmap_00000358(self->m_5C, 1, 0, 1, 1);
     sub_DllTownmap_00000198(self, 0);
     self->m_AE = 1;

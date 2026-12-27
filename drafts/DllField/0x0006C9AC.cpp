@@ -146,6 +146,7 @@ static s32 sub_DllField_0006C9AC_body(u8 *arg0, s32 k0) {
         sub_DllField_0006D3FC(arg0, 0);
         sub_DllField_0006D1EC(arg0, M2C_FIELD(arg0, s32 *, 0x70), 0x43, 1);
         var_r5 = 0;
+        const int &k1 = 1;
         do {
             s32 val = 4;
             const s32 &k = 1;
@@ -154,7 +155,7 @@ static s32 sub_DllField_0006C9AC_body(u8 *arg0, s32 k0) {
         } while (var_r5 < 4U);
         {
             s8 *at_5 = &M2C_FIELD(arg0, s8 *, 0x9C);
-            *at_5 = 1;
+            *at_5 = k1;
         }
         temp_r0_2 = M2C_FIELD(arg0, u8 *, 0x80);
         if (temp_r0_2 == 3) {
@@ -416,5 +417,5 @@ loop_79:
 }
 
 extern "C" s32 sub_DllField_0006C9AC(u8 *arg0) {
-    return sub_DllField_0006C9AC_body(arg0, 43);
+    return sub_DllField_0006C9AC_body(arg0, 31);
 }

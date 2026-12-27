@@ -147,7 +147,7 @@ extern "C" s32 sub_DllKawaigari_0001176C(u8 *arg0, u8 *arg1, s32 *arg2, s32 *arg
         return -1;
     }
     {
-        { s32 *g_8 = &M2C_FIELD(arg1, s32 *, 8); s32 rc = (*g_8);
+        {  s32 rc = (*(&M2C_FIELD(arg1, s32 *, 8)));
         temp_r3 = rc; }
 }
     temp_r7 = temp_r3 + 1;
@@ -206,7 +206,7 @@ loop_8:
     }
     goto block_24;
 loop_16:
-    (&sp0[0])[var_sb_2] = 0;
+    int const &c0 = 0; (&sp0[0])[var_sb_2] = c0;
     var_r1_2 = 0;
     var_ip_2 = (u8 *) (temp_r6 + var_r8);
     temp_r7_2 = M2C_FIELD(arg1, s32 *, 0xC) - M2C_FIELD(arg1, s32 *, 4);

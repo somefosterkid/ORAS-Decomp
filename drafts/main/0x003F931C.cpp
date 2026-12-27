@@ -231,7 +231,7 @@ extern "C" void sub_main_003F931C(u8 *arg0) {
     u16 temp_r1_2;
     u16 temp_r1_3;
     u16 temp_r2;
-    u16 temp_r6;
+    u32 temp_r6;
     u16 temp_r6_c2;
     u16 temp_r6_c;
     u8 temp_r7_c;
@@ -285,7 +285,8 @@ extern "C" void sub_main_003F931C(u8 *arg0) {
             }
         }
         u8 arg1_2 = temp_r7_c;
-        sub_main_0019C740(temp_fp, temp_r6_c, arg1_2);
+        u8 h0 = arg1_2;
+        sub_main_0019C740(temp_fp, temp_r6_c, h0);
         if (!(temp_r6_c == 0x52)) {
             M2C_FIELD(arg0, f32 *, 0x144) = 0.0f;
         }
@@ -307,10 +308,11 @@ block_23:
             temp_r1_3 = temp_r1_2 + 1;
             M2C_FIELD(arg0, u16 *, 0x9F4) = 0U;
             M2C_FIELD(arg0, u16 *, 0x9F2) = temp_r1_3;
-            if (temp_r1_3 == M2C_FIELD(arg0, u16 *, 0x9F0)) {
-                M2C_FIELD(arg0, s32 *, 0x9EC) = 0;
+            u8 * h1 = arg0;
+            if (temp_r1_3 == M2C_FIELD(h1, u16 *, 0x9F0)) {
+                M2C_FIELD(h1, s32 *, 0x9EC) = 0;
                 u16 const &c0 = 3U;
-                M2C_FIELD(arg0, u16 *, 0x9F6) = c0;
+                M2C_FIELD(h1, u16 *, 0x9F6) = c0;
                 return;
             }
         }

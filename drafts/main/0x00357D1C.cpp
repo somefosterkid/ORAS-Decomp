@@ -99,30 +99,33 @@ extern "C" void sub_main_00357D1C(Unk_main_flow_00357778_A0 *self, u32 arg1, s32
     u32 var_r4;
     u8 temp_r1;
     u32 temp_r2;
-
-    temp_s1 = ((M2C_FIELD(sub_main_004C9138((u8 *) self->m_74, 0U), f32 *, 0x4C) - 20.0f) - 20.0f) * 0.5f;
+    temp_s1 = (M2C_FIELD(sub_main_004C9138((u8 *) self->m_74, 0U), f32 *, 0x4C) - 20.0f) - 20.0f;
+    temp_s1 *= 0.5f;
     pos.Set(0.0f, temp_s1, 0.0f);
     var_r4 = 0;
     while (var_r4 < arg1) {
-            temp_r0 = sub_main_004C8CE0((Unk_main_vtable_005DE89C *) self->m_74, (&data_0057BE78)[var_r4]);
-            temp_r0_c = temp_r0;
-            Vec3 pos_t59 = pos;
-            M2C_FIELD(temp_r0_c, Vec3 *, 0x28) = pos_t59;
-            int k44 = 0xB7;
-            M2C_FIELD(temp_r0_c, u8 *, k44) = (u8) (M2C_FIELD(temp_r0_c, u8 *, 0xB7) & 0xCF);
-            pos.y -= 20.0f;
-            temp_r2 = M2C_FIELD(temp_r0, u8 *, 0xFC);
-            temp_r1 = self->m_pad6[0];
-            if ((u8) ((((u32) MULTU_HI(0xAAAAAAAB, temp_r2) >> 1) * -3) + temp_r2) != temp_r1) {
-                var_r3 = 1;
-            } else {
-                var_r3 = 0;
-            }
-            { u8 *g_fe = &M2C_FIELD(temp_r0_c, u8 *, 0xFE); M2C_FIELD(temp_r0_c, u8 *, 0xFE) = (u8) (var_r3 | (*g_fe));
+        temp_r0 = sub_main_004C8CE0((Unk_main_vtable_005DE89C *) self->m_74, (&data_0057BE78)[var_r4]);
+        temp_r0_c = temp_r0;
+        Vec3 pos_t59 = pos;
+        M2C_FIELD(temp_r0_c, Vec3 *, 0x28) = pos_t59;
+        int k44 = 0xB7;
+        M2C_FIELD(temp_r0_c, u8 *, k44) = (u8) (M2C_FIELD(temp_r0_c, u8 *, 0xB7) & 0xCF);
+        pos.y -= 20.0f;
+        temp_r2 = M2C_FIELD(temp_r0, u8 *, 0xFC);
+        temp_r1 = self->m_pad6[0];
+        if ((u8) ((((u32) MULTU_HI(temp_r2, 0xAAAAAAABu) >> 1) * -3) + temp_r2) != temp_r1) {
+            var_r3 = 1;
+        } else {
+            var_r3 = 0;
+        }
+        {
+            u8 *g_fe = &M2C_FIELD(temp_r0_c, u8 *, 0xFE);
+            M2C_FIELD(temp_r0_c, u8 *, 0xFE) = (u8) (var_r3 | (*g_fe));
             if (var_r3 != 0) {
                 u8 temp_r1_t90 = temp_r1;
                 M2C_FIELD(temp_r0_c, u8 *, 0xFC) = (u8) (temp_r1_t90 + (((u32) (temp_r2 * 0xAB) >> 9) * 3));
             }
-            var_r4 += 1; }
-}
+            var_r4 += 1;
+        }
+    }
 }

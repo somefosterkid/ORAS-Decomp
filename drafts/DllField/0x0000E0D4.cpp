@@ -87,41 +87,49 @@ static inline u32 M2C_rev16(u32 x) { return ((x >> 8) & 0x00FF00FFU) | ((x << 8)
 
 extern "C" s32 sub_DllField_000006D8(const void* a, const void* b);
 
-extern "C" s32 sub_DllField_0000E0D4(u8 *arg0, const void *arg1, u8 *arg2) {
+extern "C" s16 sub_DllField_0000E0D4(u8 *arg0, const void *arg1, u8 *arg2) {
+    s32 first1;
+    arg1 = arg1;
     Unk_Rec16_DllField_000006D8 rec_0;
     u32 i = 0;
     do {
-        u8 idx = (u8) i;
-        if (idx < 3U) {
-            if ((M2C_FIELD(arg0, u8 *, 0x78) == 0) || (M2C_FIELD(arg0, u8 *, 0x79) == idx)) {
-                s32 temp_r0 = M2C_FIELD((arg0 + (idx * 4)), s32 *, 0x84);
+        if ((u8) i < 3U) {
+            if ((M2C_FIELD(arg0, u8 *, 0x78) == 0) || (M2C_FIELD(arg0, u8 *, 0x79) == (u8) i)) {
+                u32 h5 = i * 4;
+                s32 temp_r0 = M2C_FIELD((arg0 + (h5)), s32 *, 0x84);
                 if (temp_r0 != 0) {
                     u8 *base = (u8 *) (temp_r0 + 0x3000 + 0x920);
                     u8 *var_r4 = M2C_FIELD(base, u8 **, 4);
-                    const void * arg1_in = arg1;
-                    if (var_r4 != (base + 4)) {
+                    u8 * h6 = base + 4;
+                    u8 * h1 = base + 4;
+                    const void * h0 = arg1;
+                    if (var_r4 != (h6)) {
                         do {
                             if (M2C_FIELD(var_r4, s32 *, -0x10) & 0x40000) {
+                                s32 h4 = M2C_FIELD(var_r4, s32 *, -0x34);
                                 u8 *temp_r0_3 = var_r4 - 0x40;
-                                s32 first1 = M2C_FIELD(var_r4, s32 *, -0x38);
-                                s32 first2 = M2C_FIELD(temp_r0_3, s32 *, 0);
-                                rec_0.m_C = M2C_FIELD(var_r4, s32 *, -0x34);
-                                rec_0.m_8 = first1;
+                                u8 * h3 = var_r4;
                                 s32 first3 = M2C_FIELD(temp_r0_3, s32 *, 4);
+                                first1 = M2C_FIELD(h3, s32 *, -0x38);
+                                s32 first2 = M2C_FIELD(temp_r0_3, s32 *, 0);
+                                rec_0.m_C = h4;
+                                Unk_Rec16_DllField_000006D8 h7 = rec_0;
+                                h7.m_8 = first1;
                                 rec_0.m_0 = first2;
                                 rec_0.m_4 = first3;
-                                if (sub_DllField_000006D8(arg1_in, (s32 *)&rec_0) != 0) {
+                                if (sub_DllField_000006D8(h0, (s32 *)&rec_0) != 0) {
                                     *arg2 = (u8) i;
                                     return 1;
                                 }
                             }
                             var_r4 = M2C_FIELD(var_r4, u8 **, 0);
-                        } while (var_r4 != (base + 4));
+                        } while (var_r4 != (h1));
                     }
                 }
             }
         }
         i += 1;
     } while (i < 3U);
-    return 0;
+    s32 h2 = 0;
+    return h2;
 }

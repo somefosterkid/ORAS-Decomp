@@ -105,10 +105,12 @@ extern "C" void sub_main_002F0864(u8 *arg0) {
         } else if (M2C_FIELD(arg0, u8 *, 0x5A) != 0) {
             u8 *temp_r0 = M2C_FIELD(arg0, u8 **, 0x60);
             if ((temp_r0 != 0) && ((M2C_FIELD(temp_r0, u8 *, 0x18) != 0) || (M2C_FIELD(arg0, f32 *, 0x38) != M2C_FIELD(temp_r0, f32 *, 0x10)) || (M2C_FIELD(arg0, f32 *, 0x40) != M2C_FIELD(temp_r0, f32 *, 0x14)))) {
-                ResetSlots(arg0);
-                M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x60), f32 *, 0x10) = M2C_FIELD(arg0, f32 *, 0x38);
-                M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x60), f32 *, 0x14) = M2C_FIELD(arg0, f32 *, 0x40);
-                M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x60), u8 *, 0x18) = 0;
+                u8 * h0 = arg0;
+                ResetSlots(h0);
+                f32 h1 = M2C_FIELD(h0, f32 *, 0x38);
+                M2C_FIELD(M2C_FIELD(h0, u8 **, 0x60), f32 *, 0x10) = h1;
+                M2C_FIELD(M2C_FIELD(h0, u8 **, 0x60), f32 *, 0x14) = M2C_FIELD(h0, f32 *, 0x40);
+                M2C_FIELD(M2C_FIELD(h0, u8 **, 0x60), u8 *, 0x18) = 0;
             }
         }
     }

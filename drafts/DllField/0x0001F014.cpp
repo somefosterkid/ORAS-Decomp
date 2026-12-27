@@ -133,7 +133,9 @@ extern "C" void sub_DllField_0001F014(Unk_sub_DllField_0001F014 *self, Unk_sub_D
     Vec3 *target = &self->m_10;
     AddVec(*target, self->m_c8, offset);
     self->m_34 = self->m_78;
-    Vec3 back = ScaleVec(self->m_1c, self->m_34);
+    Vec3 h0_0 = self->m_1c;
+    f32 h0_1 = self->m_34;
+    Vec3 back = ScaleVec(h0_0, h0_1);
     SubVec(self->m_4, self->m_10, back);
     {
         Vec3 up;

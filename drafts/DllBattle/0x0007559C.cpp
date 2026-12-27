@@ -155,7 +155,7 @@ static __forceinline void SetBuf(Unk_DllBattle_0007559C_Buf *buf, u32 *data, u32
 
 static __forceinline void Part1(bool flag_1, Unk_DllBattle_0007559C_240 *obj1) { if ( flag_1 ) { obj1-> m_5 = 1 ; } }
 static __forceinline void Part2(Unk_DllBattle_0007559C *obj2, u8 kind_1, u32 *buf_in_1) { sub_DllBattle_000768C8 ( obj2 -> m_f4 , 0 , kind_1 ) ; SetBuf ( & obj2 -> m_a8 , buf_in_1 , 4 ) ; }
-extern "C" bool sub_DllBattle_0007559C(Unk_DllBattle_0007559C *self, u32 *step, bool flag) {
+extern "C" bool sub_DllBattle_0007559C(Unk_DllBattle_0007559C *self, u32 *step, u16 flag) {
     u32 count;
     switch (*step) {
     case 0:
@@ -165,8 +165,11 @@ extern "C" bool sub_DllBattle_0007559C(Unk_DllBattle_0007559C *self, u32 *step, 
             count = (u8)sub_DllBattle_0007AD00(self->m_54, &list);
             u32 num = 0;
             for (u32 i = 0; i < count; ++i) {
-                if (GetSide(self->m_0, list[i]) == self->m_90) {
-                    picked[num++] = list[i];
+                u16 h3 = list[i];
+                Unk_DllBattle_0007559C_Main * h4 = self->m_0;
+                if (GetSide(h4, (s16)h3) == self->m_90) {
+                    s8 h1 = list[i];
+                    picked[num++] = h1;
                 }
             }
             u32 *buf = self->m_f4;
@@ -178,17 +181,22 @@ extern "C" bool sub_DllBattle_0007559C(Unk_DllBattle_0007559C *self, u32 *step, 
                 if (max != 0) {
                     u32 n = self->m_a0;
                     n = (n > max) ? max : n;
-                    if (!(self->m_0->m_10->m_1 != 3 || sub_DllBattle_0007A934(GetMember(self->m_b8, 0), 0xD) != 0 || IsAllowed(GetMember(self->m_b8, 0), max))) {
+                    u8 h8 = self->m_0->m_10->m_1;
+                    bool h10 = h8 != 3 || sub_DllBattle_0007A934(GetMember(self->m_b8, 0), 0xD) != 0 || IsAllowed(GetMember(self->m_b8, 0), max);
+                    if (!(h10)) {
                         Part2(self, kind, buf_in);
                         *step = 4;
                     } else {
+                        s32 h0 = 0;
                         u8 arg;
                         s32 info[2];
-                        sub_DllBattle_000768E8(self->m_0, self->m_a2[0], info, &arg);
+                        s32 h2 = self->m_a2[h0];
+                        sub_DllBattle_000768E8(self->m_0, h2, info, &arg);
                         sub_DllBattle_00079A9C(self, n, &self->m_240, &self->m_24c);
                         Part1(flag, &self->m_240);
+                        Unk_DllBattle_0007559C_24C * h6 = &self->m_24c;
                         const s32 &k = 0;
-                        sub_DllBattle_0003F638(self->m_c8, &self->m_240, arg, k, &self->m_24c);
+                        sub_DllBattle_0003F638(self->m_c8, &self->m_240, arg, k, h6);
                         if (self->m_b4 != 0) {
                             sub_DllBattle_00078F30(self->m_c8, 1, 1, 1);
                             self->m_96 = 0;
@@ -213,8 +221,9 @@ extern "C" bool sub_DllBattle_0007559C(Unk_DllBattle_0007559C *self, u32 *step, 
                     *step = 4;
                 }
             } else {
+                s32 h5 = 0;
                 u32 *list1 = self->m_f4;
-                list1[0] = 0;
+                list1[0] = h5;
                 SetBuf(&self->m_a8, buf, 4);
                 *step = 4;
             }
@@ -240,11 +249,13 @@ extern "C" bool sub_DllBattle_0007559C(Unk_DllBattle_0007559C *self, u32 *step, 
             }
             for (u32 i = 0; i < sel->m_19; ++i) {
                 s32 val = 3;
-                self->m_f4[i] = ((sel->m_5[i] << 4) & 0x70) | val | ((sel->m_0[i] << 7) & 0x380);
+                s32 h7 = ((sel->m_5[i] << 4) & 0x70) | val;
+                u32 h9 = (sel->m_0[i] << 7) & 0x380;
+                self->m_f4[i] = (u16)(h7) | (h9);
             }
             {
-                u32 *data = self->m_f4;
                 Unk_DllBattle_0007559C_Buf *buf = &self->m_a8;
+                u32 *data = self->m_f4;
                 buf->m_data = data;
                 u32 size = sel->m_19 * 4;
                 buf->m_size = size;

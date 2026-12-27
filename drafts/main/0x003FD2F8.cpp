@@ -47,8 +47,6 @@ typedef s64 M2C_UNK64;
 #define M2C_PREFETCH(addr) (0)
 #define M2C_PREFETCH_STORE(addr) (0)
 
-static inline u32 M2C_ror(u32 x, u32 s) { return (x >> (s & 31)) | (x << ((32 - s) & 31)); }
-static inline u32 M2C_rev16(u32 x) { return ((x >> 8) & 0x00FF00FFU) | ((x << 8) & 0xFF00FF00U); }
 #define GLUE_F64(a, b) (0.0)
 #define MULT_HI(a, b) ((s32) (((s64) (s32) (a) * (s32) (b)) >> 32))
 #define MULTU_HI(a, b) ((u32) (((u64) (u32) (a) * (u32) (b)) >> 32))
@@ -83,7 +81,7 @@ static inline u32 M2C_rev16(u32 x) { return ((x >> 8) & 0x00FF00FFU) | ((x << 8)
 #define M2C_TAS_B(a) (0)
 
 
-extern "C" s32 sub_00126174(int, int, int);
+extern "C" s32 sub_00126174(int, u8, int);
 extern "C" s32 sub_main_004EBA8C(s32, s32);
 extern "C" s32 sub_main_004EBBD4(...);
 
@@ -97,13 +95,13 @@ extern "C" void sub_main_003FD2F8(s32 arg1, s32 arg2, u8 * arg0) {
         sub_main_004EBBD4(M2C_FIELD(arg0, s32 *, 4), 0, M2C_FIELD((arg0 + 4), s32 *, 8), arg1);
         return;
     } else if (arg1 == 0) {
-        sub_main_004EBBD4(M2C_FIELD(arg0, s32 *, 4), kept, M2C_FIELD((arg0 + 4), s32 *, 8));
+        sub_main_004EBBD4(M2C_FIELD(arg0, s32 *, 4), kept, M2C_FIELD((arg0 + 4), s32 *, 8), arg1);
         return;
     } else {
         if (arg1 != 1 && arg1 != 0) {
             s32 kept_2 = 0;
-            sub_00126174(kept_2, kept_2, kept_2);
-            sub_main_004EBBD4(M2C_FIELD(arg0, s32 *, 4), 0, M2C_FIELD((arg0 + 4), s32 *, 8), arg1);
+            { s8 ld0 = (s8)kept_2; sub_00126174(ld0, kept_2, kept_2);
+             }sub_main_004EBBD4(M2C_FIELD(arg0, s32 *, 4), 0, M2C_FIELD((arg0 + 4), s32 *, 8), arg1);
             return;
         } else if (arg1 != 1) {
             sub_main_004EBBD4(M2C_FIELD(arg0, s32 *, 4), kept, M2C_FIELD((arg0 + 4), s32 *, 8));

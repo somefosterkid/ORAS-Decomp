@@ -189,13 +189,14 @@ block_19:
     temp_ip_2 = temp_ip + 4;
     f32 ahead = M2C_FIELD(temp_ip, f32 *, 4);
     M2C_FIELD(var_r0, f32 *, 0x1C) = (f32) ahead;
-    M2C_FIELD(var_r0, s32 *, 0x18) = temp_r1_2;
+    M2C_FIELD(var_r0, s32 *, 0x1c) = temp_r1_2;
     {
         u8 *part_2 = temp_ip_2 + 0x4;
         Vec3 first1 = M2C_FIELD(part_2, Vec3 *, 0x0);
         f32 first2 = (f32) M2C_FIELD(part_2, f32 *, 0xC);
-        M2C_FIELD(((u8 *) (var_r0 + 0x1C)), Vec3 *, 0x4) = first1;
-        M2C_FIELD(((u8 *) (var_r0 + 0x1C)), f32 *, 0x10) = first2;
+        u8 * h0 = (u8 *) (var_r0 + 0x18);
+        M2C_FIELD((h0), Vec3 *, 0x4) = first1;
+        M2C_FIELD((h0), f32 *, 0x10) = first2;
     }
     u8 *part = var_r0 + 0x30;
     M2C_FIELD(part, u8 *, 0x0) = (u8) M2C_FIELD(temp_r1, u8 *, 1);
@@ -206,7 +207,8 @@ sw0_1:
     M2C_FIELD(arg0, u32 *, 0x18) = 2U;
     temp_r0_2 = sub_main_0052B1FC(M2C_FIELD(arg1, s32 *, 0x18));
     M2C_FIELD(*temp_r0_2, s32 (**)(u8 **, s32), 0x20)(temp_r0_2, 1);
-    M2C_FIELD(*temp_r0_2, s32 (**)(u8 **, s32, s32), 0x18)(temp_r0_2, 0, 0);
+    u8 ** h1 = temp_r0_2;
+    M2C_FIELD(*h1, s32 (**)(u8 **, s32, s32), 0x18)(h1, 0, 0);
     goto block_41;
 sw0_2:
     temp_r6_3 = M2C_FIELD(arg1, void **, 0x18);

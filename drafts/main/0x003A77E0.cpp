@@ -88,9 +88,12 @@ extern "C" u8 *sub_main_0012BB30(...);
 extern "C" s32 sub_main_0015EBE0(void* p, u32 n);
 
 
+static inline void Part__Z14NodePool_allocv(u32 arg2, u8 **temp_r7, u8 *temp_r4) {
+    M2C_FIELD(temp_r4, u8 **, 0x10) = sub_main_0012BB30(temp_r7, arg2, M2C_FIELD(*temp_r7, s32 (**)(u8 **), 0x1C)(temp_r7), 1);
+    M2C_FIELD(temp_r4, s8 *, 0x18) = 1;
+}
 extern "C" u8 *_Z14NodePool_allocv(u8 *arg0, s32 arg1, u32 arg2, u32 arg3) {
     u8 **temp_r7;
-    u8 *temp_r0;
     u8 *temp_r4;
     u8 *temp_r6;
     u8 *var_r0;
@@ -98,13 +101,17 @@ extern "C" u8 *_Z14NodePool_allocv(u8 *arg0, s32 arg1, u32 arg2, u32 arg3) {
     temp_r6 = arg0 + 0x14;
     if (!(temp_r4 == 0)) {
         M2C_FIELD(arg0, u8 **, 0x34) = (u8 *) M2C_FIELD(temp_r4, u8 **, 8);
-        if (!(M2C_FIELD(temp_r4, u8 **, 8) == 0)) {
+        if (M2C_FIELD(temp_r4, u8 **, 8) == 0 && temp_r4 == 0) {
+            return 0;
+        } else if (M2C_FIELD(temp_r4, u8 **, 8) == 0) {
+            M2C_FIELD(temp_r4, s32 *, 0x14) = arg1;
+        } else {
             M2C_FIELD(M2C_FIELD(temp_r4, u8 **, 8), s32 *, 4) = 0;
+            if (temp_r4 == 0) {
+                goto block_6;
+            }
+            M2C_FIELD(temp_r4, s32 *, 0x14) = arg1;
         }
-        if (temp_r4 == 0) {
-            goto block_6;
-        }
-        M2C_FIELD(temp_r4, s32 *, 0x14) = arg1;
         {
             u32 *g_c = &M2C_FIELD(temp_r4, u32 *, 0xC);
             (*g_c) = arg3;
@@ -112,38 +119,34 @@ extern "C" u8 *_Z14NodePool_allocv(u8 *arg0, s32 arg1, u32 arg2, u32 arg3) {
             if (arg2 > rhs) {
                 goto block_7;
             }
-            temp_r0 = temp_r4 + 0x1C;
+            u8 *temp_r0 = temp_r4 + 0x1C;
             M2C_FIELD(temp_r4, u8 **, 0x10) = temp_r0;
             sub_main_0015EBE0(temp_r0, arg2);
             M2C_FIELD(temp_r4, s8 *, 0x18) = 0;
             goto block_8;
         }
     }
-block_6:
+block_6:;
     return 0;
-block_7:
+block_7:;
     temp_r7 = M2C_FIELD(arg0, u8 ***, 8);
-    u32 arg2_c = arg2;
-    M2C_FIELD(temp_r4, u8 **, 0x10) = sub_main_0012BB30(temp_r7, arg2_c, M2C_FIELD(*temp_r7, s32 (**)(u8 **), 0x1C)(temp_r7), 1);
-    M2C_FIELD(temp_r4, s8 *, 0x18) = 1;
-block_8:
+    Part__Z14NodePool_allocv(arg2, temp_r7, temp_r4);
+block_8:;
     var_r0 = M2C_FIELD(temp_r6, u8 **, 8);
     if (var_r0 != temp_r6) {
-loop_11:
-        if (!((u32) M2C_FIELD(var_r0, u32 *, 0xC) <= (u32) M2C_FIELD(temp_r4, u32 *, 0xC))) {
-            u8 * word0 = (u8 *) (var_r0);
-            u8 * word1 = (u8 *) ((u8 *) M2C_FIELD(var_r0, u8 **, 4));
-            M2C_FIELD(temp_r4, u8 **, 8) = word0;
-            M2C_FIELD(temp_r4, u8 **, 4) = word1;
-            M2C_FIELD(M2C_FIELD(var_r0, u8 **, 4), u8 **, 8) = temp_r4;
-            M2C_FIELD(var_r0, u8 **, 4) = temp_r4;
-block_13:
-            return temp_r4;
-        }
-        var_r0 = M2C_FIELD(var_r0, u8 **, 8);
-        if (var_r0 != temp_r6) {
-            goto loop_11;
-        }
+        do {
+            if (!((u32) M2C_FIELD(var_r0, u32 *, 0xC) <= (u32) M2C_FIELD(temp_r4, u32 *, 0xC))) {
+                u8 * word0 = (u8 *) (var_r0);
+                u8 * word1 = (u8 *) ((u8 *) M2C_FIELD(var_r0, u8 **, 4));
+                M2C_FIELD(temp_r4, u8 **, 8) = word0;
+                M2C_FIELD(temp_r4, u8 **, 4) = word1;
+                M2C_FIELD(M2C_FIELD(var_r0, u8 **, 4), u8 **, 8) = temp_r4;
+                M2C_FIELD(var_r0, u8 **, 4) = temp_r4;
+block_13:;
+                return temp_r4;
+            }
+            var_r0 = M2C_FIELD(var_r0, u8 **, 8);
+        } while (var_r0 != temp_r6);
     }
     M2C_FIELD(temp_r4, u8 **, 4) = (u8 *) M2C_FIELD(arg0, u8 **, 0x18);
     M2C_FIELD(temp_r4, u8 **, 8) = (u8 *) (arg0 + 0x14);

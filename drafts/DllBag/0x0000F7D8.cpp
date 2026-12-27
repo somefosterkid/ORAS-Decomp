@@ -56,6 +56,7 @@ static __forceinline u32 IsBusy(Unk_DllBag_F7D8_Src *src, s32 kind)
 static __forceinline void Part1(Unk_DllBag_F7D8_Work *obj1) { obj1 -> m_2c = 1 ; }
 extern "C" s32 sub_DllBag_0000F7D8(Unk_DllBag_F7D8_Task *self)
 {
+    s32 h0 = 1;
     Unk_DllBag_F7D8_Work *work = self->m_58;
     switch (work->m_128) {
     case 0:
@@ -67,7 +68,7 @@ extern "C" s32 sub_DllBag_0000F7D8(Unk_DllBag_F7D8_Task *self)
                     if (i == -1) {
                         break;
                     }
-                    work->m_128 = 1;
+                    work->m_128 = h0;
                     work->m_5e = i;
                     work->m_58 = GetPicked(self->m_8, work->m_5e);
                     sub_DllBag_0000B150(work->m_0, work->m_58, work->m_5e, work->m_5e, work->m_10, work->m_4c, &self->m_5c);
@@ -99,7 +100,8 @@ extern "C" s32 sub_DllBag_0000F7D8(Unk_DllBag_F7D8_Task *self)
             sub_DllBag_000029B4(self, work->m_4c);
             sub_DllBag_0000C990(work->m_0, self->m_3c != 5);
             if (IsBusy(self->m_8, self->m_3c) != 0) {
-                sub_DllBag_000001E0(work->m_0->m_58, 1);
+                void * h1 = work->m_0->m_58;
+                sub_DllBag_000001E0(h1, 1);
             }
             work->m_128 = 0;
             return sub_DllBag_00009DD0(self);

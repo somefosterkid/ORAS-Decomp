@@ -22,22 +22,25 @@ struct Obj179000 {
     s32 m_64;
 };
 
-extern "C" Obj179000 *sub_main_00179774(void);
+extern "C" Obj179000 *sub_main_00179774(s32, s32, s32);
 
 extern Pair32 data_0059B488;
 extern s32 data_005D66D0;
 extern s32 data_005D66E0;
 
-extern "C" void sub_main_00179000(void) {
-    Obj179000 *o = sub_main_00179774();
-    u64 *t = &o->m_40;
-    Pair32 *d = &o->m_50;
-    o->m_00 = &data_005D66E0;
+static inline void Part_sub_main_00179000(Obj179000 *o, u64 *t) {
     *t = 0;
     o->m_4c = &data_005D66D0;
+}
+extern "C" void sub_main_00179000(s32 af_p0, s32 af_p1, s32 af_p2) {
+    Obj179000 *o = sub_main_00179774(af_p0, af_p1, af_p2);
+    u64 *t = &o->m_40;
+    o->m_00 = &data_005D66E0;
+    Part_sub_main_00179000(o, t);
     o->m_58 = 0;
-    d->a = data_0059B488.a;
-    d->b = data_0059B488.b;
+    Pair32* p_5088 = &o->m_50;
+    (&(*p_5088))->a = data_0059B488.a;
+    (&(*p_5088))->b = data_0059B488.b;
     o->m_48 = 0;
     o->m_60 = 0;
     o->m_64 = 0;

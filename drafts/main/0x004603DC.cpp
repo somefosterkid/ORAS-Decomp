@@ -17,9 +17,12 @@ extern "C" u8 *_Z12sub_00100218PKvS0_j(...);
 extern "C" int _ZN2nn3nex14RecursiveMutex6UnlockEv(...);
 extern "C" void sub_main_00160294(...);
 extern "C" undefined8 sub_main_00300CDC(Unk_main_vtable_005DAE24 *, Unk_main_vtable_005DAC48 *, Unk_main_vtable_005DDC08 *);
+static inline void Part_sub_main_004603DC(u8 *param_1, undefined8 uVar5, u8 *iVar4_p_s) {
+    _ZN2nn3nex14RecursiveMutex6UnlockEv(iVar4_p_s,(int)((ulonglong)uVar5 >> 0x20), param_1);
+    return;
+}
 extern "C" void sub_main_004603DC(u8 *param_1,Unk_main_flow_00100218_A0 *param_2,Unk_main_flow_00100218_A0 *param_3, Unk_main_vtable_005D79E8 *param_4)
 {
-    Unk_main_vtable_005D79E8 *param_4_c = param_4;
     u8 *iVar1;
     Unk_main_vtable_005DAE24 *xo_r3;
     Unk_main_vtable_005DAE24 *pUVar2;
@@ -70,13 +73,18 @@ extern "C" void sub_main_004603DC(u8 *param_1,Unk_main_flow_00100218_A0 *param_2
             }
         }
     }
-LAB_00460338:
+LAB_00460338:;
     do {
         iVar1 = param_1 + uVar3 * 0x98;
         Unk_main_vtable_005DAC48 * arg1_1 = (Unk_main_vtable_005DAC48 *)(iVar1 + 0xb2);
         {
             u8 *sb0 = iVar1 + 0xA0;
-            { undefined4 *rt_0 = (undefined4 *)(iVar1 + 8); rt_0[0] = *(undefined4 *)(sb0 + 0x0); rt_0[1] = *(undefined4 *)(sb0 + 0x4); }
+            {
+                undefined4 *rt_0 = (undefined4 *)(iVar1 + 8);
+                u8 * h1 = sb0 + 0x4;
+                rt_0[0] = *(undefined4 *)(sb0 + 0x0);
+                rt_0[1] = *(undefined4 *)(h1);
+            }
             {
                 undefined4 *rt_2 = (undefined4 *)(iVar1 + 0x10);
                 rt_2[0] = *(undefined4 *)(sb0 + 0x8);
@@ -89,7 +97,8 @@ LAB_00460338:
         *(undefined4 *)(iVar1 + 0x9c) = *(undefined4 *)(iVar1 + 0x134);
         pUVar2 = xo_r3_05;
     } while (uVar3 < 4);
-LAB_00460390:
+LAB_00460390:;
+    Unk_main_vtable_005DAE24 * h2 = (Unk_main_vtable_005DAE24 *)(param_1 + 0x27a);
     u8 *param_1_200 = param_1 + 0x200;
     *(uint *)(param_1_200 + 0x68) = param_3->m_0;
     {
@@ -99,10 +108,11 @@ LAB_00460390:
         *(uint *)(sb0 + 0xC) = param_3->m_c;
         *(ushort *)(sb0 + 0x10) = param_3->m_10;
     }
-    uVar5 = sub_main_00300CDC((Unk_main_vtable_005DAE24 *)(param_1 + 0x27a), (Unk_main_vtable_005DAC48 *)param_2, (Unk_main_vtable_005DDC08 *)0x81);
-    *(Unk_main_vtable_005D79E8 **)(param_1 + 0x2fc) = param_4_c;
-    *(uint *)(param_1 + 0x300) = *(uint *)(param_1 + 0x300) | (uint)param_4_c;
-    _ZN2nn3nex14RecursiveMutex6UnlockEv(iVar4_p_s,(int)((ulonglong)uVar5 >> 0x20));
-    return;
+    uVar5 = sub_main_00300CDC(h2, (Unk_main_vtable_005DAC48 *)param_2, (Unk_main_vtable_005DDC08 *)0x81);
+    u32 h3 = *(uint *)(param_1 + 0x300) | (uint)param_4;
+    uint * h0 = (uint *)(param_1 + 0x300);
+    *(Unk_main_vtable_005D79E8 **)(param_1 + 0x2fc) = param_4;
+    *h0 = h3;
+    Part_sub_main_004603DC(param_1, uVar5, iVar4_p_s);
 }
 

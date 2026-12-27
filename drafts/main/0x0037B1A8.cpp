@@ -9,7 +9,7 @@
 #include "main/Unk_RenderDispatch.h"
 
 extern "C" void sub_main_001484D4(void *a0, void *a1);
-extern "C" void sub_main_002DC010(void *a0, void *a1, void *a2);
+extern "C" s32 sub_main_002DC010(void *a0, void *a1, void *a2);
 extern "C" void sub_main_00195BC0(void *a0, void *a1, void *a2);
 extern "C" void sub_main_00164584(f32 *pSin, f32 *pCos, f32 fidx);
 extern "C" f32 sub_main_002DBEFC(f32 aspect, f32 cot);
@@ -85,14 +85,13 @@ static inline void SetPlane(Vec4 &plane, const Vec3 &n, const Vec3 &p) {
     Set4(plane, v.x, v.y, v.z, -Dot3(v, p));
 }
 
+static __forceinline bool Same1(Unk_CameraOwner_0039487C *camera) { u32 lhs = sub_main_004CB8A0(camera); u32 rhs = nw::gfx::CameraNode::VIEW_LOOKAT; return lhs != rhs; }
 extern "C" void sub_main_0037B1A8(Vec4 *planes, Unk_CameraOwner_0039487C *camera) {
     Vec3 pos;
     Unk_CameraOwner_0039487C * camera_in = camera;
     {
         const nw::gfx::CameraNode *node = GetNode(camera_in);
-        pos.x = node->m_LocalMatrix.m[0][3];
-        pos.y = node->m_LocalMatrix.m[1][3];
-        pos.z = node->m_LocalMatrix.m[2][3];
+        pos.Set(node->m_LocalMatrix.m[0][3], node->m_LocalMatrix.m[1][3], node->m_LocalMatrix.m[2][3]);
     }
     const f32 px = pos.x, py = pos.y, pz = pos.z;
     Vec3 target;
@@ -100,10 +99,11 @@ extern "C" void sub_main_0037B1A8(Vec4 *planes, Unk_CameraOwner_0039487C *camera
     Vec3 dir;
     Mtx33f rot;
     dir.x = target.x - px;
+    f32 * h0 = &dir.x;
     dir.y = target.y - py;
     dir.z = target.z - pz;
-    sub_main_001484D4(&dir.x, &dir.x);
-    if (sub_main_004CB8A0(camera) != nw::gfx::CameraNode::VIEW_LOOKAT) {
+    sub_main_001484D4(&dir.x, h0);
+    if (Same1(camera)) {
         Unk_RenderHalt();
     }
     BuildRotation(rot, GetNode(camera), dir);
@@ -114,14 +114,21 @@ extern "C" void sub_main_0037B1A8(Vec4 *planes, Unk_CameraOwner_0039487C *camera
     {
         const f32 nearClip = sub_main_004B9A2C(GetNode(camera));
         Vec3 step;
-        Scale(step, dir, nearClip);
-        SetScaled(points[0], px, py, pz, step.x, step.y, step.z);
+        {
+    step.x = dir.x * nearClip;
+    f32 k_in = nearClip;
+    step.y = dir.y * k_in;
+    step.z = dir.z * k_in;
+        }
+        f32 h2 = step.x;
+        SetScaled(points[0], px, py, pz, h2, step.y, step.z);
     }
     SetNeg(normals[5], -data_00672DC4.x, -data_00672DC4.y, -data_00672DC4.z);
     Vec3 step5;
     Scale(step5, dir, farClip);
     SetScaled(points[5], px, py, pz, step5.x, step5.y, step5.z);
-    if (sub_main_004CBA84(camera) != nw::gfx::CameraNode::PROJECTION_PERSPECTIVE) {
+    s32 h1 = sub_main_004CBA84(camera) != nw::gfx::CameraNode::PROJECTION_PERSPECTIVE;
+    if (h1) {
         Unk_RenderHalt();
     }
     f32 fovy;
@@ -175,8 +182,12 @@ extern "C" void sub_main_0037B1A8(Vec4 *planes, Unk_CameraOwner_0039487C *camera
         sub_main_002DC010(&normals[4], &t, &data_00672DAC);
     }
     SetNeg(points[4], px, py, pz);
-    for (s32 i = 0; i < 6; i++) {
-        sub_main_00195BC0(&normals[i], &rot, &normals[i]);
-        SetPlane(planes[i], normals[i], points[i]);
+    {
+        s32 i = 0;
+        do {
+            sub_main_00195BC0(&normals[i], &rot, &normals[i]);
+            SetPlane(planes[i], normals[i], points[i]);
+            i++;
+        } while (i < 6);
     }
 }

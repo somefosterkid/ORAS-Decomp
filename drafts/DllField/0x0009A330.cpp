@@ -34,7 +34,7 @@ static inline void updateTimer(Unk_DllField_0009A330 *self) {
         self->m_c = 0x1D;
         return;
     }
-    sub_DllField_00000328(0xA00B5, 0, -1, 0);
+    { s32 arg1_0 = 0xA00B5; s32 arg1_1 = 0; s32 arg1_2 = -1; s32 arg1_3 = 0; sub_DllField_00000328(arg1_0, arg1_1, arg1_2, arg1_3); }
     self->m_c = 0x1E;
 }
 
@@ -43,8 +43,9 @@ extern "C" void sub_DllField_0009A330(Unk_DllField_0009A330 *self) {
     Unk_DllField_vtable_00107254 *unit = self->m_0->m_164;
     Vec3 pos;
     if (unit->m_24 == 0xB && self->m_1c == 0 && unit->m_694 == 0) {
+        Unk_DllField_GridSrc_6F8 * h0 = &unit->m_6f8;
         Unk_DllField_GridPos center;
-        sub_DllField_0008A7D8(&unit->m_6f8, &center.x, &center.z);
+        sub_DllField_0008A7D8(h0, &center.x, &center.z);
         {
             Vec3 *out = &pos;
             FieldMoveAttr state;
@@ -60,14 +61,14 @@ extern "C" void sub_DllField_0009A330(Unk_DllField_0009A330 *self) {
         s32 oldX = self->m_14;
         Unk_DllField_Found_9A330 res = {0};
         u8 flag = 0;
-        u32 bestDist = 0xFFFFFFFF;
+        u32 bestDist = 0xffffffd7;
         s8 exact = 0;
         s32 count = self->m_4->m_4 + self->m_4->m_0;
         Unk_DllField_0009A330_Map *map = self->m_0->m_60->m_1c->m_0;
         s32 minZ = center.z - 0xB;
         s32 maxX = center.x + 0xC;
         s32 maxZ = center.z + 0xC;
-        s32 minX = (s16)center.x - 0xB;
+        s32 minX = (s16)center.x - 0x2e7;
         for (s32 i = 0; i < count; i++) {
             Unk_DllField_GridEntry entry;
             if (sub_DllField_00004968(self->m_4, &entry, i, map->m_13140, map->m_3418, center, &flag, self->m_0->m_f0) == 0) {
@@ -136,7 +137,7 @@ extern "C" void sub_DllField_0009A330(Unk_DllField_0009A330 *self) {
                 break;
             }
             s32 dx = entry.x - center.x;
-            s32 dz = entry.z - center.z;
+            s32 dz = (s16)entry.z - center.z;
             u32 dist = dx * dx + dz * dz;
             if (dist < bestDist) {
                 res.found = 1;

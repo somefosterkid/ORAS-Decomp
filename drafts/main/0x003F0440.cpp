@@ -85,32 +85,43 @@ template <class T, class U> static inline T M2C_bitcast(U x) { return sizeof(T) 
 
 
 extern "C" s32 sub_main_003F0440(u8 *arg0, f32 *arg1, u8 *arg2) {
+    f32 h4 = M2C_FIELD(arg2, f32 *, 8);
     f32 temp_s0;
     f32 temp_s0_c;
     f32 temp_s1_2;
     f32 temp_s2;
+    f32 h7 = M2C_FIELD(arg2, f32 *, 4);
     f32 temp_s3;
     f32 temp_s4;
     temp_s4 = M2C_FIELD(arg2, f32 *, 0);
-    temp_s2 = M2C_FIELD(arg2, f32 *, 4);
+    temp_s2 = h7;
+    f32 h5 = h4;
+    h4 = h5;
     {
-        f32 fma0 = temp_s4 * temp_s4;
-        temp_s0 = (fma0) + (temp_s2 * temp_s2) + (M2C_FIELD(arg2, f32 *, 8) * M2C_FIELD(arg2, f32 *, 8));
+        temp_s0 = (temp_s4 * temp_s4) + (temp_s2 * temp_s2) + (M2C_FIELD(arg2, f32 *, 8) * h4);
         temp_s0_c = temp_s0;
     }
     if (M2C_BITWISE(s32, temp_s0_c) <= 0x368637BC) {
         return 0;
     }
     temp_s3 = sqrtf(temp_s0_c);
+    temp_s0 = temp_s3;
+    f32 h8 = M2C_FIELD(arg2, f32 *, 8);
     if (arg0 != 0) {
-        temp_s1_2 = 1.0f / temp_s3;
-        M2C_FIELD(arg0, f32 *, 8) = (f32) (M2C_FIELD(arg2, f32 *, 8) * temp_s1_2);
-        f32 nx = temp_s4 * temp_s1_2;
-        M2C_FIELD(arg0, f32 *, 0) = (f32) nx;
-        M2C_FIELD(arg0, f32 *, 4) = (f32) (temp_s2 * temp_s1_2);
+        temp_s1_2 = 1.0f / temp_s0;
+        M2C_FIELD(arg0, f32 *, 8) = (f32) (h8 * temp_s1_2);
+        f32 h2 = temp_s4;
+        f32 nx = temp_s1_2 * h2;
+        f32 h6 = nx;
+        f32 h1_0 = (f32) h6;
+        f32 h1_1 = (f32) (temp_s1_2 * temp_s2);
+        f32 h1 = h1_0;
+        M2C_FIELD(arg0, f32 *, 0) = h1;
+        M2C_FIELD(arg0, f32 *, 4) = h1_1;
     }
     if (arg1 != 0) {
-        *arg1 = temp_s3;
+        *arg1 = temp_s0;
     }
-    return 1;
+    s32 h0 = 1;
+    return h0;
 }

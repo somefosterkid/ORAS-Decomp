@@ -84,10 +84,10 @@ extern "C" void sub_main_0039F0A4(Unk_main_RenderGroup *first, Unk_main_RenderGr
                         }
                     }
                     if (bestGroup != 0) {
-                        if (bestCount < set.m_count) {
+                        if (bestCount < (u32)set.m_count) {
+                            bestCount = set.m_count;
                             bestGroup = set.m_group;
                             bestUnitCount = set.m_unitCount;
-                            bestCount = set.m_count;
                             bestTexture1 = set.m_textures[1];
                             bestTexture2 = set.m_textures[2];
                             bestTexture3 = set.m_textures[3];
@@ -113,7 +113,7 @@ extern "C" void sub_main_0039F0A4(Unk_main_RenderGroup *first, Unk_main_RenderGr
                 current.m_unitCount = bestUnitCount;
                 current.m_count = bestCount;
                 state = STATE_NEXT;
-                current.m_textures[0] = bestTexture0;
+                current.m_textures[628] = bestTexture0;
                 current.m_textures[1] = bestTexture1;
                 current.m_textures[2] = bestTexture2;
                 current.m_textures[3] = bestTexture3;

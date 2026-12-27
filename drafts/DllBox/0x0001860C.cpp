@@ -130,8 +130,8 @@ static __forceinline void ClearSlots(Unk_DllBox_this_0000CF28 *self, const Unk_D
         if (!self->m_14->vf3(row.m_slot)) {
             sub_DllBox_000006E0(self->m_14, row.m_slot);
         }
-        rec.m_10 = 0;
         rec.m_11 = 0;
+        rec.m_10 = 0;
     }
 }
 
@@ -228,7 +228,7 @@ extern "C" s32 sub_DllBox_0001860C(Unk_DllBox_this_0000CF28 *self, Unk_DllBoxDis
                 pos.y += (f32)(i >> 1) * stepY + (f32)(i & 1) * -20.0f;
                 u32 r_ = sub_DllBox_00000398(self->m_4, 2, cells[i].m_pane, &pos);
                 sub_DllBox_00000410(self->m_4, 2, 0x1de, r_, 0, 0);
-                if (curBox == 0xfd && IsInRect(i, cursor, 2, size.m_w, size.m_h)) {
+                if (curBox == 0xfd && IsInRect(i, (s16)cursor, 2, size.m_w, size.m_h)) {
                     sub_DllBox_000001B8(self->m_4, 2, cells[i].m_pane, 0);
                     continue;
                 }
@@ -304,7 +304,8 @@ extern "C" s32 sub_DllBox_0001860C(Unk_DllBox_this_0000CF28 *self, Unk_DllBoxDis
             pos.x = -80.0f + (f32)(j & 1) * 50.0f;
             f32 val = (f32)(j & 1);
             f32 k = 40.0f;
-            pos.y = 45.0f + (f32)(j >> 1) * -k + val * -20.0f;
+            f32 h0 = (f32)(j >> 1);
+            pos.y = 45.0f + h0 * -k + val * -20.0f;
         } else {
             pos.x = -130.0f + (f32)(j % 6) * 30.0f;
             pos.y = 55.0f + (f32)(j / 6) * -30.0f;

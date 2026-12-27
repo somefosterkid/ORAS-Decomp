@@ -84,8 +84,8 @@ typedef s64 M2C_UNK64;
 extern s32 data_005DB91C;
 
 extern "C" void sub_main_00300C48(u8 *arg0) {
-    u8 *arg0_c = arg0;
-    if (M2C_FIELD(arg0_c, u8 *, 8) != 0) {
-        M2C_FIELD(*M2C_FIELD(arg0_c, u8 ***, 4), s32 (**)(...), 0xC)(M2C_FIELD(arg0_c, u8 ***, 4));
+    
+    if (M2C_FIELD(arg0, u8 *, 8) == 0) {
     }
+    M2C_FIELD(*M2C_FIELD(arg0, u8 ***, 4), s32 (**)(...), 0xC)(M2C_FIELD(arg0, u8 ***, 4));
 }

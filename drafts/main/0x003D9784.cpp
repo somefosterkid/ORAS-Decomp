@@ -93,6 +93,7 @@ static __forceinline bool Ask1(u32 arg0, const int kHeld0) {
 }
 
 extern "C" void sub_main_003D9784(u32 arg0) {
+    s32 h3 = 4;
     Unk_Slots *sp0;
     Unk_Entry8 *temp_r5;
     s16 temp_r0_3;
@@ -114,12 +115,13 @@ loop_3:
                 var_r4 = kHeld0;
                 do {
                     temp_r0 = temp_r5->m_00;
+                    s16 h2 = (s16) temp_r5->m_06;
                     s32 val_2 = 0x24;
-                    if (*(u16 *)((u8 *)temp_r0 + ((var_r4 * 2) + val_2)) == (s16) temp_r5->m_06) {
+                    if (*(u16 *)((u8 *)temp_r0 + ((var_r4 * 2) + val_2)) == h2) {
                         s32 val = 0x44;
                         temp_r1 = *((u8 *)temp_r0 + (var_r4 + val)) - 1;
                         if (temp_r1 < 8U) {
-                            temp_r0_2 = M2C_FIELD(&temp_r0[temp_r1], s32 *, 4);
+                            temp_r0_2 = M2C_FIELD(&temp_r0[temp_r1], s32 *, h3);
                             if (temp_r0_2 != -1) {
                                 sub_main_0044FC88(temp_r0_2, kHeld0, -1, kHeld0);
                             }
@@ -131,10 +133,11 @@ loop_3:
                 temp_r5->m_06 = (u16) temp_r0_3;
                 s32 rhs = (s32) *temp_r5->m_00;
                 if ((s32) temp_r0_3 > rhs) {
-                    sp0->m_04[var_r8].m_00 = kHeld0;
+                    u32 h0 = var_r8;
+                    sp0->m_04[h0].m_00 = kHeld0;
                     int const &c0 = kHeld0;
-                    sp0->m_04[var_r8].m_04 = kHeld0;
-                    sp0->m_04[var_r8].m_06 = kHeld0;
+                    sp0->m_04[h0].m_04 = kHeld0;
+                    sp0->m_04[h0].m_06 = kHeld0;
                 } else {
                     var_r6 += 1;
                     if (var_r6 < arg0) {

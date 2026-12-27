@@ -83,7 +83,7 @@ typedef s64 M2C_UNK64;
 
 extern "C" s32 sub_DllBattle_000003A8(u32 a, u32 b, u32 c);
 
-static s32 sub_DllBattle_00078818_body(s32 arg0, u32 arg1, s32 arg2, s32 k0) {
+static s32 sub_DllBattle_00078818_body(s32 arg0, u32 arg1, const s32 &arg2, s32 k0) {
     s8 *var_r0;
     s8 var_r0_2;
     int kHeldC = 0xC;

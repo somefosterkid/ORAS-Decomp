@@ -105,17 +105,20 @@ static __forceinline void MakePositive(f32 &d) {
 
 
 extern "C" void sub_main_00485BCC(Vec3 *out, const Unk_main_CamView_00485BCC *view, f32 x, f32 y, f32 depth) {
-    f32 dy;
-    f32 dx;
+    f32 h0 = y;
+    f32 vy;
     f32 fovy = view->m_30;
-    f32 aspect = view->m_34;
-    dx = x - view->m_38.x;
-    dy = y - view->m_38.y;
+    f32 dy;
+    f32 dx = x - view->m_38.x;
     f32 d = depth;
+    f32 aspect;
+    aspect = view->m_34;
+    dy = h0 - view->m_38.y;
+    f32 h;
     MakePositive(d);
     f32 t = TanRad(fovy * 0.5f);
-    f32 h = t * d;
-    f32 vy = h * dy;
+    h = t * d;
+    vy = h * dy;
     f32 vx = h * aspect * dx;
     Vec3Init v(vx, vy, -depth);
     Mtx34 inv;

@@ -91,37 +91,20 @@ extern "C" f32 sub_main_004F35DC(s32, f32);
 static __forceinline f32 Call1(f32 a0, f32 a1) { return sub_main_002DBEFC(a0, a1); }
 static __forceinline f32 Call2(f32 a0, f32 a1) { return sub_main_002DBEFC(a0, a1); }
 static __forceinline f32 Piece1(f32 temp_s0, f32 temp_s2, f32 temp_s3, f32 temp_s5) { return sqrtf((temp_s0 * temp_s0) + (temp_s2 * temp_s2) + (temp_s3 * temp_s3) + (temp_s5 * temp_s5)); }
+static __forceinline f32 Call3(const s32 &a0, f32 a1) { return sub_main_004F35DC(a0, a1); }
 extern "C" void sub_main_004CF5F4(u8 *arg0, f32 *arg1, f32 *arg2, f32 *arg3) {
-  f32 * arg1_l = arg1;
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
+    f32 * arg1_l = arg1;
     f32 temp_s0 = M2C_FIELD(arg0, f32 *, 0);
     f32 temp_s5 = M2C_FIELD(arg0, f32 *, 0xC);
     f32 temp_s2 = M2C_FIELD(arg0, f32 *, 4);
     f32 temp_s3 = M2C_FIELD((arg0 + 4), f32 *, 4);
     f32 temp_s17 = Piece1(temp_s0, temp_s2, temp_s3, temp_s5);
-    
     f32 temp_s0_2 = temp_s0 * (1.0f / temp_s17);
     f32 temp_s2_2 = temp_s2 * (1.0f / temp_s17);
     f32 temp_s3_2 = temp_s3 * (1.0f / temp_s17);
     f32 temp_s5_2 = temp_s0_2 * temp_s0_2;
-    f32 temp_s19 = temp_s0_2 * temp_s2_2;
     f32 prod_a = temp_s0_2 * temp_s3_2;
+    f32 temp_s19 = temp_s0_2 * temp_s2_2;
     f32 prod_b = ((f32) (temp_s5 * (1.0f / temp_s17))) * temp_s2_2;
     f32 temp_s20 = temp_s3_2 * temp_s3_2;
     f32 temp_s21 = ((f32) (temp_s5 * (1.0f / temp_s17))) * temp_s3_2;
@@ -131,7 +114,8 @@ extern "C" void sub_main_004CF5F4(u8 *arg0, f32 *arg1, f32 *arg2, f32 *arg3) {
         *arg3 = 0.0f;
         return;
     }
-    if (M2C_BITWISE(u32, ((f32) ((prod_a - prod_b) * 2.0f))) >= 0xBF7FFFEFU) {
+    if (!(M2C_BITWISE(u32, ((f32) ((prod_a - prod_b) * 2.0f))) >= 0xBF7FFFEFU)) {
+    } else {
         *arg1_l = Call2((temp_s19 - temp_s21) * 2.0f, 1.0f - ((temp_s5_2 + temp_s20) * 2.0f)) * 0.024543693f;
         *arg2 = 1.5707964f;
         *arg3 = 0.0f;
@@ -141,7 +125,8 @@ extern "C" void sub_main_004CF5F4(u8 *arg0, f32 *arg1, f32 *arg2, f32 *arg3) {
     f32 temp_ret = sub_main_002DBEFC(((temp_s2_2 * temp_s3_2) + (((f32) (temp_s5 * (1.0f / temp_s17))) * temp_s0_2)) * 2.0f, 1.0f - ((temp_s5_2 + temp_s22) * 2.0f));
     *arg1_l = temp_ret * 0.024543693f;
     f32 temp_s19_in = temp_s19;
-    *arg2 = sub_main_004F35DC(M2C_BITWISE(s32, temp_ret), -((f32) ((prod_a - prod_b) * 2.0f)) / temp_s17);
+    f32 arg5_1 = -((f32) ((prod_a - prod_b) * 2.0f)) / temp_s17;
+    *arg2 = Call3(M2C_BITWISE(s32, temp_ret), arg5_1);
     f32 arg4_1 = 1.0f - ((temp_s22 + temp_s20) * 2.0f);
     f32 arg4_0 = (temp_s19_in + temp_s21) * 2.0f;
     *arg3 = sub_main_002DBEFC(arg4_0, arg4_1) * 0.024543693f;

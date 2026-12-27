@@ -47,8 +47,6 @@ typedef s64 M2C_UNK64;
 #define M2C_PREFETCH(addr) (0)
 #define M2C_PREFETCH_STORE(addr) (0)
 
-static inline u32 M2C_ror(u32 x, u32 s) { return (x >> (s & 31)) | (x << ((32 - s) & 31)); }
-static inline u32 M2C_rev16(u32 x) { return ((x >> 8) & 0x00FF00FFU) | ((x << 8) & 0xFF00FF00U); }
 #define GLUE_F64(a, b) (0.0)
 #define MULT_HI(a, b) ((s32) (((s64) (s32) (a) * (s32) (b)) >> 32))
 #define MULTU_HI(a, b) ((u32) (((u64) (u32) (a) * (u32) (b)) >> 32))
@@ -87,38 +85,49 @@ extern "C" s32 sub_main_003024B4(s32, s32);
 
 //! 0x004CDED0 sub_main_004CDED0
 extern "C" s32 sub_main_004CDED0(u8 *arg0, s32 *arg1, s32 *arg2, s32 arg3) {
+    s32 h1;
     u32 var_r8;
-    s32*arg1_c = arg1;
     s32 temp_r0_2;
-    s32 var_r4;
     s32 var_r7;
-    s32 var_sb;
-    
+    u8 * h2 = M2C_FIELD(arg0, u8 **, 0x28);
+    s8 var_sb;
     u8 *temp_r0;
-
+    var_r8 = 0;
     var_sb = 0;
     var_r7 = 0;
-    var_r8 = 0;
-    temp_r0 = M2C_FIELD(arg0, u8 **, 0x28);
-    if (temp_r0 != 0) {
+    temp_r0 = h2;
+    bool h5 = temp_r0 != 0;
+    if (h5) {
         var_r8 = M2C_FIELD(temp_r0, u16 *, 0x38);
     }
+    u32 h4 = var_r8;
+    u8 * h9 = arg0;
     if ((s32) var_r8 > 0) {
 loop_3:
-        var_r4 = 0;
+        s32 var_r4 = 0;
 loop_4:
-        { u8 * c19_0 = M2C_FIELD(arg0, u8 **, 0x28); s32 c19_1 = M2C_FIELD(c19_0, s32 *, 0x34); temp_r0_2 = M2C_FIELD((c19_1 + (var_r7 * 0x2C) + (var_r4 * 4)), s32 *, 0x1C); }
-        if (!((temp_r0_2 == 0) || (sub_main_003024B4(temp_r0_2, arg3) != 0))) {
-            *arg1_c = var_r7;
-            var_sb = 1;
-            *arg2 = var_r4;
+        h1 = var_r4 * 4;
+        {
+            u8 * h0 = M2C_FIELD(h9, u8 **, 0x28);
+            s32 c19_1 = M2C_FIELD(h0, s32 *, 0x34);
+            s32 h8 = c19_1;
+            temp_r0_2 = M2C_FIELD((h8 + (var_r7 * 0x2C) + (h1)), s32 *, 0x1C);
+        }
+        h4 = h4;
+        s32 h3 = var_r4;
+        bool h7 = temp_r0_2 == 0;
+        if (!((h7) || (sub_main_003024B4(temp_r0_2, arg3) != 0))) {
+            bool h6 = 1;
+            *arg1 = var_r7;
+            var_sb = h6;
+            *arg2 = h3;
         } else {
             var_r4 += 1;
             if (var_r4 < 3) {
                 goto loop_4;
             } else {
                 var_r7 += 1;
-                if (var_r7 < (s32) var_r8) {
+                if (var_r7 < (s32) h4) {
                     goto loop_3;
                 }
             }

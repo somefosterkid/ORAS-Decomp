@@ -36,7 +36,7 @@ extern "C" void sub_DllSangoZukan_00014094(Obj *self);
 extern "C" void sub_DllSangoZukan_00015ECC(void *a, s32 b);
 extern "C" void sub_DllSangoZukan_00016090(void *a, u8 *b);
 
-static __forceinline void ShowText(Sys30 *sys, void *layout, void *text)
+static __forceinline void ShowText(Sys30 *sys, void * const &layout, void *text)
 {
     sub_DllSangoZukan_00000350(sys->m_20, layout, text);
 }
@@ -47,11 +47,11 @@ static __forceinline void ShowRow(Obj *self)
         Sys30 *sys = self->m_18->m_30;
         void *layout = self->m_3c;
         void *text = data_DllSangoZukan_0002C4E8[self->m_60e].m_8;
-      sub_DllSangoZukan_00000350(sys->m_20, self->m_3c, text);
+        sub_DllSangoZukan_00000350(sys->m_20, self->m_3c, text);
     }
 }
 
-static __forceinline void Advance(Obj *self)
+static __forceinline void Advance(Obj * const &self)
 {
     if (self->m_18->m_38->m_95 != 0 && self->m_18->m_34->m_e1 != 0) {
         sub_DllSangoZukan_00012F28(self);
@@ -80,10 +80,10 @@ static __forceinline bool IsReady(const Unk_DllSangoZukan_0001EC20_Work *work)
 }
 extern "C" void sub_DllSangoZukan_0001EC20(Obj *self)
 {
-    s32 enable = 1;
     if (self->m_660 != 9) {
         sub_DllSangoZukan_00012D50(self);
     }
+    s32 enable = 1;
     if (self->m_18->m_38->m_95 != 0 && self->m_18->m_34->m_e1 != 0) {
         self->m_668 = 0;
     }
@@ -124,9 +124,9 @@ extern "C" void sub_DllSangoZukan_0001EC20(Obj *self)
         case 1:
             {
                 s32 sel = sub_DllSangoZukan_000003A0(self->m_690);
-                for (s8 i = 0; i < 7; i++) {
-                    if (data_DllSangoZukan_0002C4E8[i].m_0 == sel) {
-                        self->m_60e = i;
+                for (s8 i_2 = 0; i_2 < 7; i_2++) {
+                    if (data_DllSangoZukan_0002C4E8[i_2].m_0 == sel) {
+                        self->m_60e = i_2;
                         return;
                     }
                 }
@@ -135,15 +135,15 @@ extern "C" void sub_DllSangoZukan_0001EC20(Obj *self)
         case 3:
             {
                 s32 sel = sub_DllSangoZukan_000009D0(self->m_690);
-                for (s8 i = 0; i < 7; i++) {
-                    if (data_DllSangoZukan_0002C4E8[i].m_0 == sel) {
-                        self->m_60e = i;
-                        ShowText(self->m_18->m_30, self->m_3c, data_DllSangoZukan_0002C4E8[i].m_8);
-                        if (!IsReady(self->m_18)) {
-                            sub_DllSangoZukan_00012F28(self);
-                        return;
+                for (s8 i_3 = 0; i_3 < 7; i_3++) {
+                    if (data_DllSangoZukan_0002C4E8[i_3].m_0 == sel) {
+                        self->m_60e = i_3;
+                        ShowText(self->m_18->m_30, self->m_3c, data_DllSangoZukan_0002C4E8[i_3].m_8);
+                        if (IsReady(self->m_18)) {
+                            self->m_65c++;
+                            return;
                         }
-                        self->m_65c++;
+                        sub_DllSangoZukan_00012F28(self);
                         return;
                     }
                 }
@@ -157,7 +157,7 @@ extern "C" void sub_DllSangoZukan_0001EC20(Obj *self)
                     {
                         List *list = &self->m_18->m_4c;
                         s16 count = list->m_1a;
-                        for (s16 i = 0; count > i; i++) {
+                        for (s16 i_4 = 0; count > i_4; i_4++) {
                             s32 next = list->m_b84 + count;
                             list->m_b84 = (s16)(sub_DllSangoZukan_00000468(next - 1, count) >> 32);
                             if (list->m_1c[list->m_b84].m_2 & 0x400) {
@@ -171,7 +171,7 @@ extern "C" void sub_DllSangoZukan_0001EC20(Obj *self)
                     {
                         List *list = &self->m_18->m_4c;
                         s16 count = list->m_1a;
-                        for (s16 i = 0; count > i; i++) {
+                        for (s16 i_5 = 0; count > i_5; i_5++) {
                             list->m_b84 = (s16)(sub_DllSangoZukan_00000468(list->m_b84 + 1, count) >> 32);
                             if (list->m_1c[list->m_b84].m_2 & 0x400) {
                                 break;
@@ -203,7 +203,7 @@ extern "C" void sub_DllSangoZukan_0001EC20(Obj *self)
                         ShowRow(self);
                         Advance(self);
                         sub_DllSangoZukan_00000358(0x60004, 0, -1, 0);
-                        return;
+                        break;
                     }
                 } while (self->m_60e != start);
             }

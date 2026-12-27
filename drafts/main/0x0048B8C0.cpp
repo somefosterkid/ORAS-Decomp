@@ -31,16 +31,20 @@ extern "C" void sub_main_0048B8C0(Unk_main_Rows_0048B4D8 *self) {
         s32 y = sub_main_0048AF80(numY);
         s32 angle = sub_main_0048AF80(360);
         place.m_0 = self->m_dc[i].m_4 + (f32)x * stepX;
+        f32 h1 = (f32)angle;
+        f32 h0 = 256.0f;
         place.m_4 = self->m_dc[i].m_c + (f32)y * stepY;
         place.m_8 = (f32)angle;
-        f32 s = Call1((f32)angle * (256.0f / 360.0f)) * place.m_0;
+        f32 s = Call1(h1 * (256.0f / 360.0f)) * place.m_0;
         Unk_main_Rows_0048B4D8 * self_in = self;
+        f32 h3 = (f32)angle;
         f32 s_in = s;
-        f32 c = sub_00173EB0((f32)angle * (256.0f / 360.0f)) * place.m_0;
+        f32 h2 = h0 / 360.0f;
+        f32 c = sub_00173EB0(h3 * (h2)) * place.m_0;
         if (s_in == 0.0f && c == 0.0f) {
             place.m_c = 0.0f;
         } else {
-            f32 dir = f_Code_002DBEFC(c, s_in) * (360.0f / 256.0f);
+            f32 dir = f_Code_002DBEFC(c, s_in) * (360.0f / h0);
             dir -= 90.0f;
             if (dir < 0.0f) {
                 dir += 360.0f;

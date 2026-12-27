@@ -96,50 +96,58 @@ extern "C" void sub_main_0043369C(u8 *arg0, u8 *arg1) {
     u8 *temp_r5;
     u8 *temp_r6;
     u8 *temp_r7;
-    if ((M2C_FIELD(arg0, u8 *, 0xC) == 0) && (arg1 != 0) && (M2C_FIELD(arg1, u8 *, 1) == M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x1C), u8 *, 0x20))) {
+    u8 * val;
+    s8 h2 = M2C_FIELD(arg0, u8 *, 0xC);
+    if ((h2 == 0) && (arg1 != 0) && (M2C_FIELD(arg1, u8 *, 1) == M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x1C), u8 *, 0x20))) {
         temp_r6 = arg0 + 0x10;
         temp_r5 = arg1 + 4;
         u8 * arg2_0 = temp_r6;
         sub_main_00160294(arg2_0);
         var_r0 = 0;
-loop_4:
-        if (M2C_FIELD((arg0 + (var_r0 * 0x5014)), u16 *, 0x20) == M2C_FIELD(temp_r5, u16 *, 0x0)) {
-            if (var_r0 == -1U) {
-                goto block_8;
+        for (;;) {
+            if (M2C_FIELD((arg0 + (var_r0 * 0x5014)), u16 *, 0x20) == M2C_FIELD(temp_r5, u16 *, 0x0)) {
+                if (var_r0 == -1U) goto block_8;
+                goto block_12;
             }
-            goto block_12;
-        }
-        var_r0 += 1;
-        if (var_r0 >= 0x10U) {
+            var_r0 += 1;
+            if (var_r0 >= 0x10U) {
 block_8:
-            var_r0 = 0;
-loop_9:
-            if (M2C_FIELD((arg0 + (var_r0 * 0x5014)), u8 *, 0x23) != 0) {
-                var_r0 += 1;
-                if (var_r0 >= 0x10U) {
-                } else {
-                    goto loop_9;
-                }
-            } else {
+                var_r0 = 0;
+                for (;;) {
+                    if (M2C_FIELD((arg0 + (var_r0 * 0x5014)), u8 *, 0x23) != 0) {
+                        var_r0 += 1;
+                        if (var_r0 >= 0x10U) {
+                        } else {
+                            continue;
+                        }
+                    } else {
 block_12:
-                if ((var_r0 < 0x10U) && (temp_r2 = M2C_FIELD(temp_r5, u8 *, 3), ((u32) temp_r2 < 0x80U))) {
-                    if ((u32) M2C_FIELD(temp_r5, u8 *, 2) <= 0x80U) {
-                        temp_r4 = arg0 + (var_r0 * 0x5014);
-                        temp_r7 = temp_r4 + ((temp_r2 >> 5) * 4);
-                        if (!(M2C_FIELD(temp_r7, s32 *, 0x24) & ((s32) (1 << (temp_r2 & 0x1F))))) {
-                            u8 * val = temp_r5 + 4;
-                            __aeabi_memcpy(temp_r4 + (temp_r2 * 0xA0) + 0x34, val, 0xA0);
-                            M2C_FIELD(temp_r4, u8 *, 0x23) = (u8) (M2C_FIELD(temp_r4, u8 *, 0x23) + 1);
-                            M2C_FIELD(temp_r7, s32 *, 0x24) = (s32) (M2C_FIELD(temp_r7, s32 *, 0x24) | ((s32) (1 << (temp_r2 & 0x1F))));
-                            M2C_FIELD(temp_r4, u16 *, 0x20) = (u16) M2C_FIELD(temp_r5, u16 *, 0x0);
-                            M2C_FIELD(temp_r4, u8 *, 0x22) = (u8) M2C_FIELD(temp_r5, u8 *, 2);
+                        if ((var_r0 < 0x10U) && (temp_r2 = M2C_FIELD(temp_r5, u8 *, 3), ((u32) temp_r2 < 0x80U))) {
+                            u32 h0 = var_r0;
+                            if ((u32) M2C_FIELD(temp_r5, u8 *, 2) <= 0x80U) {
+                                temp_r4 = arg0 + (h0 * 0x5014);
+                                s32 h3 = (temp_r2 >> 5) * 4;
+                                temp_r7 = temp_r4 + (h3);
+                                u32 h1 = temp_r2 & 0x1F;
+                                u8 * h4 = temp_r5;
+                                if (!(M2C_FIELD(temp_r7, s32 *, 0x24) & ((s32) (1 << (h1))))) {
+                                    val = h4 + 4;
+                                    __aeabi_memcpy(temp_r4 + (temp_r2 * 0xA0) + 0x34, val, 0xA0);
+                                    M2C_FIELD(temp_r4, u8 *, 0x23) = (u8) (M2C_FIELD(temp_r4, u8 *, 0x23) + 1);
+                                    M2C_FIELD(temp_r7, s32 *, 0x24) = (s32) (M2C_FIELD(temp_r7, s32 *, 0x24) | ((s32) (1 << (temp_r2 & 0x1F))));
+                                    M2C_FIELD(temp_r4, u16 *, 0x20) = (u16) M2C_FIELD(temp_r5, u16 *, 0x0);
+                                    M2C_FIELD(temp_r4, u8 *, 0x22) = (u8) M2C_FIELD(temp_r5, u8 *, 2);
+                                }
+                            }
                         }
                     }
+                    break;
                 }
+            } else {
+                continue;
             }
-        } else {
-            goto loop_4;
+            _ZN2nn3nex14RecursiveMutex6UnlockEv(temp_r6);
+            break;
         }
-        _ZN2nn3nex14RecursiveMutex6UnlockEv(temp_r6);
     }
 }

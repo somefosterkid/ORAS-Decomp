@@ -167,12 +167,13 @@ extern "C" Unk_DllPoke3SelectVtable_00007A4C *sub_DllPoke3Select_000037B4(Unk_Dl
         M2C_FIELD(&spC.z, s32 *, 4) = 0;
         M2C_FIELD(&spC, s32 *, 0) = 1;
         M2C_FIELD(&spC, M2C_UNK32 *, 4) = 0x4D;
-        sp0_p = (s32 *)((u8 *)(&data_DllPoke3Select_000074B8) - 0x28);
+        sp0_p = (s32 *)((u8 *)(&data_DllPoke3Select_000074B8) - 0xc);
         sp4 = 2;
+        s32 h0 = M2C_FIELD(temp_r0_2_in, s32 *, 0xC);
         sp8 = &data_DllPoke3Select_000074B8;
         Unk_DllField_vtable_00107604 * arg1_in = arg1;
         s32 * sp8_in = sp8;
-        sub_DllPoke3Select_000003AC(temp_r0_c_c, arg1_in, M2C_FIELD(temp_r0_2_in, s32 *, 0xC), 1, sp0_p, 2, sp8_in);
+        sub_DllPoke3Select_000003AC(temp_r0_c_c, arg1_in, h0, 1, sp0_p, 2, sp8_in);
         sub_DllPoke3Select_000002F4((u8 *) ((Unk_main_vtable_005DCCE8 *)temp_r0_c_c)->m_5c, 0U, 0x12U, 0U);
         var_r0 = sub_DllPoke3Select_000001F4(0x1D4U, M2C_FIELD(arg1, u8 **, 4));
         if (var_r0 != 0) {
@@ -208,8 +209,8 @@ extern "C" Unk_DllPoke3SelectVtable_00007A4C *sub_DllPoke3Select_000037B4(Unk_Dl
         M2C_FIELD(&sp0_p, Vec3 *, 0).Set(0.0f, 0.0f, 0.0f);
         M2C_FIELD(&spC, Vec3 *, 0).Set(0.0f, 0.0f, 0.0f);
         temp_r0_5 = M2C_FIELD(temp_r0_c_c, s32 *, 0xE8);
-        M2C_FIELD(&spC, s32 *, 0x0) = temp_r0_5;
         sp0 = temp_r0_5;
+        M2C_FIELD(&spC, s32 *, 0x0) = temp_r0_5;
         ((Unk_DllPoke3SelectVtable_000079FC *)temp_r0_c_c)->m_a4.m_34 = data_DllPoke3Select_00007194;
         M2C_FIELD(temp_r0_c_c, s32 *, 0xDC) = 0x64;
         sub_DllPoke3Select_00002814(&((Unk_DllPoke3SelectVtable_000079FC *)temp_r0_c_c)->m_a4, (u8 *)(&sp0), &spC, 1U);

@@ -101,8 +101,8 @@ extern "C" Unk_DllField_00001300_Obj *sub_DllField_00001300(void *owner, s32 id)
 
 extern "C" void sub_DllField_00020228(u8 *arg0) {
     if (!(M2C_FIELD(((s32 *)((u8 *)(&data_DllField_001420C0) - 0xA30)), s32 *, 0x18) & 1) && (sub_DllField_000001E0(&data_DllField_001416A8) != 0)) {
-        (*(Vec3 *)&data_DllField_001420C0.m_0).Set(0.0f, 0.0f, 0.0f);
-        (*(Vec3 *)&data_DllField_001420C0.m_14).Set(0.0f, 0.0f, 0.0f);
+        { float k0 = 0.0f; (*(Vec3 *)&data_DllField_001420C0.m_0).Set(k0, 0.0f, 0.0f);
+         }(*(Vec3 *)&data_DllField_001420C0.m_14).Set(0.0f, 0.0f, 0.0f);
         data_DllField_001420C0.m_c = 1.0f;
         data_DllField_001420C0.m_10 = 1.0f;
         sub_DllField_000001E8(&data_DllField_001416A8);
@@ -149,7 +149,8 @@ extern "C" void sub_DllField_00020228(u8 *arg0) {
     M2C_FIELD(o, s32 *, 0x30) = raw2;
     o->m_b7 = (u8)(o->m_b7 & 0xCF);
     Unk_DllField_00001300_Obj *o2 = sub_DllField_00001300(M2C_FIELD(arg0, void **, 0x34), 9);
-    o2->m_b7 = (u8)(o2->m_b7 & 0xFE);
+    s8 h0 = (u8)(o2->m_b7 & 0xFE);
+    o2->m_b7 = h0;
     Unk_DllField_00001300_Obj *o3 = sub_DllField_00001300(M2C_FIELD(arg0, void **, 0x34), 0x12);
     o3->m_b7 = (u8)(o3->m_b7 & 0xFE);
     void *mem54 = sub_DllField_000001F8(0x28, M2C_FIELD(arg0, void **, 4));

@@ -48,6 +48,10 @@ static __forceinline void SetResult(Unk_DllPCMenu_Param_00000BB0 *param, void *h
     param->m_20 = result;
 }
 
+static inline void Part_sub_DllPCMenu_00000BB0_r(Unk_DllPCMenu_Work_00000BB0 * work) {
+    sub_DllPCMenu_00000190(work->m_0->m_c, 0);
+    work->m_28 = 0;
+}
 extern "C" s32 sub_DllPCMenu_00000BB0(Unk_DllPCMenu_this_00000BB0 *self, s32 state) {
     Unk_DllPCMenu_this_00000BB0 *self_c = self;
     Unk_DllPCMenu_Work_00000BB0 *work = self_c->m_28;
@@ -60,14 +64,12 @@ extern "C" s32 sub_DllPCMenu_00000BB0(Unk_DllPCMenu_this_00000BB0 *self, s32 sta
     case 2:
         sub_DllPCMenu_00000188(0xA001E, 0, -1, 0);
         OpenList(self_c);
-        sub_DllPCMenu_00000190(work->m_0->m_c, 0);
-        work->m_28 = 0;
+        Part_sub_DllPCMenu_00000BB0_r(work);
         return 8;
     case 3:
         sub_DllPCMenu_00000188(0xA001E, 0, -1, 0);
         sub_DllPCMenu_00001864(self_c);
-        sub_DllPCMenu_00000190(work->m_0->m_c, 0);
-        work->m_28 = 0;
+        Part_sub_DllPCMenu_00000BB0_r(work);
         return 8;
     case 4:
         return StartFade(self_c, param, 0xF, 1);
@@ -105,17 +107,29 @@ extern "C" s32 sub_DllPCMenu_00000BB0(Unk_DllPCMenu_this_00000BB0 *self, s32 sta
             sub_DllPCMenu_000001F8(0, 0, 0);
         } else {
             {
-                Unk_DllPCMenu_Param_00000BB0 *param = &self_c->m_4;
+                Unk_DllPCMenu_Param_00000BB0 *param_2 = &self_c->m_4;
                 void *heap = self_c->m_0;
                 Unk_DllPCMenu_Result_00000BB0 *result = sub_DllPCMenu_00000228(heap, sizeof(Unk_DllPCMenu_Result_00000BB0));
                 result->m_word = 0;
                 result->m_kind = 1;
-                param->m_20 = result;
+                param_2->m_20 = result;
             }
         }
         return StartFade(self_c, param, 0xC, 1);
     case 9:
+        sub_DllPCMenu_00000188(0xA001F, 0, -1, 0);
+        sub_DllPCMenu_00001410(work->m_0, 0);
+        sub_DllPCMenu_00001AE0(work->m_0, 0);
+        sub_DllPCMenu_00000190(work->m_0->m_c, 0);
+        work->m_c = 0;
+        return 6;
     case 12:
+        sub_DllPCMenu_00000188(0xA001F, 0, -1, 0);
+        sub_DllPCMenu_00001410(work->m_0, 0);
+        sub_DllPCMenu_00001AE0(work->m_0, 0);
+        sub_DllPCMenu_00000190(work->m_0->m_c, 0);
+        work->m_c = 0;
+        return 6;
     case 15:
         sub_DllPCMenu_00000188(0xA001F, 0, -1, 0);
         sub_DllPCMenu_00001410(work->m_0, 0);

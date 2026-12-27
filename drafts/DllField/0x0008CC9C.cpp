@@ -1,5 +1,6 @@
 //@flags: fpreg
 //! DllField:0x0008CC9C sub_DllField_0008CC9C
+#include "Vec3Op.h"
 #include "types.h"
 #include "DllField/Unk_DllField_flow_0008C0BC_A0.h"
 #include "DllField/Unk_DllField_FollowView.h"
@@ -129,7 +130,8 @@ extern "C" void sub_DllField_0008CC9C(Unk_DllField_flow_0008C0BC_A0 *self, f32 *
         return;
     }
     Vec3 delta;
-    delta.x = self->m_c.x - self->m_0.x;
+    Vec3Op copy = self->m_0;
+    delta.x = self->m_c.x - copy.x;
     delta.y = self->m_c.y - self->m_0.y;
     Vec3 speed;
     Vec3 local;
@@ -138,7 +140,7 @@ extern "C" void sub_DllField_0008CC9C(Unk_DllField_flow_0008C0BC_A0 *self, f32 *
     if (!(self->m_50)) {
         Vec3 limit = half;
         for (s32 i = 0; i < 3; i++) {
-            f32 p = delta.x * axes[i].x + delta.y * axes[i].y + delta.z * axes[i].z;
+            f32 p = delta.x * axes[i].x + delta.y * axes[i].y + axes[i].z * delta.z;
             (&local.x)[i] = p;
             p = __fabsf(p);
             if (p > (&limit.x)[i]) {
@@ -195,7 +197,7 @@ extern "C" void sub_DllField_0008CC9C(Unk_DllField_flow_0008C0BC_A0 *self, f32 *
         f32 r = Step((&step.x)[i], 0.0f, data_00581C1C, (&local.x)[i], time);
         sum.x += axes[i].x * r;
         sum.y += axes[i].y * r;
-        sum.z += axes[i].z * r;
+        sum.z += r * axes[i].z;
     }
     Add1(self->m_0.x, sum.x);
     Add1(self->m_0.y, sum.y);

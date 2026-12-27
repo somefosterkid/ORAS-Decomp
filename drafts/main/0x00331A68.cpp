@@ -20,10 +20,10 @@ extern "C" s32 sub_main_004C03EC(Unk_sub_00331A68_Reader *);
 static __forceinline void SetDefaults(Unk_sub_00331A68_Self *self, u32 i)
 {
     self->m_18->m_34[i].m_4 = 0x7F;
-    self->m_18->m_34[i].m_5 = 0;
     self->m_18->m_34[i].m_6 = 0;
-    self->m_18->m_34[i].m_7 = 0x40;
+    self->m_18->m_34[i].m_5 = 0;
     self->m_18->m_34[i].m_8 = 0;
+    self->m_18->m_34[i].m_7 = 0x40;
     u32 i_in = i;
     self->m_18->m_34[i_in].m_9 = 0;
 }

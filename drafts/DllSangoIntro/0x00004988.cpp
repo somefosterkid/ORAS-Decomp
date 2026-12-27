@@ -199,8 +199,8 @@ extern "C" s32 sub_DllSangoIntro_00004988(u8 *arg0) {
     desc.f28 = 1;
     desc.f2C = 0x02000000;
     desc.f30 = 0;
-    desc.f38 = 1;
     desc.f34 = 0;
+    desc.f38 = 1;
     desc.uv[0] = 0.0f;
     desc.uv[1] = 1.0f;
     desc.f48 = 0;

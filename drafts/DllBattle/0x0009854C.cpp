@@ -95,12 +95,11 @@ extern "C" void sub_DllBattle_0009854C(Unk_DllBattle_Panel9854C *self)
         } else if (sub_DllBattle_00001BA8(self->m_e8)) {
             u8 index = (u8)sub_DllBattle_00001BB0(self->m_e8);
             if (sub_DllBattle_000016D0(self->m_e8, index)) {
-                const Unk_DllBattle_Entry000DAE6C *entry = &data_DllBattle_000DAE6C[index];
-                self->m_f3 = entry->m_0;
-                if (entry->m_11 != 6) {
-                    self->m_dd = data_DllBattle_000DAF5C[entry->m_11].m_0;
+                self->m_f3 = (&data_DllBattle_000DAE6C[index])->m_0;
+                if ((&data_DllBattle_000DAE6C[index])->m_11 != 6) {
+                    self->m_dd = data_DllBattle_000DAF5C[(&data_DllBattle_000DAE6C[index])->m_11].m_0;
                 }
-                self->m_f2 = entry->m_e;
+                self->m_f2 = (&data_DllBattle_000DAE6C[index])->m_e;
                 ChangeState(self, 1, index == 9 ? 3 : 2);
             }
         } else if (!sub_DllBattle_00001BB8(self->m_e8)) {
@@ -129,7 +128,8 @@ extern "C" void sub_DllBattle_0009854C(Unk_DllBattle_Panel9854C *self)
         break;
     case 3:
         {
-            s32 mode = self->m_fb != 1;
+            s8 h0 = self->m_fb;
+            s32 mode = h0 != 1;
             if (self->m_fb != mode) {
                 self->m_fb = mode;
                 Unk_main_vtable_005DE89C *list = static_cast<Unk_main_vtable_005DE89C *>(*self->m_f4);

@@ -194,7 +194,8 @@ block_22:
         }
         temp_r0_5 = var_r1(temp_r2);
         arg0->m_59 = temp_r0_5;
-        if (!((u8)temp_r0_5 == temp_r5_3)) {
+        u8 h0 = (u8)temp_r0_5;
+        if (!(h0 == temp_r5_3)) {
             if (temp_r0_5 == 0x16) {
                 goto block_28;
             }

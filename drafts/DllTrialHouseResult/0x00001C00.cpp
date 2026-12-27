@@ -35,7 +35,7 @@ static __forceinline void * Call1(void * const &a0, const int &a1) { return sub_
 extern "C" void sub_DllTrialHouseResult_00001C00(Board *self, u8 type, s32 rank, Unk_DllTrialHouseResult_data_00001578 *data)
 {
     const MsgIds &ids = data_DllTrialHouseResult_00003000[rank];
-    s32 score = sub_DllTrialHouseResult_00000300(data, type, rank);
+    s32 score = sub_DllTrialHouseResult_00000300(data, 0x1B, rank);
     s32 kept = 0;
     sub_DllTrialHouseResult_000002B8(self->m_4, 0, score, 4, 0, 1);
     sub_DllTrialHouseResult_000002C0(self->m_4, 0, ids.m_0[1], 8, 0);
@@ -54,16 +54,19 @@ extern "C" void sub_DllTrialHouseResult_00001C00(Board *self, u8 type, s32 rank,
     }
     {
         Mon mon;
-        for (s32 i = 0; i < 4; i++) {
+        s32 i = 0;
+        while (i < 4) {
             sub_DllTrialHouseResult_00000310(data, type, rank, i, &mon.m_0.m_0, &mon.m_0.m_2, &mon.m_0.m_3);
             if (mon.m_0.m_0 == 0) {
                 sub_DllTrialHouseResult_000002B0(self->m_4, kept, ids.m_10[i], kept);
-                continue;
+                i++;
+            } else {
+                Slot *slot = &self->m_14[0][rank * 4 + i];
+                SetSlot(slot, mon, Call1(sub_DllTrialHouseResult_00000198(self->m_4, kept), ids.m_10[i]));
+                const s32 &k = 1;
+                sub_DllTrialHouseResult_000002B0(self->m_4, 0, ids.m_10[i], k);
+                i++;
             }
-            Slot *slot = &self->m_14[0][rank * 4 + i];
-            SetSlot(slot, mon, Call1(sub_DllTrialHouseResult_00000198(self->m_4, kept), ids.m_10[i]));
-            const s32 &k = 1;
-            sub_DllTrialHouseResult_000002B0(self->m_4, 0, ids.m_10[i], k);
         }
     }
 }

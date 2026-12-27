@@ -93,11 +93,12 @@ extern "C" u8 *sub_DllShinkaDemo_00000B84(u8 *, u8 *, s32, s32);
 extern "C" u8 *sub_DllShinkaDemo_00001688(u8 *, u8 *, s32, s32, s32, u8 *, s32, s32, s32, s32, s32);
 
 extern "C" void sub_DllShinkaDemo_00002038(Unk_DllShinkaDemo_flow_00002038_A0 *arg0, s32 arg1) {
-    if (M2C_FIELD(((u8 *)arg0), u8 **, 8) != 0) {
+    u8 * h8 = (u8 *)arg0;
+    if (M2C_FIELD((h8), u8 **, 8) != 0) {
         return;
     }
-    sub_DllShinkaDemo_00000618(((u8 *)arg0) + 0xC, 0x12E - (0x01000000 >> 0x18), 0x300000, 0x12E, 0x01000000);
-    s32 temp_r5 = M2C_FIELD(((u8 *)arg0), s32 *, 0x28);
+    sub_DllShinkaDemo_00000618((h8) + 0xC, 0x12E - (0x01000000 >> 0x18), 0x300000, 0x12E, 0x01000000);
+    s32 temp_r5 = M2C_FIELD((h8), s32 *, 0x28);
     u8 sp20[0x18];
     M2C_FIELD(sp20, s32 *, 0) = 0;
     M2C_FIELD(sp20, s32 *, 4) = 0;
@@ -108,41 +109,48 @@ extern "C" void sub_DllShinkaDemo_00002038(Unk_DllShinkaDemo_flow_00002038_A0 *a
     M2C_FIELD(sp20, u16 *, 0) = (u16)sub_DllShinkaDemo_00000620(temp_r5);
     M2C_FIELD(sp20, u8 *, 2) = (u8)sub_DllShinkaDemo_00000628(temp_r5);
     M2C_FIELD(sp20, u8 *, 3) = (u8)sub_DllShinkaDemo_00000630(temp_r5);
+    u8 * h7 = h8;
     M2C_FIELD(sp20, u8 *, 4) = (u8)sub_DllShinkaDemo_00000638(temp_r5);
     M2C_FIELD(sp20, s32 *, 8) = sub_DllShinkaDemo_00000640(temp_r5);
-    M2C_FIELD(sp20, u16 *, 12) = M2C_FIELD(M2C_FIELD(((u8 *)arg0), u8 **, 0x24), u16 *, 8);
+    M2C_FIELD(sp20, u16 *, 12) = M2C_FIELD(M2C_FIELD((h7), u8 **, 0x24), u16 *, 8);
     M2C_FIELD(sp20, u8 *, 14) = (u8)sub_DllShinkaDemo_00000628(temp_r5);
     M2C_FIELD(sp20, u8 *, 15) = (u8)sub_DllShinkaDemo_00000630(temp_r5);
+    u8 * h0 = h7;
     M2C_FIELD(sp20, u8 *, 16) = (u8)sub_DllShinkaDemo_00000638(temp_r5);
     M2C_FIELD(sp20, s32 *, 20) = sub_DllShinkaDemo_00000640(temp_r5);
-
     u8 *var_r6;
-    u8 *temp_r0 = sub_DllShinkaDemo_000001D0(0x10, M2C_FIELD(((u8 *)arg0), void **, 0x10));
+    u8 *temp_r0 = sub_DllShinkaDemo_000001D0(0x10, M2C_FIELD((h0), void **, 0x10));
+    u8 * h4 = temp_r0;
+    u8 * h5 = h7;
     if (temp_r0 == 0) {
         var_r6 = 0;
     } else {
-        var_r6 = temp_r0;
-        u8 *temp_r7 = ((u8 *)arg0) + 0xC;
-        void *sp1C = M2C_FIELD(((u8 *)arg0), void **, 0);
-        u8 *obj = M2C_FIELD(((u8 *)arg0), u8 **, 0x24);
+        var_r6 = h4;
+        u8 *temp_r7 = (h7) + 0xC;
+        void *sp1C = M2C_FIELD((h7), void **, 0);
+        u8 *obj = M2C_FIELD((h5), u8 **, 0x24);
         s32 temp_sl = sub_DllShinkaDemo_000001E8(M2C_FIELD(obj, s32 *, 0), M2C_FIELD(obj, s32 *, 4));
-        u8 *sp3C = sub_DllShinkaDemo_000001D0(0x90, M2C_FIELD(temp_r7, void **, 4));
+        u8 * h2 = temp_r7;
+        u8 * h1 = h2;
+        u8 *sp3C = sub_DllShinkaDemo_000001D0(0x90, M2C_FIELD(h1, void **, 4));
+        bool h6 = sp3C != 0;
         u8 *var_r0 = sp3C;
-        if (sp3C != 0) {
+        if (h6) {
             s32 temp_fp = sub_DllShinkaDemo_000001D8(sp1C);
             s32 sp38 = sub_DllShinkaDemo_00000648(sp1C);
             s32 temp_r2 = sub_DllShinkaDemo_00000650(sp1C);
-            var_r0 = sub_DllShinkaDemo_00001688(sp3C, temp_r7, temp_r2, sp38, temp_fp, sp20, temp_sl, (s32)M2C_FIELD(obj, u16 *, 8), arg1, (s32)M2C_FIELD(obj, s8 *, 0x12), (s32)M2C_FIELD(obj, s8 *, 0x10));
+            s32 h3 = temp_sl;
+            var_r0 = sub_DllShinkaDemo_00001688(sp3C, h2, temp_r2, sp38, temp_fp, sp20, (u16)h3, (s32)M2C_FIELD(obj, u16 *, 8), arg1, (s32)M2C_FIELD(obj, s8 *, 0x12), (s32)M2C_FIELD(obj, s8 *, 0x10));
         }
         M2C_FIELD(var_r6, u8 **, 0) = var_r0;
-        u8 *var_r0_2 = sub_DllShinkaDemo_000001D0(0x18, M2C_FIELD(temp_r7, void **, 4));
+        u8 *var_r0_2 = sub_DllShinkaDemo_000001D0(0x18, M2C_FIELD(h2, void **, 4));
         if (var_r0_2 != 0) {
             s32 temp_r8 = sub_DllShinkaDemo_00000648(sp1C);
-            var_r0_2 = sub_DllShinkaDemo_00000B84(var_r0_2, temp_r7, sub_DllShinkaDemo_00000540(M2C_FIELD(M2C_FIELD(var_r6, u8 **, 0), s32 *, 0x18), 1), temp_r8);
+            var_r0_2 = sub_DllShinkaDemo_00000B84(var_r0_2, h2, sub_DllShinkaDemo_00000540(M2C_FIELD(M2C_FIELD(var_r6, u8 **, 0), s32 *, 0x18), 1), temp_r8);
         }
         M2C_FIELD(var_r6, u8 **, 4) = var_r0_2;
         M2C_FIELD(var_r6, u8 *, 0xC) = (u8)M2C_FIELD(obj, u8 *, 0x11);
         M2C_FIELD(var_r6, u8 *, 0xD) = (u8)M2C_FIELD(obj, u8 *, 0x12);
     }
-    M2C_FIELD(((u8 *)arg0), u8 **, 8) = var_r6;
+    M2C_FIELD((h7), u8 **, 8) = var_r6;
 }

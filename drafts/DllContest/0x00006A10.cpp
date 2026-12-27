@@ -30,7 +30,7 @@ extern "C" int sub_DllContest_00006A10(Unk_ContestStepTask* t)
             {
                 const u8* *g_70 = &t_l->m_70;
                 const u8* p = (*g_70);
-                sub_DllContest_0000A244(t_l, t_l->m_18 + ids[p[0]], p[0], t_l->m_20);
+                sub_DllContest_0000A244(t_l, ids[p[0]] + t_l->m_18, p[0], t_l->m_20);
                 t_l->m_state++;
                 break;
             }

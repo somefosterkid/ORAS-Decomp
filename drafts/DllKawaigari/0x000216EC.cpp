@@ -91,24 +91,31 @@ extern "C" s32 sub_DllKawaigari_000216EC(s32 arg0, s32 arg1, s32 arg2, s32 arg3,
     s32 var_r0;
     temp_r5 = arg4;
     temp_ip = arg5;
+    s32 h0 = temp_ip;
+    s32 h5 = arg1;
     if ((arg6 != 0) && (arg7 != 0)) {
         if (((u32) (temp_r5 + 0x40000) > 0x80000U) || (temp_ip < -0x40000) || (temp_ip > 0x40000)) {
             var_r0 = -0x15;
             /* Duplicate return node #8. Try simplifying control flow for better match */
             return var_r0;
         }
-        temp_r0 = (temp_r5 * (arg3 - arg1)) + (((s32) (arg0 - arg2)) * temp_ip);
-        if (temp_r0 >= 0) {
-            var_r0_2 = arg2 + ((u32) (temp_r0 + 0x20000) >> 0x12);
+        s32 h1 = temp_ip * ((s32) (arg0 - arg2));
+        s32 h6 = arg3 - arg1;
+        temp_r0 = (temp_r5 * (h6)) + (h1);
+        s32 h4 = temp_r0;
+        if (h4 >= 0) {
+            var_r0_2 = arg2 + ((u32) (h4 + 0x20000) >> 0x12);
         } else {
-            var_r0_2 = arg2 - ((u32) (0x20000 - temp_r0) >> 0x12);
+            var_r0_2 = arg2 - ((u32) (0x20000 - h4) >> 0x12);
         }
         *arg6 = var_r0_2;
-        temp_r0_2 = (temp_ip * (arg1 - arg3)) + (((s32) (arg0 - arg2)) * temp_r5);
-        if (temp_r0_2 >= 0) {
-            var_r0_3 = arg3 + ((u32) (temp_r0_2 + 0x20000) >> 0x12);
+        temp_r0_2 = (h0 * (h5 - arg3)) + (((s32) (arg0 - arg2)) * temp_r5);
+        s32 h3 = temp_r0_2;
+        s32 h7 = h3;
+        if (h7 >= 0) {
+            var_r0_3 = arg3 + ((u32) (h7 + 0x20000) >> 0x12);
         } else {
-            var_r0_3 = arg3 - ((u32) (0x20000 - temp_r0_2) >> 0x12);
+            var_r0_3 = arg3 - ((u32) (0x20000 - h7) >> 0x12);
         }
         *arg7 = var_r0_3;
         return 0;

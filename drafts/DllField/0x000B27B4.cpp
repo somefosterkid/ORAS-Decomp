@@ -121,7 +121,7 @@ extern "C" void sub_DllField_000B27B4(u8 *arg0) {
         M2C_FIELD(temp_r6, s32 *, 0x14) = (s32) M2C_FIELD(sub_DllField_000002A8(), s32 *, 0x3C);
         s32 *p_data_DllField_0010AD88 = &data_DllField_0010AD88;
         M2C_FIELD(temp_r0_2, s32 **, 0) = p_data_DllField_0010AD88;
-        M2C_FIELD(temp_r0_2, s32 **, 0x38) = (s32 *) ((s32 *)((u8 *)(p_data_DllField_0010AD88) + 0x1C));
+        M2C_FIELD(temp_r0_2, s32 **, 0x38) = p_data_DllField_0010AD88 + 7;
         M2C_FIELD(temp_r0_2, s8 *, 0x50) = 0;
         { s32 *at = &M2C_FIELD(temp_r0_2, s32 *, 0x54); at[0]  = 0;
         at[1]  = 0;

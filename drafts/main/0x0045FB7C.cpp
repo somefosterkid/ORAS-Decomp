@@ -218,9 +218,8 @@ extern "C" PokemonParam *sub_main_0045FB7C(const Unk_PostmanPokeData *data, Unk_
     }
     if (data_self_self->m_69 != 0) {
         PersonalData *personal = new (heap_self) PersonalData(heap_self);
-        s32 kept = 0;
         PersonalData * personal_in = personal;
-        sub_main_001687C0(personal_in, data_self_self->m_species, kept);
+        sub_main_001687C0(personal_in, data_self_self->m_species, 0);
         sub_main_003B4A78(poke_self, sub_main_0016B6D4(personal, 0x15));
         delete personal;
     }

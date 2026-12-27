@@ -20,11 +20,13 @@ extern "C" int sub_DllContest_000085D8(Unk_ContestStepTask* t)
     switch (t->m_step) {
     case 0:
         if (*t->m_70 != t->m_54) {
-            for (u32 i = 0; i < t->m_count; i++) {
+            u32 i = 0;
+            while (i < t->m_count) {
                 u32 entry = t->m_68->m_CE9[t->m_first + i];
                 Unk_ContestStepEntry* e = &t->m_74[entry];
                 u32 flags = e->m_flags;
                 Part1(flags, e, t, i);
+                i++;
             }
         }
         t->m_step++;
@@ -35,17 +37,21 @@ extern "C" int sub_DllContest_000085D8(Unk_ContestStepTask* t)
         break;
     case 2:
         if (t->m_58 == 0) {
+            s32 h3 = 0x65;
             s = t->m_80;
-            sub_DllContest_00000238(s->m_C, 0x65, s->m_18);
+            sub_DllContest_00000238(s->m_C, h3, s->m_18);
             sub_DllContest_00000248(t->m_7C, s->m_18, 0);
         } else {
             for (u32 i = 0; i < t->m_count; i++) {
-                u32 entry = t->m_68->m_CE9[t->m_first + i];
+                Unk_ContestStepOwner * h2 = t->m_68;
+                u32 entry = h2->m_CE9[t->m_first + i];
                 Unk_ContestStepEntry* e = &t->m_74[entry];
                 u32 flags = e->m_flags;
                 if (!(flags & 0x4c)) {
+                    u32 h0 = t->m_base;
                     Unk_ContestStepEntry * e_in = e;
-                    t->m_6C->AddPoints(data_DllContest_00014000.m_slot[t->m_base + i], -e_in->m_C);
+                    s32 h1 = -e_in->m_C;
+                    t->m_6C->AddPoints(data_DllContest_00014000.m_slot[h0 + i], h1);
                     Unk_ContestStepEntry * e_in_2 = e;
                     e_in_2->m_C = 0;
                 }

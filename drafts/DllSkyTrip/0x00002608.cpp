@@ -40,6 +40,7 @@ extern "C" void sub_DllSkyTrip_00002608(Unk_DllSkyTrip_FlyerCamera *self)
 {
     if (self->m_4 != 1) {
     } else if (self->m_5 == 1 || self->m_5 == 2) {
+        f32 frame;
         self->m_18->vf18();
         f32 offsetZ = self->m_2c->m_c.z;
         f32 yaw = self->m_2c->m_28;
@@ -63,7 +64,7 @@ extern "C" void sub_DllSkyTrip_00002608(Unk_DllSkyTrip_FlyerCamera *self)
         rot.z *= toDeg;
         Mtx34 view;
         CameraViewMtx(&view, &pos, &rot);
-        f32 frame = self_in->m_2c->m_b4[0]->GetFrame(0);
+        frame = self_in->m_2c->m_b4[0]->GetFrame(0);
         f32 ratio = frame / self_in->m_2c->m_b4[0]->GetFrameMax(0);
         f32 edge = self_in->m_5 == 1 ? 0.5f : 0.25f;
         f32 rate = 1.0f;

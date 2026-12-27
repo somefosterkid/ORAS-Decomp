@@ -42,20 +42,21 @@ extern PssAssistTable data_DllPssAssistPower_00004000;
 extern s32 data_DllPssAssistPower_000042D4;
 
 extern "C" void sub_DllPssAssistPower_000018F4(u8 *arg0, u8 *arg1, u32 arg2, f32 arg_s0) {
+    u8 * h0 = arg1;
     s32 spC[21];
     PssAssistParam sp60;
+    u32 h1 = arg2;
     s32 var_r1;
     s32 var_r0;
     s32 var_r0_2;
-
     sub_DllPssAssistPower_00000500(&spC[0], &data_DllPssAssistPower_000042D4, 0x54);
-    spC[0] = M2C_FIELD(arg1, s32 *, 4);
+    spC[0] = M2C_FIELD(h0, s32 *, 4);
     spC[1] = sub_DllPssAssistPower_000004D8(arg0, 1);
-    spC[4] = arg2;
+    spC[4] = h1;
     M2C_FIELD(spC, f32 *, 0x1C) = arg_s0;
     M2C_FIELD(spC, u8 **, 0x44) = arg0 + 0x7C;
     spC[19] = M2C_FIELD(arg0, s32 *, 0x84);
-    var_r0 = sub_DllPssAssistPower_00000358(0xE0, M2C_FIELD(arg1, void **, 4));
+    var_r0 = sub_DllPssAssistPower_00000358(0xE0, M2C_FIELD(h0, void **, 4));
     if (var_r0 != 0) {
         var_r0 = sub_DllPssAssistPower_00000508(var_r0, &spC[0], 0);
     }
@@ -63,19 +64,19 @@ extern "C" void sub_DllPssAssistPower_000018F4(u8 *arg0, u8 *arg1, u32 arg2, f32
     sub_DllPssAssistPower_00000510(var_r0, 0);
     sp60.head = data_DllPssAssistPower_00004000.head;
     sp60.tail = data_DllPssAssistPower_00004000.tail;
-    sp60.count = (s32) (arg2 - 6);
+    sp60.count = (s32) ((s16)h1 - 6);
     if (M2C_FIELD(arg0, s32 *, 0x9C) != 0) {
-        if (arg2 > 6U) {
+        if (h1 > 6U) {
             M2C_FIELD(arg0, s8 *, 0x19E) = 0;
         }
         return;
     }
-    var_r0_2 = sub_DllPssAssistPower_00000358(0x30, M2C_FIELD(arg1, void **, 4));
+    var_r0_2 = sub_DllPssAssistPower_00000358(0x30, M2C_FIELD(h0, void **, 4));
     if (var_r0_2 != 0) {
-        var_r0_2 = sub_DllPssAssistPower_00000518(var_r0_2, M2C_FIELD(arg1, s32 *, 4), M2C_FIELD(arg0, s32 *, 0x58), &sp60.head.w[0], 0, 0, 0);
+        var_r0_2 = sub_DllPssAssistPower_00000518(var_r0_2, M2C_FIELD(h0, s32 *, 4), M2C_FIELD(arg0, s32 *, 0x58), &sp60.head.w[0], 0, 0, 0);
     }
     M2C_FIELD(arg0, s32 *, 0x9C) = var_r0_2;
-    if (arg2 <= 6U) {
+    if (h1 <= 6U) {
         var_r1 = 1;
     } else {
         var_r1 = 0;

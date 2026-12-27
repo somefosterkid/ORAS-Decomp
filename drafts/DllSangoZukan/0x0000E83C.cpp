@@ -48,7 +48,7 @@ static __forceinline bool TouchesFrame(void *panel) {
     return (y >= 0xd2 && x >= 0x118) || (y <= 0x1e && x >= 0x122);
 }
 
-static __forceinline bool ChangeZone(Unk_DllSangoZukan_vtable_00030F04 *self) {
+static __forceinline bool ChangeZone(Unk_DllSangoZukan_vtable_00030F04 * const &self) {
     if (self->m_149) {
         if (self->m_141) {
             if (self->m_144 == self->m_14c) {

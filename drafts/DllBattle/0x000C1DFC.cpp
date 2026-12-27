@@ -133,6 +133,7 @@ extern "C" void sub_DllBattle_000C1DFC(s32 arg0, s32 arg1, s32 arg2, u8 *arg3) {
     s32 var_r7;
     u8 *temp_ip;
     u8 *temp_r0_6;
+    u8 * h0 = arg3;
     if (sub_DllBattle_00071668(3U) == arg2) {
         sp8[0] = sub_DllBattle_0004F878(arg2);
         var_r8 = 0;
@@ -146,9 +147,10 @@ extern "C" void sub_DllBattle_000C1DFC(s32 arg0, s32 arg1, s32 arg2, u8 *arg3) {
             var_fp = 0;
         }
         sp0 = var_r0;
-        sp4 = arg3;
+        bool h1 = var_r0 <= 0U;
+        sp4 = h0;
         var_r8 = 0;
-        if (var_r0 <= 0U) {
+        if (h1) {
             goto block_21;
         }
 loop_5:
@@ -157,8 +159,8 @@ loop_5:
         if (temp_r0_2 != 0) {
             var_r7 = 0;
 loop_6:
-            temp_r0_3 = sub_DllBattle_0007CA20(sub_DllBattle_00061A04((sp8_at)[var_r8], (u8)var_r7));
-            if (sub_DllBattle_00050AB4(arg1, temp_r0_3) != 0xA) {
+            temp_r0_3 = sub_DllBattle_0007CA20(sub_DllBattle_00061A04((sp8_at)[var_r8], (u8)var_r7, 0));
+            if (sub_DllBattle_00050AB4(arg1, temp_r0_3, var_r7) != 0xA) {
                 temp_r0_4 = sub_DllBattle_00071668(5U);
                 var_r4 = 0;
                 if (!IsIndexValid(0, temp_r0_4)) {
@@ -197,7 +199,8 @@ block_14:
             goto block_21;
         }
         s32 arg1_in1 = arg1;
-        temp_r0_6 = sub_DllBattle_0006FCC0(arg1_in1, 0xA, arg2);
+        s32 h2 = arg1_in1;
+        temp_r0_6 = sub_DllBattle_0006FCC0(h2, 0xA, arg2);
         {
             s8 *at = &M2C_FIELD(temp_r0_6, s8 *, 0x11);
             *at = var_fp;

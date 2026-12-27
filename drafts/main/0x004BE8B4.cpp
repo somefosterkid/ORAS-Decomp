@@ -87,10 +87,11 @@ static inline u32 M2C_rev16(u32 x) { return ((x >> 8) & 0x00FF00FFU) | ((x << 8)
 
 
 extern "C" s32 sub_main_004BE8B4(u8 *arg0) {
+    int kHeldC = 0xC;
     u32 temp_r0;
-
+    s32 h0_0 = 0x19;
     s32 base = M2C_FIELD(arg0, s32 *, 0x34);
     temp_r0 = M2C_FIELD(arg0, u32 *, 0x2C);
-    int kHeldC = 0xC;
-    return base + (4 & (temp_r0 >> 8)) + ((kHeldC & (temp_r0 >> 2)) + ((((u32) (temp_r0 << 0x1C) >> 0x1E) * 0x14) + ((u32) (temp_r0 << 0x1E) >> 0x19)) + (8 & (temp_r0 >> 6)));
+    u32 h0_1 = ((u32) (temp_r0 << 0x1C) >> 0x1E) * 0x14;
+    return base + (4 & (temp_r0 >> 8)) + (((s8)kHeldC & (temp_r0 >> 2)) + ((h0_1) + ((u32) (temp_r0 << 0x1E) >> h0_0)) + (8 & (temp_r0 >> 6)));
 }

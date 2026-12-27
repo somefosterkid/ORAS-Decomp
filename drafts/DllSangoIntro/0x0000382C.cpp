@@ -34,7 +34,8 @@ static inline Unk_SI382C_Node *FindLast(Unk_DllBattle_Obj8 *set, u32 id)
 
 extern "C" void sub_DllSangoIntro_0000382C(Unk_DllSangoIntro_this_0000382C *self)
 {
-    self->m_44 = self->m_18->m_18->m_8;
+    Unk_DllSangoIntro_this_0000382C * h1 = self;
+    h1->m_44 = h1->m_18->m_18->m_8;
     Unk_SI382C_Heap *heap = sub_DllSangoIntro_00000608();
     self->m_70 = sub_DllSangoIntro_00000610(heap, self->m_14, self->m_6C, 1, 0);
     if (!(data_DllSangoIntro_0000AF00.m_C.m_0 & 1) && sub_DllSangoIntro_00000618(&data_DllSangoIntro_0000AF00.m_C) != 0) {
@@ -43,7 +44,8 @@ extern "C" void sub_DllSangoIntro_0000382C(Unk_DllSangoIntro_this_0000382C *self
         data_DllSangoIntro_0000AF34.m_rotation.Set(0.0f, 0.0f, 0.0f);
         sub_DllSangoIntro_00000620(&data_DllSangoIntro_0000AF00.m_C);
     }
-    self->m_74 = sub_DllSangoIntro_00000628(heap, self->m_70, 0x10, &data_DllSangoIntro_0000813C, 0x10, 0x12, &data_DllSangoIntro_0000AF34, 1, 0, 0);
+    Unk_DllSangoIntro_this_0000382C * h0 = self;
+    h0->m_74 = sub_DllSangoIntro_00000628(heap, h0->m_70, 0x10, &data_DllSangoIntro_0000813C, 0x10, 0x12, &data_DllSangoIntro_0000AF34, 1, 0, 0);
     s32 y = 0x10;
     const s32 *table = (const s32 *)&data_DllSangoIntro_00008050;
     for (u32 i = 0; i < 2; i++) {

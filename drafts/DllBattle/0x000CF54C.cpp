@@ -23,7 +23,7 @@ extern "C" void sub_DllBattle_000CF54C(u8 *param_1)
     u8 * param_1_t40 = param_1;
     u8 *param_1_s = param_1_t40;
     int iVar1;
-    undefined4 uVar2;
+    s32 uVar2;
     undefined4 *puVar3;
     uint uVar4;
     uint uVar5;

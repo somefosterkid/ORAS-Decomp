@@ -93,6 +93,8 @@ extern "C" s32 sub_main_004BB804(s32, u16, u8 *, s32);
 
 
 extern "C" void sub_main_004BBD24(u8 *arg0, s32 arg1, u8 *arg2, s32 arg3, s32 arg4, u8 *arg5) {
+    s32 temp_r1_2_c;
+    u32 h1;
     s32 h10 = arg3;
     u8 *arg0_c = arg0;
     s32 spC;
@@ -100,7 +102,6 @@ extern "C" void sub_main_004BBD24(u8 *arg0, s32 arg1, u8 *arg2, s32 arg3, s32 ar
     u32 sp8[2];
     s32 temp_ip;
     s32 temp_r1_2;
-    s32 temp_r1_2_c;
     s32 temp_r6;
     s32 var_r2;
     s32 var_r3;
@@ -119,12 +120,11 @@ extern "C" void sub_main_004BBD24(u8 *arg0, s32 arg1, u8 *arg2, s32 arg3, s32 ar
     sp0[0] = h10;
     sp0[1] = ahead + arg3;
     sub_main_0031E8A0(sp8, &sp0[0], M2C_FIELD(arg5, s32 *, 0x1C), 4);
-    u32 h1 = sp8[3];
-    u32 h11 = (u32) MULTU_HI(0xC0C0C0C1, sp8[1]) >> 8;
+    h1 = sp8[3];
     u8 * h3 = arg2;
     u32 h6 = h1;
     M2C_FIELD(h3, u32 *, 3) = h6;
-    var_r0 = h11;
+    var_r0 = (u32) MULTU_HI(0xC0C0C0C1, sp8[1]) >> 8;
     M2C_FIELD(h3, u32 *, 4) = var_r0;
     for (var_r4 = 0; var_r0 > var_r4; var_r4 += 1) {
         temp_r0 = M2C_FIELD(h3, u32 *, 0) + (var_r4 * 0x154);
@@ -140,7 +140,7 @@ extern "C" void sub_main_004BBD24(u8 *arg0, s32 arg1, u8 *arg2, s32 arg3, s32 ar
             M2C_FIELD(temp_r0, s16 *, 0x22) = 0;
             temp_r0_2 = (u8 *) (_ZN10ModelColorC1Ev(__aeabi_vec_ctor_nocookie_nodtor(temp_r0 + 0x24, _ZN10ModelColorC1Ev, 4, 0xB) + 0x2C) + 4);
             M2C_FIELD(temp_r0_2, s8 *, 0x90) = 0;
-            const s32 &k = 4;
+            const s32 &k = 0;
             const s32 &k_2 = 0x100;
             temp_r0_3 = (u8 *) (__aeabi_vec_ctor_nocookie_nodtor(__aeabi_vec_ctor_nocookie_nodtor(temp_r0_2 + 0x94, sub_main_0031E8DC, 0x18, 3) + 0x48, _ZN10ModelColorC1Ev, k, k_2) - 0x130);
             u8 *part = temp_r0_3 + 0x13C;

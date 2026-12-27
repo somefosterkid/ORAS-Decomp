@@ -98,7 +98,8 @@ extern "C" u32 sub_DllBattle_00025C6C(Unk_DllBattle_Flow25C6C *flow, Unk_DllBatt
     Unk_DllBattle_Mon25C6C *attacker = GetMon(flow, cmd->m_4);
     Unk_DllBattle_Mon25C6C *target = GetMon(flow, cmd->m_5);
     sub_DllBattle_0006F9A0(flow, cmd->m_8, attacker, buf);
-    sub_DllBattle_0006F5B4(flow->m_1260);
+    Unk_DllBattle_MonList25C6C * h0 = flow->m_1260;
+    sub_DllBattle_0006F5B4(h0);
     sub_DllBattle_0006F5B4(flow->m_1268);
     sub_DllBattle_0006F3F4(flow->m_1268, target);
     flow->m_1268->m_71 = 1;
@@ -107,8 +108,9 @@ extern "C" u32 sub_DllBattle_00025C6C(Unk_DllBattle_Flow25C6C *flow, Unk_DllBatt
         Step1(flow);
         if (!IsAllRemoved(flow->m_1268)) {
             sub_DllBattle_00069694(flow, buf, attacker, flow->m_1268);
+            Unk_DllBattle_Set25C6C * h2 = &flow->m_4360;
             sub_DllBattle_000265B4(flow, buf, attacker, flow->m_1268, &flow->m_4360);
-            sub_DllBattle_00069250(flow, buf, attacker, flow->m_1268, &flow->m_4360);
+            sub_DllBattle_00069250(flow, buf, attacker, flow->m_1268, h2);
             sub_DllBattle_000690C4(flow, buf, attacker, flow->m_1268);
             if (IsAllRemoved(flow->m_1268)) {
                 return 0;
@@ -117,11 +119,13 @@ extern "C" u32 sub_DllBattle_00025C6C(Unk_DllBattle_Flow25C6C *flow, Unk_DllBatt
             x = flow->m_DB4->raw.x;
             y = flow->m_DB4->raw.y;
             z = flow->m_DB4->raw.z;
+            Unk_DllBattle_MonList25C6C * h1 = flow->m_1268;
             ClearRec(flow->m_DB4);
-            SetupRec(rec, flow->m_1268, entries, attacker);
-            flow->m_DB4->f.m_2 = cmd->m_6;
+            SetupRec(rec, h1, entries, attacker);
+            Unk_DllBattle_Rec25C6C * h3 = flow->m_DB4;
+            h3->f.m_2 = cmd->m_6;
             flow->m_DB4->f.m_4 = 1;
-            sub_DllBattle_00068D64(flow, buf, attacker, flow->m_1268, &flow->m_4360, 1);
+            sub_DllBattle_00068D64(flow, buf, attacker, flow->m_1268, h2, 1);
             u32 result = flow->m_DB4->f.m_5_0;
             rec->raw.x = x;
             rec->raw.y = y;

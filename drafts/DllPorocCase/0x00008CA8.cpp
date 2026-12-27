@@ -11,7 +11,7 @@ typedef unsigned long long ulonglong; typedef long long longlong; typedef unsign
 extern "C" int sub_DllPorocCase_00000224(int, int, int, int);
 extern "C" int sub_DllPorocCase_000004DC(int);
 extern "C" int sub_DllPorocCase_00000544(...);
-extern "C" undefined4 sub_DllPorocCase_00000584(void);
+extern "C" u32 sub_DllPorocCase_00000584 ( void);
 extern "C" int sub_DllPorocCase_0000058C(int, int, int);
 extern "C" int sub_DllPorocCase_000009EC(int, int);
 extern "C" void sub_DllPorocCase_00009474(int param_1,uint param_2);

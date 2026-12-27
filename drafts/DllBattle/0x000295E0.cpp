@@ -47,7 +47,8 @@ extern "C" void sub_DllBattle_000295E0(Unk_DllBattle_000295E0_Obj *obj, u8 value
     for (u32 i = 0; i < 11; i++) {
         if (IsUsed(obj, i)) {
             for (u32 j = 0; j < obj->m_count[i]; j++) {
-                if (obj->m_list[i][j] == value) {
+                bool h0 = obj->m_list[i][j] == value;
+                if (h0) {
                     for (; j < 9; j++) {
                         obj->m_list[i][j] = obj->m_list[i][j + 1];
                     }

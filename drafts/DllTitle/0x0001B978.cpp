@@ -141,12 +141,15 @@ extern "C" bool sub_DllTitle_0001B978(MoLive::StreamBuffer *self, const u8 **dat
 {
     u32 size = Front(self->m_2C).m_ptr->m_size;
     MoLive::SpanPair spans;
-    if (!GetSpans(self->m_4, spans, size)) {
+    u32 h1 = size;
+    u32 h4 = h1;
+    if (!GetSpans(self->m_4, spans, h4)) {
         *data = spans.m_first.m_begin;
     } else {
-        Bytes &joined = self->m_54;
+        MoLive::StreamBuffer * h0 = self;
+        Bytes &joined = h0->m_54;
         u8 zero = 0;
-        if (!Resize(joined, size, zero)) {
+        if (!Resize(joined, h4, zero)) {
             return false;
         }
         u32 first = spans.m_first.Size();
@@ -155,7 +158,10 @@ extern "C" bool sub_DllTitle_0001B978(MoLive::StreamBuffer *self, const u8 **dat
         sub_DllTitle_000001A8(self->m_54.m_data + first, spans.m_second.m_begin, second);
         *data = self->m_54.m_data;
     }
-    *outSize = size;
-    self->m_64 = self->m_64 >= size ? self->m_64 : size;
+    *outSize = h4;
+    u32 h2 = h4;
+    bool h5 = self->m_64 >= h2;
+    s32 h3 = h5 ? self->m_64 : h2;
+    self->m_64 = h3;
     return true;
 }

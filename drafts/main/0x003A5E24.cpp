@@ -11,10 +11,10 @@ extern "C" u64 sub_main_0013EB2C(u64 *param_1, u32 param_2, u64 param_3, u32 par
 //! 0x003A5E24 sub_main_003A5E24
 extern "C" u64 * sub_main_003A5E24(u64 *param_1, u32 param_2, u64 param_3)
 {
-    int kHeld0 = 0;
+    u8 kHeld0 = 0;
     *param_1 = kHeld0;
-    s32 k_2 = 0x12;
     s32 k = 0x12;
+    s32 k_2 = 0x12;
     u64 scaled = param_3 * 1000000000ULL;
     u64* a_97 = &scaled;
     

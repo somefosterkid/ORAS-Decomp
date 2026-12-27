@@ -104,29 +104,33 @@ extern "C" void sub_DllSparring_0000EA6C(u8 *arg0, s32 arg1) {
     u8 *temp_r5;
     var_r4 = 0;
     s32 arg1_t19 = arg1;
-    temp_r7 = arg0_c97_s + (arg1_t19 * 0x1B4);
+    u8 * h4 = arg0_c97_s;
+    temp_r7 = h4 + (arg1_t19 * 0x1B4);
     do {
         temp_r0 = temp_r7 + (var_r4 * 0x28);
         if (*temp_r0 != 0) {
             *temp_r0 = 0;
         }
-        temp_r5 = M2C_FIELD(arg0_c97_s, u8 **, 0x6D0);
+        temp_r5 = M2C_FIELD(h4, u8 **, 0x6D0);
         const s32 &k = 0;
-        if (sub_DllSparring_00000698(M2C_FIELD(temp_r5, s32 *, 4), k, M2C_FIELD((&data_DllSparring_0001855C + (var_r4 * 4)), s32 *, 0)) != 0) {
+        s32 h0 = var_r4 * 4;
+        if (sub_DllSparring_00000698(M2C_FIELD(temp_r5, s32 *, 4), k, M2C_FIELD((&data_DllSparring_0001855C + (h0)), s32 *, 0)) != 0) {
             const s32 &k_3 = 0;
-            sub_DllSparring_000002E8(M2C_FIELD(temp_r5, void **, 4), 0, M2C_FIELD((&data_DllSparring_0001855C + (var_r4 * 4)), s32 *, 0), k_3);
+            s32 h3 = h0;
+            sub_DllSparring_000002E8(M2C_FIELD(temp_r5, void **, 4), 0, M2C_FIELD((&data_DllSparring_0001855C + (h3)), s32 *, 0), k_3);
         }
         var_r4 += 1;
     } while (var_r4 < 8);
     var_r4_2 = 0;
     do {
-        if (sub_DllSparring_0000AEC4(M2C_FIELD(arg0_c97_s, s32 *, 0x6D8), 1, arg1) != 0) {
+        if (sub_DllSparring_0000AEC4(M2C_FIELD(h4, s32 *, 0x6D8), 1, arg1) != 0) {
             s32 val = 4;
-            sub_DllSparring_000002E8(M2C_FIELD(M2C_FIELD(arg0_c97_s, u8 **, 0x6D0), void **, 4), 0, M2C_FIELD(&data_DllSparring_000185B8, s32 *, var_r4_2 * val), 0);
+            sub_DllSparring_000002E8(M2C_FIELD(M2C_FIELD(h4, u8 **, 0x6D0), void **, 4), 0, M2C_FIELD(&data_DllSparring_000185B8, s32 *, var_r4_2 * val), 0);
         }
+        u8 * h2 = arg0_c97 + arg1;
         temp_r0_2 = var_r4_2 * 7;
         var_r4_2 += 1;
-        M2C_FIELD((arg0_c97 + arg1), s8 *, 0x6E0) = 0;
+        M2C_FIELD((h2), s8 *, 0x6E0) = 0;
         M2C_FIELD((temp_r7 + (temp_r0_2 * 4)), s32 *, 0x140) = 0;
     } while (var_r4_2 < 3);
 }

@@ -4,7 +4,7 @@
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
-#include "DllBattle/Unk_DllBattle_struct_00005E64_A1.h"
+#include "DllBattle/Unk_DllBattle_PokeParam.h"
 #include "DllBattle/Unk_DllBattle_this_0000CBE0.h"
 #include "Unk_main_vtable_005DF560.h"
 /*
@@ -86,20 +86,21 @@ template <class T, class U> static inline T M2C_bitcast(U x) { return sizeof(T) 
 
 
 extern "C" extern void sub_DllBattle_000003A8(u32 a, u32 b, u32 c);
-extern "C" s32 sub_DllBattle_00075DB4(Unk_DllBattle_struct_00005E64_A1 *self, u32);
+extern "C" s32 sub_DllBattle_00075DB4(Unk_DllBattle_PokeParam *self, u32);
 extern "C" u32 sub_DllBattle_000795DC(...);
 extern "C" s32 sub_DllBattle_0007969C(...);
-extern "C" u16 sub_DllBattle_00079A5C(Unk_DllBattle_struct_00005E64_A1 *self, s32);
-extern "C" u32 sub_DllBattle_0007A934(Unk_DllBattle_struct_00005E64_A1 *self, u32);
+extern "C" u16 sub_DllBattle_00079A5C(Unk_DllBattle_PokeParam *self, s32);
+extern "C" u32 sub_DllBattle_0007A934(Unk_DllBattle_PokeParam *self, u32);
 
 
 extern "C" s32 sub_DllBattle_000797F8(Unk_DllBattle_this_0000CBE0 * self, Unk_main_vtable_005DF560 * arg3, Unk_main_vtable_005DF560 * arg1, u8 * arg2) {
-    Unk_main_vtable_005DF560 *arg1_s = arg3;
+    Unk_main_vtable_005DF560 * h0 = arg3;
+    Unk_main_vtable_005DF560 *arg1_s = h0;
     Unk_DllBattle_this_0000CBE0 *self_c = self;
     u8 sp0[8];
     s32 sp8;
-    Unk_DllBattle_struct_00005E64_A1 *temp_r7_2;
-    Unk_DllBattle_struct_00005E64_A1 *temp_r7_2_c;
+    Unk_DllBattle_PokeParam *temp_r7_2;
+    Unk_DllBattle_PokeParam *temp_r7_2_c;
     s32 temp_r0;
     s32 temp_r2;
     s32 temp_r7;
@@ -111,7 +112,7 @@ extern "C" s32 sub_DllBattle_000797F8(Unk_DllBattle_this_0000CBE0 * self, Unk_ma
     u8 temp_r4;
     u8 *temp_r4_2;
     u8 *var_r1;
-    if (sub_DllBattle_00075DB4((Unk_DllBattle_struct_00005E64_A1 *) arg1_s, 7U) != 0) {
+    if (sub_DllBattle_00075DB4((Unk_DllBattle_PokeParam *) arg1_s, 7U) != 0) {
         {
             return 5;
         }
@@ -135,11 +136,13 @@ block_3:
 loop_4:
         temp_r4 = sp0[var_r5];
         temp_r7 = M2C_FIELD(self_c, s32 *, 8);
-        if (!((u32) temp_r4 < 0x18U)) {
+        u8 h1 = temp_r4;
+        if (!((u32) h1 < 0x18U)) {
             sub_DllBattle_000003A8(0U, 0U, 0U);
         }
         temp_r4_2 = (u8 *) (temp_r7 + (temp_r4 * 4));
-        if (M2C_FIELD(temp_r4_2, Unk_DllBattle_struct_00005E64_A1 **, 0x84) == 0) {
+        u8 * h5 = temp_r4_2;
+        if (M2C_FIELD(h5, Unk_DllBattle_PokeParam **, 0x84) == 0) {
             goto block_15;
 block_8:
             temp_r0_3 = (u8 *) ((u32) (temp_r0 << 0x17) >> 0x1A);
@@ -149,7 +152,8 @@ block_8:
                     u8 * rc = M2C_FIELD(var_r1, u8 **, 0x88);
                     var_r1 = rc;
                 }
-                var_hi = temp_r0_3 > (u8 *)var_r1;
+                u8 * h4 = var_r1;
+                var_hi = temp_r0_3 > (u8 *)h4;
             }
             if (!var_hi) {
                 goto block_3;
@@ -164,7 +168,7 @@ block_8:
 block_15:
             sub_DllBattle_000003A8(0U, 0U, 0U);
         }
-        temp_r7_2 = M2C_FIELD(temp_r4_2, Unk_DllBattle_struct_00005E64_A1 **, 0x84);
+        temp_r7_2 = M2C_FIELD(h5, Unk_DllBattle_PokeParam **, 0x84);
         temp_r7_2_c = temp_r7_2;
         {
             u16 rc = (u16) sub_DllBattle_0007A934(temp_r7_2_c, 0x11U);
@@ -179,50 +183,56 @@ block_15:
             }
             goto block_34;
 block_20:
-            Unk_DllBattle_struct_00005E64_A1 * val = (Unk_DllBattle_struct_00005E64_A1 *) arg1_s;
+            Unk_DllBattle_PokeParam * val = (Unk_DllBattle_PokeParam *) arg1_s;
             if (sub_DllBattle_0007A934(val, 0x11U) == 0x17) {
                 goto block_34;
             }
             {
                 *arg2 = temp_r7_2_c->m_19;
-                M2C_FIELD(arg3, u16 *, 0) = temp_r4_3;
+                M2C_FIELD(h0, u16 *, 0) = temp_r4_3;
                 return 0;
             }
         }
-        { Unk_DllBattle_struct_00005E64_A1 * ld0 = (Unk_DllBattle_struct_00005E64_A1 *) arg1_s; s32 ld1 = (s32) M2C_FIELD(self_c, u8 **, 0x40); s32 rc = (s32) sub_DllBattle_00079A5C(ld0, ld1); sp8 = rc; }
+        {
+            Unk_DllBattle_PokeParam * ld0 = (Unk_DllBattle_PokeParam *) arg1_s;
+            s32 ld1 = (s32) M2C_FIELD(self_c, u8 **, 0x40);
+            s32 rc = (s32) sub_DllBattle_00079A5C(ld0, ld1);
+            sp8 = rc;
+        }
         if (M2C_FIELD(M2C_FIELD(self_c, u8 **, 0x40), s32 *, 0x27C) != 0) {
             {
                 *arg2 = temp_r7_2_c->m_19;
-                M2C_FIELD(arg3, u16 *, 0) = temp_r4_3;
+                M2C_FIELD(h0, u16 *, 0) = temp_r4_3;
                 return 0;
             }
         }
         if (M2C_FIELD(arg1_s, s32 *, 0x98) & 7) {
             {
                 *arg2 = temp_r7_2_c->m_19;
-                M2C_FIELD(arg3, u16 *, 0) = temp_r4_3;
+                M2C_FIELD(h0, u16 *, 0) = temp_r4_3;
                 return 0;
             }
         }
         if (M2C_FIELD(arg1_s, s32 *, 0x70) & 7) {
             {
                 *arg2 = temp_r7_2_c->m_19;
-                M2C_FIELD(arg3, u16 *, 0) = temp_r4_3;
+                M2C_FIELD(h0, u16 *, 0) = temp_r4_3;
                 return 0;
             }
         }
         if (((sp8 - 0x100) - 0x16) == 0) {
             {
                 *arg2 = temp_r7_2_c->m_19;
-                M2C_FIELD(arg3, u16 *, 0) = temp_r4_3;
+                M2C_FIELD(h0, u16 *, 0) = temp_r4_3;
                 return 0;
             }
         }
-        if (sub_DllBattle_0007A934((Unk_DllBattle_struct_00005E64_A1 *) arg1_s, 0x11U) != 0x1A) {
-            if (sub_DllBattle_00075DB4((Unk_DllBattle_struct_00005E64_A1 *) arg1_s, 2U) != 0) {
+        if (sub_DllBattle_0007A934((Unk_DllBattle_PokeParam *) arg1_s, 0x11U) != 0x1A) {
+            if (sub_DllBattle_00075DB4((Unk_DllBattle_PokeParam *) arg1_s, 2U) != 0) {
                 goto block_34;
             }
-            if (M2C_FIELD(arg1_s, s32 *, 0x94) & 7) {
+            u32 h2 = M2C_FIELD(arg1_s, s32 *, 0x94);
+            if (h2 & 7) {
                 goto block_34;
             }
             if (M2C_FIELD(arg1_s, s32 *, 0x9C) & 7) {
@@ -231,19 +241,19 @@ block_20:
             if (((sp8 - 0x200) - 0x1D) != 0) {
                 {
                     *arg2 = temp_r7_2_c->m_19;
-                    M2C_FIELD(arg3, u16 *, 0) = temp_r4_3;
+                    M2C_FIELD(h0, u16 *, 0) = temp_r4_3;
                     return 0;
                 }
             }
             goto block_34;
             int kHeld8 = 8;
 block_32:
-            Unk_main_vtable_005DF560 * arg1_in = arg3;
-            if (sub_DllBattle_00075DB4((Unk_DllBattle_struct_00005E64_A1 *) arg1_in, 8U) == 0) {
+            Unk_main_vtable_005DF560 * arg1_in = h0;
+            if (sub_DllBattle_00075DB4((Unk_DllBattle_PokeParam *) arg1_in, 8U) == 0) {
                 goto block_34;
             }
             *arg2 = temp_r7_2_c->m_19;
-            M2C_FIELD(arg3, u16 *, 0) = temp_r4_3;
+            M2C_FIELD(h0, u16 *, 0) = temp_r4_3;
             return 0;
         }
 block_34:
@@ -254,15 +264,16 @@ block_34:
     }
     if (M2C_FIELD(arg1, s32 *, 0x74) & 7) {
         {
-            *arg2 = arg1->m_19;
-            M2C_FIELD(arg3, u16 *, 0) = 0U;
+            s32 h3 = arg1->m_19;
+            *arg2 = h3;
+            M2C_FIELD(h0, u16 *, 0) = 0U;
             return 3;
         }
     }
     if (M2C_FIELD(arg1, s32 *, 0x3C) & 7) {
         {
             *arg2 = arg1->m_19;
-            M2C_FIELD(arg3, u16 *, 0) = 0U;
+            M2C_FIELD(h0, u16 *, 0) = 0U;
             return 3;
         }
     }
@@ -272,7 +283,7 @@ block_34:
         }
     }
     *arg2 = arg1->m_19;
-    M2C_FIELD(arg3, u16 *, 0) = 0U;
+    M2C_FIELD(h0, u16 *, 0) = 0U;
     return 3;
     return 5;
 }

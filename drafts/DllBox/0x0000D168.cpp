@@ -48,8 +48,6 @@ template <class T, class U> static inline T M2C_bitcast(U x) { return sizeof(T) 
 #define M2C_PREFETCH(addr) (0)
 #define M2C_PREFETCH_STORE(addr) (0)
 
-static inline u32 M2C_ror(u32 x, u32 s) { return (x >> (s & 31)) | (x << ((32 - s) & 31)); }
-static inline u32 M2C_rev16(u32 x) { return ((x >> 8) & 0x00FF00FFU) | ((x << 8) & 0xFF00FF00U); }
 #define GLUE_F64(a, b) (0.0)
 #define MULT_HI(a, b) ((s32) (((s64) (s32) (a) * (s32) (b)) >> 32))
 #define MULTU_HI(a, b) ((u32) (((u64) (u32) (a) * (u32) (b)) >> 32))
@@ -110,13 +108,14 @@ extern s32 data_DllBox_000204F8;
 
 static __forceinline void Part1(u8 *val_1) { M2C_FIELD ( val_1 , s32 * , 0x558 ) = 0 ; }
 extern "C" s32 sub_DllBox_0000D168(u8 *arg0, u32 arg1) {
+    u8 *arg0_s = arg0;
     s32 var_r4;
     u8 *temp_r4;
     u8 *temp_r5;
     u8 *temp_r6;
     u8 *temp_r6_2;
-    temp_r4 = M2C_FIELD(arg0, u8 **, 0x50);
-    temp_r6 = arg0 + 4;
+    temp_r4 = M2C_FIELD(arg0_s, u8 **, 0x50);
+    temp_r6 = arg0_s + 4;
     switch (arg1) {
     case 0:
         goto sw0_0;
@@ -166,9 +165,9 @@ sw0_1:
     void * held1 = M2C_FIELD(M2C_FIELD(temp_r4, u8 **, 0), void **, 4);
     sub_DllBox_000001B8(held1, 2, 0x24F, 0);
     sub_DllBox_00010FFC(M2C_FIELD(temp_r4, u8 **, 0), temp_r4 + 8, M2C_FIELD(temp_r6, u8 *, 0x1E), 0);
-    u8 * arg2_0 = M2C_FIELD(arg0, u8 **, 0x50);
+    u8 * arg2_0 = M2C_FIELD(arg0_s, u8 **, 0x50);
     s32 ret = 0xC;
-    M2C_FIELD(arg0, s32 *, 0x40) = 0x2A;
+    M2C_FIELD(arg0_s, s32 *, 0x40) = 0x2A;
     Part1(arg2_0);
     return ret;
 sw0_2:
@@ -176,7 +175,7 @@ sw0_2:
         sub_DllBox_000001B8(M2C_FIELD(M2C_FIELD(temp_r4, u8 **, 0), void **, 4), 2, 0x24F, 0);
     }
     sub_DllBox_00010FFC(M2C_FIELD(temp_r4, u8 **, 0), temp_r4 + 8, M2C_FIELD(temp_r6, u8 *, 0x1E), 0);
-    M2C_FIELD(arg0, s32 *, 0x40) = 0x54;
+    M2C_FIELD(arg0_s, s32 *, 0x40) = 0x54;
     goto block_28;
 sw0_3:
     s32 val = M2C_FIELD(temp_r4, s32 *, 0x520);
@@ -184,8 +183,9 @@ sw0_3:
     u8 val_3 = M2C_FIELD(temp_r6, u8 *, 0x1E);
     sub_DllBox_000132B4(temp_r4 + 0x400 + 0x104, val, val_2, val_3);
     u8 *arg0_4 = arg0 + 0x4;
+    u32 h0 = (u32) M2C_FIELD(arg0_4, u8 *, 0x1E);
     temp_r6_2 = M2C_FIELD(arg0_4, u8 **, 0x4C);
-    if (!((u32) M2C_FIELD(arg0_4, u8 *, 0x1E) >= 0x1EU)) {
+    if (!(h0 >= 0x1EU)) {
         if (M2C_FIELD((arg0_4), u16 *, 0x20) != 0xFF) {
             goto block_25;
         }
@@ -200,7 +200,7 @@ block_27:
         sub_DllBox_000001B8(M2C_FIELD(M2C_FIELD(temp_r4, u8 **, 0), void **, 4), 2, 0x24F, 0);
         {
             s32 *at = &M2C_FIELD(arg0, s32 *, 0x40);
-            *at = 0xD;
+            *at = 0x0;
         }
 block_28:
         M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x50), s32 *, 0x558) = 0xC;
@@ -225,7 +225,7 @@ block_28:
     const s32 &k = 0;
     const s32 &k_2 = 0;
     const s32 &k_3 = 8;
-    const s32 &k_4 = 0;
+    const s32 &k_4 = 1;
     s32 ret_2 = 2;
     sub_DllBox_000002E8(k, k_2, k_3, k_4);
     M2C_FIELD(arg0, s32 *, 0x44) = 2;

@@ -148,8 +148,8 @@ static __forceinline void Locate(Unk_DllField_0009C264_Self *self, Unk_DllField_
         return;
     }
     if (query->v10(&from, 0, &hit, 0, 0, 0)) {
-        self->m_E8 = 1;
         self->m_140 = hit;
+        self->m_E8 = 1;
     } else if (self->m_E8 == 0) {
         sub_DllField_00000330(0, 0, 0);
     }
@@ -214,7 +214,7 @@ extern "C" int sub_DllField_0009C264(Unk_DllField_0009C264_Self *self, int wait)
         case 2:
             if (!(sub_DllField_00004AB0(self->m_60->m_1C->m_20) && (self->m_174 == 0 || self->m_174->GetA4() != 0))) {
                 sub_DllField_00078764(self, 0);
-                break;
+                return 0;
             } else {
                 sub_DllField_0007A9A8(self->m_164);
                 sub_DllField_000793A0(self, self->m_178);
@@ -265,13 +265,14 @@ extern "C" int sub_DllField_0009C264(Unk_DllField_0009C264_Self *self, int wait)
                 sub_DllField_00078764(self, 0);
                 Unk_DllField_0009C264_Sound *sound = self->m_60->m_54;
                 Unk_DllField_0009C264_Flags *flags = self->m_60->m_1C->m_17C;
-                Unk_DllField_0009C264_Id *id = self->m_60->m_1C->m_1C;
+                Unk_DllField_0009C264_Id *id_2 = self->m_60->m_1C->m_1C;
+                Unk_DllField_0009C264_Sound * sound_in = sound;
                 if (flags->m_0 != 0) {
-                    sub_DllField_00004B30(sound, self->m_4, id->m_2C, id->m_30);
+                    sub_DllField_00004B30(sound_in, self->m_4, id_2->m_2C, id_2->m_30);
                     flags->m_0 = 0;
                     sub_DllField_00004B38(self->m_60->m_1C->m_1F0);
                 } else {
-                    sub_DllField_00004B40(sound, self->m_4, id->m_2C, id->m_30);
+                    sub_DllField_00004B40(sound_in, self->m_4, id_2->m_2C, id_2->m_30);
                 }
                 flags->m_1 = 0;
                 sub_DllField_00004B08(self->m_60->m_1C->m_20, 1);

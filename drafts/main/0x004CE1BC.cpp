@@ -103,7 +103,10 @@ static __forceinline Unk_0039C3DC_Params *GetParams(Unk_0039C3DC_Item *item)
 
 extern "C" bool sub_main_004CE1BC(u8 *self)
 {
-    u8 *self_s = self;
+    s32 h4 = 0x8C;
+    u8 * h1 = self;
+    u8 h0;
+    u8 *self_s = h1;
     u8 *models = M2C_FIELD(self, u8 **, 0x88);
     u8 **it = M2C_FIELD(models, u8 ***, 4);
     u8 **end = M2C_FIELD(models, u8 ***, 8);
@@ -112,7 +115,8 @@ extern "C" bool sub_main_004CE1BC(u8 *self)
         s8 ok = 1;
         s8 *pred = &ok;
         for (s32 i = 0; i < M2C_FIELD(model, s32 *, 0x224); ++i) {
-            sub_main_00305948(&pred, M2C_FIELD(model, u8 ***, 0x22C)[i]);
+            u8 * h3 = model;
+            sub_main_00305948(&pred, M2C_FIELD(h3, u8 ***, 0x22C)[i]);
         }
         s32 teq;
         teq = ok ^ 1;
@@ -120,17 +124,19 @@ extern "C" bool sub_main_004CE1BC(u8 *self)
             return false;
         }
     }
-    Unk_0039C3DC_List *list = M2C_FIELD(self_s, Unk_0039C3DC_List **, 0x8C);
+    Unk_0039C3DC_List *list = M2C_FIELD(self_s, Unk_0039C3DC_List **, h4);
     Unk_0039C3DC_Item **p = list->m_begin;
     Unk_0039C3DC_Item **last = list->m_end;
-    for (; p != last; ++p) {
+    for (; last != p; ++p) {
         Unk_0039C3DC_Item *item = *p;
         Unk_0039C3DC_Params *prm = GetParams(item);
         if (prm && prm->m_04 != 0.0f) {
-            if (M2C_FIELD(prm, u8 *, 0x14) != 0) {
+            h0 = M2C_FIELD(prm, u8 *, 0x14);
+            if (h0 != 0) {
                 return false;
             }
-            if (!IsInside((f32)M2C_FIELD(prm, s32 *, 0x18), M2C_FIELD(item, f32 *, 0x164) - (f32)M2C_FIELD(prm, s32 *, 0x1C) - 1.0f)) {
+            f32 h2 = 1.0f;
+            if (!IsInside((f32)M2C_FIELD(prm, s32 *, 0x18), M2C_FIELD(item, f32 *, 0x164) - (f32)M2C_FIELD(prm, s32 *, 0x1C) - h2)) {
                 return false;
             }
         }

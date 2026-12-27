@@ -19,21 +19,22 @@ extern "C" void sub_main_0039771C(u8 *param_1)
     u8* param_1_c79;
     Unk_main_flow_00144C08_A1 *pUVar1;
     param_1_c79 = param_1;
+    u8 * h0 = param_1_c79 + 0xfc;
     Unk_main_vtable_005E1930 * val = (Unk_main_vtable_005E1930 *)(param_1_c79 + 0x84);
     pUVar1 = (Unk_main_flow_00144C08_A1 *)sub_main_0017A428();
     _ZN9Unk_Mtx34aSERKS_(val,pUVar1);
     {
-        uint *src = (uint *)(param_1_c79 + 0xE8);
         uint t[3];
-        t[0] = src[0];
-        t[1] = src[1];
-        t[2] = src[2];
+        uint h1 = ((uint *)(param_1_c79 + 0xE8))[2];
+        t[0] = ((uint *)(param_1_c79 + 0xE8))[0];
+        t[1] = ((uint *)(param_1_c79 + 0xE8))[1];
+        t[2] = h1;
         *(uint *)(param_1_c79 + 0x84) = t[0];
         *(uint *)(param_1_c79 + 0x98) = t[1];
         *(uint *)(param_1_c79 + 0xac) = t[2];
         uint flags = *(uint *)(param_1_c79 + 0xe4);
         if ((flags & 4) != 0) {
-            float held2 = *(float *)(param_1_c79 + 0xfc);
+            float held2 = *(float *)(h0);
             float *held = (float *)(param_1_c79 + 0xf4);
             float held0 = held[0];
             float held1 = held[1];

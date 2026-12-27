@@ -84,6 +84,7 @@ template <class T, class U> static inline T M2C_bitcast(U x) { return sizeof(T) 
 #define M2C_TAS_B(a) (0)
 
 
+#include "ContestRec218.h"
 extern "C" u8 **sub_DllContestOhirome_00000190(u32 size, void* heap);
 extern "C" void sub_DllContestOhirome_000001D8(u8 **, int);
 extern "C" s32 sub_DllContestOhirome_000001E0(u8 **);
@@ -98,14 +99,8 @@ extern "C" u8 **sub_DllContestOhirome_00000220(...);
 extern "C" u8 **sub_DllContestOhirome_00000228(u8 **);
 extern "C" s32 sub_DllContestOhirome_00000230(void);
 extern "C" s32 sub_DllContestOhirome_00000238(u8 *, void *, s32);
-static inline void TwinHeld(u8 ** temp_r0, int kHeld)
-{
-    if (temp_r0 != 0) {
-        sub_DllContestOhirome_000001D8(temp_r0, kHeld);
-    }
-}
 
-static __forceinline void Part1(u8 *obj1, u8 **temp_r0_1) { { u8 * * * at_0 = & M2C_FIELD ( obj1 , u8 * * * , 0xCDC ) ; * at_0 = temp_r0_1 ; } sub_DllContestOhirome_000001E0 ( temp_r0_1 ) ; }
+static __forceinline void Part1(void *mem_1, u8 *obj1) { u8 **temp_r0; temp_r0 = reinterpret_cast < u8 * * > ( new ( mem_1 ) ContestRec218 ) ; M2C_FIELD ( obj1 , u8 * * * , 0xCDC ) = temp_r0 ; sub_DllContestOhirome_000001E0 ( temp_r0 ) ; }
 extern "C" void sub_DllContestOhirome_000009EC(u8 *arg0, void *arg1, s32 arg2) {
     u32 var_r5;
     u8 **temp_r0;
@@ -119,12 +114,9 @@ extern "C" void sub_DllContestOhirome_000009EC(u8 *arg0, void *arg1, s32 arg2) {
     u8 **var_r0_7;
     u8 **var_r0_8;
     u8 *temp_r1;
-    s32 arg2_l = arg2;
     void *heap = arg1;
-    temp_r0 = sub_DllContestOhirome_00000190(0x218, arg1);
-    TwinHeld(temp_r0, 536);
-    s32 flags = arg2_l;
-    Part1(arg0, temp_r0);
+    void *mem = sub_DllContestOhirome_00000190(sizeof(ContestRec218), arg1);
+    Part1(mem, arg0);
     sub_DllContestOhirome_000001E8(0x52, 0x52, M2C_FIELD((arg0 + 0xC00), s32 *, 0xDC) + 8);
     var_r5 = 0;
     do {
@@ -138,7 +130,10 @@ extern "C" void sub_DllContestOhirome_000009EC(u8 *arg0, void *arg1, s32 arg2) {
     } while (var_r5 < 2U);
     var_r0_2 = sub_DllContestOhirome_00000190(0x214, heap);
     if (var_r0_2 != 0) {
-        var_r0_2 = sub_DllContestOhirome_000001F8(var_r0_2, M2C_FIELD(M2C_FIELD(arg0, u8 **, 0xCF4), s32 *, 0x30), 0, 0);
+        {
+            u8 * c31_0 = M2C_FIELD(arg0, u8 **, 0xCF4);
+            var_r0_2 = sub_DllContestOhirome_000001F8(var_r0_2, M2C_FIELD(c31_0, s32 *, 0x30), 0, 0);
+        }
     }
     M2C_FIELD(arg0, u8 ***, 0xCC8) = var_r0_2;
     M2C_FIELD(arg0, s8 *, 0xCF0) = 0;
@@ -192,5 +187,5 @@ extern "C" void sub_DllContestOhirome_000009EC(u8 *arg0, void *arg1, s32 arg2) {
     M2C_FIELD(arg0, u8 ***, 0xCEC) = var_r0_8;
     sub_DllContestOhirome_00000230();
     M2C_FIELD(arg0, s32 *, 0x888) = (s32) M2C_FIELD(M2C_FIELD(arg0, u8 **, 0xCF4), s32 *, 0xA4);
-    sub_DllContestOhirome_00000238(arg0, heap, flags);
+    sub_DllContestOhirome_00000238(arg0, heap, arg2);
 }

@@ -17,28 +17,27 @@ extern "C" int sub_DllBattle_00001DE0(...);
 //! DllBattle:0x000A0DF8 sub_DllBattle_000A0DF8
 extern "C" void sub_DllBattle_000A0DF8(int *param_1,uint *param_2)
 {
-  int*param_1_c = param_1;
-  undefined4 uVar1;
-  uint uVar2;
-  uint uVar3;
-  int iVar4;
-  uint uVar5;
-  
+    undefined4 uVar1;
+    uint uVar2;
+    uint uVar3;
+    int iVar4;
+    uint uVar5;
     param_1[0x38] = param_2[3];
     memcpy(param_1 + 0x35, param_2, 3 * sizeof(uint));
-  uVar2 = *param_2;
-  uint uVar2_s = uVar2;
-  iVar4 = param_1[3];
-  if (param_1[8] == 0) {
-    sub_DllBattle_000003A8(0, 0, 0);
-  }
-  uVar1 = (**(code **)(*(int *)param_1_c[8] + 0x30))((int *)param_1_c[8]);
-  uVar1 = sub_DllBattle_00001DB0(uVar1,uVar2 & 0xffff,iVar4);
-  sub_DllBattle_00001630(param_1_c + 1,param_1_c[0x3a],6,uVar2_s,iVar4);
-  sub_DllBattle_00001DE0(1 + param_1_c,param_1_c[0x3a],0xc,uVar2_s,iVar4);
-  (**(code **)(*param_1_c + 0x14))(param_1_c,param_1_c[0x3a],10,uVar1,3,1,1);
-  uVar1 = sub_DllBattle_00000518(param_1_c[0x3a],0x23);
-  sub_DllBattle_00001DB8(param_1_c[0x33],0,uVar2_s,uVar1,0,0);
-  return;
+    uVar2 = *param_2;
+    int*param_1_c = param_1;
+    uint uVar2_s = uVar2;
+    iVar4 = param_1[3];
+    if (param_1[8] == 0) {
+        sub_DllBattle_000003A8(0, 0, 0);
+    }
+    uVar1 = (**(code **)(*(int *)param_1_c[8] + 0x30))((int *)param_1_c[8]);
+    uVar1 = sub_DllBattle_00001DB0(uVar1,uVar2 & 0xffff,iVar4);
+    sub_DllBattle_00001630(param_1_c + 1,param_1_c[0x3a],6,uVar2_s,iVar4);
+    sub_DllBattle_00001DE0(1 + param_1_c,param_1_c[0x3a],0xc,uVar2_s,iVar4);
+    (**(code **)(*param_1_c + 0x14))(param_1_c,param_1_c[0x3a],10,uVar1,3,1,1);
+    uVar1 = sub_DllBattle_00000518(param_1_c[0x3a],0x23);
+    sub_DllBattle_00001DB8(param_1_c[0x33],0,uVar2_s,uVar1,0,0);
+    return;
 }
 

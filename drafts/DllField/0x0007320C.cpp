@@ -122,6 +122,7 @@ static __forceinline f32 Step1(u8 *arg0, Unk_Rec12_DllField_000735FC &rec_8, Unk
     return var_s1;
 }
 extern "C" void sub_DllField_0007320C(u8 *arg0) {
+    int k0;
     Unk_Rec12_DllField_000735FC rec_8;
     s32 sp14;
     Unk_Rec12_DllField_000735FC rec_20;
@@ -129,6 +130,7 @@ extern "C" void sub_DllField_0007320C(u8 *arg0) {
     f32 temp_s16;
     f32 temp_s16_c;
     f32 temp_s17;
+    s32 temp_r1_2;
     f32 temp_s18;
     f32 temp_s19;
     f32 temp_s1;
@@ -137,7 +139,6 @@ extern "C" void sub_DllField_0007320C(u8 *arg0) {
     f32 var_s16;
     f32 var_s17;
     f32 var_s1;
-    s32 temp_r1_2;
     s32 var_r0;
     u16 temp_r1;
     u8 *temp_r0;
@@ -182,21 +183,29 @@ block_10:
         temp_r0_3 = sub_DllField_00001300(M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x10), void **, 0xA8));
         temp_r0_3_c = temp_r0_3;
         temp_s18 = M2C_FIELD(temp_r0_3_c, f32 *, 0x28);
-        { s32 arg1_2 = 4; temp_s19 = M2C_FIELD((temp_r0_3_c + 0x28), f32 *, arg1_2); }
+        {
+            s32 arg1_2 = 4;
+            temp_s19 = M2C_FIELD((temp_r0_3_c + 0x28), f32 *, arg1_2);
+        }
         temp_r0_4 = M2C_FIELD(arg0, u8 **, 0xC);
         if (M2C_FIELD(M2C_FIELD(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, u8 **, 0xC), u8 **, 0x60), u8 **, 0x1C), u8 **, 0x2C), u8 *, 0xA) == 0) {
             goto block_25;
         }
         sub_DllField_000E5DD0(temp_r0_4, &twinVec[0], &twinVec[1]);
         temp_r0_5 = sub_DllField_00001300(M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x10), void **, 0xA8));
-        temp_s1 = M2C_FIELD(temp_r0_5, f32 *, 0x48);
-        rec_20.m_0 = ((temp_s1 * twinVec[0]) - (temp_s1 * 0.5f)) + (temp_s18 + var_s16);
+        f32 h1 = 0.5f;
+        f32 h0 = M2C_FIELD(temp_r0_5, f32 *, 0x90);
+        f32 h3 = twinVec[0];
+        temp_s1 = h0;
+        f32 h4 = h1;
+        rec_20.m_0 = ((temp_s1 * h3) - (temp_s1 * h4)) + (temp_s18 + var_s16);
         temp_s1_2 = M2C_FIELD((temp_r0_5 + 0x48), f32 *, 4);
-        rec_20.m_4 = (temp_s19 + var_s17) - ((temp_s1_2 * twinVec[1]) - (temp_s1_2 * 0.5f));
+        rec_20.m_4 = (temp_s19 + var_s17) - ((temp_s1_2 * twinVec[1]) - (h1 * temp_s1_2));
 block_12:
         var_s1 = Step1(arg0, rec_8, rec_20);
         if (!(M2C_BITWISE(u32, var_s1) <= 0xC1F00000U)) {
-            rec_8.m_4 = -30.0f;
+            f32 h2 = -30.0f;
+            rec_8.m_4 = h2;
         } else {
             if (!(M2C_BITWISE(s32, var_s1) <= 0x41F00000)) {
                 var_s1 = 30.0f;
@@ -215,7 +224,7 @@ block_23:
     {
         int k2 = 0;
         int k1 = 0xB;
-        int k0 = 2;
+        k0 = 2;
         sub_DllField_0007412C(M2C_FIELD(arg0, u8 **, 0x10), k0, k1, k2);
     }
     return;

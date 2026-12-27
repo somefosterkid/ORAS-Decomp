@@ -1,3 +1,4 @@
+//@flags: fpreg
 //! DllField:0x00076004 sub_DllField_00076004
 #include "types.h"
 #include "Vec3.h"
@@ -24,29 +25,36 @@ extern "C" void sub_DllField_00090314(FieldMoveQuery *query, FieldMoveGrid *grid
 
 static __forceinline f32 Abs(f32 v)
 {
-    return !(v < 0.0f) ? v : -v;
+    f32 v_s = v;
+    return !(v < 0.0f) ? v_s : -v_s;
 }
 
 extern "C" s32 sub_DllField_00076004(Unk_DllField_00062C58_Owner *owner, FieldMoveActor *actor, Unk_DllField_00076004_World *world,
                                       const Vec3 *pos, FieldMoveQuery *start, s32 moveDir, s32 baseDir, f32 *outX, f32 *outZ,
                                       u32 *outFlags, const Vec3 *move)
 {
+    Unk_DllField_00076004_World *world_s = world;
     FieldMoveQuery query;
     FieldMoveQuery next;
+    FieldMoveQuery * start_l = start;
     f32 startX, startZ;
+    FieldMoveMapData * h4 = world_s->m_10C;
     u32 sideKind;
     f32 posX, oldX, oldZ, posZ;
-    sub_DllField_00090314(&query, world->m_10C->m_7C, world->m_10C);
+    
+    sub_DllField_00090314(&query, (world->m_10C)->m_7C, h4);
     sub_DllField_0008F6EC(&next, world->m_10C->m_7C, world->m_10C);
-    sub_DllField_0008345C(start, &startZ, &startX);
+    sub_DllField_0008345C(start_l, &startZ, &startX);
     sub_DllField_00089C18(&query, pos);
-    sub_DllField_0008345C(&query, &posX, &posZ);
+    f32 *posX_at = &posX;
+    sub_DllField_0008345C(&query, posX_at, &posZ);
     if (!sub_DllField_0008E904(&query)) {
         sub_DllField_00000420(0, 0, 0);
     }
     sub_DllField_0008345C(&query, &oldX, &oldZ);
     s32 baseX = sub_DllField_00000E18(baseDir) * 18;
-    s32 baseZ = sub_DllField_00000E20(baseDir) * 18;
+    u32 h2 = sub_DllField_00000E20(baseDir);
+    s32 baseZ = h2 * 18;
     for (u32 i = 0; i < 2; i++) {
         u32 flags = 0;
         s32 dir = sub_DllField_000020D8(moveDir, i * 4);
@@ -79,10 +87,8 @@ extern "C" s32 sub_DllField_00076004(Unk_DllField_00062C58_Owner *owner, FieldMo
                 }
                 if (dx >= 0 && dx <= 0) {
                     continue;
-                } else if (dx >= 0) {
-                    side = 3;
                 } else {
-                    side = 2;
+                    side = dx >= 0 ? 3 : 2;
                 }
                 sub_DllField_00089C18(&query, pos);
                 if (!sub_DllField_00080090(&query, (f32)dx, 0.0f)) {
@@ -117,21 +123,25 @@ extern "C" s32 sub_DllField_00076004(Unk_DllField_00062C58_Owner *owner, FieldMo
         }
         bool useX = false;
         bool useZ = false;
-        if (dx != baseX || !(hit[0])) {
+        if (baseX != dx || !(hit[0])) {
         } else if (Abs(move->x + (f32)baseX) > Abs((f32)baseX)) {
+            f32 h3 = move->x;
             f32 diff = oldX - startX;
-            if (move->x * diff > 0.0f && Abs(diff) >= Abs(move->x)) {
+            if (h3 * diff > 0.0f && Abs(diff) >= Abs(move->x)) {
                 if (Abs(oldX - posX) < Abs(*outX)) {
                     useX = true;
                 }
             }
         }
-        if (dz == baseZ && hit[1]) {
+        if (baseZ == dz && hit[1]) {
             if (Abs(move->z + (f32)baseZ) > Abs((f32)baseZ)) {
                 f32 diff = oldZ - startZ;
-                if (move->z * diff > 0.0f && Abs(diff) >= Abs(move->z)) {
-                    if (Abs(oldZ - posZ) < Abs(*outZ)) {
-                        useZ = true;
+                f32 h0 = diff;
+                if (move->z * h0 > 0.0f) {
+                    if (Abs(h0) >= Abs(move->z)) {
+                        if (Abs((oldZ - posZ)) < Abs(*outZ)) {
+                            useZ = true;
+                        }
                     }
                 }
             }

@@ -16,10 +16,10 @@ extern "C" int sub_DllBattle_00001C68(int, float *, int);
 extern "C" void sub_DllBattle_0005CCDC(int *, int, int);
 extern "C" void sub_DllBattle_000616C4(...);
 extern "C" void sub_DllBattle_000626B4(int *, float *, float *, int);
-extern "C" void sub_DllBattle_0008B8EC(undefined4 param_1,int *param_2,u8 *param_3)
+extern "C" void sub_DllBattle_0008B8EC(s8 param_1,int *param_2,u8 *param_3)
 {
     Vec3 *at_1;
-    s8 param_1_c = param_1;
+    u8 param_1_c = param_1;
     int iVar1;
     void *pvVar2;
     Vec3 fStack_50;
@@ -38,10 +38,13 @@ extern "C" void sub_DllBattle_0008B8EC(undefined4 param_1,int *param_2,u8 *param
     if (aiStack_18[0] != 0 && (iVar1 = (**(code **)(*param_2 + 0x170))(param_2), iVar1 != 0)) {
         fStack_38.z = -fStack_38.z;
         fStack_2c.z = -fStack_2c.z;
-        sub_DllBattle_0005CCDC(param_2,1,0);
-        sub_DllBattle_000626B4(param_2,(float *)&fStack_50.x,(float *)&fStack_44.x,0);
+        int * h1 = param_2;
+        sub_DllBattle_0005CCDC(h1,1,0);
+        sub_DllBattle_000626B4(h1,(float *)&fStack_50.x,(float *)&fStack_44.x,0);
         fStack_50.x = fStack_50.x + fStack_38.x;
-        fStack_50.y = fStack_50.y + fStack_38.y;
+        f32 h4 = fStack_50.y + fStack_38.y;
+        f32 h6 = h4;
+        fStack_50.y = h6;
         fStack_50.z = fStack_50.z + fStack_38.z;
         fStack_44.x = fStack_44.x + fStack_2c.x;
         fStack_44.y = fStack_44.y + fStack_2c.y;
@@ -63,15 +66,19 @@ extern "C" void sub_DllBattle_0008B8EC(undefined4 param_1,int *param_2,u8 *param
         return;
     }
     *(Vec3 *)(param_2 + 0x82) = fStack_50;
+    Vec3 h0 = fStack_44;
     {
         at_1 = (Vec3 *)(param_2 + 0x8e);
-        *at_1 = fStack_44;
+        *at_1 = h0;
     }
-    int * param_2_in = param_2;
-    *(undefined1 *)(param_2_in + 0x94) = 1;
-    if (fStack_20 == 0.0) {
+    param_2 = param_2;
+    f32 h3 = 0.0;
+    undefined1 * h5 = (undefined1 *)(param_2 + 0x94);
+    bool h2 = fStack_20 == h3;
+    *h5 = 0;
+    if (h2) {
     } else {
-        sub_DllBattle_00000C48(param_2_in[0x7d]);
+        sub_DllBattle_00000C48(param_2[0x7d]);
     }
 }
 

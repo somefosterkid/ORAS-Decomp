@@ -57,11 +57,13 @@ extern "C" int sub_DllField_000990C4(Unk_DllField_Obj990C4 *self) {
     Unk_DllField_Info990C4 *info = sub_DllField_00004230(self->m_00);
     Unk_DllField_Hit990C4 hits[16];
     __aeabi_vec_ctor_nocookie_nodtor(hits, (void *)sub_DllField_000152F4, sizeof(Unk_DllField_Hit990C4), 16);
+    void * h9 = self->m_18->m_0C;
+    f32 h1 = 1.0f;
     Unk_DllField_Src990C4 *src = self->m_20;
     u32 out[2];
     Unk_F36Pair34 pair;
     Vec3 v;
-    v.Set(self->m_40.m_00 * (1.0f / 18.0f), sub_DllField_000013F8(self->m_18->m_0C) * (1.0f / 18.0f), self->m_40.m_08 * (1.0f / 18.0f));
+    v.Set(self->m_40.m_00 * (1.0f / 18.0f), sub_DllField_000013F8(h9) * (1.0f / 18.0f), self->m_40.m_08 * (h1 / 18.0f));
     sub_DllField_0008F6EC(&pair, src->m_7C, src);
     sub_DllField_0007F470(&pair, &v);
     sub_DllField_00004260(self->m_18->m_0C, &pair, hits);
@@ -80,14 +82,16 @@ extern "C" int sub_DllField_000990C4(Unk_DllField_Obj990C4 *self) {
         }
         break;
     case 2:
-        switch (self->m_18->m_24) {
+        Unk_DllField_Mdl990C4 * h7 = self->m_18;
+        switch (h7->m_24) {
         case 0x10:
         case 0x11:
         case 0x12:
         case 0x13:
             break;
         default:
-            switch (sub_DllField_00004268(kind)) {
+            void * h10 = kind;
+            switch (sub_DllField_00004268(h10)) {
             case 0x24:
             case 0x25:
             case 0x2b:
@@ -102,7 +106,9 @@ extern "C" int sub_DllField_000990C4(Unk_DllField_Obj990C4 *self) {
         return 0;
     }
     if (!ok) {
-        sub_DllField_00000330(0, 0, 0);
+        s32 h0 = 0;
+        s32 h4 = h0;
+        sub_DllField_00000330(0, h4, 0);
         return 0;
     }
     u32 val = self->m_3C;
@@ -110,15 +116,17 @@ extern "C" int sub_DllField_000990C4(Unk_DllField_Obj990C4 *self) {
         u16 key = self->m_32;
         Unk_DllField_Ent990C4 *ent = Lookup(self, key);
         s32 n = 0;
+        void * h3 = self->m_00;
         if (mode == 2) {
             n = 2;
         }
-        if (sub_DllField_00004278(self->m_00)) {
+        if (sub_DllField_00004278(h3)) {
             n++;
         }
         val = ent->m_04[n];
-        if (val == 0) {
-            sub_DllField_00000330(0, 0, 0);
+        if ((s16)val == 0) {
+            s32 h2 = 0;
+            sub_DllField_00000330(h2, (u8)h2, h2);
             val = 1;
         }
     }
@@ -129,15 +137,19 @@ extern "C" int sub_DllField_000990C4(Unk_DllField_Obj990C4 *self) {
     int res = sub_DllField_0007DA40(self, kind);
     if (res != 6) {
         sub_DllField_00004270(self->m_00, ctx, kind);
-        Unk_DllField_Holder7DA *holder = ctx->m_1C;
+        Unk_DllField_Ctx7DA * h8 = ctx;
+        Unk_DllField_Holder7DA *holder = h8->m_1C;
         u32 a98 = info->m_98;
-        f32 a4 = info->m_A4;
+        Unk_DllField_Info990C4 * h5 = info;
+        f32 a4 = h5->m_A4;
         int r = Find(a98, &out[0], &rec, &out[1], owner, res, self->m_32, self->m_34, a4, holder->m_00 + 0x13648, sub_DllField_00004278(self->m_00) != 0);
         if (rec.m_04) {
-            rec.m_04 = self->m_38;
+            s8 h11 = self->m_38;
+            rec.m_04 = h11;
         }
         if (r == 1) {
-            sub_DllField_0007D340(self, mode, &rec, &self->m_40, kind, val, out[0], out[1], self->m_36);
+            u32 h6 = out[1];
+            sub_DllField_0007D340(self, mode, &rec, &self->m_40, kind, val, out[0], h6, self->m_36);
             return 1;
         }
     }

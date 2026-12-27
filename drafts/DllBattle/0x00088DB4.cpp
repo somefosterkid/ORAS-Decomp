@@ -102,7 +102,8 @@ extern "C" s32 sub_DllBattle_00088DB4(s32 arg0, s32 arg1, u8 *arg2, s32 arg3, u8
     }
     var_r0 = 0;
     do {
-        if (M2C_FIELD(((u8 *)(&data_DllBattle_000DC7B4) + (var_r0 * 6)), u16 *, 0) == arg0_s) {
+        u8 * h1 = (u8 *)(&data_DllBattle_000DC7B4) + (var_r0 * 6);
+        if (M2C_FIELD((h1), u16 *, 0) == arg0_s) {
             if (!(var_r6 == 0)) {
                 var_ip = M2C_FIELD(((s32 *)((u8 *)(&data_DllBattle_000DC7B4) + (var_r0 * 6))), u16 *, 4);
             } else {
@@ -115,12 +116,13 @@ extern "C" s32 sub_DllBattle_00088DB4(s32 arg0, s32 arg1, u8 *arg2, s32 arg3, u8
                 return 0;
             }
             M2C_FIELD(arg4, u16 *, 0) = var_ip;
-            s16 val = (u16) ((M2C_FIELD(arg4, u16 *, 2) & ~0x7F) | 2);
+            u16 h2 = M2C_FIELD(arg4, u16 *, 2);
+            s16 val = (u16) ((h2 & ~0x7F) | 2);
             M2C_FIELD(arg4, s16 *, 2) = ((u16) (val & ~0x3F80));
             {
                 u16 temp_r0_in = ((u16) (val & ~0x3F80));
                 if (!((u32) ((u32) (temp_r0_in << 0x12) >> 0x19) >= 8U)) {
-                    s8 ahead = M2C_FIELD(arg2, s8 *, 0x19);
+                    u8 ahead = M2C_FIELD(arg2, s8 *, 0x19);
                     M2C_FIELD(arg4, s16 *, 2) = ROTATE_RIGHT(ROTATE_RIGHT(temp_r0_in, 0xE) + 0x02000000, 0x12);
                     M2C_FIELD(((0x1FC & (temp_r0_in >> 5)) + arg2), s32 *, 4) = (s32) ahead;
                 }
@@ -160,7 +162,10 @@ block_16:
 block_20:
     return 0;
 block_21:
-    { s32 rc = sub_DllBattle_00077808(arg1); temp_r0_3 = rc; }
+    {
+        s32 rc = sub_DllBattle_00077808(arg1);
+        temp_r0_3 = rc;
+    }
     temp_r1 = M2C_FIELD(arg4, s16 *, 2);
     if (!((u32) ((u32) (temp_r1 << 0x12) >> 0x19) >= 8U)) {
         M2C_FIELD(arg4, s16 *, 2) = ROTATE_RIGHT(ROTATE_RIGHT(temp_r1, 0xE) + 0x02000000, 0x12);
@@ -171,10 +176,11 @@ block_21:
         goto block_25;
 block_23:
         temp_r0_4 = M2C_FIELD(arg4, s16 *, 2);
+        u16 h0 = temp_r0_4;
         if (!((u32) ((u32) (temp_r0_4 << 0x12) >> 0x19) >= 8U)) {
             M2C_FIELD(arg4, s16 *, 2) = ROTATE_RIGHT(ROTATE_RIGHT(temp_r0_4, 0xE) + 0x02000000, 0x12);
             {
-                s32 *at_4 = &M2C_FIELD(((0x1FC & (temp_r0_4 >> 5)) + arg4), s32 *, 4);
+                s32 *at_4 = &M2C_FIELD(((0x1FC & (h0 >> 5)) + arg4), s32 *, 4);
                 *at_4 = 0x49;
             }
         }

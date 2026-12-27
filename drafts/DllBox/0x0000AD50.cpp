@@ -98,14 +98,16 @@ extern "C" s32 sub_DllBox_0000AD50(u8 *arg0) {
     u8 *temp_r6;
     s32 ret;
     u8 * part_in;
-    temp_r5 = arg0 + 4;
+    u8 * h3 = arg0 + 4;
+    temp_r5 = h3;
     temp_r6 = M2C_FIELD(arg0, u8 **, 0x50);
     temp_r0 = sub_DllBox_000002A0(M2C_FIELD(M2C_FIELD(temp_r6, u8 **, 4), void **, 0x18));
     if (temp_r0 == 1) {
         return 0x3C;
     } else if (temp_r0 == 4) {
         temp_r0_2 = M2C_FIELD(arg0, u8 **, 0x50);
-        Piece1(temp_r0_2, M2C_FIELD(temp_r0_2, s32 *, 0x520), M2C_FIELD(temp_r5, s16 *, 0x20), M2C_FIELD(temp_r5, u8 *, 0x1E));
+        u8 * h4 = temp_r0_2;
+        Piece1(h4, M2C_FIELD(h4, s32 *, 0x520), M2C_FIELD(temp_r5, s16 *, 0x20), M2C_FIELD(temp_r5, u8 *, 0x1E));
         if (sub_DllBox_00000180(M2C_FIELD(temp_r6, s32 *, 0x520)) != 0) {
             /* Duplicate return node #9. Try simplifying control flow for better match */
             u8 * v_50 = M2C_FIELD(arg0, u8 **, 0x50);
@@ -115,14 +117,17 @@ extern "C" s32 sub_DllBox_0000AD50(u8 *arg0) {
             }
             s32 ret_2 = 0xC;
             M2C_FIELD(v_50, s32 *, 0x558) = 0;
-            return ret_2;
+            return (u16)ret_2;
         }
         return sub_DllBox_0000ADF4(arg0, 1);
     } else {
+        u8 * h1 = (u8 *) (arg0 + 0x40);
         ret = 0x3C;
-        M2C_FIELD(((u8 *) (arg0 + 0x40)), s32 *, 0x0) = 0xC;
-        part_in = ((u8 *) (arg0 + 0x40));
-        M2C_FIELD(M2C_FIELD(part_in, u8 **, 0x10), s32 *, 0x558) = 0;
+        M2C_FIELD((h1), s32 *, 0x0) = 0xC;
+        u8 * h2 = arg0 + 0x40;
+        part_in = ((u8 *) (h2));
+        u8 * h0 = M2C_FIELD(part_in, u8 **, 0x10);
+        M2C_FIELD(h0, s32 *, 0x558) = 0;
         return ret;
     }
 }

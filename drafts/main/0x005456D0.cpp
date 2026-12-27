@@ -13,6 +13,7 @@ extern "C" bool sub_main_005456D0(const Curve* curve, Unk_FloatSegment* segment,
     s32 loop = segment->loop;
     const Key* key = static_cast<const Key*>(segment->key);
     u8 repeat;
+    const Curve* h0 = curve;
     if (key == curve->Last() || key == first) {
         ++loop;
         segment->loop = loop;
@@ -24,7 +25,7 @@ extern "C" bool sub_main_005456D0(const Curve* curve, Unk_FloatSegment* segment,
         case UNK_CURVE_REPEAT_CONSTANT:
             {
                 const Key* last = curve->Last();
-                f32 start = last->Frame(curve) + curve->startFrame;
+                f32 start = last->Frame(h0) + h0->startFrame;
                 f32 value = last->Value(curve);
                 segment->key = 0;
                 segment->loop = 1;

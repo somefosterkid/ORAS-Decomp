@@ -25,7 +25,7 @@ extern "C" void sub_main_00377938(undefined4 param_1, int *param_2, int param_3,
     uint uVar5;
     int iVar6;
     int iVar7;
-    piVar3 = (int *)(**(code **)(*param_2 + 0x24))(param_2);
+    piVar3 = (int *)(**(code **) ( * ( u8 * * ) param_2 + 0x24))(param_2);
     int *nul = 0;
     // one zero shared by the "not found" result and the final store
     piVar1 = &data_006172DC;

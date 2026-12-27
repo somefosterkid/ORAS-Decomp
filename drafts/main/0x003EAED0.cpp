@@ -104,21 +104,42 @@ static __forceinline s8 Step1(u8 *arg0, u8 *arg0_c22) {
     M2C_FIELD(arg0, s8 *, 1) = 0;
     return var_sb;
 }
+static inline void Part_sub_main_003EAED0(u8*arg0_c22, s8 var_sb, u8 temp_r0) {
+    switch (temp_r0) {
+    default:
+        break;
+    case 1:
+        var_sb = 2;
+        break;
+    case 2:
+        var_sb = 2;
+        break;
+    case 7:
+        var_sb = 5;
+        break;
+    case 8:
+        var_sb = 6;
+        break;
+    case 5:
+        var_sb = 4;
+        break;
+    }
+    M2C_FIELD(arg0_c22, s8 *, 2) = var_sb;
+}
 extern "C" void sub_main_003EAED0(u8 *arg0, u8 *arg1, s32 *arg2, u8 arg3, s32 arg4, s32 arg5, s32 arg6) {
     u32 arg3_c76;
     int k45 = 0x5B;
     u8* arg0_c22;
-    u8 *arg1_c = arg1;
-    u8 *arg1_c_s = arg1_c;
+    s32 var_r6;
+    u8 *arg1_c_s = arg1;
     s32 sp0;
     f32 var_s16;
     s32 temp_r8;
     s32 var_r0;
-    s32 var_r6;
     u32 temp_r0_2;
     u32 temp_r0_2_c;
     s8 var_sb;
-    u16 temp_r0_3;
+    s8 temp_r0_3;
     s32 var_r7;
     s16 var_r5;
     u8 temp_r0;
@@ -129,7 +150,7 @@ extern "C" void sub_main_003EAED0(u8 *arg0, u8 *arg1, s32 *arg2, u8 arg3, s32 ar
     u8 *temp_r8_2;
     var_r0 = *arg2;
     if (var_r0 == 0) {
-        var_r0 = M2C_FIELD(M2C_FIELD(arg1_c, u8 **, 0x1C), s32 *, 0x28);
+        var_r0 = M2C_FIELD(M2C_FIELD(arg1, u8 **, 0x1C), s32 *, 0x28);
         *arg2 = var_r0;
     }
     sp0 = var_r0;
@@ -154,35 +175,13 @@ extern "C" void sub_main_003EAED0(u8 *arg0, u8 *arg1, s32 *arg2, u8 arg3, s32 ar
     M2C_FIELD(arg0, s16 *, 0x16) = 0;
     M2C_FIELD(arg0, f32 *, 0x1C) = 0.0f;
     M2C_FIELD(arg0, s8 *, 0x19) = 0;
-    M2C_FIELD(arg0, s32 *, 0x10) = (s32) M2C_FIELD(M2C_FIELD(M2C_FIELD(arg1_c, u8 **, 0x1C), u8 **, 0x2C), u16 *, 0x10);
+    s32 h0 = 0x18;
+    M2C_FIELD(arg0, s32 *, 0x10) = (s32) M2C_FIELD(M2C_FIELD(M2C_FIELD(arg1, u8 **, 0x1C), u8 **, 0x2C), u16 *, 0x10);
     M2C_FIELD(arg0, s16 *, 0x16) = sub_main_004D88E8(sp0);
-    temp_r0 = M2C_FIELD(M2C_FIELD(arg1_c, u8 **, 0x2C), u8 *, 0x1C);
-    switch (temp_r0) {
-        /* switch 1 */
-    default:
-        /* switch 1 */
-        break;
-    case 1:
-        /* switch 1 */
-    case 2:
-        /* switch 1 */
-        var_sb = 2;
-        break;
-    case 7:
-        /* switch 1 */
-        var_sb = 5;
-        break;
-    case 8:
-        /* switch 1 */
-        var_sb = 6;
-        break;
-    case 5:
-        /* switch 1 */
-        var_sb = 4;
-        break;
-    }
-    M2C_FIELD(arg0_c22, s8 *, 2) = var_sb;
-    M2C_FIELD(arg0_c22, s8 *, 0x18) = (s8) temp_r8;
+    temp_r0 = M2C_FIELD(M2C_FIELD(arg1, u8 **, 0x2C), u8 *, 0x1C);
+    Part_sub_main_003EAED0(arg0_c22, var_sb, temp_r0);
+    u8 h1 = (s8) temp_r8;
+    M2C_FIELD(arg0_c22, s8 *, h0) = h1;
     arg3_c76 = arg3;
     if (!(M2C_FIELD(arg1_c_s, s32 *, 0x48) != 0)) {
         if (var_r6 == 0) {
@@ -198,36 +197,27 @@ extern "C" void sub_main_003EAED0(u8 *arg0, u8 *arg1, s32 *arg2, u8 arg3, s32 ar
         }
         temp_r0_2 = sub_main_0019C368(temp_r8_2);
         switch (temp_r0_2) {
-            /* switch 2 */
         default:
-            /* switch 2 */
             break;
         case 6:
-            /* switch 2 */
             var_s16 = 45.0f;
             break;
         case 2:
-            /* switch 2 */
             var_s16 = 90.0f;
             break;
-        case 4:
-            /* switch 2 */
-            var_s16 = 135.0f;
-            break;
         case 0:
-            /* switch 2 */
             var_s16 = 180.0f;
             break;
-        case 5:
-            /* switch 2 */
-            var_s16 = 225.0f;
+        case 4:
+            var_s16 = 135.0f;
             break;
         case 3:
-            /* switch 2 */
             var_s16 = 270.0f;
             break;
+        case 5:
+            var_s16 = 225.0f;
+            break;
         case 7:
-            /* switch 2 */
             var_s16 = 315.0f;
             break;
         }
@@ -240,25 +230,17 @@ extern "C" void sub_main_003EAED0(u8 *arg0, u8 *arg1, s32 *arg2, u8 arg3, s32 ar
         }
         sub_main_0048AC40(var_r6, var_r7, arg0 + 4);
         if (var_r7 == 0) {
-            temp_r0_3 = (var_r5 >> 0x18) - 0x1F;
+            temp_r0_3 = ((u16)var_r5 >> h0) - 0x1F;
             switch (temp_r0_3) {
-                /* switch 3 */
             default:
-                /* switch 3 */
                 return;
             case 0:
-                /* switch 3 */
             case 1:
-                /* switch 3 */
             case 2:
-                /* switch 3 */
             case 3:
-                /* switch 3 */
             case 4:
-                /* switch 3 */
             case 8:
-                /* switch 3 */
-                if (!(!((var_r5 >> 0x18) == 0x1F))) {
+                if (!(!(((u8)var_r5 >> h0) == 0x1F))) {
                     M2C_FIELD(arg0, s8 *, 6) = 0x5B;
                     return;
                 } else {

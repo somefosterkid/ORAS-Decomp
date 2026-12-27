@@ -1,3 +1,4 @@
+//@flags: fpreg
 //! DllPuzzle:0x00004450 sub_DllPuzzle_00004450
 #include "types.h"
 #include "DllPuzzle/Unk_DllPuzzle_flow_00003890_A0.h"
@@ -115,12 +116,18 @@ static inline void ClearSlots(Unk_DllPuzzle_flow_00003890_A0 *self) {
     }
 }
 
+static __forceinline const u8 * Value1(u32 i_1) { return data_DllPuzzle_0000D06C + i_1 * 0x10; }
 static __forceinline void SetPanes(Unk_DllPuzzle_flow_00003890_A0 *arg0) {
         const u32 *panes = &M2C_FIELD(data_DllPuzzle_0000D06C, const u32 *, 0x290);
         for (u32 i = 0; i < 5; i++) {
-            const u8 *item = data_DllPuzzle_0000D06C + i * 0x10;
+            const u8 *item = Value1(i);
             sub_DllPuzzle_00000520(M2C_FIELD(arg0, u8 **, 0x163C), item[0], panes[item[1]], M2C_FIELD(item, const u32 *, 4), M2C_FIELD(item, const Unk_PanePos *, 8));
         }
+}
+static inline void Part_sub_DllPuzzle_00004450(Unk_DllPuzzle_flow_00003890_A0 *arg0) {
+    arg0->m_14 = 0.0f;
+    arg0->m_18 = 0.0f;
+    arg0->m_1c = 0.0f;
 }
 extern "C" void sub_DllPuzzle_00004450(Unk_DllPuzzle_flow_00003890_A0 *arg0) {
     M2C_FIELD(arg0, s8 *, 0x1668) = 0;
@@ -131,9 +138,7 @@ extern "C" void sub_DllPuzzle_00004450(Unk_DllPuzzle_flow_00003890_A0 *arg0) {
     M2C_FIELD(arg0, s32 *, 0x1674) = 0;
     arg0->m_c = 30;
     arg0->m_10 = 0;
-    arg0->m_14 = 0.0f;
-    arg0->m_18 = 0.0f;
-    arg0->m_1c = 0.0f;
+    Part_sub_DllPuzzle_00004450(arg0);
     arg0->m_20 = 0.0f;
     SetColor(&arg0->m_24, 0.973f, 0.714f, 0.176f, 0.0f);
     M2C_FIELD(arg0, u8 *, 0x1678) = 30;

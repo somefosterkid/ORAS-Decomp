@@ -304,7 +304,8 @@ extern "C" void sub_DllField_00015768(u8 *arg0, Unk_main_Heap *heap, s32 arg2, u
             f32 sp10[8];
             u8 idx;
             M2C_FIELD(arg0, u8 *, 0x10) = (u8) val_a;
-            M2C_FIELD(arg0, u8 *, 0x1A) = M2C_FIELD(arg5_in, u8 *, 8);
+            u8 * h0 = arg0;
+            M2C_FIELD(h0, u8 *, 0x1A) = M2C_FIELD(arg5_in, u8 *, 8);
             idx = M2C_FIELD(arg5_in, u8 *, 9);
             CopyBlockTo<f32, 8>(sp10, data_DllField_000F34E4);
             M2C_FIELD(arg0, u8 *, 0x1C) = idx;

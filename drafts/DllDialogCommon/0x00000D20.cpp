@@ -86,10 +86,12 @@ static inline u32 M2C_rev16(u32 x) { return ((x >> 8) & 0x00FF00FFU) | ((x << 8)
 
 extern "C" s32 sub_DllDialogCommon_00000D20(u8 *arg0, s32 arg1) {
     s32 (***temp_r0)(void *, s32);
-
     temp_r0 = M2C_FIELD(arg0, s32 (****)(void *, s32), 8);
-    if (temp_r0 != 0) {
-        switch (arg1) {                             /* irregular */
+    s32 ret;
+    if (temp_r0 == 0) {
+        ret = 1;
+    } else {
+        switch (arg1) {
         case 16:
             (**temp_r0)(temp_r0, 2);
             return 0;
@@ -102,6 +104,7 @@ extern "C" s32 sub_DllDialogCommon_00000D20(u8 *arg0, s32 arg1) {
             (**temp_r0)(temp_r0, 1);
             return 0;
         }
+        ret = 1;
     }
-    return 1;
+    return ret;
 }

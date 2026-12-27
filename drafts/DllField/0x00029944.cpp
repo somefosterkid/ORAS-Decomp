@@ -68,46 +68,48 @@ extern "C" void sub_DllField_00029944(unsigned char *param_1, int *param_2, int 
     unsigned char cVar1;
     unsigned char cVar2;
     Mtx44 local;
-  int param_3_l = param_3;
-  float fp0_l = fp0;
+    int param_3_l = param_3;
+    float fp0_l = fp0;
     int obj = *param_2;
     cVar2 = *param_1;
     cVar1 = *(unsigned char *)(obj + 0x24);
     switch (cVar1) {
+    case 3:
+        param_1[0x91] = 1;
+        break;
     case 1:
     case 2:
         param_1[0x91] = 2;
-        break;
-    case 3:
-        param_1[0x91] = 1;
         break;
     default:
         param_1[0x91] = 0;
         break;
     }
     *param_1 = 0;
-    if (param_1[0x90] == 1) {
+    if (param_1[0x90] != 1) {
+        if (param_1[0x91] == 1) {
+            *param_1 = 2;
+        } else if (param_1[0x91] == 2) {
+            *param_1 = 3;
+        }
+    } else {
         *param_1 = 1;
-    } else if (param_1[0x91] == 1) {
-        *param_1 = 2;
-    } else if (param_1[0x91] == 2) {
-        *param_1 = 3;
     }
     if (param_3_l == 0) {
-        sub_DllField_00000FA8(param_1 + 0x84, 0.0f);
+        sub_DllField_00000FA8(param_1 + 0x84, 1.0f);
     } else {
         if (*param_1 != cVar2) {
             *(Mtx44 *)(param_1 + 0x4) = *(Mtx44 *)(param_1 + 0x44);
-            sub_DllField_00000FA8(param_1 + 0x84, 1.0f);
+            sub_DllField_00000FA8(param_1 + 0x84, 0.0f);
         }
         sub_DllField_00001720(param_1 + 0x84, 1, fp0_l);
     }
     Mtx44 *local_at = &local;
     sub_DllField_0008BA78(param_1, local_at, *param_1);
     *(Mtx44 *)(param_1 + 0x44) = local;
-    if (*(f32 *)(param_1 + 0x88) < 1.0f) {
+    if (!(*(f32 *)(param_1 + 0x88) < 1.0f)) {
+    } else {
         sub_DllField_00029800(param_1, (Mtx44 *)(param_1 + 0x44), (Mtx44 *)(param_1 + 4), local_at, *(f32 *)(param_1 + 0x88));
     }
     param_1[0x92] = sub_DllField_000D9584(*param_2);
-    return;
 }

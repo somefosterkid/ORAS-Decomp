@@ -28,7 +28,6 @@ static __forceinline int Call1(const int &a0, u8 * const &a1) { return sub_DllFi
 extern "C" int sub_DllField_000B12D0(u8 *param_1,int param_2)
 {
     int iVar1;
-    int *piVar2;
     int iVar3;
     int iVar4;
     Blk16 sA, sB;
@@ -37,6 +36,7 @@ extern "C" int sub_DllField_000B12D0(u8 *param_1,int param_2)
     *(undefined1 *)(param_1 + 0x5d4) = 0;
     int obj = iVar1;
     int one = 1;
+    int *piVar2;
     if (obj != 0) {
         param_2 = *(int *)(obj + 0x20);
     }
@@ -50,8 +50,10 @@ extern "C" int sub_DllField_000B12D0(u8 *param_1,int param_2)
         if (iVar1 == 3) {
             return 0xf;
         }
+        u8 * h4 = param_1;
         if (iVar1 == 1) {
-            if (*(int *)(param_1 + 0x5d0) != 0) {
+            u8 * h0 = h4 + 0x5d0;
+            if (*(int *)(h0) != 0) {
                 sub_DllField_00071260();
             }
             sub_DllField_00000810(1);
@@ -59,8 +61,9 @@ extern "C" int sub_DllField_000B12D0(u8 *param_1,int param_2)
         }
     } else {
         piVar2 = *(int **)(param_1 + 0x5cc);
+        u8 * h1 = param_1;
         if (piVar2 != (int *)0x0) {
-            (**(code **)(*piVar2 + 0xc))(piVar2,*(undefined4 *)(param_1 + 8));
+            (**(code **)(*piVar2 + 0xc))(piVar2,*(undefined4 *)(h1 + 8));
         }
     }
     iVar1 = sub_DllField_000B15B8(param_1);
@@ -70,29 +73,31 @@ extern "C" int sub_DllField_000B12D0(u8 *param_1,int param_2)
     if (*(byte *)(param_1 + 0x5d5) != '\0') {
         *(undefined1 *)(param_1 + 0x5d5) = 0;
         u8 * param_1_in = param_1;
+        u8 * h3 = param_1_in;
         {
             u8 * ha = param_1_in + 0x518;
-            iVar1 = Call1(*(undefined4 *)(param_1_in + 0x588), ha);
+            iVar1 = Call1(*(undefined4 *)(h3 + 0x588), ha);
         }
         iVar3 = sub_DllField_000005C8(*(undefined4 *)(param_1_in + 0x588));
+        undefined4 * h2 = (undefined4 *)(param_1_in + 0x400);
         if ((((iVar1 != 0 && iVar3 != 0) && (iVar4 = sub_DllField_000005B0(iVar1), iVar4 != 0)) && (iVar4 = sub_DllField_000005C0(iVar1), iVar4 == 0xc)) && (iVar4 = sub_DllField_00000620(iVar1), iVar4 != 0)) {
             sub_DllField_000005A0(&sA,iVar3);
             sB = sA;
-            iVar1 = sub_DllField_00003D10(iVar1,&sB,0);
+            iVar1 = sub_DllField_00003D10(iVar1,&sB,0, 0);
             if (iVar1 == 0) {
-                CopyBlockTo<u32, 4>((u32 *) &*(undefined4 *)(param_1_in + 0x528), (const u32 *) &*(undefined4 *)(param_1_in + 0x518));
+                CopyBlockTo<u32, 4>((u32 *) &*(undefined4 *)(param_1_in + 0x528), (const u32 *) &*(undefined4 *)(param_1_in + 0x128));
                 return 5;
             }
         }
-        iVar1 = sub_DllField_000005E8(*(undefined4 *)(param_1_in + 0x588),param_1_in + 0x518);
-        iVar3 = sub_DllField_000005C8(*(undefined4 *)(param_1_in + 0x588));
+        { undefined4 ha = *(undefined4 *)(param_1_in + 0x588); { int rc = sub_DllField_000005E8(ha,param_1_in + 0x518); iVar1 = rc; } }
+        iVar3 = sub_DllField_000005C8(*h2);
         if (((iVar1 != 0 && iVar3 != 0) && (iVar4 = sub_DllField_000005B0(iVar1), iVar4 != 0)) && ((iVar4 = sub_DllField_000005C0(iVar1), iVar4 == 0x16 && (iVar4 = sub_DllField_00000618(iVar1), iVar4 != 0)))) {
             int r_ = sub_DllField_000005A0(&sA,iVar3);
             sB = sA;
             int arg1_1 = r_;
             iVar1 = sub_DllField_00003D20(iVar1, arg1_1);
             if (iVar1 == 0) {
-                CopyBlockTo<u32, 4>((u32 *) &*(undefined4 *)(param_1_in + 0x558), (const u32 *) &*(undefined4 *)(param_1_in + 0x518));
+                CopyBlockTo<u32, 4>((u32 *) &*(undefined4 *)(param_1_in + 0x558), (const u32 *) &*(undefined4 *)(param_1_in + 0x3a0));
                 return 6;
             }
         }

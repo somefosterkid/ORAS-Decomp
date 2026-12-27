@@ -113,7 +113,8 @@ extern "C" s32 sub_DllDendouDemo_000038B8(s32 arg0, u8 *arg1) {
         sub_DllDendouDemo_00000770(M2C_FIELD(arg1, u8 **, 0xC));
         temp_r0 = M2C_FIELD(M2C_FIELD(arg1, u8 **, 0xC), u8 **, 0x20);
         if (temp_r0 != 0) {
-            M2C_FIELD(temp_r0, s32 *, 0x140) = (s32) (M2C_FIELD(temp_r0, s32 *, 0x140) | 0x10);
+            s32 *count = &M2C_FIELD(temp_r0, s32 *, 0x140);
+            (*count) = (s32) ((*count) | 0x10);
         }
         sub_DllDendouDemo_00002074(arg0, arg1);
         M2C_FIELD(M2C_FIELD(arg1, u8 **, 0xC), s8 *, 0x3F5) = 1;

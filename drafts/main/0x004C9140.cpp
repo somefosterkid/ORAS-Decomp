@@ -10,9 +10,11 @@ static __forceinline nw::lyt::Pane *GetCache(Unk_main_struct_00111AF4_4 *work, u
 
 extern "C" nw::lyt::Pane *sub_main_004C9140(Unk_main_struct_00111AF4_4 *work, u32 idx)
 {
+    u32 h0 = idx;
     nw::lyt::Pane *pane = GetCache(work, idx);
     if (pane == 0) {
-        const char *name = work->m_bc->m_8->Get(idx);
+        u32 h1 = h0;
+        const char *name = work->m_bc->m_8->Get(h1);
         if (name != 0) {
             pane = work->m_10->m_10->FindPaneByName(name, true);
             nw::lyt::Pane **cache = work->m_c8;

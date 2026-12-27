@@ -29,8 +29,9 @@ extern "C" void sub_main_0037BC64(SceneParams *self, SceneContext *scene, Camera
                     }
                 case CameraNode::VIEW_LOOKAT:
                     {
+                        s32 h0 = 0;
                         Vec3 pos;
-                        f32 x = cam->m_LocalMatrix.m[0][3];
+                        f32 x = cam->m_LocalMatrix.m[h0][3];
                         f32 y = cam->m_LocalMatrix.m[1][3];
                         f32 z = cam->m_LocalMatrix.m[2][3];
                         pos.x = x;
@@ -111,7 +112,7 @@ extern "C" void sub_main_0037BC64(SceneParams *self, SceneContext *scene, Camera
                 }
                 s32 j = 0;
                 FragmentLightNode **end = set->m_FragmentLights.end();
-                for (FragmentLightNode **it = set->m_FragmentLights.begin(); it != end; ++it, ++j) {
+                for (FragmentLightNode **it = set->m_FragmentLights.begin(); end != it; ++it, ++j) {
                     if (*it) {
                         Color8 color;
                         sub_main_004B2AFC(&color, &(*it)->GetRes()->m_Diffuse);

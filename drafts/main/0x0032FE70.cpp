@@ -31,13 +31,15 @@ Unk_main_vtable_005DC424::Unk_main_vtable_005DC424(FsFileHandle *handle, u32 off
     s32 fileSize = 0;
     if (!(file->m_isReader)) {
         long long length;
-        Unk_PanicIfFailed(sub_0013E878(&file->m_handle, &length), UNK_CURRENT_PC());
+        Unk_FsTaggedStream * h1 = &file->m_handle;
+        Unk_PanicIfFailed(sub_0013E878(h1, &length), UNK_CURRENT_PC());
         fileSize = length;
     } else {
         long long length = 0;
         Unk_Result result = sub_0013E878(&file->m_handle, &length);
         file->m_result = result.m_value;
-        if ((s32)(result.m_value & 0x80000000) >= 0) {
+        u32 h0 = result.m_value & 0x80000000;
+        if ((s32)(h0) >= 0) {
             fileSize = length;
         }
         if (!Unk_ResultState(result)) {
@@ -49,8 +51,7 @@ Unk_main_vtable_005DC424::Unk_main_vtable_005DC424(FsFileHandle *handle, u32 off
         m_length = fileSize;
     }
     m_region.m_size = fileSize;
-    s32 kept = 0;
-sub_00126BF4(&m_region, kept, kept);
+    sub_00126BF4(&m_region, 0, (u8)0);
     m_isOwner = 0;
     m_isAvailable = 1;
 }

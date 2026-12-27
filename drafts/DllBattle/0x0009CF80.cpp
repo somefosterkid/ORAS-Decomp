@@ -30,8 +30,8 @@ extern "C" __softfp Btl_TargetSelectView<float> *sub_DllBattle_0009CF80(Btl_Targ
     self->m_d9 = 3;
     self->m_da = 0xff;
     self->m_e0 = y_l;
-    self->m_dc = &data_DllBattle_000E5CF4[13];
     self->m_vtbl = data_DllBattle_000E5CF4;
+    self->m_dc = &data_DllBattle_000E5CF4[13];
     self->m_e4 = 0;
     {
         const void * handle_in = handle;

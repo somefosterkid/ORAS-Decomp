@@ -105,19 +105,23 @@ extern "C" s32 sub_DllBox_00012334(...);
 
 extern s32 data_DllBox_000211EC;
 
+//! DllBox:0x00007C70 sub_DllBox_00007C70
 extern "C" s32 sub_DllBox_00007C70(u8 *arg0) {
     Unk_DllBoxPane *temp_r6_2;
     s32 *temp_r4;
     s32 *temp_r4_c;
     s32 *temp_r6;
-    u8 *temp_r4_2;
-    u8 *temp_r7;
-    temp_r7 = arg0 + 4;
     {
         s32 * rc = M2C_FIELD(arg0, s32 **, 0x50);
         temp_r4 = rc;
     }
-    temp_r4_c = temp_r4;
+    u8 *temp_r4_2;
+    u8 *temp_r7;
+    temp_r7 = arg0 + 4;
+    s32 * temp_r4_t32 = temp_r4;
+    s32 * temp_r4_t28 = temp_r4_t32;
+    s32 * temp_r4_t28_t87 = temp_r4_t28;
+    temp_r4_c = temp_r4_t28_t87;
     const s32 &k = 2;
     const s32 &k_2 = 0x7A;
     if (sub_DllBox_00000328(M2C_FIELD(M2C_FIELD(temp_r4_c, Unk_DllBoxPane **, 0), s32 *, 4), k, k_2) == 0) {

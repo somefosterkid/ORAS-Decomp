@@ -27,14 +27,20 @@ __softfp Unk_DllBattle_vtable_000E5EE0::Unk_DllBattle_vtable_000E5EE0(Unk_main_H
     m_30c = 0;
     m_30d = 0;
     m_30e = 0;
-    m_30f = 0x33;
     Unk_DllBattle_vtable_000E5E8C_Part *part = m_18;
+    m_30f = 0x33;
     void *mgr = m_1c;
     {
         Unk_main_vtable_005DD6F8 arc(m_c, 5, 1);
         m_ec = sub_DllBattle_00000B70(mgr, part, &arc, 0xE, 1, 0);
-        { s32 arg1_2 = 0x10000; sub_DllBattle_00000B78(mgr, m_ec, arg1_2); }
-        { s32 arg1_7 = 0x32; m_e8 = sub_DllBattle_000018B0(mgr, part, part, m_ec, 6, data_DllBattle_000D815C.m_ids, 5, arg1_7, data_DllBattle_00104B0C, 0, 0, 0); }
+        {
+            s32 arg1_2 = 0x10000;
+            sub_DllBattle_00000B78(mgr, m_ec, arg1_2);
+        }
+        {
+            s32 arg1_7 = 0x32;
+            m_e8 = sub_DllBattle_000018B0(mgr, part, part, m_ec, 6, data_DllBattle_000D815C.m_ids, 5, arg1_7, data_DllBattle_00104B0C, 0, 0, 0);
+        }
         sub_DllBattle_00057C44(this, m_e8, 0x42);
     }
     Unk_DllBattle_SetPanes(m_e8, data_DllBattle_000D815C);

@@ -104,16 +104,27 @@ extern "C" Unk_ByteVectorOwner *sub_main_0018B934(Unk_ByteVectorOwner *self, con
         Unk_ByteVector &self_c2 = self_c->m_c;
         const Unk_ByteVector &other = other_c2->m_c;
         if (&other != &self_c2) {
+            u8 * h0 = self_c2.m_begin;
             u32 n = other.m_end - other.m_begin;
-            u32 rhs = (u32)(self_c2.m_capEnd - self_c2.m_begin);
+            u8 * h6 = self_c2.m_capEnd;
+            u32 rhs = (u32)(h6 - h0);
             u32 rhs_in = rhs;
+            u8 * h3 = self_c2.m_begin;
+            u8 * h10 = self_c2.m_begin;
             if (n > rhs_in) {
                 u32 size = self_c2.m_end - self_c2.m_begin;
-                u32 grown = size + (size >> 1) + (size >> 3);
-                s32 rhs_2 = (!(size + 0x20 > grown) ? grown : size + 0x20);
+                s32 h1 = size >> 3;
+                s32 h4 = h1;
+                rhs_in = size + (size >> 1) + (h4);
+                s32 rhs_2 = (!(size + 0x20 > rhs_in) ? rhs_in : size + 0x20);
                 if (!(n > rhs_2)) {
-                    s32 rhs_3 = size + 0x20;
-                    n = (!(grown < rhs_3)) ? grown : size + 0x20;
+                    u32 h2 = size;
+                    s32 rhs_3 = h2 + 0x20;
+                    if (!(rhs_in < rhs_3)) {
+                        n = rhs_in;
+                    } else {
+                        n = h2 + 0x20;
+                    }
                 }
                 u8 *data = static_cast<u8 *>(sub_main_00184910(n));
                 {
@@ -129,19 +140,24 @@ extern "C" Unk_ByteVectorOwner *sub_main_0018B934(Unk_ByteVectorOwner *self, con
                 self_c2.m_end = data + (other.m_end - other.m_begin);
                 self_c2.m_capEnd = data + n;
             } else {
-                u32 size = self_c2.m_end - self_c2.m_begin;
-                if (n <= size) {
-                    CopyBytes(other.m_begin, other.m_end, self_c2.m_begin);
-                    s32 rhs_4 = (other.m_end - other.m_begin);
+                h6 = self_c2.m_begin;
+                u32 size = self_c2.m_end - h6;
+                u32 h5 = size;
+                if (n <= h5) {
+                    u8 * h7 = other.m_begin;
+                    CopyBytes(h7, other.m_end, self_c2.m_begin);
+                    s32 rhs_4 = (other.m_end - h7);
                     self_c2.m_end = self_c2.m_begin + rhs_4;
                 } else {
-                    CopyBytes(other.m_begin, other.m_begin + size, self_c2.m_begin);
-                    self_c2.m_end = self_c2.m_begin + (other.m_end - other.m_begin);
+                    u8 * h9 = other.m_begin;
+                    CopyBytes(other.m_begin, other.m_begin + h5, h3);
+                    u8 * h8 = self_c2.m_begin + (other.m_end - h9);
+                    self_c2.m_end = h8;
                     {
-                        const u8 *first = other.m_begin + size;
+                        const u8 *first = other.m_begin + h5;
                         const u8 *last = other.m_end;
-                        u8 *out = self_c2.m_begin + size;
-                        for (; last != first; ++first, ++out) {
+                        u8 *out = h10 + h5;
+                        for (; first != last; ++first, ++out) {
                             new (out) u8(*first);
                         }
                     }

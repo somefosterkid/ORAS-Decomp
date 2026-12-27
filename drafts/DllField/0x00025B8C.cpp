@@ -26,9 +26,7 @@ static __forceinline void Expand(f32 &mn, f32 &mx, f32 v) {
 }
 
 static __forceinline void MakeBox(BBox3 &box, const Work *work, s32 num) {
-    box.max.x = work->m_hits[0].x;
-    box.max.y = work->m_hits[0].y;
-    box.max.z = work->m_hits[0].z;
+    box.max = work->m_hits[0];
     box.min.x = box.max.x;
     box.min.y = box.max.y;
     box.min.z = box.max.z;
@@ -74,8 +72,8 @@ static __forceinline Vec3 Sub(const Vec3 &a, const Vec3 &b) {
     return r;
 }
 static __forceinline Vec3 Add(const Vec3 &a, const Vec3 &b) {
-    const f32 x = a.x + b.x;
     const f32 y = a.y + b.y;
+    const f32 x = a.x + b.x;
     const f32 z = a.z + b.z;
     Vec3 r;
     r.x = x;
@@ -137,7 +135,10 @@ extern "C" bool sub_DllField_00025B8C(Self *self, Vec3 *out, const Unk_DllField_
         work->m_hits[7] = pos->m_0;
         BBox3 box;
         MakeBox(box, work, 8);
-        Grow(&box, Vec3Init(8.0f, 8.0f, 8.0f));
+        const f32 &k = 8.0f;
+        const f32 &k_2 = 8.0f;
+        const f32 &k_3 = 8.0f;
+        Grow(&box, Vec3Init(k, k_2, k_3));
         work->m_num = sub_DllField_00001718(&self->m_mesh, work->m_tris, 0x80, &box);
         const Vec3 &eye = work->m_hits[1];
         const Vec3 &goal = work->m_hits[7];

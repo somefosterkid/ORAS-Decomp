@@ -15,9 +15,8 @@ extern "C" bool sub_DllField_000E5E60(...);
 extern u32 data_DllField_000F39E0[][7];
 extern "C" undefined4 sub_DllField_0002691C(u8 *param_1,u8 *param_2)
 {
-  u8 * param_2_l = param_2;
-  u8 * param_1_l = param_1;
-    u8 *param_1_s = param_1_l;
+    u8 * param_2_l = param_2;
+    u8 * param_1_l = param_1;
     bool bVar2;
     uint uVar3;
     int *piVar4;
@@ -34,7 +33,7 @@ extern "C" undefined4 sub_DllField_0002691C(u8 *param_1,u8 *param_2)
     u8 * param_2_c = param_2_l;
     u8 *param_1_s2 = param_1_l;
     uVar3 = (uint)*(byte *)(param_1_s2 + 0x20);
-    if (uVar3 == 8) {
+    if ((s16)uVar3 == 8) {
         uVar3 = 2;
         goto LAB_0002698c;
     }
@@ -44,13 +43,16 @@ LAB_00026978:
     } else {
         if (2 < uVar3 - 0xc) {
             if (uVar3 - 0xf <= 0x31) {
-                undefined1 const &c0 = 1; *(undefined1 *)(param_1_s2 + 0x23) = c0;
+                undefined1 const &c0 = 1;
+                u8 * h4 = param_1_s2;
+                u8 * h3 = param_1_l;
+                *(undefined1 *)(h4 + 0x23) = c0;
                 {
-                    u8 *sb0 = param_1_s + 0x24;
+                    u8 *sb0 = param_1_l + 0x24;
                     uint idx = (uVar3 - 0xf) & 0xff;
-                    CopyBlockTo<u32, 7>((u32 *) &*(undefined4 *)(param_1_s + 0x24), data_DllField_000F39E0[idx]);
+                    CopyBlockTo<u32, 7>((u32 *) &*(undefined4 *)(param_1_l + 0x24), data_DllField_000F39E0[idx]);
                     if (*(char *)(sb0 + 0x1A) == -1) {
-                        *(undefined1 *)(param_1_s + 0x23) = 0;
+                        *(undefined1 *)(h3 + 0x23) = 0;
                     }
                 }
                 if (uVar3 < 0x36) {
@@ -66,16 +68,26 @@ LAB_00026978:
         uVar3 = 1;
     }
 LAB_0002698c:
-pcVar5 = (code *)(data_DllField_001420F4 + (uVar3 * 8));
+    pcVar5 = (code *)(data_DllField_001420F4 + (uVar3 * 8));
     uVar3 = *(uint *)(uVar3 * 8 + (data_DllField_001420F4 + 0x4));
     if ((uVar3 & 1) == 0) {
         pcVar5 = *(code **)pcVar5;
     }
-    piVar4 = (int *)(param_1_s + ((int)uVar3 >> 1));
-if ((uVar3 << 31) != 0) {
-        pcVar5 = *(code **)(*piVar4 + *(int *)pcVar5);
+    uint h8 = uVar3;
+    u32 h2 = (int)h8 >> 1;
+    piVar4 = (int *)(param_1_l + (h2));
+    if ((uVar3 << 31) != 0) {
+        int * h5 = (int *)pcVar5;
+        int * h0 = piVar4;
+        int h7 = *h5;
+        u32 h6 = *h0;
+        pcVar5 = *(code **)(h6 + h7);
     }
     (*pcVar5)(piVar4,param_2_c);
-    { int *at_2 = (int *)(param_1_s + 0x18); *at_2 = *(int *)(param_1_s + 0x18) + 1; }
+    {
+        int *at_2 = (int *)(param_1_l + 0x18);
+        u32 h1 = *(int *)(param_1_l + 0x18);
+        *at_2 = h1 + 1;
+    }
     return 0x21;
 }

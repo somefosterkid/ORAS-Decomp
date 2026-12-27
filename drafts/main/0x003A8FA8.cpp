@@ -25,6 +25,7 @@ static __forceinline bool Ask1(f32 v, f32 limit) {
 
 bool Unk_EllipseArea_003A8FA8::Clamp(Vec2f *point, Vec2f *over) const
 {
+    Vec2f * h1 = over;
     Vec2f *over_s = over;
     f32 radiusX = m_radiusX;
     {
@@ -47,8 +48,8 @@ bool Unk_EllipseArea_003A8FA8::Clamp(Vec2f *point, Vec2f *over) const
                     hit = true;
                 }
             }
-            if (over) {
-                over->y = 0.0f;
+            if (h1) {
+                h1->y = 0.0f;
             }
             if (hit) {
                 if (over) {
@@ -65,8 +66,9 @@ bool Unk_EllipseArea_003A8FA8::Clamp(Vec2f *point, Vec2f *over) const
         if (radiusY_in == 0.0f) {
             f32 limit;
             f32 v = point->x;
+            f32 h0 = 0.0f;
             bool hit = false;
-            if (v > 0.0f) {
+            if (v > h0) {
                 limit = radiusX;
                 if (limit < v) {
                     v = limit;
@@ -80,7 +82,7 @@ bool Unk_EllipseArea_003A8FA8::Clamp(Vec2f *point, Vec2f *over) const
                 }
             }
             if (over_s) {
-                over_s->x = 0.0f;
+                over_s->x = h0;
             }
             if (hit) {
                 if (over_s) {
@@ -88,9 +90,9 @@ bool Unk_EllipseArea_003A8FA8::Clamp(Vec2f *point, Vec2f *over) const
                 }
                 point->x = v;
             }
-            point->y = 0.0f;
+            point->y = h0;
             if (over_s) {
-                over_s->y = 0.0f;
+                over_s->y = h0;
             }
             return true;
         }

@@ -6,6 +6,7 @@
 template <typename Key>
 int Unk_KeyCurvePlayerT<Key>::Sample(f32 frame, f32* out, int count)
 {
+    bool notB;
     int count_l = count;
     f32* out_l = out;
     if (!out_l) {
@@ -21,12 +22,13 @@ int Unk_KeyCurvePlayerT<Key>::Sample(f32 frame, f32* out, int count)
         }
         Unk_KeyCurveTrackT<Key>* t = tracks;
         for (int i = 0; i < count_l; i++) {
-            bool notB = t[i].type != 7;
+            notB = t[i].type != 7;
             bool notA = t[i].type != 6;
+            bool h0 = notA;
             if (!(notB)) {
                 *out_l = t[i].values[t[i].keyCount * 2 + 2];
             } else {
-                if (!notA) {
+                if (!h0) {
                     *out_l = t[i].values[t[i].keyCount + 1];
                     goto adv;
                 }
@@ -55,105 +57,106 @@ adv:
         switch (t->type) {
         case 6:
             {
-            f32 f0;
-            f32 f1;
-            int k;
-            if (t->keyCount != 0) {
-                u32 c = t->cursor;
-                const Key* kp = t->keyFrames + c;
-                f0 = c != 0 ? (f32)kp[-1] : 0.0f;
-                for (;;) {
-                    f1 = (f32)*kp++;
-                    if (f1 == frame) {
-                        *out_l = t->values[c + 1];
-                        goto next;
+                f32 f0;
+                f32 f1;
+                int k;
+                if (t->keyCount != 0) {
+                    u32 c = t->cursor;
+                    const Key* kp = t->keyFrames + c;
+                    f0 = c != 0 ? (f32)kp[-1] : 0.0f;
+                    for (;;) {
+                        f1 = (f32)*kp++;
+                        if (f1 == frame) {
+                            *out_l = t->values[c + 1];
+                            goto next;
+                        }
+                        if (f1 > frame) {
+                            k = c + 1;
+                            t->cursor = c;
+                            goto found6;
+                        }
+                        f0 = f1;
+                        c++;
+                        bool h1 = !((int)c < (int)t->keyCount);
+                        if (h1) {
+                            break;
+                        }
                     }
-                    if (f1 > frame) {
-                        k = c + 1;
-                        t->cursor = c;
-                        goto found6;
-                    }
-                    f0 = f1;
-                    c++;
-                    if (!((int)c < (int)t->keyCount)) {
-                        break;
-                    }
+                    f1 = end;
+                    k = c + 1;
+                } else {
+                    f1 = end;
+                    f0 = 0.0f;
+                    k = 1;
                 }
-                f1 = end;
-                k = c + 1;
-            } else {
-                f1 = end;
-                f0 = 0.0f;
-                k = 1;
-            }
 found6:
-            {
-                f32 a = f1 * (1.0f / 30.0f);
-                f32 b = f0 * (1.0f / 30.0f);
-                f32 span = a - b;
-                f32 dt = now - b;
-                f32 x = dt / span;
-                f32 v0 = t->values[k - 1];
                 {
-                    *out_l = v0 + ((f32) (x * x * ((x + x) - 3.0f) * (v0 - t->values[k])));
+                    f32 a = f1 * (1.0f / 30.0f);
+                    f32 b = f0 * (1.0f / 30.0f);
+                    f32 span = a - b;
+                    f32 dt = now - b;
+                    f32 x = dt / span;
+                    f32 v0 = t->values[k - 1];
+                    {
+                        *out_l = v0 + ((f32) (x * x * ((x + x) - 3.0f) * (v0 - t->values[k])));
+                    }
                 }
-            }
             }
             break;
         case 7:
             {
-            f32 f0;
-            f32 f1;
-            int k;
-            if (t->keyCount != 0) {
-                u32 c = t->cursor;
-                const Key* kp = t->keyFrames + c;
-                f0 = c != 0 ? (f32)kp[-1] : 0.0f;
-                for (;;) {
-                    f1 = (f32)*kp++;
-                    if (f1 == frame) {
-                        *out_l = t->values[c * 2 + 2];
-                        goto next;
+                f32 f0;
+                f32 f1;
+                int k;
+                if (t->keyCount != 0) {
+                    u32 c = t->cursor;
+                    const Key* kp = t->keyFrames + c;
+                    f0 = c != 0 ? (f32)kp[-1] : 0.0f;
+                    for (;;) {
+                        f1 = (f32)*kp++;
+                        if (f1 == frame) {
+                            *out_l = t->values[c * 2 + 2];
+                            goto next;
+                        }
+                        if (f1 > frame) {
+                            k = c + 1;
+                            t->cursor = c;
+                            goto found7;
+                        }
+                        f0 = f1;
+                        c++;
+                        if (!((int)c < (int)t->keyCount)) {
+                            break;
+                        }
                     }
-                    if (f1 > frame) {
-                        k = c + 1;
-                        t->cursor = c;
-                        goto found7;
-                    }
-                    f0 = f1;
-                    c++;
-                    if (!((int)c < (int)t->keyCount)) {
-                        break;
-                    }
+                    f1 = end;
+                    k = c + 1;
+                } else {
+                    k = 1;
+                    f1 = end;
+                    f0 = 0.0f;
                 }
-                f1 = end;
-                k = c + 1;
-            } else {
-                k = 1;
-                f1 = end;
-                f0 = 0.0f;
-            }
 found7:
-            {
-                f32 a = f1 * (1.0f / 30.0f);
-                f32 b = f0 * (1.0f / 30.0f);
-                f32 span = a - b;
-                f32 dt = now - b;
-                f32 x = dt / span;
-                int j = k * 2;
-                f32 u = x - 1.0f;
-                f32 v0 = t->values[j - 2];
-                *out_l = ((f32) (t->values[j + 1] * x + ((f32) (u * t->values[j - 1])))) * u * dt + x * x * ((u + u) - 1.0f) * (v0 - t->values[j]) + v0;
-            }
+                {
+                    f32 a = f1 * (1.0f / 30.0f);
+                    f32 b = f0 * (1.0f / 30.0f);
+                    f32 span = a - b;
+                    f32 dt = now - b;
+                    f32 x = dt / span;
+                    int j = k * 2;
+                    f32 u = x - 1.0f;
+                    f32 v0 = t->values[j - 2];
+                    *out_l = ((f32) (t->values[j + 1] * x + ((f32) (u * t->values[j - 1])))) * u * dt + x * x * ((u + u) - 1.0f) * (v0 - t->values[j]) + v0;
+                }
             }
             break;
         default:
             {
-            *out_l = t->values[0];
+                *out_l = t->values[0];
             }
             break;
         }
-next: ;
+next:
     }
     return 0;
 }

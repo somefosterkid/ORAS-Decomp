@@ -10,7 +10,7 @@
 extern "C" void sub_main_001484D4(void *a0, void *a1);
 extern "C" void sub_main_00195BC0(void *a0, void *a1, void *a2);
 extern "C" f32 sub_main_00173EB0(f32);
-extern "C" void sub_main_002DC010(void *a0, void *a1, void *a2);
+extern "C" s32 sub_main_002DC010(void *a0, void *a1, void *a2);
 extern "C" void sub_main_002DB22C(void *a0, f32 a2, const void *a1);
 extern "C" void sub_main_001452D4(Vec3 *out, const f32 (*m)[4], const Vec3 *v);
 extern "C" s32 sub_main_004DF91C(s32, s32, Vec3 *);
@@ -49,7 +49,7 @@ extern "C" void sub_main_004DF4A8(field::mmodel::MoveModelBase *self, const Vec3
     if (!self->flags_04.IsOn(26)) {
         pos = self->vec_1c;
     } else {
-        pos = self->vec_1c;
+        pos.Set(self->vec_1c.x, self->vec_1c.y, self->vec_1c.z);
         if (self->unk_e8 == 1) {
             Mtx33f rot;
             arg3_0 = self;

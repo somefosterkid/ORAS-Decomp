@@ -81,7 +81,8 @@ extern "C" void sub_main_002F4A5C(Unk_main_vtable_005D66D0 *self, u32 index, nw:
             if (dir.w == 0.0f) {
                 data_0062B0D4 |= mask;
             } else {
-                u32 mask_in = mask;
+                u32 h0 = mask;
+                u32 mask_in = h0;
                 data_0062B0D4 &= ~mask_in;
             }
             data_0062B0DC |= mask;

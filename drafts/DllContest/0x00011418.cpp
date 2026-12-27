@@ -65,7 +65,9 @@ static __forceinline void SetLabel(Self *self, s32 msg, s32 pane) {
 }
 
 extern "C" void sub_DllContest_00011418(Self *self) {
-    void *arg = self->m_004->m_20;
+    void *data;
+    Self * h3 = self;
+    void *arg = h3->m_004->m_20;
     Heap *heap = self->m_004->m_1C;
     void *listMem = sub_DllContest_000001C0(sizeof(List), heap);
     List *list;
@@ -97,9 +99,10 @@ extern "C" void sub_DllContest_00011418(Self *self) {
     {
         Desc desc = data_DllContest_000149F8;
         desc.m_08.Set(0.0f, -1000.0f, 0.0f);
+        f32 h1 = 0.0f;
         desc.m_14 = 1.0f;
         desc.m_18 = 1.0f;
-        desc.m_1C.Set(0.0f, 0.0f, 0.0f);
+        desc.m_1C.Set(h1, 0.0f, 0.0f);
         desc.m_3C = self->m_2C8;
         sub_DllContest_000006B0(self->m_014, msg, &desc, self->m_004, 1);
     }
@@ -107,7 +110,8 @@ extern "C" void sub_DllContest_00011418(Self *self) {
     void *layout = self->m_014->m_04;
     sub_DllContest_000006B8(scene, inner->m_190->m_9B8, layout, 0x10000);
     sub_DllContest_000006C0(scene, layout, 0x10000);
-    self->m_018 = NewHolder(heap);
+    Heap * h0 = heap;
+    self->m_018 = NewHolder(h0);
     {
         Desc desc = data_DllContest_00014A3C;
         desc.m_08.Set(0.0f, -1000.0f, 0.0f);
@@ -120,9 +124,10 @@ extern "C" void sub_DllContest_00011418(Self *self) {
     self->m_01C = NewHolder(heap);
     {
         Desc desc = data_DllContest_00014A80;
+        f32 h2 = 1.0f;
         desc.m_08.Set(0.0f, 0.0f, 0.0f);
-        desc.m_14 = 1.0f;
-        desc.m_18 = 1.0f;
+        desc.m_14 = h2;
+        desc.m_18 = h2;
         desc.m_1C.Set(0.0f, 0.0f, 0.0f);
         sub_DllContest_000006C8(self->m_01C, layout, &desc, self->m_004, 1);
     }
@@ -140,7 +145,7 @@ extern "C" void sub_DllContest_00011418(Self *self) {
     sub_DllContest_0000F054(self);
     Self *self_s = self;
     Heap *heap2 = (self_s->m_004)->m_1C;
-    void *data = (self_s->m_004)->m_2B8;
+    data = (self_s->m_004)->m_2B8;
     void *mem20 = sub_DllContest_000001C0(0x30, heap2);
     void *obj20 = mem20;
     if (mem20 != 0) {

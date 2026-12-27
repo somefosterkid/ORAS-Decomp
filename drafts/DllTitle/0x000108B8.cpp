@@ -21,7 +21,11 @@ extern "C" undefined4 sub_DllTitle_000108B8(u8 *param_1)
             do {
                 iVar3 = *(int *)(*(int *)(iVar2 + 0x18) + 0x10);
                 iVar1 = sub_DllTitle_000105A4(iVar3);
-                if (iVar1 == 0) { uVar4 = 0; } else { *(undefined1 *)(*(int *)(iVar3 + 0x48) + 0x11) = 1; }
+                if (iVar1 == 0) {
+                    uVar4 = 0;
+                } else {
+                    *(undefined1 *)((u8)*(int *)(iVar3 + 0x48) + 0x11) = 1;
+                }
                 iVar1 = *(int *)(iVar2 + 0xc);
                 if (!(*(int *)(iVar2 + 0xc) == 0)) {
                     do {
@@ -30,7 +34,6 @@ extern "C" undefined4 sub_DllTitle_000108B8(u8 *param_1)
                     } while (*(int *)(iVar2 + 8) != 0);
                 } else {
                     iVar1 = *(int *)(iVar2 + 4);
-                    
                     if (iVar2 == *(int *)(iVar1 + 0xc)) {
                         do {
                             iVar2 = iVar1;

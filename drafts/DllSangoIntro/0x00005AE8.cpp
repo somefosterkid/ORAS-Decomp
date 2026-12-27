@@ -142,6 +142,7 @@ static __forceinline void Piece1(Unk_DllSangoIntro_vtable_000083C8 *self) { self
 static __forceinline void Piece2(u32 temp_r0_4, Unk_DllSangoIntro_vtable_000083C8 *self) { { u32 temp_r0_4_in = temp_r0_4 ; self -> m_68 = temp_r0_4_in + 1 + ( ( 0 - ( ( ( s32 ) ( temp_r0_4_in + 1 ) / 20 ) ) ) * 0x14 ) ; } }
 static __forceinline void Piece3(Unk_DllSangoIntro_vtable_000083C8 *self, u32 temp_r1_in) { self -> m_68 = temp_r1_in + 1 + ( ( 0 - ( ( ( s32 ) ( temp_r1_in + 1 ) / 20 ) ) ) * 0x14 ) ; }
 extern "C" void sub_DllSangoIntro_00005AE8(Unk_DllSangoIntro_vtable_000083C8 *self, s32 arg1, s32 arg2, s32 arg3) {
+    Unk_DllSangoIntro_vtable_000083C8 * h5 = self;
     Unk_main_Heap *sp0[5];
     Unk_DllSangoIntro_vtable_0000837C *var_r0;
     Unk_DllSangoIntro_vtable_000083C8_Poly *temp_r0_12;
@@ -156,6 +157,7 @@ extern "C" void sub_DllSangoIntro_00005AE8(Unk_DllSangoIntro_vtable_000083C8 *se
     s32 temp_r7;
     s32 var_r0_5;
     s32 var_r0_6;
+    u32 temp_r0_5;
     u32 temp_r0;
     u32 temp_r0_11;
     u32 temp_r0_13;
@@ -164,18 +166,17 @@ extern "C" void sub_DllSangoIntro_00005AE8(Unk_DllSangoIntro_vtable_000083C8 *se
     u32 temp_r0_2;
     u32 temp_r0_3;
     u32 temp_r0_4;
-    u32 temp_r0_5;
     u32 temp_r0_6;
     u32 temp_r0_8;
     u32 temp_r1;
     u32 temp_r1_2;
     u32 var_r0_2;
+    void *temp_r0_26;
     u32 var_r0_3;
     u32 var_r0_4;
     void *temp_r0_15;
     void *temp_r0_18;
     void *temp_r0_22;
-    void *temp_r0_26;
     u8 temp_r0_23;
     u8 temp_r0_24;
     u8 **temp_r0_21;
@@ -233,8 +234,9 @@ sw1_2:
     sub_DllSangoIntro_00000850(self->m_54, 1.0f);
     temp_r0_2 = self->m_68;
     {
+        s32 h4 = 1;
         Unk_DllSangoIntro_vtable_000083C8 * self_in = self;
-        self_in->m_68 = temp_r0_2 + 1 + ((0 - (((s32) (temp_r0_2 + 1) / 20))) * 0x14);
+        self_in->m_68 = temp_r0_2 + h4 + ((0 - (((s32) (temp_r0_2 + h4) / 20))) * 0x14);
     }
     self->m_6c = 0;
 sw1_3:
@@ -321,7 +323,8 @@ sw1_10:
                 goto block_109;
             }
         }
-        var_r0_2 = self->m_6c + 1;
+        u32 h2 = self->m_6c;
+        var_r0_2 = h2 + 1;
         self->m_6c = var_r0_2;
 block_53:
         var_r0_3 = var_r0_2 + 1;
@@ -372,7 +375,8 @@ sw1_12:
         temp_r0_10 = self->m_68;
         {
             u32 temp_r0_10_in = temp_r0_10;
-            self->m_68 = temp_r0_10_in + 1 + ((0 - (((s32) (temp_r0_10_in + 1) / 20))) * 0x14);
+            s32 h7 = 1;
+            self->m_68 = temp_r0_10_in + h7 + ((0 - (((s32) (temp_r0_10_in + h7) / 20))) * 0x14);
         }
         self->m_6c = 0;
 sw1_13:
@@ -445,9 +449,10 @@ sw1_15:
         temp_r0_17 = self->m_68;
         {
             u32 temp_r0_17_in = temp_r0_17;
-            self->m_68 = temp_r0_17_in + 1 + ((0 - (((s32) (temp_r0_17_in + 1) / 20))) * 0x14);
+            s32 h8 = temp_r0_17_in + 1 + ((0 - (((s32) (temp_r0_17_in + 1) / 20))) * 0x14);
+            self->m_68 = h8;
         }
-        self->m_6c = 0;
+        h5->m_6c = 0;
 sw1_16:
         sub_DllSangoIntro_00005798(self);
         goto block_109;
@@ -485,7 +490,8 @@ sw1_19:
             M2C_FIELD(M2C_FIELD(temp_r0_20, u8 **, 0), s32 (**)(Unk_DllSangoIntro_vtable_000083C8_Poly *), 4)(temp_r0_20);
             self->m_2c = 0;
         }
-        temp_r0_21 = M2C_FIELD(self, u8 ***, 0x28);
+        Unk_DllSangoIntro_vtable_000083C8 * h3 = self;
+        temp_r0_21 = M2C_FIELD(h3, u8 ***, 0x28);
         if (!(temp_r0_21 == 0)) {
             M2C_FIELD(*temp_r0_21, s32 (**)(u8 **), 4)(temp_r0_21);
             M2C_FIELD(self, u8 ***, 0x28) = 0;
@@ -494,8 +500,10 @@ sw1_19:
         M2C_FIELD(self, Unk_main_Heap **, 0x20) = 0;
         temp_r1_2 = self->m_68;
         Unk_DllSangoIntro_vtable_000083C8 * self_in_3 = self;
+        u32 h1 = temp_r1_2 + 1;
         self_in_3->m_6c = 0;
-        self->m_68 = temp_r1_2 + 1 + ((0 - (((s32) (temp_r1_2 + 1) / 20))) * 0x14);
+        u32 h6 = 0 - (((s32) (h1) / 20));
+        self->m_68 = h1 + ((h6) * 0x14);
 sw1_0:
 block_107:
         var_r0_4 = 0;
@@ -671,8 +679,9 @@ block_170:
         if (!(M2C_FIELD(temp_r5_3, s32 *, 0x48) == 0)) {
             temp_r7 = sub_DllSangoIntro_00000408();
             sp0[0] = (Unk_main_Heap *)0x1D;
-            sub_DllSangoIntro_000001E0(temp_r7, M2C_FIELD(temp_r5_3, s32 *, 0x98), 1, 0);
-            sub_DllSangoIntro_00000880(temp_r7, M2C_FIELD(temp_r5_3, s32 *, 0x98), 0, kept);
+            Unk_DllSangoIntro_vtable_000083C8_Poly * h0 = temp_r5_3;
+            sub_DllSangoIntro_000001E0(temp_r7, M2C_FIELD(h0, s32 *, 0x98), 1, 0);
+            sub_DllSangoIntro_00000880(temp_r7, M2C_FIELD(h0, s32 *, 0x98), 0, kept);
         }
     }
 block_179:

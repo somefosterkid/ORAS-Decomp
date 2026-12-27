@@ -93,6 +93,7 @@ extern "C" void sub_main_00404254(Unk_sub_main_003D6818_Frame *frame, u16 a, s32
 extern "C" u16 data_00587410[];
 
 extern "C" Unk_main_vtable_005DF38C *sub_main_003D6818(Unk_sub_main_003D6818_Arg0 *self, s32 id, s32 flag) {
+    Unk_sub_main_003D612C_Arg0 *part;
     Vec3 pos;
     Unk_sub_main_003D6818_Work *work = self->m_1c;
     u16 item = 0;
@@ -146,7 +147,7 @@ extern "C" Unk_main_vtable_005DF38C *sub_main_003D6818(Unk_sub_main_003D6818_Arg
     void * mgr_in = mgr;
     Unk_main_vtable_005DF38C *made = new (sub_main_0012BC9C(mgr_in)) Unk_main_vtable_005DF38C(sub_main_0012BC9C(mgr_in));
     sub_main_00108D40(mgr_in, made);
-    Unk_sub_main_003D612C_Arg0 *part = (Unk_sub_main_003D612C_Arg0 *)&M2C_FIELD(made, u8 *, 0x20);
+    part = (Unk_sub_main_003D612C_Arg0 *)&M2C_FIELD(made, u8 *, 0x20);
     sub_main_003D612C(part, (Unk_sub_main_003D612C_Arg1 *)self);
     M2C_FIELD(made, u8 *, 0x1C) = 1;
     part->m_40 = 0;

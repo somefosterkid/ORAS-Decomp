@@ -188,10 +188,13 @@ extern "C" void sub_DllUSGymWater_00000E60(Gym *self) {
         self->m_28[i] = (UsGymModel *)m2;
         self->m_28[i]->Init(heap, alloc, self->m_54[3], 0, setup1);
         void *a2 = sub_DllUSGymWater_000002F0(sizeof(UsGymAnim10), self->m_8->m_4);
+        void *a2_r;
         if (a2 != 0) {
-            a2 = sub_DllUSGymWater_00000360(a2);
+            a2_r = sub_DllUSGymWater_00000360(a2);
+        } else {
+            a2_r = 0;
         }
-        self->m_34[i] = (UsGymAnim *)a2;
+        self->m_34[i] = (UsGymAnim *)a2_r;
         self->m_34[i]->Init(heap, alloc, self->m_54[2], 0);
         self->m_28[i]->Bind(alloc, self->m_34[i], 0, 0, -1, 0);
         self->m_28[i]->SetSpeed(0, 0.0f);
@@ -279,13 +282,14 @@ extern "C" void sub_DllUSGymWater_00000E60(Gym *self) {
                 void *wk = sub_DllUSGymWater_00000180(self->m_8);
                 UsGymCamera *view = self->m_8->m_10c;
                 void *camera = view->m_7c;
+                UsGymCamera * view_in = view;
                 for (s32 j = 0; j < 3; j++) {
                     void *obj = sub_DllUSGymWater_00000188(wk, floor->m_14[j].m_0);
                     FieldAnimStateRecord state;
                     if (obj != 0) {
                         FieldAnimDesc anim;
                         SetDescC(anim, RailVec3(0.0f, 0.0f, 0.0f));
-                        sub_DllUSGymWater_00000190(&state, camera, view, &anim);
+                        sub_DllUSGymWater_00000190(&state, camera, view_in, &anim);
                         sub_DllUSGymWater_00000198(obj, &state);
                         sub_DllUSGymWater_000001A0(obj);
                     }

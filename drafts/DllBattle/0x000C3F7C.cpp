@@ -19,7 +19,7 @@ extern "C" void sub_DllBattle_000C3F7C(undefined4 param_1,Unk_main_vtable_005DF5
   uint uVar3; Unk_main_vtable_005DF560 *uVar3_p;
   int iVar4;
   BattleMsgWork *xo_r0;
-  undefined4 uVar5; Unk_main_vtable_005DF560 *uVar5_p;
+  s32 uVar5; Unk_main_vtable_005DF560 *uVar5_p;
   
   pUVar2 = (Unk_main_vtable_005DF560 *)sub_DllBattle_00071668(4);
   if (pUVar2 == param_3) {

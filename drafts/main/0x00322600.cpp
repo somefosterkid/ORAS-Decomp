@@ -1,3 +1,4 @@
+//@flags: O2
 //! 0x00322600 sub_main_00322600
 #include "types.h"
 #include "Unk_DListOwner.h"
@@ -11,5 +12,6 @@ static __forceinline void InsertChild(Unk_DListOwner *self, Unk_Iter_00322600 ne
 }
 
 extern "C" void sub_main_00322600(Unk_DListOwner *self, Unk_DListItem *child) {
-    InsertChild(self, Unk_Iter_00322600(self->m_head.m_prev), child);
+    Unk_DListItem * h0 = child;
+    InsertChild(self, Unk_Iter_00322600(self->m_head.m_prev), h0);
 }

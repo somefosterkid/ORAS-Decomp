@@ -407,12 +407,13 @@ extern "C" s32 sub_DllSparring_00001AA0(SparringPlayState *self) {
                 player.m_hasTarget = false;
                 to = player.m_target;
             } else {
-                Vec3 world;
+                __align(8) Vec3 world;
                 s32 x = (s32)((f32)player.m_touchX * 1.25f);
                 s32 y = (s32)((f32)player.m_touchY * 1.25f);
                 SparringScreen *screen = self->m_ui->m_screen;
                 void *cameras = sub_DllSparring_000002F8(screen->m_0);
-                s32 arg1_415 = sub_DllSparring_00000300(screen->m_0, 0);
+                s32 h0 = 0;
+                s32 arg1_415 = sub_DllSparring_00000300(screen->m_0, h0);
                 void *camera = sub_DllSparring_00000308(cameras, arg1_415);
                 sub_DllSparring_00000310(screen->m_plane->m_8, &world, 0, x, y, camera);
                 to = Vec3Init(world.x - from.x, world.y - from.y, world.z - from.z);

@@ -79,8 +79,8 @@ extern "C" s32 sub_DllContestResult_000021C0(Unk_sub_DllContestResult_00001B18_A
                 }
                 self->m_3c[no].m_4 = 0.0f;
                 self->m_3c[no].m_c = 0.0f;
-                self->m_3c[no].m_1c = 0.0f;
                 self->m_3c[no].m_20 = 1;
+                self->m_3c[no].m_1c = 0.0f;
                 self->m_3c[no].m_14 = self->m_3c[no].m_0 + self->m_3c[no].m_8;
                 self->m_3c[no].m_18 = self->m_3c[no].m_14 / (f32)self->m_3c[no].m_10;
             }

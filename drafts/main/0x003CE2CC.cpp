@@ -95,19 +95,13 @@ static inline void TwinHeld(u16 * arg3, int kHeld)
 }
 
 extern "C" void sub_main_003CE2CC(u8 *arg0, u8 *arg1, s16 *arg2, u16 *arg3, s16 *arg4) {
-  s16 * arg2_l = arg2;
-  u8 * arg1_l = arg1;
-    s16 *arg2_c = arg2_l;
-    
-    
-    
-    
-    
-    
-    
+  s16 * arg4_l = arg4;
     if (!(arg0 != 0)) {
         sub_00126174(0, 0, 0);
     }
+    s16 * arg2_l = arg2;
+    u8 * arg1_l = arg1;
+    s16 *arg2_c = arg2_l;
     if (!(M2C_FIELD(arg0, u16 *, 6) == 0)) {
         sub_00126174(0, 0, 0);
     }
@@ -128,33 +122,33 @@ extern "C" void sub_main_003CE2CC(u8 *arg0, u8 *arg1, s16 *arg2, u16 *arg3, s16 
     }
     u8 * temp_r4 = arg0 + 8;
     if (!((u32) ihget_ub_main_003CE2CC_0_c(temp_r4) <= 1U)) {
-        
         s32 temp_r6 = ((((s32) ihget_ub_main_003CE2CC_2_c(arg1_l)) - (ihget_ub_main_003CE2CC_1_c(arg1_l))) / 18);
-        if (!(temp_r6 >= 0)) {
+        s32 h0 = temp_r6;
+        if (!(h0 >= 0)) {
             sub_00126174(0, 0, 0);
         }
-        if (!((s32) ihget_ub_main_003CE2CC_0_c(temp_r4) > temp_r6)) {
+        if (!((s32) ihget_ub_main_003CE2CC_0_c(temp_r4) > h0)) {
             sub_00126174(0, 0, 0);
         }
         *arg3 = ihget_ub_main_003CE2CC_0_c(temp_r4);
-        *arg2_c = (s16) temp_r6;
-        *arg4 = var_r5;
+        *arg2_c = (s16) h0;
+        *arg4_l = var_r5;
         return;
     }
     if (!((u32) ihget_ub_main_003CE2CC_3_c(temp_r4) <= 1U)) {
-        
         s32 temp_r6_2 = ((((s32) ihget_ub_main_003CE2CC_5_c(arg1_l)) - (ihget_ub_main_003CE2CC_4_c(temp_r4))) / 18);
         if (!(temp_r6_2 >= 0)) {
-            sub_00126174(0, 0, 0);
+            s32 h1 = 0;
+            sub_00126174(0, 0, h1);
         }
         if (!((s32) ihget_ub_main_003CE2CC_3_c(temp_r4) > temp_r6_2)) {
             sub_00126174(0, 0, 0);
         }
         *arg3 = ihget_ub_main_003CE2CC_3_c(temp_r4);
-        *arg4 = (s16) temp_r6_2;
+        *arg4_l = (s16) temp_r6_2;
     } else {
         TwinHeld(arg3, 1);
-        *arg4 = 0;
+        *arg4_l = 0;
     }
-    *arg4 = var_r5;
+    *arg4_l = var_r5;
 }

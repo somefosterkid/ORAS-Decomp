@@ -66,9 +66,9 @@ extern "C" void sub_main_004E1928(MoveModelBase *self, const Vec3 *moveDir, Vec3
                 } else {
                     axis = MakeVec3(0.0f, 1.0f, 0.0f);
                 }
-                Mtx34 rot;
-                sub_002DB22C(&rot, &axis, ((f32) (25 * 0.7111111f)));
-                sub_001452D4(&v.x, &rot.m[0][0], &v.x);
+                Mtx34 rot_2;
+                sub_002DB22C(&rot_2, &axis, ((f32) (25 * 0.7111111f)));
+                sub_001452D4(&v.x, &rot_2.m[0][0], &v.x);
                 sub_001484D4(&v.x, &v.x);
             }
             if (len < 6.4f) {
@@ -94,7 +94,8 @@ extern "C" void sub_main_004E1928(MoveModelBase *self, const Vec3 *moveDir, Vec3
                 }
             }
             f32 fz = self->f_110;
-            if (fz < 0.0f) {
+            if (!(fz < 0.0f)) {
+            } else {
                 fz = -fz;
             }
             if (fz - 0.6f >= 0.1f) {

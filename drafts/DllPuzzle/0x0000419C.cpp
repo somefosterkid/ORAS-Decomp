@@ -45,7 +45,7 @@ extern "C" void sub_DllPuzzle_0000419C(Unk_DllPuzzle_0000419C *self)
                 break;
             }
         }
-        if (self->m_1669 == 1) {
+        if ((s8)self->m_1669 == 1) {
             self->m_39 = 3;
         }
     } else {

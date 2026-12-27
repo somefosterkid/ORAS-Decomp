@@ -35,9 +35,10 @@ extern "C" s32 sub_DllKawaigari_0002273C(Unk_DllKawaigari_Extrema *self, const s
             s32 l = 0;
             s32 a = c - 1;
             s32 b = c + 1;
+            const s32 * h1 = samples_in;
             if (start <= a && b <= end) {
                 l = v - samples_in[a];
-                r = v - samples_in[b];
+                r = v - h1[b];
             }
             a--;
             b++;
@@ -80,7 +81,8 @@ extern "C" s32 sub_DllKawaigari_0002273C(Unk_DllKawaigari_Extrema *self, const s
             s32 v = e_in_3->m_value;
             e->m_height = (lv > rv_in ? rv_in : lv) - v;
             if (width == 0) {
-                e->m_slope = 0;
+                s32 h2 = 0;
+                e->m_slope = h2;
             } else {
                 s32 lv_in_2 = lv;
                 e->m_slope = sub_DllKawaigari_000001B0(((lv_in_2 - v) + (rv - v)) * 100, width);
@@ -91,7 +93,8 @@ extern "C" s32 sub_DllKawaigari_0002273C(Unk_DllKawaigari_Extrema *self, const s
             s32 a = c - 1;
             s32 b = c + 1;
             if (start <= a && b <= end) {
-                l = samples_in[a] - v;
+                const s32 * h0 = samples_in;
+                l = h0[a] - v;
                 r = samples_in[b] - v;
             }
             a--;

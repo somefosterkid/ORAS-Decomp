@@ -138,7 +138,7 @@ struct SangoRec16 {
 
 extern "C" u8 **sub_DllSangoZukan_00000210(u32 size, void* heap);
 extern "C" u8 **sub_DllSangoZukan_00000778(u8 **);
-extern "C" s32 sub_DllSangoZukan_00000780(s32, f32);
+extern "C" void sub_DllSangoZukan_00000780(s32, f32);
 extern "C" s32 sub_DllSangoZukan_00000788(u8 **, u8 **, int);
 extern "C" s32 sub_DllSangoZukan_00000F20(SangoRec16 *, int);
 extern "C" u8 **sub_DllSangoZukan_00000F28(u8 **);
@@ -179,7 +179,6 @@ extern "C" void sub_DllSangoZukan_000293AC(u8 *arg0) {
     u8 *sub = arg0 + 4;
     void *heap = M2C_FIELD(sub, void **, 0);
     s32 temp_r6 = M2C_FIELD(sub, s32 *, 0xC);
-
     temp_r0_6 = sub_DllSangoZukan_00000210(0xB0, heap);
     if (temp_r0_6 == 0) {
         var_r5 = 0;

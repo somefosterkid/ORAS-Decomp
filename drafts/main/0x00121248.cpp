@@ -27,10 +27,11 @@ extern "C" void sub_main_00121248(Unk_Obj121248 *self) {
     self_l_s->m_64 = 1;
     Unk_Entry121248 *table1 = data_005814C8;
     self_l->m_D4[0].Set(table1[0].m_0);
+    Unk_Obj121248 * h0 = self_l;
     {
         int i = 0;
-        Unk_Obj121248 * self_in_2 = self_l;
         const Unk_Entry121248 *e = table1;
+        Unk_Obj121248 * self_in_2 = self_l;
         for (int n = 14; n != 0; n--) {
             self_in_2->m_D4[i].Set(e[1].m_0);
             self_in_2->m_D4[i + 1].Set(e[2].m_0);
@@ -39,11 +40,12 @@ extern "C" void sub_main_00121248(Unk_Obj121248 *self) {
         }
     }
     self_l->m_148.Set(table1[29].m_0);
-    self_l->m_14C[0].Set(data_00581810[0].m_0);
+    h0->m_14C[0].Set(data_00581810[0].m_0);
     {
         int i = 0;
         const Unk_Entry121248 *e = data_00581810;
-        Step1(i, e, self_l);
+        Unk_Obj121248 * h1 = self_l;
+        Step1(i, e, h1);
     }
     self_l->m_1C0.Set(data_00581810[29].m_0);
 }

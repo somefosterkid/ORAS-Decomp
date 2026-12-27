@@ -95,10 +95,7 @@ extern "C" void sub_DllSequence_0000DE34(u8 *arg0) {
     s32 temp_r5;
     u8 *temp_r0;
     u8 *temp_r0_2;
-    u8 *temp_r1;
-    u8 *temp_r1_2;
-    temp_r1 = M2C_FIELD(arg0, u8 **, 0xC);
-    temp_r1_2 = M2C_FIELD(arg0, u8 **, 0xC);
+    u8 *temp_r1 = M2C_FIELD(arg0, u8 **, 0xC);
     u8 * arg1_0 = temp_r1;
     temp_r5 = sub_DllSequence_00000918(M2C_FIELD(arg1_0, s32 *, 0xC), M2C_FIELD(temp_r1, s32 *, 0x10));
     sub_DllSequence_00000708(M2C_FIELD(M2C_FIELD(arg0, u8 **, 0xC), s32 *, 0xC), M2C_FIELD(M2C_FIELD(arg0, u8 **, 0xC), u8 **, 0x10));

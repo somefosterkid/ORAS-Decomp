@@ -14,13 +14,21 @@ static __forceinline Unk_DllField_Vec90854 Add(Unk_DllField_Vec90854 const &a, U
     return Unk_DllField_Vec90854(x, y, z);
 }
 extern "C" s32 sub_DllField_00090854(Unk_DllField_Obj90854 *self, Unk_DllField_Vec90854 *out) {
+    f32 h3;
+    Unk_DllField_Obj90854 * self_l;
+    self_l = self;
+    Unk_DllField_Obj90854 * h8 = self_l;
+    Unk_DllField_Vec90854 base = Add(h8->m_88, h8->m_a4);
     Unk_DllField_Vec90854 * out_l = out;
-    Unk_DllField_Obj90854 * self_l = self;
-    Unk_DllField_Vec90854 base = Add(self_l->m_88, self_l->m_a4);
     s32 dir;
-    if ((dir = self_l->m_c0) != 4) {
+    u32 h1 = self_l->m_c0;
+    s32 h10 = 0;
+    if ((dir = h1) != 4) {
+        self = self_l;
+        h3 = self->m_88.x;
         if (dir == 5) {
-            if (!(self_l->m_94 - 10.0f > self_l->m_88.x)) {
+            f32 h5 = 10.0f;
+            if (!(self_l->m_94 - h5 > h3)) {
                 if (self_l->m_98 + 10.0f < self_l->m_88.y) {
                     dir = 1;
                 } else {
@@ -28,23 +36,29 @@ extern "C" s32 sub_DllField_00090854(Unk_DllField_Obj90854 *self, Unk_DllField_V
                 }
             } else {
                 dir = 2;
-                if (self_l->m_98 + 10.0f < self_l->m_88.y) {
+                f32 h9 = self_l->m_88.y;
+                if (self_l->m_98 + 10.0f < h9) {
                     dir = 0;
                 } else {
                     dir = dir;
                 }
             }
         }
-        if (sub_DllField_00001E50() || self_l->m_c4 == 4) {
-            self_l->m_c4 = dir;
+        Unk_DllField_Obj90854 * h7 = self_l;
+        if (sub_DllField_00001E50() || h7->m_c4 == 4) {
+            h7->m_c4 = dir;
         }
-        if (self_l->m_c4 < 4) {
+        u32 h6 = self_l->m_c4;
+        if (h6 < 4) {
             Unk_DllField_Vec90854 ofs;
             sub_DllField_000173D0(self_l, self_l->m_c4, &ofs);
             const Unk_DllField_Vec90854 &add = data_DllField_000001A4[self_l->m_c4];
-            *out_l = Unk_DllField_Vec90854(base.x + ofs.x + add.x, base.y + ofs.y + add.y, base.z + ofs.z + add.z);
+            *out_l = Unk_DllField_Vec90854(base.x + ofs.x + add.x, base.y + ofs.y + add.y, ofs.z + base.z + add.z);
         } else {
-            sub_DllField_00000330(0, 0, 0);
+            s32 h0;
+            h0 = h10;
+            s32 h2 = h10;
+            sub_DllField_00000330(h0, (u16)h2, (s8)h2);
             *out_l = base;
         }
     }

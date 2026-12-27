@@ -96,7 +96,7 @@ static void sub_DllSequence_000110CC_body(u8 *param_1, s32 k0) {
             piVar3 = (int *)0x0;
         }
         *(int **)(param_1 + 0x38) = piVar3;
-        (**(code **)(*piVar3 + 0x2c)) (piVar3,*(undefined4 *)(*(int *)(param_1 + 0xc) + 4), *(undefined4 *)(*(int *)(param_1 + 0xc) + 8),*(undefined4 *)(param_1 + 0x34),auStack_20, 0);
+        (**(code **)(*piVar3 + 0x2c)) (piVar3,*(undefined4 *)( * ( u8 * * ) (param_1 + 0xc) + 4), *(undefined4 *)(*(int *)(param_1 + 0xc) + 8),*(undefined4 *)(param_1 + 0x34),auStack_20, 0);
         uVar2 = sub_DllSequence_00000928(*(undefined4 *)(param_1 + 0x34),0);
         iVar4 = *(int *)(*(int *)(param_1 + 0x38) + 0x94);
         iVar1 = *(int *)(param_1 + 0x38);

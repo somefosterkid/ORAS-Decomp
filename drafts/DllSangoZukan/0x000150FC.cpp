@@ -106,7 +106,7 @@ extern "C" void sub_DllSangoZukan_000150FC(u8 *arg0, s32 af_p1, s32 af_p2) {
     f32 temp_s0;
     f32 temp_s1;
     f32 var_s0;
-    s32 temp_r2;
+    u32 temp_r2;
     s32 var_r2;
     if (sub_DllSangoZukan_00011978(arg0, af_p1, af_p2) != 0) {
         temp_r2 = M2C_FIELD(arg0, s32 *, 0x14C);
@@ -124,7 +124,10 @@ block_6:
         M2C_FIELD(arg0, f32 *, 0x130) = var_s0;
         s32 const &c0 = 8;
         M2C_FIELD(arg0, s32 *, 0x190) = c0;
-        { f32 *at_7 = &M2C_FIELD(arg0, f32 *, 0x19C); *at_7 = 1400.0f; }
+        {
+            f32 *at_7 = &M2C_FIELD(arg0, f32 *, 0x19C);
+            *at_7 = 1400.0f;
+        }
         var_r2 = 1;
         temp_s1 = M2C_FIELD(arg0, f32 *, 0x128);
         if (var_s0 >= temp_s1) {

@@ -82,8 +82,9 @@ extern "C" s32 sub_DllFieldEventTakinobori_00000D58(Unk_Takinobori_00000D58 *sel
                 Unk_Takinobori_Rec10 req;
                 req.m_c = 0;
                 sub_DllFieldEventTakinobori_000001A8(&req);
+                s32 h8 = self->m_a4;
                 req.m_4 = 1;
-                req.m_2 = self->m_a4;
+                req.m_2 = h8;
                 sub_DllFieldEventTakinobori_000001B0(self->m_98, &req);
             }
             self->m_1c++;
@@ -110,24 +111,29 @@ extern "C" s32 sub_DllFieldEventTakinobori_00000D58(Unk_Takinobori_00000D58 *sel
         if (sub_DllFieldEventTakinobori_000001C8(self->m_20)) {
             Unk_Takinobori_Vec3 v = self->m_2c;
             v.y = self->m_44.y;
+            Unk_Takinobori_Obj10C * h4 = self->m_18->m_10c;
             Unk_Takinobori_Tmp tmp;
-            sub_DllFieldEventTakinobori_000001D8(&tmp, self->m_18->m_10c->m_7c, self->m_18->m_10c);
+            sub_DllFieldEventTakinobori_000001D8(&tmp, h4->m_7c, self->m_18->m_10c);
             Apply(self, &tmp, &v);
             self->m_1c++;
         } else {
             Unk_Takinobori_Tmp tmp;
+            f32 h7 = self->m_2c.z;
             sub_DllFieldEventTakinobori_000001D8(&tmp, self->m_18->m_10c->m_7c, self->m_18->m_10c);
             f32 t = sub_DllFieldEventTakinobori_00000210(self->m_20);
+            f32 h1 = (self->m_44.y - self->m_44.y) * t;
+            f32 h10 = h7 - self->m_44.z;
+            f32 h6 = self->m_2c.x;
             Unk_Takinobori_Vec3 v;
-            f32 part0 = self->m_44.x + (self->m_2c.x - self->m_44.x) * t;
-            f32 part1 = self->m_44.y + (self->m_44.y - self->m_44.y) * t;
-            f32 part2 = self->m_44.z + (self->m_2c.z - self->m_44.z) * t;
+            f32 part2 = self->m_44.z + (h10) * t;
+            f32 part0 = self->m_44.x + (h6 - self->m_44.x) * t;
+            f32 part1 = self->m_44.y + h1;
             v.x = part0;
             v.y = part1;
             v.z = part2;
             Apply(self, &tmp, &v);
         }
-        break;
+        return 0;
     case 4:
         {
             sub_DllFieldEventTakinobori_000014E8(self);
@@ -160,15 +166,18 @@ extern "C" s32 sub_DllFieldEventTakinobori_00000D58(Unk_Takinobori_00000D58 *sel
                 Unk_Takinobori_Vec3 v;
                 f32 height = self->m_58;
                 Unk_Takinobori_Vec3 * arg1_1 = &v;
-                sub_DllFieldEventTakinobori_00000198(&self->m_54->m_6c0, arg1_1);
+                Unk_Takinobori_Vec3 * h0 = arg1_1;
+                sub_DllFieldEventTakinobori_00000198(&self->m_54->m_6c0, h0);
                 Unk_Takinobori_Tmp tmp;
-                sub_DllFieldEventTakinobori_000001D8(&tmp, self->m_18->m_10c->m_7c, self->m_18->m_10c);
+                Unk_Takinobori_Obj18 * h5 = self->m_18;
+                sub_DllFieldEventTakinobori_000001D8(&tmp, h5->m_10c->m_7c, self->m_18->m_10c);
                 v.y += height;
                 Apply(self, &tmp, &v);
                 SetPosition(self);
                 if (self->m_2c.y >= v.y) {
                     sub_DllFieldEventTakinobori_000001F8(0xA001A, 0, -1);
-                    sub_DllFieldEventTakinobori_00000198(&self->m_54->m_6c0, &w);
+                    Unk_Takinobori_Obj54 * h2 = self->m_54;
+                    sub_DllFieldEventTakinobori_00000198(&h2->m_6c0, &w);
                     Unk_Takinobori_Tmp tmp2;
                     sub_DllFieldEventTakinobori_000001D8(&tmp2, self->m_18->m_10c->m_7c, self->m_18->m_10c);
                     w.y = self->m_2c.y;

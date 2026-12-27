@@ -1,6 +1,7 @@
 //! DllPssIconSelect:0x000028E8 sub_DllPssIconSelect_000028E8
 #include "types.h"
 #include "DllPssIconSelect/Unk_DllPssIconSelect_this_00002304.h"
+#include "nw_ut_LinkIter.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
@@ -84,26 +85,29 @@ static inline u32 M2C_rev16(u32 x) { return ((x >> 8) & 0x00FF00FFU) | ((x << 8)
 
 
 
+static inline void Part_llPssIconSelect_000028E8(s32 arg1, u32 var_r3, u8 *temp_ip, u8 *var_r0) {
+    if (nw::ut::LinkIter<u8>(var_r0) == nw::ut::LinkIter<u8>((temp_ip + 4))) {
+        return;
+    }
+    do {
+        M2C_FIELD(var_r0, u32 *, -0x10) = var_r3;
+        if (arg1 != 0) {
+            u8* a_97 = var_r0;
+            M2C_FIELD(a_97, u32 *, -0x14) = var_r3;
+        }
+        if (M2C_FIELD(var_r0, u8 *, -6) != 0) {
+            var_r3 = ((var_r3 >> 0x10) << 0x10) | (var_r3 + 0x32);
+        }
+        var_r0 = M2C_FIELD(var_r0, u8 **, 0);
+    } while (nw::ut::LinkIter<u8>(var_r0) != nw::ut::LinkIter<u8>((temp_ip + 4)));
+}
 //! DllPssIconSelect:0x000028E8 sub_DllPssIconSelect_000028E8
 extern "C" void sub_DllPssIconSelect_000028E8(Unk_DllPssIconSelect_this_00002304 *arg0, s32 arg1) {
     u32 var_r3;
     u8 *temp_ip;
     u8 *var_r0;
-
     var_r0 = M2C_FIELD(((u8 *)arg0), u8 **, 0xCDC);
     temp_ip = ((u8 *)arg0) + 0xC00 + 0xD8;
     var_r3 = 0xFF79 | (arg0->m_cd4 << 0x10);
-    if (var_r0 != (temp_ip + 4)) {
-        do {
-            M2C_FIELD(var_r0, u32 *, -0x10) = var_r3;
-            if (arg1 != 0) {
-                u8* a_97 = var_r0;
-                M2C_FIELD(a_97, u32 *, -0x14) = var_r3;
-            }
-            if (M2C_FIELD(var_r0, u8 *, -6) != 0) {
-                var_r3 = ((var_r3 >> 0x10) << 0x10) | (var_r3 + 0x32);
-            }
-            var_r0 = M2C_FIELD(var_r0, u8 **, 0);
-        } while (var_r0 != (temp_ip + 4));
-    }
+    Part_llPssIconSelect_000028E8(arg1, var_r3, temp_ip, var_r0);
 }

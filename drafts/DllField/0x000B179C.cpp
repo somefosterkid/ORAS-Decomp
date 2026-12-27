@@ -94,24 +94,22 @@ extern "C" void sub_DllField_000B179C(u8 *arg0, s32 arg1) {
     s32 temp_r0_2;
     s32 temp_r4;
     s32 temp_r4_10;
-    s32 temp_r4_11;
     s32 temp_r4_12;
     s32 temp_r4_13;
     s32 temp_r4_2;
     s32 temp_r4_3;
     s32 temp_r4_4;
-    s32 temp_r4_5;
     s32 temp_r4_6;
+    s32 temp_r4_5;
+    s32 temp_r8;
+    s32 temp_r5_2;
     s32 temp_r4_7;
-    s32 temp_r4_8;
     s32 temp_r4_9;
     s32 temp_r5;
-    s32 temp_r5_2;
+    s32 temp_r4_8;
     s32 temp_r5_3;
     s32 temp_r6;
     s32 temp_r6_2;
-    s32 temp_r7;
-    s32 temp_r8;
     s32 temp_sb;
     s32 temp_sl;
     s32 kept;
@@ -122,7 +120,7 @@ extern "C" void sub_DllField_000B179C(u8 *arg0, s32 arg1) {
         temp_sb = sub_DllField_00000850(sp8, 0x122, 0xC, 0x1E, 0x415, 0xFFFF);
         temp_sl = sub_DllField_00000850(sp8, 0x140, 0xC, 0x1E, 0x416, 0xFFFF);
         temp_r5_2 = sub_DllField_00000850(sp8, 0x15E, 0xC, 0x1E, 0x417, 0xFFFF);
-        temp_r7 = sub_DllField_00000850(sp8, 0x104, 0xD, 0x1E, 0x419, 0xFFFF);
+        s32 temp_r7 = sub_DllField_00000850(sp8, 0x104, 0xD, 0x1E, 0x419, 0xFFFF);
         temp_r6 = sub_DllField_00000850(sp8, 0xE6, 0xD, 0x1E, 0x41A, 0xFFFF);
         temp_r4_5 = sub_DllField_00000850(sp8, 0x19A, 2, 0x1E, 0x41B, 0xFFFF);
         temp_r0 = sub_DllField_00000850(sp8, 0x17C, 0xE, 0x1E, 0x41C, 0xFFFF);
@@ -137,15 +135,17 @@ extern "C" void sub_DllField_000B179C(u8 *arg0, s32 arg1) {
         temp_r6_2 = 0x410 | (0x410 >> 0xA);
         temp_r5_3 = sub_DllField_00000850(sp8, 0x69, 7, 0x1E, 0x410, 0xFFFF) + temp_r4_9;
         temp_r4_10 = sub_DllField_00000850(sp8, 0xC8, 3, 0xA, temp_r6_2, 0xFFFF);
-        temp_r4_11 = temp_r4_10 + sub_DllField_00000850(sp8, 0xB4, 4, 0xA, temp_r6_2, 0xFFFF);
+        s32 temp_r4_11 = temp_r4_10 + sub_DllField_00000850(sp8, 0xB4, 4, 0xA, temp_r6_2, 0xFFFF);
         temp_r4_12 = temp_r4_11 + sub_DllField_00000850(sp8, 0xBE, 5, 0xA, temp_r6_2, 0xFFFF);
-        temp_r4_13 = temp_r4_12 + sub_DllField_00000850(sp8, 0xDC, 6, 0xA, temp_r6_2, 0xFFFF);
+        s32 h1 = temp_r4_12 + sub_DllField_00000850(sp8, 0xDC, 6, 0xA, temp_r6_2, 0xFFFF);
+        temp_r4_13 = h1;
         temp_r0_2 = sub_DllField_00000850(sp8, 0xD2, 7, 0xA, temp_r6_2, 0xFFFF) + temp_r4_13;
         if (temp_r5_3 == 0x96 && temp_r0_2 == 0x32) {
             return;
         }
     } else {
-        temp_r5 = sub_DllField_00000850(kept, 2, 1, 0xF, 0x56, 0xFFFF);
+        s32 h0 = 0x56;
+        temp_r5 = sub_DllField_00000850(kept, 2, 1, 0xF, h0, 0xFFFF);
         temp_r4 = sub_DllField_00000850(sp8, 0xAB, 3, 3, 0x412, 0xFFFF);
         temp_r4_2 = temp_r4 + sub_DllField_00000850(sp8, 0xA5, 4, 3, 0x412, 0xFFFF);
         temp_r4_3 = temp_r4_2 + sub_DllField_00000850(sp8, 0xA8, 5, 3, 0x412, 0xFFFF);

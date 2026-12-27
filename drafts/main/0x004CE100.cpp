@@ -16,17 +16,20 @@ extern "C" f32 sub_main_004CE100(u8 *obj, const char *key)
         u8 *elem = *it;
         u8 *hdr = M2C_FIELD(elem, u8 **, 8);
         const char *name = nw::gfx::ResOffsetRef<const char>((s32 *)(hdr + 0xc)).m_Data;
-        if (sub_main_00102DB2(name, key) == 0) {
+        if (sub_main_00102DB2(name, key) != 0) {
+            ++it;
+        } else {
             u8 *p6 = M2C_FIELD(elem, u8 **, 0x180);
             if (p6 == 0) {
                 u8 *res = M2C_FIELD(elem, u8 **, 8);
-                if (Cast(res) != 0) {
-                    p6 = Cast2(res) + 0xc0;
+                if (Cast(res) == 0) {
+                    return M2C_FIELD(p6, f32 *, 4);
                 }
+                p6 = Cast2(res) + 0xc0;
             }
-            return M2C_FIELD(p6, f32 *, 4);
+            f32 held1 = M2C_FIELD(p6, f32 *, 4);
+            return held1;
         }
-        ++it;
     }
     return 0.0f;
 }

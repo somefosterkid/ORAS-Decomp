@@ -10,23 +10,17 @@ typedef unsigned long long ulonglong; typedef long long longlong; typedef unsign
 //! DllField:0x00038E78 sub_DllField_00038E78
 extern "C" void sub_DllField_00038E78(u8 *param_1)
 {
-    int iVar1;
-    uint uVar2;
-    uVar2 = 0;
-    if (*(char *)(param_1 + 0x1d8) != '\0') {
-        {
-            f32 *at_0 = (f32 *)(param_1 + 0x128);
-            *at_0 = 0.0f;
-        }
+    u32 flag = param_1[0x1d8];
+    u32 i = 0;
+    if (flag) {
+        *(f32 *)(param_1 + 0x128) = 0.0f;
     }
-    do {
-        u8 n = uVar2;
+    for (; i < 2; i++) {
+        u8 n = (u8)i;
         u8 *obj;
         if (param_1[n + 0x1c0] == 1 && (obj = ((u8 **)(param_1 + 0x1c4))[n]) != 0 && obj[0x1cc] != 0) {
             *(f32 *)(obj + 0x128) = 0.0f;
         }
-        uVar2 = uVar2 + 1;
-    } while (uVar2 < 2);
+    }
     return;
 }
-

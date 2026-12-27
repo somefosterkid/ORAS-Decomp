@@ -6,8 +6,9 @@ extern "C" void sub_main_00374D20(Unk_Binder00374D20 *p)
     if (p->m_44 & 2)
         return;
     if (p->m_44 & 1) {
+        u32 i;
         bool ok = true;
-        u32 i = 0;
+        i = 0;
         goto check;
         do {
             void *e = p->m_40->m_30->entries[i];

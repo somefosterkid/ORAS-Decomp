@@ -19,7 +19,7 @@ static inline s32 Pow(s32 base, u32 exp) {
 }
 static inline f32 Max(f32 a, f32 b) { return a > b ? a : b; }
 static inline f32 Min(f32 a, f32 b) { if (a > b) { return b; } else { return a; } }
-static __forceinline void VEC3Max(Vec3 *out, const Vec3 *a, const Vec3 *b) { out->x = Max(a->x, b->x); out->y = Max(a->y, b->y); out->z = Max(a->z, b->z); }
+static __forceinline void VEC3Max(Vec3 *const &out, const Vec3 *a, const Vec3 *b) { out->x = Max(a->x, b->x); out->y = Max(a->y, b->y); out->z = Max(a->z, b->z); }
 static __forceinline void VEC3Min(Vec3 *out, const Vec3 *a, const Vec3 *b) { out->x = Min(a->x, b->x); const Vec3 *a_s = a;
   out->y = Min(a_s->y, b->y); out->z = Min(a_s->z, b->z); }
 static inline void Copy(Vec3 *out, const Vec3 *v) { out->x = v->x; out->y = v->y; out->z = v->z; }
@@ -43,11 +43,13 @@ extern "C" void sub_main_0048078C(Unk_CollTree_0048078C *self, const Unk_CollChu
     self->m_boxes = boxes;
     Copy(&self->m_min, &boxes[0].m_min);
     Copy(&self->m_max, &boxes[0].m_max);
-    for (s32 i = 1; i < self->m_cellNum; i++) {
+    s32 i = 1;
+    while (i < self->m_cellNum) {
         const Box *box = &self->m_boxes[i];
         Box b = *box;
         VEC3Max(&self->m_max, &self->m_max, &b.m_max);
         VEC3Min(&self->m_min, &self->m_min, &b.m_min);
+        i++;
     }
     self->m_leaves = leaves;
     leaves += leafNum;

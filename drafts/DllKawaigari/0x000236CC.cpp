@@ -74,9 +74,9 @@ extern "C" s32 sub_DllKawaigari_000236CC(const KgGrayImage *image0, const KgGray
     sub_DllKawaigari_000023E0(image0, &data_DllKawaigari_0006102C, data_DllKawaigari_0010697C - 3, data_DllKawaigari_0010697C);
     work_l->m_5ec = PixelSum(image1, data_DllKawaigari_0006102C);
     s32 sum1 = work_l->m_5ec;
-    s32 sum2 = PixelSum(image2, data_DllKawaigari_0006102C);
-    work_l->m_5f0 = sum2;
-    work_l->m_5f4 = sum2 != 0 ? sub_DllKawaigari_000001B0(sum1 << 6, sum2) : 0x40;
+    x_l = PixelSum(image2, data_DllKawaigari_0006102C);
+    work_l->m_5f0 = x_l;
+    work_l->m_5f4 = x_l != 0 ? sub_DllKawaigari_000001B0(sum1 << 6, x_l) : 0x40;
     ColumnSums(image1, data_DllKawaigari_0006102C, work_l->m_180);
     sub_DllKawaigari_00024458(work_l->m_180, 0x20);
     sub_DllKawaigari_00024108(work_l->m_180, 0x20, &data_DllKawaigari_000617C4);

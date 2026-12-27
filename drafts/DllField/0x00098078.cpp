@@ -66,14 +66,15 @@ extern "C" void sub_DllField_00098078(undefined4 *param_1,undefined4 param_2,und
     param_1_c[0x5a] = uVar1;
     uVar3 = 0;
     do {
-        uVar1 = sub_DllField_00001340(param_1_c[0x21],*(undefined4 *)(uVar3 * 4 + data_DllField_000F1410),0x80);
-        *(undefined4 *)(param_1_c[0x5a] + uVar3 * 4) = uVar1;
+        uVar1 = (u16)sub_DllField_00001340(param_1_c[0x21],*(undefined4 *)(uVar3 * 4 + data_DllField_000F1410),0x80);
+        s32 h0 = uVar3 * 4;
+        *(undefined4 *)(param_1_c[0x5a] + h0) = uVar1;
         param_1_c[uVar3 + 0x5e] = 0;
         uVar4 = uVar3 + 1;
         uVar3 = uVar4;
     } while (uVar4 < 3);
     sub_DllField_00001988(param_1_c[0x1e], param_1_c[0x20], 0x10b, 0);
-    uVar1 = (**(code **)(*(int *)param_1_c[0x20] + 0x34))();
+    uVar1 = (**(code **)(*(int *)param_1_c[0x20] + 0x34))((int *)param_1_c[0x20]);
     sub_DllField_000048B8(param_1_c[0x1e],0x10b,uVar1,param_1_c[0x20]);
     return;
 }

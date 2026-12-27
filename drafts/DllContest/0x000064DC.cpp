@@ -87,11 +87,12 @@ template <class T, class U> static inline T M2C_bitcast(U x) { return sizeof(T) 
 extern u8 data_DllContest_000150B0;
 
 extern "C" Unk_DllContestVtable_000150B0 *sub_DllContest_000064DC(Unk_DllContestVtable_000150B0 *self, s32 arg1) {
+    f32 h0 = 25.8f;
     self->m_4 = 0;
     self->m_8 = 0;
     M2C_FIELD(self, u8 **, 0) = &data_DllContest_000150B0;
     self->m_c = 0;
-      self->m_10 = M2C_FIELD(M2C_FIELD(arg1, u8 **, 0x1C), u32 *, 0x2D4);
+    self->m_10 = M2C_FIELD(M2C_FIELD(arg1, u8 **, 0x1C), u32 *, 0x2D4);
     self->m_14[0] = 0;
     self->m_14[1] = 0;
     self->m_14[2] = 0;
@@ -137,7 +138,7 @@ extern "C" Unk_DllContestVtable_000150B0 *sub_DllContest_000064DC(Unk_DllContest
     self->m_bc = 8;
     self->m_c8 = 0.0f;
     self->m_c4 = 2.85f;
-    self->m_c0 = 25.8f;
+    self->m_c0 = h0;
     self->m_cc = 1;
     self->m_d0 = 0;
     self->m_d4 = 0;

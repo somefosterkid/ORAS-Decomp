@@ -83,7 +83,8 @@ extern "C" void sub_DllField_000A0378(u8 *param_1,Unk_main_vtable_005DF560 *para
             *(undefined1 *)(param_1 + 0xe55) = 0;
         }
         undefined4 * puVar8 = *(undefined4 **)(*(int *)(*(int *)(param_1 + 0x14) + 0x1c) + 0x178);
-        *(undefined4 *)(param_1 + 0xd4c) = puVar8[0];
+        int iCopy = puVar8[0];
+        *(int *)(param_1 + 0xd4c) = iCopy;
         *(undefined4 *)(param_1 + 0xd50) = puVar8[1];
     }
     *(undefined2 *)(param_1 + 0xb78) = 0;

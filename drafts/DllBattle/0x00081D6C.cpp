@@ -103,30 +103,34 @@ extern "C" void sub_DllBattle_00081D6C(void *arg0, u8 *arg1, u8 *arg2) {
     temp_r5 = M2C_FIELD(arg2, s32 *, 0xC);
     sub_DllBattle_00000578(arg3_0, &sp8, 1);
     sub_DllBattle_00000578(arg0, &sp4, 1);
+    s32 h7 = temp_r5;
     if (M2C_FIELD(M2C_FIELD(arg1, u8 **, 0), s32 (**)(u8 *), 0xE0)(arg1) == 0) {
+        f32 h5 = 0.5f;
+        f32 h0 = 0.007874016f;
         if (temp_r6 == 0) {
-            if (sp4 < 0) {
-                var_s0_2 = 0.5f + ((f32) (sp4 + 0x7F) * 0.5f * 0.007874016f);
-            } else {
-                var_s0_2 = 1.0f + ((f32) sp4 * 0.007874016f);
-            }
-            sub_DllBattle_00000E00(M2C_FIELD((arg1 + (temp_r5 * 4)), s32 *, 0x49C), temp_r5, var_s0_2);
+            var_s0_2 = sp4 < 0 ? h5 + (((f32) (sp4 + 0x7F) * 0.5f) * h0) : 1.0f + ((f32) sp4 * 0.007874016f);
+            u32 h6 = temp_r5 * 4;
+            sub_DllBattle_00000E00(M2C_FIELD((arg1 + (h6)), s32 *, 0x49C), h7, var_s0_2);
             return;
         }
+        f32 h1 = 0.007874016f;
         if (sp8 < 0) {
             var_s0 = 0.5f;
-            var_s4 = (f32) (sp8 + 0x7F) * 0.5f;
+            var_s4 = 0.5f * (f32) (sp8 + 0x7F);
         } else {
             var_s4 = (f32) sp8;
             var_s0 = 1.0f;
         }
-        var_s0 = var_s0 + (var_s4 * 0.007874016f);
+        f32 h3 = h1;
+        var_s0 = var_s0 + (var_s4 * h1);
+        f32 h4 = var_s0 + (h3 * var_s4);
+        f32 h2 = 0.5f;
         if (sp4 < 0) {
-            var_s1 = 0.5f + ((f32) (sp4 + 0x7F) * 0.5f * 0.007874016f);
+            var_s1 = h2 + ((f32) (sp4 + 0x7F) * 0.5f * h3);
         } else {
-            var_s1 = 1.0f + ((f32) sp4 * 0.007874016f);
+            var_s1 = 1.0f + (h3 * (f32) sp4);
         }
-        sub_DllBattle_00059178(M2C_FIELD(arg1, s32 *, 0x194), temp_r6, M2C_FIELD((arg1 + (temp_r5 * 4)), s32 *, 0x49C), temp_r5, var_s0 + (var_s4 * 0.007874016f), var_s1, 2);
+        sub_DllBattle_00059178(M2C_FIELD(arg1, s32 *, 0x194), temp_r6, M2C_FIELD((arg1 + (temp_r5 * 4)), s32 *, 0x49C), temp_r5, h4, var_s1, 2);
     } else {
         return;
     }

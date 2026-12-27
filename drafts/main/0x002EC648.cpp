@@ -26,19 +26,14 @@ static __forceinline bool Ask1(ResSkinBoneDic *bones) {
     return false;
 }
 
-extern "C" void sub_main_002EC648(SkinContext *context, SkinModel *model, ResSkinPrimitiveSet *primitiveSet, s32 count) {
-    SkinShader *shader = context->m_Material->m_Shader;
-    bool rigid = primitiveSet->m_SkinningMode != 2;
-    EnableVertexWeights(shader, !rigid);
-    EnableRigid(shader, rigid);
-    SkinSkeleton *skeleton = model->m_Skeleton;
+static inline void Part_sub_main_002EC648(s32 count, ResSkinPrimitiveSet *primitiveSet, bool rigid, SkinSkeleton *skeleton) {
     ResSkinSkeleton *resource = skeleton->m_Resource;
     SkinPose *world = skeleton->WorldPose();
     SkinPose *skinning = skeleton->SkinningPose();
     for (s32 i = 0; i < count; i++) {
         s32 *boneIndices = primitiveSet->m_BoneIndices.Handle().m_Data;
-        s32 bone = boneIndices[i];
         ResSkinBoneDic *bones = resource->m_Bones.Handle().m_Data;
+        s32 bone = boneIndices[i];
         ResSkinBone *resBone;
         if (!Ask1(bones)) {
             resBone = bones->m_Nodes[bone + 1].m_Bone.Handle().m_Data;
@@ -60,5 +55,13 @@ extern "C" void sub_main_002EC648(SkinContext *context, SkinModel *model, ResSki
             data_0061E0BC += 12;
         }
     }
+}
+extern "C" void sub_main_002EC648(SkinContext *context, SkinModel *model, ResSkinPrimitiveSet *primitiveSet, s32 count) {
+    SkinShader *shader = context->m_Material->m_Shader;
+    bool rigid = primitiveSet->m_SkinningMode != 2;
+    EnableVertexWeights(shader, !rigid);
+    EnableRigid(shader, rigid);
+    SkinSkeleton *skeleton = model->m_Skeleton;
+    Part_sub_main_002EC648(count, primitiveSet, rigid, skeleton);
     data_0061E0BC += 1;
 }

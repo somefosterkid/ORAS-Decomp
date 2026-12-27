@@ -102,9 +102,11 @@ extern "C" s32 sub_main_003D1FE4(u8 *arg0, s32 arg1) {
     s32 *temp_ip;
     s32 *temp_r2;
     u8 *temp_r4;
-
     twinVec[0] = arg1;
-    { u8 * rc = M2C_FIELD(arg0, u8 **, 0x48); sp4 = rc; }
+    {
+        u8 * rc = M2C_FIELD(arg0, u8 **, 0x48);
+        sp4 = rc;
+    }
     twinVec[1] = M2C_FIELD(arg0, s32 *, 0x48);
     twinVec[2] = M2C_FIELD(arg0, s32 *, 0x18);
     twinVec[3] = M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x1C), s32 *, 0x28);
@@ -124,10 +126,15 @@ extern "C" s32 sub_main_003D1FE4(u8 *arg0, s32 arg1) {
         var_r1 = 1;
 loop_9:
         temp_r2 = (s32 *)((u8 *)(&data_00581DD0) + (var_r1 * 0x10));
-        if (M2C_FIELD(temp_r2, s32 *, 4) == arg1) {
+        s32 h1 = arg1;
+        if (M2C_FIELD(temp_r2, s32 *, 4) == h1) {
             var_r2 = M2C_FIELD(((s32 *)((u8 *)(&data_00581DD0) + (var_r1 * 0x10))), u8 *, 0);
-        } else if (M2C_FIELD(temp_r2, s32 *, 0x14) == arg1) {
-            { u8 rc = M2C_FIELD(((s32 *)((u8 *)(&data_00581DD0) + (var_r1 * 0x10))), u8 *, 0x10); var_r2 = rc; }
+        } else if (M2C_FIELD(temp_r2, s32 *, 0x14) == h1) {
+            s32 h2 = var_r1;
+            {
+                u8 rc = M2C_FIELD(((s32 *)((u8 *)(&data_00581DD0) + (h2 * 0x10))), u8 *, 0x10);
+                var_r2 = rc;
+            }
         } else {
             var_r1 += 2;
             if (var_r1 >= 0xF) {
@@ -137,18 +144,19 @@ loop_9:
             }
         }
     }
-    if (M2C_FIELD(&data_00581DD0, u8 *, 0) == var_r2) {
+    u8 h0 = var_r2;
+    if (M2C_FIELD(&data_00581DD0, u8 *, 0) == h0) {
         var_r1_2 = M2C_FIELD(&data_00581DD0, s32 (**)(s32 *), 8);
         goto block_23;
     }
     var_r1_3 = 1;
 loop_19:
     temp_ip = (s32 *)((u8 *)(&data_00581DD0) + (var_r1_3 * 0x10));
-    if (M2C_FIELD(temp_ip, u8 *, 0) == var_r2) {
+    if (M2C_FIELD(temp_ip, u8 *, 0) == h0) {
         var_r1_2 = M2C_FIELD(((s32 *)((u8 *)(&data_00581DD0) + (var_r1_3 * 0x10))), s32 (**)(s32 *), 8);
         goto block_23;
     }
-    if (M2C_FIELD(temp_ip, u8 *, 0x10) == var_r2) {
+    if (M2C_FIELD(temp_ip, u8 *, 0x10) == h0) {
         var_r1_2 = M2C_FIELD(((s32 *)((u8 *)(&data_00581DD0) + (var_r1_3 * 0x10))), s32 (**)(s32 *), 0x18);
 block_23:
         if (var_r1_2 != 0) {

@@ -123,12 +123,17 @@ static __forceinline u8 ** Step1(u8 **temp_r7) {
 }
 static __forceinline u8 ** Value1(u8 **val_1) { u8 **r = val_1; return r; }
 static __forceinline void Part1(void *temp_fp_1, u8 *val_2, s32 temp_sl_1) { sub_DllContestResult_000003A8 ( ( u8 * ) temp_fp_1 , M2C_FIELD ( val_2 , s32 * , 0x9B8 ) , temp_sl_1 , 0x10000 ) ; sub_DllContestResult_000003B0 ( ( u8 * ) temp_fp_1 , temp_sl_1 , 0x10000 ) ; }
+static inline s32 Part_llContestResult_00002740_r(u32 * loc_at) {
+    M2C_FIELD(loc_at, f32 *, 0x18) = 1.0f;
+    M2C_FIELD(loc_at, f32 *, 0x14) = 1.0f;
+    M2C_FIELD(loc_at, f32 *, 0x18) = 1.0f;
+    M2C_FIELD(loc_at, Vec3 *, 0x1C).Set(0.0f, 0.0f, 0.0f);
+}
 extern "C" void sub_DllContestResult_00002740(Unk_DllContestResultVtable_0000476C *self) {
     u32 loc[0x1f];
     Unk_DllContestResultVtable_0000476C_Holder *temp_r0_3_in;
     u8 *temp_r4_2;
     s32 *temp_r0_8;
-    u8 **var_r0_2;
     u8 **temp_r7;
     u8 *var_r0_4;
     u8 *var_r0_3;
@@ -140,7 +145,6 @@ extern "C" void sub_DllContestResult_00002740(Unk_DllContestResultVtable_0000476
     u32 var_r4;
     u32 temp_r0_2;
     s32 temp_sl;
-    s32 temp_r6_3;
     s32 temp_r6_2;
     s32 temp_r6;
     s32 temp_r4_4;
@@ -158,7 +162,7 @@ extern "C" void sub_DllContestResult_00002740(Unk_DllContestResultVtable_0000476
     {
         temp_r7 = Value1(M2C_FIELD(temp_r0, u8 ***, 0x1C));
     }
-    temp_r6 = M2C_FIELD(temp_r4, s32 *, 0x6C);
+    { s32 rc = M2C_FIELD(temp_r4, s32 *, 0x6C); temp_r6 = rc; }
     temp_fp = temp_r4->m_80;
     sub_DllContestResult_00000378(&loc[1], M2C_FIELD(*temp_r7, u8 **(**)(u8 **), 0x34)(temp_r7), 0x118, 1);
     temp_r0_2 = sub_DllContestResult_00000380((u8 *)temp_fp, temp_r6, ((void *) (&loc[1])), 0, 1, 0);
@@ -186,7 +190,7 @@ extern "C" void sub_DllContestResult_00002740(Unk_DllContestResultVtable_0000476
         var_r0 = sub_DllContestResult_00000220(var_r0, temp_r0_4, data_DllContestResult_00004004, temp_r7, 0, 5);
     }
     temp_r0_3_in->m_8 = var_r0;
-    var_r0_2 = Step1(temp_r7);
+    u8 **var_r0_2 = Step1(temp_r7);
     var_r0_3 = sub_DllContestResult_00000190(0xB0U, temp_r7);
     if (var_r0_3 != 0) {
         var_r0_3 = sub_DllContestResult_00000390(var_r0_3);
@@ -194,13 +198,17 @@ extern "C" void sub_DllContestResult_00002740(Unk_DllContestResultVtable_0000476
     self->m_10[0] = var_r0_3;
     u32 *loc_at = loc;
     sub_DllContestResult_00000398(loc_at, &data_DllContestResult_00004258, 0x44U);
-    M2C_FIELD(loc_at, Vec3 *, 4).Set(0.0f, -1000.0f, 0.0f);
-    M2C_FIELD(loc_at, f32 *, 0x18) = 1.0f;
-    M2C_FIELD(loc_at, f32 *, 0x14) = 1.0f;
-    M2C_FIELD(loc_at, f32 *, 0x18) = 1.0f;
-    M2C_FIELD(loc_at, Vec3 *, 0x1C).Set(0.0f, 0.0f, 0.0f);
+    {
+        float k0 = -1000.0f;
+        {
+            float k1 = 0.0f;
+            float k2 = 0.0f;
+            M2C_FIELD(loc_at, Vec3 *, 4).Set(k1, k0, k2);
+        }
+    }
+    s32 r_ = Part_llContestResult_00002740_r(loc_at);
     M2C_FIELD(loc_at, u32 *, 0x3C) = self->m_ec;
-    sub_DllContestResult_000003A0(self->m_10[0], var_r0_2, loc_at, self->m_4, 1);
+    sub_DllContestResult_000003A0(self->m_10[0], r_, loc_at, self->m_4, 1);
     temp_r0_6 = self->m_10[0];
     self->m_18 = M2C_FIELD(temp_r0_6, u32 *, 8);
     temp_sl = M2C_FIELD(temp_r0_6, s32 *, 4);
@@ -212,10 +220,7 @@ extern "C" void sub_DllContestResult_00002740(Unk_DllContestResultVtable_0000476
     self->m_10[1] = var_r0_4;
     sub_DllContestResult_00000398(loc_at, &data_DllContestResult_0000429C, 0x44U);
     M2C_FIELD(loc_at, Vec3 *, 0xC).Set(0.0f, -1000.0f, 0.0f);
-    M2C_FIELD(loc_at, f32 *, 0x18) = 1.0f;
-    M2C_FIELD(loc_at, f32 *, 0x14) = 1.0f;
-    M2C_FIELD(loc_at, f32 *, 0x18) = 1.0f;
-    M2C_FIELD(loc_at, Vec3 *, 0x1C).Set(0.0f, 0.0f, 0.0f);
+    Part_llContestResult_00002740_r(loc_at);
     sub_DllContestResult_000003B8(self->m_10[1], temp_sl, loc_at, self->m_4, 1);
     self->m_1c = M2C_FIELD(self->m_10[1], u32 *, 8);
     if (var_r0_2 != 0) {
@@ -223,8 +228,8 @@ extern "C" void sub_DllContestResult_00002740(Unk_DllContestResultVtable_0000476
     }
     var_r4 = 0;
     do {
-        temp_r0_8 = &data_DllContestResult_00004050 + (var_r4 * 0x14);
-        sub_DllContestResult_000003C0(self->m_10[1], M2C_FIELD((&data_DllContestResult_00004050 + (var_r4 * 0x14)), s32 *, 0), M2C_FIELD((((s32 *)((u8 *)(&data_DllContestResult_00004050) - 0x48)) + (M2C_FIELD(temp_r0_8, s32 *, 4) * 4)), s32 *, 0), M2C_FIELD(temp_r0_8, s32 *, 8), M2C_FIELD(temp_r0_8, s32 *, 0xC));
+        temp_r0_8 = ((s32 *)((u8 *)&data_DllContestResult_00004050 + (var_r4 * 0x14)));
+        sub_DllContestResult_000003C0(self->m_10[1], M2C_FIELD((((s32 *)((u8 *)&data_DllContestResult_00004050 + (var_r4 * 0x14)))), s32 *, 0), M2C_FIELD((((s32 *)((u8 *)(&data_DllContestResult_00004050) - 0x48)) + (M2C_FIELD(temp_r0_8, s32 *, 4) * 4)), s32 *, 0), M2C_FIELD(temp_r0_8, s32 *, 8), M2C_FIELD(temp_r0_8, s32 *, 0xC));
         var_r4 += 1;
     } while (var_r4 < 0xCU);
     sub_DllContestResult_000003C8(self->m_1c);
@@ -242,7 +247,7 @@ extern "C" void sub_DllContestResult_00002740(Unk_DllContestResultVtable_0000476
     temp_r4_3 = self->m_cc;
     sub_DllContestResult_00000248(temp_r4_3->m_8, 1, M2C_FIELD(temp_r4_3, s32 *, 0x10));
     temp_r4_4 = M2C_FIELD(temp_r4_3, s32 *, 0x10);
-    temp_r6_3 = sub_DllContestResult_000003D8(self->m_1c, 0x2C3);
+    s32 temp_r6_3 = sub_DllContestResult_000003D8(self->m_1c, 0x2C3);
     sub_DllContestResult_000003E8(temp_r6_3, sub_DllContestResult_000003E0(temp_r4_4), -1);
     self->m_2c = 1;
     var_r0_6 = (Unk_DllContestResultVtable_0000476C_Poly *)(sub_DllContestResult_00000190(0x24U, temp_r7));

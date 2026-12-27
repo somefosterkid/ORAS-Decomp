@@ -27,18 +27,21 @@ static __forceinline s32 CheckMon(Unk_BattleActCtx *ctx, u8 *p, u8 &id) {
 }
 
 extern "C" s32 sub_DllBattle_000C3B78(s32 unused, Unk_BattleActCtx *ctx, s32 c, u8 *p) {
+    u8 * h3 = p;
     s32 first = sub_DllBattle_00071668(2);
+    Unk_BattleActCtx * h2 = ctx;
+    Unk_BattleActCtx * h0 = h2;
     if (first == c) {
         s32 sp0;
         s32 temp_r0;
         u8 temp_r4;
         u8 var_r5 = (u8)sub_DllBattle_00071668(0xE);
         if (var_r5 == 0xA) {
-            s32 temp_r5 = sub_DllBattle_00050AB4(ctx, c);
-            s32 s = sub_DllBattle_0004FE50(ctx);
-            var_r5 = sub_DllBattle_00073F0C(s, temp_r5, 0);
+            s32 h1 = c;
+            s32 temp_r5 = sub_DllBattle_00050AB4(h2, h1);
+            var_r5 = sub_DllBattle_00073F0C(sub_DllBattle_0004FE50(h2), temp_r5, 0);
         }
-        if (sub_DllBattle_0004FB5C(ctx, var_r5, p) == 0 || CheckMon(ctx, p, temp_r4) != 0 || sub_DllBattle_0004F6B4(ctx, temp_r4, reinterpret_cast<BtlActOrderAction *>(&sp0)) == 0 || !sub_DllBattle_0004FEDC(ctx, temp_r4) || sub_DllBattle_0004FF6C(ctx, temp_r4) != 0 || (temp_r0 = sub_DllBattle_0004F578(&sp0)) == 0 || sub_DllBattle_00000438(temp_r0) == 0 || sub_DllBattle_000AD9A0(temp_r0) != 0) {
+        if (sub_DllBattle_0004FB5C(h0, var_r5, h3) == 0 || CheckMon(h0, h3, temp_r4) != 0 || sub_DllBattle_0004F6B4(h0, temp_r4, reinterpret_cast<BtlActOrderAction *>(&sp0)) == 0 || !sub_DllBattle_0004FEDC(h0, temp_r4) || sub_DllBattle_0004FF6C(h0, temp_r4) != 0 || (temp_r0 = sub_DllBattle_0004F578(&sp0)) == 0 || sub_DllBattle_00000438(temp_r0) == 0 || sub_DllBattle_000AD9A0(temp_r0) != 0) {
             return sub_DllBattle_0006B618(0x42, 1);
         }
         sub_DllBattle_0006B618(0x12, temp_r0);

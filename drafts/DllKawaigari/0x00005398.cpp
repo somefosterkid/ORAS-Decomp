@@ -8,16 +8,18 @@ extern KawaigariSampleTable data_DllKawaigari_000F1D20;
 
 // Halves the picture size until it fits 640x480 and turns the sample positions into offsets for that size.
 extern "C" s32 sub_DllKawaigari_00005398(s32 width, s32 height) {
-    while (width * height > 640 * 480) {
-        width /= 2;
-        height /= 2;
+    if (width * height > 640 * 480) {
+        do {
+            width /= 2;
+            height /= 2;
+        } while (width * height > 640 * 480);
     }
     data_DllKawaigari_000F1BF0 = width;
     data_DllKawaigari_000F1BF4 = height;
     s32 size = width * height;
-    for (s32 i = 0; i < 560; i++) {
-        const KawaigariSamplePos *pos;
-        pos = &data_DllKawaigari_000F1D20.m_positions[i][0];
+    s32 i = 0;
+    while (i < 560) {
+        const KawaigariSamplePos *pos = &data_DllKawaigari_000F1D20.m_positions[i][0];
         data_DllKawaigari_000F1D20.m_offsets[i][0] = pos->x + pos->y * width + pos->plane * size;
         pos = &data_DllKawaigari_000F1D20.m_positions[i][1];
         data_DllKawaigari_000F1D20.m_offsets[i][1] = pos->x + pos->y * width + pos->plane * size;
@@ -29,6 +31,7 @@ extern "C" s32 sub_DllKawaigari_00005398(s32 width, s32 height) {
         data_DllKawaigari_000F1D20.m_offsets[i][4] = pos->x + pos->y * width + pos->plane * size;
         pos = &data_DllKawaigari_000F1D20.m_pos[i];
         data_DllKawaigari_000F1D20.m_offset[i] = pos->x + pos->y * width + pos->plane * size;
+        i++;
     }
     return 0;
 }

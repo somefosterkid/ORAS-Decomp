@@ -10,6 +10,7 @@ typedef unsigned long long ulonglong; typedef long long longlong; typedef unsign
 extern "C" undefined1 sub_DllPokeList_00007D48(int param_1,int param_2);
 //! DllPokeList:0x0000D528 sub_DllPokeList_0000D528
 extern "C" void sub_DllPokeList_0000D528(Unk_DllPokeListVtable_00012B08 *param_1) {
+    Unk_DllPokeListVtable_00012B08 * h0 = param_1;
     u8 *param_1_t;
     undefined1 uVar1;
     int iVar2;
@@ -30,62 +31,63 @@ extern "C" void sub_DllPokeList_0000D528(Unk_DllPokeListVtable_00012B08 *param_1
         puVar4 = *(undefined1 **)(param_1_t + 0x8c);
         uVar1 = 0;
     } else {
-    if (iVar2 == 3) {
-        puVar4 = *(undefined1 **)(param_1_t + 0x8c);
-        uVar1 = 5;
-        {
-            *puVar4 = uVar1;
-            return;
+        if (iVar2 == 3) {
+            puVar4 = *(undefined1 **)(param_1_t + 0x8c);
+            uVar1 = 5;
+            {
+                *puVar4 = uVar1;
+                return;
+            }
         }
-    }
-    if (iVar2 == 8) {
-        puVar4 = *(undefined1 **)(((u8 *)param_1) + 0x8c);
-        uVar1 = 4;
-        *puVar4 = uVar1;
-    } else {
-        if (iVar2 == 5) {
-            *(undefined2 *)((*(int *)&param_1->m_8c) + 4) = *(undefined2 *)((*(int *)&param_1->m_90) + 0x4e);
-            **(undefined1 **)(((u8 *)param_1) + 0x8c) = 3;
+        if (iVar2 == 8) {
+            puVar4 = *(undefined1 **)(((u8 *)param_1) + 0x8c);
+            uVar1 = 4;
+            *puVar4 = uVar1;
         } else {
-            if (iVar2 == 9) {
-                puVar4 = *(undefined1 **)(((u8 *)param_1) + 0x8c);
-                uVar1 = 6;
-                    *puVar4 = uVar1;
-                goto LAB_0000d640;
-            }
-            if (iVar2 == 0xc) {
-                puVar4 = *(undefined1 **)(((u8 *)param_1) + 0x8c);
-                uVar1 = 7;
+            if (iVar2 == 5) {
+                *(undefined2 *)((*(int *)&param_1->m_8c) + 4) = *(undefined2 *)((*(int *)&param_1->m_90) + 0x4e);
+                **(undefined1 **)(((u8 *)param_1) + 0x8c) = 3;
             } else {
-                puVar4 = *(undefined1 **)(((u8 *)param_1) + 0x8c);
-                if (iVar2 == 0xd) {
-                    uVar1 = 8;
-                    {
-                        *puVar4 = uVar1;
-                        return;
-                    }
+                if (iVar2 == 9) {
+                    puVar4 = *(undefined1 **)(((u8 *)param_1) + 0x8c);
+                    uVar1 = 6;
+                    *puVar4 = uVar1;
+                    goto LAB_0000d640;
                 }
-                uVar1 = 2;
+                if (iVar2 == 0xc) {
+                    puVar4 = *(undefined1 **)(((u8 *)param_1) + 0x8c);
+                    uVar1 = 7;
+                } else {
+                    puVar4 = *(undefined1 **)(((u8 *)h0) + 0x8c);
+                    if (iVar2 == 0xd) {
+                        uVar1 = 8;
+                        {
+                            *puVar4 = uVar1;
+                            return;
+                        }
+                    }
+                    uVar1 = 2;
+                }
+                *puVar4 = uVar1;
             }
-            *puVar4 = uVar1;
+            uVar1 = sub_DllPokeList_00007D48((*(undefined4 *)&param_1->m_90),2);
+            *(undefined1 *)((*(int *)&param_1->m_8c) + 1) = uVar1;
+            if (iVar2 != 9) {
+                return;
+            }
         }
-        uVar1 = sub_DllPokeList_00007D48((*(undefined4 *)&param_1->m_90),2);
-        *(undefined1 *)((*(int *)&param_1->m_8c) + 1) = uVar1;
-        if (iVar2 != 9) {
-            return;
-        }
-    }
 LAB_0000d640:
         ;
-    uVar3 = 0;
-    do {
-        iVar5 = uVar3 + 6;
-        iVar2 = (*(int *)&param_1->m_90) + uVar3;
-        uVar3 = uVar3 + 1 & 0xff;
-        iVar2_t33 = iVar2;
-        *(undefined1 *)((*(int *)&param_1->m_8c) + iVar5) = *(undefined1 *)(iVar2_t33 + 0x50);
-    } while (uVar3 < 6);
-    return;
+        uVar3 = 0;
+        do {
+            iVar5 = uVar3 + 6;
+            iVar2 = (*(int *)&param_1->m_90) + uVar3;
+            uVar3 = uVar3 + 1 & 0xff;
+            iVar2_t33 = iVar2;
+            void ** h1 = &param_1->m_8c;
+            *(undefined1 *)(iVar5 + (*(int *)h1)) = *(undefined1 *)(iVar2_t33 + 0x50);
+        } while (uVar3 < 6);
+        return;
     }
     *puVar4 = uVar1;
 }

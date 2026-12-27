@@ -1,3 +1,4 @@
+//@flags: fpreg
 //! 0x0014B918 sub_main_0014B918
 #include "types.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
@@ -94,39 +95,45 @@ extern "C" s32 sub_main_0015FE2C(...);
 
 
 
-//! 0x0014B918 sub_main_0014B918
-extern "C" s32 sub_main_0014B918(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    s32 arg3_c2 = arg3;
+static inline s32 Part_sub_main_0014B918(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg3_c2) {
     s32 arg3_c = arg3_c2;
     s32 temp_r0;
-    s32 temp_r0_c;
     s32 temp_r0_2;
     s32 temp_r1;
-    s8 var_r0;
+    u32 var_r0;
     s32 var_r4;
-
     temp_r1 = *arg0 & 0xF0;
-    switch (temp_r1) {                              /* irregular */
+    switch (temp_r1) {
     case 0x10:
         var_r4 = sub_main_0015F814(arg0, arg1, arg2, arg3);
         break;
     case 0x20:
         var_r0 = sub_main_0015FE2C(arg0, arg1, arg2);
-block_12:
         var_r4 = var_r0;
         break;
     case 0x30:
         var_r0 = sub_main_0015FA3C(arg0, arg1, arg2, arg3_c2);
-        goto block_12;
+        var_r4 = var_r0;
+        break;
     case 0x40:
-        { int k0 = 0x880; int k1 = -4; int k2 = 1; temp_r0 = sub_main_0012BB30(arg3_c, k0, k1, k2);
-         }temp_r0_c = temp_r0;
+        {
+            int k0 = 0x880;
+            int k1 = -4;
+            int k2 = 1;
+            temp_r0 = sub_main_0012BB30(arg3_c, k0, k1, k2);
+        }
+        s32 temp_r0_c = temp_r0;
         var_r4 = sub_main_0015F3A0(arg0, arg1, arg2, temp_r0_c);
         sub_main_00139DA4(temp_r0_c);
         break;
     case 0x50:
-        { int k3 = 0x9000; int k4 = -4; int k5 = 1; temp_r0_2 = sub_main_0012BB30(arg3_c, k3, k4, k5);
-         }var_r4 = sub_main_0015FBF0(arg0, arg1, arg2, temp_r0_2);
+        {
+            int k3 = 0x9000;
+            int k4 = -4;
+            int k5 = 1;
+            temp_r0_2 = sub_main_0012BB30(arg3_c, k3, k4, k5);
+        }
+        var_r4 = sub_main_0015FBF0(arg0, arg1, arg2, temp_r0_2);
         sub_main_00139DA4(temp_r0_2);
         break;
     default:
@@ -134,4 +141,9 @@ block_12:
         break;
     }
     return var_r4;
+}
+//! 0x0014B918 sub_main_0014B918
+extern "C" s32 sub_main_0014B918(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    s32 arg3_c2 = arg3;
+    return Part_sub_main_0014B918(arg0, arg1, arg2, arg3, arg3_c2);
 }

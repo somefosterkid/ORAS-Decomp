@@ -44,6 +44,7 @@ struct Owner {
 
 extern "C" void sub_main_00399354(s32 arg2, Owner * arg0, s32 arg1, SlotSrc * arg3) {
     Dest *d = &arg0->dests[arg1];
+    u32 h1 = 3u;
     switch (arg1) {
     case 0:
         {
@@ -92,7 +93,8 @@ extern "C" void sub_main_00399354(s32 arg2, Owner * arg0, s32 arg1, SlotSrc * ar
         break;
     }
     u32 sh = (u32) (arg2 * 8);
+    s8 h0 = (s8)h1;
     Slot *s = &arg0->slots[arg1];
-    s->mask = (s->mask & ~(0xFFu << sh)) | (3u << sh);
+    s->mask = ((s->mask & ~(0xFFu << sh)) | (h0 << sh));
     s->src[arg2] = arg3;
 }

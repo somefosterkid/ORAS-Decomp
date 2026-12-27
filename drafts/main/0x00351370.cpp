@@ -4,7 +4,7 @@
 #include "main/Unk_sub_main_00351370.h"
 
 extern "C" void *sub_main_001235A8(u32 size, void *heap);
-extern "C" void sub_main_0014EA9C(u32 a, u32 b, u32 c);
+extern "C" void sub_main_0014EA9C(u8 a, u32 b, u32 c);
 extern "C" void sub_main_003016E0(void *dst, u32 size);
 extern "C" __softfp void sub_main_0034AB6C(Unk_sub_main_00351370_Drawer *self, void *heap, void *res, s32 count, s32 value, f32 rate);
 extern "C" __softfp void sub_main_0035475C(Unk_sub_main_00351370_Drawer *self, void *heap, void *res, s32 value, f32 rate, s32 count);
@@ -48,18 +48,22 @@ extern "C" __softfp void sub_main_00351370(Unk_sub_main_00351370_Owner *self, vo
                                            Unk_DllField_vtable_00107604 *field, u8 flag, s32 count,
                                            s32 type, s32 value, f32 rate)
 {
-    f32 rate_c = rate;
+  s32 id_l = id;
+    rate = rate;
     s32 value_c = value;
-    if (self->m_18 != 0 || count == 0) {
-        s32 kept = 0;
-        sub_main_0014EA9C(kept, kept, 0);
+    if (self->m_18 != 0 || id == 0) {
+        s32 h0 = 0;
+        sub_main_0014EA9C(0, h0, 0);
         return;
     }
+    s32 h1_1 = count;
+    u8 h1 = flag;
     if (type != 1) {
-        self->m_18 = new (heap) Unk_sub_main_00351370_DrawerA(heap, res, count, id, flag, field, value_c, rate_c);
+        s32 h1_0 = count;
+        self->m_18 = new (heap) Unk_sub_main_00351370_DrawerA(heap, res, h1_0, id_l, flag, field, value_c, rate);
     } else {
-        s32 id_in = id;
-        self->m_18 = new (heap) Unk_sub_main_00351370_DrawerB(heap, res, count, id_in, flag, field, value_c, rate_c);
+        s32 id_in = id_l;
+        self->m_18 = new (heap) Unk_sub_main_00351370_DrawerB(heap, res, h1_1, id_in, h1, field, value_c, rate);
     }
     sub_main_00350DC8(self->m_18, heap, res, field);
 }

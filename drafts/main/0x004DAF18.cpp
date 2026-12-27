@@ -49,8 +49,7 @@ extern "C" s32 sub_main_004DAF18(Unk_main_vtable_005DF43C *self, Vec3 *out1, Vec
         if (!GetPoint(self, group, rec1->m_8, &a)) {
             return 0;
         }
-        Unk_RailPoint *b;
-        b = sub_main_004D5D90(self, rec1->m_C, range->m_0);
+        Unk_RailPoint *b = sub_main_004D5D90(self, rec1->m_C, range->m_0);
         if (b == 0) {
             return 1;
         }
@@ -71,17 +70,17 @@ extern "C" s32 sub_main_004DAF18(Unk_main_vtable_005DF43C *self, Vec3 *out1, Vec
         }
         Vec3 d;
         Vec3 c;
-        Vec3 b;
-        Vec3 a;
-        a.x = -1.0f;
-        a.y = 0.0f;
-        b.x = 0.0f;
-        b.y = 1.0f;
-        b.z = 0.0f;
+        Vec3 b_2;
+        Vec3 a_2;
+        a_2.x = -1.0f;
+        a_2.y = 0.0f;
+        b_2.x = 0.0f;
+        b_2.y = 1.0f;
+        b_2.z = 0.0f;
         c.x = 0.0f;
         c.y = 0.0f;
         c.z = 1.0f;
-        a.z = 0.0f;
+        a_2.z = 0.0f;
         d.x = 0.0f;
         d.y = 0.0f;
         d.z = 0.0f;
@@ -92,24 +91,25 @@ extern "C" s32 sub_main_004DAF18(Unk_main_vtable_005DF43C *self, Vec3 *out1, Vec
         s32 kept1_in1 = kept1;
         Unk_main_vtable_005DF43C * arg3_0 = self;
         sub_main_004DBA6C(arg3_0, &p.w, &p.z, kind2, kept1_in1, pos->w, pos->z);
-        Vec3 * arg1_9 = &a;
-        sub_main_003C9D78(n0, n1, rec2, &d, range->m_4, p.z, p.w, &c, &b, arg1_9);
+        Vec3 * arg1_9 = &a_2;
+        sub_main_003C9D78(n0, n1, rec2, &d, range->m_4, p.z, p.w, &c, &b_2, arg1_9);
         Unk_RailVal * arg2_2 = val;
         const Vec4 * r_ = Vec3Add(&d, d, arg2_2->m_8);
-        Vec3 * arg4_5 = &a;
-        sub_main_003C8E84(self, r_, &d, &c, &b, arg4_5);
+        Vec3 * arg4_5 = &a_2;
+        sub_main_003C8E84(self, r_, &d, &c, &b_2, arg4_5);
         if (out1 != 0) {
-            *out1 = a;
+            *out1 = a_2;
         }
         if (out2 != 0) {
-            *out2 = b;
+            *out2 = b_2;
         }
         if (out3 != 0) {
             *out3 = c;
         }
-        if (out4 != 0) {
-            *out4 = d;
+        if (out4 == 0) {
+            return 1;
         }
+        *out4 = d;
         return 1;
     }
 }

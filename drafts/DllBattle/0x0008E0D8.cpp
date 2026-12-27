@@ -42,7 +42,43 @@ extern "C" void sub_DllBattle_0008E0D8(void *reader, Unk_DllBattle_vtable_000E57
         f32 px = pos.x;
         f32 py = pos.y;
         f32 pz = pos.z;
-        if (group < 10 && actor != 0) {
+        if (group < 10) {
+            if (actor == 0) {
+            } else if (group < 10) {
+                Vec3 at;
+                at.x = px;
+                at.y = py;
+                at.z = pz;
+                Vec3 scale;
+                f32 turn;
+                Vec3 out;
+                sub_DllBattle_0005AA20(self, id, kind, &at, &out, &turn, &scale, flags, 0);
+                f32 dx = self->m_208[0].x - out.x;
+                f32 dz = self->m_208[0].z - out.z;
+                f32 rot = sub_DllBattle_00000570(dx, dz) * 0.024543693f;
+                rot += ang * 0.017453292f;
+                Unk_DllBattle_Actor *lead = sub_DllBattle_00074614(self, sub_DllBattle_0007466C(self_s, who, 0, 0));
+                if (lead == 0 || lead->vf38() == 0) {
+                    continue;
+                }
+                f32 s, c;
+                f32 r = 40.743664f * rot;
+                f32 px_in = px;
+                sub_DllBattle_00001240(&s, &c, r);
+                out.x = out.x + (px_in * c - pz * s);
+                out.y += py;
+                out.z = out.z + (px_in * s + pz * c);
+                if (flags & 1) {
+                    actor->vf17(&scale, 1);
+                    actor->vf23(rot);
+                }
+                if (len == 0) {
+                    actor->vf3(&out);
+                } else {
+                    sub_DllBattle_0005D04C(self_s->field_194, actor, actor->vf2(), &out, len);
+                }
+            }
+        } else if (group < 10) {
             Vec3 at;
             at.x = px;
             at.y = py;

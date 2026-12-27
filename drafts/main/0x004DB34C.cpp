@@ -60,8 +60,8 @@ extern "C" s32 sub_main_004DB34C(Unk_main_vtable_005DF43C *self, Unk_RailPos *ou
         *out = *pos;
         return 1;
     }
-    Unk_RailPos v = *pos;
     Unk_main_vtable_005DF43C * self_in = self;
+    Unk_RailPos v = *pos;
     u32 kind = sub_003C9EAC(stepW, stepZ);
     f32 half = range * 0.5f;
     if (rec->m_kind != kind) {
@@ -136,7 +136,8 @@ extern "C" s32 sub_main_004DB34C(Unk_main_vtable_005DF43C *self, Unk_RailPos *ou
                         ok = 1;
                         Split(self_in, &dw, &dz, next->GetKind(), restZ, restW);
                         v.w += dw;
-                        side = sub_003C9D40(next->m_width, half_in, v.w);
+                        u16 h0 = next->m_width;
+                        side = sub_003C9D40(h0, half_in, v.w);
                         break;
                     }
                     ok = 1;
@@ -155,14 +156,15 @@ extern "C" s32 sub_main_004DB34C(Unk_main_vtable_005DF43C *self, Unk_RailPos *ou
                     u32 opposite = Opposite(rec->GetKind());
                     Unk_RailPos c = v;
                     c.w += dw;
-                    Unk_RailItem *next = sub_main_004D6ADC(self_in, node, rec, opposite, &c, &c, range_in);
+                    Unk_main_vtable_005DF43C * h1 = self_in;
+                    Unk_RailItem *next = sub_main_004D6ADC(h1, node, rec, opposite, &c, &c, range_in);
                     if (next != 0) {
                         ok = 1;
                         v = c;
-                        if (v.z > 0.0f) {
-                            v.z = v.z;
-                        } else {
+                        if (!(v.z > 0.0f)) {
                             v.z = 0.0f;
+                        } else {
+                            v.z = v.z;
                         }
                         side = sub_003C9D40(next->m_width, half_in, v.w);
                         break;
@@ -181,7 +183,11 @@ extern "C" s32 sub_main_004DB34C(Unk_main_vtable_005DF43C *self, Unk_RailPos *ou
     if (size >= 1.0f) {
         ok = 0;
         v.w /= size;
-        v.w = v.w > 0.0f ? v.w - 1.0f : v.w + 1.0f;
+        if (v.w > 0.0f) {
+            v.w = v.w - 1.0f;
+        } else {
+            v.w = v.w + 1.0f;
+        }
     }
     *out = v;
     return ok;

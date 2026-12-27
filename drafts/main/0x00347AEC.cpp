@@ -111,7 +111,7 @@ static __forceinline void Step1(u8 *arg0, void *arg1, s32 var_r0, u32 temp_r6) {
         M2C_FIELD((M2C_FIELD(arg0, s32 *, 0x20) + ((temp_r2 * 4) + 0x14)), s32 *, 0) = var_r0;
     }
 }
-extern "C" u8 *sub_main_00347AEC(u8 *arg0, s32 arg3, void *arg1, u8 *arg2) {
+extern "C" u8 *sub_main_00347AEC(u8 * arg0, s32 arg3, u8 * arg2, void * arg1) {
     u8 * h0 = arg0;
     s32 temp_ip;
     void *temp_r0;

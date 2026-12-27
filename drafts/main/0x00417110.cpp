@@ -14,8 +14,7 @@ extern int data_004171B0;
 //! 0x00417110 sub_main_00417110
 extern "C" undefined4 * sub_main_00417110(undefined4 *param_1)
 {
-  undefined4 *puVar1;
-  undefined4 uVar2;
+  undefined4 *puVar1; u32 uVar2;
   
   *param_1 = ((int)data_005DF758);
   param_1[1] = 0;

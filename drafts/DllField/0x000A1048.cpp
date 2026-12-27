@@ -136,24 +136,31 @@ extern "C" void sub_DllField_000A1048(u8 *self, u8 *owner) {
         for (s32 i = 0; i < meshCount; i++) {
             const u8 *meshRecord = &M2C_FIELD(model, u8 **, 0x40)[i * 56];
             const u8 * meshRecord_in = meshRecord;
-u16 id = M2C_FIELD(meshRecord, u16 *, 4);
+            const u8 * h1 = meshRecord;
+            u16 id = M2C_FIELD(h1, u16 *, 4);
             u8 a = 1;
             u8 b = 0;
             const u8 *materials = M2C_FIELD(model, u8 **, 0x8C);
-            { u8 * *g_8c = &M2C_FIELD(model, u8 **, 0x8C); const char *name = M2C_FIELD((*g_8c), const char **, 0x14 + id * 12);
-            if (sub_DllField_00004DD0(name, "o_", 2) != 0) {
-                if (sub_DllField_00004DD0(name, "t_", 2) == 0) {
-                    b = 1;
-                } else if (sub_DllField_00004DD0(name, "p_", 2) == 0) {
-                    a = 0;
-                } else {
-                    continue;
+            {
+                u8 * *g_8c = &M2C_FIELD(model, u8 **, 0x8C);
+                const char *name = M2C_FIELD((*g_8c), const char **, 0x14 + id * 12);
+                if (sub_DllField_00004DD0(name, "o_", 2) != 0) {
+                    if (sub_DllField_00004DD0(name, "t_", 2) == 0) {
+                        b = 1;
+                    } else if (sub_DllField_00004DD0(name, "p_", 2) == 0) {
+                        a = 0;
+                    } else {
+                        continue;
+                    }
                 }
+                ih_Register(entries, count, id, a, b, i);
             }
-            ih_Register(entries, count, id, a, b, i); }
-}
+        }
         if (count > ((s32 *)(self + 0x474))[0]) {
-            sub_DllField_00000330(0, 0, 0);
+            s32 h3 = 0;
+            s32 h2 = 0;
+            s32 h0 = 0;
+            sub_DllField_00000330(h0, (s16)h3, h2);
         }
         M2C_FIELD(self, s32 *, 0x478) = count;
         for (s32 i = 0; i < count; i++) {

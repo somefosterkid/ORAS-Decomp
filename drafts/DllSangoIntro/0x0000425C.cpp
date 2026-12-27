@@ -98,10 +98,12 @@ extern "C" void sub_DllSangoIntro_0000425C(u8 *arg0) {
             if (level < 0xFFU) {
                 var_r5 = (u8)level;
             } else {
+                s32 h1 = 0;
                 var_r5 = 0xFF;
+                s32 h0 = 0;
                 M2C_FIELD(arg0, u32 *, 0x20) = M2C_FIELD(arg0, u32 *, 0x20) + 1;
-                sub_DllSangoIntro_00000450(M2C_FIELD(arg0, Unk_DllBattle_Obj8 **, 0x74), 0, 0);
-                sub_DllSangoIntro_00000458(M2C_FIELD(arg0, Unk_DllBattle_Obj8 **, 0x74), 0, 1);
+                sub_DllSangoIntro_00000450(M2C_FIELD(arg0, Unk_DllBattle_Obj8 **, 0x74), h0, 0);
+                sub_DllSangoIntro_00000458(M2C_FIELD(arg0, Unk_DllBattle_Obj8 **, 0x74), h1, 1);
                 sub_DllSangoIntro_00000450(M2C_FIELD(arg0, Unk_DllBattle_Obj8 **, 0x74), 1, 0);
                 sub_DllSangoIntro_00000458(M2C_FIELD(arg0, Unk_DllBattle_Obj8 **, 0x74), 1, 1);
             }

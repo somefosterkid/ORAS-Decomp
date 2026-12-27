@@ -90,37 +90,51 @@ extern "C" s32 sub_main_003B6900(u8 *, int);
 
 //! 0x00318B74 sub_main_00318B74
 extern "C" u8 *sub_main_00318B74(s32 arg0, s32 arg1, s32 arg2, u8 **arg3) {
-    s32 arg1_c = arg1;
+    s32 h8 = arg1;
+    h8 = h8;
+    s32 h6 = arg0;
     int k86 = 0x40;
-    s32 arg2_c = arg2;
+    arg2 = arg2;
     u8 **temp_r0_2;
     u8 *temp_r0;
     u8 *var_r0;
-
     var_r0 = M2C_FIELD(*arg3, u8 *(**)(u8 **, s32, s32), 8)(arg3, 0x58, 4);
     if (var_r0 != 0) {
-        temp_r0 = sub_main_00318CD8(var_r0, arg3, arg0, arg1_c, arg2_c);
-        if ((s32) (sub_main_003176A4(temp_r0, arg3) & 0x80000000) >= 0) {
-            M2C_FIELD(temp_r0, s32 *, 0x28) = sub_main_003B6900(temp_r0, 1);
-            M2C_FIELD(temp_r0, s32 *, 0x2C) = sub_main_003B6900(temp_r0, 2);
-            M2C_FIELD(temp_r0, s32 *, 0x30) = sub_main_003B6900(temp_r0, 4);
-            M2C_FIELD(temp_r0, s32 *, 0x34) = sub_main_003B6900(temp_r0, 8);
-            M2C_FIELD(temp_r0, s32 *, 0x38) = sub_main_003B6900(temp_r0, 0x10);
-            M2C_FIELD(temp_r0, s32 *, 0x3C) = sub_main_003B6900(temp_r0, 0x20);
-            M2C_FIELD(temp_r0, s32 *, 0x40) = sub_main_003B6900(temp_r0, 0x80);
-            M2C_FIELD(temp_r0, s32 *, 0x44) = sub_main_003B6900(temp_r0, 0x100);
-            M2C_FIELD(temp_r0, s32 *, 0x48) = sub_main_003B6900(temp_r0, 0x200);
-            M2C_FIELD(temp_r0, s32 *, 0x4C) = sub_main_003B6900(temp_r0, 0x400);
-            M2C_FIELD(temp_r0, s32 *, 0x50) = sub_main_003B6900(temp_r0, 0x800);
-            M2C_FIELD(temp_r0, s32 *, 0x54) = sub_main_003B6900(temp_r0, 0x1000);
-            var_r0 = temp_r0;
+        u8 ** h10 = arg3;
+        arg3 = h10;
+        s32 h5 = arg2;
+        temp_r0 = sub_main_00318CD8(var_r0, arg3, h6, h8, h5);
+        u8 ** h1 = h10;
+        u8 * h7 = temp_r0;
+        u8 * h3 = h7;
+        s32 h2 = (s32) (sub_main_003176A4(h7, h1) & 0x80000000);
+        if ((s16)h2 >= 0) {
+            u8 * h4 = h7;
+            M2C_FIELD(h4, s32 *, 0x28) = sub_main_003B6900(h4, 1);
+            M2C_FIELD(h3, s32 *, 0x2C) = sub_main_003B6900(h3, 2);
+            M2C_FIELD(h4, s32 *, 0x30) = sub_main_003B6900(h4, 4);
+            M2C_FIELD(h4, s32 *, 0x34) = sub_main_003B6900(h4, 8);
+            u8 * h13 = h4;
+            M2C_FIELD(h13, s32 *, 0x38) = sub_main_003B6900(h13, 0x10);
+            M2C_FIELD(h13, s32 *, 0x3C) = sub_main_003B6900(h13, 0x20);
+            u8 * h0 = h13;
+            M2C_FIELD(h0, s32 *, 0x40) = sub_main_003B6900(h0, 0x80);
+            u8 * h12 = h0;
+            M2C_FIELD(h12, s32 *, 0x44) = sub_main_003B6900(h12, 0x100);
+            M2C_FIELD(h0, s32 *, 0x48) = sub_main_003B6900(h0, 0x200);
+            M2C_FIELD(h0, s32 *, 0x4C) = sub_main_003B6900(h0, 0x400);
+            M2C_FIELD(h0, s32 *, 0x50) = sub_main_003B6900(h0, 0x800);
+            u32 h11 = sub_main_003B6900(h0, 0x1000);
+            M2C_FIELD(h0, s32 *, 0x54) = h11;
+            var_r0 = h0;
             /* Duplicate return node #3. Try simplifying control flow for better match */
             return var_r0;
         }
-        if (temp_r0 != 0) {
-            (*M2C_FIELD(temp_r0, s32 (***)(u8 *), 0))(temp_r0);
-            temp_r0_2 = M2C_FIELD(temp_r0, u8 ***, 4);
-            M2C_FIELD(*temp_r0_2, s32 (**)(u8 **, u8 *), 0xC)(temp_r0_2, temp_r0);
+        u8 * h9 = h7;
+        if (h7 != 0) {
+            (*M2C_FIELD(h7, s32 (***)(u8 *), 0))(h7);
+            temp_r0_2 = M2C_FIELD(h9, u8 ***, 4);
+            M2C_FIELD(*temp_r0_2, s32 (**)(u8 **, u8 *), 0xC)(temp_r0_2, h7);
         }
         return 0;
     }

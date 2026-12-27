@@ -38,32 +38,36 @@ static __forceinline bool IsNear(Vec3 a, const Vec3 &b)
 
 extern "C" void sub_main_003BFCBC(Unk_main_003BFCBC_Obj *self, f32 t)
 {
+    f32 dz;
+    Unk_main_003BFCBC_Elem *list1;
     Unk_main_003BFCBC_Res *res = self->m_E0;
     self->m_180 = 0;
     if (res != 0) {
         Unk_main_003BFCBC_Set *set = &res->m_5C;
-        if (set->m_18 != 0 && (self->m_144 & 1)) {
-            Unk_main_flow_003A84CC_A0 *node = self->m_40;
+        Unk_main_003BFCBC_Set * h0 = set;
+        if (h0->m_18 != 0 && (self->m_144 & 1)) {
+            Unk_main_003BFCBC_Set *set_in1 = h0;
             Vec3 now;
+            Unk_main_flow_003A84CC_A0 *node = self->m_40;
             Vec3 last;
             sub_main_004D0080(&now, &node->m_30);
             sub_main_004D0080(&last, &node->m_c8);
             f32 dx = now.x - last.x;
             f32 value = 0.0f;
-            f32 dz = now.z - last.z;
-            if (((f32) (dx * dx + dz * dz)) >= 1.0f && ((f32) (dx * dx + dz * dz)) <= 80.0f) {
-                if (((f32) (dx * dx + dz * dz)) < 20.0f) {
+            f32 h1 = dx * dx;
+            f32 h2 = now.z - last.z;
+            dz = h2;
+            if (((f32) (h1 + dz * dz)) >= 1.0f && ((f32) (h1 + dz * dz)) <= 80.0f) {
+                if (((f32) (h1 + dz * dz)) < 20.0f) {
                     value = -10.0f;
-                    ScaleAll(set, 2.0f);
+                    ScaleAll(h0, 2.0f);
                 } else {
                     value = -3.0f;
-                    ScaleAll(set, 4.0f);
+                    ScaleAll(h0, 4.0f);
                 }
             }
-            Unk_main_003BFCBC_Set *set_in1 = set;
             for (s32 i = 0; i < set_in1->m_18; i++) {
-                Unk_main_003BFCBC_Set * set_in = set_in1;
-                Unk_main_003BFCBC_Elem *list1 = set_in->m_4;
+                list1 = set_in1->m_4;
                 list1[i].m_34 = value;
             }
         }

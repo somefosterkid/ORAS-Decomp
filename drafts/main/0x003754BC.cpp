@@ -4,8 +4,8 @@
 static __forceinline void Piece1(Unk_SceneUpdaterSet *set, nw::gfx::GfxObject *skeleton) { set->m_skeleton = Unk_GfxObjectPtr(skeleton); }
 Unk_main_vtable_005DDA40::Unk_main_vtable_005DDA40(nw::os::IAllocator *allocator, const Unk_Rec5_0016C00C *desc)
     : m_4(0), m_8(0), m_c(0), m_10(0), m_14(0), m_18(0), m_1c(0) {
-    Unk_SceneBuilder_00305908 builder4;
     Unk_SceneBuilder_002F949C builder1;
+    Unk_SceneBuilder_00305908 builder4;
     Unk_SceneBuilder_00302F08 builder2;
     Unk_SceneBuilder_002FC430 builder3;
     Unk_SceneSystemDesc options;
@@ -23,14 +23,18 @@ Unk_main_vtable_005DDA40::Unk_main_vtable_005DDA40(nw::os::IAllocator *allocator
     {
         Unk_SceneUpdaterSet updaters;
         Unk_SceneUpdaterSet *set = &updaters;
-        Piece1(set, skeleton);
-        set->m_scene = Unk_GfxObjectPtr(scene);
-        set->m_billboard = Unk_GfxObjectPtr(billboard);
-        m_14 = sub_main_002EFBA8(set, allocator);
+        Unk_SceneUpdaterSet * h3 = set;
+        Piece1(h3, skeleton);
+        h3->m_scene = Unk_GfxObjectPtr(scene);
+        nw::gfx::GfxObject * h2 = billboard;
+        nw::gfx::GfxObject * h1 = h2;
+        h3->m_billboard = Unk_GfxObjectPtr(h1);
+        m_14 = sub_main_002EFBA8(h3, allocator);
     }
+    u8 h0 = options.m_4;
     {
         Unk_MaterialIdGeneratorBuilder idBuilder;
-        idBuilder.SetFixedSize(options.m_4);
+        idBuilder.SetFixedSize(h0);
         idBuilder.SetMaxMaterials(options.m_0);
         {
             Unk_main_vtable_005DDCE4 *generator = sub_main_003841B0(&idBuilder, allocator);

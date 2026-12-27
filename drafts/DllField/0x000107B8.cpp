@@ -34,7 +34,7 @@ void sub_DllField_00000490(void *a, s32 b, s32 c, Unk_Rec32_DllField_00000448 *r
 void sub_DllField_00000498(void *a, s32 b, s32 c, s32 d);
 void *sub_DllField_000001F8(u32 size, Unk_main_Heap *heap);
 //softfp-evidence: DllField:0x000107B8 passes the f32 as the first stack word (vstr s16, [sp])
-__softfp Unk_DllField_Releasable *sub_DllField_000007B0(void *mem, Unk_main_Heap *heap, u32 a, View *self, f32 f, s32 b, s32 c, s32 d);
+__softfp Unk_DllField_Releasable *sub_DllField_000007B0(void *mem, Unk_main_Heap *heap, Unk_main_Heap *a, View *self, f32 f, s32 b, s32 c, s32 d);
 void *sub_DllField_000005F0(s32 a);
 void sub_DllField_00000700(void *a, void *b, s32 c, s32 d, s32 e);
 void sub_DllField_00010160(View *self, s32 kind, Unk_DllField_Code10160 code, s32 *objs, u8 e);

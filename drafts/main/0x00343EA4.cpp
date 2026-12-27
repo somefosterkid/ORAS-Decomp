@@ -102,9 +102,9 @@ extern "C" void sub_main_00343EA4(u8 *arg0) {
             var_r4 = M2C_FIELD(temp_r0, u8 **, 4);
             if (var_r4 != (temp_r0 + 4)) {
                 do {
-                      u8 *obj = var_r4 - 0x18;
+                    u8 *obj = var_r4 - 0x18;
                     s32 (*fn)(u8 *) = M2C_FIELD(M2C_FIELD(var_r4, u8 **, -0x18), s32 (**)(u8 *), 8);
-                      fn(obj);
+                    fn(obj);
                     var_r4 = M2C_FIELD(var_r4, u8 **, 0);
                 } while (var_r4 != (M2C_FIELD(arg0, u8 **, 0x4C) + 4));
             }
@@ -148,9 +148,10 @@ extern "C" void sub_main_00343EA4(u8 *arg0) {
         }
         var_r0_2 = M2C_FIELD(arg0, s16 *, 0x24);
         temp_r1_3 = M2C_FIELD(arg0, s16 *, 0x2A);
-        if ((s32) var_r0_2 >= 0) {
+        s32 h0 = (s32) var_r0_2;
+        if (h0 >= 0) {
             var_r0_2 = 0;
-        } else if ((s32) temp_r1_3 >= (s32) var_r0_2) {
+        } else if ((s32) temp_r1_3 >= h0) {
             var_r0_2 = temp_r1_3;
         }
         M2C_FIELD(arg0, s16 *, 0x24) = var_r0_2;

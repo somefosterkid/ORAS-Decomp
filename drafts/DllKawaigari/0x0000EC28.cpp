@@ -197,8 +197,8 @@ extern "C" s32 sub_DllKawaigari_0000EC28(const Unk_DllKawaigari_GreyImage *src, 
                                 work->m_eye[i].m_y = Round((double)(work->m_maxima.m_y[m] - halfH) / scale + (double)cy);
                                 work->m_eye[i].m_found = 1;
                             } else {
-                                work->m_eye[i].m_x = x;
                                 work->m_eye[i].m_y = y;
+                                work->m_eye[i].m_x = x;
                             }
                         }
                         work->m_eye[2].m_x += dx;
@@ -236,15 +236,15 @@ extern "C" s32 sub_DllKawaigari_0000EC28(const Unk_DllKawaigari_GreyImage *src, 
                 }
                 if (state == 0) {
                     s32 tx = Round((double)(x - cx) * scale + (double)halfW);
-                    s32 ty = Round((double)(y - cy) * scale + (double)halfH);
-                    s32 n = FindNearest(work->m_minima.m_x, work->m_minima.m_y, work->m_minima.m_value, work->m_minima.m_count, tx, ty, 4, 0.0f);
+                    s32 ty_2 = Round((double)(y - cy) * scale + (double)halfH);
+                    s32 n = FindNearest(work->m_minima.m_x, work->m_minima.m_y, work->m_minima.m_value, work->m_minima.m_count, tx, ty_2, 4, 0.0f);
                     if (n != -1) {
                         work->m_lid[i].m_x = Round((double)(work->m_minima.m_x[n] - halfW) / scale + (double)cx);
                         work->m_lid[i].m_y = Round((double)(work->m_minima.m_y[n] - halfH) / scale + (double)cy);
                         work->m_lid[i].m_found = 1;
                     } else {
                         work->m_lid[i].m_x = Round((double)(tx - halfW) / scale + (double)cx);
-                        work->m_lid[i].m_y = Round((double)(ty - halfH) / scale + (double)cy);
+                        work->m_lid[i].m_y = Round((double)(ty_2 - halfH) / scale + (double)cy);
                     }
                 } else {
                     work->m_lid[i].m_x = x;
@@ -253,7 +253,8 @@ extern "C" s32 sub_DllKawaigari_0000EC28(const Unk_DllKawaigari_GreyImage *src, 
             }
         }
         double *d = &points->m_xy[points->m_count * 2];
-        if (eye == 0) {
+        switch (eye) {
+        case 0:
             *d++ = (double)(work->m_lid[0].m_x - src->m_originX20);
             *d++ = (double)(src->m_originY24 - work->m_lid[0].m_y);
             *d++ = (double)(work->m_lid[1].m_x - src->m_originX20);
@@ -262,7 +263,8 @@ extern "C" s32 sub_DllKawaigari_0000EC28(const Unk_DllKawaigari_GreyImage *src, 
             *d++ = (double)(src->m_originY24 - work->m_lid[2].m_y);
             *d++ = (double)(work->m_lid[3].m_x - src->m_originX20);
             *d = (double)(src->m_originY24 - work->m_lid[3].m_y);
-        } else {
+            continue;
+        default:
             *d++ = (double)(work->m_lid[1].m_x - src->m_originX20);
             *d++ = (double)(src->m_originY24 - work->m_lid[1].m_y);
             *d++ = (double)(work->m_lid[0].m_x - src->m_originX20);
@@ -271,6 +273,7 @@ extern "C" s32 sub_DllKawaigari_0000EC28(const Unk_DllKawaigari_GreyImage *src, 
             *d++ = (double)(src->m_originY24 - work->m_lid[3].m_y);
             *d++ = (double)(work->m_lid[2].m_x - src->m_originX20);
             *d = (double)(src->m_originY24 - work->m_lid[2].m_y);
+            break;
         }
     }
     return 0;

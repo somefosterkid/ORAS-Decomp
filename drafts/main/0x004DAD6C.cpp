@@ -18,9 +18,7 @@ static __forceinline void CopyVec(Vec3 &d, Vec3 s)
     f32 y = s.y;
     f32 x = s.x;
     f32 z = s.z;
-    d.x = x;
-    d.y = y;
-    d.z = z;
+    d.Set(x, y, z);
 }
 
 static __forceinline f32 DotVec(const Vec3 &a, const Vec3 &b)
@@ -35,9 +33,12 @@ static __forceinline void SubVec(Vec3 &out, const Vec3 &a, const Vec3 &b)
     f32 z = a.z - b.z;
     f32 x_in = x;
     y = a.y - b.y;
-    out.x = x_in;
-    out.y = y;
-    out.z = z;
+    f32 x_v = x_in;
+    f32 y_v = y;
+    f32 z_v = z;
+    out.x = x_v;
+    out.y = y_v;
+    out.z = z_v;
 }
 
 static __forceinline bool IsOtherLine(const field_RailLine *line, const field_RailLine *current)
@@ -87,8 +88,11 @@ extern "C" void sub_main_004DAD6C(Unk_RailData *data, field_RailSnap *snap, cons
             w = found.w;
         }
     }
-    snap->x = x;
-    snap->y = y;
-    snap->z = z;
+    f32 x_v = x;
+    f32 y_v = y;
+    f32 z_v = z;
+    snap->x = x_v;
+    snap->y = y_v;
+    snap->z = z_v;
     snap->w = w;
 }

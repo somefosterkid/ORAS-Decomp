@@ -90,33 +90,38 @@ extern "C" s32 sub_DllBattle_0004F744(s32 arg0, u32 arg1) {
     var_r5 = 0;
     int kHeldC = 0xC;
     switch (arg1) {
-        case 1:
+    case 1:
         var_r0 = (s8 *) (arg0 + 0x104);
         goto block_18;
-        case 2:
+    case 2:
         var_r0 = (s8 *) (arg0 + 0x100 + 5);
         goto block_18;
-        case 3:
+    case 3:
         var_r0 = (s8 *) (arg0 + 0x100 + 6);
         goto block_18;
-        case 4:
+    case 4:
         var_r0 = (s8 *) (arg0 + 0x100 + 7);
         goto block_18;
-        case 5:
+    case 5:
         var_r0 = (s8 *) (arg0 + 0x108);
         goto block_18;
-        case 6:
+    case 6:
         var_r0 = (s8 *) (arg0 + 0x100 + 9);
         goto block_18;
-        case 7:
+    case 7:
         var_r0 = (s8 *) (arg0 + 0x100 + 0xA);
 block_18:
         var_r5 = *var_r0;
         for (;;) {
             return kHeldC - var_r5;
-            case 0:
-            default:
-            sub_DllBattle_000003A8(0, 0, 0);
+        case 0:
+        default:
+            {
+                s32 kept1 = 0;
+                s32 arg2_1 = kept1;
+                s32 arg2_0 = kept1;
+                sub_DllBattle_000003A8(arg2_0, arg2_1, kept1);
+            }
         }
     }
 }

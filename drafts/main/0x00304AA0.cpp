@@ -91,26 +91,23 @@ extern s32 data_00695EB4;
 extern s32 data_00695EB4;
 static inline void TwinHeld(u8 ** arg0, u8 * temp_r6, s8 * temp_r2, u8 * temp_r6_s, int kHeld)
 {
-        M2C_FIELD(temp_r6, u8 ***, 4) = arg0;
-        M2C_FIELD(temp_r6, s8 *, 8) = kHeld;
-        M2C_FIELD(temp_r6_s, s32 **, 0) = &data_00695EB4;
-        M2C_FIELD(temp_r6_s, s8 **, 0xC) = temp_r2;
+    M2C_FIELD(temp_r6, u8 ***, 4) = arg0;
+    M2C_FIELD(temp_r6, s8 *, 8) = kHeld;
+    M2C_FIELD(temp_r6_s, s32 **, 0) = &data_00695EB4;
+    M2C_FIELD(temp_r6_s, s8 **, 0xC) = temp_r2;
 }
 
 extern s32 data_005B9CAC;
 extern s32 *data_005DB990;
 
-extern "C" void sub_main_00304AA0(u8 **arg0) {
-    s8 k49 = 4;
+static inline void Part_sub_main_00304AA0(u8 **arg0, u8 *temp_r6) {
     s32 var_r1;
     s8 *var_r0;
     u8 *temp_r4;
-    u8 *temp_r6;
     u8 *temp_r6_c;
     s8 *temp_r2;
-    int k66 = 4;
-    temp_r6 = M2C_FIELD(*arg0, u8 *(**)(u8 **, s32, s32), 8)(arg0, 0x10, k66);
     u8 *temp_r6_s = temp_r6;
+    s32 kept = 0;
     temp_r6_c = temp_r6;
     var_r1 = 0x18;
     var_r1 = 0x0;
@@ -135,9 +132,21 @@ extern "C" void sub_main_00304AA0(u8 **arg0) {
     temp_r4 = (u8 *) (temp_r2 + 8);
     CopyBlockTo<u32, 3>((u32 *) temp_r4, (const u32 *) &data_00695EB4);
     M2C_FIELD(temp_r2, s32 *, 0x14) = data_005B9CAC;
-    M2C_FIELD(temp_r2, s32 *, 4) = 0;
+    M2C_FIELD(temp_r2, s32 *, 4) = kept;
     M2C_FIELD(temp_r2, s32 *, 0x14) = data_005B9CAC;
     if (temp_r6 != 0) {
         TwinHeld(arg0, temp_r6, temp_r2, temp_r6_s, 1);
     }
+}
+extern "C" void sub_main_00304AA0(u8 **arg0) {
+    s8 k49 = 4;
+    s32 var_r1;
+    s8 *var_r0;
+    u8 *temp_r4;
+    u8 *temp_r6;
+    u8 *temp_r6_c;
+    s8 *temp_r2;
+    int k66 = 4;
+    temp_r6 = M2C_FIELD(*arg0, u8 *(**)(u8 **, s32, s32), 8)(arg0, 0x10, k66);
+    Part_sub_main_00304AA0(arg0, temp_r6);
 }

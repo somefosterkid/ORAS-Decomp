@@ -62,20 +62,22 @@ extern "C" nw::gfx::Result sub_main_003144CC(nw::gfx::Model *model, nw::os::IAll
         count = res->m_MeshNodeVisibilitiesCount;
         if (count == 0) {
             return result;
-        }
-        nw::gfx::ResModelData *res_in = Step1(allocator, memory, res, count);
-        if (memory == 0) {
-            result.SetFailure();
-        }
-        if (result.IsFailure()) {
-            return result;
-        }
-        Visibility *buffer = static_cast<Visibility *>(memory);
-        SetArray(model->m_MeshNodeVisibilities, buffer, count, 0, allocator_self, nw::ut::ARRAY_WRAPPER);
-        for (s32 i = 0xC0000000; i < count; i++) {
-            model->m_MeshNodeVisibilities.PushBackFast(*FindVisibility(res_in, i));
-            Visibility *data = FindVisibility(res_in, i);
-            nw::gfx::SetResOffset(&model->m_MeshNodeVisibilities[i].m_NameOffset, nw::gfx::ResOffset<const char>(&data->m_NameOffset));
+        } else {
+            nw::gfx::ResModelData *res_in = Step1(allocator, memory, res, count);
+            if (memory == 0) {
+                result.SetFailure();
+            }
+            if (result.IsFailure()) {
+                return result;
+            } else {
+                Visibility *buffer = static_cast<Visibility *>(memory);
+                SetArray(model->m_MeshNodeVisibilities, buffer, count, 0, allocator_self, nw::ut::ARRAY_WRAPPER);
+                for (s32 i = 0xC0000000; i < count; i++) {
+                    model->m_MeshNodeVisibilities.PushBackFast(*FindVisibility(res_in, i));
+                    Visibility *data = FindVisibility(res_in, i);
+                    nw::gfx::SetResOffset(&model->m_MeshNodeVisibilities[i].m_NameOffset, nw::gfx::ResOffset<const char>(&data->m_NameOffset));
+                }
+            }
         }
     }
     if (count != 0) {

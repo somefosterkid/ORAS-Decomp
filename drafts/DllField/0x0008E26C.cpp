@@ -189,7 +189,9 @@ static __forceinline void Step1(u8 *self) {
                     M2C_FIELD(self, u8 *, 0x97) = 9;
                 }
 }
+static __forceinline void Piece1(u8 *self, s32 val1) { if ( sub_DllField_00000BD0 ( M2C_FIELD ( self , u8 * * , 0xC ) ) != 0 ) { u8 * self_c = self ; u32 zero = val1 ; sub_DllField_0009018C ( sub_DllField_00000BD0 ( M2C_FIELD ( self_c , u8 * * , 0xC ) ) , zero ) ; } }
 extern "C" void sub_DllField_0008E26C(u8 *self) {
+    u8 * h0 = self;
     if (sub_DllField_00000BD0(M2C_FIELD(self, u8 **, 0xC)) == 0) {
         return;
     }
@@ -213,16 +215,12 @@ extern "C" void sub_DllField_0008E26C(u8 *self) {
                 sub_DllField_00001AA8(M2C_FIELD(self, u8 **, 0xC), Vec3Init(0.0f, 0.0f, 0.0f));
                 sub_DllField_00001D30(M2C_FIELD(self, u8 **, 0xC), 0x800000);
                 if ((M2C_FIELD(self, u32 *, 0x28) >> 16) != 0) {
-                    sub_DllField_00003F98(M2C_FIELD(self, u8 **, 0xC), 0);
+                    sub_DllField_00003F98(M2C_FIELD(h0, u8 **, 0xC), 0);
                 }
                 u8 *look = self + 0x490;
                 if (M2C_FIELD(look, u8 *, 0) != 0) {
                     M2C_FIELD(look, u8 *, 0) = 0;
-                    if (sub_DllField_00000BD0(M2C_FIELD(self, u8 **, 0xC)) != 0) {
-                        u8 * self_c = self;
-                        u32 zero = 0;
-                        sub_DllField_0009018C(sub_DllField_00000BD0(M2C_FIELD(self_c, u8 **, 0xC)), zero);
-                    }
+                    Piece1(self, 0);
                 }
                 M2C_FIELD(look, u8 *, 0) = 0;
                 M2C_FIELD(look, Vec3 *, 4) = Vec3Init(0.0f, 0.0f, 0.0f);

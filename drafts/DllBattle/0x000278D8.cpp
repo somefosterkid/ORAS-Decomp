@@ -1,3 +1,4 @@
+//@flags: fpreg
 //! DllBattle:0x000278D8 sub_DllBattle_000278D8
 #include "types.h"
 #include "DllBattle/Unk_DllBattle_PokeParam.h"
@@ -129,7 +130,7 @@ static __forceinline u8 GetSlotFlag(Unk_DllBattle_PokeParam *poke, u32 i) {
     return 0;
 }
 
-static __forceinline s32 CallSleepEvent(u8 *flow, Unk_DllBattle_PokeParam *poke, u32 move, s32 kind) {
+static __forceinline s32 CallSleepEvent(u8 *flow, Unk_DllBattle_PokeParam *poke, const u32 &move, s32 kind) {
     sub_DllBattle_000718D0();
     sub_DllBattle_0007180C(2, poke->m_19);
     sub_DllBattle_0007180C(0x23, kind);
@@ -163,6 +164,9 @@ static inline bool Part_sub_DllBattle_000278D8(u8 *flow, u16 move) {
     return M2C_FIELD(M2C_FIELD(M2C_FIELD(flow, u8 **, 4), u8 **, 0x10), u8 *, 0xB0) != 0 && sub_DllBattle_000004A8(move, 0xE);
 }
 extern "C" s32 sub_DllBattle_000278D8(u8 *flow, Unk_DllBattle_PokeParam *poke, u16 move, s32 skip) {
+    Unk_DllBattle_PokeParam * h5 = poke;
+    u16 h4 = move;
+    Unk_DllBattle_PokeParam * h3 = poke;
     Unk_DllBattle_PokeParam *poke_s2 = poke;
     if (sub_DllBattle_0007399C(poke) == 2) {
         if (CountUpSick(poke)) {
@@ -174,7 +178,7 @@ extern "C" s32 sub_DllBattle_000278D8(u8 *flow, Unk_DllBattle_PokeParam *poke, u
             sub_DllBattle_000715CC();
         } else {
             sub_DllBattle_000715CC();
-            sub_DllBattle_0006F604(flow, poke, move, 2);
+            sub_DllBattle_0006F604(flow, poke, h4, 2);
             return 1;
         }
     }
@@ -194,22 +198,23 @@ extern "C" s32 sub_DllBattle_000278D8(u8 *flow, Unk_DllBattle_PokeParam *poke, u
     }
     u8 rule = M2C_FIELD(flow, u8 *, 0x4378);
     if (rule == 4) {
-        sub_DllBattle_0006F604(flow, poke, move, 0x16);
+        sub_DllBattle_0006F604(flow, h5, move, 0x16);
         return 1;
     }
     if (rule == 2) {
         sub_DllBattle_0006F604(flow, poke, move, 0x17);
         return 1;
     }
+    u16 h2 = move;
     if (skip == 0 && move != 0) {
         u32 i = 0;
         bool found = true;
-        if (M2C_FIELD(poke, u16 *, 0x11C) != move) {
-            if (M2C_FIELD(poke, u16 *, 0x12A) == move) {
+        if (M2C_FIELD(poke, u16 *, 0x11C) != h2) {
+            if (M2C_FIELD(poke, u16 *, 0x12A) == h2) {
                 i = 1;
-            } else if (M2C_FIELD(poke, u16 *, 0x138) == move) {
+            } else if (M2C_FIELD(poke, u16 *, 0x138) == h2) {
                 i = 2;
-            } else if (M2C_FIELD(poke, u16 *, 0x146) == move) {
+            } else if (M2C_FIELD(poke, u16 *, 0x146) == h2) {
                 i = 3;
             } else {
                 found = false;
@@ -220,8 +225,9 @@ extern "C" s32 sub_DllBattle_000278D8(u8 *flow, Unk_DllBattle_PokeParam *poke, u
             return 1;
         }
     }
-    if (Part_sub_DllBattle_000278D8(flow, move)) {
-        sub_DllBattle_0006F604(flow, poke, move, 0x1A);
+    u8 * h1 = flow;
+    if (Part_sub_DllBattle_000278D8(h1, move)) {
+        sub_DllBattle_0006F604(h1, poke, move, 0x1A);
         return 1;
     }
     u8 reason = CallFailEvent(flow, poke, move, 0x1E);
@@ -255,13 +261,14 @@ extern "C" s32 sub_DllBattle_000278D8(u8 *flow, Unk_DllBattle_PokeParam *poke, u
                 sub_DllBattle_0006F604(flow, poke, move, 0x11);
                 return 1;
             }
-            if ((M2C_FIELD(poke, u32 *, 0x48) & 7) != 0 && !sub_DllBattle_00000438(move)) {
-                sub_DllBattle_0006F604(flow, poke, move, 0xA);
+            if ((M2C_FIELD(h3, u32 *, 0x48) & 7) != 0 && !sub_DllBattle_00000438(move)) {
+                sub_DllBattle_0006F604(flow, h3, move, 0xA);
                 return 1;
             }
             u8 *field = M2C_FIELD(flow, u8 **, 0x1C);
+            Unk_DllBattle_PokeParam * h0 = poke;
             if (M2C_FIELD(field, s32 *, 0x280) != 0 && sub_DllBattle_00029794(field, M2C_FIELD(flow, void **, 8), poke, move)) {
-                sub_DllBattle_0006F604(flow, poke, move, 0xC);
+                sub_DllBattle_0006F604(flow, h0, move, 0xC);
                 return 1;
             }
         }
@@ -282,7 +289,7 @@ extern "C" s32 sub_DllBattle_000278D8(u8 *flow, Unk_DllBattle_PokeParam *poke, u
             AddEffect(flow, poke, 0x295);
         } else if (thaw != 0 && sick == 3) {
             sub_DllBattle_0006565C(flow, poke, sick, 0);
-            Call1(poke, move, M2C_FIELD(flow, void **, 0xC));
+            Call1(poke, move, M2C_FIELD(flow, void **, 0x18));
         }
         return 0;
     }

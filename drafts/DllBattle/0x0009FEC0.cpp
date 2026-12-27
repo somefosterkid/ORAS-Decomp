@@ -1,5 +1,6 @@
 //@flags: fpreg
 //! DllBattle:0x0009FEC0 sub_DllBattle_0009FEC0
+#include "DllBattle/Unk_sub_DllBattle_000960E0.h"
 #include "types.h"
 #include "DllBattle/BtlMoveView9FEC0.h"
 
@@ -33,12 +34,16 @@ static __forceinline u8 *GetPad() {
     return sub_DllBattle_00000208(sub_DllBattle_00000200(), 1);
 }
 
-static __forceinline s32 GetHeld(Btl_MoveView9FEC0 *view) {
+static __forceinline void *GetHeld(Btl_MoveView9FEC0 *view) {
     return view->m_20 ? view->m_20->vf13() : 0;
 }
 
-static __forceinline void PlaySe(Btl_MoveView9FEC0 *view, const u32 se) {
-    if (!GetHeld(view)) {
+static __forceinline void PlaySe(Unk_DllBattle_000960E0_Child *const &child, const u32 se) {
+    void *busy = child;
+    if (child) {
+        busy = child->vf13();
+    }
+    if (!busy) {
         sub_DllBattle_00000240(se, 0, -1, 0);
     }
 }
@@ -48,10 +53,6 @@ static __forceinline void SelectWithSe(Btl_MoveView9FEC0 *view, u32 index) {
         sub_DllBattle_000016D8(view->m_e0, 1, 0x6000E);
     }
     sub_DllBattle_00001BC8(view->m_e0, index);
-}
-
-static __forceinline void ShowMessage(gfl::grp::RenderTargetController *ctrl, const Btl_MoveRec9FEC0 *rec) {
-    sub_DllBattle_000584D4(ctrl, rec->m_8);
 }
 
 static __forceinline void ChangeState(Btl_MoveView9FEC0 *view, u8 state, u8 next) {
@@ -68,20 +69,8 @@ static __forceinline void ChangeState(Btl_MoveView9FEC0 *view, u8 state, u8 next
     view->m_e9 = next;
 }
 
-static __forceinline void Call1(const s32 &a0, const s32 &a1, const s32 &a2) { sub_DllBattle_000003A8(a0, a1, a2); }
 extern "C" void sub_DllBattle_0009FEC0(Btl_MoveView9FEC0 *view) {
     switch (view->m_e8) {
-    default:
-        sub_DllBattle_000003A8(0, 0, 0);
-    case 2:
-        if (view->m_d5 != 2) {
-            view->m_24 = 1;
-            break;
-        }
-        {
-        }
-        view->m_24 = 1;
-        break;
     case 0:
         if (sub_DllBattle_00001B98(view->m_e0)) {
             u8 index = sub_DllBattle_00001BA0(view->m_e0);
@@ -107,12 +96,20 @@ extern "C" void sub_DllBattle_0009FEC0(Btl_MoveView9FEC0 *view) {
                     const Btl_MoveRec9FEC0 *rec = &data_DllBattle_000D8D50[index];
                     sub_DllBattle_000584D4(ctrl, rec->m_8);
                 }
-                PlaySe(view, 0x6000F);
+                PlaySe(view->m_20, 0x6000F);
             }
         }
         break;
     case 1:
         ChangeState(view, view->m_e9, 3);
+        break;
+    default:
+        sub_DllBattle_000003A8(0, 0, 0);
+    case 2:
+        if (view->m_d5 == 2) {
+            sub_DllBattle_000003A8(0, 0, 0);
+        }
+        view->m_24 = 1;
         break;
     }
 }

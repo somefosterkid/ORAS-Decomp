@@ -1,3 +1,4 @@
+//@flags: fpreg
 //! 0x0044F610 sub_main_0044F610
 #include "types.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
@@ -82,7 +83,7 @@ template <class T, class U> static inline T M2C_bitcast(U x) { return sizeof(T) 
 #define M2C_TAS_B(a) (0)
 
 
-extern "C" s32 sub_00126174(s32 a, s32 b, s32 c);
+extern "C" s32 sub_00126174(s32 a, u16 b, u16 c);
 extern "C" s32 sub_main_00115904(s32);
 extern "C" s32 sub_main_003A531C(s32, s32, s32, int, s32, int);
 
@@ -90,35 +91,48 @@ extern "C" s32 sub_main_003A531C(s32, s32, s32, int, s32, int);
 
 extern s32 data_005F4F88;
 
-extern "C" s32 sub_main_0044F610(s32 arg0, s32 arg1) {
+extern "C" s32 sub_main_0044F610(bool arg0, u16 arg1) {
+    s32 kept;
+    u8 *temp_r6;
     s32 arg0_c3 = arg0;
     s32 arg0_c2 = arg0_c3;
     s32 arg0_c = arg0_c2;
     s32 temp_r0;
     s32 temp_r5;
+    temp_r6 = M2C_FIELD(&data_005F4F88, u8 **, 0x10);
     u32 temp_r6_2;
     u32 temp_r6_2_c;
     u8 *temp_r4;
-    u8 *temp_r6;
-    s32 arg0_l = arg0_c;
     s32 arg1_l = arg1;
-    temp_r6 = M2C_FIELD(&data_005F4F88, u8 **, 0x10);
     temp_r5 = sub_main_00115904(arg1_l);
+    arg1 = arg0_c;
     u8 * temp_r6_in = temp_r6;
     temp_r4 = M2C_FIELD(temp_r6_in, u8 **, 0x14);
     s32 temp_r5_in = temp_r5;
     temp_r6_2 = M2C_FIELD(temp_r4, u32 *, 0x10);
     temp_r6_2_c = temp_r6_2;
-    if (temp_r6_2_c >= 6U) {
-        s32 kept = 0;
-        sub_00126174(kept, kept, kept);
+    temp_r6_2 = temp_r6_2_c;
+    if (temp_r6_2 >= 6U) {
+        s32 h2 = 0;
+        kept = h2;
+        s32 h1 = kept;
+        sub_00126174((u16)h1, (u8)h1, h1);
     }
-    if (M2C_FIELD((M2C_FIELD(temp_r4, s32 *, 0xC) + (temp_r6_2_c * 0x10)), u8 *, 0) != 0) {
+    u8 * h4 = temp_r4;
+    u8 * h0 = h4;
+    temp_r6_2_c = temp_r6_2_c;
+    u32 h8 = temp_r6_2_c;
+    u32 h3 = h8 * 0x10;
+    s32 h5 = M2C_FIELD(h0, s32 *, 0xC);
+    u32 h7 = h5 + (h3);
+    if (M2C_FIELD((h7), u8 *, 0) != 0) {
         return 1;
     }
-    temp_r0 = sub_main_003A531C(M2C_FIELD(temp_r4, s32 *, 4), M2C_FIELD(temp_r4, s32 *, 8), arg0_l, 0xF, temp_r5_in, -1);
+    s32 h6 = temp_r5_in;
+    temp_r0 = sub_main_003A531C(M2C_FIELD(h0, s32 *, 4), M2C_FIELD(h0, s32 *, 8), arg1, 0xF, h6, -1);
+    arg1_l = h6;
     if (temp_r0 != 0) {
-        M2C_FIELD(temp_r4, s32 *, 0x14) = temp_r5_in;
+        M2C_FIELD(h0, s32 *, 0x14) = arg1_l;
     }
     return temp_r0;
 }

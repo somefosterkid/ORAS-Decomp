@@ -182,13 +182,14 @@ extern "C" const void *sub_main_004B6468(Unk_main_vtable_005DBD40 *self, void *r
                 bool hasAxes = !isFirst;
                 if (!target_in->m_Flags.IsOn(4)) {
                     if (LengthSquare(target_in->m_Matrix.m[0]) < data_005B9C94 || LengthSquare(target_in->m_Matrix.m[1]) < data_005B9C94 || LengthSquare(target_in->m_Matrix.m[2]) < data_005B9C94) {
+                        f32 h0 = 1.0f;
                         if (hasAxes) {
                             SetColumns(target_in, axisX, axisY, axisZ);
                         } else {
                             Vec3 unitX, unitY, unitZ;
-                            Set(unitX, 1.0f, 0.0f, 0.0f);
-                            Set(unitY, 0.0f, 1.0f, 0.0f);
-                            Set(unitZ, 0.0f, 0.0f, 1.0f);
+                            Set(unitX, h0, 0.0f, 0.0f);
+                            Set(unitY, 0.0f, h0, 0.0f);
+                            Set(unitZ, 0.0f, 0.0f, h0);
                             SetColumns(target_in, unitX, unitY, unitZ);
                         }
                     }

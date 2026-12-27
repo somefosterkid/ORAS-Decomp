@@ -13,12 +13,18 @@ static __forceinline void Step1(int *param_1_c, int *piVar1, int iVar2) {
     }
     (**(code **)(*param_1_c + 0xc))(param_1_c,piVar1);
 }
+static inline void Part_sub_main_002F148C(int *param_1_c_self, u8 *slot8) {
+    if (*(int *)slot8 != 0 && slot8 + *(int *)slot8 != 0) {
+        int * h2 = param_1_c_self;
+        (**(code **)(*h2 + 0xc))(h2,slot8 + *(int *)slot8);
+    }
+}
 extern "C" void sub_main_002F148C(int *param_1,u8 *param_2)
 {
     int *param_1_c = param_1;
     int * param_1_c_self = param_1_c;
     int *piVar1;
-    int iVar2;
+    s16 iVar2;
     int iVar3;
     u8 *iVar3_p;
     iVar3 = 0;
@@ -29,20 +35,22 @@ extern "C" void sub_main_002F148C(int *param_1,u8 *param_2)
     }
     Step1(param_1_c, piVar1, iVar2);
     u8 *param_2_11c = param_2 + 0x11C;
-    if (*(int *)(param_2_11c) != 0) {
-        iVar3_p = *(int *)(param_2_11c) + param_2_11c;
+    int h1 = *(int *)(param_2_11c);
+    if (h1 != 0) {
+        iVar3_p = h1 + param_2_11c;
     }
+    int * h0 = param_1_c_self;
     u8 *slot8 = (u8 *)iVar3_p + 8;
-    if (*(int *)slot8 != 0 && slot8 + *(int *)slot8 != 0) {
-        (**(code **)(*param_1_c_self + 0xc))(param_1_c_self,slot8 + *(int *)slot8);
-    }
-    (**(code **)(*param_1_c_self + 0xc))(param_1_c_self,iVar3_p);
+    Part_sub_main_002F148C(param_1_c_self, slot8);
+    (**(code **)(*h0 + 0xc))(h0,iVar3_p);
     u8 *slot0c = param_2 + 0xc;
-    if (*(int *)slot0c != 0 && slot0c + *(int *)slot0c != 0) {
-        (**(code **)(*param_1_c_self + 0xc))(param_1_c_self,slot0c + *(int *)slot0c);
+    u8 * h3 = slot0c;
+    bool h6 = *(int *)slot0c != 0 && h3 + *(int *)h3 != 0;
+    int * h5 = param_1_c_self;
+    if (h6) {
+        int * h4 = h5;
+        (**(code **)(*h4 + 0xc))(h4,h3 + *(int *)h3);
     }
-    /* WARNING: Could not recover jumptable at 0x002f134c. Too many branches */
-    /* WARNING: Treating indirect jump as call */
     (**(code **)(*param_1_c_self + 0xc))(param_1_c_self,param_2);
     return;
 }

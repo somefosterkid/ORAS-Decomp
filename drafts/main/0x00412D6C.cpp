@@ -99,11 +99,7 @@ extern s32 data_0062C1F8;
 
 extern "C" s32 sub_main_00412D6C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 *arg4, s32 arg5) {
     s32 *var_r2;
-    
     s32 temp_r0_2;
-    
-    
-    
     {
         s32 rc = sub_main_00414F90(arg5, arg1, arg2, arg5);
         temp_r0_2 = rc;
@@ -117,7 +113,8 @@ extern "C" s32 sub_main_00412D6C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 *arg
     u16 v_0 = M2C_FIELD(arg4, u16 *, 0);
     s32 temp_r4_2 = temp_r0_2 + 1;
     s32* p_data_005B088832 = &data_005B0888;
-    s32 temp_r4_3 = temp_r4_2 + sub_main_00102868(arg0 + (temp_r4_2 * 2), arg1 - temp_r4_2, &(*p_data_005B088832), v_0 + 0x64, *var_r2);
+    u32 h0 = arg0 + (temp_r4_2 * 2);
+    s32 temp_r4_3 = temp_r4_2 + sub_main_00102868(h0, arg1 - temp_r4_2, &(*p_data_005B088832), v_0 + 0x64, *var_r2);
     sub_main_001003CC(arg0 + (temp_r4_3 * 2), "/");
     s32 temp_r4 = temp_r4_3 + 1;
     s32 temp_r4_in = temp_r4;

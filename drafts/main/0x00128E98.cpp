@@ -1,5 +1,6 @@
 //! 0x00128E98 sub_main_00128E98
 #include "types.h"
+#include "nw_ut_Flag_g6t897.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
@@ -109,10 +110,10 @@ extern "C" u8 *sub_main_00128E98(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     temp_r0 = sub_main_00129094(arg0 + 4 + 4, arg1, arg4_2);
     M2C_FIELD(temp_r0, s32 *, 0x28) = arg2;
     M2C_FIELD(temp_r0, s16 *, 0x2C) = 0;
+    M2C_FIELD(temp_r0, s32 *, 0x38) = 0;
     M2C_FIELD(temp_r0, s32 *, 0x30) = 0;
     M2C_FIELD(temp_r0, s32 *, 0x34) = 0;
     temp_r4 = temp_r0 - 8;
-    M2C_FIELD(temp_r0, s32 *, 0x38) = 0;
     *(s64 *)((u8 *)(temp_r0) + 0x3C) = 0;
     M2C_FIELD(temp_r4, s32 *, 0x50) = 0;
     u8 * temp_r4_in = temp_r4;
@@ -142,7 +143,7 @@ extern "C" u8 *sub_main_00128E98(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
             sub_main_00170414(temp_r4 + 0x44);
         }
     }
-    if (!(5 & ~arg3)) {
+    if (nw::ut::CheckFlag<u32>(arg3, 5U)) {
         sub_main_00128B7C(temp_r4, M2C_FIELD(temp_r4, s32 *, 4));
     }
     return temp_r4;

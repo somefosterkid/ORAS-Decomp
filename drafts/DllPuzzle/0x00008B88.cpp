@@ -13,7 +13,7 @@ extern "C" void sub_DllPuzzle_00008B88(Unk_sub_DllPuzzle_00008C2C_Arg0 *arg0) {
     Vec3 sum2 = VAdd(sum, arg0_l->m_fc);
     Vec3 avg = VMul(sum2, 0.33333334f);
     arg0_l->m_4->m_34->vf14(&avg);
-    arg0_l->m_14 = 28.0f;
-    arg0_l->m_18 = 36.0f;
+    arg0_l->m_14 = 22.0f;
+    arg0_l->m_18 = 28.0f;
     arg0_l->m_1c = 0xF0;
 }

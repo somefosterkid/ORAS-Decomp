@@ -92,9 +92,11 @@ extern "C" bool sub_DllBattle_00031998(void *self, Unk_DllBattle_317C8_Setup *se
             const BtlEffortRow rows[6] = {{10, 0, 0x126}, {11, 1, 0x121}, {12, 2, 0x122}, {13, 5, 0x125}, {14, 3, 0x123}, {15, 4, 0x124}};
             const u16 species = target->m_c;
             u32 form = target->m_153;
-            for (u32 i = 0; i < 6; i++) {
+            u32 i = 0;
+            do {
                 value[i] = GetPersonal(species, form, rows[i].m_personalId);
-            }
+                i++;
+            } while (i < 6);
             if (mon->m_12 == 0xD7) {
                 for (u32 i = 0; i < 6; i++) {
                     value[i] *= 2;
@@ -105,7 +107,8 @@ extern "C" bool sub_DllBattle_00031998(void *self, Unk_DllBattle_317C8_Setup *se
                     value[i] += sub_DllBattle_000003C0(data_DllBattle_001092B0.m_items, rows[i].m_item, 3);
                 }
             }
-            if (mon->m_10c[8] != 0) {
+            s32 h0 = mon->m_10c[8];
+            if (h0 != 0) {
                 for (u32 i = 0; i < 6; i++) {
                     value[i] *= 2;
                 }

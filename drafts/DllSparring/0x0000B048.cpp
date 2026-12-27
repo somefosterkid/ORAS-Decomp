@@ -356,8 +356,8 @@ extern "C" void sub_DllSparring_0000B048(Unk_DllSparring_struct_0000A920 *self, 
                     }
                 case 3:
                     {
-                        s32 next = 0;
                         s32 count = steps[self->m_54].m_count;
+                        s32 next = 0;
                         s32 tries = 0;
                         for (;;) {
                             SparringPlayer * player_in = player;
@@ -464,7 +464,7 @@ extern "C" void sub_DllSparring_0000B048(Unk_DllSparring_struct_0000A920 *self, 
                 if (self->m_36) {
                     break;
                 }
-                sub_DllSparring_0000A920(self, 0, steps[self->m_54].m_after);
+                sub_DllSparring_0000A920(self, 0, (u16)steps[self->m_54].m_after);
                 self->m_10 = 3;
                 break;
             case 3:
@@ -498,12 +498,13 @@ extern "C" void sub_DllSparring_0000B048(Unk_DllSparring_struct_0000A920 *self, 
     case 4:
         {
             s32 next = self->m_14 + 1;
+            Unk_DllSparring_struct_0000A920 * h0 = self;
             if (next < 4) {
                 const SparringMemberHead &head = self->m_0->Head();
                 if (!IsNone(head.m_members[self->m_14 + 1].m_id) && (f32)head.m_members[self->m_14 + 1].m_rate <= player->m_time * 100.0f / ((f32)head.m_seconds * 30.0f)) {
                     SendEnter(queue, self->m_14, true, true);
                     sub_DllSparring_0000C260(queue, 0x18, 0);
-                    self->m_c = 5;
+                    h0->m_c = 5;
                 }
             }
             self->m_c = 6;

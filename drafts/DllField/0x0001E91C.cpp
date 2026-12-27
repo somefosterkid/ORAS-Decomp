@@ -1,5 +1,6 @@
 //@flags: fpreg
 //! DllField:0x0001E91C sub_DllField_0001E91C
+#include "Vec3Op.h"
 #include "types.h"
 #include "Vec3.h"
 #include "DllField/Unk_DllField_this_0001E91C.h"
@@ -35,7 +36,8 @@ static __forceinline void SetMesh(Unk_DllField_vtable_0010A7E0 *block, u32 index
         return;
     }
     const Vec3 *at = sub_DllField_000010E8(block);
-    Vec3 pos = *at;
+    Vec3Op pos;
+    pos = *at;
     pos.y += 2.0f;
     Unk_sub_main_00480A2C *mesh = &block->m_b4[index];
     sub_DllField_00001128(mesh, data);

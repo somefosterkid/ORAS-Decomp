@@ -1,9 +1,9 @@
 //@flags: fpreg
 //! 0x0047CC34 sub_main_0047CC34
 #include "types.h"
-//m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
-typedef long long s64;
-typedef unsigned long long u64;
+#include "main/Unk_main_0047CC34.h"
+#include "main/sub_main_004C7224.h"
+#include "Unk_main_TimeSpan.h"
 /*
  * This header contains macros emitted by m2c in "valid syntax" mode,
  * which can be enabled by passing `--valid-syntax` on the command line.
@@ -80,61 +80,41 @@ typedef s64 M2C_UNK64;
 #define M2C_CMP_STR(a, b) (0)
 #define M2C_TAS_B(a) (0)
 
+extern "C" void sub_main_0011F074(u32 a, u32 b, u32 c);
+extern "C" void sub_main_00133218(Unk_main_TimeSpan span);
+extern "C" void sub_main_00139DA4(void *p);
 
-extern "C" s32 sub_main_0011F074(...);
-extern "C" s32 sub_main_00133218(...);
-extern "C" s32 sub_main_00139DA4(...);
-extern "C" s32 sub_main_004C7224(...);
+static __forceinline bool Poll(Unk_main_0047CC34 *self)
+{
+    s32 ret = sub_main_004C7224(M2C_FIELD(self->m_source, void **, 4), (Unk_sub_001EEEE0_Entry *)&self->m_buffer);
+    return ret != 0 && self->m_buffer != 0;
+}
 
+static __forceinline bool IsDone(Unk_main_0047CC34 *self)
+{
+    Unk_main_0047CC34 *p;
+    if (self->m_source != 0) {
+        p = self;
+    } else {
+        return true;
+    }
+    return Poll(p);
+}
 
-
-
-#include "Unk_main_vtable_005D66D0.h"
-#include "Unk_main_vtable_005DAE24.h"
-#include "Unk_main_vtable_005E1930.h"
-typedef u8 undefined;
-typedef u8 undefined1;
-typedef u16 undefined2;
-typedef u32 undefined3;
-typedef u32 undefined4;
-typedef u8 byte;
-typedef u16 ushort;
-typedef u32 uint;
-typedef u32 ulong;
-typedef signed char sbyte;
-typedef int code(...);   // a function Ghidra could not type: called with whatever the call passes
-typedef unsigned long long ulonglong;
-typedef long long longlong;
-typedef unsigned long long undefined8;
-static inline s32 ihget_ub_main_0047CC34_0_c(u8 * p) { return M2C_FIELD(p, s32 *, 4); }
-extern "C" void sub_main_0047CC34(u8 *arg0) {
-    u8 *arg0_c = arg0;
-    u8 *temp_r0;
-    u8 *temp_r0_2;
-    const int kHeldF4240 = 0xF4240;
-
-    { u8 * rc = M2C_FIELD(arg0_c, u8 **, 4); temp_r0 = rc; }
-    if (temp_r0 != 0) {
-        if ((sub_main_004C7224(ihget_ub_main_0047CC34_0_c(temp_r0), arg0_c + 8) != 0) && (M2C_FIELD(arg0_c, s32 *, 8) != 0)) {
-            goto block_15;
-        }
+extern "C" void sub_main_0047CC34(Unk_main_0047CC34 *arg0)
+{
+    if (!IsDone(arg0)) {
         sub_main_0011F074(0, 0, 0);
-loop_7:
-        if ((temp_r0_2 = M2C_FIELD(arg0_c, u8 **, 4)) != 0) {
-            if ((sub_main_004C7224(ihget_ub_main_0047CC34_0_c(temp_r0_2), arg0_c + 8) != 0) && (M2C_FIELD(arg0_c, s32 *, 8) != 0)) {
-                goto block_15;
-            }
-            { int k0 = kHeldF4240; int k1 = 0; sub_main_00133218(k0, k1);
-             }goto loop_7;
+        while (!IsDone(arg0)) {
+            Unk_main_TimeSpan span;
+            span.m_ns = 1000000;
+            sub_main_00133218(span);
         }
-        goto block_14;
     }
-block_14:
-    if (M2C_FIELD(arg0_c, s32 *, 8) != 0) {
-block_15:
-  sub_main_00139DA4(*(void **)(arg0 + 8));
+    if (arg0->m_buffer != 0) {
+        sub_main_00139DA4(arg0->m_buffer);
     }
-    M2C_FIELD(arg0_c, u8 **, 4) = 0;
-    M2C_FIELD(arg0_c, s32 *, 8) = 0;
-    M2C_FIELD(arg0_c, s32 *, 0xC) = 0;
+    arg0->m_source = 0;
+    arg0->m_buffer = 0;
+    arg0->m_size = 0;
 }

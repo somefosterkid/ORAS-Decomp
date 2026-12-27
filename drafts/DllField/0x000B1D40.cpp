@@ -41,7 +41,8 @@ extern "C" s32 sub_DllField_000B1D40(Unk_DllField_FmPmnFlow *self) {
     if (!sub_DllField_00003BD0(sub_DllField_0007108C(self), self->m_594)) {
         return 0;
     }
-    model = (self->m_8->m_14)->m_1c->m_1e4;
+    Unk_DllField_PmnEvent * h4 = self->m_8->m_14;
+    model = (h4)->m_1c->m_1e4;
     slots = self->GetSlots();
     if (self->m_5d8 < 3) {
         Unk_DllField_struct_00073794_A1 rec = data_DllField_000FCB60.m_recs[0];
@@ -81,7 +82,7 @@ extern "C" s32 sub_DllField_000B1D40(Unk_DllField_FmPmnFlow *self) {
         self->m_5d8++;
         return 0;
     } else if (self->m_5d8 == 7) {
-        res = sub_DllField_000004F0((self->m_8->m_14));
+        res = sub_DllField_000004F0((h4));
         mem = sub_DllField_000001F8(sizeof(Unk_main_vtable_005E1014), self->m_4->m_4);
         self->m_590 = mem ? sub_DllField_00005068(mem) : 0;
         sub_DllField_00005070(self->m_590, res, self->m_4->m_4, 10, 0x40, 0);
@@ -108,8 +109,12 @@ extern "C" s32 sub_DllField_000B1D40(Unk_DllField_FmPmnFlow *self) {
             sub_DllField_00005078(self->m_580, self->m_5cc->Get24());
         }
         ui = &self->m_e0;
+        Unk_main_vtable_005E0374 * h2 = self->m_580;
+        Unk_DllField_PmnProc * h3 = self->m_5cc;
+        Unk_main_vtable_005E1014 * h1 = self->m_590;
+        Unk_DllField_PmnOwner * h0 = self->m_8;
         value_in = value;
-        ui->Set(self->m_5d0, self->m_8, self->m_5cc, self->m_580, self->m_590, self->GetC4(), self->GetD0(), value_in);
+        ui->Set(self->m_5d0, h0, h3, h2, h1, self->GetC4(), self->GetD0(), value_in);
         self->m_515 = 0;
         self->m_510 = 0;
         sub_DllField_00001280(slots[0].m_0, 1);

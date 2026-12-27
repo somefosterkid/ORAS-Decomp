@@ -161,12 +161,12 @@ extern "C" void sub_main_003B1784(s32 arg3, u8 * arg1, u8 * arg2, s32 arg0) {
     s32 sp80;
     s32 sp84;
     s32 sp88;
+    Unk_sub_00153310_Arg0 *var_r0_4;
     s32 sp8C;
     Unk_sub_00153310_Arg0 *var_r0;
     Unk_sub_00153310_Arg0 *var_r0_12;
     Unk_sub_00153310_Arg0 *var_r0_2;
     Unk_sub_00153310_Arg0 *var_r0_3;
-    Unk_sub_00153310_Arg0 *var_r0_4;
     Unk_sub_00153310_Arg0 *var_r0_7;
     Unk_sub_00153310_Arg0 *var_r0_8;
     Unk_sub_00153310_Arg0 *var_r6_2;
@@ -326,7 +326,8 @@ block_39:
         }
     }
     M2C_FIELD(arg1, u8 *, 0x1A) = 0U;
-    if (sub_main_00153310(M2C_FIELD(arg2, Unk_sub_00153310_Arg0 **, 4)) == 0x84) {
+    Unk_sub_00153310_Arg0 * h0 = M2C_FIELD(arg2, Unk_sub_00153310_Arg0 **, 4);
+    if (sub_main_00153310(h0) == 0x84) {
         var_r6_3 = M2C_FIELD(arg2, Unk_sub_00153310_Arg0 **, 0);
     } else {
         var_r6_3 = M2C_FIELD(arg2, Unk_sub_00153310_Arg0 **, 4);
@@ -471,11 +472,11 @@ block_94:
     sp8 = M2C_FIELD(temp_r0_6, u8 **, 8);
     spC = M2C_FIELD(temp_r0_6, s32 *, 0xC);
     temp_r2_2 = sub_main_004D3094(M2C_FIELD(arg2, Unk_sub_00153310_Arg0 **, 0));
-    var_r6_5 = 0;
     {
         const u32 &jt1 = 0;
         var_r0_10 = jt1;
     }
+    var_r6_5 = 0;
 loop_96:
     if ((&arg0)[var_r0_10] == temp_r2_2) {
         var_r6_5 = var_r0_10;

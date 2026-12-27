@@ -54,8 +54,7 @@ static inline s8 Part_sub_main_0030F594(int *param_1_l) {
             uVar6 = uVar6 | uVar5;
         } while (iVar4 < iVar7);
     }
-    uint uVar6_in = uVar6;
-    return uVar6_in;
+    return uVar6;
 }
 //! 0x0030F594 sub_main_0030F594
 extern "C" s8 sub_main_0030F594(int *param_1)

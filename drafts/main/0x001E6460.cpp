@@ -68,7 +68,7 @@ extern "C" s32 sub_main_001E6460(Unk_001E6460_Work *self) {
             u32 offset = self->m_20;
             dst = self->m_24.bytes + self->m_20;
             u32 offset_in = offset;
-            s32 val = 0x400;
+            u32 val = 0x400;
             u8 * dst_in = dst;
             Unk_001E6460_Client * client_in = client;
             u32 size = Min(0xC40 - offset_in, val);
@@ -98,7 +98,8 @@ extern "C" s32 sub_main_001E6460(Unk_001E6460_Work *self) {
             dst = self->m_24.bytes + offset;
             u32 size = 0xC40 - offset;
             s32 id = 1 - sub_main_0042D2D4(sub_main_00438D64(client));
-            if (sub_main_0042D3FC(sub_main_00438D64(client), id, dst, size, &received) != 0) {
+            u32 h0 = size;
+            if (sub_main_0042D3FC(sub_main_00438D64(client), id, dst, h0, &received) != 0) {
                 self->m_20 += received;
                 if (self->m_20 == 0xC40) {
                     Unk_001E6460_Parent *parent = self->m_1c;

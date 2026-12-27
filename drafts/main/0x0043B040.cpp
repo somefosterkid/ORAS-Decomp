@@ -180,15 +180,16 @@ extern "C" s32 sub_main_0043B040(u8 ***arg0, s32 arg1, s32 arg2, s32 arg3, s32 a
     sub_main_00200514(sp10, M2C_FIELD(&data_005F488C, s32 *, 4), 0, 3, 3, 0xFF, 1);
     sub_main_002007E4(sp10, arg2, arg3);
     sub_main_0011CA2C(sp178, *arg0, 0xE3, 1);
-    temp_r5 = sub_main_0011CA10(sp178, 1);
+    { s32 rc = sub_main_0011CA10(sp178, 1); temp_r5 = rc; }
     temp_r0 = *arg0;
     temp_r0_2 = sub_main_0012BB4C(*arg0, temp_r5, 0 - M2C_FIELD(*temp_r0, s32 (**)(u8 **), 0x1C)(temp_r0));
-    sub_main_0015EBE0(temp_r0_2, temp_r5);
-    temp_r0_3 = sub_main_00128E4C(sp178, 1, temp_r0_2);
+    void *temp_r0_2_s = temp_r0_2;
+    sub_main_0015EBE0(temp_r0_2_s, temp_r5);
+    temp_r0_3 = sub_main_00128E4C(sp178, 1, temp_r0_2_s);
     if (temp_r0_3 != temp_r5) {
         goto block_3;
     }
-    sub_main_00200588(sp10, 2, temp_r0_3, temp_r0_2);
+    sub_main_00200588(sp10, 2, temp_r0_3, temp_r0_2_s);
     goto block_4;
 block_3:
     sub_00126174(0, 0, 0);
@@ -268,7 +269,7 @@ block_30:
                     sub_main_00450C10(var_r6, 0, *M2C_FIELD(sub_main_0014E380(), s32 **, 0x1C) + 0x12000 + 0x9A0);
                     u16 r_ = sub_main_0013D2D8(var_r6, sp1F0, sp200);
                     var_r6_c = var_r6;
-                    sub_main_00200588(sp10, 4, r_, sub_main_001F6628(sp1F0));
+                    sub_main_00200588(sp10, 4, 0, sub_main_001F6628(sp1F0));
                     if (arg4 == 0) {
                         goto block_32;
                     }

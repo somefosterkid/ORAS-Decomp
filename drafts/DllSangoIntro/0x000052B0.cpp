@@ -125,8 +125,9 @@ extern "C" void sub_DllSangoIntro_000052B0(u8 *param_1)
         *(int *)(param_1_c + 0x6c) = *(int *)(param_1_c + 0x6c) + 1;
     }
     puVar1 = data_000054E4;
+    undefined4 h1 = uVar4;
     if (((*(uint *)(iVar5 + 8) & 1) == 0) && (iVar5 = sub_DllSangoIntro_00000618(data_000054E4 + -2), iVar5 != 0)) {
-        *puVar1 = uVar4;
+        *puVar1 = h1;
         *(f32 *)(puVar1 + 1) = uVar4;
         puVar1[2] = uVar4;
         uVar3 = data_0000AF10;

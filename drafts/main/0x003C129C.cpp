@@ -91,13 +91,13 @@ extern "C" void sub_main_003C129C(Unk_main_flow_003AD7E4_A0 *self, Vec3 *pos, Ve
     nodes->m_c8p[0].v = nodes->m_30p[0].v;
     nodes->m_c8p[0].w = nodes->m_30p[0].w;
     {
-        Unk_main_flow_Row34 *entry = &nodes->m_30p[1];
-        nodes->m_c8p[1].v = entry->v;
-        nodes->m_c8p[1].w = entry->w;
+        s32 h0 = 1;
+        nodes->m_c8p[1].v = (&nodes->m_30p[h0])->v;
+        nodes->m_c8p[1].w = (&nodes->m_30p[h0])->w;
     }
+    nodes->m_c8p[2].w = nodes->m_30p[2].w;
     nodes->m_c8p[2].v = nodes->m_30p[2].v;
     s32 count = self->m_48;
-    nodes->m_c8p[2].w = nodes->m_30p[2].w;
     for (s32 i = 0; i < count; i++, nodes++) {
         CopyRows(nodes->m_c8r, nodes->m_30r);
         CopyRow(&nodes->m_f8, &nodes->m_60);
@@ -112,12 +112,14 @@ extern "C" void sub_main_003C129C(Unk_main_flow_003AD7E4_A0 *self, Vec3 *pos, Ve
     if ((self->m_144 & 1) && self->m_5c.m_18) {
         sub_main_003BF9BC(&self->m_5c, &self->m_78);
     }
-    s32 all = 1 & ~self->m_144;
+    s32 h1 = self->m_144;
+    s32 all = 1 & ~h1;
     for (s32 i = 0; i < self->m_58; i++) {
         Unk_Entry3BE *e = &self->m_54[i];
         if (all || !e->m_18) {
-            (e->*e->m_fn)();
-            Unk_main_flow_003A84CC_A0 *node = NodeAfter(e->m_node, self->m_4c);
+            Unk_Entry3BE * h2 = e;
+            (h2->*h2->m_fn)();
+            Unk_main_flow_003A84CC_A0 *node = NodeAfter(h2->m_node, self->m_4c);
             sub_main_003AEB00(self, node, node->m_c6);
         }
     }

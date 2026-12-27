@@ -59,16 +59,23 @@ typedef s64 M2C_UNK64;
 #define M2C_TAS_B(a) (0)
 
 extern "C" u16 sub_DllPorocCase_00000CB8(const s32 * param_2, s32 param_1, s32 param_3) {
+    s32 h3;
+    s32 k;
+    u8 * h10;
+    s32 h14;
+    param_2 = param_2;
     u8 *table1 = data_DllPorocCase_0000FC50;
     const int &k0 = 0;
-    s32 param_3_s = param_3;
     u16 sum = k0;
     s32 i = 0;
-    if (0 < param_3_s) {
+    s32 h12 = param_3;
+    s32 h2 = h12;
+    if (0 < h2) {
         do {
             s32 id = param_2[i];
             u32 j = 0;
-            s32 id_in = id;
+            s32 h13 = id;
+            s32 id_in = h13;
             if (data_DllPorocCase_0000FA67[0] != id_in) {
                 j = 1;
                 do {
@@ -76,7 +83,8 @@ extern "C" u16 sub_DllPorocCase_00000CB8(const s32 * param_2, s32 param_1, s32 p
                         goto found;
                     }
                     if (data_DllPorocCase_0000FA67[j + 1] == id_in) {
-                        j = j + 1;
+                        s32 h17 = j + 1;
+                        j = h17;
                         goto found;
                     }
                     j = j + 2;
@@ -84,18 +92,32 @@ extern "C" u16 sub_DllPorocCase_00000CB8(const s32 * param_2, s32 param_1, s32 p
                 j = 0;
             }
 found:
-            i = i + 1;
-            sum = (u16)(table1[j] + sum);
-        } while (i < param_3_s);
+            h14 = i + 1;
+            h10 = table1;
+            u8 h9 = h10[j];
+            i = h14;
+            sum = (u16)(h9 + sum);
+        } while (i < h2);
     }
     u8 cnt[8] = {0, 0, 0, 0, 0, 0, 0, 0};
     s32 n = 0;
-    if (0 < param_3_s) {
+    const s32 * h16 = param_2;
+    if (0 < h2) {
         do {
-            s32 k = sub_DllPorocCase_000096C4(param_1, param_2[n]);
-            n = n + 1;
-            cnt[k] = (u8)(cnt[k] + 1);
+            const s32 * h1 = h16;
+            k = sub_DllPorocCase_000096C4(param_1, h1[n]);
+            s32 h6 = n + 1;
+            n = h6;
+            s32 h11 = k;
+            h3 = cnt[h11];
+            cnt[h11] = (u8)(h3 + 1);
         } while (n < param_3);
     }
-    return (u16)(data_DllPorocCase_0000F004[cnt[0]] + sum + data_DllPorocCase_0000F004[cnt[1]] + data_DllPorocCase_0000F004[cnt[2]] + data_DllPorocCase_0000F004[cnt[3]] + data_DllPorocCase_0000F004[cnt[4]]);
+    s32 h0 = cnt[4];
+    u8 h5 = cnt[3];
+    u16 h15 = sum;
+    u8 h8 = cnt[1];
+    u8 h4 = cnt[0];
+    u8 h7 = cnt[2];
+    return (u16)(((data_DllPorocCase_0000F004[h4] + h15) + data_DllPorocCase_0000F004[h7] + data_DllPorocCase_0000F004[h8]) + (data_DllPorocCase_0000F004[h5] + data_DllPorocCase_0000F004[h0]));
 }

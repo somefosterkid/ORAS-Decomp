@@ -35,18 +35,20 @@ static inline void MinVec(Vec3 *out, const Vec3 *a, const Vec3 *b)
 // reads the chunks up to 'term'
 extern "C" void sub_main_0048667C(Unk_CollTree *self, const Unk_CollChunk *chunk, const Unk_CollBounds *bounds)
 {
+    s32 numNodes;
     for (s32 magic = chunk->magic; magic != 0x6D726574; magic = chunk->magic) {
         if (magic == 0x6C6C6F63) {
             const s32 depth = chunk->depth;
             const Unk_CollBox *boxes = chunk->boxes;
             self->m_0 = depth;
             self->m_4 = chunk->numX;
-            self->m_8 = chunk->numY;
+            u32 h0_0 = chunk->numY;
+            self->m_8 = h0_0;
             s32 num = self->m_4 * self->m_8;
             self->m_C = chunk->numZ;
             num *= self->m_C;
             self->m_10 = num;
-            s32 numNodes = 0;
+            numNodes = 0;
             s32 i = 1;
             if (depth > i) {
                 do {
@@ -56,18 +58,25 @@ extern "C" void sub_main_0048667C(Unk_CollTree *self, const Unk_CollChunk *chunk
             }
             self->m_38 = boxes;
             const Unk_CollBox *leaves = &boxes[numNodes];
-            self->m_14 = boxes[0];
+            const Unk_CollBox h0_1 = boxes[0];
+            const Unk_CollBox * leaves_in = leaves;
+            self->m_14 = h0_1;
             for (s32 i = 1; i < self->m_10; i++) {
                 const Unk_CollBox *box = &self->m_38[i];
                 MaxVec(&self->m_14.max, &self->m_14.max, &box->max);
-                MinVec(&self->m_14.min, &self->m_14.min, &box->min);
+                Vec3 * h5 = ((Vec3 *) (&self->m_14.min));
+                Vec3 * h4 = h5;
+                MinVec(h4, h4, &box->min);
             }
-            s32 numLeaves = Pow(num, self->m_0 - 1);
-            self->m_3C = leaves;
-            self->m_40 = (const Unk_CollLeaf *)self->m_3C + numLeaves;
+            u32 h3 = self->m_0;
+            s32 numLeaves = Pow(num, h3 - 1);
+            self->m_3C = leaves_in;
+            s32 h0 = numLeaves;
+            self->m_40 = (const Unk_CollLeaf *)self->m_3C + h0;
         }
+        const u8 * h1 = (const u8 *)chunk;
         u32 skip = chunk->size + 0x10;
-        chunk = (const Unk_CollChunk *)((const u8 *)chunk + skip);
+        chunk = (const Unk_CollChunk *)(h1 + skip);
     }
     self->m_2C = *bounds;
 }

@@ -48,9 +48,10 @@ extern "C" void sub_main_004E13D8(MoveModelBase *self, const Vec3 *moveDir, Vec3
     } else {
         Vec3 *p = &pos;
         *p = self_c->vec_1c;
-        if (self_c->unk_e8 == 1) {
+        MoveModelBase * h1 = self_c;
+        if (h1->unk_e8 == 1) {
             Mtx33f rot;
-            sub_003EF460(self_c, &rot);
+            sub_003EF460(h1, &rot);
             sub_00195BC0(p, &rot, p);
         }
     }
@@ -60,7 +61,7 @@ extern "C" void sub_main_004E13D8(MoveModelBase *self, const Vec3 *moveDir, Vec3
     if (outDir != 0) {
         f32 nx;
         Vec3 v = self_c->vec_864;
-        f32 len = sqrtf(v.x * v.x + v.y * v.y + v.z * v.z);
+        f32 len = sqrtf(v.y * v.y + v.x * v.x + v.z * v.z);
         if (!(len > 0.0f)) {
             v = MakeVec3(0.0f, 0.0f, 0.0f);
         } else {
@@ -69,12 +70,16 @@ extern "C" void sub_main_004E13D8(MoveModelBase *self, const Vec3 *moveDir, Vec3
             d = Piece1(d);
             Vec3 axis;
             sub_002DC010(&axis, &v, &dir);
+            f32 h0 = 0.0f;
             if (sqrtf(axis.x * axis.x + axis.y * axis.y + axis.z * axis.z) != 0.0f) {
                 sub_001484D4(&axis.x, &axis.x);
             } else {
-                axis.x = 0.0f;
-                axis.y = 1.0f;
-                axis.z = 0.0f;
+                f32 x_v = h0;
+                f32 y_v = 1.0f;
+                f32 z_v = h0;
+                axis.x = x_v;
+                axis.y = y_v;
+                axis.z = z_v;
             }
             f32 ny = -axis.y;
             f32 nz = -axis.z;
@@ -82,6 +87,7 @@ extern "C" void sub_main_004E13D8(MoveModelBase *self, const Vec3 *moveDir, Vec3
             axis.x = nx;
             axis.y = ny;
             axis.z = nz;
+            f32 h2 = 0.2f;
             f32 angle = sub_004F34B0(d) * 40.743664f;
             Mtx34 rot;
             if (angle < 1.0f) {
@@ -92,8 +98,8 @@ extern "C" void sub_main_004E13D8(MoveModelBase *self, const Vec3 *moveDir, Vec3
             sub_001452D4(&v.x, &rot.m[0][0], &v.x);
             sub_001484D4(&v.x, &v.x);
             v.x *= ((f32) (len - 0.2f));
-            v.y *= ((f32) (len - 0.2f));
-            v.z *= ((f32) (len - 0.2f));
+            v.y *= ((f32) (len - h2));
+            v.z *= ((f32) (len - h2));
         }
         *outDir = MakeVec3(v.x, v.y, v.z);
         if (outCopy != 0) {
@@ -114,7 +120,8 @@ extern "C" void sub_main_004E13D8(MoveModelBase *self, const Vec3 *moveDir, Vec3
             if (fz - 0.6f >= 0.1f) {
                 f32 z = outDir->z;
                 f32 az = AbsF(z);
-                if (az > 0.0f) {
+                f32 h3 = 0.0f;
+                if (az > h3) {
                     outDir->z = z * 0.6896551f;
                 }
             }

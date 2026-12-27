@@ -139,6 +139,7 @@ extern "C" void sub_DllUSAreaWaterSurface_00000470(WaterSurface *self) {
     u8 *temp_r7;
     u8 temp_r2;
     u8 *temp_r5;
+    s32 ia;
     if (self->m_10 == 0) {
         return;
     }
@@ -150,8 +151,9 @@ extern "C" void sub_DllUSAreaWaterSurface_00000470(WaterSurface *self) {
     temp_sb = M2C_FIELD(temp_r0, s32 *, 0x2C);
     sub_DllUSAreaWaterSurface_000001B0(self->m_c,0,temp_sb,0xffffffff,temp_r8);
     var_r5 = 0;
+    WaterSurfaceEntry * h1 = self->m_10;
     u32 val_2 = 0U;
-    if ((u32) self->m_10->m_a <= val_2) {
+    if ((u32) h1->m_a <= (s16)val_2) {
         goto block_7;
     }
     temp_r6 = &self->m_18;
@@ -178,21 +180,22 @@ loop_3:
         }
 block_7:
         var_s16 = 0.0f;
+        f32 * h4 = &pos[0];
         temp_s3 = M2C_FIELD(M2C_FIELD(self->m_8, u8 **, 0x10C), f32 *, 0xC);
         temp_s3_c = temp_s3;
         {
-            s32 ia = M2C_FIELD((self->m_10), s32 *, 0x10);
-            s32 ib = M2C_FIELD((self->m_10), s32 *, 0x14);
+            ia = M2C_FIELD((self->m_10), s32 *, 0x10);
             f32 fma0 = (f32) ia * temp_s3_c;
-            f32 fma1 = (f32) ib * temp_s3_c;
+            f32 fma1 = (f32) M2C_FIELD((self->m_10), s32 *, 0x14) * temp_s3_c;
             pos[0] = fma0 + (temp_s3_c * 0.5f);
             pos[1] = var_s16;
-            pos[2] = fma1 + (temp_s3_c * 0.5f);
+            f32 h0 = 0.5f;
+            pos[2] = fma1 + (temp_s3_c * h0);
         }
         rot[0] = var_s16;
         rot[1] = var_s16;
         rot[2] = var_s16;
-        sub_DllUSAreaWaterSurface_000001C0(M2C_FIELD(self, WaterSurface **, 0x34), &pos[0]);
+        sub_DllUSAreaWaterSurface_000001C0(M2C_FIELD(self, WaterSurface **, 0x34), h4);
         temp_r0_4 = M2C_FIELD(self, WaterSurface **, 0x34);
         temp_r0_4_c = temp_r0_4;
         M2C_FIELD(M2C_FIELD(temp_r0_4_c, u8 **, 0), s32 (**)(WaterSurface *, s32, f32), 0xD4)(temp_r0_4_c, 0, 1.0f);
@@ -200,7 +203,8 @@ block_7:
         M2C_FIELD(M2C_FIELD(temp_r0_5, u8 **, 0), s32 (**)(WaterSurface *, s32, s32), 0x100)(temp_r0_5, 1, 0);
         sub_DllUSAreaWaterSurface_000001C8(M2C_FIELD(self, WaterSurface **, 0x34), &rot[0]);
         if (!(sub_DllUSAreaWaterSurface_00000790(self) == 0)) {
-            var_s0 = 1.0f;
+            f32 h5 = 1.0f;
+            var_s0 = h5;
         } else {
             var_s0 = 0.0f;
         }
@@ -225,8 +229,10 @@ block_17:
             self->m_14 += 1;
             continue;
 block_18:
-            if (!(((u8) (self->m_14)) == 0)) {
-                sub_DllUSAreaWaterSurface_000001E8(self->m_c, temp_sb, temp_r8, temp_r3, temp_r7, &sp28, (s32) ((u8) (self->m_14)), 0);
+            u8 h2 = (u8) (self->m_14);
+            if (!((h2) == 0)) {
+                s32 h3 = (u8) (self->m_14);
+                sub_DllUSAreaWaterSurface_000001E8(self->m_c, temp_sb, temp_r8, temp_r3, temp_r7, &sp28, (s32) (h3), 0);
                 continue;
             }
             sub_DllUSAreaWaterSurface_000001E8(self->m_c, temp_sb, temp_r8, temp_r3, temp_r7, &sp28, 0, 0);

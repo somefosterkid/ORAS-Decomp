@@ -45,11 +45,16 @@ static __forceinline void SetDesc(Unk_Desc_004922CC &d, s32 id, s16 w, s16 h, u8
 
 extern "C" Unk_main_vtable_005DDC08 *sub_main_00394D5C(Unk_Owner_004922CC *owner, u32 a2, void *image)
 {
+    Unk_Owner_004922CC * h5 = owner;
+    void * h2 = image;
     Unk_Desc_004922CC desc;
-    SetDesc(desc, sub_main_00164A34(image), 8, 8, 0xA, 1);
-    Unk_main_vtable_005DDC08 *obj = new (Alloc(sizeof(Unk_main_vtable_005DDC08), owner->m_4)) Unk_main_vtable_005DDC08;
-    obj->vf2(owner, a2);
+    SetDesc(desc, sub_main_00164A34(h2), 8, 8, 0xA, 1);
+    u32 h0 = a2;
+    Unk_Owner_004922CC * h1 = owner;
+    Unk_main_vtable_005DDC08 *obj = new (Alloc(sizeof(Unk_main_vtable_005DDC08), h1->m_4)) Unk_main_vtable_005DDC08;
+    h1 = h5;
+    obj->vf2(h1, h0);
     obj->vf4(&desc);
-    Unk_main_vtable_005DDC08 *obj_s = obj;
-    return obj_s;
+    Unk_main_vtable_005DDC08 * h4 = obj;
+    return h4;
 }

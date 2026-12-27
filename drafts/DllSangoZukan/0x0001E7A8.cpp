@@ -57,13 +57,16 @@ extern ZukanPartEntry data_DllSangoZukan_0002C718[8];
 extern "C" void sub_DllSangoZukan_0001E7A8(u8 *arg0) {
     s32 var_r0;
     s32 i;
+    ZukanVec3i v;
+    s32 arg1_74;
+    ZukanPartEntry* p_data_DllSangoZukan_0002C67010;
     var_r0 = sub_DllSangoZukan_00000210(0x30, M2C_FIELD(arg0, void **, 8));
     if (var_r0 != 0) {
         var_r0 = sub_DllSangoZukan_000003C0(var_r0, M2C_FIELD(arg0, s32 *, 8), 0, 0x12, -1);
     }
     M2C_FIELD(arg0, s32 *, 0x690) = var_r0;
     {
-        ZukanPartEntry* p_data_DllSangoZukan_0002C67010 = &data_DllSangoZukan_0002C670;
+        p_data_DllSangoZukan_0002C67010 = &data_DllSangoZukan_0002C670;
         const ZukanPartEntry *e = &(*p_data_DllSangoZukan_0002C67010);
         ZukanVec3i v = e->m_2C;
         s32 var_r0_in = var_r0;
@@ -71,19 +74,19 @@ extern "C" void sub_DllSangoZukan_0001E7A8(u8 *arg0) {
         sub_DllSangoZukan_000003C8(var_r0_in, M2C_FIELD(arg0, s32 *, 8), e_in->m_00, M2C_FIELD(arg0, s32 *, 0x3C), e_in->m_0C, e_in->m_20, e_in->m_28, v.c, v.b, v.a, 0);
         if (e->m_14 != 0) {
             s32 arg2_1 = e->m_00;
-            s32 arg2_2 = e->m_18;
-            s32 arg2_1_in = arg2_1;
             u8 arg3_3 = e->m_1C;
-            sub_DllSangoZukan_00000CA0(M2C_FIELD(arg0, s32 *, 0x690), arg2_1_in, arg2_2, arg3_3);
+            u8 arg4_3 = arg3_3;
+            s32 arg2_2 = e->m_18;
+            sub_DllSangoZukan_00000CA0(M2C_FIELD(arg0, s32 *, 0x690), arg2_1, arg2_2, arg4_3);
         }
-        s32 arg1_74 = e->m_00;
+        arg1_74 = e->m_00;
         sub_DllSangoZukan_000003D0(M2C_FIELD(arg0, s32 *, 0x690), arg1_74, 0x60001);
         sub_DllSangoZukan_00000C10(M2C_FIELD(arg0, s32 *, 0x690), e->m_00, 0);
     }
     i = 0;
     do {
         const ZukanPartEntry *e = &data_DllSangoZukan_0002C4E8[i];
-        ZukanVec3i v = e->m_2C;
+        v = e->m_2C;
         sub_DllSangoZukan_000003C8(M2C_FIELD(arg0, s32 *, 0x690), M2C_FIELD(arg0, s32 *, 8), e->m_00, M2C_FIELD(arg0, s32 *, 0x3C), e->m_0C, e->m_20, e->m_28, v.c, v.b, v.a, 0);
         sub_DllSangoZukan_000003D0(M2C_FIELD(arg0, s32 *, 0x690), e->m_00, 0x60001);
         i += 1;
@@ -104,7 +107,10 @@ extern "C" void sub_DllSangoZukan_0001E7A8(u8 *arg0) {
 loop_11:
         const ZukanPartEntry *e = &data_DllSangoZukan_0002C718[i];
         ZukanVec3i v = e->m_2C;
-        sub_DllSangoZukan_00000CA8(M2C_FIELD(arg0, s32 *, 0x690), M2C_FIELD(arg0, s32 *, 8), e->m_00, M2C_FIELD(arg0, s32 *, 0x3C), e->m_10, e->m_0C, e->m_20, e->m_28, v.c, v.b, v.a, 0);
+        {
+            const s32 &k = 0;
+            sub_DllSangoZukan_00000CA8(M2C_FIELD(arg0, s32 *, 0x690), M2C_FIELD(arg0, s32 *, 8), e->m_00, M2C_FIELD(arg0, s32 *, 0x3C), e->m_10, e->m_0C, e->m_20, e->m_28, v.c, v.b, v.a, k);
+        }
         if (e->m_14 != 0) {
             sub_DllSangoZukan_00000CA0(M2C_FIELD(arg0, s32 *, 0x690), e->m_00, e->m_18, e->m_1C);
         }

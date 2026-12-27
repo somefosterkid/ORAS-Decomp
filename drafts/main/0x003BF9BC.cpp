@@ -58,6 +58,7 @@ static __forceinline void AddSetTrans(Unk_Mtx3BF &m, const Unk_Mtx3BF &base, con
 
 extern "C" void sub_main_003BF9BC(Unk_Morph3BF *self, s32 arg1)
 {
+    s32 h5;
     Unk_Updater3BF *updater = self->m_00;
     if (updater == 0) {
         return;
@@ -66,13 +67,16 @@ extern "C" void sub_main_003BF9BC(Unk_Morph3BF *self, s32 arg1)
     Unk_Point3BF *point = self->m_04;
     if (count != 0) {
         Unk_Node3BF *root = updater->m_40;
-        if (self->m_1B != 0) {
+        s32 h1 = self->m_1B;
+        if (h1 != 0) {
             if (self->m_1A == count) {
                 for (int i = 0; i < self->m_18; i++) {
                     Vec3 pos;
+                    s32 h3 = 1;
                     Vec3 diff;
-                    SubTrans(&diff, point->m_44[1].m_00, root[1].m_00);
-                    sub_main_004CF8C8(&root[1].m_00, &pos, &diff);
+                    Unk_Node3BF * h4 = point->m_44;
+                    SubTrans(&diff, h4[1].m_00, root[1].m_00);
+                    sub_main_004CF8C8(&root[h3].m_00, &pos, &diff);
                     sub_main_004CFFF4(&root->m_30.m[0][0], &point->m_38.x, &pos.x);
                     GetTrans(&pos, root->m_30);
                     pos.x += point->m_38.x;
@@ -99,7 +103,8 @@ extern "C" void sub_main_003BF9BC(Unk_Morph3BF *self, s32 arg1)
                 point++;
             }
         }
-        self->m_19 = count - 1;
+        h5 = count - 1;
+        self->m_19 = h5;
     }
     point = self->m_04;
     for (int i = 0; i < self->m_18; i++) {
@@ -109,8 +114,10 @@ extern "C" void sub_main_003BF9BC(Unk_Morph3BF *self, s32 arg1)
         SetTrans(point->m_44->m_30, point->m_00);
         Unk_Call3BF *call = point->m_48;
         if (call != 0) {
-            (call->*call->m_fn)();
-            Unk_Node3BF *node = reinterpret_cast<Unk_Node3BF *>(reinterpret_cast<u8 *>(call->m_node) + updater->m_4C);
+            Unk_Call3BF * h6 = call;
+            (h6->*h6->m_fn)();
+            Unk_Updater3BF * h0 = updater;
+            Unk_Node3BF *node = reinterpret_cast<Unk_Node3BF *>(reinterpret_cast<u8 *>(h6->m_node) + h0->m_4C);
             sub_main_003AEB00(updater, node, node->m_C6);
         }
         if (point->m_4C != 0) {
@@ -118,11 +125,13 @@ extern "C" void sub_main_003BF9BC(Unk_Morph3BF *self, s32 arg1)
         }
         point++;
     }
-    int n = updater->m_7C;
-    Unk_Item3BF *item = updater->m_78;
+    Unk_Updater3BF * h2 = updater;
+    int n = h2->m_7C;
+    Unk_Item3BF *item = h2->m_78;
     for (int i = 0; i < n; i++) {
-        if (item->m_0C == 0) {
-            sub_main_003BF244(item, updater, arg1);
+        u8 h7 = item->m_0C;
+        if (h7 == 0) {
+            sub_main_003BF244(item, h2, arg1);
         }
         item++;
     }

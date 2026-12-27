@@ -231,8 +231,8 @@ sw0_6:
             sub_DllField_000A4C88(arg0, arg1, arg3);
             goto block_49;
 sw0_9:
-            u8 * arg0_in = arg0;
             u8 * arg3_in = arg3;
+            u8 * arg0_in = arg0;
             if (arg1 != 1) {
                 if (arg1 == 3) {
                     sub_DllField_000A5DD8(arg0_in, arg3_in);

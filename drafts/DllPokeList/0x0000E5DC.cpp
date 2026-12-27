@@ -55,8 +55,10 @@ extern "C" void sub_DllPokeList_0000E5DC(u8 *param_1)
     for (;;) {
         uVar7 = 0;
         int* p_data_DllPokeList_0001100032 = &data_DllPokeList_00011000;
-        uStack_30[0] = *(undefined4 *)((u8 *)&(*p_data_DllPokeList_0001100032) + 0x24);
-        iVar8 = *(int *)(param_1 + 4);
+        undefined4 h1 = *(undefined4 *)((u8 *)&(*p_data_DllPokeList_0001100032) + 0x24);
+        int * h0 = (int *)(param_1 + 4);
+        uStack_30[0] = h1;
+        iVar8 = *h0;
         for (;;) {
             if (*(char *)(param_1 + uVar7 + 0x52) != '\0') {
                 bVar1 = *(byte *)(iVar8 + uVar7 + 0x40);
@@ -71,7 +73,7 @@ extern "C" void sub_DllPokeList_0000E5DC(u8 *param_1)
                         break;
                     }
                 }
-                sub_DllPokeList_00000264(0, 0, 0);
+                sub_DllPokeList_00000264(0, 0, 0, iVar8_c);
                 uVar4 = 9;
 LAB_0000e6c0:
                 if (uVar4 == bVar1) {

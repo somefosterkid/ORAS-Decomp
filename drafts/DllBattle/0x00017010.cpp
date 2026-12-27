@@ -57,8 +57,10 @@ LAB_00017040:
         pcVar5 = (code *)*piVar6;
         if ((pcVar5 != (code *)0x0) || (((piVar6[1] & 1U) != 0 && (piVar6[1] != 0)))) {
             piVar2 = (int *)((int)piVar6 + (piVar6[1] >> 1));
-            if ((piVar6[1] & 1U) != 0) {
-                pcVar5 = *(code **)((u8 *)pcVar5 + *piVar2);
+            code * h0 = *(code **)((u8 *)pcVar5 + *piVar2);
+            s32 h2 = (piVar6[1] & 1U) != 0;
+            if (h2) {
+                pcVar5 = h0;
             }
             iVar3 = (*pcVar5)(piVar2,piVar6 + 2);
             if (iVar3 == 0) {
@@ -73,9 +75,10 @@ LAB_00017040:
             uVar8 = 1;
             puVar4 = *(undefined4 **)(*(int *)(param_1 + 0x820) + 0xb0);
             *(undefined4 *)(param_1 + 2000) = *puVar4;
+            s32 h4 = (int)puVar4 + 6;
             *(undefined1 *)(param_1 + 0x7d4) = *(undefined1 *)(puVar4 + 1);
             *(undefined1 *)(param_1 + 0x7d5) = *(undefined1 *)((int)puVar4 + 5);
-            *(undefined1 *)(param_1 + 0x7d6) = *(undefined1 *)((int)puVar4 + 6);
+            *(undefined1 *)(param_1 + 0x7d6) = *(undefined1 *)(h4);
             *(undefined1 *)(param_1 + 0x7d7) = *(undefined1 *)((int)puVar4 + 7);
         }
     }
@@ -88,7 +91,8 @@ LAB_00017104:
             if ((*(uint *)(iVar3 + 0x34) & 1) == 0) {
                 pcVar5 = *(code **)(iVar3 + 0x30);
             } else {
-                pcVar5 = *(code **)(*piVar6 + *(int *)(iVar3 + 0x30));
+                s16 h3 = (u16)*piVar6;
+                pcVar5 = *(code **)(h3 + *(int *)(iVar3 + 0x30));
             }
             uVar1 = (*pcVar5)(piVar6);
             *(undefined1 *)(param_1 + uVar7 + 0x80) = uVar1;
@@ -103,9 +107,10 @@ LAB_00017104:
             undefined4 *at_9 = (undefined4 *)(param_1_s + 2000);
             *at_9 = *(undefined4 *)(iVar3 + 0x38);
         }
+        undefined1 * h1 = (undefined1 *)(iVar3 + 0x3e);
         *(undefined1 *)(param_1_s + 0x7d4) = *(undefined1 *)(iVar3 + 0x3c);
         *(undefined1 *)(param_1_s + 0x7d5) = *(undefined1 *)(iVar3 + 0x3d);
-        *(undefined1 *)(param_1_s + 0x7d6) = *(undefined1 *)(iVar3 + 0x3e);
+        *(undefined1 *)(param_1_s + 0x7d6) = *h1;
         *(undefined1 *)(param_1_s + 0x7d7) = *(undefined1 *)(iVar3 + 0x3f);
     }
     sub_DllBattle_0007B8AC(*(undefined4 *)(param_1_s + 0x14));

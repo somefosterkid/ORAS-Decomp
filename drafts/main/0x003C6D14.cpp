@@ -22,8 +22,10 @@ extern "C" s32 sub_main_003C6D14(Unk_main_003C6D14_Obj *obj, Unk_main_003C6D14_P
 {
     if (obj->m_6 != 0) {
         Unk_Rec56_0019C2C8 rec;
-        sub_main_0019C2C8(&rec, ctx->m_10C->m_7C, ctx->m_10C);
-        if (obj->m_2 == 7 || obj->m_2 == 9) {
+        Unk_main_003C6D14_Sub * h14 = ctx->m_10C;
+        sub_main_0019C2C8(&rec, h14->m_7C, ctx->m_10C);
+        s32 h5 = obj->m_2;
+        if (h5 == 7 || obj->m_2 == 9) {
             {
                 Unk_Rec44_003C7364 info;
                 sub_main_003C7364(obj, &info);
@@ -58,22 +60,29 @@ extern "C" s32 sub_main_003C6D14(Unk_main_003C6D14_Obj *obj, Unk_main_003C6D14_P
                     return 1;
                 }
             } else if (obj->m_2 == 3) {
-                switch (obj->m_4) {
+                Unk_main_003C6D14_Obj * h10 = obj;
+                switch (h10->m_4) {
                 case 0:
                     if (InArea((s32)pos->m_0, (s32)pos->m_8, area.m_0 - 1, area.m_2 + 1, area.m_0 + 2, area.m_2 + 3)) {
                         return 1;
                     }
                     break;
                 case 3:
-                    if (InArea((s32)pos->m_0, (s32)pos->m_8, area.m_0 - 1, area.m_2 - 2, area.m_0 + 2, area.m_2)) {
+                    diff = area.m_0;
+                    if (InArea((s32)pos->m_0, (s32)pos->m_8, area.m_0 - 1, area.m_2 - 2, diff + 2, area.m_2)) {
                         return 1;
                     }
                     break;
                 case 6:
                     {
+                        s16 h1 = area.m_0;
+                        s16 h11 = area.m_2;
                         s32 px = (s32)pos->m_0;
+                        s16 h13 = area.m_2;
+                        s32 h12 = h11 + 1;
                         s32 pz = (s32)pos->m_8;
-                        if (InArea(px, pz, area.m_0 - 1, area.m_2 + 1, area.m_0 + 2, area.m_2 + 3) || InArea(px, pz, area.m_0 - 1, area.m_2 - 2, area.m_0 + 2, area.m_2)) {
+                        s32 h15 = area.m_0;
+                        if (InArea(px, pz, h15 - 1, h12, area.m_0 + 2, h13 + 3) || InArea(px, pz, (u8)h1 - 1, h13 - 2, area.m_0 + 2, h13)) {
                             return 1;
                         }
                         break;
@@ -82,20 +91,25 @@ extern "C" s32 sub_main_003C6D14(Unk_main_003C6D14_Obj *obj, Unk_main_003C6D14_P
             } else if (obj->m_2 == 4) {
                 switch (obj->m_4) {
                 case 0:
-                    if (InArea((s32)pos->m_0, (s32)pos->m_8, area.m_0 - 1, area.m_2 + 1, area.m_0 + 3, area.m_2 + 3)) {
+                    s16 h6 = area.m_2;
+                    if (InArea((s32)pos->m_0, (s32)pos->m_8, area.m_0 - 1, area.m_2 + 1, area.m_0 + 3, h6 + 3)) {
                         return 1;
                     }
                     break;
                 case 3:
-                    if (InArea((s32)pos->m_0, (s32)pos->m_8, area.m_0 - 1, area.m_2 - 2, area.m_0 + 3, area.m_2)) {
+                    f32 h9 = pos->m_0;
+                    if (InArea((s32)h9, (s32)pos->m_8, area.m_0 - 1, area.m_2 - 2, area.m_0 + 3, area.m_2)) {
                         return 1;
                     }
                     break;
                 case 6:
                     {
-                        s32 px = (s32)pos->m_0;
+                        s32 h3 = area.m_2 + 1;
+                        f32 h4 = pos->m_0;
+                        s32 px = (s32)h4;
                         s32 pz = (s32)pos->m_8;
-                        if (InArea(px, pz, area.m_0 - 1, area.m_2 + 1, area.m_0 + 3, area.m_2 + 3) || InArea(px, pz, area.m_0 - 1, area.m_2 - 2, area.m_0 + 3, area.m_2)) {
+                        s32 h7 = area.m_0;
+                        if (InArea(px, pz, area.m_0 - 1, h3, area.m_0 + 3, area.m_2 + 3) || InArea((u8)px, pz, h7 - 1, area.m_2 - 2, area.m_0 + 3, (u16)area.m_2)) {
                             return 1;
                         }
                         break;
@@ -104,7 +118,7 @@ extern "C" s32 sub_main_003C6D14(Unk_main_003C6D14_Obj *obj, Unk_main_003C6D14_P
             } else if (obj->m_2 == 5) {
                 if (area.m_4 != 1) {
                     s32 kept = 0;
-sub_00126174(kept, kept, 0);
+                    sub_00126174(kept, kept, 0);
                 }
                 if (area.m_6 != 1) {
                     sub_00126174(0, 0, 0);
@@ -112,7 +126,8 @@ sub_00126174(kept, kept, 0);
                 if (obj->m_4 != 4) {
                     sub_00126174(0, 0, 0);
                 }
-                if (InArea((s32)pos->m_0, (s32)pos->m_8, area.m_0 - 1, area.m_2 - 1, area.m_0 + 2, area.m_2 + 2)) {
+                s32 h2 = area.m_2;
+                if (InArea((s32)pos->m_0, (s32)pos->m_8, area.m_0 - 1, area.m_2 - 1, area.m_0 + 2, h2 + 2)) {
                     return 1;
                 }
             } else if (obj->m_2 == 6) {
@@ -120,9 +135,11 @@ sub_00126174(kept, kept, 0);
                     sub_00126174(0, 0, 0);
                 }
                 if (area.m_6 != 3) {
-                    sub_00126174(0, 0, 0);
+                    s32 h0 = 0;
+                    sub_00126174(0, 0, h0);
                 }
-                if (InArea((s32)pos->m_0, (s32)pos->m_8, area.m_0 - 1, area.m_2 - 1, area.m_0 + 4, area.m_2 + 4)) {
+                s16 h8 = area.m_2;
+                if (InArea((s32)pos->m_0, (s32)pos->m_8, area.m_0 - 1, h8 - 1, area.m_0 + 4, area.m_2 + 4)) {
                     return 1;
                 }
             }

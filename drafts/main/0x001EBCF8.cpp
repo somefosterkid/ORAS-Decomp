@@ -12,9 +12,9 @@ typedef unsigned long long ulonglong; typedef long long longlong; typedef unsign
 extern "C" int _Z12sub_0014E380v(...);
 extern "C" int sub_main_00101C90(int param_1);
 extern "C" uint sub_main_0010E090(void);
-extern "C" undefined4 * sub_main_003016E0(undefined4 *param_1,uint param_2);
+extern "C" undefined4 * sub_main_003016E0(undefined4 *param_1 , u32 param_2 );
 extern int data_005D47F0;
-extern "C" undefined4 * sub_main_001EBCF8(undefined4 *param_1,Unk_main_vtable_005E1930 *param_2,undefined4 param_3)
+extern "C" undefined4 * sub_main_001EBCF8(undefined4 *param_1,Unk_main_vtable_005E1930 *param_2 , u32 param_3 )
 {
     uint uVar1;
     int iVar2;

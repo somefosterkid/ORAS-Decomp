@@ -1,6 +1,7 @@
 //! DllPokeList:0x000037F8 sub_DllPokeList_000037F8
 #include "types.h"
 #include "DllPokeList/Unk_DllPokeList_this_000037F8.h"
+#include "DllPokeList/PokeListPageState.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
@@ -81,7 +82,6 @@ typedef s64 M2C_UNK64;
 #define M2C_TAS_B(a) (0)
 
 
-extern "C" s32 sub_DllPokeList_00000264(u32 a, u32 b, u32 c);
 extern "C" s32 sub_DllPokeList_0000048C(s32);
 extern "C" s32 sub_DllPokeList_00000494(s32, s32);
 extern "C" s32 sub_DllPokeList_0000049C(s32, int, int);

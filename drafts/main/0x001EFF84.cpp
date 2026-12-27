@@ -28,15 +28,18 @@ static inline u16 Pick(const u16* table, u64 bits, int shift, u32 mask) {
 extern "C" void sub_main_001EFF84(u64 bits, Unk_00496C78_Codes* dst) {
     Unk_00496C78_Codes codes;
     Unk_00496C78_Blocks blocks;
-
+        s32 h1;
+        s32 h0;
     if (bits & 1) {
+        h0 = 0x20;
         sub_0049EF14(&blocks);
         codes.m_blocks = blocks;
         codes.m_codes[0] = Pick(data_00581C2E, bits, 5, 3);
-        codes.m_codes[1] = Pick(data_00581CC0, bits, 7, 7);
+        h1 = Pick(data_00581CC0, bits, 7, 7);
+        codes.m_codes[1] = h1;
         codes.m_codes[2] = 6;
         codes.m_codes[3] = Pick(data_00581C18, bits, 1, 1);
-        codes.m_codes[4] = data_00581C18[0x4c + ((u32)(bits >> 2) & 7)];
+        codes.m_codes[4] = data_00581C18[h0 + ((u32)(bits >> 2) & 7)];
         codes.m_codes[5] = 0x29;
         codes.m_codes[6] = Pick(data_00581CD0, bits, 10, 0xf);
         codes.m_codes[7] = Pick(data_00581CF0, bits, 14, 0xf);

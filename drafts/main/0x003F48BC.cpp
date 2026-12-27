@@ -66,10 +66,12 @@ static __forceinline void Put(f32 &outY, f32 y)
 extern "C" s32 sub_main_003F48BC(Unk_MoveModel_003F48BC *self, f32 *outY, Vec3 *outNormal, f32 x, f32 z)
 {
     Vec3 pos;
+    f32 step;
     sub_main_004DE818(self, &pos);
     f32 height = self->m_118;
+    f32 h5 = height;
     if (StaysAsItIs(self, pos.y)) {
-        Put(*outY, pos.y + height);
+        Put(*outY, pos.y + h5);
         Give(outNormal, self->m_e8.m_20);
         return 1;
     }
@@ -89,23 +91,28 @@ extern "C" s32 sub_main_003F48BC(Unk_MoveModel_003F48BC *self, f32 *outY, Vec3 *
     side.y *= dot;
     side.z *= dot;
     const Vec3 &from = self->m_e8.m_pos;
-    rec.m_pos.x = from.x + side.x;
-    rec.m_pos.z = from.z + side.z;
+    f32 h6 = side.x;
+    f32 h1 = from.x;
+    rec.m_pos.x = h1 + h6;
+    rec.m_pos.z = from.z + side.x;
     Unk_Handle_003F48BC handle;
     sub_main_0019C430(&handle, self->m_8a0->m_7c, self->m_8a0, &rec);
     Unk_HitList_003F48BC hits;
     if (!(!sub_main_004DC430(self, &handle, &hits))) {
         f32 y = hits.m_0[0].m_c.y;
-        *outY = y;
         const f32 up3 = 3.0f;
         const f32 down = -0.5f;
-        f32 step = y - height;
+        step = y - height;
         f32 next = y;
         bool cut = true;
+        *outY = y;
         if (step >= 3.0f) {
-            next = height + up3;
+            f32 h3 = up3;
+            f32 h0 = height + h3;
+            next = h0;
         } else if (step <= -0.5f) {
-            next = height + down;
+            f32 h4 = height;
+            next = h4 + down;
         } else {
             cut = false;
         }

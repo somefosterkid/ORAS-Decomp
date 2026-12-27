@@ -98,12 +98,12 @@ extern "C" s32 sub_DllField_000E6744(s32 arg2, u8 * arg1, u8 * arg0) {
                 if (M2C_FIELD(arg0, u8 *, 0x14) != 0) {
                     return 1;
                 }
-                return 0;
-            }
-            if (c != want) {
+            } else {
+                if (c == want) {
+                    return sub_DllField_00065780(arg0, arg1, arg2, 0);
+                }
                 return 0xE;
             }
-            return sub_DllField_00065780(arg0, arg1, arg2, 0);
         }
     default:
         return 0;
@@ -128,14 +128,14 @@ extern "C" s32 sub_DllField_000E6744(s32 arg2, u8 * arg1, u8 * arg0) {
             if (r == 0xB || (r == 9 && sp4 < 4)) {
                 r = 3;
             }
-            f32 a0 = M2C_FIELD(&data_DllField_000F1000, f32 *, 0xA8);
-            f32 a1 = M2C_FIELD(&data_DllField_000F1000, f32 *, 0xAC);
-            f32 b0 = M2C_FIELD(&data_DllField_000F1000, f32 *, 0x38);
-            f32 b1 = M2C_FIELD(&data_DllField_000F1000, f32 *, 0x3C);
-            M2C_FIELD(&data_DllField_00141690, f32 *, 0x34) = a0;
-            M2C_FIELD(&data_DllField_00141690, f32 *, 0x38) = a1;
-            M2C_FIELD(&data_DllField_00141690, f32 *, 0x2C) = b0;
-            M2C_FIELD(&data_DllField_00141690, f32 *, 0x30) = b1;
+            f32 a0_2 = M2C_FIELD(&data_DllField_000F1000, f32 *, 0xA8);
+            f32 a1_2 = M2C_FIELD(&data_DllField_000F1000, f32 *, 0xAC);
+            f32 b0_2 = M2C_FIELD(&data_DllField_000F1000, f32 *, 0x38);
+            f32 b1_2 = M2C_FIELD(&data_DllField_000F1000, f32 *, 0x3C);
+            M2C_FIELD(&data_DllField_00141690, f32 *, 0x34) = a0_2;
+            M2C_FIELD(&data_DllField_00141690, f32 *, 0x38) = a1_2;
+            M2C_FIELD(&data_DllField_00141690, f32 *, 0x2C) = b0_2;
+            M2C_FIELD(&data_DllField_00141690, f32 *, 0x30) = b1_2;
             return sub_DllField_0007468C(arg0, arg1, arg2, r, 1);
         }
     case 2:

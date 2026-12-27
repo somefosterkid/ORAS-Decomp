@@ -42,25 +42,23 @@ struct Unk_main_003C0B30 {
 extern "C" void *sub_main_003BF4E4(void *);
 
 static __forceinline void Unk_Bind(Unk_main_003C0B30_List *list, Unk_main_003C0B30_Entry *e, const u8 *res) {
-        Unk_main_003C0B30_Slot *s = list->m_4;
-        for (s32 j = 0; j < list->m_18; j++, s++) {
-            if (s->m_44->m_b4 == res) {
-                s->m_4c = e;
-                e->m_c = 1;
-                break;
-            }
+    Unk_main_003C0B30_Slot *s = list->m_4;
+    Unk_main_003C0B30_List *list_in1 = list;
+    for (s32 j = 0; j < list_in1->m_18; j++, s++) {
+        if (s->m_44->m_b4 == res) {
+            s->m_4c = e;
+            e->m_c = 1;
+            break;
         }
+    }
 }
-extern "C" const u8 *sub_main_003C0B30(Unk_main_003C0B30 *self, const u8 *p, const Unk_main_003C0B30_Pool *pool, void *heap,
-                                       Unk_main_003C0B30_List *list) {
-  void * heap_l = heap;
-  Unk_main_003C0B30_List * list_l = list;
-    u32 n = *p++;
+static inline const u8 * Part_sub_main_003C0B30(Unk_main_003C0B30 *self, const u8 *p, const Unk_main_003C0B30_Pool *pool, void *heap_l, Unk_main_003C0B30_List *list_l, u32 n) {
     Unk_main_003C0B30_List *l = list_l;
     self->m_4 = n;
     sub_002FF2F8(self->m_0);
     Unk_main_003C0B30_Entry *e = (Unk_main_003C0B30_Entry *)sub_main_00123574(n * sizeof(Unk_main_003C0B30_Entry), heap_l);
-    if (e != 0) {
+    if (e == 0) {
+    } else {
         e = (Unk_main_003C0B30_Entry *)sub_main_0010018C(e, sub_main_003BF4E4, sizeof(Unk_main_003C0B30_Entry), n);
     }
     self->m_0 = e;
@@ -72,4 +70,10 @@ extern "C" const u8 *sub_main_003C0B30(Unk_main_003C0B30 *self, const u8 *p, con
         Unk_Bind(l, e, res);
     }
     return p;
+}
+extern "C" const u8 *sub_main_003C0B30(Unk_main_003C0B30 *self, const u8 *p, const Unk_main_003C0B30_Pool *pool, void *heap,
+                                       Unk_main_003C0B30_List *list) {
+    void * heap_l = heap;
+    u32 n = *p++;
+    return Part_sub_main_003C0B30(self, p, pool, heap_l, list, n);
 }

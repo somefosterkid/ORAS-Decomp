@@ -86,29 +86,38 @@ extern "C" f32 sub_main_003EE184(f32, f32, f32);
 
 extern s32 data_0057C580;
 
+static inline void Part_sub_main_004858E8(f32 arg_s0, f32 h10, u8 *h15, f32 var_s16, bool h2, f32 h7) {
+    f32 var_s1;
+    f32 temp_s0_3;
+    f32 h5 = var_s16;
+    f32 h6 = h7 + (arg_s0 * h5);
+    temp_s0_3 = h6;
+    h10 = temp_s0_3;
+    M2C_FIELD(h15, f32 *, 0x2C) = h10;
+    var_s1 = M2C_FIELD(&data_0057C580, f32 *, 0);
+    if ((h10 > var_s1) || (var_s1 = M2C_FIELD(&data_0057C580, f32 *, h2), !(h10 >= var_s1))) {
+        M2C_FIELD(h15, s32 *, 0x2C) = M2C_BITWISE(s32, var_s1);
+    }
+}
 extern "C" void sub_main_004858E8(u8 *arg0, f32 arg_s0) {
+    f32 h11 = arg_s0;
+    f32 h8;
+    h8 = 0.1f;
+    f32 var_s1;
     f32 temp_s0;
-    f32 temp_s0_2;
+    f32 h0 = M2C_FIELD(arg0, f32 *, 0x2C);
     f32 temp_s0_3;
     f32 var_s16;
-    f32 var_s1;
-    temp_s0 = M2C_FIELD(arg0, f32 *, 0x2C);
+    temp_s0 = h0;
     var_s16 = 1.0f;
-    if ((temp_s0 * arg_s0) > 0.0f) {
-        temp_s0_2 = sub_main_003EE184(fabsf(temp_s0), 1.2217305f, 1.4835298f);
-        if (!(temp_s0_2 > 0.0f)) {
+    if ((temp_s0 * h11) > 0.0f) {
+        f32 temp_s0_2 = sub_main_003EE184(fabsf(temp_s0), 1.2217305f, 1.4835298f);
+        temp_s0 = 0.0f;
+        if (!(temp_s0_2 > temp_s0)) {
         } else {
-            if (!(M2C_BITWISE(s32, temp_s0_2) < 0x3F800000)) {
-                var_s16 = 0.1f;
-            } else {
-                var_s16 = 1.0f + (temp_s0_2 * -0.9f);
-            }
+            var_s16 = !(M2C_BITWISE(s32, temp_s0_2) < 0x3F800000) ? h8 : 1.0f + (temp_s0_2 * -0.9f);
         }
     }
-    temp_s0_3 = M2C_FIELD(arg0, f32 *, 0x2C) + (arg_s0 * var_s16);
-    M2C_FIELD(arg0, f32 *, 0x2C) = temp_s0_3;
-    var_s1 = M2C_FIELD(&data_0057C580, f32 *, 0);
-    if ((temp_s0_3 > var_s1) || (var_s1 = M2C_FIELD(&data_0057C580, f32 *, 4), !(temp_s0_3 >= var_s1))) {
-        M2C_FIELD(arg0, s32 *, 0x2C) = M2C_BITWISE(s32, var_s1);
-    }
+    f32 h7 = M2C_FIELD(arg0, f32 *, 0x2C);
+    Part_sub_main_004858E8(arg_s0, 0.1f, arg0, var_s16, 4, h7);
 }

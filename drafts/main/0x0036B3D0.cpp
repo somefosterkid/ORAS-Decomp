@@ -47,9 +47,10 @@ static void sub_main_0036B3D0_body(undefined4 *param_1, undefined4 param_2, unde
 //! 0x0036B3D0 sub_main_0036B3D0
 extern "C" void sub_main_0036B3D0(undefined4 *param_1,undefined4 param_2,undefined4 param_3,int *param_4, undefined4 param_5,undefined4 *param_6,uint param_7) {
     undefined4* param_6_c37 = param_6;
-    undefined4 param_5_c51 = param_5;
-    undefined4 param_5_c41 = param_5_c51;
+    param_5 = param_5;
+    undefined4 param_5_c41 = param_5;
     undefined4 param_3_t7 = param_3;
-    sub_main_0036B3D0_body(param_1, param_2, param_3_t7, param_4, param_5_c41, param_6_c37, param_7, 120);
+    int * h0 = param_4;
+    sub_main_0036B3D0_body(param_1, param_2, param_3_t7, h0, param_5_c41, param_6_c37, param_7, 120);
 }
 

@@ -7,12 +7,11 @@ static __softfp void sub_DllSparring_0000C574_body(void *self, s32 id, const Vec
     const Vec3 *pos_c = pos;
     Unk_DllSparring_PlaceCmd cmd;
     cmd.m_quat28.x = 0.0f;
-    u8 k0_in = k0;
     cmd.m_quat28.y = 0.0f;
     cmd.m_quat28.z = 0.0f;
     cmd.m_quat28.w = 1.0f;
     if (id == -1 && pos_c == 0) {
-        sub_DllSparring_00000238(((s32) k0_in), ((s32) k0_in), ((s32) k0_in));
+        sub_DllSparring_00000238(((s32) k0), ((s32) k0), ((s32) k0));
     }
     cmd.m_id0 = id;
     if (pos_c != 0) {
@@ -36,7 +35,7 @@ static __softfp void sub_DllSparring_0000C574_body(void *self, s32 id, const Vec
         cmd.m_scale1C.x = 1.0f;
         cmd.m_scale1C.y = 1.0f;
         cmd.m_scale1C.z = 1.0f;
-        cmd.m_hasScale4D = k0_in;
+        cmd.m_hasScale4D = k0;
     }
     if (quat != 0) {
         cmd.m_quat28 = *quat;
@@ -46,7 +45,7 @@ static __softfp void sub_DllSparring_0000C574_body(void *self, s32 id, const Vec
         cmd.m_quat28.y = 0.0f;
         cmd.m_quat28.z = 0.0f;
         cmd.m_quat28.w = 1.0f;
-        cmd.m_hasQuat4E = k0_in;
+        cmd.m_hasQuat4E = k0;
     }
     cmd.m_effect38 = t0;
     cmd.m_3c = t1;
@@ -57,8 +56,16 @@ static __softfp void sub_DllSparring_0000C574_body(void *self, s32 id, const Vec
     sub_DllSparring_0000C260(self, 0xd, &cmd);
 }
 
+static inline __softfp void Part_sub_DllSparring_0000C574(void *self, s32 id, const Vec3 *pos, f32 t0, f32 t1, f32 t2, f32 t3, f32 t4, u8 flag, const Vec3 *h1, const Vec3 *h2, const Unk_DllSparring_Quat *h4) {
+    const Unk_DllSparring_Quat * h3 = h4;
+    return sub_DllSparring_0000C574_body(self, id, pos, h1, h2, h3, t0, t1, t2, t3, t4, flag, 0);
+}
 extern "C" __softfp void sub_DllSparring_0000C574(void *self, s32 id, const Vec3 *pos, const Vec3 *rot, const Vec3 *scale,
                                                   const Unk_DllSparring_Quat *quat, f32 t0, f32 t1, f32 t2, f32 t3,
                                                   f32 t4, u8 flag) {
-    return sub_DllSparring_0000C574_body(self, id, pos, rot, scale, quat, t0, t1, t2, t3, t4, flag, 0);
+    const Vec3 * h1 = rot;
+    const Vec3 * h0 = scale;
+    const Vec3 * h2 = h0;
+    const Unk_DllSparring_Quat * h4 = quat;
+    return Part_sub_DllSparring_0000C574(self, id, pos, t0, t1, t2, t3, t4, flag, h1, h2, h4);
 }

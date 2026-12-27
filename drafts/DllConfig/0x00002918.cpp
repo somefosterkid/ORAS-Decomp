@@ -3,7 +3,6 @@
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
-typedef double f64;
 /*
  * This header contains macros emitted by m2c in "valid syntax" mode,
  * which can be enabled by passing `--valid-syntax` on the command line.
@@ -26,8 +25,7 @@ typedef s64 M2C_UNK64;
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 
 /* Bitwise (reinterpret) cast */
-template <class T, class U> static inline T M2C_bitcast(U x) { return sizeof(T) == sizeof(U) ? *(T *)&x : (T)x; }
-#define M2C_BITWISE(type, expr) (M2C_bitcast<type>(expr))
+#define M2C_BITWISE(type, expr) ((type)(expr))
 
 /* Unaligned reads */
 #define M2C_LWL(expr) (expr)
@@ -48,20 +46,18 @@ template <class T, class U> static inline T M2C_bitcast(U x) { return sizeof(T) 
 #define M2C_PREFETCH(addr) (0)
 #define M2C_PREFETCH_STORE(addr) (0)
 
-static inline u32 M2C_ror(u32 x, u32 s) { return (x >> (s & 31)) | (x << ((32 - s) & 31)); }
-static inline u32 M2C_rev16(u32 x) { return ((x >> 8) & 0x00FF00FFU) | ((x << 8) & 0xFF00FF00U); }
 #define GLUE_F64(a, b) (0.0)
-#define MULT_HI(a, b) ((s32) (((s64) (s32) (a) * (s32) (b)) >> 32))
-#define MULTU_HI(a, b) ((u32) (((u64) (u32) (a) * (u32) (b)) >> 32))
+#define MULT_HI(a, b) (0)
+#define MULTU_HI(a, b) (0)
 #define DMULT_HI(a, b) (0)
 #define DMULTU_HI(a, b) (0)
-#define CLZ(x) ((u32) __clz((u32) (x)))
+#define CLZ(x) (0)
 #define REVERSE_BITS(x) (0)
-#define ROTATE_RIGHT(x, shift) M2C_ror((u32) (x), (u32) (shift))
-#define ARM_RRX(x, carry) ((u32) (((u32) (x) >> 1) | ((u32) (carry) << 31)))
-#define BSWAP32(x) ((u32) __rev((u32) (x)))
-#define BSWAP16(x) ((s16) M2C_rev16((u32) (x)))
-#define BSWAP16X2(x) M2C_rev16((u32) (x))
+#define ROTATE_RIGHT(x, shift) (0)
+#define ARM_RRX(x, carry) (0)
+#define BSWAP32(x) (0)
+#define BSWAP16(x) (0)
+#define BSWAP16X2(x) (0)
 
 /* Carry/overflow bits from partially-implemented instructions */
 #define M2C_CARRY 0
@@ -84,12 +80,12 @@ static inline u32 M2C_rev16(u32 x) { return ((x >> 8) & 0x00FF00FFU) | ((x << 8)
 #define M2C_TAS_B(a) (0)
 
 
-extern "C" s32 sub_DllConfig_000002C0(u8 *);
+extern "C" s32 sub_DllConfig_000002C0(...);
 extern "C" s32 sub_DllConfig_000002D0(...);
-extern "C" s32 sub_DllConfig_00000460(u8 **);
-extern "C" s32 sub_DllConfig_00000468(u8 **);
-extern "C" s32 sub_DllConfig_00000470(void*);
-extern "C" s32 sub_DllConfig_00000478(u8 *);
+extern "C" s32 sub_DllConfig_00000460(...);
+extern "C" s32 sub_DllConfig_00000468(...);
+extern "C" s32 sub_DllConfig_00000470(...);
+extern "C" s32 sub_DllConfig_00000478(...);
 extern "C" s32 sub_DllConfig_00000480(...);
 
 
@@ -116,27 +112,27 @@ extern "C" void sub_DllConfig_00002918(u8 *arg0) {
     sub_DllConfig_00000468(M2C_FIELD(arg0, u8 ***, 0x1A4));
     temp_r0 = M2C_FIELD(arg0, u8 ***, 0x1A4);
     if (temp_r0 != 0) {
-        M2C_FIELD(*temp_r0, s32 (**)(u8 **), 4)(temp_r0);
+        M2C_FIELD(*temp_r0, s32 (**)(...), 4)(temp_r0);
         M2C_FIELD(arg0, u8 ***, 0x1A4) = 0;
     }
     temp_r0_2 = M2C_FIELD(arg0, u8 ***, 0x1A0);
     if (temp_r0_2 != 0) {
-        M2C_FIELD(*temp_r0_2, s32 (**)(u8 **), 4)(temp_r0_2);
+        M2C_FIELD(*temp_r0_2, s32 (**)(...), 4)(temp_r0_2);
         M2C_FIELD(arg0, u8 ***, 0x1A0) = 0;
     }
     temp_r0_3 = M2C_FIELD(arg0, u8 ***, 0x19C);
     if (temp_r0_3 != 0) {
-        M2C_FIELD(*temp_r0_3, s32 (**)(u8 **), 4)(temp_r0_3);
+        M2C_FIELD(*temp_r0_3, s32 (**)(...), 4)(temp_r0_3);
         M2C_FIELD(arg0, u8 ***, 0x19C) = 0;
     }
     temp_r0_4 = M2C_FIELD(arg0, u8 ***, 0x198);
     if (temp_r0_4 != 0) {
-        M2C_FIELD(*temp_r0_4, s32 (**)(u8 **), 0x18)(temp_r0_4);
+        M2C_FIELD(*temp_r0_4, s32 (**)(...), 0x18)(temp_r0_4);
         M2C_FIELD(arg0, u8 ***, 0x198) = 0;
     }
     temp_r0_5 = M2C_FIELD(arg0, u8 ***, 0x38);
     if (temp_r0_5 != 0) {
-        M2C_FIELD(*temp_r0_5, s32 (**)(u8 **), 4)(temp_r0_5);
+        M2C_FIELD(*temp_r0_5, s32 (**)(...), 4)(temp_r0_5);
         M2C_FIELD(arg0, u8 ***, 0x38) = 0;
     }
     var_r4 = 0;
@@ -144,14 +140,14 @@ extern "C" void sub_DllConfig_00002918(u8 *arg0) {
         temp_r6 = arg0 + (var_r4 * 4);
         temp_r0_6 = M2C_FIELD(temp_r6, u8 ***, 0x30);
         if (temp_r0_6 != 0) {
-            M2C_FIELD(*temp_r0_6, s32 (**)(u8 **), 4)(temp_r0_6);
+            M2C_FIELD(*temp_r0_6, s32 (**)(...), 4)(temp_r0_6);
             M2C_FIELD(temp_r6, u8 ***, 0x30) = 0;
         }
         var_r4 += 1;
     } while ((u32) var_r4 < 2U);
     temp_r0_7 = M2C_FIELD(arg0, u8 ***, 0x180);
     if (temp_r0_7 != 0) {
-        M2C_FIELD(*temp_r0_7, s32 (**)(u8 **), 4)(temp_r0_7);
+        M2C_FIELD(*temp_r0_7, s32 (**)(...), 4)(temp_r0_7);
         M2C_FIELD(arg0, u8 ***, 0x180) = 0;
     }
     sub_DllConfig_00000470(arg0);

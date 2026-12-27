@@ -1,6 +1,7 @@
 //@flags: fpreg
 //! DllField:0x000345E4 sub_DllField_000345E4
 #include "types.h"
+#include <stddef.h>
 #include "DllField/Unk_sub_DllField_000345E4.h"
 
 extern "C" Unk_345E4_Heap *sub_DllField_00000278(s32 id);
@@ -87,7 +88,7 @@ extern "C" s32 sub_DllField_000345E4(Unk_345E4_Self *self) {
         }
     case 1:
         {
-            __align(8) Unk_345E4_CamKey key;
+            Unk_345E4_CamKey key;
             Unk_345E4_CamCtl *ctl = &self->m_1c->Get100()->m_aa0->m_1a4;
             key.m_24 = 0;
             key.m_25 = 0;
@@ -96,8 +97,8 @@ extern "C" s32 sub_DllField_000345E4(Unk_345E4_Self *self) {
             blend.m_c = 0;
             sub_DllField_00001D40(&blend);
             blend.m_2 = 0;
-            sub_DllField_00000E68(&ctl->m_0, &key, sizeof(Unk_345E4_CamKey));
-            sub_DllField_00000E68(&ctl->m_28, &key, sizeof(Unk_345E4_CamKey));
+            sub_DllField_00000E68(&ctl->m_0, &key, offsetof(Unk_345E4_CamKey, m_25) + 1);
+            sub_DllField_00000E68(&ctl->m_28, &key, offsetof(Unk_345E4_CamKey, m_25) + 1);
             sub_DllField_00001C20(ctl, &blend);
             self->m_50++;
             break;

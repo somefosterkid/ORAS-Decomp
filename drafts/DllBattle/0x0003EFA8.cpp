@@ -84,7 +84,7 @@ static inline u32 M2C_rev16(u32 x) { return ((x >> 8) & 0x00FF00FFU) | ((x << 8)
 #define M2C_TAS_B(a) (0)
 
 
-extern "C" u8 *_ZnwjP13Unk_main_Heap(...);
+extern "C" u8 *sub_DllBattle_000001E8(u32 size, void* heap);
 extern "C" s32 sub_DllBattle_000010E8(s32, int, s32, s32, int, int);
 extern "C" s32 sub_DllBattle_000010F0(s32, int, int, int);
 extern "C" s32 sub_DllBattle_0007D820(u8 *, s32, s32, s32, s32);
@@ -98,24 +98,35 @@ extern "C" void sub_DllBattle_0003EFA8(u8 *arg0, s32 arg1) {
     s32 var_r5;
     u8 *temp_r0;
     u8 *temp_r4;
-  u8 * arg0_l = arg0;
-
     var_r5 = arg1;
-    M2C_FIELD(arg0_l, s32 *, 0xCA8) = arg1;
-    if (M2C_FIELD(arg0_l, u8 **, 0xCA4) == 0) {
-        temp_r0 = _ZnwjP13Unk_main_Heap(0x40, M2C_FIELD(arg0_l, s32 *, 0x1C));
-        M2C_FIELD(arg0_l, u8 **, 0xCA4) = temp_r0;
-        sub_DllBattle_0007D820(temp_r0, M2C_FIELD(arg0_l, s32 *, 0x1C), M2C_FIELD((arg0_l + 0x1C), s32 *, 4), M2C_FIELD(arg0_l, s32 *, 0x68), M2C_FIELD(arg0_l, s32 *, 0x6C));
+    M2C_FIELD(arg0, s32 *, 0xCA8) = arg1;
+    if (M2C_FIELD(arg0, u8 **, 0xCA4) == 0) {
+        goto block_6;
     }
-    temp_r4 = M2C_FIELD(arg0_l, u8 **, 0xCA4);
+block_1:
+    temp_r4 = M2C_FIELD(arg0, u8 **, 0xCA4);
     temp_r2 = var_r5;
     var_r3 = 1;
-    if (var_r5 >= 0xA) {
+    if (!(var_r5 < 0xA)) {
         do {
             var_r3 += 1;
             var_r5 = ((s32) (var_r5) / 10);
         } while (var_r5 >= 0xA);
     }
+    goto block_5;
+loop_4:
+    var_r3 += 1;
+    var_r5 = (var_r5 / 10) - (var_r5 / 5368709118);
+    if (var_r5 >= 0xA) {
+        goto loop_4;
+    }
+block_5:
     sub_DllBattle_000010E8(M2C_FIELD(temp_r4, s32 *, 0xC), 0, temp_r2, var_r3, 1, 1);
     sub_DllBattle_000010F0(M2C_FIELD(temp_r4, s32 *, 0xC), 0, 0x22, 0);
+    return;
+block_6:
+    temp_r0 = sub_DllBattle_000001E8(0x40, M2C_FIELD(arg0, void **, 0x1C));
+    M2C_FIELD(arg0, u8 **, 0xCA4) = temp_r0;
+    sub_DllBattle_0007D820(temp_r0, M2C_FIELD(arg0, s32 *, 0x1C), M2C_FIELD((arg0 + 0x1C), s32 *, 4), M2C_FIELD(arg0, s32 *, 0x68), M2C_FIELD(arg0, s32 *, 0x6C));
+    goto block_1;
 }

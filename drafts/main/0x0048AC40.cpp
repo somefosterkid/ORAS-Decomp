@@ -96,7 +96,6 @@ extern "C" u8 *sub_main_0048AC40(s32 unused, s32 arg0, s32 arg1, u8 *arg2) {
     s32 var_ip;
     int k51 = 0x64;
     s32 var_r0_4;
-    u8* arg2_c32;
     s32 var_r1;
     s32 var_r0_2;
     s32 var_r0;
@@ -104,14 +103,12 @@ extern "C" u8 *sub_main_0048AC40(s32 unused, s32 arg0, s32 arg1, u8 *arg2) {
     s32 var_r1_3;
     s32 var_r2;
     u16 var_r3;
-    u8 temp_r0_2;
     s32 var_r6;
     u8 temp_r3_2;
     u8 *temp_r0;
     u8 *temp_r1;
     u8 *temp_r2_2;
     u8 *temp_r3;
-    u8 *temp_r5;
     u8 *var_r0_3;
     var_r0 = arg1;
     if (var_r0 == 0) {
@@ -121,7 +118,7 @@ extern "C" u8 *sub_main_0048AC40(s32 unused, s32 arg0, s32 arg1, u8 *arg2) {
     temp_r3 = (u8 *) ((s32 *)((u8 *)(&(*p_data_00595CD039)) + (arg0 * 2)));
     temp_r1 = (u8 *) ((s32 *)((u8 *)(&(*p_data_00595CD039)) + 0xBA));
     temp_r2 = var_r0 * 5;
-    arg2_c32 = arg2;
+    u8* arg2_c32 = arg2;
     M2C_FIELD(arg2_c32, u8 *, 0) = (u8) M2C_FIELD(temp_r3, u8 *, 0);
     temp_r0 = temp_r2 + temp_r1;
     M2C_FIELD(arg2_c32, u8 *, 1) = (u8) M2C_FIELD(temp_r3, u8 *, 1);
@@ -148,18 +145,21 @@ extern "C" u8 *sub_main_0048AC40(s32 unused, s32 arg0, s32 arg1, u8 *arg2) {
             var_r1 -= temp_r3_2;
         }
     } while (var_r0_2 < 3);
-    temp_r0_2 = M2C_FIELD(arg2_c32, u8 *, 5);
+    u8 temp_r0_2 = M2C_FIELD(arg2_c32, u8 *, 5);
     M2C_FIELD(arg2_c32, u16 *, 6) = 0U;
     if (temp_r0_2 != 0) {
         var_r1_2 = 0;
-        temp_r5 = (u8 *) ((u8 *)&data_00595FE0 + (temp_r0_2 * 0x18));
+        u8 *temp_r5 = (u8 *) ((u8 *)&data_00595FE0 + (temp_r0_2 * 0x18));
         var_r0_3 = temp_r5 + 6;
         var_ip = 3;
         if (M2C_FIELD(temp_r5, u16 *, 6) != 0) {
             var_r1_2 = 1;
+            var_r3 = M2C_FIELD(var_r0_3, u16 *, 2);
+            var_r2 = 0;
+        } else {
+            var_r3 = M2C_FIELD(var_r0_3, u16 *, 2);
+            var_r2 = 0;
         }
-        var_r3 = M2C_FIELD(var_r0_3, u16 *, 2);
-        var_r2 = 0;
         do {
             if (var_r3 != 0) {
                 var_r1_2 += 1;

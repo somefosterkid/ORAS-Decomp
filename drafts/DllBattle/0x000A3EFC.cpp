@@ -25,22 +25,7 @@ extern "C" u32 sub_DllBattle_000004A0(u32 waza, s32 param);
 extern "C" s32 sub_DllBattle_00001738(u32 waza);
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 extern "C" s32 sub_DllBattle_000016B8(...);
-extern "C" void sub_DllBattle_000A3EFC(Unk_DllBattle_WazaDetailPanel *self) {
-    u8 *self_t = (u8 *)self;
-    u8 index = self->m_d8;
-    s32 waza = sub_DllBattle_00056AF4(self->m_d4, index);
-    void *text = sub_DllBattle_00001618(&self->m_4, 0);
-    u32 a_11 = waza;
-    sub_DllBattle_00001650(a_11, text);
-    sub_DllBattle_00001658(&self->m_4, self->m_e0, 0x14, text);
-    Unk_DllBattle_WazaDetailPanel*a_72 = self;
-    sub_DllBattle_000582DC(a_72, self->m_e0, 0x16, sub_DllBattle_00000440(waza));
-    void *data = self->m_d4;
-    u8 index_c = index;
-    u8 pp = sub_DllBattle_00056F68(data, index_c);
-    u8 ppMax = sub_DllBattle_00056F24(data, index_c) + pp;
-    self->v5(self->m_e0, 0x1A, pp, 2, 1, 1);
-    self->v5(self->m_e0, 0x1E, ppMax, 2, 1, 1);
+static inline void Part_sub_DllBattle_000A3EFC(Unk_DllBattle_WazaDetailPanel *self, s32 waza) {
     {
         u32 kind = sub_DllBattle_00000838(waza);
         {
@@ -59,6 +44,22 @@ extern "C" void sub_DllBattle_000A3EFC(Unk_DllBattle_WazaDetailPanel *self) {
     } else {
         self->v5(self->m_e0, 0x34, power, 3, 1, 1);
     }
+}
+extern "C" void sub_DllBattle_000A3EFC(Unk_DllBattle_WazaDetailPanel *self) {
+    u8 *self_t = (u8 *)self;
+    u8 index = self->m_d8;
+    s32 waza = sub_DllBattle_00056AF4(self->m_d4, index);
+    void *text = sub_DllBattle_00001618(&self->m_4, 0);
+    sub_DllBattle_00001650(waza, text);
+    sub_DllBattle_00001658(&self->m_4, self->m_e0, 0x14, text);
+    sub_DllBattle_000582DC(self, self->m_e0, 0x16, sub_DllBattle_00000440(waza));
+    void *data = self->m_d4;
+    u8 index_c = index;
+    u8 pp = sub_DllBattle_00056F68(data, index_c);
+    u8 ppMax = sub_DllBattle_00056F24(data, index_c) + pp;
+    self->v5(self->m_e0, 0x1A, pp, 2, 1, 1);
+    self->v5(self->m_e0, 0x1E, ppMax, 2, 1, 1);
+    Part_sub_DllBattle_000A3EFC(self, waza);
     u16 hit = sub_DllBattle_000004A0(waza, 4);
     if (hit == 0 || sub_DllBattle_00001738(waza) != 0) {
         sub_DllBattle_000016B8(&self->m_4, self->m_e0, 0x36, data_DllBattle_00104AC8.m_4, 0x51);

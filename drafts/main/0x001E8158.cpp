@@ -37,7 +37,8 @@ extern "C" u8 sub_main_001E8158(s32 hour, s32 minute, s32 second, s32 fraction, 
     f32 *out_c = out;
     s32 fraction_l = fraction;
     s32 nowMinute = minute + hour * 60;
-    s32 now = fraction_l + ((second + nowMinute * 60) << 10);
+    s32 now;
+    now = fraction_l + ((second + nowMinute * 60) << 10);
     u8 period = GetPeriod(hour);
     s32 start = FindStartHour(period) * 60;
     end = start + data_00588724[period];
@@ -45,27 +46,28 @@ extern "C" u8 sub_main_001E8158(s32 hour, s32 minute, s32 second, s32 fraction, 
     if (next >= 5) {
         next = 0;
     }
-    s32 nextStart = FindStartHour(next) * 60;
+    u32 nextStart = FindStartHour(next) * 60;
     if (nextStart >= start) {
     } else {
         nextStart += 1440;
     }
+    f32 h0 = scale;
     if (nowMinute < end) {
-        f32 scale_in = scale;
-        u8 period_in = period;
+        f32 scale_in = h0;
+        s16 period_in = (s8)period;
         if (out_c == 0) {
             return period_in + 5;
         }
         s32 val = 0xF000;
-        f32 val_2 = (f32)(now - start * val);
+        f32 val_2 = (f32)(now - (s32)((u32)start * val));
         *out_c = scale_in * val_2 / (f32)((end - start) * 0xF000);
         return period_in + 5;
     } else {
-        f32 out_num = scale * (f32)(now - end * 0xF000);
+        f32 out_num = h0 * (f32)(now - end * 0xF000);
         f32 out_den = (f32)((nextStart - end) * 0xF000);
     }
     if (out_c == 0) {
         return period;
     }
-    return Part_sub_main_001E8158(scale, end, out_c, now, period, nextStart);
+    return Part_sub_main_001E8158(h0, end, out_c, now, period, nextStart);
 }

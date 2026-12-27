@@ -105,40 +105,42 @@ extern "C" s32 sub_DllPokeList_00003C6C(PokeListCursor *c)
 {
     switch (M2C_FIELD(c, s32 *, 0x48)) {
     case 0:
-        PokeListOpen(c, data_DllPokeList_00012030);
+        PokeListCursor * arg1_0 = c;
+        PokeListOpen(arg1_0, data_DllPokeList_00012030);
         sub_DllPokeList_00008304(c->m_24, c->m_1c->m_bytes[0x42]);
         M2C_FIELD(c, s32 *, 0x48) = M2C_FIELD(c, s32 *, 0x48) + 1;
         return 0;
-    case 1: {
-        s32 r = sub_DllPokeList_00008288(c, 2);
-        if (r == 1) {
-            sub_DllPokeList_000081E8(c, data_DllPokeList_0001104C);
-            return 0;
+    case 1:
+        {
+            s32 r = sub_DllPokeList_00008288(c, 2);
+            if (r == 1) {
+                sub_DllPokeList_000081E8(c, data_DllPokeList_0001104C);
+                return 0;
+            }
+            if (r == 2) {
+                u8 page = c->m_29;
+                sub_DllPokeList_00008108(c->m_24, page);
+                sub_DllPokeList_0000817C(c, 2, page);
+                c->m_36 = 0xa;
+                return 1;
+            }
+            sub_DllPokeList_000081E8(c, data_DllPokeList_00011050);
+            if (sub_DllPokeList_00007FEC(c, 2, 0) != 0) {
+                sub_DllPokeList_00008A40(c);
+                M2C_FIELD(c, s32 *, 0x48) = 3;
+                return 0;
+            }
+            if (sub_DllPokeList_00007BDC(c) != 6) {
+                sub_DllPokeList_000081E8(c, data_DllPokeList_00011054);
+                M2C_FIELD(c, s32 *, 0x48) = 2;
+                return 0;
+            }
+            r = sub_DllPokeList_00007F78(c, 2);
+            if (r != 0) {
+                break;
+            }
+            return r;
         }
-        if (r == 2) {
-            u8 page = c->m_29;
-            sub_DllPokeList_00008108(c->m_24, page);
-            sub_DllPokeList_0000817C(c, 2, page);
-            c->m_36 = 0xa;
-            return 1;
-        }
-        sub_DllPokeList_000081E8(c, data_DllPokeList_00011050);
-        if (sub_DllPokeList_00007FEC(c, 2, 0) != 0) {
-            sub_DllPokeList_00008A40(c);
-            M2C_FIELD(c, s32 *, 0x48) = 3;
-            return 0;
-        }
-        if (sub_DllPokeList_00007BDC(c) != 6) {
-            sub_DllPokeList_000081E8(c, data_DllPokeList_00011054);
-            M2C_FIELD(c, s32 *, 0x48) = 2;
-            return 0;
-        }
-        r = sub_DllPokeList_00007F78(c, 2);
-        if (r != 0) {
-            return 0;
-        }
-        return r;
-    }
     case 2:
         switch (sub_DllPokeList_00007BDC(c)) {
         case 3:
@@ -157,18 +159,19 @@ extern "C" s32 sub_DllPokeList_00003C6C(PokeListCursor *c)
     case 3:
         sub_DllPokeList_00007E9C(c);
         if (c->m_28 != 0) {
-            PokeListPageState *page = c->m_1c;
-            if (sub_DllPokeList_00000284(sub_DllPokeList_00007D08(page, 0, sub_DllPokeList_00007D48(page, 2)), 2) != 0) {
-                sub_DllPokeList_000081E8(c, data_DllPokeList_0001105C);
-                sub_DllPokeList_000004B4(0x6000C, 0, -1, 0);
-                M2C_FIELD(c, s32 *, 0x48) = 1;
-                return 0;
-            }
-            sub_DllPokeList_0000817C(c, 2, c->m_29);
-            c->m_36 = 0xa;
-            return 1;
+        } else {
+            break;
         }
-        return 0;
+        PokeListPageState *page_2 = c->m_1c;
+        if (sub_DllPokeList_00000284(sub_DllPokeList_00007D08(page_2, 0, sub_DllPokeList_00007D48(page_2, 2)), 2) != 0) {
+            sub_DllPokeList_000081E8(c, data_DllPokeList_0001105C);
+            sub_DllPokeList_000004B4(0x6000C, 0, -1, 0);
+            M2C_FIELD(c, s32 *, 0x48) = 1;
+            return 0;
+        }
+        sub_DllPokeList_0000817C(c, 2, c->m_29);
+        c->m_36 = 0xa;
+        return 1;
     default:
         sub_DllPokeList_00000264(0, 0, 0);
         return 1;

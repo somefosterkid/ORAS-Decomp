@@ -207,17 +207,20 @@ extern "C" s32 sub_DllField_000C4F94(Unk_000C4F94 *self) {
             }
             u32 value = self->m_3c->vf2();
             u32 other = sub_DllField_00005668(self->m_3c);
-            sub_DllField_00005360(dst, sub_DllField_00000600(self->m_18->m_24), other, flags, value, 0);
+            void * h0 = dst;
+            sub_DllField_00005360(h0, sub_DllField_00000600(self->m_18->m_24), other, flags, value, 0);
             sub_DllField_00005670(dst);
             sub_DllField_00003AF0(self->m_24, 1);
             return 0x4f;
         }
     } else if (self->m_50 == 14) {
         Finish(self, 1);
-        return 0x4c;
+        s32 h1_0 = 0x4c;
+        return h1_0;
     } else if (self->m_50 == 13) {
         Finish(self, 0);
         return 0x4b;
     }
-    return 0;
+    s32 h1_1 = 0;
+    return h1_1;
 }

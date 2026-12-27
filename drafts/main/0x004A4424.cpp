@@ -104,6 +104,7 @@ typedef unsigned long long ulonglong;
 typedef long long longlong;
 typedef unsigned long long undefined8;
 extern int data_004A4358;
+//! 0x004A4424 sub_main_004A4424
 extern "C" void sub_main_004A4424(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     s16 temp_r1;
     s16 var_r5;
@@ -111,42 +112,50 @@ extern "C" void sub_main_004A4424(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 var_r0;
     s32 var_r4;
     u8 *temp_r0;
-  u8 * arg0_l = arg0;
-  s32 arg3_l = arg3;
-
+    u8 * arg0_l = arg0;
+    s32 arg3_l = arg3;
     temp_r1 = M2C_FIELD(arg0_l, s16 *, 0x142A);
     temp_r0 = M2C_FIELD(arg0_l, u8 **, 8);
-    if (temp_r1 == -1) goto block_13;
-    var_r5 = -1;
-    if ((s32) temp_r1 < 0) goto block_7;
-    if (!(M2C_FIELD(temp_r0, s32 *, 0x10) == 0)) {
-      if ((M2C_FIELD(temp_r0, s32 *, 0x14)) == 0) goto block_5;
-      goto block_6;
-    }
-block_5:
-    goto block_7;
-block_6:
-    { s16 rc = M2C_FIELD(((M2C_FIELD(temp_r0, s32 *, 0x14)) + ((temp_r1 * 6) + 2)), s16 *, 0); var_r5 = rc; }
-block_7:
-    if (!(M2C_FIELD(arg0_l, u8 *, 4) != 1)) {
-      if (arg3_l == 1) goto block_14;
-      if (arg3_l == 2) goto block_15;
-    }
-    var_r0 = sub_main_00499080(temp_r0, var_r5, -1, -1, -1, -3);
-    var_r4 = var_r0;
+    if (temp_r1 == -1) {
+        return;
+    } else {
+        var_r5 = -1;
+        if (!((s32) temp_r1 < 0)) {
+            if (M2C_FIELD(temp_r0, s32 *, 0x10) != 0) {
+                if ((M2C_FIELD(temp_r0, s32 *, 0x14)) != 0) {
+                    {
+                        s16 rc = M2C_FIELD(((M2C_FIELD(temp_r0, s32 *, 0x14)) + ((temp_r1 * 6) + 2)), s16 *, 0);
+                        var_r5 = rc;
+                    }
+                }
+            }
+        }
+        if (!(M2C_FIELD(arg0_l, u8 *, 4) != 1)) {
+            if (arg3_l == 1 || arg3_l != 2) {
+                if (arg3_l != 1) {
+                } else {
+                    s16 arg4_1 = var_r5;
+                    var_r0 = sub_main_00499080(temp_r0, arg4_1, -1, -1, -1, 4);
+                    var_r4 = var_r0;
+                    goto block_11;
+                }
+            } else {
+                s16 a_56 = var_r5;
+                var_r0 = sub_main_00499080(temp_r0, a_56, -1, -1, -1, 5);
+                var_r4 = var_r0;
+                goto block_11;
+            }
+        }
+        var_r0 = sub_main_00499080(temp_r0, var_r5, -1, -1, -1, -3);
+        var_r4 = var_r0;
 block_11:
-    if (!(var_r4 == -1)) {
-      sub_main_004A178C(arg0_l, arg1, arg2, var_r0, 7);
-    sub_main_004A210C(arg0_l,arg1,arg2,var_r5,0xffffffff,var_r0,7,7);
+        ;
+        if (var_r4 == -1) {
+            return;
+        }
+        sub_main_004A178C(arg0_l, arg1, arg2, var_r0, 7);
+        s32 a_36 = var_r0;
+        sub_main_004A210C(arg0_l,arg1,arg2,var_r5,0xffffffff,a_36,7,7);
+        return;
     }
-block_13:
-    return;
-block_14:
-    var_r0 = sub_main_00499080(temp_r0, var_r5, -1, -1, -1, 4);
-    var_r4 = var_r0;
-    goto block_11;
-block_15:
-    var_r0 = sub_main_00499080(temp_r0, var_r5, -1, -1, -1, 5);
-    var_r4 = var_r0;
-    goto block_11;
 }

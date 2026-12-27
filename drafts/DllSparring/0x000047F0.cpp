@@ -87,8 +87,7 @@ static __forceinline void SendEffect(void *effects, u32 value) {
     cmd.m_04 = 1;
     cmd.m_00 = value;
     cmd.m_05 = 1;
-    s32 val = 0x1;
-    sub_DllSparring_0000C260(effects, val, &cmd);
+    sub_DllSparring_0000C260(effects, 0x11, &cmd);
 }
 
 static __forceinline void RequestMode(u8 *self, const s32 &mode) {
@@ -105,10 +104,12 @@ static __forceinline s32 Leave(u8 *self, s32 mode, s32 result) {
 }
 
 extern "C" s32 sub_DllSparring_000047F0(u8 *self) {
+    u8 * h6 = self;
+    u8 * h4 = h6;
     sub_DllSparring_0000CAF0(self, 0.0f, 0.0f);
     switch (M2C_FIELD(self, u32 *, 0x10)) {
     case 0:
-        s32 r_ = PlayAnim(*M2C_FIELD(self, u8 ***, 0x18), 0, 0x16);
+        s32 r_ = PlayAnim(*M2C_FIELD(h4, u8 ***, 0x18), 0, 0x16);
         PlayAnim(*M2C_FIELD(self, u8 ***, 0x18), 0, 0xB);
         sub_DllSparring_0000C738(*M2C_FIELD(self, u8 ***, 0x18), 0, 0.0f);
         M2C_FIELD(self, u32 *, 0x10)++;
@@ -120,16 +121,21 @@ extern "C" s32 sub_DllSparring_000047F0(u8 *self) {
             HideActor(M2C_FIELD(self, u8 **, 0x150));
             SendEffect(M2C_FIELD(self, void **, 0x170), M2C_FIELD(self, u32 *, 0xE4));
             {
+                s32 k2;
                 s32 k0 = 0;
                 s32 k1 = 0x16;
-                s32 k2 = 0;
+                k2 = 0;
                 sub_DllSparring_00000228(M2C_FIELD(*M2C_FIELD(self, u8 ***, 0x18), void **, 4), k0, k1, k2);
             }
             s32 kept_2 = 0;
-            PlayAnim(*M2C_FIELD(self, u8 ***, 0x18), kept_2, 0x13);
+            u8 ** h0 = M2C_FIELD(self, u8 ***, 0x18);
+            u8 * h1 = *h0;
+            PlayAnim(h1, (s8)kept_2, 0x13);
             M2C_FIELD(self, u8 *, 0x209) = 1;
-            CopyBlockTo<u32, 3>((u32 *)(self + 0x1C8), (const u32 *)(self + 0x1A4));
-            M2C_FIELD(self, f32 *, 0x1C4) = 240.0f;
+            f32 h3 = 240.0f;
+            const u32 * h2 = (const u32 *)(self + 0x1A4);
+            CopyBlockTo<u32, 3>((u32 *)(self + 0x1C8), h2);
+            M2C_FIELD(self, f32 *, 0x1C4) = h3;
             M2C_FIELD(self, f32 *, 0x1B4) = 85.0f;
             M2C_FIELD(self, f32 *, 0x1BC) = -27.0f;
             M2C_FIELD(self, f32 *, 0x1C0) = 80.0f;
@@ -150,10 +156,11 @@ extern "C" s32 sub_DllSparring_000047F0(u8 *self) {
         }
         break;
     case 4:
-        if (IsAnimDone(*M2C_FIELD(self, u8 ***, 0x18), 0, 0x22)) {
+        u8 * h5 = self;
+        if (IsAnimDone(*M2C_FIELD(h5, u8 ***, 0x18), 0, 0x0)) {
             s32 kept = 4;
-            M2C_FIELD(self, s32 *, 8) = 0xD;
-            return Leave(self, 2, kept);
+            M2C_FIELD(h5, s32 *, 8) = 0xD;
+            return Leave(h5, 2, kept);
         }
         break;
     }

@@ -9,7 +9,6 @@ extern "C" void sub_DllBattle_0007C11C(Unk_DllBattle_FxObj* o, u32 a, u32 id);
 
 //! DllBattle:0x0008CA0C sub_DllBattle_0008CA0C
 extern "C" void sub_DllBattle_0008CA0C(Unk_DllBattle_ArgReader* r, Unk_DllBattle_FxObj* o) {
-    
     Unk_DllBattle_ArgReader* r_c59 ;
     r_c59 = r;
     Unk_DllBattle_FxObj*o_c = o;
@@ -32,7 +31,6 @@ extern "C" void sub_DllBattle_0008CA0C(Unk_DllBattle_ArgReader* r, Unk_DllBattle
     sub_003C4E88(r_c59, &e, 1);
     off.Set(0.0f, 0.0f, 0.0f);
     if (e != 0) {
-        
         pos = (*(&o_c->m_2b0->m_1e4));
         Unk_DllBattle_FxObj * tmp = o_c;
         scale = tmp->m_2b0->m_1fc;
@@ -45,7 +43,7 @@ extern "C" void sub_DllBattle_0008CA0C(Unk_DllBattle_ArgReader* r, Unk_DllBattle
         sub_DllBattle_00058EC8(o_c, obj);
     } else {
         u32 a_5 = id;
-        s32 a_30 = o_c->m_d8;
+        u16 a_30 = o_c->m_d8;
         sub_DllBattle_0007C11C(o_c, a_30, a_5);
     }
     if (e == 0) {
@@ -53,10 +51,12 @@ extern "C" void sub_DllBattle_0008CA0C(Unk_DllBattle_ArgReader* r, Unk_DllBattle
         pos.x = pos.x + off.x;
         pos.y = pos.y + off.y;
         pos.z = pos.z + off.z;
-        
-        if (0 != c) { u8* p_6155 = &o_c->m_200.m_61; if ((*(&(*p_6155))) != 0) {
-            rot.z = -rot.z;
-        } }
+        if (0 != c) {
+            u8* p_6155 = &o_c->m_200.m_61;
+            if ((*(&(*p_6155))) != 0) {
+                rot.z = -rot.z;
+            }
+        }
         if (id == 0x38e) {
             rot.x = -rot.x;
         }

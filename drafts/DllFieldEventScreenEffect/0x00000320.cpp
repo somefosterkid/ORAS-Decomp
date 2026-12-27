@@ -47,8 +47,6 @@ typedef s64 M2C_UNK64;
 #define M2C_PREFETCH(addr) (0)
 #define M2C_PREFETCH_STORE(addr) (0)
 
-static inline u32 M2C_ror(u32 x, u32 s) { return (x >> (s & 31)) | (x << ((32 - s) & 31)); }
-static inline u32 M2C_rev16(u32 x) { return ((x >> 8) & 0x00FF00FFU) | ((x << 8) & 0xFF00FF00U); }
 #define GLUE_F64(a, b) (0.0)
 #define MULT_HI(a, b) ((s32) (((s64) (s32) (a) * (s32) (b)) >> 32))
 #define MULTU_HI(a, b) ((u32) (((u64) (u32) (a) * (u32) (b)) >> 32))
@@ -146,14 +144,16 @@ static s32 sub_DllFieldEventScreenEffect_00000320_body(u8 *arg0, u8 *arg1, s32 k
     u8 **temp_r0_8;
     u8 **temp_r1;
     u8 **temp_r1_2;
-    u8 **temp_r1_3;
     u8 **var_r0;
     u8 **var_r0_2;
     u8 **var_r0_3;
     u8 **var_r0_4;
     u8 *temp_r6;
     u8 *temp_r6_2;
-    { s32 arg2_2 = 0x18; temp_r0 = M2C_FIELD(arg0, u32 *, arg2_2); }
+    {
+        s32 arg2_2 = 0x18;
+        temp_r0 = M2C_FIELD(arg0, u32 *, arg2_2);
+    }
     switch (temp_r0) {
     case 0:
         goto sw0_0;
@@ -238,8 +238,7 @@ block_15:
             temp_r1_2 = M2C_FIELD(arg0, u8 ***, 0x40);
             M2C_FIELD(*temp_r0_2, s32 (**)(u8 **, u8 **, u8 **, s32), 0xC)(temp_r0_2, temp_r1_2, temp_r1_2, M2C_FIELD(arg0, s32 *, 0x48));
             sp0 = 0;
-            temp_r1_3 = M2C_FIELD(arg0, u8 ***, 0x40);
-            M2C_FIELD(*M2C_FIELD(arg0, u8 ***, 0x50), s32 (**)(u8 **, u8 **, u8 **, s32), 0xC)(M2C_FIELD(arg0, u8 ***, 0x50), temp_r1_3, temp_r1_3, M2C_FIELD(arg0, s32 *, 0x4C));
+            M2C_FIELD(*M2C_FIELD(arg0, u8 ***, 0x50), s32 (**)(u8 **, u8 **, u8 **, s32), 0xC)(M2C_FIELD(arg0, u8 ***, 0x50), M2C_FIELD(arg0, u8 ***, 0x40), M2C_FIELD(arg0, u8 ***, 0x40), M2C_FIELD(arg0, s32 *, 0x4C));
             M2C_FIELD(&sp70, s32 *, 0) = 4;
             M2C_FIELD(&sp70, s32 *, 4) = 0;
             M2C_FIELD(&sp68, s32 *, 0) = 2;
@@ -321,7 +320,10 @@ sw0_4:
     temp_r0_10 = M2C_FIELD(arg0, u8 ***, 0x58);
     if (!(temp_r0_10 == 0)) {
         M2C_FIELD(M2C_FIELD(temp_r0_10, u8 **, 0), s32 (**)(...), 4)(temp_r0_10);
-        M2C_FIELD(arg0, u8 ***, 0x58) = 0;
+        {
+            u8 ***at_35 = &M2C_FIELD(arg0, u8 ***, 0x58);
+            *at_35 = 0;
+        }
     }
     temp_r0_11 = M2C_FIELD(arg0, u8 ***, 0x50);
     if (!(temp_r0_11 == 0)) {
@@ -361,6 +363,6 @@ sw0_4:
     return 1;
 }
 
-extern "C" s32 sub_DllFieldEventScreenEffect_00000320(u8 *arg0, u8 *arg1) {
+extern "C" bool sub_DllFieldEventScreenEffect_00000320(u8 *arg0, u8 *arg1) {
     return sub_DllFieldEventScreenEffect_00000320_body(arg0, arg1, 1);
 }

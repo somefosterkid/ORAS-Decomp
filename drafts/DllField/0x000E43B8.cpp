@@ -55,11 +55,14 @@ extern "C" void sub_DllField_000E43B8(Unk_DllField_000E43B8_Owner *self, Unk_Dll
             entry->m_8->vf20(i, 0, &color);
         }
     } else {
-        for (i = 0; i < count; i++) {
+        s32 h4 = 0;
+        for (i = h4; i < count; i++) {
             Unk_DllField_000E43B8_Color color(0.0f, 0.0f, 0.0f, 1.0f);
+            f32 h0 = 1.0f;
             entry->m_8->vf21(i, 0, &color);
             color.a += self->vf17();
-            color.a = color.a > 1.0f ? 1.0f : color.a;
+            s32 h3 = color.a > 1.0f;
+            color.a = h3 ? h0 : color.a;
             entry->m_8->vf20(i, 0, &color);
         }
     }
@@ -72,8 +75,10 @@ extern "C" void sub_DllField_000E43B8(Unk_DllField_000E43B8_Owner *self, Unk_Dll
     f32 angle = ArcCos(Dot(dir, axis));
     Vec3 cross;
     sub_DllField_00083DC8(&cross, &dir, &axis);
+    f32 h1 = 0.0f;
     Unk_DllField_000E43B8_Owner *self_in = self;
-    if (cross.y > 0.0f) {
+    f32 h2 = cross.y;
+    if (h2 > h1) {
         angle = -angle;
     }
     Part1(dir, entry, &entry->m_10, angle);

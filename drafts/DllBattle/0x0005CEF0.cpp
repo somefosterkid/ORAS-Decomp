@@ -107,10 +107,16 @@ extern "C" void sub_DllBattle_0005CEF0(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     u8 *temp_r0_3;
     u8 *temp_r5;
     sp4 = arg1;
-    spC = arg3;
-    { u8 * rc = sub_DllBattle_00000CB0(arg0 + 4, &sub_DllBattle_0007F8A4, 0x18, 0xA); temp_r0 = rc; }
+    s32 h3 = arg3;
+    spC = h3;
+    {
+        u8 * rc = sub_DllBattle_00000CB0(arg0 + 4, &sub_DllBattle_0007F8A4, 0x18, 0xA);
+        temp_r0 = rc;
+    }
     if (temp_r0 == 0) {
-        sub_DllBattle_000003B8(0, 0, 0);
+        s32 h0;
+        h0 = 0;
+        sub_DllBattle_000003B8(0, h0, 0);
     }
     M2C_FIELD(arg0, s32 *, 0x3C) = (s32) (M2C_FIELD(arg0, s32 *, 0x3C) + 1);
     u8 *temp_r0_s10 = temp_r0 + 0x10;
@@ -121,22 +127,27 @@ extern "C" void sub_DllBattle_0005CEF0(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_FIELD(temp_r5, s32 *, 8) = arg1;
     temp_r0_2 = _ZnwjP13Unk_main_Heap(0x28, temp_fp);
     u8 *temp_r0_2_in = temp_r0_2;
-    if (temp_r0_2_in != 0) {
-        M2C_FIELD(temp_r0_2_in, s32 **, 0) = &data_DllBattle_000E6154;
-        u8 *temp_r0_2_s10 = temp_r0_2_in + 0x10;
-        M2C_FIELD(temp_r0_2_s10, s32 *, 0x0) = 0;
-        M2C_FIELD(temp_r0_2_in, f32 *, 4) = (f32) uninit_s16;
-        M2C_FIELD(temp_r0_2_in, f32 *, 0xC) = (f32) uninit_s16;
-        M2C_FIELD(temp_r0_2_in, f32 *, 8) = (f32) uninit_s17;
-        M2C_FIELD(temp_r0_2_in, s32 *, 0x14) = arg2;
-        M2C_FIELD(temp_r0_2_in, s8 *, 0x18) = 0;
-        M2C_FIELD(temp_r0_2_in, f32 *, 0x1C) = 1.0f;
-        M2C_FIELD((temp_r0_2_in + 0x1C), f32 *, 4) = 0.0f;
-        M2C_FIELD(temp_r0_2_in, f32 *, 0x24) = (f32) (M2C_FIELD(temp_r0_2_in, f32 *, 0x20) + (sub_DllBattle_00000C90(temp_r0_2_in, uninit_s16 * 0.7111111f) * M2C_FIELD(temp_r0_2_in, f32 *, 0x1C)));
+    u8 * h6 = temp_r0_2_in;
+    if (h6 != 0) {
+        M2C_FIELD(h6, s32 **, 0) = &data_DllBattle_000E6154;
+        u8 * h5 = h6;
+        u8 *temp_r0_2_s10 = h5 + 0x10;
+        u8 * h2 = temp_r0_2_s10;
+        M2C_FIELD(h2, s32 *, 0x0) = 0;
+        M2C_FIELD(h6, f32 *, 4) = (f32) uninit_s16;
+        M2C_FIELD(h6, f32 *, 0xC) = (f32) uninit_s16;
+        M2C_FIELD(h6, f32 *, 8) = (f32) uninit_s17;
+        M2C_FIELD(h6, s32 *, 0x14) = arg2;
+        M2C_FIELD(h6, s8 *, 0x18) = 0;
+        M2C_FIELD(h6, f32 *, 0x1C) = 1.0f;
+        M2C_FIELD((h6 + 0x1C), f32 *, 4) = 0.0f;
+        M2C_FIELD(h6, f32 *, 0x24) = (f32) (M2C_FIELD(h6, f32 *, 0x20) + (sub_DllBattle_00000C90(h6, uninit_s16 * 0.7111111f) * M2C_FIELD(h6, f32 *, 0x1C)));
     }
-    M2C_FIELD(temp_r5, u8 **, 0xC) = temp_r0_2;
+    u8 * h1 = temp_r0_2;
+    M2C_FIELD(temp_r5, u8 **, 0xC) = h1;
     temp_r0_3 = _ZnwjP13Unk_main_Heap(0x1C, temp_fp);
     Piece1(temp_r0_3, arg2, spC);
     M2C_FIELD((temp_r5 + 0x10), u8 **, 0x0) = temp_r0_3;
-    M2C_FIELD((temp_r5 + 0x10), s32 *, 4) = arg3;
+    u8 * h4 = temp_r5 + 0x10;
+    M2C_FIELD((h4), s32 *, 4) = arg3;
 }

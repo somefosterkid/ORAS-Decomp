@@ -75,7 +75,7 @@ extern "C" u32 sub_main_003724C4(Unk_main_struct_00111AF4_4 *self, s32 start, co
         }
         const Unk_lyt_ShareInfo *info = &sub_004BCC9C(cur)[i];
         const char *groupName = info->m_11;
-        if (groupA == 0xFFFF || sub_main_00102DB2(groupName, res->m_8->Get(groupA)) == 0) {
+        if (groupA == 0xFFFF || sub_main_00102DB2(groupName, res->m_8->Get(maxNum)) == 0) {
         } else {
             continue;
         }

@@ -65,8 +65,9 @@ extern "C" s32 sub_DllField_0000CDAC(Unk_DllField_this_0000C970 *self, u8 *arg1,
     }
     var_r0 = M2C_FIELD(arg1_c, s32 *, 0x38);
     if (var_r0 & 0x10000000) {
+        f32 h0 = 10.0f;
         sp0.x = arg_s0_in + 3.0f;
-        sp0.y = arg_s1_in - 10.0f;
+        sp0.y = arg_s1_in - h0;
         var_r0 = sub_DllField_00000490(self->m_8, self->m_28, (s32) M2C_FIELD(arg1_c, u16 *, 0x2C), &sp0.x);
     }
     return var_r0;

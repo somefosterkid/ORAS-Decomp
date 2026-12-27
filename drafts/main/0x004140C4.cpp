@@ -46,8 +46,9 @@ static inline bool IsDenied(s32 result)
 extern "C" s32 sub_main_004140C4(u8 archive, const wchar_t *path)
 {
     s32 error = 0;
+    const u16 * h0 = (const u16 *)path;
     Unk_FileFinder_00417354 finder;
-    sub_main_00417354(&finder, sub_main_0040B000(), archive, (const u16 *)path, 0x3e8);
+    sub_main_00417354(&finder, sub_main_0040B000(), archive, h0, 0x3e8);
     if (finder.m_4) {
         while (sub_main_004172A0(&finder)) {
             const wchar_t * r_ = (const wchar_t *)sub_main_004E68F4(&finder);

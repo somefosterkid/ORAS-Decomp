@@ -117,7 +117,7 @@ extern "C" s32 sub_main_003FA254(u8 *arg0) {
                 temp_r1 = M2C_FIELD(arg0, u8 *, 0x59);
                 var_r0 = 0;
                 if ((u32) temp_r1 < 0x17U) {
-                    temp_r2 = (s32 (*)()) (*((s32 *)((u8 *)(&data_005F4634) + (temp_r1 * 4))));
+                    temp_r2 = ((s32 (**)())&data_005F4634)[(u32) temp_r1];
                     if (temp_r2 != 0) {
                         var_r0 = temp_r2();
                     }

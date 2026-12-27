@@ -15,11 +15,11 @@ extern "C" void sub_DllBox_000106FC(Unk_DllBoxUiCtx *);
 extern "C" void sub_DllBox_00010FFC(Unk_DllBoxUiCtx *, u8 *, u32, s32);
 extern "C" s32 sub_DllBox_0001114C(Unk_DllBoxBrowse *, u32, s32);
 extern "C" u32 sub_DllBox_00011198(Unk_DllBoxUiCtx *, u32);
-extern "C" void sub_DllBox_000111F8(Unk_DllBoxUiCtx *, u32);
+extern "C" void sub_DllBox_000111F8(Unk_DllBoxUiCtx *, s16);
 extern "C" void sub_DllBox_00011928(Unk_DllBoxUiCtx *, u8 *, Unk_DllBoxSink *, u32, u32, u8 *);
 extern "C" void sub_DllBox_000122D0(Unk_DllBoxBrowse *, u32, u32, s32);
 extern "C" void sub_DllBox_000132B4(Unk_DllBoxBrowseIcons *, Unk_DllBoxSink *, s32, u32);
-extern "C" void sub_DllBox_000177F0(Unk_DllBoxBrowse *, s32, u32);
+extern "C" void sub_DllBox_000177F0(Unk_DllBoxBrowse *, s32, u8);
 extern "C" u32 sub_DllBox_0001CDA4(Unk_DllBoxBrowseParent *);
 
 static inline void Unk_DrawIcon(Unk_DllBoxBrowse *self, s32 tray, u32 slot) {
@@ -153,11 +153,17 @@ open8:
         {
             Unk_DllBoxBrowseParent *parent = work->m_04;
             u32 text = sub_DllBox_00012334(parent, sub_DllBox_000001E0(parent->m_1c));
-            { Unk_DllBoxBrowseWork * *g_50 = &self->m_50; sub_DllBox_000111F8((*g_50)->m_00, text);
-            sub_DllBox_000001D0(0x60004, 0, -1, 0);
-            self->m_40 = 0xA;
-            return 0x53; }
-}
+            {
+                s32 h0;
+                Unk_DllBoxBrowseWork * *g_50 = &self->m_50;
+                s8 h2 = (s8)text;
+                sub_DllBox_000111F8((*g_50)->m_00, h2);
+                sub_DllBox_000001D0(0x60004, 0, -1, 0);
+                h0 = 0x53;
+                self->m_40 = 0xA;
+                return h0;
+            }
+        }
     case 17:
         {
             work->m_560 = Unk_CommandKind(sub_DllBox_000001E0(work->m_04->m_1c));
@@ -174,7 +180,8 @@ open8:
             }
             Unk_DllBoxBrowseParent *parent = work->m_04;
             u32 text = sub_DllBox_00012334(parent, sub_DllBox_000001E0(parent->m_1c));
-            return sub_DllBox_0001114C(self, sub_DllBox_00011198(work->m_00, text), 0xB);
+            u32 h1 = text;
+            return sub_DllBox_0001114C(self, sub_DllBox_00011198(work->m_00, h1), 0xB);
         }
     case 18:
         sub_DllBox_000001D0(0x60003, 0, -1, 0);

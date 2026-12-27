@@ -22,16 +22,19 @@ extern code * data_00000644;
 //! DllBox:0x000132B4 sub_DllBox_000132B4
 extern "C" void sub_DllBox_000132B4(undefined4 *param_1, undefined4 *param_2, int param_3, uint param_4)
 {
-    uint param_4_s = param_4;
     undefined4 *param_1_c = param_1;
     undefined4 uVar2;
     int iVar3;
     undefined4 uVar4;
-    if (param_4 < 0x24) {
-        if (!(param_4 < 0x1e)) {
-            uint param_4_c39_in = param_4;
-            if (param_4_c39_in - 0x1e < (sub_DllBox_000001B0(*param_1_c))) {
-                uVar2 = sub_DllBox_00000210(*param_1_c,param_4_c39_in - 0x1e);
+    uint h1 = param_4;
+    if (h1 < 0x24) {
+        if (!(h1 < 0x1e)) {
+            uint param_4_c39_in = h1;
+            undefined4 * h0 = param_1_c;
+            u32 h2 = param_4_c39_in - 0x1e;
+            if (h2 < ((sub_DllBox_000001B0(*param_1_c)))) {
+                u32 h4 = (s16)h2;
+                uVar2 = sub_DllBox_00000210(*h0,h4, h0, param_1_c);
                 iVar3 = (**(code **)(*(int *)param_1_c[5] + 0x1c))((int *)param_1_c[5]);
                 int iVar3_t11 = iVar3;
                 int iVar3_t74 = iVar3_t11;
@@ -51,7 +54,7 @@ extern "C" void sub_DllBox_000132B4(undefined4 *param_1, undefined4 *param_2, in
             }
             /* WARNING: Could not recover jumptable at 0x00000640. Too many branches */
             /* WARNING: Treating indirect jump as call */
-            sub_DllBox_00000640(param_1_c[2], param_2, param_4_s);
+            sub_DllBox_00000640(param_1_c[2], param_2, h1);
             return;
         }
     }

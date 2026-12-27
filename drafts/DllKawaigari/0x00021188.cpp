@@ -94,14 +94,15 @@ extern "C" s32 sub_DllKawaigari_00021188(const s32 *vals, s32 n, Unk_DllKawaigar
                 return -1;
             }
         }
-        count = 0;
         state = 0;
+        count = 0;
         s32 num1 = 0;
         for (s32 i = 0; i < length; ++i) {
             switch (state) {
             case 0:
+                Unk_DllKawaigari_00021188_Result * h4 = ranges;
                 if (buf.m_0[i] == 2) {
-                    ranges->m_3c8[num1].m_4 = i;
+                    h4->m_3c8[num1].m_4 = i;
                     state = 1;
                     ranges->m_3c8[num1].m_14 = values[i];
                 }
@@ -112,9 +113,10 @@ extern "C" s32 sub_DllKawaigari_00021188(const s32 *vals, s32 n, Unk_DllKawaigar
                     ranges->m_3c8[num1].m_14 = values[i];
                 } else if (buf.m_0[i] == - 2) {
                     s32 h0 = 2;
-                    ranges->m_3c8[num1].m_c = i;
+                    Unk_DllKawaigari_00021188_Result * h2 = ranges;
+                    h2->m_3c8[num1].m_c = i;
                     count = 1;
-                    ranges->m_3c8[num1].m_1c = values[i];
+                    h2->m_3c8[num1].m_1c = values[i];
                     state = h0;
                 }
                 break;
@@ -128,7 +130,9 @@ extern "C" s32 sub_DllKawaigari_00021188(const s32 *vals, s32 n, Unk_DllKawaigar
                     s32 tmp4 = count;
                     s32 tmp5 = tmp4;
                     ranges->m_3c8[num1].m_c += tmp5 / 2;
-                    ranges->m_3c8[num1].m_1c = values[ranges->m_3c8[num1].m_c];
+                    u32 h3 = ranges->m_3c8[num1].m_c;
+                    const s32 * h5 = values;
+                    ranges->m_3c8[num1].m_1c = h5[h3];
                     num1++;
                     i--;
                 }

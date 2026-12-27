@@ -104,7 +104,7 @@ static __forceinline void AddTo(SwapUnit *unit, void *scene, u32 a) {
     }
 }
 
-extern "C" void sub_DllField_0008D480(SwapSlots *self, void *arg1) {
+static inline void Part_sub_DllField_0008D480(SwapSlots *self) {
     SwapSlot *slot = self->m_slots;
     for (u32 i = 0; i < 6; i++, slot++) {
         if (slot->m_state == 1) {
@@ -116,7 +116,11 @@ extern "C" void sub_DllField_0008D480(SwapSlots *self, void *arg1) {
     slot = self->m_slots;
     for (u32 i = 0; i < 6; i++, slot++) {
         SwapRes res;
-        if (slot->m_state == 2 && slot->m_nextId != 0xffff) {
+        switch (slot->m_state) {
+        case 2:
+            if (slot->m_nextId == 0xffff) {
+                break;
+            }
             u16 id = slot->m_nextId;
             SwapUnit *unit = slot->m_unit;
             FindRes(self, id, &res);
@@ -130,7 +134,11 @@ extern "C" void sub_DllField_0008D480(SwapSlots *self, void *arg1) {
             slot->m_state = 0;
             slot->m_id = id;
             slot->m_nextId = 0xffff;
+            break;
         }
     }
+}
+extern "C" void sub_DllField_0008D480(SwapSlots *self, void *arg1) {
+    Part_sub_DllField_0008D480(self);
     sub_DllField_0008D878(self, arg1);
 }

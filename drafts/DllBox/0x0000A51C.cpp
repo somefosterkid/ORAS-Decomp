@@ -176,7 +176,8 @@ extern "C" s32 sub_DllBox_0000A51C(u8 *arg0) {
         return 7;
 block_16:
         M2C_FIELD(temp_r4, u8 *, 0x4FC) = var_r6;
-        M2C_FIELD(temp_r4, s8 *, 0x4FD) = (s8) var_r7;
+        u8 h0 = (s8) var_r7;
+        M2C_FIELD(temp_r4, s8 *, 0x4FD) = h0;
         M2C_FIELD(temp_r4, s8 *, 0x4FE) = 1;
         M2C_FIELD(temp_r4, s8 *, 0x4FF) = 1;
         sub_DllBox_0000E160(temp_r4 + 8);
@@ -233,9 +234,10 @@ block_19:
         return 0x51;
     }
     sub_DllBox_000001D0(0x60001, 0, -1, 0);
+    s32 h1 = 9;
     {
         s32 *at_24 = &M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x50), s32 *, 0x558);
         *at_24 = 0;
     }
-    return 9;
+    return h1;
 }

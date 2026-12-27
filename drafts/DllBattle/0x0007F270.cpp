@@ -118,7 +118,7 @@ extern "C" void sub_DllBattle_0007F270(Unk_DllBattle_ArgReader *arg0, Unk_DllBat
     M2C_FIELD(sp0, s16 *, 0x34) = 0;
     sp0[9] = -1;
     sp0[10] = -1;
-    sp0[11] = -1;
+    sp0[127] = -1;
     sp0[12] = 0;
     M2C_FIELD(sp0, s16 *, 0x36) = 0;
     u8 *obj = sub_DllBattle_00000568(buf38, &data_DllBattle_00002188, 0xD, 4, 0) - 4;

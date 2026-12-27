@@ -99,9 +99,8 @@ static __forceinline bool Convert(s32 *src, s32 *dst) {
 }
 
 extern "C" s32 sub_main_004DCB44(u8 *self, u8 *arg1, u8 *out) {
-  u8 *out_c = out;
-  u8 * out_l = out_c;
-    s32 ret = -1;
+    u8 *out_c = out;
+    u8 * out_l = out_c;
     s32 result[98];
     s32 fromPath[14];
     s32 toPath[14];
@@ -112,8 +111,8 @@ extern "C" s32 sub_main_004DCB44(u8 *self, u8 *arg1, u8 *out) {
     Vec3 fromPos;
     Vec3 toPos;
     u8 *owner;
-    sub_main_0010018C(result, data_0012ADF8, 0x18, 0x10);
-    owner = M2C_FIELD(self, u8 **, 0x8A0);
+    { s32 k0 = 0x18; s32 k1 = 0x10; sub_main_0010018C(result, data_0012ADF8, k0, k1);
+     }owner = M2C_FIELD(self, u8 **, 0x8A0);
     sub_main_0019C2C8(fromPath, M2C_FIELD(owner, s32 *, 0x7C), owner);
     owner = M2C_FIELD(self, u8 **, 0x8A0);
     sub_main_0019C2C8(toPath, M2C_FIELD(owner, s32 *, 0x7C), owner);
@@ -122,24 +121,28 @@ extern "C" s32 sub_main_004DCB44(u8 *self, u8 *arg1, u8 *out) {
     owner = M2C_FIELD(self, u8 **, 0x8A0);
     sub_main_0019C2E8(toSource, M2C_FIELD(owner, s32 *, 0x7C), owner);
     sub_main_0019CA28(toSource, arg1, 0);
-    if (Convert(fromSource, fromPath) && Convert(toSource, toPath)) {
-        s32 fromHit[14];
-        owner = M2C_FIELD(self, u8 **, 0x8A0);
-        sub_main_0019C2C8(fromHit, M2C_FIELD(owner, s32 *, 0x7C), owner);
-        owner = M2C_FIELD(self, u8 **, 0x8A0);
-        sub_main_0019C2C8(toHit, M2C_FIELD(owner, s32 *, 0x7C), owner);
-        if (sub_main_004DC718(self, fromPath, fromHit) != 0 && sub_main_004DC718(self, toPath, toHit) != 0) {
-            sub_main_0019C2D8(fromHit, &fromPos);
-            sub_main_0019C2D8(toHit, &toPos);
-            if (sub_main_003F4C8C(fromPos.y, toPos.y) == 0 || M2C_FIELD(self, u16 *, 0xE8) == 1) {
-                sub_main_0019C330(arg1, extra);
-                if (sub_main_004DC430(self, arg1, result) != 0) {
-                    sub_00145334(out_l, result, 0x184);
-                    return 1;
-                }
-            }
+    if (!(Convert(fromSource, fromPath)) || !(Convert(toSource, toPath))) {
+        M2C_FIELD(out_l, s32 *, 0xC) = -1;
+        return 0;
+    }
+    s32 fromHit[14];
+    owner = M2C_FIELD(self, u8 **, 0x8A0);
+    sub_main_0019C2C8(fromHit, M2C_FIELD(owner, s32 *, 0x7C), owner);
+    owner = M2C_FIELD(self, u8 **, 0x8A0);
+    sub_main_0019C2C8(toHit, M2C_FIELD(owner, s32 *, 0x7C), owner);
+    if (sub_main_004DC718(self, fromPath, fromHit) == 0 || sub_main_004DC718(self, toPath, toHit) == 0) {
+        M2C_FIELD(out_l, s32 *, 0xC) = -1;
+        return 0;
+    }
+    sub_main_0019C2D8(fromHit, &fromPos);
+    sub_main_0019C2D8(toHit, &toPos);
+    if (sub_main_003F4C8C(fromPos.y, toPos.y) == 0 || M2C_FIELD(self, u16 *, 0xE8) == 1) {
+        sub_main_0019C330(arg1, extra);
+        if (sub_main_004DC430(self, arg1, result) != 0) {
+            sub_00145334(out_l, result, 0x184);
+            return 1;
         }
     }
-    M2C_FIELD(out_l, s32 *, 0xC) = ret;
+    M2C_FIELD(out_l, s32 *, 0xC) = -1;
     return 0;
 }

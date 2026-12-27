@@ -26,12 +26,8 @@ extern "C" uint sub_DllBattle_00078024(u8 *param_1,undefined4 param_2,u8 *param_
 {
     unsigned char cVar2;
     undefined1 uVar3;
-    
     uint uVar5;
     int iVar6;
-    
-    
-    
     cVar2 = *(unsigned char *)(*(int *)(param_1 + 0x10) + 1);
     uVar5 = sub_DllBattle_0007969C(param_1,param_2,*(undefined1 *)(param_3 + 0x19));
     uint r4a0 = sub_DllBattle_000004A0(param_4,0x1b);
@@ -63,7 +59,8 @@ extern "C" uint sub_DllBattle_00078024(u8 *param_1,undefined4 param_2,u8 *param_
                 break;
             }
         }
-        if (iVar8 + iVar6 == 1) {
+        int h0 = iVar8;
+        if (h0 + iVar6 == 1) {
             cVar2 = 0;
         }
     }

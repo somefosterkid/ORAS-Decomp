@@ -82,13 +82,17 @@ typedef s64 M2C_UNK64;
 #define M2C_TAS_B(a) (0)
 
 
-extern "C" s32 sub_00126174(int, int, int);
+extern "C" s32 sub_00126174(u8, int, int);
 extern "C" s32 sub_main_0011F074(u32 a, u32 b, u32 c);
 extern "C" u16 sub_main_004EB37C(u8 *, u32);
 
 
 
 extern "C" s32 sub_main_004EB490(u8 *arg0, u32 arg1) {
+    s32 h8;
+    s32 h2;
+    arg1 = arg1;
+    u8 * h0;
     u32 arg1_c;
     u8 *arg0_c;
     u16 temp_r0;
@@ -104,8 +108,10 @@ extern "C" s32 sub_main_004EB490(u8 *arg0, u32 arg1) {
     }
     if (arg1 == 0 || arg1 > 0x2D1) {
         s32 kept = 0;
-sub_00126174(0, 0, 0);
-        return  kept;
+        s32 h11 = 0;
+        h8 = 0;
+        sub_00126174(h8, h8, h11);
+        return kept;
     }
     if (arg1_c == 0x19) {
         const int &k0 = 0;
@@ -113,7 +119,8 @@ sub_00126174(0, 0, 0);
             var_r0 = 0;
             do {
                 temp_r1 = temp_r0 + 6;
-                if (!(*(arg0_c + (var_r0 * 0x26) + 0x36C + (temp_r0 >> 3)) & (1 << (temp_r0 & 7)))) {
+                h0 = arg0_c + (var_r0 * 0x26) + 0x36C;
+                if (!(*(h0 + (temp_r0 >> 3)) & (1 << (temp_r0 & 7)))) {
                     var_r0 += 1;
                 } else {
                     return 1;
@@ -121,9 +128,17 @@ sub_00126174(0, 0, 0);
             } while (var_r0 < 2U);
             var_r0_2 = 0;
             for (;;) {
-                if (!(*(arg0_c + (var_r0_2 * 0x26) + 0x36C + (temp_r1 >> 3)) & (1 << (temp_r1 & 7)))) {
+                u8 h4 = temp_r1;
+                u8 * h5 = arg0_c;
+                u8 * h9 = h5 + (var_r0_2 * 0x26) + 0x36C;
+                u8 * h15 = h9 + (h4 >> 3);
+                h2 = *(h15);
+                u32 h14 = h2 & (1 << (temp_r1 & 7));
+                if (!(h14)) {
                     var_r0_2 += 1;
-                    if (var_r0_2 >= 2U) {
+                    u32 h7 = var_r0_2;
+                    u32 h12 = h7;
+                    if (h12 >= 2U) {
                         break;
                     }
                 } else {
@@ -132,15 +147,20 @@ sub_00126174(0, 0, 0);
             }
         }
     }
-    temp_r1_2 = arg1_c - 1;
+    u32 h13 = arg1_c;
+    temp_r1_2 = h13 - 1;
     var_r0_3 = 0;
     for (;;) {
         s32 val = 0x6C;
-        if (*(arg0_c + (var_r0_3 * 0x60) + val + (temp_r1_2 >> 3)) & (1 << (temp_r1_2 & 7))) {
+        u32 h1 = (u8)var_r0_3 * 0x60;
+        s32 h6 = (s16)temp_r1_2 & 7;
+        u32 h3 = (u16)(1 << (h6));
+        if (*(arg0_c + (h1) + val + (temp_r1_2 >> 3)) & (h3)) {
             return 1;
         }
         var_r0_3 += 1;
-        if ((u32) var_r0_3 >= 4U) {
+        u32 h10 = var_r0_3;
+        if ((u32) h10 >= 4U) {
             return 0;
         }
     }

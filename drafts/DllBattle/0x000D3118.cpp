@@ -82,36 +82,49 @@ template <class T, class U> static inline T M2C_bitcast(U x) { return sizeof(T) 
 #define M2C_TAS_B(a) (0)
 
 
-extern "C" u8 sub_DllBattle_00001D68(s32);
+extern "C" s8 sub_DllBattle_00001D68(s32);
 
 extern s32 data_DllBattle_00000000;
 
 //! DllBattle:0x000D3118 sub_DllBattle_000D3118
 extern "C" s32 sub_DllBattle_000D3118(u8 *arg0, s32 arg1) {
     u16 var_r4;
-
-    if (!(arg1 != 3)) {
-      var_r4 = 0;
-      goto block_10;
+    s32 h3 = arg1;
+    if (!(h3 != 3)) {
+        var_r4 = 0;
+        goto block_10;
     }
     if (!(arg1 != 1)) {
-      var_r4 = 1;
-      goto block_10;
+        var_r4 = 1;
+        goto block_10;
     }
-    if (!(arg1 != 0)) {
-      var_r4 = 2;
-      goto block_10;
+    s32 h9 = arg1;
+    if (!(h9 != 0)) {
+        var_r4 = 2;
+        goto block_10;
     }
-    if (!(arg1 != 2)) {
-      var_r4 = 3;
-      goto block_11;
+    if (!(h9 != 2)) {
+        var_r4 = 3;
+        goto block_11;
     }
     var_r4 = 6;
 block_10:
-    if ((var_r4 & 0xff) >= 5U) goto block_13;
+    if ((var_r4 & 0xff) >= 5U) {
+        goto block_13;
+    }
 block_11:
-    if (!(M2C_FIELD(((u8 *)&data_DllBattle_00000000 + (M2C_FIELD(arg0, u8 *, 0xD6) * 0x1158) + (M2C_FIELD(arg0, u8 *, 0xD7) * 0x128) + (var_r4 & 0xffff)), u8 *, 1) != sub_DllBattle_00001D68(M2C_FIELD(arg0, s32 *, 0xF0)))) {
-      return 1;
+    s32 h1 = sub_DllBattle_00001D68(M2C_FIELD(arg0, s32 *, 0xF0));
+    u8 h5 = M2C_FIELD(arg0, u8 *, 0xD7);
+    u16 h11 = var_r4;
+    u8 h10 = M2C_FIELD(arg0, u8 *, 0xD6);
+    u16 h6 = h1;
+    s8 h4 = h6;
+    s32 h2 = (u8)h11 & 0xffff;
+    u8 * h7 = (u8 *)&data_DllBattle_00000000 + (h10 * 0x1158);
+    s32 h0 = M2C_FIELD(((h7) + (h5 * 0x128) + (h2)), u8 *, 1);
+    if (!((s8)h4 != h0)) {
+        s32 h8 = 1;
+        return h8;
     }
 block_13:
     return 0;

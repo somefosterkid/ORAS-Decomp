@@ -12,19 +12,22 @@ extern "C" void sub_main_00178848(...);
 //! 0x00178FC0 sub_main_00178FC0
 extern "C" void sub_main_00178FC0(Unk_main_vtable_005D66D0 *param_1,u8 *param_2)
 {
-  u8 *param_2_c2 = param_2;
-  u8 *param_2_c = param_2_c2;
-  Unk_main_vtable_005D66D0 *param_1_c2 = param_1;
-  Unk_main_vtable_005D66D0*param_1_c = param_1_c2;
-  float fVar1;
-  Unk_Tick_00178848 auStack_18;
-  
-  sub_main_00178848(&auStack_18);
-  param_1_c->m_40 = auStack_18;
-  { u8 *sb0 = param_2_c + 0x4; fVar1 = *(float *)(sb0 + 0x4);
-  param_1_c->m_50.x = *(float *)(sb0 + 0x0);
-  param_1_c->m_50.y = fVar1;
-  param_1_c->m_58 = *(uint *)(sb0 + 0x8); }
-  return;
+    u8 *param_2_c2 = param_2;
+    u8 *param_2_c = param_2_c2;
+    Unk_main_vtable_005D66D0 *param_1_c2 = param_1;
+    Unk_main_vtable_005D66D0*param_1_c = param_1_c2;
+    float fVar1;
+    Unk_Tick_00178848 auStack_18;
+    sub_main_00178848(&auStack_18);
+    param_1_c->m_40 = auStack_18;
+    {
+        u8 * h1 = param_2_c + 0x4;
+        fVar1 = *(float *)(h1 + 0x4);
+        param_1_c->m_50.x = *(float *)(h1 + 0x0);
+        param_1_c->m_50.y = fVar1;
+        uint h0 = *(uint *)(h1 + 0x8);
+        param_1_c->m_58 = h0;
+    }
+    return;
 }
 

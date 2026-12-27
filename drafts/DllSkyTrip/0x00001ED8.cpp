@@ -112,16 +112,22 @@ extern "C" void sub_DllSkyTrip_00001ED8(u8 *arg0, u8 *arg1, s32 arg2) {
     u8 *temp_r6;
     sp0 = -1.0f;
     temp_r0 = sub_DllSkyTrip_000002C0(&sp0, 1, arg2, 30.0f);
-    { s32 arg3_2 = 0; var_s16 = M2C_FIELD(((u8 *)&data_DllSkyTrip_0000DCC0 + (temp_r0 * 4)), f32 *, arg3_2); }
+    {
+        u32 h3 = temp_r0 * 4;
+        s32 arg3_2 = 0;
+        var_s16 = M2C_FIELD(((u8 *)&data_DllSkyTrip_0000DCC0 + (h3)), f32 *, arg3_2);
+    }
     if ((temp_r0 >= 5U) && (temp_r0 != 9)) {
         var_s16 += sp0;
     }
-    temp_r0_2 = M2C_FIELD(arg0, u8 ***, 8);
+    u8 ** h2 = M2C_FIELD(arg0, u8 ***, 8);
+    temp_r0_2 = h2;
     f32 whole = (f32) (s32) var_s16;
     M2C_FIELD(*temp_r0_2, s32 (**)(u8 **, s32, f32), 0xCC)(temp_r0_2, 1, (f32) (s32) var_s16);
     var_r5 = 0;
     while ((u32) M2C_FIELD(arg0, u32 *, 0x24) > var_r5) {
-        temp_r0_3 = M2C_FIELD((M2C_FIELD(arg0, s32 *, 0x20) + (var_r5 * 4)), u8 ***, 0);
+        u32 h4 = M2C_FIELD(arg0, s32 *, 0x20);
+        temp_r0_3 = M2C_FIELD((h4 + (var_r5 * 4)), u8 ***, 0);
         M2C_FIELD(*temp_r0_3, s32 (**)(u8 **, f32), 0x38)(temp_r0_3, var_s16);
         var_r5 += 1;
     }
@@ -146,9 +152,10 @@ extern "C" void sub_DllSkyTrip_00001ED8(u8 *arg0, u8 *arg1, s32 arg2) {
         M2C_FIELD(*temp_r0_5, s32 (**)(u8 **, s32, s32, f32 *), 0x50)(temp_r0_5, M2C_FIELD(temp_r6, s32 *, 0x28), 0, &sp8[0]);
         var_r5_2 += 1;
     } while (var_r5_2 < 3U);
+    f32 h5 = 0.0f;
     sp8[0] = 0.0f;
     sp8[1] = 0.0f;
-    sp8[2] = 0.0f;
+    sp8[2] = h5;
     sp8[3] = 1.0f;
     temp_r0_6 = M2C_FIELD(arg0, u8 ***, 8);
     f32 rest = 1.0f - var_s16_2;
@@ -162,17 +169,19 @@ extern "C" void sub_DllSkyTrip_00001ED8(u8 *arg0, u8 *arg1, s32 arg2) {
     temp_s1 = M2C_FIELD(&data_DllSkyTrip_00011448, f32 *, 4) - temp_s1;
     {
         f32 fma0 = temp_s0 * temp_s0;
-        var_s16_3 = (sqrtf((fma0) + (temp_s1 * temp_s1)) - 1000.0f) * 0.001f;
+        f32 h0 = sqrtf((fma0) + (temp_s1 * temp_s1)) - 1000.0f;
+        var_s16_3 = (h0) * 0.001f;
     }
+    f32 h1 = h5;
     f32 one = 1.0f;
     if (var_s16_3 >= one) {
         var_s16_3 = 1.0f;
-    } else if (!(var_s16_3 > 0.0f)) {
-        var_s16_3 = 0.0f;
+    } else if (!(var_s16_3 > h5)) {
+        var_s16_3 = h5;
     }
-    sp8[0] = 0.0f;
-    sp8[1] = 0.0f;
-    sp8[2] = 0.0f;
+    sp8[0] = h1;
+    sp8[1] = h1;
+    sp8[2] = h1;
     sp8[3] = 1.0f;
     temp_r0_8 = M2C_FIELD(arg0, u8 ***, 8);
     M2C_FIELD(*temp_r0_8, s32 (**)(u8 **, s32, s32, f32 *), 0x54)(temp_r0_8, M2C_FIELD(arg0, s32 *, 0x38), 0, &sp8[0]);

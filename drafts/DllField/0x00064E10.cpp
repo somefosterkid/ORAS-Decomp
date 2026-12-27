@@ -54,25 +54,29 @@ extern "C" s32 sub_DllField_00064E10(Unk_DllField_00064E10_Self *self, Unk_DllFi
     sub_DllField_00002EC8(self_in_2->m_C, &velocity);
     Unk_DllField_00064E10_Self * self_in = self;
     f32 speed = Length(velocity);
-    u32 hit = sub_DllField_00075C1C(rec, self->m_C);
+    FieldMoveActor * h2 = self->m_C;
+    u32 hit = sub_DllField_00075C1C(rec, h2);
     FieldMoveActor *actor = self_in->m_C;
     if (rec->m_0 != 9 && sub_DllField_00000E80(actor, 0x04000000)) {
         sub_DllField_000038B8(actor, &mtx);
         sub_DllField_0008FA40(&mtx, &mtx);
         sub_DllField_00000B80(&dir, &mtx, &rec->m_8);
     } else {
-        dir = rec->m_8;
+        Vec3 h1 = rec->m_8;
+        dir = h1;
     }
     void *state = sub_DllField_00000C00(self_in->m_C);
     if (rec->m_0 == 9) {
-        if (self_in->m_18 == 0xD) {
-            return CheckHit(self_in, rec, arg2_in);
+        Unk_DllField_00064E10_Self * h3 = self_in;
+        if (h3->m_18 == 0xD) {
+            return CheckHit(h3, rec, arg2_in);
         }
         if (Length(velocity) > 0.0f) {
             if (sub_DllField_000038E0(state)) {
                 return 1;
             }
-            return 0xA;
+            s32 h4 = 0xA;
+            return h4;
         }
         return CheckHit(self_in, rec, arg2_in);
     } else {
@@ -104,7 +108,8 @@ extern "C" s32 sub_DllField_00064E10(Unk_DllField_00064E10_Self *self, Unk_DllFi
         if (kind <= 1) {
             Vec3 pos;
             sub_DllField_000038E8(self_in->m_C, &pos);
-            f32 dot = pos.x * dir.x + pos.y * dir.y + pos.z * dir.z;
+            f32 h0 = dir.z;
+            f32 dot = pos.x * dir.x + pos.y * dir.y + pos.z * h0;
             if (kind == 1 || dot <= sub_DllField_00001728(9.95555592f)) {
                 if (speed >= 2.5f) {
                     result = 0xB;

@@ -301,10 +301,11 @@ extern "C" void sub_DllBattle_0004CA54(Unk_DllBattle_4DE0C *self) {
             }
             break;
         case 0:
+            u8 * h1 = self->m_7c;
             if (self->m_34) {
                 u32 last = self->m_34 - 1;
                 self->m_7c[self->m_26[last].m_0] = 0;
-                self->m_7c[self->m_26[last].m_1] = 0;
+                h1[self->m_26[last].m_1] = 0;
                 Undo(self);
                 sub_DllBattle_0005A438(self);
                 self->m_73 = 1;
@@ -365,7 +366,8 @@ extern "C" void sub_DllBattle_0004CA54(Unk_DllBattle_4DE0C *self) {
         case 1:
             self->m_73 = 3;
             self->m_50 = self->m_5c;
-            self->m_74 = sub_DllBattle_0005A1A8(self, self->m_74);
+            s32 h0 = self->m_74;
+            self->m_74 = sub_DllBattle_0005A1A8(self, h0);
             self->m_71 = 0;
             sub_DllBattle_0005A2D8(self);
             break;
@@ -484,21 +486,22 @@ extern "C" void sub_DllBattle_0004CA54(Unk_DllBattle_4DE0C *self) {
         }
         break;
     case 7:
-        switch (GetResult(self->m_6c)) {
+        Unk_DllBattle_4DE0C * h2 = self;
+        switch (GetResult(h2->m_6c)) {
         case 0:
-            Choose(self, 0);
+            Choose(h2, 0);
             break;
         case 2:
-            Choose(self, 1);
+            Choose(h2, 1);
             break;
         case 1:
-            Choose(self, 2);
+            Choose(h2, 2);
             break;
         case 3:
-            self->m_73 = 2;
-            self->m_50 = self->m_58;
+            h2->m_73 = 2;
+            h2->m_50 = h2->m_58;
             {
-                Part_sub_DllBattle_0004CA54_r(self);
+                Part_sub_DllBattle_0004CA54_r(h2);
             }
             break;
         }

@@ -100,7 +100,8 @@ extern "C" s32 sub_DllField_000CF6EC(u8 *arg0) {
     void *temp_r6 = sub_DllField_000005C8(M2C_FIELD(puVar4, void **, 0x38));
     (**temp_r4)(&sp10[0], temp_r4);
     CopyBlockTo<s32, 4>((s32 *)&rec_0, (const s32 *)&sp10[0]);
-    if (sub_DllField_00000768(temp_r6, &rec_0) != 0) {
+    if (sub_DllField_00000768(temp_r6, &rec_0) == 0) {
+    } else {
         sub_DllField_0006C7D0(&M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x48), u8 *, 0xE0), 0);
         return 0xB;
     }
@@ -111,7 +112,10 @@ extern "C" s32 sub_DllField_000CF6EC(u8 *arg0) {
     u8 flag = (u8)zero;
     u32 idx = zero;
     do {
-        sub_DllField_0006D1EC(arg0, M2C_FIELD(arg0, u8 **, 0x74), tbl[idx], flag);
+        u8 * arg2_0 = arg0;
+        u8 * arg3_0 = arg2_0;
+        u8 arg3_3 = flag;
+        sub_DllField_0006D1EC(arg3_0, M2C_FIELD(arg0, u8 **, 0x74), tbl[idx], arg3_3);
         idx += 1;
     } while (idx < 4);
     M2C_FIELD(arg0, u8 *, 0x9C) = flag;

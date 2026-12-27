@@ -86,15 +86,14 @@ typedef s64 M2C_UNK64;
 extern f32 data_005A4310;
 
 //! 0x003EFA7C sub_main_003EFA7C
+static __forceinline f32 Value1(f32 x14_1, f32 y_1, f32 val_1) { f32 r = x14_1 + y_1 + val_1; return r; }
 extern "C" s32 sub_main_003EFA7C(u8 *arg0) {
     if (M2C_FIELD(arg0, u16 *, 0) == 1) {
+        f32 arg1_2 = M2C_FIELD(arg0, f32 *, 0x1C);
         f32 x14 = M2C_FIELD(arg0, f32 *, 0x14);
         f32 y = M2C_FIELD(arg0, f32 *, 0x18);
-        f32 a = x14 + y + M2C_FIELD(arg0, f32 *, 0x1C);
-        if (!(fabsf(a - 3.0f) > data_005A4310)) {
-            return 1;
-        }
-        if (!(fabsf(((f32) ((M2C_FIELD(arg0, f32 *, 0x20)) + ((f32 *)(arg0 + 0x24))[0] + ((f32 *)(arg0 + 0x24))[1])) - 3.0f) > data_005A4310)) {
+        f32 a = Value1(x14, y, arg1_2);
+        if (!(fabsf(a - 3.0f) > data_005A4310) || !(fabsf(((f32) ((M2C_FIELD(arg0, f32 *, 0x20)) + ((f32 *)(arg0 + 0x24))[0] + ((f32 *)(arg0 + 0x24))[1])) - 3.0f) > data_005A4310)) {
             return 1;
         }
     }

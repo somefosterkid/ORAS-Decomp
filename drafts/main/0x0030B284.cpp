@@ -2,10 +2,12 @@
 //! 0x0030B284 sub_main_0030B284
 #include "code_CurveAnim.h"
 extern "C" void sub_main_0030B284(const CurveAnimVec3* a, CurveTarget* o, u32 arg, f32 frame, f32 weight) {
-    f32 f;
+    CurveVec3* out;
     s32 k;
     f32 sc;
+    f32 t;
     const f32* base = static_cast<const f32*>(o->GetBuffer(10));
+    f32 f;
     f32 defScale = 1.0f;
     const f32* scales = 0;
     if (!(o->m_D1[11])) {
@@ -16,11 +18,11 @@ extern "C" void sub_main_0030B284(const CurveAnimVec3* a, CurveTarget* o, u32 ar
         scales = static_cast<const f32*>(o->GetBuffer(11));
     }
     const CurveAnimVec3* a_in = a;
-    s32 frames = 0;
     s32 stride = 0;
+    s32 frames = 0;
     CurveVec3 def = a_in->m_10;
     const s8* flags = 0;
-    CurveVec3* out = static_cast<CurveVec3*>(o->GetBuffer(a_in->m_08));
+    out = static_cast<CurveVec3*>(o->GetBuffer(a_in->m_08));
     const CurveKeyData* c = CurveOffsetPtr<CurveKeyData>(a_in->m_0C);
     const f32* keys = 0;
     if (c) {
@@ -31,11 +33,12 @@ extern "C" void sub_main_0030B284(const CurveAnimVec3* a, CurveTarget* o, u32 ar
     }
     s32 end = o->m_1A6 + 1;
     for (u32 i = o->m_1A4; i < end; ++i) {
+        CurveRef ref;
+        CurveVec3 * out_c = out;
         f32 vz = def.z;
         f32 vy = def.y;
-        f32 vx = def.x;
-        CurveRef ref;
         ref.m_00 = CurveOffsetPtr<u8>(c->m_04);
+        f32 vx = def.x;
         f32 b = base[i];
         sc = CurveFetch(scales, i, defScale);
         f = sub_main_004B94F0(&ref, i, arg, b, sc, frame);
@@ -45,10 +48,10 @@ extern "C" void sub_main_0030B284(const CurveAnimVec3* a, CurveTarget* o, u32 ar
         if (f >= (f32)frames) {
             f = (f32)frames - 1.0f;
         }
-        CurveVec3 * out_c = out;
         k = (s32)f;
+        f32 h0 = (f32)k;
         s32 pos = k * stride;
-        f32 t = f - (f32)k;
+        t = f - h0;
         s8 lerp = t != 0.0f;
         if (flags[0]) {
             vx = keys[pos++];

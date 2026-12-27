@@ -34,21 +34,26 @@ static __forceinline u32 *Push(u32 *p, u32 *last, u32 value)
 }
 extern "C" void sub_DllField_000A9B98(FieldMsgOwner *self, FieldMsgEntry *entry) {
     FieldMsgMon *mon = &entry->m_30;
+    FieldMsgContext * h2 = self->m_10;
     u8 v_2d = entry->m_2d;
-    void *h = self->m_10->m_d0;
+    void *h = h2->m_d0;
     sub_DllField_00073D18(self, h, 0, entry->m_10, v_2d);
     sub_DllField_00002C88(h, 1, mon->m_0);
     SetText(h, 2, mon->m_2, mon->m_1e, self->m_10->m_4->m_4->vf13());
+    s32 h5 = 9999;
     u16 value = mon->m_1c;
-    if (value > 9999) {
+    s32 h1 = 0;
+    if (value > (u32)h5) {
         value = 9999;
     }
     sub_DllField_00001030(h, 3, value, 4, 0, 1);
     u32 *first = self->m_6c;
     u32 *last = &self->m_6c[31];
-    u32 * r_ = Push(first, last, 0x34);
-    u32 *second = r_;
-    u32 *third = Push(second, last, data_DllField_000FB9F4[mon->m_2[0] % 7]);
-    u32 *fourth = Push(r_, last, 0x3c);
-    Push(fourth, last, 0x3d);
+    u32 * h4 = Push(first, last, 0x34);
+    u32 *second = h4;
+    u32 *third = Push(second, last, data_DllField_000FB9F4[mon->m_2[h1] % 7]);
+    u32 * h6 = last;
+    u32 *fourth = Push(h4, h6, 0x3c);
+    u32 * h3 = h6;
+    Push(fourth, h3, 0x3d);
 }

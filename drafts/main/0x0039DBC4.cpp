@@ -32,8 +32,7 @@ static inline Unk_main_0039DE78Obj *FindByMask_0039DBC4(Unk_RegistryFileNode *no
     }
     return file;
 }
-static inline bool Resolve_0039DBC4(Unk_main_0039DE78Obj *obj, Unk_main_00395220Env *env, Unk_main_0039DE78Obj *shader,
-                                    u32 flags) {
+static inline bool Resolve_0039DBC4(Unk_main_0039DE78Obj *obj, u32 flags, Unk_main_00395220Env *env, Unk_main_0039DE78Obj *shader) {
     if (shader) {
         if (!obj->m_28) {
             obj->m_24 = Setup_0039DBC4(obj->m_20, env, *obj->m_20);
@@ -77,13 +76,14 @@ static inline bool Resolve_0039DBC4(Unk_main_0039DE78Obj *obj, Unk_main_00395220
         }
         for (u32 i = 0; i < 8; ++i) {
             u32 mask = data_005A48E0[i];
-            if (mask & flags) {
-                Unk_main_0039DE78Obj *file = FindByMask_0039DBC4(data_0062F82C->m_fileNodes, mask);
-                if (file) {
-                    obj->m_24 = Setup_0039DBC4(obj->m_20, env, *file->m_20);
-                    if (!obj->m_24.IsFailure()) {
-                        return true;
-                    }
+            if (!(mask & flags)) {
+                continue;
+            }
+            Unk_main_0039DE78Obj *file = FindByMask_0039DBC4(data_0062F82C->m_fileNodes, mask);
+            if (file) {
+                obj->m_24 = Setup_0039DBC4(obj->m_20, env, *file->m_20);
+                if (!obj->m_24.IsFailure()) {
+                    return true;
                 }
             }
         }
@@ -91,13 +91,13 @@ static inline bool Resolve_0039DBC4(Unk_main_0039DE78Obj *obj, Unk_main_00395220
     return false;
 }
 
-extern "C" s8 sub_main_0039DBC4(Unk_main_0039DE78Obj *obj, Unk_main_00395220Env *env, Unk_main_0039DE78Obj *shader,
-                                u32 flags) {
-    if (obj->m_29) {
+extern "C" s8 sub_main_0039DBC4(Unk_main_0039DE78Obj * shader, Unk_main_00395220Env * env, Unk_main_0039DE78Obj * obj, u32 flags) {
+    if (!(obj->m_29)) {
+        if (!Resolve_0039DBC4(obj, flags, env, shader)) {
+            obj->m_29 = 1;
+        }
+    } else {
         return obj->m_29;
-    }
-    if (!Resolve_0039DBC4(obj, env, shader, flags)) {
-        obj->m_29 = 1;
     }
     return obj->m_29;
 }

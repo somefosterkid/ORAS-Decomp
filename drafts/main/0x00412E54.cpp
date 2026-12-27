@@ -11,12 +11,12 @@ typedef u8 byte; typedef u16 ushort; typedef u32 uint; typedef u32 ulong; typede
 typedef int code(...);   // a function Ghidra could not type: called with whatever the call passes
 typedef unsigned long long ulonglong; typedef long long longlong; typedef unsigned long long undefined8;
 extern "C" short * sub_main_001003CC(...);
-extern "C" int sub_main_00414F90(short *, int, Unk_main_vtable_005DD974 *, int);
+extern "C" int sub_main_00414F90(short *, int, u32 *, int);
 extern "C" int sub_main_004E693C(int, int, int);
 extern "C" int sub_main_004E6B10(int, int, int);
 extern "C" int sub_main_004E6BD8(int, int, int);
 static __forceinline int Call1(const undefined4 &a0, const s32 &a1, const int &a2) { return sub_main_004E693C(a0, a1, a2); }
-extern "C" int sub_main_00412E54(int param_1,int param_2,Unk_main_vtable_005DD974 *param_3,undefined4 param_4,int extra)
+extern "C" int sub_main_00412E54(int param_1,int param_2, u32 *param_3,undefined4 param_4,int extra)
 {
     int iVar1;
     int iVar2;

@@ -17,6 +17,9 @@ extern "C" int sub_main_004DA438(...);
 extern "C" int sub_main_004DB1D8(...);
 extern "C" int sub_main_004DB984(...);
 extern "C" undefined4 sub_main_004DAAF8(Unk_main_vtable_005DF43C *param_1,Unk_main_flow_003C8BC4_A1 *param_2, float *param_3,Unk_main_flow_003C8BC4_A1 *param_4) {
+    u32 h1;
+    s32 h6 = 0xffff;
+    float * h4 = param_3;
     int iVar1;
     int iVar2;
     uint *puVar3;
@@ -34,35 +37,39 @@ extern "C" undefined4 sub_main_004DAAF8(Unk_main_vtable_005DF43C *param_1,Unk_ma
     undefined4 *apuStack_60 [2];
     Vec3 vs_fStack_4c;
     uint auStack_3c [4];
+    undefined4 * h2 = (undefined4 *)0x0;
     fStack_58 = *param_3;
     fStack_50 = param_3[2];
-    puStack_64 = (undefined4 *)0x0;
-    fStack_54 = param_3[1];
+    puStack_64 = h2;
+    float h0 = h4[4];
+    fStack_54 = h0;
     fStack_50 = 0;
     auStack_3c[0] = 0;
     vs_fStack_4c.x = 0.0;
     vs_fStack_4c.y = 0.0;
     vs_fStack_4c.z = 0.0;
-    uVar7 = 0xffff;
+    uVar7 = h6;
     if (param_4 != (Unk_main_flow_003C8BC4_A1 *)0x0) {
         iVar1 = sub_main_004D7A00((Unk_main_vtable_005DEDE0 *)param_1,param_4,((uint *)&puStack_64), (uint *)apuStack_60,auStack_3c);
         pvVar4 = xo_r2;
+        u32 h5 = *(uint *)(auStack_3c[0] + 4) + 4;
         if (iVar1 == 0) {
             puStack_64 = (undefined4 *)0x0;
             apuStack_60[0] = (undefined4 *)0x0;
         } else {
-            vs_fStack_4c.Set(fStack_58 - *(float *)(auStack_3c[0] + 8), fStack_54 - *(float *)(auStack_3c[0] + 0xc), fStack_50 - *(float *)(auStack_3c[0] + 0x10));
+            vs_fStack_4c.Set(fStack_58 - *(float *)(auStack_3c[0] + 8), fStack_54 - *(float *)(auStack_3c[0] + 0xc), fStack_50 - *(float *)(auStack_3c[0] + 0x4));
             if (puStack_64 == (undefined4 *)0x0) {
-                if (apuStack_60[0] == (undefined4 *)0x0) {
+                undefined4 * h7 = apuStack_60[0];
+                if (h7 == (undefined4 *)0x0) {
                     goto LAB_004daa10;
                 }
-                iVar1 = sub_main_004DB984(param_1,param_2,&vs_fStack_4c.x,apuStack_60[0],0,(float *)0x0);
+                iVar1 = sub_main_004DB984(param_1,param_2,&vs_fStack_4c.x,h7,0,(float *)0x0);
                 pvVar4 = xo_r2_01;
                 if (iVar1 != 0) {
                     return 1;
                 }
             } else {
-                iVar1 = sub_main_004DA438(param_1,param_2,&vs_fStack_4c.x,puStack_64,*(float *)(*(uint *)(auStack_3c[0] + 4) + 4),1);
+                iVar1 = sub_main_004DA438(param_1,param_2,&vs_fStack_4c.x,puStack_64,*(float *)(h5),1);
                 pvVar4 = xo_r2_00;
 LAB_004daa10:
                 if (iVar1 != 0) {
@@ -70,14 +77,16 @@ LAB_004daa10:
                 }
             }
         }
+        h1 = param_4->m_0 >> 0x10;
         uVar5 = param_1->field_4;
         if (0 < (int)uVar5) {
         }
-        uVar7 = param_4->m_0 >> 0x10;
+        uVar7 = h1;
         iVar1 = 0;
         if (0 < (int)uVar5) {
             do {
-                puVar3 = *(uint **)((int)(param_1->field_8) + iVar1 * 0x14 + 4);
+                uint ** h3 = (uint **)((int)(param_1->field_8) + iVar1 * 0x14 + 4);
+                puVar3 = *h3;
                 if ((puVar3 != (uint *)0x0) && (*puVar3 == uVar7)) {
                     iVar1 = sub_main_004DB1D8(param_1,param_2,&fStack_58,(int)((int)(param_1->field_8) + iVar1 * 0x14), (int)puStack_64,(int)apuStack_60[0]);
                     if (iVar1 != 0) {

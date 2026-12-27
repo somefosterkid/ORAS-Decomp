@@ -118,6 +118,10 @@ extern "C" s32 sub_DllBag_0000CA88(u8 *);
 
 
 
+static inline s32 Finish(bool *done, bool flag, s32 next) {
+    *done = flag;
+    return next;
+}
 extern "C" s32 sub_DllBag_00010CE0(u8 *arg0) {
     u8 **p8 = (u8 **)(arg0 + 8);
     s32 temp_r0;
@@ -198,10 +202,5 @@ extern "C" s32 sub_DllBag_00010CE0(u8 *arg0) {
         s32 *at_3 = &M2C_FIELD(arg0, s32 *, 0x44);
         *at_3 = 0x46;
     }
-    s32 kept = 4;
-    {
-        s8 *at = &M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x58), s8 *, 0x2C);
-        *at = 1;
-    }
-    return kept;
+    return Finish(&M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x58), bool *, 0x2C), true, 4);
 }

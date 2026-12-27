@@ -83,36 +83,37 @@ template <class T, class U> static inline T M2C_bitcast(U x) { return sizeof(T) 
 #define M2C_TAS_B(a) (0)
 
 
-extern "C" u32 sub_main_005797E0(s32, s32, int);
+extern "C" u32 sub_main_005797E0(s16, s32, s8);
 
 extern "C" u32 sub_main_00579798(s32 arg0, s32 arg1) {
     s32 temp_r2;
-    u32 temp_ip;
+    bool temp_ip;
     u32 temp_r2_2;
     u32 var_r0;
     u32 var_r3;
-
     temp_r2 = arg0 >> 0x17;
     var_r3 = arg0 << 8;
     if (temp_r2 != 0) {
         var_r3 |= 0x80000000;
     }
-    if (temp_r2 >= 0) {
+    if ((u8)temp_r2 >= 0) {
         temp_r2_2 = 0xBE - temp_r2;
-        if ((s32)((s64) temp_r2_2) < (s32)0) {
-            return sub_main_005797E0(arg0, arg1, temp_r2_2);
+        if (!((s32)((s64) temp_r2_2) < (s32)0)) {
+            u32 h1 = temp_r2_2 - 0x20;
+            temp_ip = h1;
+            if ((s32)((s64) temp_ip) >= (s32)0) {
+                var_r0 = var_r3 >> temp_ip;
+            } else {
+                var_r0 = var_r3 << (0x20 - temp_r2_2);
+            }
+            return (s8)var_r0;
         }
-        temp_ip = temp_r2_2 - 0x20;
-        if ((s32)((s64) temp_ip) >= (s32)0) {
-            var_r0 = var_r3 >> temp_ip;
-        } else {
-            var_r0 = var_r3 << (0x20 - temp_r2_2);
-        }
-        return var_r0;
+        return sub_main_005797E0(arg0, arg1, temp_r2_2);
     }
     u32 dbl = (u32) arg0 << 1;
+    u32 h0 = (u32) temp_r2;
     if (dbl >= 0x7F000000U) {
-        return sub_main_005797E0(arg0, arg1, (u32) temp_r2);
+        return sub_main_005797E0(arg0, arg1, h0);
     }
     return 0U;
 }

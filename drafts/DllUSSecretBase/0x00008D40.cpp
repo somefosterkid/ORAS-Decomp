@@ -76,22 +76,22 @@ static inline u8 GetKind(Unk_DllUSSecretBase_vtable_00012344 *p)
 //! DllUSSecretBase:0x00008D40 sub_DllUSSecretBase_00008D40
 extern "C" void sub_DllUSSecretBase_00008D40(Unk_DllUSSecretBase_vtable_00012344 *param_1)
 {
-    Unk_DllUSSecretBase_vtable_00012344*param_1_c = param_1;
-    u8 cVar1;
     int iVar3;
-    float fVar4;
-    float fVar5;
+    u8 cVar1;
     float fVar7;
+    
+    float fVar5;
+    float fVar10;
+    float fVar4;
     float fVar8;
     float fVar9;
     int iVar6;
-    float fVar10;
     Unk_Rec10_DllUSSecretBase_00000188 rec_18;
-    switch (GetKind(param_1_c)) {
+    switch (GetKind(param_1)) {
     case 0:
     case 2:
     case 3:
-        if (sub_DllUSSecretBase_00000440(param_1_c->m_4) == 0) {
+        if (sub_DllUSSecretBase_00000440(param_1->m_4) == 0) {
             sub_DllUSSecretBase_000001B0(0, 0, 0);
             return;
         }
@@ -100,7 +100,7 @@ extern "C" void sub_DllUSSecretBase_00008D40(Unk_DllUSSecretBase_vtable_00012344
     case 5:
     case 6:
     case 7:
-        if (sub_DllUSSecretBase_00000448(param_1_c->m_4) == 0) {
+        if (sub_DllUSSecretBase_00000448(param_1->m_4) == 0) {
             sub_DllUSSecretBase_000001B0(0, 0, 0);
             return;
         }
@@ -111,37 +111,46 @@ extern "C" void sub_DllUSSecretBase_00008D40(Unk_DllUSSecretBase_vtable_00012344
         sub_DllUSSecretBase_000001B0(0, 0, 0);
         return;
     }
-    sub_DllUSSecretBase_00000188(((u16) (param_1_c->m_4)), rec_18.m_0);
-    fVar10 = (float)(u32)((uint)rec_18.m_0[0]);
-    fVar5 = (float)(u32)((uint)param_1_c->m_34);
-    fVar4 = (float)(u32)((uint)param_1_c->m_36);
-    fVar7 = (float)(u32)((uint)rec_18.m_8);
-    f32 sum_x = fVar4 + fVar7 * 0.5f;
-    f32 sum_y = fVar5 + 0.5f * fVar10;
-    if (!(param_1_c->m_18 < 8)) {
-        sub_DllUSSecretBase_000001B0(0, 0, 0);
+    sub_DllUSSecretBase_00000188(((u16) (param_1->m_4)), rec_18.m_0);
+    float h2 = (float)(u32)((uint)param_1->m_34);
+    u16 h9 = rec_18.m_0[0];
+    fVar10 = (float)(u32)((uint)h9);
+    f32 h5 = 0.5f;
+    u16 h7 = param_1->m_36;
+    u16* p_83 = &rec_18.m_8;
+    uint h0 = (uint)(*p_83);
+    fVar4 = (float)(u32)((uint)h7);
+    fVar5 = h2;
+    fVar7 = (float)(u32)(h0);
+    f32 sum_x = fVar4 + fVar7 * h5;
+    f32 h3 = 0.5f;
+    f32 sum_y = fVar5 + fVar10 * h3;
+    if (!(param_1->m_18 < 8)) {
+        sub_DllUSSecretBase_000001B0(0, (s8)0, 0);
     } else {
-        if ((cVar1 = data_DllUSSecretBase_0001100E[param_1_c->m_18]) == 2 || cVar1 == 3) {
-            fVar8 = (float)(u32)((uint)rec_18.m_8);
-            float fVar8_t78 = fVar8;
-            iVar6 = (int)((fVar5 + 0.5f * fVar10) - fVar8_t78 * 0.5f);
+        f32 h10 = fVar4 + fVar7 * h3;
+        if ((cVar1 = data_DllUSSecretBase_0001100E[param_1->m_18]) == 2 || cVar1 == 3) {
+            fVar8 = (float)(u32)((uint)(*p_83));
+            int h4 = (int)((fVar5 + fVar10 * h3) - fVar8 * h3);
+            iVar6 = h4;
             fVar9 = (float)(u32)((uint)rec_18.m_0[0]);
-            iVar3 = (int)((fVar4 + fVar7 * 0.5f) - fVar9 * 0.5f);
+            iVar3 = (int)((h10) - fVar9 * h3);
             if (!(0 <= iVar6 && 0 <= iVar3)) {
                 sub_DllUSSecretBase_000001B0(0, 0, 0);
                 return;
             }
-            param_1_c->m_3a = (ushort)iVar6;
-            param_1_c->m_3c = (ushort)(s32)iVar3;
-            param_1_c->m_3e = rec_18.m_8;
-            param_1_c->m_40 = rec_18.m_0[0];
+            ushort h8 = (ushort)iVar6;
+            param_1->m_3a = h8;
+            param_1->m_3c = (ushort)(s32)iVar3;
+            param_1->m_3e = rec_18.m_8;
+            param_1->m_40 = rec_18.m_0[0];
             return;
         }
     }
-    param_1_c->m_3a = param_1_c->m_34;
-    param_1_c->m_3c = param_1_c->m_36;
-    param_1_c->m_3e = rec_18.m_0[0];
-    param_1_c->m_40 = rec_18.m_8;
+    param_1->m_3a = param_1->m_34;
+    param_1->m_3c = param_1->m_36;
+    param_1->m_3e = rec_18.m_0[0];
+    param_1->m_40 = rec_18.m_8;
     return;
     sub_DllUSSecretBase_000001B0(0, 0, 0);
     return;

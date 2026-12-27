@@ -64,7 +64,7 @@ extern "C" s32 sub_DllBox_0000E314(Unk_DllBoxMenu *self, s32 state) {
         {
             sub_DllBox_00010FFC(view->m_00, view->m_08, cursor->m_1e, 0);
             Unk_DllBoxMenuView *v = self->m_50;
-            self->m_04.m_3c = 0x33;
+            int const &c0 = 0x33; self->m_04.m_3c = c0;
             v->m_558 = 0;
             s32 done = 0xC;
             return done;
@@ -180,8 +180,8 @@ extern "C" s32 sub_DllBox_0000E314(Unk_DllBoxMenu *self, s32 state) {
         }
     case 3:
         sub_DllBox_00010D08(self);
-        const s32 &k_3 = 0x6B;
         const s32 &k_4 = 1;
+        const s32 &k_3 = 0x6B;
         StartFade(self, k_3, k_4);
         return 2;
     }

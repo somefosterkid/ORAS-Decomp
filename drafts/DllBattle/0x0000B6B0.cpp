@@ -69,11 +69,11 @@ extern "C" s32 sub_DllBattle_0000B6B0(BtlClientProc *p, s32 *seq) {
     }
     switch (sub_DllBattle_0007B7C4(p->m_c8)) {
     case 3:
-        if (!(p->m_c->m_a0 & 7)) {
+        if (p->m_c->m_a0 & 7) {
+            sub_DllBattle_0007B610(p->m_c8);
+        } else {
             SetState(p, data_DllBattle_000DB258.m_fn[47]);
             break;
-        } else {
-            sub_DllBattle_0007B610(p->m_c8);
         }
         *seq = 7;
         break;

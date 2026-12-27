@@ -49,8 +49,6 @@ template <class T, class U> static inline T M2C_bitcast(U x) { return sizeof(T) 
 #define M2C_PREFETCH(addr) (0)
 #define M2C_PREFETCH_STORE(addr) (0)
 
-static inline u32 M2C_ror(u32 x, u32 s) { return (x >> (s & 31)) | (x << ((32 - s) & 31)); }
-static inline u32 M2C_rev16(u32 x) { return ((x >> 8) & 0x00FF00FFU) | ((x << 8) & 0xFF00FF00U); }
 #define GLUE_F64(a, b) (0.0)
 #define MULT_HI(a, b) ((s32) (((s64) (s32) (a) * (s32) (b)) >> 32))
 #define MULTU_HI(a, b) ((u32) (((u64) (u32) (a) * (u32) (b)) >> 32))
@@ -153,9 +151,7 @@ block_5:
         if (nw::ut::CheckFlag<u32>(M2C_FIELD(arg4_self, s32 *, 0x3C), 0x200U)) {
             goto block_11;
         }
-        M2C_FIELD(arg2, f32 *, 0) = (f32) (M2C_FIELD(arg4_self, f32 *, 0x30) * M2C_FIELD(arg3_c, f32 *, 0x30));
-        M2C_FIELD(arg2, f32 *, 4) = (f32) (M2C_FIELD(arg4_self, f32 *, 0x34) * M2C_FIELD(arg3_c, f32 *, 0x34));
-        M2C_FIELD(arg2, f32 *, 8) = (f32) (M2C_FIELD(arg4_self, f32 *, 0x38) * M2C_FIELD(arg3_c, f32 *, 0x38));
+        { f32 *rt_1 = &M2C_FIELD(arg2, f32 *, 0); rt_1[0] = (f32) (M2C_FIELD(arg4_self, f32 *, 0x30) * M2C_FIELD(arg3_c, f32 *, 0x30)); rt_1[1] = (f32) (M2C_FIELD(arg4_self, f32 *, 0x34) * M2C_FIELD(arg3_c, f32 *, 0x34)); rt_1[2] = (f32) (M2C_FIELD(arg4_self, f32 *, 0x38) * M2C_FIELD(arg3_c, f32 *, 0x38)); }
         return temp_r0;
 block_7:
         if (!(temp_r0_3 == 0)) {

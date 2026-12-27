@@ -232,52 +232,58 @@ extern "C" void _Z12sub_001235A8jPv(s32 arg0, u8 **arg1) {
 
 extern "C" void sub_main_004971D0(Unk_main_vtable_005E1940* self, const Unk_main_005E1940_Arg* a, const Unk_main_005E1940_Arg* b) {
     Unk_main_005E1940_Flip pane;
+    s16* cells;
     Unk_main_005E1940_Device* device = self->GetDevice();
     for (s16 i = 0; i < 14; i++) {
         void* resource = device->m_sheet14.m_cells1C[i].m_resource0;
+        s32 h3 = 1;
         if (resource != 0) {
+            s32 h1 = 3;
             Unk_main_005E1940_SetupParam param;
             param.m_0 = 0;
             param.m_8 = 4;
             param.m_C = 0;
             param.m_4 = 0;
-            if (self->m_4 != 0 && i == 3) {
-                param.m_0 = 3;
-            } else if (self->m_4 != 0 || i == 3) {
-                param.m_0 = 1;
+            if (self->m_4 != 0 && i == h1) {
+                param.m_0 = (u8)h1;
+            } else if (self->m_4 != 0 || i == h1) {
+                param.m_0 = h3;
             }
             Unk_sub_00489CD8* object = new (b->m_heap4) Unk_sub_00489CD8;
             self->m_slots78[i].m_object0 = object;
             object->vf65(a, b, resource, 0, &param);
             sub_main_00397864(self->m_slots78[i].m_object0, a, self->m_object6C);
             Unk_main_vtable_005E17E0 visitor(self->m_slots78[i].m_object0);
+            s32 h2 = 0;
             visitor.sub_0049226C(0);
-            if (self->m_4 == 0) {
+            s8 h4 = self->m_4;
+            if (h4 == h2) {
                 data_0058122C[i](self->m_slots78[i].m_object0);
             }
-            if (i == 3) {
-                Unk_main_005E1940_SlotObject* target = self->m_slots78[3].m_object0;
+            if (i == h1) {
+                Unk_main_005E1940_SlotObject* target = self->m_slots78[h1].m_object0;
                 Unk_Rec8_004CDED0 found;
-                s16* cells = &self->m_pos9E0[0][0];
-                Unk_main_005E1940_FindPos(target, &cells[0], &cells[1], &found.m_0, &found.m_4, data_005F4180[6]);
-                Unk_main_005E1940_FindPos(target, &cells[2], &cells[3], &found.m_0, &found.m_4, data_005F4180[7]);
+                cells = &self->m_pos9E0[h2][h2];
+                Unk_main_005E1940_FindPos(target, &cells[h2], &cells[1], &found.m_0, &found.m_4, data_005F4180[6]);
+                Unk_main_005E1940_FindPos(target, &cells[2], &cells[h1], &found.m_0, &found.m_4, data_005F4180[7]);
             }
         }
     }
     for (s16 j = 0; j < 14; j++) {
         s16 index = device->m_sheet14.m_cells1C[j].m_slot164;
-        if (index >= 0) {
+        s16 h0 = index;
+        if (h0 >= 0) {
             for (s16 k = 0; k < 8; k++) {
                 u32 id = device->m_sheet14.m_cells1C[j].m_ids64[k];
                 if (id != 0) {
-                    sub_main_0039924C(self->m_slots78[index].m_object0, device->m_sheet14.m_cells1C[j].m_x84[k], device->m_sheet14.m_cells1C[j].m_y94[k], id);
+                    sub_main_0039924C(self->m_slots78[h0].m_object0, device->m_sheet14.m_cells1C[j].m_x84[k], device->m_sheet14.m_cells1C[j].m_y94[k], id);
                 }
             }
             if (j == 3) {
                 for (s16 k = 0; k < 2; k++) {
                     if (self->m_pos9E0[k][0] != -1) {
-                        s16 id = device->m_sheet14.m_flips[k].m_id0;
-                        s16 index_in = index;
+                        s32 id = device->m_sheet14.m_flips[k].m_id0;
+                        s16 index_in = h0;
                         if (id != 0) {
                             sub_main_0039924C(self->m_slots78[index_in].m_object0, self->m_pos9E0[k][0], self->m_pos9E0[k][1], id);
                             s16 flip = pane.m_flip4;

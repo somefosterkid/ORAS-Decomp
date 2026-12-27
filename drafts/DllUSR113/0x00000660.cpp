@@ -35,7 +35,6 @@ static inline void SetFlag(void *obj, bool on)
 extern "C" void sub_DllUSR113_00000660(Unk_DllUSR113_vtable_00002060 *self, const Vec3 *pos, s32 n) {
     s32 i;
     const Vec3 *p;
-    s32 idx;
     s32 x;
     s32 z;
     s32 az;
@@ -50,10 +49,10 @@ extern "C" void sub_DllUSR113_00000660(Unk_DllUSR113_vtable_00002060 *self, cons
     u32 iter;
     s32 idx_in;
     u32 k0;
-    bool on;
-    for (i = 0; i < n; i++) {
+    int kHeld0 = 0;
+    for (i = kHeld0; i < n; i++) {
         p = &pos[i];
-        idx = -1;
+        s32 idx = -1;
         x = (s32)(p->x * (1.0f / 18.0f));
         z = (s32)(p->z * (1.0f / 18.0f));
         for (j = 0; j < self->m_2c; j++) {
@@ -67,57 +66,63 @@ extern "C" void sub_DllUSR113_00000660(Unk_DllUSR113_vtable_00002060 *self, cons
         if (idx < 0) {
             sub_DllUSR113_000001D8(0, 0, 0);
             continue;
-        }
-        if (GetStates(self).m_state[idx] != 1) {
-            sub_DllUSR113_00000DDC(self, idx);
-            if (i != idx) {
-                {
-                    k1 = 0;
-                    sub_DllUSR113_000001D8(0, k1, 0);
-                }
+        } else {
+            Unk_DllUSR113_vtable_00002060 * arg2_0 = self;
+            if (GetStates(arg2_0).m_state[idx] != 1) {
+            } else {
+                continue;
             }
-            sub_DllUSR113_00000210(self->m_58, 10, p);
-            px = (s32)(p->x * (1.0f / 18.0f));
-            pz = (s32)(p->z * (1.0f / 18.0f));
-            on = true;
-            iter = 0;
-            for (;;) {
-                if ((obj = sub_DllUSR113_00000180(self->m_34, &iter, 0)) == 0) {
-                    break;
-                }
-                if (sub_DllUSR113_00000188(obj) == 0x2000 || sub_DllUSR113_00000188(obj) == 0x2001) {
-                    Vec3 at;
-                    sub_DllUSR113_00000190(obj, &at);
-                    ax = (s32)(at.x * (1.0f / 18.0f));
-                    az = (s32)(at.z * (1.0f / 18.0f));
-                    if (px == ax && pz == az) {
-                        {
-                            if (on) {
-                                sub_DllUSR113_000001D0(obj, 4);
-                                sub_DllUSR113_000001D0(obj, 0x100);
-                            } else {
-                                sub_DllUSR113_000001C0(obj, 4);
-                                sub_DllUSR113_000001C0(obj, 0x100);
-                            }
+            sub_DllUSR113_00000DDC(self, idx);
+        }
+        if (i != idx) {
+            {
+                k1 = 0;
+                sub_DllUSR113_000001D8(0, k1, 0);
+            }
+        }
+        sub_DllUSR113_00000210(self->m_58, 10, p);
+        px = (s32)(p->x * (1.0f / 18.0f));
+        pz = (s32)(p->z * (1.0f / 18.0f));
+        iter = 0;
+        bool on = true;
+        for (;;) {
+            if ((obj = sub_DllUSR113_00000180(self->m_34, &iter, 0)) == 0) {
+                break;
+            } else if (sub_DllUSR113_00000188(obj) != 0x2000 && sub_DllUSR113_00000188(obj) != 0x2001) {
+            } else {
+                Vec3 at;
+                sub_DllUSR113_00000190(obj, &at);
+                ax = (s32)(at.x * (1.0f / 18.0f));
+                az = (s32)(at.z * (1.0f / 18.0f));
+                if (px == ax && pz == az) {
+                    {
+                        if (on) {
+                            sub_DllUSR113_000001D0(obj, 4);
+                            sub_DllUSR113_000001D0(obj, 0x100);
+                        } else {
+                            sub_DllUSR113_000001C0(obj, 4);
+                            sub_DllUSR113_000001C0(obj, 0x100);
                         }
                     }
                 }
             }
-            idx_in = idx;
-            if (idx_in < 0) {
-                {
-                    k0 = 0;
-                    sub_DllUSR113_000001D8(0, k0, 0);
-                }
-                continue;
+        }
+        idx_in = idx;
+        if (idx_in < 0) {
+            {
+                k0 = 0;
+                sub_DllUSR113_000001D8(0, k0, 0);
             }
+        } else {
             Unk_DllUSR113_SpotStates st = GetStates(self);
-            if (sub_DllUSR113_00000E54(self, idx_in)) {
+            if (!(sub_DllUSR113_00000E54(self, idx_in))) {
+            } else {
                 sub_DllUSR113_000001D8(0, 0, 0);
                 continue;
             }
             st.m_state[idx_in] = 2;
-            SetStates(self, st);
+            Unk_DllUSR113_SpotStates arg1_1 = st;
+            SetStates(self, arg1_1);
         }
     }
 }

@@ -113,7 +113,8 @@ void Material::Slot28(Drawer *drawer, u32 alpha, u32 clearVertexColor) {
             }
         }
     }
-    if (m_memNum.texSrt) {
+    if (!(m_memNum.texSrt)) {
+    } else {
         const u32 n = Min(Min(m_memNum.texSrt, m_memNum.texMap), 3);
         for (u32 i = 0; i < n; ++i) {
             f32 mtx[6];

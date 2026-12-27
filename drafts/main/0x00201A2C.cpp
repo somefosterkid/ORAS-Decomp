@@ -23,11 +23,12 @@ static __forceinline ExpHeapBlock *InitFreeBlock(u8 *start, u8 *end)
 {
     ExpHeapBlock *block = (ExpHeapBlock *)start;
     block->signature = 0x4652;
-    block->attribute = 0;
-    block->size = end - start - sizeof(ExpHeapBlock);
-    block->prev = 0;
-    block->next = 0;
-    return block;
+    ExpHeapBlock *block_s = block;
+    block_s->attribute = 0;
+    block_s->size = end - start - sizeof(ExpHeapBlock);
+    block_s->prev = 0;
+    block_s->next = 0;
+    return block_s;
 }
 
 static __forceinline void InsertBlock(ExpHeapBlockList *list, ExpHeapBlock *block, ExpHeapBlock *prev)
@@ -75,15 +76,18 @@ static __forceinline bool RecycleRegion(ExpHeapBlockList *list, u8 *start, u8 *e
 }
 
 extern "C" u32 sub_main_00201A2C(ExpHeap *heap, u8 *memory, u32 size) {
+    u32 count;
     ExpHeapBlock *found;
     u32 i;
     ExpHeapBlockList *list = &heap->freeList;
+    ExpHeapBlock * h4 = (ExpHeapBlock *)memory;
     size = (size + 3) & ~3;
-    ExpHeapBlock *head = (ExpHeapBlock *)memory - 1;
+    ExpHeapBlock *head = h4 - 1;
     u32 oldSize = head->size;
     if (size == head->size) {
         return size;
     }
+    ExpHeapBlockList * h2 = list;
     if (size > head->size) {
         u8 *memEnd = (u8 *)(head + 1) + head->size;
         for (found = list->head; found; found = found->next) {
@@ -95,28 +99,33 @@ extern "C" u32 sub_main_00201A2C(ExpHeap *heap, u8 *memory, u32 size) {
         if (!found_in || size > oldSize + sizeof(ExpHeapBlock) + found_in->size) {
             return 0;
         }
+        s16 h0 = found_in->attribute;
         u8 *regionEnd = (u8 *)(found_in + 1) + found_in->size;
-        u8 *regionStart = (u8 *)found_in - ((found_in->attribute >> 8) & 0x7F);
-        ExpHeapBlock *prevFree = RemoveBlock(list, found_in);
+        u8 *regionStart = (u8 *)found_in - ((h0 >> 8) & 0x7F);
+        ExpHeapBlock *prevFree = RemoveBlock(h2, found_in);
         u8 *newStart = memory + size;
         if ((u32)(regionEnd - newStart) < sizeof(ExpHeapBlock)) {
             newStart = regionEnd;
         }
         head->size = newStart - memory;
-        if ((u32)(regionEnd - newStart) >= sizeof(ExpHeapBlock)) {
-            InsertBlock(list, InitFreeBlock(newStart, regionEnd), prevFree);
+        u8 * h3 = regionEnd;
+        if ((u32)(h3 - newStart) >= sizeof(ExpHeapBlock)) {
+            InsertBlock(list, InitFreeBlock(newStart, h3), prevFree);
         }
-        if (heap->flags & 1) {
-            u32 count = (u32)(newStart - regionStart) >> 2;
+        bool h1 = heap->flags;
+        if (h1 & 1) {
+            count = (s32)(newStart - regionStart) >> 3;
             u32 *word = (u32 *)newStart;
-            for (i = 0; i < count; i++) {
-                word[i] = 0;
+            s32 h5 = 0;
+            for (i = h5; i < count; i++) {
+                word[i] = h5;
             }
         }
     } else {
         head->size = size;
         u8 * val = (u8 *)(head + 1);
-        if (!RecycleRegion(list, memory + size, val + oldSize)) {
+        u8 * h6 = val;
+        if (!RecycleRegion(list, memory + size, h6 + oldSize)) {
             head->size = oldSize;
         }
     }

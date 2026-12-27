@@ -339,7 +339,7 @@ extern "C" void sub_main_003051AC(u8 *arg0, u8 *arg1, s32 arg2, f32 arg3, s32 ar
         if (arg5 > 0) {
             do {
                 temp_r4 = *var_r7_2;
-                var_r7_2 += arg4 * 2;
+                var_r7_2 += arg4 * 1;
                 var_s1 = Step5(spC, var_s1, var_fp, temp_r4);
                 f32 arg10_4 = uninit_s17;
                 if (sub_main_003115B8(&sp60, M2C_FIELD((twinVec[1] + (temp_r4 * 4)), f32 *, 0), var_s1, M2C_FIELD((twinVec[2] + (temp_r4 * 4)), f32 *, 0), arg10_4, uninit_s16) != 0) {
@@ -348,7 +348,7 @@ extern "C" void sub_main_003051AC(u8 *arg0, u8 *arg1, s32 arg2, f32 arg3, s32 ar
                         var_sl = temp_r0_8;
                     }
                     if (var_sl > 0) {
-                        var_r0_6 = &sp40[var_sb] - 2;
+                        var_r0_6 = &sp40[var_sb] - 1;
                         if (var_sl & kHeld1) {
                             var_r0_6 = (u16 *)((u8 *)(var_r0_6) + 2);
                             *var_r0_6 = temp_r4;

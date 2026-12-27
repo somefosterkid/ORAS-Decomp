@@ -83,8 +83,7 @@ typedef s64 M2C_UNK64;
 
 //! 0x0030F76C sub_main_0030F76C
 extern "C" void sub_main_0030F76C(u8 **arg0) {
-    u8** arg0_c26 ;
-    arg0_c26 = arg0;
+    u8**arg0_c26;
     s32 temp_r0;
     s32 temp_r0_c3;
     s32 temp_r0_c2;
@@ -95,8 +94,14 @@ extern "C" void sub_main_0030F76C(u8 **arg0) {
     u8 *temp_r1;
     u8 *var_r1;
     u8 *var_r3;
-    temp_r1 = *arg0_c26;
     u8 *var_r2;
+    u8 *part;
+    u8 *val;
+    s32 temp_r0_c2_in;
+    s32 temp_r0_2_c;
+    s32 *at_0;
+    arg0_c26 = arg0;
+    temp_r1 = *arg0_c26;
     temp_r2 = M2C_FIELD(temp_r1, s32 *, 0);
     var_ip = 0;
     var_r3 = 0;
@@ -108,18 +113,17 @@ extern "C" void sub_main_0030F76C(u8 **arg0) {
     temp_r0 = M2C_FIELD(*arg0, s32 *, 8);
     temp_r0_c3 = temp_r0;
     temp_r0_c2 = temp_r0_c3;
-    u8 *part = var_r2 + 0x8;
+    part = var_r2 + 0x8;
     if (M2C_FIELD(part, s32 *, 0x0) != 0) {
-        u8 * val = var_r2 + 8;
+        val = var_r2 + 8;
         var_r1 = part + M2C_FIELD(part, s32 *, 0x0);
     } else {
-        var_r1 = 0;
+        var_r1 = var_r2;
     }
-    s32 temp_r0_c2_in = temp_r0_c2;
+    temp_r0_c2_in = temp_r0_c2;
     temp_r0_c = temp_r0_c2_in;
     if ((var_r1 != 0) && ( temp_r0_c != 1) && (temp_r0_c != 0)) {
         if (M2C_FIELD(var_r1, s32 *, 0) == 0x20000004) {
-            s32 temp_r0_2_c;
             var_r1 = var_r1 + 0x1C;
             if ((temp_r0_2_c = M2C_FIELD(var_r1, s32 *, 0)) != 0) {
                 var_r3 = temp_r0_2_c + var_r1;
@@ -130,7 +134,7 @@ extern "C" void sub_main_0030F76C(u8 **arg0) {
     }
     temp_r0_3 = var_r2 + 0x10;
     {
-        s32 *at_0 = &M2C_FIELD(temp_r0_3, s32 *, 0x18);
+        at_0 = &M2C_FIELD(temp_r0_3, s32 *, 0x18);
         *at_0 = (s32) ((M2C_FIELD(temp_r0_3, s32 *, 0x18) & ~0xF0000) | ((u32) (var_ip << 0x1C) >> 0xC));
     }
 }

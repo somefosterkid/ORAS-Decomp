@@ -94,7 +94,6 @@ extern s32 data_DllBattle_000E0AF8;
 
 //! DllBattle:0x000AEC28 sub_DllBattle_000AEC28
 extern "C" s32 sub_DllBattle_000AEC28(u32 arg0, s32 arg1, s32 arg2, s32 arg3, u32 arg4) {
-    u32 arg0_s = arg0;
     u8 k0 = 0;
     s32 spC;
     s32 temp_r0;
@@ -105,10 +104,12 @@ extern "C" s32 sub_DllBattle_000AEC28(u32 arg0, s32 arg1, s32 arg2, s32 arg3, u3
     if (arg0 >= 5U) {
         sub_DllBattle_000003A8(k0, k0, k0);
     }
-    var_r4 = k0;
+    u8 h7 = k0;
+    var_r4 = h7;
 loop_3:
+    u32 h3 = arg4;
     if (*((u8 *)&data_DllBattle_000E0AF8 + (var_r4 * 8)) == arg0) {
-        var_r0 = sub_DllBattle_000512FC(1, arg1);
+        { u8 * rc = sub_DllBattle_000512FC(1, arg1); var_r0 = rc; }
         var_r8 = var_r0;
         if (var_r8 != 0) {
 loop_5:
@@ -126,12 +127,14 @@ loop_5:
 block_7:
         temp_r0 = sub_DllBattle_00050EFC(1, arg0, 1, 0, arg1, M2C_FIELD(((u8 *)&data_DllBattle_000E0AF8 + (var_r4 * 8)), s32 (**)(s32 *), 4)(&spC), (s32) (u16) spC);
         if (temp_r0 != 0) {
-            var_r4_2 = k0;
-            if (arg4 > 0U) {
-while (var_r4_2 < arg4) {
-                sub_DllBattle_00050EC8(temp_r0, (u8)var_r4_2, *(s32 *)(arg3 + (var_r4_2 * 4)));
+            u32 h6 = 0U;
+            u8 h2 = h7;
+            var_r4_2 = h2;
+            if (h3 > h6) {
+                do {
+                    sub_DllBattle_00050EC8(temp_r0, (u8)var_r4_2, *(s32 *)((u16)arg3 + (var_r4_2 * 4)));
                     var_r4_2 += 1;
-}
+                } while (var_r4_2 < h3);
             }
             sub_DllBattle_00050EC8(temp_r0, 6U, arg2);
         }

@@ -89,18 +89,19 @@ extern "C" s32 sub_main_004CFFF4(Mtx34 *, s32, Vec3 *);
 
 //! 0x004CFB20 sub_main_004CFB20
 extern "C" void sub_main_004CFB20(u8 *arg0, s32 arg1, u8 *arg2) {
+    s32 h0 = arg1;
     s32 arg1_c32;
     u8 * arg2_t37 = arg2;
-    u8* arg2_c37 = arg2_t37;
+    arg2 = arg2_t37;
     u8*arg0_c = arg0;
-    u8 *arg2_s = arg2_c37;
+    u8 *arg2_s = arg2;
     Vec3 sp30;
     Mtx34 sp0;
-    s32 arg1_in = arg1;
+    s32 arg1_in = h0;
     Vec3* a_11 = &sp30;
     f32 val = M2C_FIELD(arg2_s, f32 *, 4);
-    M2C_FIELD(a_11, Vec3 *, 0).Set((f32) (M2C_FIELD(arg2_c37, f32 *, 0) - M2C_FIELD(arg0_c, f32 *, 0xC)), (f32) (val - M2C_FIELD(arg0_c, f32 *, 0x1C)), (f32) (M2C_FIELD(arg2_s, f32 *, 8) - M2C_FIELD(arg0_c, f32 *, 0x2C)));
-    sub_main_003A8CE4(&sp0, arg0_c);
     arg1_c32 = arg1_in;
+    M2C_FIELD(a_11, Vec3 *, 0).Set((f32) (M2C_FIELD(arg2, f32 *, 0) - M2C_FIELD(arg0_c, f32 *, 0xC)), (f32) (val - M2C_FIELD(arg0_c, f32 *, 0x1C)), (f32) (M2C_FIELD(arg2_s, f32 *, 8) - M2C_FIELD(arg0_c, f32 *, 0x2C)));
+    sub_main_003A8CE4(&sp0, arg0_c);
     sub_main_004CFFF4(&sp0, arg1_c32, &sp30);
 }

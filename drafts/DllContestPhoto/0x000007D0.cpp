@@ -56,29 +56,29 @@ static __forceinline void SetPair(Unk_DllContestPhoto_7D0_Pair &d, const s32 *s)
 }
 
 extern "C" void sub_DllContestPhoto_000007D0(Unk_DllContestPhoto_7D0_Self *self, Unk_DllContestPhoto_7D0_Env *env, s32 arg2) {
-    
-    
-    
+    Unk_DllContestPhoto_7D0_Entry *table;
+    s32 arg2_in;
+    s32 id;
     f32 x;
     f32 y;
     f32 z;
-    
-    
-  s32 arg2_l = arg2;
-    Unk_DllContestPhoto_7D0_Entry * table = data_DllContestPhoto_00005264.m_20;
-    Unk_DllContestPhoto_7D0_Entry * table_l = table;
+    void *made;
+    void *view;
+    s32 arg2_l = arg2;
+    table = data_DllContestPhoto_00005264.m_20;
     if (!(data_DllContestPhoto_00005264.m_4 & 1) && sub_DllContestPhoto_000003B8(&data_DllContestPhoto_00005264.m_4)) {
-        InitTable(table_l, 0x2B);
+        InitTable(table, 0x2B);
         sub_DllContestPhoto_000003C0(&data_DllContestPhoto_00005264.m_4);
     }
-    s32 arg2_in = arg2_l;
+    s32 h4 = arg2_l;
+    arg2_in = h4;
     s32 arg2_in_l = arg2_in;
     const s32 &k = 0x8B;
     const s32 &k_2 = 2;
-    Unk_DllContestPhoto_7D0_Entry * table_in = table_l;
+    Unk_DllContestPhoto_7D0_Entry * h0 = table;
+    Unk_DllContestPhoto_7D0_Entry * table_in = h0;
     const s32 &k_3 = 8;
-    s32 a_11 = arg2_in_l;
-    sub_DllContestPhoto_000003C8(self, env, a_11, 2, table_in, 3, data_DllContestPhoto_00003088, k_2, 0x8B, 1, 0, k_3);
+    sub_DllContestPhoto_000003C8(self, env, arg2_in_l, 2, table_in, 3, data_DllContestPhoto_00003088, k_2, 0x8B, 1, 0, k_3);
     sub_DllContestPhoto_000003D8(sub_DllContestPhoto_000003D0(self), 1, 0, 1, 1);
     {
         Unk_DllContestPhoto_7D0_Pair pos;
@@ -86,7 +86,7 @@ extern "C" void sub_DllContestPhoto_000007D0(Unk_DllContestPhoto_7D0_Self *self,
         void *name = sub_DllContestPhoto_000003E8(sub_DllContestPhoto_000003E0());
         sub_DllContestPhoto_000003F0(sub_DllContestPhoto_000003D0(self), name, 0, &pos, env, 1);
     }
-    s32 id = sub_DllContestPhoto_000003F8(self);
+    id = sub_DllContestPhoto_000003F8(self);
     sub_DllContestPhoto_00000400(sub_DllContestPhoto_000003D0(self), id, 1, 0, data_DllContestPhoto_0000300C, env, 0);
     if (self->m_7C == 7) {
         sub_DllContestPhoto_00000408(sub_DllContestPhoto_000003D0(self), 0, 0, 0);
@@ -114,10 +114,13 @@ extern "C" void sub_DllContestPhoto_000007D0(Unk_DllContestPhoto_7D0_Self *self,
         }
         sub_DllContestPhoto_000003C0(&data_DllContestPhoto_0000526C);
     }
-    void * made = sub_DllContestPhoto_00000410(sizeof(Unk_DllContestPhoto_7D0_Obj18), env->m_4);
-    self->m_88 = made ? sub_DllContestPhoto_00000420(made, sub_DllContestPhoto_00000418(self)) : 0;
+    made = sub_DllContestPhoto_00000410(sizeof(Unk_DllContestPhoto_7D0_Obj18), env->m_4);
+    void * h5 = made;
+    self->m_88 = h5 ? sub_DllContestPhoto_00000420(h5, sub_DllContestPhoto_00000418(self)) : 0;
     sub_DllContestPhoto_00000430(self->m_88, sub_DllContestPhoto_00000428(self->m_88, env->m_4, env->m_10, 1), &data_DllContestPhoto_000052C0, 0);
-    sub_DllContestPhoto_00000438(self->m_88, 1);
+    Unk_DllContestPhoto_7D0_Self * h3 = self;
+    void * h2 = h3->m_88;
+    sub_DllContestPhoto_00000438(h2, 1);
     sub_DllContestPhoto_00000440(self->m_88, 1);
     {
         Unk_DllContestPhoto_7D0_Param param;
@@ -146,11 +149,12 @@ extern "C" void sub_DllContestPhoto_000007D0(Unk_DllContestPhoto_7D0_Self *self,
         param.m_20 = self->m_7C == 0 ? posA.m_4 : posC.m_4;
         param.m_24 = rect.m_8 - rect.m_0;
         param.m_28 = posA.m_4 - posB.m_4;
+        bool h1 = self->m_7C == 0;
+        param.m_3C = h1 ? 0x60001 : 0x60003;
         param.m_44 = self->m_74;
-        param.m_3C = self->m_7C == 0 ? 0x60001 : 0x60003;
         param.m_4C = sub_DllContestPhoto_000003E8(sub_DllContestPhoto_000003E0());
         param.m_50 = self->m_88;
-        void * view = sub_DllContestPhoto_00000410(sizeof(Unk_DllContestPhoto_7D0_ObjE0), env->m_4);
+        view = sub_DllContestPhoto_00000410(sizeof(Unk_DllContestPhoto_7D0_ObjE0), env->m_4);
         if (view) {
             view = sub_DllContestPhoto_00000470(view, &param, 0);
         }

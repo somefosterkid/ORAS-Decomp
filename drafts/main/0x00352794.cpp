@@ -65,7 +65,8 @@ extern "C" s32 sub_main_00352794(Unk_sub_main_00352794_Arg0 *self, Unk_InputTouc
         return 0;
     } else {
         if (!(!self->m_state.m_held)) {
-            s16 dy = -sub_main_004C7A50(input_l);
+            u32 h0_0 = sub_main_004C7A50(input_l);
+            s16 dy = -h0_0;
             sub_main_00354274(self, sub_main_004C7A20(input_l), dy, 0);
             return 0;
         }
@@ -74,7 +75,8 @@ extern "C" s32 sub_main_00352794(Unk_sub_main_00352794_Arg0 *self, Unk_InputTouc
     if (!self->m_state.m_held) {
         return 1;
     } else {
-        self->m_scroll.Set(data_0057B454.m_x, data_0057B454.m_y, 0);
+        s32 h0_1 = 0;
+        self->m_scroll.Set(data_0057B454.m_x, data_0057B454.m_y, h0_1);
         self->m_state.m_held = false;
         return 0;
     }

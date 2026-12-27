@@ -83,10 +83,10 @@ template <class T, class U> static inline T M2C_bitcast(U x) { return sizeof(T) 
 
 
 extern "C" s8 _Z15Btl_FilterEventP17Unk_DllBattle_CtxP23Unk_DllBattle_SlotTableh(...);
-extern "C" s32 sub_DllBattle_000003A8(u32 a, u32 b, u32 c);
+extern "C" s32 sub_DllBattle_000003A8(u32 a, u32 b, s16 c);
 extern "C" s32 sub_DllBattle_0006D88C(u8 *, u8 *);
 extern "C" u8 *sub_DllBattle_0006FCCC(...);
-extern "C" u16 sub_DllBattle_0007A934(u8 *, int);
+extern "C" u32 sub_DllBattle_0007A934(u8 *, int);
 extern "C" s32 sub_DllBattle_00077808(s32 a0);
 #include "DllBattle/Unk_sub_DllBattle_00031424.h"
 static __forceinline void SetMsgType(Unk_sub_DllBattle_00031424_Msg *msg, u16 type) {
@@ -95,7 +95,53 @@ static __forceinline void SetMsgType(Unk_sub_DllBattle_00031424_Msg *msg, u16 ty
 static __forceinline void ClearMsgCount(Unk_sub_DllBattle_00031424_Msg *msg) {
     msg->m_count = 0;
 }
+static inline void Part_sub_DllBattle_000A8514(u8 *arg0, u8 *arg1, u8 *temp_r5, u8 h1, u8 h0) {
+    u16 temp_r0_2;
+    u16 var_r6;
+    u32 var_r0;
+    u8 *temp_r0_4;
+    if (h0 != 0x1F) {
+        temp_r5 = arg1;
+        var_r0 = sub_DllBattle_0007A934(temp_r5, 0xE) >> 3;
+        if (var_r0 == 0) {
+            var_r0 = 1;
+        }
+        var_r6 = (u16) var_r0;
+        temp_r0_2 = sub_DllBattle_0007A934(arg1, 0xD);
+        s32 h7 = M2C_FIELD(arg1, u8 *, 0x19);
+        u8 temp_r5_2 = h7;
+        if ((u32) var_r6 > (u32) temp_r0_2) {
+            var_r6 = temp_r0_2;
+        }
+        const s32 &k_2 = 6;
+        temp_r0_4 = sub_DllBattle_0006FCCC(((u8 *) (arg0 + 0x4000 + 0x37C)), k_2, temp_r5_2);
+        M2C_FIELD(temp_r0_4, u8 *, 6) = temp_r5_2;
+        u8 * h6 = arg0 + 0x4000;
+        M2C_FIELD(temp_r0_4, u16 *, 4) = var_r6;
+        Unk_sub_DllBattle_00031424_Msg *msg = (Unk_sub_DllBattle_00031424_Msg *) (temp_r0_4 + 0xC);
+        const s16 &c = 0x262;
+        u8 * h9 = h6 + 0x37C;
+        M2C_FIELD(temp_r0_4, s16 *, 0xC) = c;
+        SetMsgType(msg, 2);
+        msg->AddArg(temp_r5_2);
+        M2C_FIELD(temp_r0_4, u8 *, 7) = (u8) (M2C_FIELD(temp_r0_4, u8 *, 7) | 2);
+        M2C_FIELD(temp_r0_4, s16 *, 8) = 0x2B0;
+        M2C_FIELD(temp_r0_4, u8 *, 0xA) = h1;
+        M2C_FIELD(temp_r0_4, s8 *, 0xB) = _Z15Btl_FilterEventP17Unk_DllBattle_CtxP23Unk_DllBattle_SlotTableh(M2C_FIELD(arg0, s32 *, 4), M2C_FIELD(arg0, s32 *, 8), temp_r5_2);
+        sub_DllBattle_0006D88C(arg0, temp_r0_4);
+        const s32 &k = 5;
+        u8 * temp_r0_6 = sub_DllBattle_0006FCCC(((u8 *) (h9)), k, temp_r5_2);
+        s32 v_0 = M2C_FIELD(temp_r0_6, s32 *, 0);
+        M2C_FIELD(temp_r0_6, u8 *, 7) = temp_r5_2;
+        M2C_FIELD(temp_r0_6, u8 *, 6) = h0;
+        M2C_FIELD(temp_r0_6, u16 *, 4) = var_r6;
+        s32 h8 = (s32) (v_0 | 0x01000000);
+        M2C_FIELD(temp_r0_6, s32 *, 0) = h8;
+        sub_DllBattle_0006D88C(arg0, temp_r0_6);
+    }
+}
 extern "C" void sub_DllBattle_000A8514(u8 *arg0, u8 *arg1) {
+    s32 h5;
     u8 *temp_r5;
     s32 temp_r6;
     u16 temp_r0_2;
@@ -103,55 +149,19 @@ extern "C" void sub_DllBattle_000A8514(u8 *arg0, u8 *arg1) {
     u16 var_r6;
     u32 var_r0;
     u8 temp_r0;
-    u8 temp_r5_2;
     u8 temp_sb;
     u8 *temp_r0_4;
     u8 *temp_r0_5;
-    u8 *temp_r0_6;
     temp_r0 = sub_DllBattle_00077808(M2C_FIELD(arg1, s32 *, 0x64));
     temp_r5 = arg0 + 0x1000 + 0x20C;
     if ((u32) temp_r0 >= 0xAU) {
-        sub_DllBattle_000003A8(0, 0, 0);
+        h5 = 0;
+        sub_DllBattle_000003A8(h5, 0, 0);
     }
     temp_r6 = temp_r0 * 3;
     if (M2C_FIELD((temp_r5 + temp_r6), u8 *, 0) == 0) {
         sub_DllBattle_000003A8(0, 0, 0);
     }
     temp_sb = M2C_FIELD((temp_r6 + temp_r5), u8 *, 2);
-    if (temp_sb != 0x1F) {
-        u8 *arg1_in = arg1;
-        var_r0 = sub_DllBattle_0007A934(arg1_in, 0xE) >> 3;
-        if (var_r0 == 0) {
-            var_r0 = 1;
-        }
-        var_r6 = (u16) var_r0;
-        temp_r0_2 = sub_DllBattle_0007A934(arg1, 0xD);
-        temp_r5_2 = M2C_FIELD(arg1, u8 *, 0x19);
-        if ((u32) var_r6 > (u32) temp_r0_2) {
-            var_r6 = temp_r0_2;
-        }
-        const s32 &k_2 = 6;
-        temp_r0_4 = sub_DllBattle_0006FCCC(((u8 *) (arg0 + 0x4000 + 0x37C)), k_2, temp_r5_2);
-        M2C_FIELD(temp_r0_4, u8 *, 6) = temp_r5_2;
-        M2C_FIELD(temp_r0_4, u16 *, 4) = var_r6;
-        Unk_sub_DllBattle_00031424_Msg *msg = (Unk_sub_DllBattle_00031424_Msg *) (temp_r0_4 + 0xC);
-        const s16 &c = 0x262;
-        M2C_FIELD(temp_r0_4, s16 *, 0xC) = c;
-        SetMsgType(msg, 2);
-        msg->AddArg(temp_r5_2);
-        M2C_FIELD(temp_r0_4, u8 *, 7) = (u8) (M2C_FIELD(temp_r0_4, u8 *, 7) | 2);
-        M2C_FIELD(temp_r0_4, s16 *, 8) = 0x2B0;
-        M2C_FIELD(temp_r0_4, u8 *, 0xA) = temp_r0;
-        M2C_FIELD(temp_r0_4, s8 *, 0xB) = _Z15Btl_FilterEventP17Unk_DllBattle_CtxP23Unk_DllBattle_SlotTableh(M2C_FIELD(arg0, s32 *, 4), M2C_FIELD(arg0, s32 *, 8), temp_r5_2);
-        sub_DllBattle_0006D88C(arg0, temp_r0_4);
-        const s32 &k = 5;
-        temp_r0_6 = sub_DllBattle_0006FCCC(((u8 *) (arg0 + 0x4000 + 0x37C)), k, temp_r5_2);
-        s32 v_0 = M2C_FIELD(temp_r0_6, s32 *, 0);
-        M2C_FIELD(temp_r0_6, u8 *, 7) = temp_r5_2;
-        M2C_FIELD(temp_r0_6, u8 *, 6) = temp_sb;
-        M2C_FIELD(temp_r0_6, u16 *, 4) = var_r6;
-        u8 *temp_r0_6_c = temp_r0_6;
-        M2C_FIELD(temp_r0_6_c, s32 *, 0) = (s32) (v_0 | 0x01000000);
-        sub_DllBattle_0006D88C(arg0, temp_r0_6);
-    }
+    Part_sub_DllBattle_000A8514(arg0, arg1, temp_r5, temp_r0, temp_sb);
 }

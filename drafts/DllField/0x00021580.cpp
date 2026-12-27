@@ -20,8 +20,9 @@ extern "C" u32 sub_DllField_00021580(void *self, FieldMoveActor *actor, FieldMov
     sub_DllField_0008F6EC(&from, map->m_7C, map);
     sub_DllField_0008F6EC(&to, map->m_7C, map);
     sub_DllField_0008F0B4(other, &pos);
+    FieldMoveActor * h0 = actor;
     if (!sub_DllField_00000E80(actor, 0x100000)) {
-        f32 height = sub_DllField_000013F8(actor);
+        f32 height = sub_DllField_000013F8(h0);
         f32 diff = pos.y - height;
         diff = diff >= 0.0f ? diff : -diff;
         if (!(diff < 36.0f)) {
@@ -30,7 +31,7 @@ extern "C" u32 sub_DllField_00021580(void *self, FieldMoveActor *actor, FieldMov
     }
     sub_DllField_00000DC0(actor, &from);
     sub_DllField_0008A7D8(&from, &fromX, &fromZ);
-    sub_DllField_0008A710(other, &to);
+    sub_DllField_0008A710(reinterpret_cast<PositionRequest *>(other), reinterpret_cast<PositionRequest *>(&to));
     sub_DllField_0008A7D8(&to, &toX, &toZ);
     s32 step = sub_DllField_00001400(actor);
     if (step != 0) {
@@ -59,7 +60,8 @@ extern "C" u32 sub_DllField_00021580(void *self, FieldMoveActor *actor, FieldMov
         } else if (dz != 0 && fromX == toX) {
             toZ -= fromZ;
             if (toZ != 0) {
-                u32 reach = dz * step;
+                s32 h1 = step;
+                u32 reach = dz * h1;
                 if (dz > 0) {
                     if (!(reach < (u32)toZ)) {
                     } else {

@@ -75,9 +75,10 @@ extern "C" void sub_DllSparring_000155EC(SparringOrbit *self, const SparringOrbi
     const SparringOrbitParam *p = self->m_state.m_param;
     SparringOrbitState *s = &self->m_state;
     s->m_frame++;
+    Vec3 h0 = self->m_state.m_eye;
     Vec3 &eye = self->m_state.m_eye;
     AddR(eye, s->m_eye, s->m_velocity);
-    self->m_position = self->m_state.m_eye;
+    self->m_position = h0;
     self->m_position.y = s->m_base.y + p->m_ampY * (sub_DllSparring_000006A8((p->m_phaseY + s->m_frame * p->m_speedY) * 40.743664f) * (1.0f + s->m_frame * p->m_growY)) + (s->m_frame / (p->m_followY + s->m_frame) * ((target->m_y - s->m_base.y) * (p->m_followY != 0.0f)) + p->m_offsetY * 0.1f);
     self->m_position.x = s->m_base.x + p->m_ampX * (sub_DllSparring_000006A0((p->m_phaseY + s->m_frame * p->m_speedX) * 40.743664f) * (1.0f + s->m_frame * p->m_growX)) + (s->m_frame / (p->m_followX + s->m_frame) * ((target->m_x - s->m_base.x) * (p->m_followX != 0.0f)) + p->m_offsetX * 0.1f);
     Vec3 front;

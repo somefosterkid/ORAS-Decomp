@@ -40,6 +40,7 @@ static __forceinline void Refill(Unk_sub_main_00410760_Arg0 *const &self) {
         FormatR(&self->m_2c, self->m_20, self->m_8);
     }
 }
+//! 0x004101BC sub_main_004101BC
 extern "C" s8 sub_main_004101BC(Unk_sub_main_00410760_Arg0 *self, Unk_Path_0040FEA0 path) {
     Unk_Pictures_0040B188 &view = self->m_2c;
     void *&buf = self->m_20.m_0;
@@ -47,7 +48,8 @@ extern "C" s8 sub_main_004101BC(Unk_sub_main_00410760_Arg0 *self, Unk_Path_0040F
     s32 &capacity = self->m_28;
     s8 result = 0;
     if (self->m_20.m_0 == 0) {
-        Refill(self);
+        Unk_sub_main_00410760_Arg0 * self_t31 = self;
+        Refill(self_t31);
     }
     Unk_main_TextRec_0040FEA0 reader;
     sub_main_004098A0(&reader, buf, capacity, 0);

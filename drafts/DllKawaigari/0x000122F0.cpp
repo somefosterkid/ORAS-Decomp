@@ -49,8 +49,6 @@ template <class T, class U> static inline T M2C_bitcast(U x) { return sizeof(T) 
 #define M2C_PREFETCH(addr) (0)
 #define M2C_PREFETCH_STORE(addr) (0)
 
-static inline u32 M2C_ror(u32 x, u32 s) { return (x >> (s & 31)) | (x << ((32 - s) & 31)); }
-static inline u32 M2C_rev16(u32 x) { return ((x >> 8) & 0x00FF00FFU) | ((x << 8) & 0xFF00FF00U); }
 #define GLUE_F64(a, b) (0.0)
 #define MULT_HI(a, b) ((s32) (((s64) (s32) (a) * (s32) (b)) >> 32))
 #define MULTU_HI(a, b) ((u32) (((u64) (u32) (a) * (u32) (b)) >> 32))
@@ -97,49 +95,13 @@ extern s32 data_DllKawaigari_000089AC;
 extern s32 data_DllKawaigari_000097C6;
 extern s32 data_DllKawaigari_000E8694;
 
-extern "C" void sub_DllKawaigari_000122F0(void) {
-    s32 *temp_r1;
-    u8 *temp_r1_2;
-    u8 *temp_r1_3;
+static inline void Part_ub_DllKawaigari_000122F0(int kHeld0, int kHeld5F) {
     u8 *temp_r1_4;
     u8 *temp_r1_5;
     u8 *temp_r1_6;
-    M2C_FIELD(&data_DllKawaigari_00000000, s32 **, 0) = &data_DllKawaigari_00005144;
-    int kHeld0 = 0;
-    M2C_FIELD(&data_DllKawaigari_00000000, s32 *, 0x10) = kHeld0;
-    M2C_FIELD(&data_DllKawaigari_00000000, s32 *, 0xC) = 0xFF;
-    temp_r1 = (s32 *)((u8 *)(&data_DllKawaigari_00000000) + 0x14);
-    int kHeld5F = 0x5F;
-    M2C_FIELD(&data_DllKawaigari_00000000, s32 *, 4) = kHeld5F;
-    M2C_FIELD(((s32 *)((u8 *)(&data_DllKawaigari_00000000) + 4)), s32 *, 4) = 0x26;
-    M2C_FIELD(&data_DllKawaigari_00000000, s32 *, 0x14) = kHeld0;
-    M2C_FIELD(temp_r1, s32 *, 4) = kHeld5F;
-    M2C_FIELD(temp_r1, s32 *, 8) = 0x26;
-    M2C_FIELD(&data_DllKawaigari_00000024, s32 *, 0x10) = kHeld0;
-    M2C_FIELD(&data_DllKawaigari_00000024, s32 *, 0xC) = 0xFF;
-    M2C_FIELD(&data_DllKawaigari_00000024, s32 *, 8) = 0x26;
-    M2C_FIELD(&data_DllKawaigari_00000024, s32 **, 0) = &data_DllKawaigari_00005F5E;
-    M2C_FIELD(&data_DllKawaigari_00000024, s32 *, 4) = kHeld5F;
-    M2C_FIELD(&data_DllKawaigari_00000024, s32 *, 0x1C) = 0x26;
-    M2C_FIELD(&data_DllKawaigari_00000024, s32 *, 0x14) = kHeld0;
-    M2C_FIELD(((s32 *)((u8 *)(&data_DllKawaigari_00000024) + 0x14)), s32 *, 4) = kHeld5F;
-    temp_r1_2 = (u8 *)((s32 *)((u8 *)(&data_DllKawaigari_00000024) + 0x24));
-    M2C_FIELD(temp_r1_2, s32 *, 0x10) = kHeld0;
-    M2C_FIELD(temp_r1_2, s32 *, 0xC) = 0xFF;
-    temp_r1_3 = temp_r1_2 + 0x14;
-    M2C_FIELD(&data_DllKawaigari_00000024, s32 **, 0x24) = &data_DllKawaigari_00006D78;
-    M2C_FIELD(temp_r1_2, s32 *, 4) = kHeld5F;
-    M2C_FIELD((temp_r1_2 + 4), s32 *, 4) = 0x26;
-    u8 *temp_r1_2_14 = temp_r1_2 + 0x14;
-    M2C_FIELD(temp_r1_2_14, s32 *, 0x0) = kHeld0;
-    M2C_FIELD(temp_r1_3, s32 *, 4) = kHeld5F;
-    M2C_FIELD(temp_r1_3, s32 *, 8) = 0x26;
-    M2C_FIELD(&data_DllKawaigari_00000C7C, s32 *, 0x10) = kHeld0;
-    M2C_FIELD(&data_DllKawaigari_00000C7C, s32 *, 0xC) = 0xFF;
-    M2C_FIELD(&data_DllKawaigari_00000C7C, s32 *, 8) = 0x26;
     M2C_FIELD(&data_DllKawaigari_00000C7C, s32 **, 0) = &data_DllKawaigari_00007B92;
     M2C_FIELD(&data_DllKawaigari_00000C7C, s32 *, 4) = kHeld5F;
-    M2C_FIELD(&data_DllKawaigari_00000C7C, s32 *, 0x1C) = 0x26;
+    { s32 *at_2 = &M2C_FIELD(&data_DllKawaigari_00000C7C, s32 *, 0x1C); *at_2 = 0x26; }
     M2C_FIELD(&data_DllKawaigari_00000C7C, s32 *, 0x14) = kHeld0;
     M2C_FIELD(((s32 *)((u8 *)(&data_DllKawaigari_00000C7C) + 0x14)), s32 *, 4) = kHeld5F;
     temp_r1_4 = (u8 *)((s32 *)((u8 *)(&data_DllKawaigari_00000C7C) + 0x24));
@@ -162,4 +124,47 @@ extern "C" void sub_DllKawaigari_000122F0(void) {
     M2C_FIELD(temp_r1_6, s32 *, 4) = kHeld5F;
     M2C_FIELD(temp_r1_6, s32 *, 8) = 0x26;
     data_DllKawaigari_000E8694 = kHeld0;
+}
+extern "C" void sub_DllKawaigari_000122F0(void) {
+    s32 *temp_r1;
+    u8 *temp_r1_2;
+    u8 *temp_r1_3;
+    u8 *temp_r1_4;
+    u8 *temp_r1_5;
+    u8 *temp_r1_6;
+    M2C_FIELD(&data_DllKawaigari_00000000, s32 **, 0) = &data_DllKawaigari_00005144;
+    int kHeld0 = 0;
+    M2C_FIELD(&data_DllKawaigari_00000000, s32 *, 0x10) = kHeld0;
+    int kHeldFF = 0xFF;
+    M2C_FIELD(&data_DllKawaigari_00000000, s32 *, 0xC) = kHeldFF;
+    temp_r1 = (s32 *)((u8 *)(&data_DllKawaigari_00000000) + 0x14);
+    int kHeld5F = 0x5F;
+    M2C_FIELD(&data_DllKawaigari_00000000, s32 *, 4) = kHeld5F;
+    M2C_FIELD(((s32 *)((u8 *)(&data_DllKawaigari_00000000) + 4)), s32 *, 4) = 0x26;
+    M2C_FIELD(&data_DllKawaigari_00000000, s32 *, 0x14) = kHeld0;
+    M2C_FIELD(temp_r1, s32 *, 4) = kHeld5F;
+    M2C_FIELD(temp_r1, s32 *, 8) = 0x26;
+    M2C_FIELD(&data_DllKawaigari_00000024, s32 *, 0x10) = kHeld0;
+    M2C_FIELD(&data_DllKawaigari_00000024, s32 *, 0xC) = 0xFF;
+    { s32 *at = &M2C_FIELD(&data_DllKawaigari_00000024, s32 *, 8); *at  = 0x26;
+     }M2C_FIELD(&data_DllKawaigari_00000024, s32 **, 0) = &data_DllKawaigari_00005F5E;
+    M2C_FIELD(&data_DllKawaigari_00000024, s32 *, 4) = kHeld5F;
+    { s32 *at_2 = &M2C_FIELD(&data_DllKawaigari_00000024, s32 *, 0x1C); *at_2  = 0x26;
+     }M2C_FIELD(&data_DllKawaigari_00000024, s32 *, 0x14) = kHeld0;
+    M2C_FIELD(((s32 *)((u8 *)(&data_DllKawaigari_00000024) + 0x14)), s32 *, 4) = kHeld5F;
+    temp_r1_2 = (u8 *)((s32 *)((u8 *)(&data_DllKawaigari_00000024) + 0x24));
+    M2C_FIELD(temp_r1_2, s32 *, 0x10) = kHeld0;
+    M2C_FIELD(temp_r1_2, s32 *, 0xC) = 0xFF;
+    temp_r1_3 = temp_r1_2 + 0x14;
+    M2C_FIELD(&data_DllKawaigari_00000024, s32 **, 0x24) = &data_DllKawaigari_00006D78;
+    M2C_FIELD(temp_r1_2, s32 *, 4) = kHeld5F;
+    M2C_FIELD((temp_r1_2 + 4), s32 *, 4) = 0x26;
+    u8 *temp_r1_2_14 = temp_r1_2 + 0x14;
+    M2C_FIELD(temp_r1_2_14, s32 *, 0x0) = kHeld0;
+    M2C_FIELD(temp_r1_3, s32 *, 4) = kHeld5F;
+    M2C_FIELD(temp_r1_3, s32 *, 8) = 0x26;
+    M2C_FIELD(&data_DllKawaigari_00000C7C, s32 *, 0x10) = kHeld0;
+    M2C_FIELD(&data_DllKawaigari_00000C7C, s32 *, 0xC) = 0xFF;
+    { s32 *at_3 = &M2C_FIELD(&data_DllKawaigari_00000C7C, s32 *, 8); *at_3  = 0x26;
+     }Part_ub_DllKawaigari_000122F0(kHeld0, kHeld5F);
 }

@@ -96,7 +96,7 @@ extern "C" u16 sub_main_004D8560(void *obj, u16 id, u32 n);
 extern "C" bool sub_main_004E8194(Unk_QuadTable100 *p, u32 idx, Unk_sub_main_003EB5D4_Record *out);
 extern "C" s32 sub_main_0019C500(u16 index, u32 *out);
 
-static __forceinline void Clear(Unk_sub_main_003EB5D4_Data *d) {
+static __forceinline void Clear(Unk_sub_main_003EB5D4_Data * const &d) {
     Unk_sub_main_003EB5D4_Data *d_s = d;
     d->m_0.m_word = 0;
     d_s->m_4.m_word[0] = 0;
@@ -111,8 +111,7 @@ static __forceinline void Clear(Unk_sub_main_003EB5D4_Data *d) {
     d_s->m_0.m_byte[0] = 0;
 }
 
-static __forceinline void Start(Unk_main_vtable_005DEE24 *event, u8 state, Unk_sub_main_003EB5D4_Data *data,
-                                Unk_sub_main_003EB5D4_Callback callback) {
+static __forceinline void Start(Unk_main_vtable_005DEE24 * const &event, const u8 &state, Unk_sub_main_003EB5D4_Data * const &data, Unk_sub_main_003EB5D4_Callback callback) {
     if (M2C_FIELD(event, Unk_sub_main_003EB5D4_Data **, 0x20) == 0) {
         M2C_FIELD(event, Unk_sub_main_003EB5D4_Data **, 0x20) = data;
     }

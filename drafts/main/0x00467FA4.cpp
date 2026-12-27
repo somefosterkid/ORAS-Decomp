@@ -93,6 +93,12 @@ extern "C" u64 sub_main_0030093C(s32, s32);
 
 
 static __forceinline s32 Value1(s32 temp_r0_3_1) { s32 r = temp_r0_3_1 - ( temp_r0_3_1 >> 0x1F ); return r; }
+static __forceinline void Step1(u8 temp_r3_2, s32 temp_r0_c, s32 temp_r1_4, u8 *temp_r4_2) {
+    M2C_FIELD(temp_r4_2, s32 *, 8) = 0;
+        if (temp_r1_4 != 0) {
+            sub_main_001C9C90(temp_r1_4, temp_r1_4, (s16)temp_r0_c, temp_r3_2);
+        }
+}
 extern "C" s32 sub_main_00467FA4(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     s32 sp4;
     s32 sp8;
@@ -102,7 +108,7 @@ extern "C" s32 sub_main_00467FA4(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg
     s32 sp28;
     s32 sp38;
     s32 sp48;
-    s16 temp_r3_2;
+    u8 temp_r3_2;
     s32 temp_r0;
     s32 temp_r0_c;
     s32 temp_r0_5;
@@ -140,7 +146,7 @@ extern "C" s32 sub_main_00467FA4(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg
         s32 arg3_in = arg3;
         sp8 = ((s32) ((arg3_in + arg1) * arg2));
         u8 * sp18_in = sp18;
-        var_fp = (sp4 * temp_r4) + sp18_in;
+        var_fp = (temp_r4 * sp4) + sp18_in;
         if (temp_r4 < ((s32) ((arg3 + arg1) * arg2))) {
             s32 sp1C;
             temp_r1_2 = temp_r4 * 3;
@@ -154,11 +160,12 @@ extern "C" s32 sub_main_00467FA4(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg
                 var_r4 = sp20;
                 s32 arg7_1 = var_r4;
                 sub_main_0015EBB0(var_fp, arg7_1, 0xFF);
-                sp1C = var_r4;
                 var_r5 = 0;
+                sp1C = var_r4;
                 sp48 = sp30;
                 if (sp30 > 2) {
                     var_r6 = sp38;
+                    s32 h0 = 3;
                     var_r4_2 = var_fp + var_r4 + 2;
                     var_r7 = 0;
                     do {
@@ -173,8 +180,8 @@ extern "C" s32 sub_main_00467FA4(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg
                         var_r4_2 += 3;
                         var_r7 += 1;
                     } while (var_r6 != 0);
-                    temp_r0_5 = sp48 / 3;
-                    var_r4 = ((temp_r0_5 - (temp_r0_5 >> 0x1F)) * 3) + sp1C;
+                    temp_r0_5 = sp48 / h0;
+                    var_r4 = ((temp_r0_5 - ((u16)temp_r0_5 >> 0x1F)) * h0) + sp1C;
                 }
                 sub_main_0015EBB0(var_fp + var_r4, sp4 - var_r4, 0xFF);
                 var_fp += sp4;
@@ -199,12 +206,10 @@ extern "C" s32 sub_main_00467FA4(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg
         M2C_FIELD(temp_r4_2, s16 *, 2) = (s16) temp_r0_c;
         M2C_FIELD(temp_r4_2, s16 *, 0) = temp_r3_2;
         M2C_FIELD(temp_r4_2, s32 *, 0x14) = 0;
-        M2C_FIELD(temp_r4_2, s32 *, 8) = 0;
-        if (temp_r1_4 != 0) {
-            sub_main_001C9C90(temp_r1_4, temp_r1_4, temp_r0_c, temp_r3_2);
-        }
+        Step1(temp_r3_2, temp_r0_c, temp_r1_4, temp_r4_2);
         M2C_FIELD(temp_r4_2, void **, 4) = sp18_in;
         return 1;
     }
-    return var_r0;
+    s32 h1 = var_r0;
+    return h1;
 }

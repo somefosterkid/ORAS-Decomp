@@ -85,65 +85,94 @@ extern s32 data_DllPuzzle_0000E0F4;
 
 //! DllPuzzle:0x00007D08 sub_DllPuzzle_00007D08
 extern "C" void sub_DllPuzzle_00007D08(u8 *arg0) {
+    s32 * h0;
     s32 temp_r2;
     s32 temp_r5;
     s32 var_ge;
     u8 temp_r3;
-    u8 temp_r3_c;
+    u16 temp_r3_c;
     u8 var_r1;
+    s32 *temp_r4;
     u8 *temp_r1;
     u8 *temp_r3_2;
-    s32 *temp_r4;
-
     temp_r1 = M2C_FIELD(arg0, u8 **, 0xC);
-    { s32 rc = M2C_FIELD(M2C_FIELD(temp_r1, u8 **, 0x2C), s32 *, 0x10); temp_r2 = rc; }
+    {
+        s32 rc = M2C_FIELD(M2C_FIELD(temp_r1, u8 **, 0x2C), s32 *, 0x10);
+        temp_r2 = rc;
+    }
     M2C_FIELD(arg0, s32 *, 0x1C) = temp_r2;
     var_r1 = 0;
     temp_r3 = M2C_FIELD(M2C_FIELD(temp_r1, u8 **, 0x2C), u8 *, 0);
     temp_r3_c = temp_r3;
     if (!(temp_r3_c != 3)) {
-      goto loop_4;
+        goto loop_4;
     }
     goto block_11;
 block_3:
-    if (var_r1 == 6) goto block_9;
+    if (var_r1 == 6) {
+        goto block_9;
+    }
 loop_4:
     u8 var_r1_t81 = var_r1;
-    temp_r4 = (s32 *)((u8 *)(&data_DllPuzzle_0000E0F4) + (var_r1_t81 * 4));
+    h0 = (s32 *)((u8 *)(&data_DllPuzzle_0000E0F4) + (var_r1_t81 * 4));
+    temp_r4 = h0;
     temp_r5 = M2C_FIELD(temp_r4, s32 *, 0x930);
     if (!(temp_r5 > temp_r2)) {
-      var_ge = temp_r2 >= (s32) M2C_FIELD(temp_r4, s32 *, 0x934);
+        var_ge = temp_r2 >= (s32) M2C_FIELD(temp_r4, s32 *, 0x934);
     } else {
-      var_ge = temp_r5 >= temp_r2;
+        var_ge = temp_r5 >= temp_r2;
     }
-    if (!var_ge) goto block_16;
+    if (!var_ge) {
+        goto block_16;
+    }
 loop_7:
     var_r1 += 1;
-    if ((u32) var_r1 < 7U) goto block_3;
+    if ((u32) var_r1 < 7U) {
+        goto block_3;
+    }
     goto block_21;
 block_9:
-    if ((s32) M2C_FIELD(&data_DllPuzzle_0000E0F4, s32 *, 0x948) > temp_r2) goto loop_7;
+    if ((s32) M2C_FIELD(&data_DllPuzzle_0000E0F4, s32 *, 0x948) > temp_r2) {
+        goto loop_7;
+    }
     goto block_16;
 block_11:
-    temp_r3_2 = (u8 *)((s32 *)((u8 *)(&data_DllPuzzle_0000E0F4) + (temp_r3_c * 0x310)));
-      temp_r5 = M2C_FIELD(temp_r3_2, s32 *, 4);
+    s32 h1 = temp_r3_c * 0x310;
+    temp_r3_2 = (u8 *)((s32 *)((u8 *)(&data_DllPuzzle_0000E0F4) + (h1)));
+    temp_r3_2 = temp_r3_2;
+    temp_r5 = M2C_FIELD(temp_r3_2, s32 *, 4);
     goto loop_17;
 block_12:
-    if (var_r1 == 0) goto loop_17;
-    if (var_r1 == 6) goto block_19;
-if (temp_r2 > ((s32 *)temp_r3_2)[var_r1]) goto loop_20;
-    if ((s32) M2C_FIELD((temp_r3_2 + (var_r1 * 4)), s32 *, 4) >= temp_r2) goto loop_20;
+    if (var_r1 == 0) {
+        goto loop_17;
+    }
+    if (var_r1 == 6) {
+        goto block_19;
+    }
+    if (temp_r2 > ((s32 *)temp_r3_2)[var_r1]) {
+        goto loop_20;
+    }
+    if ((s32) M2C_FIELD((temp_r3_2 + (var_r1 * 4)), s32 *, 4) >= temp_r2) {
+        goto loop_20;
+    }
 block_16:
     M2C_FIELD(arg0, u8 *, 0x26) = var_r1;
     goto block_21;
 loop_17:
-    if ((s32) M2C_FIELD(temp_r3_2, s32 *, 4) < temp_r2) goto block_16;
+    s32 h3 = temp_r2;
+    if ((s32) M2C_FIELD(temp_r3_2, s32 *, 4) < h3) {
+        goto block_16;
+    }
     goto loop_20;
 block_19:
-      if (temp_r5 >= temp_r2) goto block_16;
+    if (temp_r5 >= h3) {
+        goto block_16;
+    }
 loop_20:
     var_r1 += 1;
-    if ((u32) var_r1 < 7U) goto block_12;
+    if ((u32) var_r1 < 7U) {
+        goto block_12;
+    }
 block_21:
     M2C_FIELD(arg0, s32 *, 0x20) = -1;
     M2C_FIELD(arg0, s8 *, 0x18) = 8;

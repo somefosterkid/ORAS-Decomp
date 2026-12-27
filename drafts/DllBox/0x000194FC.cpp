@@ -98,40 +98,40 @@ extern "C" void sub_DllBox_0001A544(u8 *self, void *dispatch, void *sink, u8 *gr
 extern "C" void sub_DllBox_0001A970(u8 *self, u8 *slot, u32 a2, s32 a3, s32 a4, u32 a5, u32 a6);
 
 extern "C" void sub_DllBox_000194FC(u8 *param_1, u8 **param_2, u32 param_3, u8 *param_4, u32 param_5, u32 param_6, u32 param_7) {
-    Unk_DllBox_000194FC_Self *param_1_t;
+    
     s32 i;
     u32 col;
-    u32 idx;
+    
     u32 r;
     u32 base;
     u32 sel;
-    u32 cnt;
+    
     u32 w;
-    u32 stride;
-    u32 v;
-    u32 t;
-    u32 lim;
-    s32 kind;
+    
+    
+    
+    
+    
     u32 res;
-    u32 param_5_in;
+    
     u32 row;
-    u8 *param_4_in;
-    u32 r_in;
-    u8 *param_1_in;
-    u32 param_6_in;
-    u32 arg1_5;
-    u32 param_7_in_in1;
-    u32 res_in;
-    u32 param_3_in1;
-    param_1_t = (Unk_DllBox_000194FC_Self *)param_1;
+    
+    
+    
+    
+    
+    
+    
+    
+    Unk_DllBox_000194FC_Self * param_1_t = (Unk_DllBox_000194FC_Self *)param_1;
     for (i = 0; i < 30; i++) {
         param_1_t->m_038[i].m_06 = 0xFFFF;
     }
     param_1_t->m_418 = 0;
     param_1_t->m_3f8 = 1;
     if (param_6 == 0xff) {
-        param_4_in = param_4;
-        kind = M2C_FIELD(param_4_in, u8 *, 0x4f5);
+        u8 * param_4_in = param_4;
+        s32 kind = M2C_FIELD(param_4_in, u8 *, 0x4f5);
         base = M2C_FIELD(param_4_in, u8 *, 0x4f4);
         if (kind == 0xfe) {
             sel = 0;
@@ -142,12 +142,12 @@ extern "C" void sub_DllBox_000194FC(u8 *param_1, u8 **param_2, u32 param_3, u8 *
             sel = 0;
         }
         r = sub_DllBox_00012938(param_4_in, 1);
-        cnt = M2C_FIELD(param_4_in, u8 *, 0x4f7);
+        u32 cnt = M2C_FIELD(param_4_in, u8 *, 0x4f7);
         w = M2C_FIELD(param_4_in, u8 *, 0x4f6);
-        stride = (kind == 0xfe || kind == 0xfd) ? 2 : 6;
+        u32 stride = (kind == 0xfe || kind == 0xfd) ? 2 : 6;
         for (row = 0; row < cnt; row++) {
             for (col = 0; col < w; col++) {
-                idx = row * w + col;
+                u32 idx = row * w + col;
                 sub_DllBox_0000CE78(param_1, param_1 + idx * 0x20 + 0x38, r, 0, idx, row * stride + base + col, sel);
             }
         }
@@ -157,11 +157,11 @@ extern "C" void sub_DllBox_000194FC(u8 *param_1, u8 **param_2, u32 param_3, u8 *
     w = M2C_FIELD(param_4, u8 *, 0x4f5);
     sub_DllBox_000132B4(param_2, (void *)(param_3), param_5, param_6);
     if (sub_DllBox_00000180((void *)(param_3)) == 0) {
-        r = sub_DllBox_00012938(param_4, 1);
-        param_5_in = param_5;
-        param_1_in = param_1;
-        param_6_in = param_6;
-        arg1_5 = param_6_in;
+        { u32 rc = sub_DllBox_00012938(param_4, 1); r = rc; }
+        u32 param_5_in = param_5;
+        u8 * param_1_in = param_1;
+        u32 param_6_in = param_6;
+        u32 arg1_5 = param_6_in;
         sub_DllBox_0000CE78(param_1_in, param_1_in + 0x38, r, 0, 0, arg1_5, param_5_in == 0xff);
         if (!(param_6 < 0x1e)) {
             r = sub_DllBox_00012938(param_4, 3);
@@ -171,24 +171,24 @@ extern "C" void sub_DllBox_000194FC(u8 *param_1, u8 **param_2, u32 param_3, u8 *
             r = sub_DllBox_00012938(param_4, 0);
             sel = 1;
         }
+        res = 0;
         if (w == 0xfe) {
             w = 0;
             base += 0x1e;
         } else if (w == 0xfd) {
             w = 0xff;
         }
-        res = 0;
         if (base < 0x1e && param_5_in != w) {
-            v = param_5_in;
-            if (w == 0xff) {
-                w = param_7;
-            }
+            u32 v = param_5_in;
             if (param_5_in == 0xff) {
                 v = param_7;
             }
             res = v;
-            t = v;
-            lim = 0;
+            u32 t = v;
+            if (w == 0xff) {
+                w = param_7;
+            }
+            u32 lim = 0;
             if (param_7 != 0xffffffff) {
                 for (;;) {
                     t = lim;
@@ -207,7 +207,7 @@ extern "C" void sub_DllBox_000194FC(u8 *param_1, u8 **param_2, u32 param_3, u8 *
             }
             v = base;
             lim = 0;
-            param_7_in_in1 = param_7;
+            u32 param_7_in_in1 = param_7;
             if (IsIndexValid(0, param_7_in_in1)) {
                 for (;;) {
                     v = lim;
@@ -227,7 +227,7 @@ extern "C" void sub_DllBox_000194FC(u8 *param_1, u8 **param_2, u32 param_3, u8 *
             res = ((s32)t < (s32)v) ? 0xfffffffe : 0xffffffff;
         }
         if (param_5_in != 0xff) {
-            r_in = r;
+            u32 r_in = r;
             sub_DllBox_0001A970(param_1_in, param_1_in + 0x58, r_in, sel, param_6, res, 0);
             return;
         }
@@ -235,11 +235,11 @@ extern "C" void sub_DllBox_000194FC(u8 *param_1, u8 **param_2, u32 param_3, u8 *
         return;
     }
     sub_DllBox_0001A544(param_1, param_2, (void *)(param_3), param_4, param_1 + 0x58, param_5);
-    r = sub_DllBox_00012938(param_4, 1);
+    { u32 rc = sub_DllBox_00012938(param_4, 1); r = rc; }
     if (!(param_6 < 0x1e)) {
-        res = sub_DllBox_000001B0(*param_2);
+        { u32 rc = sub_DllBox_000001B0(*param_2); res = rc; }
         if (res + 0x1e <= param_6) {
-            res_in = res;
+            u32 res_in = res;
             param_6 = (w == 0xfe) ? res_in + 0x1d : res_in + 0x1e;
         }
         if (param_5 != 0xff) {
@@ -251,7 +251,7 @@ extern "C" void sub_DllBox_000194FC(u8 *param_1, u8 **param_2, u32 param_3, u8 *
             sub_DllBox_0000CE78(param_1, param_1 + 0x38, r, 0, 0, param_6, 0);
             return;
         }
-        param_3_in1 = param_3;
+        u32 param_3_in1 = param_3;
         res = sub_DllBox_000003D8(param_2[2], param_3_in1);
         if (res <= param_6) {
             param_6 = res;

@@ -98,15 +98,9 @@ static inline void ReportEmpty(Unk_MainScene *scene, u32 obj, u16 id, f32 in_s0)
     sub_main_0044F8A8(obj, &params, -1);
 }
 
-extern "C" void sub_main_0044FFC4(u32 param_1, u16 param_2, f32 in_s0)
-{
-    Unk_MainScene *scene;
-    u32 slot;
+static inline void Part_sub_main_0044FFC4(u32 param_1, u16 param_2, f32 in_s0, Unk_MainScene *scene) {
+    s32 slot;
     u32 uVar;
-    if (data_005F4F88.m_01 == 0) {
-        return;
-    }
-    scene = data_005F4F88.m_10->m_18;
     u32 param_1_in_2 = param_1;
     slot = 0;
     while (slot < 14) {
@@ -127,8 +121,22 @@ extern "C" void sub_main_0044FFC4(u32 param_1, u16 param_2, f32 in_s0)
         }
         M2C_FIELD(scene, u32 *, 0xc + uVar * 8) = param_1_in_2;
         M2C_FIELD(scene, f32 *, 0x10 + uVar * 8) = in_s0_in;
-        { u32 *g_4 = &M2C_FIELD(scene, u32 *, 4); (*g_4) = uVar; }
-}
+        {
+            u32 *g_4 = &M2C_FIELD(scene, u32 *, 4);
+            (*g_4) = uVar;
+        }
+    }
     ReportEmpty(scene, param_1_in_2, param_2, in_s0);
     return;
+}
+extern "C" void sub_main_0044FFC4(u32 param_1, u16 param_2, f32 in_s0)
+{
+    Unk_MainScene *scene;
+    u32 slot;
+    u32 uVar;
+    if (data_005F4F88.m_01 == 0) {
+        return;
+    }
+    scene = data_005F4F88.m_10->m_18;
+    Part_sub_main_0044FFC4(param_1, param_2, in_s0, scene);
 }

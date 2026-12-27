@@ -101,6 +101,10 @@ static void sub_DllSparring_0000F4A8_body(SparFxCtx* ctx, s32 unused, SparFxReq*
 }
 
 extern "C" void sub_DllSparring_0000F4A8(SparFxCtx* ctx, s32 unused, SparFxReq* req) {
-    SparFxReq*req_c = req;
-    sub_DllSparring_0000F4A8_body(ctx, unused, req_c, 0);
+    SparFxReq*req_c;
+    SparFxCtx* h0_1 = ctx;
+    req_c = req;
+    req_c = req_c;
+    SparFxCtx * h0_0 = h0_1;
+    sub_DllSparring_0000F4A8_body(h0_0, unused, req_c, 0);
 }

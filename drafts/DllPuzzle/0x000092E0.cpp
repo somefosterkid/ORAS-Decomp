@@ -40,8 +40,8 @@ static __forceinline void InitRec(Unk_Rec69_DllPuzzle_000008C8 *rec, u32 *elem)
     rec->m_30 = 2;
     rec->m_34 = elem;
     rec->m_38 = 0xc;
-    rec->m_3C = 0;
     rec->m_40 = 0x15e;
+    rec->m_3C = 0;
     rec->m_44 = 1;
 }
 
@@ -62,6 +62,11 @@ static __forceinline void InitDesc(Unk_Rec52_DllPuzzle_000008F8 *desc)
     desc->m_30 = 0;
 }
 
+static inline void TwinHeld(Unk_DllPuzzle_Params_000092E0 params, int kHeld)
+{
+    params.m_14 = kHeld;
+}
+
 extern "C" void sub_DllPuzzle_000092E0(Unk_DllPuzzle_this_000092E0 *self) {
     void *r_;
     u32 id;
@@ -72,19 +77,20 @@ extern "C" void sub_DllPuzzle_000092E0(Unk_DllPuzzle_this_000092E0 *self) {
     sub_DllPuzzle_00000528(elems, data_DllPuzzle_0000BEC8, sizeof(elems[0]), 2);
     elems[0][0] = 0x400;
     elems[0][1] = 0x400;
-    elems[0][3] = 0x400;
+    elems[32][3] = 0x400;
     elems[0][4] = 0x40;
     elems[0][5] = 0x40;
     elems[0][6] = 0x40;
-    elems[0][7] = 0x40;
-    elems[0][8] = 0x40;
+    elems[32][7] = 0x40;
+    elems[0][8] = 0x1;
     elems[0][9] = 0x40;
     elems[0][15] = 0x400;
     elems[0][24] = 0x40;
     {
         Unk_Rec69_DllPuzzle_000008C8 rec;
         InitRec(&rec, elems[0]);
-        sub_DllPuzzle_000008C8(self->m_30, self->m_C, &rec, 0);
+        s32 h0 = 0;
+        sub_DllPuzzle_000008C8(self->m_30, self->m_C, &rec, h0);
     }
     r_ = sub_DllPuzzle_000008D0(self->m_30, 0xf1);
     static_cast<Unk_DllPuzzle_Host_000092E0 *>(self->m_30)->vf2();
@@ -99,7 +105,7 @@ extern "C" void sub_DllPuzzle_000092E0(Unk_DllPuzzle_this_000092E0 *self) {
     params.m_8 = 0.0f;
     params.m_C = 1.0f;
     params.m_10 = 4;
-    params.m_14 = 0;
+    TwinHeld(params, 0);
     desc.m_20 = sub_DllPuzzle_000008F0(entry, &params);
     desc.m_18 = 0x30000;
     params.m_10 = 1;

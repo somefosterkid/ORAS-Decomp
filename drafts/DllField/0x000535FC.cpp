@@ -1,3 +1,4 @@
+//@flags: fpreg
 //! DllField:0x000535FC sub_DllField_000535FC
 #include "types.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
@@ -120,7 +121,6 @@ extern "C" s32 sub_DllField_000535FC(AMX *amx, const cell *params) {
             sub_DllField_0008EBE0(t, motion, 0);
             return 1;
         }
-        return 0;
     }
     return 0;
 }

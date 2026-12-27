@@ -127,7 +127,7 @@ extern "C" s32 sub_DllUSR113_00001198(void);
 
 
 extern "C" s32 sub_DllUSR113_000002B4(Unk_DllUSR113_vtable_00002060 *arg0, u8 *arg1) {
-    s32 sp0;
+    s32 temp_r7_2;
     s32 sp4;
     f32 sp8;
     s32 spC;
@@ -148,7 +148,7 @@ extern "C" s32 sub_DllUSR113_000002B4(Unk_DllUSR113_vtable_00002060 *arg0, u8 *a
     s32 temp_r5_3_c;
     s32 temp_r5_4;
     s32 temp_r7;
-    s32 temp_r7_2;
+    s32 sp0;
     s32 temp_r8;
     s32 temp_sb;
     s32 var_r7;

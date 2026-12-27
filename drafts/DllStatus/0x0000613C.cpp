@@ -55,30 +55,37 @@ static inline void makeObj1C(Unk_DllStatus_000034A0_Obj *obj, void *heap)
 
 extern "C" void sub_DllStatus_0000613C(Unk_DllStatus_000034A0_Obj *obj, void *heap, s32 arg2, s32 arg3, void *dev, s32 arg5, s32 arg6)
 {
-    obj->m_14 = arg6;
+    Unk_DllStatus_000034A0_Obj * h5 = obj;
+    f32 h3 = 1.0f;
+    h5->m_14 = arg6;
     sub_DllStatus_000003E8(obj, heap, arg2, arg3, 1, data_DllStatus_00010D08, 3, data_DllStatus_00010D44, 1, data_DllStatus_0001067C, 8);
     u32 a = data_DllStatus_00015530.m_c;
     u32 b = data_DllStatus_00015530.m_20;
-    sub_DllStatus_000003F0(sub_DllStatus_00000348(obj), a, b);
-    sub_DllStatus_000003F8(sub_DllStatus_00000200(obj, 0), 0);
-    sub_DllStatus_00005D84(obj, heap, dev);
+    u32 h6 = a;
+    sub_DllStatus_000003F0(sub_DllStatus_00000348(obj), h6, b);
+    Unk_DllStatus_000034A0_Obj * h4 = obj;
+    Unk_DllStatus_000034A0_Obj * h2 = h4;
+    sub_DllStatus_000003F8(sub_DllStatus_00000200(h2, 0), 0);
+    sub_DllStatus_00005D84(h2, heap, dev);
     u32 value = data_DllStatus_00000000[4];
-    void *mem = sub_DllStatus_000002F8(sizeof(Unk_DllStatus_000034A0_Obj98), heap);
-    Unk_DllStatus_000034A0_Obj98 *made = mem ? sub_DllStatus_000004B0(mem, arg3) : 0;
-    obj->m_98 = made;
+    dev = sub_DllStatus_000002F8(sizeof(Unk_DllStatus_000034A0_Obj98), heap);
+    Unk_DllStatus_000034A0_Obj98 *made = dev ? sub_DllStatus_000004B0(dev, arg3) : 0;
+    h2->m_98 = made;
     sub_DllStatus_000004B8(made, heap, value, 1);
     if (!(data_DllStatus_00015530.m_3c & 1) && sub_DllStatus_000004C0(&data_DllStatus_0001556C)) {
+        f32 h1 = 0.0f;
         data_DllStatus_0001566C.m_0.Set(0.0f, -290.0f, 0.0f);
-        data_DllStatus_0001566C.m_c = 1.0f;
+        data_DllStatus_0001566C.m_c = h3;
         data_DllStatus_0001566C.m_10 = 1.0f;
-        data_DllStatus_0001566C.m_14.Set(0.0f, 0.0f, 0.0f);
+        data_DllStatus_0001566C.m_14.Set(0.0f, h1, 0.0f);
         sub_DllStatus_000004C8(&data_DllStatus_0001556C);
     }
-    sub_DllStatus_000004D0(obj->m_98, &data_DllStatus_0001566C, 0);
-    sub_DllStatus_000004D8(obj->m_98, 0);
-    Unk_DllStatus_000034A0_Obj * obj_in = obj;
+    sub_DllStatus_000004D0(h2->m_98, &data_DllStatus_0001566C, 0);
+    sub_DllStatus_000004D8(h2->m_98, 0);
+    Unk_DllStatus_000034A0_Obj * obj_in = h2;
     sub_DllStatus_00000200(obj_in, 0);
-    makeRects(obj_in);
+    Unk_DllStatus_000034A0_Obj * h0 = obj_in;
+    makeRects(h0);
     makeObj1C(obj_in, heap);
     sub_DllStatus_000001C0(sub_DllStatus_00000348(obj_in), 0, 2, 0x20);
     sub_DllStatus_000001C0(sub_DllStatus_00000348(obj_in), 0, 0x14, 0x20);
@@ -86,6 +93,7 @@ extern "C" void sub_DllStatus_0000613C(Unk_DllStatus_000034A0_Obj *obj, void *he
     sub_DllStatus_000001C0(sub_DllStatus_00000348(obj_in), 0, 0x34, 0x20);
     sub_DllStatus_000001C0(sub_DllStatus_00000348(obj_in), 0, 4, 0x21);
     sub_DllStatus_000001C0(sub_DllStatus_00000348(obj_in), 0, 0x16, 0x21);
-    sub_DllStatus_000001C0(sub_DllStatus_00000348(obj_in), 0, 0x26, 0x21);
-    sub_DllStatus_000001C0(sub_DllStatus_00000348(obj_in), 0, 0x36, 0x21);
+    Unk_DllStatus_000034A0_Obj * h7 = obj_in;
+    sub_DllStatus_000001C0(sub_DllStatus_00000348(h7), 0, 0x26, 0x21);
+    sub_DllStatus_000001C0(sub_DllStatus_00000348(h7), 0, 0x36, 0x21);
 }

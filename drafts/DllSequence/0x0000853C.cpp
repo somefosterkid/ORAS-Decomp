@@ -109,6 +109,7 @@ static __forceinline Vec3 VAdd(const Vec3 &a, const Vec3 &b)
     r.z = ((f32) (a.z)) + b.z;
     return r;
 }
+//! DllSequence:0x0000853C sub_DllSequence_0000853C
 extern "C" s32 sub_DllSequence_0000853C(Unk_iface_xy_system_sequence_ICommand *self) {
     {
         Unk_iface_xy_system_sequence_ICommand *self_in_2 = self;
@@ -117,7 +118,9 @@ extern "C" s32 sub_DllSequence_0000853C(Unk_iface_xy_system_sequence_ICommand *s
     }
     {
         Unk_iface_xy_system_sequence_ICommand *self_in = self;
-        Vec3 pos = VAdd(M2C_FIELD(self_in, Vec3 *, 0x68), VMul(M2C_FIELD(self_in, Vec3 *, 0x5c), (f32)Left(self_in->m_c->m_2d8, self_in->m_1c)));
+        u32* p_1c47 = &self_in->m_1c;
+        s32* p_2d879 = &self_in->m_c->m_2d8;
+        Vec3 pos = VAdd(M2C_FIELD(self_in, Vec3 *, 0x68), VMul(M2C_FIELD(self_in, Vec3 *, 0x5c), (f32)Left((*p_2d879), (*p_1c47))));
         { Unk_SeqContext * *g_c = &self_in->m_c; M2C_FIELD((*g_c), Unk_SeqPosSink **, 0x10)->vf14(&pos); }
 }
 }

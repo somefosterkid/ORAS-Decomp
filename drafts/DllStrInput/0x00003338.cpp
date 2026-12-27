@@ -84,39 +84,36 @@ static inline u32 M2C_rev16(u32 x) { return ((x >> 8) & 0x00FF00FFU) | ((x << 8)
 
 
 extern "C" void sub_DllStrInput_00003338(u8 *arg0, s16 arg1) {
-    s16 arg1_c = arg1;
-    u8 *arg0_c = arg0;
     s32 temp_ip;
     s32 temp_r0;
     s32 temp_r0_c;
     s32 temp_r4;
+    s32 temp_r4_c;
     s32 temp_r7;
     s32 var_ip;
     s32 var_r2;
-    u16 temp_r2;
     u16 temp_r4_4;
     u16 temp_r4_4_c;
     u8 *temp_r3;
     u8 *temp_r4_2;
     u8 *temp_r4_3;
     u8 *temp_r5;
-    temp_r3 = arg0_c + 4;
-    s32 ahead = M2C_FIELD(arg0_c, s32 *, 0x5C);
-    temp_r2 = M2C_FIELD(temp_r3, u16 *, 0x54);
-    temp_r0 = ahead - 2;
+    temp_r3 = arg0 + 4;
+    temp_r0 = M2C_FIELD(arg0, s32 *, 0x5C) - 2;
     temp_r0_c = temp_r0;
-    temp_r4 = temp_r0_c - temp_r2;
-    if ((temp_r7 = temp_r4 + 1) <= 0) {
+    temp_r4 = temp_r0_c - M2C_FIELD(temp_r3, u16 *, 0x54);
+    temp_r4_c = temp_r4;
+    if ((temp_r7 = temp_r4_c + 1) <= 0) {
         goto block_7;
     }
     var_ip = 0;
-    if ((s32) (temp_r0_c + 1) > (s32) temp_r2) {
+    if ((s32) (temp_r0_c + 1) > (s32) M2C_FIELD(temp_r3, u16 *, 0x54)) {
         goto block_3;
     }
     var_r2 = 0;
     goto block_5;
 block_3:
-    var_r2 = 1 & ~temp_r4;
+    var_r2 = 1 & ~temp_r4_c;
     if (var_r2 != 1) {
         goto block_5;
     }
@@ -141,6 +138,6 @@ loop_6:
         goto loop_6;
     }
 block_7:
-    M2C_FIELD((temp_r3 + (M2C_FIELD(temp_r3, u16 *, 0x54) * 2)), s16 *, 0x24) = arg1_c;
+    M2C_FIELD((temp_r3 + (M2C_FIELD(temp_r3, u16 *, 0x54) * 2)), s16 *, 0x24) = arg1;
     return;
 }

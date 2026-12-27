@@ -74,8 +74,8 @@ static inline bool FindTint(const Unk_main_DressUpPartTable *table, u8 id, s16 c
         s8 recordValue = record->m_4;
         const s16 *kinds = reinterpret_cast<const s16 *>(record->m_5);
         s16 files[3];
-        files[0] = kinds[0];
         files[1] = kinds[1];
+        files[0] = kinds[0];
         files[2] = kinds[2];
         s16 recordColour = record->m_2;
         if (recordId == id && recordColour == colour && files[index] != -1) {

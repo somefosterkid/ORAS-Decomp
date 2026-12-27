@@ -13,27 +13,32 @@ extern "C" int * sub_main_00328FEC(...);
 extern "C" void sub_main_0032124C(Unk_main_vtable_005DBDD0 *param_1,int *param_2,undefined4 param_3, undefined1 param_4) {
     Unk_main_vtable_005DBDD0 *param_1_s2;
     Unk_main_vtable_005DBDD0 *param_1_s;
-    s8 iVar1;
+    s32 iVar1;
     int iVar2;
+    void * h6 = (void *)0x0;
     uint uVar3;
     void *pvVar4;
     void *pvVar5;
     void*v_c94;
     param_1_s2 = param_1;
     param_1_s = param_1;
-    pvVar5 = (void *)0x0;
+    pvVar5 = h6;
     v_c94 = param_1->m_c;
     pvVar4 = v_c94;
+    u32 h3 = (int)pvVar4;
+    s32 h2 = h3 + 0x10;
     uVar3 = 0;
-    iVar1 = *(int *)((int)pvVar4 + 0x10);
+    int * h1 = (int *)(h2);
+    iVar1 = *h1;
     while (uVar3 < *(ushort *)((int)pvVar4 + 0xe)) {
-        iVar2 = *(int *)((int)pvVar4 + iVar1 + uVar3 * 4) + (int)pvVar4;
+        iVar2 = *(int *)((int)pvVar4 + (s16)iVar1 + uVar3 * 4) + (int)pvVar4;
         if (*(char *)(iVar2 + 0x15) == '\0') {
             iVar2 = (**(code **)(*param_2 + 0x2c))(param_2,iVar2,param_3);
             if (iVar2 != 0) {
                 if ((pvVar5 != (void *)0x0 || (pvVar5 = param_1->m_18, pvVar5 != (void *)0x0)) && pvVar5 < (void *)((int)param_1->m_18 + (uint)param_1->m_1c * 0x10)) {
                     do {
-                        if (*(int *)((int)pvVar5 + 8) != 0) {
+                        int h4 = (int)pvVar5;
+                        if (*(int *)(h4 + 8) != 0) {
                             pvVar5 = (void *)((int)pvVar5 + 0x10);
                         } else {
                             if (pvVar5 == (void *)0x0) {
@@ -62,15 +67,16 @@ extern "C" void sub_main_0032124C(Unk_main_vtable_005DBDD0 *param_1,int *param_2
             if (iVar2 != 0) {
                 if ((pvVar5 != (void *)0x0 || (pvVar5 = param_1_s2->m_18, pvVar5 != (void *)0x0)) && pvVar5 < (void *)((int)param_1_s2->m_18 + (uint)param_1_s2->m_1c * 0x10)) {
                     do {
+                        int h0 = (int)pvVar5;
                         if (*(int *)((int)pvVar5 + 8) == 0) {
                             if (pvVar5 == (void *)0x0) {
                                 return;
                             }
                             *(Unk_main_vtable_005DBDD0 **)((int)pvVar5 + 8) = param_1_s;
-                            *(short *)((int)pvVar5 + 0xc) = (short)uVar3;
-                            *(undefined1 *)((int)pvVar5 + 0xe) = param_4;
+                            *(short *)(h0 + 0xc) = (short)uVar3;
+                            *(undefined1 *)(h0 + 0xe) = param_4;
                             sub_main_00328FEC(iVar2,pvVar5);
-                            pvVar5 = (void *)((int)pvVar5 + 0x10);
+                            pvVar5 = (void *)((u16)h0 + 0x10);
                             if (pvVar5 == (void *)0x0) {
                                 return;
                             }

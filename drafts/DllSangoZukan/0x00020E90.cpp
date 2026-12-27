@@ -66,27 +66,29 @@ static __forceinline void Refresh(Unk_DllSangoZukan_struct_0000AC48 *view, f32 v
 }
 
 extern "C" void sub_DllSangoZukan_00020E90(Unk_DllSangoZukan_struct_00020E90 *self) {
-    Unk_DllSangoZukan_struct_00020E90 *self_s = self;
-    switch (self_s->m_65c) {
+    Unk_DllSangoZukan_struct_00020E90 * h2 = self;
+    switch (self->m_65c) {
     case 2:
-        if (self_s->m_66e == 0) {
-            self_s->m_6b0 = 0;
-            self_s->m_65c = 1;
+        s8 h0 = self->m_66e;
+        if (h0 == 0) {
+            self->m_6b0 = 0;
+            self->m_65c = 1;
         }
         break;
     case 0:
-        if (sub_DllSangoZukan_000002F8(self_s->m_3c, 0) != 0) {
-            sub_DllSangoZukan_00017FF0(self_s->m_6ac, self_s->m_5ec);
-            sub_DllSangoZukan_00000660(self_s->m_6ac->m_18, 0);
-            self_s->m_65c++;
+        if (sub_DllSangoZukan_000002F8(h2->m_3c, 0) != 0) {
+            Unk_DllSangoZukan_struct_0000AC48 * h0_1 = h2->m_6ac;
+            sub_DllSangoZukan_00017FF0(h0_1, h2->m_5ec);
+            sub_DllSangoZukan_00000660(h2->m_6ac->m_18, 0);
+            h2->m_65c++;
         }
         break;
     case 1:
         {
-            void *first = sub_DllSangoZukan_00000360(self_s->m_18->m_0, 0);
-            void *second = sub_DllSangoZukan_00000370(self_s->m_18->m_0, 0);
-            if (self_s->m_18->m_44 != 0) {
-                sub_DllSangoZukan_00012644(self_s->m_18->m_44, first, second);
+            void *first = sub_DllSangoZukan_00000360(self->m_18->m_0, 0);
+            void *second = sub_DllSangoZukan_00000370(self->m_18->m_0, 0);
+            if (self->m_18->m_44 != 0) {
+                sub_DllSangoZukan_00012644(self->m_18->m_44, first, second);
             }
             sub_DllSangoZukan_00000360(self->m_18->m_0, 0);
             sub_DllSangoZukan_00000368(self->m_18->m_0, 0);
@@ -104,8 +106,9 @@ extern "C" void sub_DllSangoZukan_00020E90(Unk_DllSangoZukan_struct_00020E90 *se
                         break;
                     }
                     if (sub_DllSangoZukan_00000388(param) != 0) {
-                        sub_DllSangoZukan_00000390(param, &a, &b);
-                        if (sub_DllSangoZukan_000004B8(param) != 0) {
+                        void * h0_0 = param;
+                        sub_DllSangoZukan_00000390(h0_0, &a, &b);
+                        if (sub_DllSangoZukan_000004B8(h0_0) != 0) {
                             if (self->m_6ac != 0 && sub_DllSangoZukan_000184C8(self->m_6ac, a, b, 0, &pos, &no) != 0) {
                                 self->m_6b0 = 2;
                                 SetNo(self, no);

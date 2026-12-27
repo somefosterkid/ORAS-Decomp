@@ -11,13 +11,13 @@ static __forceinline void SetupTracks(Unk_Vec3Stepper* self, const Unk_Vec3i* fr
     self->m_frame = 0;
     self->m_finished = 0;
     if (from->x.m_value != to->x.m_value) {
-        self->m_trackX = new (heap) Unk_Vec3LinearTrack(from->x, to->x, duration);
+        self->m_trackX = new (heap) Unk_Vec3LinearTrack_000E60C4(from->x, to->x, duration);
     }
     if (from->y.m_value != to->y.m_value) {
-        self->m_trackY = new (heap) Unk_Vec3LinearTrack(from->y, to->y, duration);
+        self->m_trackY = new (heap) Unk_Vec3LinearTrack_000E60C4(from->y, to->y, duration);
     }
     if (from->z.m_value != to->z.m_value) {
-        self->m_trackZ = new (heap) Unk_Vec3LinearTrack(from->z, to->z, duration);
+        self->m_trackZ = new (heap) Unk_Vec3LinearTrack_000E60C4(from->z, to->z, duration);
     }
 }
 

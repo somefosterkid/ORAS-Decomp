@@ -70,8 +70,8 @@ extern "C" void sub_main_003065D8(const Unk_ResAnim3065D8 * anim, Unk_Pose3065D8
         if (index_in == *reinterpret_cast<const s32 *>(data_005B0D84)) {
             continue;
         }
-        const Unk_ResDic3065D8 *dic = static_cast<const Unk_ResDic3065D8 *>(ResolveOffset(&anim->ofsMemberDic));
         const Unk_ResMember3065D8 *member = 0;
+        const Unk_ResDic3065D8 *dic = static_cast<const Unk_ResDic3065D8 *>(ResolveOffset(&anim->ofsMemberDic));
         member = Step1(index_in, dic, member);
         s32 type = member->type;
         if (type != 5 && type != 8) {

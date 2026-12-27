@@ -1,4 +1,4 @@
-//@flags: O2
+//@flags: fpregO2
 //! 0x00316D54 sub_main_00316D54
 #include "types.h"
 #include "MathTypes.h"
@@ -94,13 +94,18 @@ static __forceinline void CopyIdentity44(Mtx44 *dst) {
     sub_main_0015EB50(dst, sub_main_0017A4A8());
 }
 
-extern "C" u8 *sub_main_00316D54(u8 *arg0, s32 arg1, u8 *arg2, u8 *arg3, f32 arg_s0, u8 *arg4, u8 *arg5, s32 arg6) {
-    u8 *obj = sub_main_002F7D04(arg0, arg1, arg2, arg3);
+static inline void Part_sub_main_00316D54(u8 *obj) {
     M2C_FIELD(obj, const u8 **, 0) = data_005DBCA8;
     CopyIdentity34(&M2C_FIELD(obj, Mtx34 *, 0x148));
+}
+extern "C" u8 *sub_main_00316D54(u8 *arg0, s32 arg1, u8 *arg2, u8 *arg3, f32 arg_s0, u8 *arg4, u8 *arg5, s32 arg6) {
+    u8 * r_ = sub_main_002F7D04(arg0, arg1, arg2, arg3);
+    u8 *obj = r_;
+    Part_sub_main_00316D54(r_);
     s32 val = 0;
     CopyIdentity34(&M2C_FIELD(obj, Mtx34 *, 0x178));
-    CopyIdentity44(&M2C_FIELD(obj, Mtx44 *, 0x1A8));
+    Mtx44 * h0 = &M2C_FIELD(obj, Mtx44 *, 0x1A8);
+    CopyIdentity44(h0);
     CopyIdentity44(&M2C_FIELD(obj, Mtx44 *, 0x1E8));
     CopyIdentity34(&M2C_FIELD(obj, Mtx34 *, 0x228));
     M2C_FIELD(obj, s32 *, 0x258) = M2C_FIELD(arg4, s32 *, 0);

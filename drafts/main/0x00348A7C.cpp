@@ -23,9 +23,10 @@ extern "C" Vec3Copy sub_main_00348A7C(Unk_sub_main_00348A7C_Obj *self, const Vec
         if (from.y > to.y) {
             Vec3Copy side = sub_main_00348808(self, Vec3Copy(from), Vec3Copy(to), width, height);
             Vec3Copy end = sub_main_00348778(self, Vec3Copy(from), Vec3Copy(to), width, height);
+            Unk_sub_main_00348A7C_Obj * h1 = self;
             if (!(LengthSq(side) > LengthSq(end))) {
                 ret = side;
-                self->m_69 = 2;
+                h1->m_69 = 2;
             } else {
                 self->m_69 = 0;
                 ret = end;
@@ -50,7 +51,8 @@ extern "C" Vec3Copy sub_main_00348A7C(Unk_sub_main_00348A7C_Obj *self, const Vec
                 self->m_69 = 1;
             } else {
                 ret = side;
-                self->m_69 = 3;
+                Unk_sub_main_00348A7C_Obj * h0 = self;
+                h0->m_69 = 3;
             }
         } else {
             Vec3Copy side = sub_main_0034889C(self, Vec3Copy(from), width, Vec3Copy(to), height);

@@ -45,9 +45,9 @@ extern "C" s32 sub_main_004E4048(Unk_004E4048_Model *model, Unk_004E4048_Box *bo
         top = 50.0f;
         back = -20.0f;
     } else {
-        front = actor->m_298;
         bottom = actor->m_284;
         top = actor->m_290;
+        front = actor->m_298;
         back = -front;
     }
     if (actor->m_2e5 >= 0) {
@@ -65,8 +65,9 @@ extern "C" s32 sub_main_004E4048(Unk_004E4048_Model *model, Unk_004E4048_Box *bo
     box->max.x = ((f32) (pos.x + front));
     box->min.x = minX_in;
     box->min.y = minY;
-    box->min.z = minZ;
-    box->max.y = maxY;
-    box->max.z = maxZ;
+    Unk_004E4048_Box * h0 = box;
+    h0->min.z = minZ;
+    h0->max.y = maxY;
+    h0->max.z = maxZ;
     return 1;
 }

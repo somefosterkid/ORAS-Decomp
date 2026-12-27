@@ -49,13 +49,13 @@ extern "C" int * sub_DllField_000141A8(Unk_DllField_vtable_0010704C *param_1,int
     uint uVar4;
     int iVar5;
     int iVar7;
-    int iVar8;
     int iVar11;
     int param_5_in = param_5;
     int arg10 = *(int *)(param_2 + 0x10);
-    int iVar10;
     int iVar9;
+    int iVar8;
     piVar1 = sub_DllField_00000298(param_1, param_2, arg10, arg10);
+    int iVar10;
     iVar11 = (int)&data_0010704C;
     *piVar1 = iVar11;
     piVar1[0x1d] = iVar11 + 0x44;
@@ -74,10 +74,10 @@ extern "C" int * sub_DllField_000141A8(Unk_DllField_vtable_0010704C *param_1,int
     param_3_c = sub_DllField_00000340(piVar1_in,1);
     iVar8 = 0;
     iVar9 = 0;
-    iVar10 = 0;
     uVar4 = 0;
     iVar11 = 0;
     iVar7 = 0;
+    iVar10 = 0;
     do {
         undefined4 uVar6;
         iVar5 = data_000FC678[uVar4 * 7];

@@ -33,7 +33,7 @@ static __forceinline Unk_DllBattle_0008A178_Task *AddTask(Unk_DllBattle_0008A178
     return task;
 }
 
-static __forceinline void StartColor(Unk_DllBattle_0008A178_System *system, Unk_DllBattle_0008A178_Target *target,
+static __forceinline f32 StartColor(Unk_DllBattle_0008A178_System *system, Unk_DllBattle_0008A178_Target *target,
                                      const Vec3 &start, const Vec3 &end, s32 time, bool isOne)
 {
     Unk_DllBattle_0008A178_Task *task = AddTask(system);
@@ -61,7 +61,6 @@ extern "C" f32 sub_DllBattle_0008A178(void *cursor, Unk_DllBattle_0008A178_Obj *
     Unk_DllBattle_0008A178_Target *target = obj_in->m_118[index];
     u32 type = target->m_130;
     const f32 k = 1.0f / 255.0f;
-    
     f32 r = data_0063083C[type][0] * k;
     f32 b = data_0063083C[type][2] * k;
     f32 g = data_0063083C[type][1] * k;
@@ -80,7 +79,8 @@ extern "C" f32 sub_DllBattle_0008A178(void *cursor, Unk_DllBattle_0008A178_Obj *
     if (time == 0) {
         sub_DllBattle_00058CA8(target, &end, !isOne);
     } else {
-        StartColor(obj_in->m_194, target, start, end, time, isOne);
+        return StartColor(obj_in->m_194, target, start, end, time, isOne);
+
     }
     return endRate;
 }

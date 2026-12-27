@@ -91,11 +91,11 @@ static __forceinline void CopyRecord(s16 *rec)
 
 extern "C" void sub_main_00464F2C(u8 *param_1)
 {
+    u32 v2;
     s16 v1;
-    s16 v2;
     s16 rec[0x40];
     s16 v0;
-  u8 * param_1_l = param_1;
+    u8 * param_1_l = param_1;
     if (M2C_FIELD(param_1_l, u8 *, 0xd) == 0) {
         sub_main_004A5A70(1, rec, param_1_l + 0x38);
         v0 = rec[0];
@@ -127,12 +127,13 @@ extern "C" void sub_main_00464F2C(u8 *param_1)
         sub_main_004A5A08(1, param_1_l + 0x38, rec);
     } else {
         sub_main_004A59D4(rec + 0x20);
+        s32 h0_1 = 0;
         CopyRecord(rec);
         rec[0] = v0;
         rec[1] = v1;
-        rec[0x10] = 0;
+        rec[0x10] = h0_1;
         rec[0x16] = v2;
-        const s32 &k = 0;
+        const s32 &k = h0_1;
         u8 * val = param_1_l + 0x38;
         sub_main_004A5A08(k, val, rec);
     }

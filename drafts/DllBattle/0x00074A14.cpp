@@ -81,7 +81,7 @@ typedef s64 M2C_UNK64;
 #define M2C_TAS_B(a) (0)
 
 
-extern "C" s32 sub_DllBattle_000003A8(u32 a, u32 b, u32 c);
+extern "C" s32 sub_DllBattle_000003A8(s8 a, u32 b, u32 c);
 
 static inline u8 ihget_lBattle_00074A14_0_c(u8 * p) { return M2C_FIELD(p, u8 *, 0); }
 static inline u8 ihget_lBattle_00074A14_1_c(u8 * p) { return M2C_FIELD(p, u8 *, 0x81C); }
@@ -94,12 +94,12 @@ static inline u8 ihget_lBattle_00074A14_6_c(u8 * p) { return M2C_FIELD(p, u8 *, 
 extern "C" void sub_DllBattle_00074A14(u8 *arg0) {
     s32 var_r2;
     s32 var_r6;
+    u8 temp_r1_c;
     u32 temp_ip;
     s32 temp_ip_c;
     u32 var_r0_2;
     u8 temp_r1;
     u8 temp_r1_c2;
-    u8 temp_r1_c;
     u8 temp_r3_2;
     u8 temp_r5;
     u8 var_r0;
@@ -121,66 +121,59 @@ extern "C" void sub_DllBattle_00074A14(u8 *arg0) {
         goto block_26;
     }
     temp_ip = ihget_lBattle_00074A14_3_c(arg0);
-    temp_ip_c = temp_ip;
-    if (temp_ip_c == 0) {
-        goto block_23;
-    }
+    u32 h2 = temp_ip;
+    temp_ip_c = h2;
+    if (temp_ip_c == 0) goto block_23;
     temp_r1 = ihget_lBattle_00074A14_4_c(arg0);
+    s32 h4 = 0;
     temp_r1_c2 = temp_r1;
     temp_r1_c = temp_r1_c2;
-    var_r2 = 0;
+    var_r2 = h4;
     u8 *base = arg0 + 0x7D0;
+    u32 h3 = 0U;
     var_r6 = 0;
     var_r0_2 = 0;
-    if (!(temp_ip <= 0U)) {
-        goto loop_10;
-    }
-    goto block_15;
-loop_10:
-    temp_r3 = base + var_r0_2;
-    var_r0_2 += 1;
-    temp_r3_2 = ihget_lBattle_00074A14_5_c(temp_r3);
-    if (!(temp_r1_c == temp_r3_2)) {
-        if (((temp_r1_c + 2) & 3) == temp_r3_2) {
-            goto block_13;
+    if (!(!(temp_ip <= h3))) goto block_15;
+    for (;;) {
+        u8 * h1 = base;
+        temp_r3 = h1 + var_r0_2;
+        var_r0_2 += 1;
+        temp_r3_2 = ihget_lBattle_00074A14_5_c(temp_r3);
+        if (!(temp_r1_c == temp_r3_2)) {
+            if (!(((temp_r1_c + 2) & 3) == temp_r3_2)) {
+                var_r2 = 1;
+                goto block_14;
+            }
         }
-        var_r2 = 1;
-        goto block_14;
-    }
-block_13:
-    var_r6 = 1;
+        var_r6 = 1;
 block_14:
-    if (temp_ip > var_r0_2) {
-        goto loop_10;
-    }
+        if (temp_ip > var_r0_2) continue;
 block_15:
-    var_r0 = 3;
-    if (!(var_r2 & var_r6)) {
-        goto block_20;
-    }
-    if (!(0 == temp_r5)) {
-        if (temp_r5 == 1) {
-            goto block_19;
+        var_r0 = 3;
+        if (!(!(var_r2 & var_r6))) {
+            if (!(0 == temp_r5)) {
+                u8 h0 = temp_r5;
+                if (h0 != 1) {
+                    var_r0 = 2;
+                }
+            }
+            goto block_26;
         }
-        var_r0 = 2;
-    }
-block_19:
-    goto block_26;
-block_20:
-    if (!(var_r6 != 0)) {
-        var_r0 = 4;
-    }
-    goto block_26;
+        if (!(var_r6 != 0)) {
+            var_r0 = 4;
+        }
+        goto block_26;
 block_23:
-    var_r0_3 = ihget_lBattle_00074A14_6_c(arg0);
-    if (!(var_r0_3 != 7)) {
-        s32 kept = 0;
-sub_DllBattle_000003A8(kept, kept, kept);
-        var_r0_3 = 1;
-        M2C_FIELD(arg0, u8 *, 0x812) = 1U;
-    }
-    var_r0 = var_r0_3;
+        var_r0_3 = ihget_lBattle_00074A14_6_c(arg0);
+        if (!(var_r0_3 != 7)) {
+            s32 kept = 0;
+            sub_DllBattle_000003A8(kept, (s16)kept, kept);
+            var_r0_3 = 1;
+            M2C_FIELD(arg0, u8 *, 0x812) = 1U;
+        }
+        var_r0 = var_r0_3;
 block_26:
-    M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x10), u8 *, 0x11C) = var_r0;
-    return;
+        M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x10), u8 *, 0x11C) = var_r0;
+        return;
+    }
 }

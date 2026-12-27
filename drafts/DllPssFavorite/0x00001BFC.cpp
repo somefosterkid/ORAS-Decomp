@@ -111,7 +111,7 @@ static __forceinline void Step1(Unk_DllField_vtable_00107604 *arg2, s32 arg3, f3
     }
 }
 static __forceinline void Part1(u8 *temp_r4_1) { M2C_FIELD ( ( ( 0x163C | ( 0x163C >> 0xA ) ) + temp_r4_1 ) , s8 * , 0 ) = 0 ; M2C_FIELD ( temp_r4_1 , s8 * , 0x24 ) = 0 ; }
-extern "C" s32 sub_DllPssFavorite_00001BFC(Unk_DllField_vtable_00109150 *self, Unk_main_vtable_005E1930 *arg1, Unk_DllField_vtable_00107604 *arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, u16 arg7, s32 arg8) {
+extern "C" s32 sub_DllPssFavorite_00001BFC(Unk_DllField_vtable_00109150 *self, Unk_main_vtable_005E1930 *arg1, Unk_DllField_vtable_00107604 *arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s16 arg7, s32 arg8) {
     f32 temp_s16;
     f32 temp_s17;
     f32 temp_s18;
@@ -129,7 +129,7 @@ extern "C" s32 sub_DllPssFavorite_00001BFC(Unk_DllField_vtable_00109150 *self, U
     temp_s17 = M2C_FIELD(&arg4, f32 *, 4);
     temp_s18 = M2C_FIELD(&arg4, f32 *, 8);
     M2C_FIELD(self, u8 **, 0) = (u8 *) (&data_DllPssFavorite_00003394);
-    temp_r0 = sub_DllPssFavorite_000003D8((Unk_DllField_vtable_00109150 *)((u8 *)(self) + 0x28), sub_DllPssFavorite_000015B4, 0x38, 0x64);
+    temp_r0 = (s8)sub_DllPssFavorite_000003D8((Unk_DllField_vtable_00109150 *)((u8 *)(self) + 0x28), sub_DllPssFavorite_000015B4, 0x38, 0x64);
     temp_r4 = (u8 *) (temp_r0 - 0x28);
     temp_r0_2 = (u8 *) (temp_r0 + 0x1400);
     temp_r0_3 = temp_r0_2 + 0x218;

@@ -30,26 +30,32 @@ extern "C" s32 sub_DllKawaigari_0000D860(const Unk_DllKawaigari_Similarity *sim,
     double norm;
     double s;
     double c;
+    double h5 = sim->m_c;
+    c = h5;
     s32 result;
+    s32 h0 = src->m_count;
     s16 *out;
     s32 m;
+    result = 0;
     s32 n;
-    n = src->m_count;
-    m = dst->m_count;
+    s32 h4 = dst->m_count;
+    m = h4;
     const s16 *in = &src->m_pts->x;
     out = &dst->m_pts->x;
-    c = sim->m_c;
-    result = 0;
-    s = -sim->m_s;
+    double h3 = sim->m_s;
+    s = -h3;
     norm = c * c + s * s;
-    if (n != m)
+    n = h0;
+    if (n != m) {
         sub_DllKawaigari_000001C8();
-    if (norm < 1e-10)
+    }
+    if (norm < 1e-10) {
         result = -1;
-    else {
+    } else {
         c /= norm;
         s /= norm;
     }
-    Apply(sim, c, s, n, out, in);
+    const Unk_DllKawaigari_Similarity * h2 = sim;
+    Apply(h2, c, s, n, out, in);
     return result;
 }

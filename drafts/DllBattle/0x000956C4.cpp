@@ -32,7 +32,7 @@ static __forceinline void PlayUnlessBusy(Unk_DllBattle_000956C4_Obj *self, u32 i
     }
 }
 
-extern "C" void sub_DllBattle_000956C4(Unk_DllBattle_000956C4_Obj *self) {
+static void sub_DllBattle_000956C4_body(Unk_DllBattle_000956C4_Obj *self, s32 k0) {
     sub_DllBattle_00000190();
     u8 *pad = sub_DllBattle_00000208(sub_DllBattle_00000200(), 1);
     if (sub_DllBattle_00001B98(self->m_118) != 0) {
@@ -55,13 +55,15 @@ extern "C" void sub_DllBattle_000956C4(Unk_DllBattle_000956C4_Obj *self) {
                     sub_DllBattle_000584D4(self->m_110, data_DllBattle_000D8E6C[sub_DllBattle_00001BC0(self->m_11C)].m_04);
                     PlayUnlessBusy(self, 0x6000F);
                 } else if (sub_DllBattle_00001BC0(self->m_11C) == 0) {
+                    s32 h5 = 1;
                     if (sub_DllBattle_00000248(pad, 1, 0) != 0) {
                         sub_DllBattle_00001708(self->m_11C, 1);
-                        sub_DllBattle_000584D4(self->m_110, data_DllBattle_000D8E6C[1].m_04);
+                        sub_DllBattle_000584D4(self->m_110, data_DllBattle_000D8E6C[h5].m_04);
                         PlayUnlessBusy(self, 0x6000F);
                     } else if (sub_DllBattle_00000248(pad, 2, 0) != 0) {
-                        sub_DllBattle_00001708(self->m_11C, 2);
-                        sub_DllBattle_000584D4(self->m_110, data_DllBattle_000D8E6C[2].m_04);
+                        s32 h7 = (s8)k0;
+                        sub_DllBattle_00001708(self->m_11C, h7);
+                        sub_DllBattle_000584D4(self->m_110, data_DllBattle_000D8E6C[k0].m_04);
                         PlayUnlessBusy(self, 0x6000F);
                     }
                 }
@@ -80,10 +82,11 @@ extern "C" void sub_DllBattle_000956C4(Unk_DllBattle_000956C4_Obj *self) {
             case 1:
                 if (self->m_D6 != 0) {
                     self->m_FC = 5;
+                    break;
                 } else {
                     self->m_FC = 4;
+                    break;
                 }
-                break;
             case 3:
                 if (self->m_D7 != 0) {
                     self->m_FC = 2;
@@ -96,9 +99,8 @@ extern "C" void sub_DllBattle_000956C4(Unk_DllBattle_000956C4_Obj *self) {
                 break;
             }
             sub_DllBattle_00001610(self->m_118);
-            Unk_DllBattle_000956C4_Obj * self_in = self;
-            self_in->m_120 = 1;
-            self->m_121 = 2;
+            self->m_120 = 1;
+            self->m_121 = 1;
             sub_DllBattle_0005BB9C(0);
             switch (kind) {
             case 0:
@@ -118,4 +120,8 @@ extern "C" void sub_DllBattle_000956C4(Unk_DllBattle_000956C4_Obj *self) {
             self->m_122 = data_DllBattle_000D8E6C[kind].m_0A;
         }
     }
+}
+
+extern "C" void sub_DllBattle_000956C4(Unk_DllBattle_000956C4_Obj *self) {
+    sub_DllBattle_000956C4_body(self, 2);
 }

@@ -10,7 +10,7 @@ extern Unk_DllKawaigari_00012438_Pair data_DllKawaigari_00062350;
 
 extern "C" s32 sub_DllKawaigari_00005840(Unk_DllKawaigari_00012438_Self *self, const s32 *profile, s32 *diff) {
     s32 center = self->m_514;
-    diff[0] = diff[31] = 0;
+    diff[0] = diff[31] = 30;
     const s32 *src = profile;
     s32 *dst = diff + 1;
     s32 prev = *src++;
@@ -59,8 +59,9 @@ extern "C" s32 sub_DllKawaigari_00005840(Unk_DllKawaigari_00012438_Self *self, c
     max = diff[31];
     for (s32 i = 30; i > 0; i--) {
         s32 v = diff[i];
+        s32 h0 = 0;
         max = v < max ? max : v;
-        if (v >= 0 && diff[i - 1] < 0) {
+        if (v >= h0 && diff[i - 1] < h0) {
             s32 min = diff[i - 1];
             s32 rise = v - min;
             s32 j;
@@ -72,7 +73,7 @@ extern "C" s32 sub_DllKawaigari_00005840(Unk_DllKawaigari_00012438_Self *self, c
             }
             s32 j_in = j;
             Unk_DllKawaigari_00012438_Peak *peak = &data_DllKawaigari_0006212C[nLeft];
-            s32 depth = min < 0 ? -min : min;
+            s32 depth = min < h0 ? -min : min;
             const s32 *weights = &self->m_300[i];
             peak->m_0 = rise;
             peak->m_8 = max;
@@ -83,9 +84,10 @@ extern "C" s32 sub_DllKawaigari_00005840(Unk_DllKawaigari_00012438_Self *self, c
             if (i > center) {
                 peak->m_14 += 0xA000000;
             }
+            s32 h1 = j_in + 1;
             nLeft++;
             max = diff[j_in];
-            i = j_in + 1;
+            i = h1;
         }
     }
     s32 bestCost = 0x7F000000;
@@ -105,7 +107,7 @@ extern "C" s32 sub_DllKawaigari_00005840(Unk_DllKawaigari_00012438_Self *self, c
                 if (e < 0) {
                     e = -e;
                 }
-                data_DllKawaigari_0006230C.m_10 = ((e + d) << 23) + (data_DllKawaigari_0006230C.m_14.m_14 >> 2) + (data_DllKawaigari_0006230C.m_2c.m_14 >> 2);
+                data_DllKawaigari_0006230C.m_10 = (((s16)e + d) << 23) + (data_DllKawaigari_0006230C.m_14.m_14 >> 2) + (data_DllKawaigari_0006230C.m_2c.m_14 >> 2);
                 if (data_DllKawaigari_0006230C.m_10 < bestCost) {
                     void * arg1_0 = &data_DllKawaigari_00062350;
                     u32 arg1_2 = sizeof(Unk_DllKawaigari_00012438_Pair);

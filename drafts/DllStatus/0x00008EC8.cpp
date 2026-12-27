@@ -1,3 +1,4 @@
+//@flags: fpreg
 //! DllStatus:0x00008EC8 sub_DllStatus_00008EC8
 #include "types.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
@@ -103,49 +104,23 @@ extern "C" s32 sub_DllStatus_000089E8(u8 *);
 extern s32 data_DllStatus_00000000;
 extern s32 data_DllStatus_00010000;
 
-static inline void TwinHeld(u8 * arg0, s32 temp_r1, void * temp_r6_c, int kHeld)
-{
-    if (!(sub_DllStatus_00000930(temp_r6_c) == kHeld)) {
-        sub_DllStatus_00000938(temp_r6_c, 1);
-        sub_DllStatus_000089E8(arg0);
-        temp_r1 = M2C_FIELD(arg0, s32 *, 0x64);
-        {
-            s8 *at_9 = &M2C_FIELD(arg0, s8 *, 0x11C);
-            *at_9 = 1;
-        }
-        if (!(temp_r1 == kHeld)) {
-            M2C_FIELD(arg0, s32 *, 0x68) = temp_r1;
-            M2C_FIELD(arg0, s8 *, 0x6C) = kHeld;
-            sub_DllStatus_000007B0(M2C_FIELD(arg0, s32 *, 0x60), temp_r1, M2C_FIELD(arg0, s32 *, 0x58));
-        }
-        s32 first1 = (s32) M2C_FIELD(&data_DllStatus_00010000, s32 *, 0xD0);
-        s32 first2 = (s32) M2C_FIELD(&data_DllStatus_00010000, s32 *, 0xD4);
-        M2C_FIELD(arg0, s32 *, 0x110) = first1;
-        M2C_FIELD(((u8 *) (arg0 + 0x110)), s32 *, 4) = first2;
-        M2C_FIELD(((u8 *) (arg0 + 0x110)), s32 *, 8) = kHeld;
-    }
+static inline void SetState(s32 *d, s32 x = 0) {
+    s32 *s = &M2C_FIELD(&data_DllStatus_00010000, s32 *, 0xD0);
+    s32 a = s[0], b = s[1];
+    d[0] = a; d[1] = b; d[2] = x;
 }
-
 extern "C" s32 sub_DllStatus_00008EC8(u8 *arg0) {
     s8 sp0[40];
     f32 temp_s16;
     s32 temp_r0;
-    s32 temp_r1;
-    s32 temp_r5;
-    s32 temp_r5_c;
-    void *temp_r6;
-    {
-        s32 rc = M2C_FIELD(&data_DllStatus_00000000, s32 *, 4);
-        temp_r5 = rc;
-    }
-    temp_r5_c = temp_r5;
+    s32 temp_r5 = M2C_FIELD(&data_DllStatus_00000000, s32 *, 4);
     temp_s16 = M2C_FIELD(&data_DllStatus_00000000, f32 *, 8);
-    temp_r6 = sub_DllStatus_00000918(sub_DllStatus_00000910());
+    void *temp_r6 = sub_DllStatus_00000918(sub_DllStatus_00000910());
     temp_r0 = M2C_FIELD(arg0, s32 *, 0x118);
     switch (temp_r0) {
     case 0:
         {
-            sub_DllStatus_00000920(temp_r6, temp_r5_c, 1, 0);
+            sub_DllStatus_00000920(temp_r6, temp_r5, 1, 0);
             sp0[0] = 0x10;
             {
                 s32 *at_0 = &M2C_FIELD(sp0, s32 *, 0x8);
@@ -172,6 +147,17 @@ extern "C" s32 sub_DllStatus_00008EC8(u8 *arg0) {
         sub_DllStatus_00000190(0, 0, 0);
         return 1;
     }
-    TwinHeld(arg0, temp_r1, temp_r6, 0);
+    if (!(sub_DllStatus_00000930(temp_r6) == 0)) {
+        sub_DllStatus_00000938(temp_r6, 1);
+        sub_DllStatus_000089E8(arg0);
+        s32 v = M2C_FIELD(arg0, s32 *, 0x64);
+        M2C_FIELD(arg0, s8 *, 0x11C) = 1;
+        if (v != 0) {
+            M2C_FIELD(arg0, s32 *, 0x68) = v;
+            M2C_FIELD(arg0, s8 *, 0x6C) = 0;
+            sub_DllStatus_000007B0(M2C_FIELD(arg0, s32 *, 0x60), v, M2C_FIELD(arg0, s32 *, 0x58));
+        }
+        SetState((s32 *)(arg0 + 0x110));
+    }
     return 0;
 }

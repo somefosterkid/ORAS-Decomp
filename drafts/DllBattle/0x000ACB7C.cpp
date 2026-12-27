@@ -1,7 +1,9 @@
 //! DllBattle:0x000ACB7C sub_DllBattle_000ACB7C
 #include "types.h"
+#include "DllBattle/sub_DllBattle_000ACB7C.h"
 #include "DllBattle/Unk_DllBattle_ObjFC.h"
 #include "DllBattle/Unk_DllBattle_Obj24.h"
+#include "DllBattle/sub_DllBattle_0005CC30.h"
 /*
  * This header contains macros emitted by m2c in "valid syntax" mode,
  * which can be enabled by passing `--valid-syntax` on the command line.
@@ -80,73 +82,71 @@ typedef s64 M2C_UNK64;
 
 extern "C" void *sub_DllBattle_00000210(void *sys, u32 i);
 extern "C" void sub_DllBattle_000003A8(u32 a, u32 b, u32 c);
-extern "C" s32 sub_DllBattle_0005CC30(u8 *a0);
 
-static inline s32 DecideResult(u8 *arg0) {
-            if (M2C_FIELD(arg0, u8 **, 0x7C) != 0 && M2C_FIELD(arg0, Unk_DllBattle_Obj24 **, 0x7C)->Get24() != 0) {
-                switch (M2C_FIELD(arg0, Unk_DllBattle_ObjFC **, 0x7C)->GetFC()) {
-                case 0:
-                    M2C_FIELD(arg0, u8 *, 0x9C) = 1;
-                    return 0;
-                case 3:
-                    M2C_FIELD(arg0, u8 *, 0x9C) = 0;
-                    return 2;
-                case 4:
-                case 5:
-                    M2C_FIELD(arg0, u8 *, 0x9C) = 0;
-                    return 1;
-                case 1:
-                    return 3;
-                case 2:
-                    M2C_FIELD(arg0, u8 *, 0x9C) = 1;
-                    return 3;
-                default:
-                    return 4;
-                }
-            } else {
-                return 4;
-            }
-
+static inline s32 DecideResult(Unk_DllBattle_Sub190 *ui) {
+    if (M2C_FIELD(ui, void **, 0x7C) != 0 && M2C_FIELD(ui, Unk_DllBattle_Obj24 **, 0x7C)->Get24() != 0) {
+        switch (M2C_FIELD(ui, Unk_DllBattle_ObjFC **, 0x7C)->GetFC()) {
+        case 0:
+            M2C_FIELD(ui, u8 *, 0x9C) = 1;
+            return 0;
+        case 3:
+            M2C_FIELD(ui, u8 *, 0x9C) = 0;
+            return 2;
+        case 4:
+        case 5:
+            M2C_FIELD(ui, u8 *, 0x9C) = 0;
+            return 1;
+        case 1:
+            return 3;
+        case 2:
+            M2C_FIELD(ui, u8 *, 0x9C) = 1;
+            return 3;
+        default:
+            return 4;
+        }
+    }
+    return 4;
 }
-extern "C" u8 sub_DllBattle_000ACB7C(u8 *arg0) {
+
+extern "C" u8 sub_DllBattle_000ACB7C(Unk_DllBattle_Sub190 *ui) {
     s32 var;
-    sub_DllBattle_00000210(M2C_FIELD(M2C_FIELD(arg0, u8 **, 0), void **, 0x2B8), 0);
-    switch (M2C_FIELD(arg0, s32 *, 0x38)) {
-    case 2:
-        return M2C_FIELD(arg0, u8 *, 0x41);
-    default:
-        return 0;
+    sub_DllBattle_00000210(M2C_FIELD(M2C_FIELD(ui, u8 **, 0), void **, 0x2B8), 0);
+    switch (M2C_FIELD(ui, s32 *, 0x38)) {
     case 0:
-        if (M2C_FIELD(arg0, u8 *, 0x93) == 1) {
-            M2C_FIELD(arg0, s32 *, 0x38) = 1;
-            sub_DllBattle_0005CC30(arg0);
+        if (M2C_FIELD(ui, u8 *, 0x93) == 1) {
+            M2C_FIELD(ui, s32 *, 0x38) = 1;
+            sub_DllBattle_0005CC30(ui);
         }
         return 0;
     case 1:
-        if (M2C_FIELD(arg0, u8 **, 0x7C) != 0 && M2C_FIELD(arg0, Unk_DllBattle_Obj24 **, 0x7C)->Get24() != 0) {
-            var = DecideResult(arg0);
+        if (M2C_FIELD(ui, void **, 0x7C) != 0 && M2C_FIELD(ui, Unk_DllBattle_Obj24 **, 0x7C)->Get24() != 0) {
+            var = DecideResult(ui);
             switch (var) {
+            case 0:
+                M2C_FIELD(ui, u8 *, 0x41) = 3;
+                M2C_FIELD(ui, s32 *, 0x38) = 2;
+                break;
+            case 1:
+                M2C_FIELD(ui, u8 *, 0x41) = 4;
+                M2C_FIELD(ui, s32 *, 0x38) = 2;
+                break;
+            case 2:
+                M2C_FIELD(ui, u8 *, 0x41) = 6;
+                M2C_FIELD(ui, s32 *, 0x38) = 2;
+                break;
+            case 3:
+                M2C_FIELD(ui, u8 *, 0x41) = 5;
+                M2C_FIELD(ui, s32 *, 0x38) = 2;
+                break;
             default:
                 sub_DllBattle_000003A8(0, 0, 0);
                 break;
-            case 0:
-                M2C_FIELD(arg0, u8 *, 0x41) = 3;
-                M2C_FIELD(arg0, s32 *, 0x38) = 2;
-                break;
-            case 1:
-                M2C_FIELD(arg0, u8 *, 0x41) = 4;
-                M2C_FIELD(arg0, s32 *, 0x38) = 2;
-                break;
-            case 2:
-                M2C_FIELD(arg0, u8 *, 0x41) = 6;
-                M2C_FIELD(arg0, s32 *, 0x38) = 2;
-                break;
-            case 3:
-                M2C_FIELD(arg0, u8 *, 0x41) = 5;
-                M2C_FIELD(arg0, s32 *, 0x38) = 2;
-                break;
             }
         }
+        return 0;
+    case 2:
+        return M2C_FIELD(ui, u8 *, 0x41);
+    default:
         return 0;
     }
 }

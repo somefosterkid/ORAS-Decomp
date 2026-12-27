@@ -36,28 +36,31 @@ f32 y = m->m[1][0] * v.x + m->m[1][1] * v.y + m->m[1][2] * v.z;
 
 extern "C" void sub_main_00309958(Vec3 *pos, Vec3 *vel, const Unk_00309958_Plane *plane,
                                   Unk_00309958_Collection *col, f32 time, const Unk_00309958_Context *ctx) {
-  f32 time_c = time;
-  Vec3 * pos_l = pos;
-  Vec3 * vel_l = vel;
-  Unk_00309958_Collection * col_l = col;
-  f32 time_l = time_c;
-    Unk_00309958_Streams &streams = col_l->m_78;
+    f32 time_c = time;
+    Vec3 * pos_l = pos;
+    Vec3 * vel_l = vel;
+    Unk_00309958_Collection * col_l = col;
+    f32 time_l = time_c;
     f32 rest = 1.0f - time_l;
+    
     f32 height = plane->m_14;
-    f32 bounce = plane->m_10;
+    const Unk_00309958_Plane * h2 = plane;
+    f32 bounce = h2->m_10;
     u32 flags = plane->m_18;
+    f32 h4 = height;
     if (flags & 1) {
         const Mtx34 *world = GetWorld(ctx);
         const Mtx34 *inverse = GetInverseWorld(ctx);
-        switch (flags & 2) {
+        switch ((s16)flags & 2) {
         case 2:
             {
-                f32 *life = streams.GetCurrent();
-                u32 end = streams.m_12e + 1;
-                for (u32 i = streams.m_12c; i < end; i++) {
+                f32 *life = (col_l->m_78).GetCurrent();
+                u32 end = (col_l->m_78).m_12e + 1;
+                for (u32 i = (col_l->m_78).m_12c; i < end; i++) {
                     Vec3 p;
                     sub_main_001452D4(&p, world, &pos_l[i]);
-                    if (p.y < height) {
+                    f32 h5 = p.y;
+                    if (h5 < height) {
                         p.y = height + 0.0001f;
                         sub_main_001452D4(&pos_l[i], inverse, &p);
                         life[i] = rest;
@@ -66,16 +69,19 @@ extern "C" void sub_main_00309958(Vec3 *pos, Vec3 *vel, const Unk_00309958_Plane
                 break;
             }
         case 0:
+            u16 h0 = (col_l->m_78).m_12e;
+            const Mtx34 * h1 = inverse;
             {
-                u32 end = streams.m_12e + 1;
-                for (u32 i = streams.m_12c; i < end; i++) {
+                u32 end = h0 + 1;
+                for (u32 i = (col_l->m_78).m_12c; i < end; i++) {
                     Vec3 p;
                     sub_main_001452D4(&p, world, &pos_l[i]);
+                    const Mtx34 * h3 = world;
                     if (p.y < height) {
                         p.y = height + 0.0001f;
-                        sub_main_001452D4(&pos_l[i], inverse, &p);
+                        sub_main_001452D4(&pos_l[i], h1, &p);
                         Vec3 v;
-                        Rotate(&v, world, vel_l[i]);
+                        Rotate(&v, h3, vel_l[i]);
                         v.y = -(v.y * bounce);
                         Rotate(&vel_l[i], inverse, v);
                     }
@@ -87,11 +93,11 @@ extern "C" void sub_main_00309958(Vec3 *pos, Vec3 *vel, const Unk_00309958_Plane
         switch (flags & 2) {
         case 2:
             {
-                f32 *life = streams.GetCurrent();
-                u32 end = streams.m_12e + 1;
-                for (u32 i = streams.m_12c; i < end; i++) {
-                    if (pos_l[i].y < height) {
-                        pos_l[i].y = height + 0.0001f;
+                f32 *life = (col_l->m_78).GetCurrent();
+                u32 end = (col_l->m_78).m_12e + 1;
+                for (u32 i = (col_l->m_78).m_12c; i < end; i++) {
+                    if (pos_l[i].y < h4) {
+                        pos_l[i].y = h4 + 0.0001f;
                         life[i] = rest;
                     }
                 }
@@ -99,8 +105,8 @@ extern "C" void sub_main_00309958(Vec3 *pos, Vec3 *vel, const Unk_00309958_Plane
             }
         case 0:
             {
-                u32 end = streams.m_12e + 1;
-                for (u32 i = streams.m_12c; i < end; i++) {
+                u32 end = (col_l->m_78).m_12e + 1;
+                for (u32 i = (col_l->m_78).m_12c; i < end; i++) {
                     if (pos_l[i].y < height) {
                         pos_l[i].y = height + 0.0001f;
                         vel_l[i].y = -(vel_l[i].y * bounce);

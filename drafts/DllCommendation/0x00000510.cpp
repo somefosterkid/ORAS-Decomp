@@ -74,8 +74,11 @@ extern "C" int sub_DllCommendation_00000510(CommendationStep *self)
             CommendationHost *host = sub_DllCommendation_000001A0(self);
             {
                 CommendationParam * p_in = ((CommendationParam *) (self->m_param));
-                u8 v_0 = p_in->m_0;
-                sub_DllCommendation_00000AE4(self->m_work, v_0, a, b, p_in->m_2, p_in->m_4, p_in->m_6, p_in->m_3b, p_in->m_20, p_in->m_3a, host->m_shared->m_base->m_13140);
+                u8 h0 = p_in->m_3b;
+                CommendationParam * h1 = p_in;
+                CommendationSave * h2 = host->m_shared->m_base;
+                CommendationSave * h2_in = h2;
+                sub_DllCommendation_00000AE4(self->m_work, ((u8) (p_in->m_0)), a, b, h1->m_2, h1->m_4, h1->m_6, h0, h1->m_20, h1->m_3a, h2_in->m_13140);
             }
             CommendationWork *w = self->m_work;
             switch (self->m_param->m_1) {

@@ -165,8 +165,8 @@ loop_8:
                 u32 v_6C = M2C_FIELD(arg0_self, u32 *, 0x6C);
                 (&sp8[0])[var_r0] = (v_6C * (v_A0)) + M2C_FIELD((arg0_self + (var_r0 * 0x340)), s32 *, 0x104);
             }
-            temp_r0_2 = M2C_FIELD(arg0_self, u8 *, 0x78);
             var_r3 = 0;
+            temp_r0_2 = M2C_FIELD(arg0_self, u8 *, 0x78);
             if (temp_r0_2 != 0) {
                 if (temp_r0_2 != 1) {
                     goto block_20;

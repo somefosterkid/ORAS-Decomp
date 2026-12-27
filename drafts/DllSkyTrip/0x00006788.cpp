@@ -51,15 +51,21 @@ static __forceinline Unk_DllSkyTrip_AreaHit FindArea(const Unk_DllSkyTrip_AreaMa
 
 extern "C" bool sub_DllSkyTrip_00006788(Unk_DllSkyTrip_Flyer *self)
 {
-  Unk_DllSkyTrip_Flyer * self_l = self;
-    f32 x = self_l->m_c.x;
-    f32 y = self_l->m_c.y;
-    f32 z = self_l->m_c.z;
-    f32 dist = (y - 500.0f) * 0.00022222222f * 5000.0f;
+    Unk_DllSkyTrip_Flyer * h1;
+    self = self;
+    Unk_DllSkyTrip_Flyer * h0 = self;
+    Unk_DllSkyTrip_Flyer * h5 = self;
+    f32 h3 = h0->m_c.y;
+    f32 h2 = (h3 - 500.0f) * 0.00022222222f;
+    f32 dist = h2 * 5000.0f;
+    f32 x = h5->m_c.x;
+    f32 z = h5->m_c.z;
+    Unk_DllSkyTrip_Flyer * h4 = h5;
     Vec3Init dir(0.0f, 0.0f, 1.0f);
-    sub_DllSkyTrip_0000704C(self_l, &dir);
-    self_l->m_a8 = FindArea(self_l->m_164, x + dir.x * dist, z + dir.z * dist);
-    if (self_l->m_a8.m_id < 0) {
+    h1 = h5;
+    sub_DllSkyTrip_0000704C(h1, &dir);
+    h4->m_a8 = FindArea(h4->m_164, x + dir.x * dist, z + dir.z * dist);
+    if (h4->m_a8.m_id < 0) {
         return false;
     }
     return true;

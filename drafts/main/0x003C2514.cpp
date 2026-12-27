@@ -26,8 +26,9 @@ extern "C" u8 *sub_main_003C2514(Unk_main_vtable_005DED90 *self, u8 *data, Unk_m
             data = sub_main_003C31B0(self, data, heap, &item, &node);
             if (i != 0) {
                 int j;
+                s32 h0 = 0;
                 Unk_main_vtable_005DED90_Node *parent = node->m_b4;
-                for (j = 0; j < i; j++) {
+                for (j = h0; j < i; j++) {
                     int j_t2 = j;
                     Unk_main_vtable_005DED90_D8_Item *other = all->Get(j_t2);
                     if (other && other->m_c == parent) {
@@ -40,7 +41,7 @@ extern "C" u8 *sub_main_003C2514(Unk_main_vtable_005DED90 *self, u8 *data, Unk_m
             }
             all->Set(i, item);
         }
-        self->m_14b = num;
+        self->m_14b = (s16)num;
         if (num == 1) {
             self->m_d8 = all;
         } else {

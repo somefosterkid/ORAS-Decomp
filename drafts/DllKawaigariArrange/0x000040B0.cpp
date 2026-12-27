@@ -7,7 +7,7 @@
 struct Unk_004E8A98_Table;
 
 extern "C" s32 sub_DllKawaigariArrange_00000300(void *a0, s32 a1);
-extern "C" s32 sub_DllKawaigariArrange_00000320(s32 a0, s32 a1);
+extern "C" s32 sub_DllKawaigariArrange_00000320(s16 a0, s32 a1);
 extern "C" s32 sub_DllKawaigariArrange_000001B8(void *a0, s32 a1, s32 a2, s32 a3);
 extern "C" void sub_DllKawaigariArrange_00000328(Unk_main_struct_0041F9B0 *a0, s32 a1, s32 a2, s32 a3, s32 a4);
 extern "C" void sub_DllKawaigariArrange_00000340(void *a0, s32 a1, s32 a2, s32 a3);
@@ -64,25 +64,32 @@ static __forceinline void SetSlotName(Unk_DllKawaigariArrange_struct_000040B0 *s
 }
 
 extern "C" void sub_DllKawaigariArrange_000040B0(Unk_DllKawaigariArrange_struct_000040B0 *self, Unk_004E8A98_Table *names, u32 n, s32 dir) {
+    s32 count;
     Unk_main_struct_0041F9B0 *text = self->m_14[GetPage(self->m_2c, dir)];
     Unk_DllKawaigariArrange_PaneIds *panes = sub_DllKawaigariArrange_000049A4(self->m_2c, dir);
-    s32 count = self->m_116[FindBox(self, n)];
+    count = self->m_116[FindBox(self, n)];
     Unk_DllKawaigariArrange_Vec3 base;
     sub_DllKawaigariArrange_000004A0(&base, self->m_4, 0, data_DllKawaigariArrange_00008270[dir]);
-    for (s32 i = 0; i < count; i++) {
+    s32 i = 0;
+    while ((u8)i < count) {
         Unk_main_struct_0041F9B0 * text_in = text;
         Unk_DllKawaigariArrange_struct_000040B0 * self_in = self;
+        s32 h0 = 0;
         s32 dir_in = dir;
         Unk_DllKawaigariArrange_PaneIds *ids = &panes[i];
         const s32 val = 0;
-        sub_DllKawaigariArrange_00000328(text_in, i, sub_DllKawaigariArrange_00000320(sub_DllKawaigariArrange_00000300(self_in->m_4, 0), ids->m_0), val, 0);
+        s32 h2 = val;
+        sub_DllKawaigariArrange_00000328(text_in, i, (u8)sub_DllKawaigariArrange_00000320(sub_DllKawaigariArrange_00000300(self_in->m_4, h0), ids->m_0), h2, 0);
         Unk_DllKawaigariArrange_PaneIds * ids_in = ids;
-        SetSlotName(self_in, names, n, dir_in, i);
-        sub_DllKawaigariArrange_000001B8(self_in->m_4, 0, ids_in->m_0, 1);
-        sub_DllKawaigariArrange_000001B8(self_in->m_4, 0, ids_in->m_4, 1);
+        Unk_DllKawaigariArrange_struct_000040B0 * h1 = self_in;
+        s32 h3 = dir_in;
+        SetSlotName(h1, names, n, h3, i);
+        sub_DllKawaigariArrange_000001B8(h1->m_4, 0, ids_in->m_0, 1);
+        sub_DllKawaigariArrange_000001B8(h1->m_4, 0, ids_in->m_4, 1);
         Unk_DllKawaigariArrange_Vec3 pos = base;
         AddGridOffset(pos, i);
-        sub_DllKawaigariArrange_00000350(self_in->m_4, 0, ids_in->m_0, &pos);
+        sub_DllKawaigariArrange_00000350(h1->m_4, 0, ids_in->m_0, &pos);
+        i++;
     }
     for (u32 j = (u32)count; j < 15; j++) {
         Unk_DllKawaigariArrange_PaneIds *ids = &panes[j];

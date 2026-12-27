@@ -55,8 +55,6 @@ extern "C" undefined4 sub_DllKawaigari_00013C44(int *param_1, int param_2, int p
 {
     s8 k52 = 0xec;
     undefined1 *puVar1;
-    undefined1 uVar2;
-    undefined1 uVar2_c2;
     undefined1 uVar2_c;
     int iVar3;
     undefined4 uVar4;
@@ -82,49 +80,52 @@ extern "C" undefined4 sub_DllKawaigari_00013C44(int *param_1, int param_2, int p
     auStack_1168[1] = 0x40;
     puStack_1164 = rec_1160.m_8;
     undefined2* a_55 = &rec_1160.m_0;
+    u32 h0 = param_1[0x4b6] & 0xffffU | param_1[0x4ef] << 0x10;
     puVar1 = puStack_1164;
     undefined1 *auStack_98_at = auStack_98;
-    int held1 = param_1[0x4ed];
+    int held1 = param_1[0x4cd];
     int held2 = param_1[0x4ec];
-    iVar3 = sub_DllKawaigari_00014088 (auStack_1168,&rec_1160.m_0,held2 & 0xffffU | held1 << 0x10, param_1[0x4ee] & 0xffffU | param_1[0x4ef] << 0x10,*data_0001406C, data_0001406C[1],auStack_98_at,auStack_74);
+    iVar3 = sub_DllKawaigari_00014088 (auStack_1168,&rec_1160.m_0,held2 & 0xffffU | held1 << 0x10, h0,*data_0001406C, data_0001406C[1],auStack_98_at,auStack_74);
     puVar1 = puStack_1164;
     if (!(iVar3 == -1)) {
         uVar8 = (uint)auStack_1168[0];
         iVar6 = 0;
         iVar3 = *param_1;
-        if ((s32)0 < (s32)(*data_000E0318)) {
-            do {
-                iVar9 = ((int)&data_000E0320) + iVar6 * 0xc;
+        if (0 < *data_000E0318) {
+            while (iVar6 < (s32)*data_000E0318) {
+                iVar9 = data_000E0320 + iVar6 * 0xc;
                 iVar11 = *(int *)(iVar9 + 4);
                 iVar7 = *(int *)(iVar9 + 8);
-                iVar10 = *(int *)(((int)&data_000E0320) + iVar6 * 0xc);
+                iVar10 = *(int *)(data_000E0320 + iVar6 * 0xc);
                 sub_DllKawaigari_000001B8(auStack_158,data_0010CD48 + 600,0x60);
-                sub_DllKawaigari_000001B8(auStack_f8,(u8 *)&data_000E05D8,0x60);
-                puVar12 = (undefined1 *)(iVar3 + iVar6);
-                int iVar7_t21 = iVar7;
+                u8 * h4 = (u8 *)&data_000E05D8;
+                sub_DllKawaigari_000001B8(auStack_f8,h4,0x60);
+                puVar12 = (undefined1 *)(iVar3 + (u8)iVar6);
+                u8 iVar7_t21 = iVar7;
                 uint uVar8_in = uVar8;
-                iVar7 = (*(code *)auStack_f8[iVar7])(puVar1 + iVar11 * uVar8_in + iVar10);
+                iVar7 = (*(code *)auStack_f8[iVar7])(puVar1 + uVar8_in * iVar11 + iVar10);
                 iVar9 = (*(code *)auStack_158[iVar7_t21])(puVar1 + uVar8_in * iVar11 + iVar10);
+                int h6 = (int)((ulonglong)((longlong)0x22B63CBF * (longlong)iVar9) >> 0x20);
                 iVar7 = (int)((ulonglong)((longlong)0x22B63CBF * (longlong)iVar7) >> 0x20);
-                iVar9 = (int)((ulonglong)((longlong)0x22B63CBF * (longlong)iVar9) >> 0x20);
+                iVar9 = h6;
                 iVar7 = (iVar7 >> 6) - (iVar7 >> 0x1f);
                 iVar9 = (iVar9 >> 6) - (iVar9 >> 0x1f);
-                uVar2 = sub_DllKawaigari_00013804(iVar9 * iVar9 + iVar7 * iVar7,0x10);
-                uVar2_c2 = uVar2;
+                undefined1 uVar2 = sub_DllKawaigari_00013804(iVar9 * iVar9 + iVar7 * iVar7,0x10);
+                undefined1 uVar2_c2 = uVar2;
                 uVar2_c = uVar2_c2;
                 *puVar12 = uVar2_c;
                 iVar6 = iVar6 + 1;
-            } while (iVar6 < *data_000E0318);
+            }
         }
         sub_DllKawaigari_0001FCE0(param_1 + 1,0,param_1[0x4e6]);
         iVar10 = param_4;
         iVar7 = param_2;
         iVar6 = data_0010CD48;
         iVar3 = data_0010CD48 * 3;
-        iVar9 = ((int)&data_000E0320);
-        if (!(*(int *)param_1[0x4e6] <= 0)) {
-            undefined4 held1 = *(undefined4 *)(param_2 + 0x1398);
-            sub_DllKawaigari_0001FCE0(param_2 + 4,0,held1);
+        iVar9 = data_000E0320;
+        if (!(*(int *)param_1[0x4ce] <= 0)) {
+            undefined4 held1_2 = *(undefined4 *)(param_2 + 0x1398);
+            sub_DllKawaigari_0001FCE0(param_2 + 4,0,held1_2);
             sub_DllKawaigari_0001FCE0(param_3 + 4,0,*(undefined4 *)(param_3 + 0x1398));
             iVar11 = **(int **)(iVar7 + 0x1398);
             iVar5 = *(int *)param_1[0x4e6];
@@ -138,12 +139,14 @@ extern "C" undefined4 sub_DllKawaigari_00013C44(int *param_1, int param_2, int p
                 iVar3 = (int)((ulonglong) ((longlong)iVar9 * (longlong)(iVar11 * -0x3f + iVar5 * 0x3d + iVar7 * -0x22)) >> 0x20);
                 iVar3 = (iVar3 >> 6) - (iVar3 >> 0x1f);
             } else {
-                iVar3 = (int)((ulonglong) ((longlong)iVar9 * (longlong)(iVar5 * 0x67 + (iVar11 * -0x67) + iVar7 * -0x56)) >> 0x20);
+                ulonglong h3 = (ulonglong) ((longlong)(iVar5 * 0x67 + (iVar11 * -0x67) + iVar7 * -0x56) * (longlong)iVar9);
+                iVar3 = (int)(h3 >> 0x20);
                 iVar3 = (iVar3 >> 6) - (iVar3 >> 0x1f);
             }
             if (iVar3 < 0) {
                 iVar3 = 0;
-            } else if (iVar3 >= 0x32) {
+            } else if (iVar3 < 0x32) {
+            } else {
                 iVar3 = 0x31;
             }
             param_1[0x4e7] = iVar3;
@@ -156,14 +159,17 @@ extern "C" undefined4 sub_DllKawaigari_00013C44(int *param_1, int param_2, int p
             iVar11 = **(int **)(param_5 + 0x1398);
             iVar7 = -(iVar5 * 0x16 + iVar10 * 0xe + iVar11 * 0x1a);
             if (iVar7 < iVar6) {
-                iVar3 = (int)((ulonglong) ((longlong)iVar9 * (longlong)(iVar10 * -0x5f + iVar5 * -0x9f + iVar11 * -k52) ) >> 0x20);
-                iVar3 = (iVar3 >> 6) - (iVar3 >> 0x1f);
+                iVar3 = (int)((ulonglong) ((longlong)(iVar10 * -0x5f + iVar5 * -0x9f + iVar11 * -k52) * (longlong)iVar9 ) >> 0x20);
+                s32 h2 = iVar3 >> 6;
+                iVar3 = (h2) - (iVar3 >> 0x1f);
             } else if (iVar7 < iVar3) {
-                iVar3 = (int)((ulonglong) ((longlong)iVar9 * (longlong)-(iVar5 * 0xbb + iVar10 * 0x7a + iVar11 * 0x110)) >> 0x20);
+                s32 h1 = iVar11 * 0x110;
+                iVar3 = (int)((ulonglong) ((longlong)iVar9 * (longlong)-(iVar5 * 0xbb + iVar10 * 0x7a + h1)) >> 0x20);
                 iVar3 = (iVar3 >> 6) - (iVar3 >> 0x1f);
             } else {
                 int iVar10_t99 = iVar10;
-                iVar3 = (int)((ulonglong) ((longlong)iVar9 * (longlong)-(iVar5 * 0xf5 + iVar10_t99 * 0xb2 + iVar11 * 0x17d)) >> 0x20);
+                u32 h5 = (int)((ulonglong) ((longlong)iVar9 * (longlong)-(iVar5 * 0xf5 + iVar10_t99 * 0xb2 + iVar11 * 0x17d)) >> 0x20);
+                iVar3 = h5;
                 iVar3 = (iVar3 >> 6) - (iVar3 >> 0x1f);
             }
             if (iVar3 <= 0x32) {
@@ -174,8 +180,9 @@ extern "C" undefined4 sub_DllKawaigari_00013C44(int *param_1, int param_2, int p
             param_1[0x4e7] = iVar3;
         }
         uVar4 = 0;
+        return uVar4;
     } else {
         uVar4 = 0xfffffffd;
+        return uVar4;
     }
-    return uVar4;
 }

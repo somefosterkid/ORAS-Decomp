@@ -33,25 +33,25 @@ extern "C" void sub_DllUSGymFlight_00000AA8(Unk_DllUSGymFlightVtable_00009848 *s
         s32 block = order.bytes[i];
         self->m_48[block].m_type = types.bytes[i];
         self->m_48[block].m_8 = start.bytes[7 + i];
-        if (block < 7 && self->m_1c[block] != 0) {
-            void *model = self->m_1c[block];
-            Vec3 rot;
-            rot.Set(0.0f, 0.0f, 0.0f);
-            switch (self->m_48[block].m_8) {
-            case 1:
-                rot.y = 1.5707964f;
-                break;
-            case 2:
-                rot.y = 3.1415927f;
-                break;
-            case 3:
-                rot.y = 4.712389f;
-                break;
-            case 0:
-                sub_DllUSGymFlight_000001B8(model, &rot);
-                break;
-            }
-            sub_DllUSGymFlight_000001B8(model, &rot);
+        if (block >= 7 || self->m_1c[block] == 0) {
+            continue;
         }
+        void *model = self->m_1c[block];
+        Vec3 rot;
+        rot.Set(0.0f, 0.0f, 0.0f);
+        switch (self->m_48[block].m_8) {
+        case 3:
+            rot.y = 4.712389f;
+            break;
+        case 1:
+            rot.y = 1.5707964f;
+            break;
+        case 0:
+            sub_DllUSGymFlight_000001B8(model, &rot);
+            break;
+        case 2:
+            rot.y = 3.1415927f;
+        }
+        sub_DllUSGymFlight_000001B8(model, &rot);
     }
 }

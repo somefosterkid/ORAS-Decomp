@@ -101,6 +101,8 @@ typedef unsigned long long ulonglong;
 typedef long long longlong;
 typedef unsigned long long undefined8;
 extern "C" void sub_main_0032B7B8(s32 arg0, f32 *arg1, f32 *arg2, f32 arg_s0, f32 arg_s1, f32 arg_s2, f32 arg_s3, f32 arg_s4, f32 arg_s5) {
+    f32 h5;
+    f32 h2 = arg_s4;
     f32 sp0;
     f32 sp4;
     f32 temp_s19;
@@ -110,56 +112,67 @@ extern "C" void sub_main_0032B7B8(s32 arg0, f32 *arg1, f32 *arg2, f32 arg_s0, f3
     f32 var_s16;
     {
         f32 var_s17;
-        f32 arg_s3_l = arg_s3;
-        sub_main_0032B9E0(arg0, &sp0, &sp4, arg_s1, arg_s0);
+        f32 h0 = arg_s1;
+        sub_main_0032B9E0(arg0, &sp0, &sp4, h0, arg_s0);
         f32 neg4 = -arg_s4;
-        f32 neg3 = -arg_s3_l;
-        f32 arg_s4_in = arg_s4;
+        f32 neg3 = -arg_s3;
+        arg_s0 = arg_s4;
         if (!(sp0 >= neg4)) {
             {
-                var_s17 = sub_main_0032DFAC(sp0, -3.1415927f, neg4, 0.0f, (f32)-1.0f);
+                h5 = 0.0f;
+                var_s17 = sub_main_0032DFAC(sp0, -3.1415927f, neg4, h5, (f32)-1.0f);
             }
             var_s16 = 1.0f;
         } else if (sp0 < -1.5707964f) {
             var_s17 = -1.0f;
             {
-                var_s16 = sub_main_0032DFAC(sp0, neg4, -1.5707964f, 1.0f, (f32)0.0f);
+                f32 h8 = -1.5707964f;
+                var_s16 = sub_main_0032DFAC(sp0, neg4, h8, 1.0f, (f32)0.0f);
             }
         } else if (!(sp0 >= neg3)) {
             var_s17 = -1.0f;
             {
                 var_s16 = sub_main_0032DFAC(sp0, -1.5707964f, neg3, 0.0f, (f32)-1.0f);
             }
-        } else if (!(sp0 >= arg_s3_l)) {
+        } else if (!(sp0 >= arg_s3)) {
+            f32 h12 = -1.0f;
+            var_s17 = sub_main_0032DFAC(sp0, neg3, arg_s3, h12, 1.0f);
             var_s16 = -1.0f;
-            var_s17 = sub_main_0032DFAC(sp0, neg3, arg_s3_l, -1.0f, 1.0f);
         } else if (sp0 < 1.5707964f) {
-            var_s17 = 1.0f;
+            f32 h4 = arg_s3;
+            neg3 = 1.5707964f;
             {
-                var_s16 = sub_main_0032DFAC(sp0, arg_s3_l, 1.5707964f, -1.0f, (f32)0.0f);
+                f32 h10 = (f32)0.0f;
+                var_s16 = sub_main_0032DFAC(sp0, h4, neg3, -1.0f, h10);
             }
-        } else if (!(sp0 >= arg_s4_in)) {
+            var_s17 = 1.0f;
+        } else if (!(sp0 >= arg_s4)) {
             var_s17 = 1.0f;
             {
-                var_s16 = sub_main_0032DFAC(sp0, 1.5707964f, arg_s4_in, 0.0f, (f32)1.0f);
+                var_s16 = sub_main_0032DFAC(sp0, 1.5707964f, arg_s0, 0.0f, (f32)1.0f);
             }
         } else {
             {
-                var_s17 = sub_main_0032DFAC(sp0, arg_s4_in, 3.1415927f, 1.0f, (f32)0.0f);
+                var_s17 = sub_main_0032DFAC(sp0, arg_s0, 3.1415927f, 1.0f, (f32)0.0f);
             }
             var_s16 = 1.0f;
         }
         {
-            f32 rc = sub_main_004F3FE0(arg_s3_l);
+            f32 rc = sub_main_004F3FE0(arg_s3);
             temp_s19 = rc;
         }
         temp_s19_c = temp_s19;
-        temp_s19_2 = (temp_s19_c + sub_main_004F3FE0(arg_s4)) * 0.5f;
+        f32 h9 = sub_main_004F3FE0(h2);
+        f32 h6 = temp_s19_c + h9;
+        h5 = arg_s2;
+        temp_s19_2 = (h6) * 0.5f;
         {
-            f32 temp_s19_2_in = temp_s19_2;
-            temp_s4 = (var_s16 * arg_s5 * sp4) + ((temp_s19_2_in / (temp_s19_2_in - sub_main_004F3FE0(arg_s4))) * (1.0f - sp4));
+            h6 = temp_s19_2;
+            f32 h1 = arg_s4;
+            temp_s4 = ((arg_s5 * sp4) * var_s16) + ((h6 / (h6 - sub_main_004F3FE0(h1))) * (1.0f - sp4));
         }
-        *arg1 = var_s17 * arg_s2 * sp4;
+        *arg1 = sp4 * var_s17 * h5;
     }
-    *arg2 = temp_s4 + 1.0f + arg_s5;
+    f32 h3 = temp_s4;
+    *arg2 = h3 + 1.0f + arg_s5;
 }

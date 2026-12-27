@@ -107,25 +107,28 @@ obj = M2C_FIELD(arg0, s32 *, 0x130);
 extern "C" void sub_main_0048EDF8(u8 *arg0, f32 arg_s0) {
     f32 temp_s0;
     u16 temp_r0;
+    s32 h2 = 0;
     u16 temp_r0_2;
     u16 temp_r0_3;
     s32 obj;
     temp_r0 = M2C_FIELD(arg0, u16 *, 0x122);
-    if (temp_r0 != 0) {
+    if (temp_r0 != h2) {
         temp_r0_2 = temp_r0 - 1;
         M2C_FIELD(arg0, u16 *, 0x122) = temp_r0_2;
         // kind: the object field is read before the flag tests, so the load comes ahead of both branches
+        bool h0 = temp_r0_2 == h2;
         obj = M2C_FIELD(arg0, s32 *, 0x134);
-        if ((temp_r0_2 == 0) && (M2C_FIELD(arg0, u8 *, 0xF9) != 0)) {
-            if (M2C_FIELD(arg0, u8 *, 0xF8) != 0) {
+        if ((h0) && (M2C_FIELD(arg0, u8 *, 0xF9) != h2)) {
+            if (M2C_FIELD(arg0, u8 *, 0xF8) != h2) {
                 sub_main_0044FFC4(1.0f);
             } else {
-                sub_main_0044FC88(obj, 0, -1, 0);
+                s32 h1 = h2;
+                sub_main_0044FC88(obj, h1, -1, h2);
             }
         }
     }
-    if ((sub_main_0044D4FC(M2C_FIELD(arg0, s32 *, 0x130), -1) != 0) && (sub_main_0044D4FC(M2C_FIELD(arg0, s32 *, 0x134), -1) != 0) && (M2C_FIELD(M2C_FIELD(arg0, u8 **, 0), s32 (**)(u8 *), 0x44)(arg0) != 0)) {
-        if (M2C_FIELD(arg0, u16 *, 0x120) == 0) {
+    if ((sub_main_0044D4FC(M2C_FIELD(arg0, s32 *, 0x130), -1) != h2) && (sub_main_0044D4FC(M2C_FIELD(arg0, s32 *, 0x134), -1) != h2) && (M2C_FIELD(M2C_FIELD(arg0, u8 **, h2), s32 (**)(u8 *), 0x44)(arg0) != h2)) {
+        if (M2C_FIELD(arg0, u16 *, 0x120) == h2) {
             M2C_FIELD(arg0, u16 *, 0x120) = (u16) (sub_main_0048AF80(M2C_FIELD(arg0, u16 *, 0x126)) + M2C_FIELD(arg0, u16 *, 0x124));
         }
         temp_s0 = M2C_FIELD(arg0, f32 *, 0x12C) - arg_s0;
@@ -136,7 +139,7 @@ extern "C" void sub_main_0048EDF8(u8 *arg0, f32 arg_s0) {
             if ((u32) temp_r0_3 > 1U) {
                 Step1(arg0);
             } else if (temp_r0_3 == 1) {
-                M2C_FIELD(M2C_FIELD(arg0, u8 **, 0), s32 (**)(u8 *), 0x40)(arg0);
+                M2C_FIELD(M2C_FIELD(arg0, u8 **, h2), s32 (**)(u8 *), 0x40)(arg0);
                 M2C_FIELD(arg0, u16 *, 0x122) = 0xFU;
             }
             M2C_FIELD(arg0, u16 *, 0x120) = (u16) (M2C_FIELD(arg0, u16 *, 0x120) - 1);

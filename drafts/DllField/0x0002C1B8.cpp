@@ -89,26 +89,36 @@ extern "C" void sub_DllField_0002C1B8(u8 *arg0) {
     f32 ahead_3;
     f32 m1;
     u8 * arg0_in;
+    f32 ahead_2;
     f32 m2;
     f32 ahead;
     f32 c0;
     f32 c0_c;
     f32 c1;
-    f32 ahead_2;
     u8 *arg0_in_c;
+    s32 h3 = M2C_FIELD(arg0, s32 *, 4);
     f32 m0;
-    if (M2C_FIELD(arg0, s32 *, 4) & 4) {
+    if (h3 & 4) {
         Unk_sub_DllField_0002C1B8_Sp sp;
         if (M2C_FIELD(arg0, u8 *, 0x24) == 0) {
             count = M2C_FIELD(arg0, u32 *, 0x6C) + 1;
             total = M2C_FIELD(arg0, u32 *, 0x64);
-            { u32 *at_0 = &M2C_FIELD(arg0, u32 *, 0x6C); *at_0 = count; }
-            if (count >= total) {
-                { s32 *at_1 = &M2C_FIELD(arg0, s32 *, 4); *at_1 = (s32)(M2C_FIELD(arg0, s32 *, 4) & ~4); }
+            u32 h2 = count;
+            {
+                u32 *at_0 = &M2C_FIELD(arg0, u32 *, 0x6C);
+                *at_0 = h2;
             }
-            t = (f32)count / (f32)total;
+            u8 * h0 = arg0;
+            if (h2 >= total) {
+                {
+                    s32 *at_1 = &M2C_FIELD(h0, s32 *, 4);
+                    *at_1 = (s32)(M2C_FIELD(arg0, s32 *, 4) & ~4);
+                }
+            }
+            t = (f32)h2 / (f32)total;
             t_in = t;
-            u8 *part_3 = arg0 + 0x30;
+            u8 * h1 = arg0;
+            u8 *part_3 = h1 + 0x30;
             f32 arg1_1 = M2C_FIELD(part_3, f32 *, 0xC);
             m0 = Lerp(M2C_FIELD(part_3, f32 *, 0x0), arg1_1, t_in);
             m1 = Lerp(M2C_FIELD(part_3, f32 *, 0x4), M2C_FIELD(part_3, f32 *, 0x8), t_in);

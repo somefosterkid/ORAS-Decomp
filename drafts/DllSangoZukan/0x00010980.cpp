@@ -91,62 +91,65 @@ __forceinline void SetListener(ZukanModeScreen *window, Unk_DllSangoZukan_vtable
 
 extern "C" void sub_DllSangoZukan_00010980(Unk_DllSangoZukan_vtable_00030FAC *self) {
     Unk_ZukanWindowParam first;
-        self->m_29c = sub_DllSangoZukan_00000250(self->m_278, sub_DllSangoZukan_00000248(self->m_288), 0x80);
-        u32 heapValue = self->m_274->vf13();
-        sub_DllSangoZukan_00000258(self->m_288, self->m_28c, self->m_29c, heapValue);
-        self->m_2a0 = OpenResource(self);
-        {
-            Unk_ZukanStreamIds streams = data_DllSangoZukan_0002C000.m_streams;
-            for (u32 i = 0; i < 2; i++) {
-                sub_DllSangoZukan_00000958(ResourceFile(self), self->m_2a0, streams.m_id[i], 0x30000);
-            }
+    self->m_29c = sub_DllSangoZukan_00000250(self->m_278, sub_DllSangoZukan_00000248(self->m_288), 0x80);
+    u32 heapValue = self->m_274->vf13();
+    sub_DllSangoZukan_00000258(self->m_288, self->m_28c, self->m_29c, heapValue);
+    self->m_2a0 = OpenResource(self);
+    {
+        Unk_ZukanStreamIds streams = data_DllSangoZukan_0002C000.m_streams;
+        for (u32 i = 0; i < 2; i++) {
+            sub_DllSangoZukan_00000958(ResourceFile(self), self->m_2a0, streams.m_id[i], 0x30000);
         }
-        self->m_2a4 = LoadLayout(self, 0x11, 0, 0, 0, &data_DllSangoZukan_00037E9C);
-        self->m_2b0 = FindRootPane(self->m_2a4, 0x156);
-        sub_DllSangoZukan_000005E0(self->m_2a4, 0);
-        if (!(data_DllSangoZukan_00037E68.m_panes & 1) && sub_DllSangoZukan_000002C8(&data_DllSangoZukan_00037E68.m_panes)) {
-            data_DllSangoZukan_000382F0.m_20 = 0xd;
-            data_DllSangoZukan_000382F0.m_24 = 0xb;
-            data_DllSangoZukan_000382F0.m_28 = 3;
-            data_DllSangoZukan_000382F0.m_2c = 9;
-            data_DllSangoZukan_000382F0.m_30 = 0;
-            data_DllSangoZukan_000382F0.m_34 = 0xe;
-            sub_DllSangoZukan_000002D0(&data_DllSangoZukan_00037E68.m_panes);
-        }
-        self->m_2a8 = static_cast<Unk_DllBattle_Obj8 *>(LoadLayout(self, 0xf, &data_DllSangoZukan_000382F0, 0xe, 0x47, &data_DllSangoZukan_00037EC0));
-        Unk_004C89B4 *window = static_cast<Unk_004C89B4 *>(sub_DllSangoZukan_00000210(0x1d4, self->m_274));
-        if (window) {
-            window = sub_DllSangoZukan_00000960(window);
-        }
-        self->m_2ac = window;
-        if (!(data_DllSangoZukan_00037E68.m_camera & 1) && sub_DllSangoZukan_000002C8(&data_DllSangoZukan_00037E7C)) {
-            data_DllSangoZukan_00000028.m_position.Set(0.0f, -290.0f, 61.0f);
-            data_DllSangoZukan_00000028.m_up.Set(0.0f, 1.0f, 0.0f);
-            data_DllSangoZukan_00000028.m_target.Set(0.0f, -290.0f, 0.0f);
-            sub_DllSangoZukan_000002D0(&data_DllSangoZukan_00037E7C);
-        }
-        sub_DllSangoZukan_00000968(self->m_2ac, 0, &data_005A4690.m_20, &data_DllSangoZukan_00000028);
-        sub_DllSangoZukan_00000980(&first, sub_DllSangoZukan_00000978(sub_DllSangoZukan_00000970(self->m_2ac)), sizeof(first));
-        first.m_3c = 1;
-        first.m_3e = 5;
-        first.m_40[0] = 1;
-        first.m_44[3] = 1;
-        first.m_48[0] = 1;
-        sub_DllSangoZukan_00000988(self->m_2ac, &first);
-        sub_DllSangoZukan_00000868(self->m_2a8, sub_DllSangoZukan_00000860(ResourceFile(self), 0), self->m_2ac);
-        self->m_2b4 = FindRootPane(self->m_2a8, 0);
-        self->m_2b8 = sub_DllSangoZukan_000002E0(self->m_2a8, 0xb8);
-        sub_DllSangoZukan_000110D8(self);
-        self->m_2bc = LoadLayout(self, 0x10, 0, 0, 0, &data_DllSangoZukan_00037EC0);
-        Unk_004C89B4 *window2 = static_cast<Unk_004C89B4 *>(sub_DllSangoZukan_00000210(0x1d4, self->m_274));
-        if (window2) {
-            window2 = sub_DllSangoZukan_00000960(window2);
-        }
-        self->m_2c0 = window2;
-        sub_DllSangoZukan_00000968(window2, 0, &data_005A4690.m_20, &data_DllSangoZukan_00000028);
-        {
-    Unk_ZukanWindowParam second;
-    sub_DllSangoZukan_00000980(&second, sub_DllSangoZukan_00000978(sub_DllSangoZukan_00000970(self->m_2c0)), sizeof(second));
+    }
+    self->m_2a4 = LoadLayout(self, 0x11, 0, 0, 0, &data_DllSangoZukan_00037E9C);
+    self->m_2b0 = FindRootPane(self->m_2a4, 0x156);
+    sub_DllSangoZukan_000005E0(self->m_2a4, 0);
+    if (!(data_DllSangoZukan_00037E68.m_panes & 1) && sub_DllSangoZukan_000002C8(&data_DllSangoZukan_00037E68.m_panes)) {
+        data_DllSangoZukan_000382F0.m_20 = 0xd;
+        data_DllSangoZukan_000382F0.m_24 = 0xb;
+        data_DllSangoZukan_000382F0.m_28 = 3;
+        data_DllSangoZukan_000382F0.m_2c = 9;
+        data_DllSangoZukan_000382F0.m_30 = 0;
+        data_DllSangoZukan_000382F0.m_34 = 0xe;
+        sub_DllSangoZukan_000002D0(&data_DllSangoZukan_00037E68.m_panes);
+    }
+    self->m_2a8 = static_cast<Unk_DllBattle_Obj8 *>(LoadLayout(self, 0xf, &data_DllSangoZukan_000382F0, 0xe, 0x47, &data_DllSangoZukan_00037EC0));
+    Unk_004C89B4 *window = static_cast<Unk_004C89B4 *>(sub_DllSangoZukan_00000210(0x1d4, self->m_274));
+    Unk_004C89B4 *window_r;
+    if (window != 0) {
+        window_r = sub_DllSangoZukan_00000960(window);
+    } else {
+        window_r = 0;
+    }
+    self->m_2ac = window_r;
+    if (!(data_DllSangoZukan_00037E68.m_camera & 1) && sub_DllSangoZukan_000002C8(&data_DllSangoZukan_00037E7C)) {
+        data_DllSangoZukan_00000028.m_position.Set(0.0f, -290.0f, 61.0f);
+        data_DllSangoZukan_00000028.m_up.Set(0.0f, 1.0f, 0.0f);
+        data_DllSangoZukan_00000028.m_target.Set(0.0f, -290.0f, 0.0f);
+        sub_DllSangoZukan_000002D0(&data_DllSangoZukan_00037E7C);
+    }
+    sub_DllSangoZukan_00000968(self->m_2ac, 0, &data_005A4690.m_20, &data_DllSangoZukan_00000028);
+    sub_DllSangoZukan_00000980(&first, sub_DllSangoZukan_00000978(sub_DllSangoZukan_00000970(self->m_2ac)), sizeof(first));
+    first.m_3c = 1;
+    first.m_3e = 5;
+    first.m_40[0] = 1;
+    first.m_44[3] = 1;
+    first.m_48[0] = 1;
+    sub_DllSangoZukan_00000988(self->m_2ac, &first);
+    sub_DllSangoZukan_00000868(self->m_2a8, sub_DllSangoZukan_00000860(ResourceFile(self), 0), self->m_2ac);
+    self->m_2b4 = FindRootPane(self->m_2a8, 0);
+    self->m_2b8 = sub_DllSangoZukan_000002E0(self->m_2a8, 0xb8);
+    sub_DllSangoZukan_000110D8(self);
+    self->m_2bc = LoadLayout(self, 0x10, 0, 0, 0, &data_DllSangoZukan_00037EC0);
+    Unk_004C89B4 *window2 = static_cast<Unk_004C89B4 *>(sub_DllSangoZukan_00000210(0x1d4, self->m_274));
+    if (window2) {
+        window2 = sub_DllSangoZukan_00000960(window2);
+    }
+    self->m_2c0 = window2;
+    sub_DllSangoZukan_00000968(window2, 0, &data_005A4690.m_20, &data_DllSangoZukan_00000028);
+    {
+        Unk_ZukanWindowParam second;
+        sub_DllSangoZukan_00000980(&second, sub_DllSangoZukan_00000978(sub_DllSangoZukan_00000970(self->m_2c0)), sizeof(second));
         second.m_3c = 1;
         second.m_3e = 5;
         second.m_40[0] = 1;

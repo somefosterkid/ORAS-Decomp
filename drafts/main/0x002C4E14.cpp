@@ -87,27 +87,39 @@ extern "C" s32 *sub_main_002C5C8C(...);
 extern s32 data_006172A8;
 
 extern "C" s32 *sub_main_002C4E14(s32 arg0, s32 arg1, u32 arg2, s32 arg3, SpArg4_8 arg4) {
-    s32 arg3_c = arg3;
+    arg3 = arg3;
     Unk_Rec12_002C5C8C rec_8;
     s32 *var_r0;
     if (M2C_FIELD(&data_006172A8, u8 *, 1) != 0) {
         var_r0 = (s32 *)0xE10113E9;
-        if (arg2 <= 0x5C6U) {
-            if (arg4.f0 == 0) {
+        if (arg2 <= 0x5C6U & 0xff) {
+            SpArg4_8 h2 = arg4;
+            if (h2.f0 == 0) {
                 return (s32 *)0xE10113FD;
             }
             if (arg4.f0 != 0) {
-                if (arg2 == 0) {
+                u32 h3 = arg2;
+                u32 h1 = h3;
+                if (h1 == 0) {
                     var_r0 = 0;
                     /* Duplicate return node #9. Try simplifying control flow for better match */
                     return var_r0;
                 }
                 if (!(arg1 & 3) && (arg1 != 0)) {
-                    rec_8.m_8 = M2C_FIELD(&data_006172A8, s32 *, 0xC);
-                    rec_8.m_0 = arg2;
-                    rec_8.m_4 = (s32) arg4.f4;
-                    s32 * val_2 = (s32 *)&rec_8.m_8;
-                    { s32 * rc = sub_main_002C5C8C((s32 *)&rec_8.m_8, *((s32 *)&rec_8.m_8), arg3_c, arg4.f0, arg1, (u32) (arg2 + 3) >> 2); var_r0 = rc; }
+                    rec_8.m_8 = (M2C_FIELD(&data_006172A8, s32 *, 0xC));
+                    u32 h4 = h1;
+                    Unk_Rec12_002C5C8C h6 = rec_8;
+                    h6.m_0 = h4;
+                    h6.m_4 = (s32) arg4.f4;
+                    Unk_Rec12_002C5C8C h8 = h6;
+                    s32 * val_2 = (s32 *)&h8.m_8;
+                    u32 h0 = (u32) (h4 + 3);
+                    {
+                        arg1 = arg1;
+                        SpArg4_8 h5 = arg4;
+                        s32 * rc = sub_main_002C5C8C((s32 *)&h6.m_8, *((s32 *)&h6.m_8), arg3, h5.f0, arg1, h0 >> 2);
+                        var_r0 = rc;
+                    }
                     if (var_r0 == (s32 *)0xC920181A) {
                         {
                             var_r0 = (s32 *)0xE0A113F8;

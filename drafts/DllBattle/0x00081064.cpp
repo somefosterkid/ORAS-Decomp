@@ -90,18 +90,19 @@ extern "C" void sub_DllBattle_00081064(u32 kind, u32 param, Unk_main_vtable_005D
         id = 0x2D7;
         break;
     case 0xD:
-        id = 0x250;
+        s32 h1 = 0x250;
+        id = h1;
         break;
     case 0xF:
         id = 0x374;
         break;
     case 5:
         id = 0xEA;
-        u32 param_in = param_s;
-        if ((param_in & 7) != 1) {
+        u32 h2 = param_s;
+        if ((h2 & 7) != 1) {
             break;
         }
-        if ((param_in & 0x1F8) == 0x78) {
+        if (((u16)h2 & 0x1F8) == 0x78) {
             id = 0xED;
         }
         break;
@@ -114,8 +115,9 @@ extern "C" void sub_DllBattle_00081064(u32 kind, u32 param, Unk_main_vtable_005D
         if (kind == 8 || kind == 0xD) {
             {
                 u32 value = sub_DllBattle_00077808(param);
-                if (8 > msg_c->m_field) {
-                    ((u32 *)msg_c)[1 + msg_c->m_field++] = value;
+                Unk_DllBattle_Flags * h0 = msg_c;
+                if (8 > h0->m_field) {
+                    ((u32 *)h0)[1 + h0->m_field++] = value;
                 }
             }
         }

@@ -19,15 +19,17 @@ static __forceinline void Step1(Unk_main_EventContext *ctx, u32 area) {
 }
 extern "C" s32 sub_main_003D6C64(Unk_main_EventRequest *req, Unk_main_EventContext *ctx) {
     u32 area;
-    s32 ret = 0;
     Unk_main_EventState *state = ctx->m_1c->m_1e4;
+    s32 ret = 0;
+    Unk_main_EventRequest * h2 = req;
     if (req != 0) {
         if (sub_main_0019C440(req, 0x5)) {
             Unk_main_vtable_005DEE24 *event = StartEvent(ctx);
             Unk_main_EventWork54 *work = static_cast<Unk_main_EventWork54 *>(sub_main_003AA200(8, sizeof(Unk_main_EventWork54)));
             sub_main_003016E0(work, sizeof(Unk_main_EventWork54));
             work->m_00 = 0;
-            work->m_04 = ctx->m_1c->m_14;
+            Unk_main_EventPlayer * h1 = ctx->m_1c->m_14;
+            work->m_04 = h1;
             sub_main_003D34CC(ctx->m_48, work->m_40, 9);
             void *block = sub_main_003AA200(8, sizeof(Unk_main_EventBlockC));
             event->SetStepWork(0, sub_main_003EB8C0, sub_main_003EFB1C, block, work, 1);
@@ -140,12 +142,13 @@ extern "C" s32 sub_main_003D6C64(Unk_main_EventRequest *req, Unk_main_EventConte
             SetRange4(sub_main_0052B3B0(ctx->m_18), 0x29, 0x2a);
             ret = 2;
         } else if (sub_main_0019C440(req, 0x2b)) {
-            ret = 1;
+            ret = 0;
             StartEvent(ctx)->SetEmptyStep(0xd, 0, 0, 0);
         } else if (sub_main_0019C440(req, 0x2e)) {
             Unk_main_vtable_005DEE24 *event = StartEvent(ctx);
             Unk_main_EventSlot *arg = sub_main_003D05E4(event, 0xe, 4, 0, 0);
-            arg->m_word = sub_main_003B63DC(ctx->m_1c->m_14, sub_main_0019C460(req));
+            Unk_main_EventRequest * h4 = h2;
+            arg->m_word = sub_main_003B63DC(ctx->m_1c->m_14, sub_main_0019C460(h4));
             ret = 1;
         } else if (sub_main_0019C440(req, 0x2c)) {
             SetRange4(sub_main_0052B3B0(ctx->m_18), 0x2c, 0x2d);
@@ -157,7 +160,8 @@ extern "C" s32 sub_main_003D6C64(Unk_main_EventRequest *req, Unk_main_EventConte
             Unk_main_EventManager *mgr = ctx->m_18;
             void *mem = operator new(sizeof(Unk_main_Event003DDD88), sub_main_0012BC9C(mgr));
             Unk_main_Event003DDD88 *event;
-            event = (mem == 0) ? static_cast<Unk_main_Event003DDD88 *>(mem) : sub_main_003DDD88(mem, sub_main_0012BC9C(mgr));
+            Unk_main_Event003DDD88 * h3 = (mem == 0) ? static_cast<Unk_main_Event003DDD88 *>(mem) : sub_main_003DDD88(mem, sub_main_0012BC9C(mgr));
+            event = h3;
             sub_main_00108D40(mgr, event);
             state->m_08 = 0x35;
             state->m_12 = 1;
@@ -180,7 +184,8 @@ extern "C" s32 sub_main_003D6C64(Unk_main_EventRequest *req, Unk_main_EventConte
             ret = 1;
         } else if (sub_main_0019C440(req, 0x42)) {
             Unk_main_vtable_005DEE24 *event = StartEvent(ctx);
-            sub_main_003EB5D4(event, ctx, sub_main_0019C460(req) & 0xff);
+            Unk_main_EventRequest * h0 = req;
+            sub_main_003EB5D4(event, ctx, sub_main_0019C460(h0) & 0xff);
             ret = 1;
         } else if (sub_main_0019C440(req, 0x41)) {
             sub_main_0019C448(ctx->m_48);

@@ -33,7 +33,8 @@ extern "C" void sub_main_00413044(Unk_IdList_0040E050 *list, u8 archive, const u
     sub_main_0056B758(list);
     Unk_FileFinder_00417354 finder;
     sub_main_00417354(&finder, sub_0040B000(), archive, path, 1000);
-    if (finder.m_4) {
+    s32 h1 = finder.m_4;
+    if (h1) {
         const u16 *prefix = flag ? data_0062C1F8 : data_0062C1F0;
         while (sub_main_004172A0(&finder)) {
             if (!sub_main_004E6848(&finder)) {
@@ -59,7 +60,8 @@ extern "C" void sub_main_00413044(Unk_IdList_0040E050 *list, u8 archive, const u
             u32 *last = list->m_14;
             if (first != last) {
                 s32 arg1_2 = last - first;
-                u32 * arg1_1 = last;
+                u32 * h2 = last;
+                u32 * arg1_1 = h2;
                 sub_main_00577A14(first, arg1_1, arg1_2);
                 _STD::__final_insertion_sort(first, last, Unk_IdLess_0040E050());
             }

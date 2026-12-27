@@ -159,6 +159,12 @@ block_21:
 }
 
 extern "C" s32 sub_main_00402734(u8 *arg0, s32 arg1, s32 *arg2, s8 *arg3) {
-    s32 result = sub_main_00402734_body(arg0, arg1, arg2, arg3, 1, 3, 255);
+  s8 * arg3_l = arg3;
+  s32 * arg2_l = arg2;
+    u8 * h3 = arg0;
+    s32 * h1 = arg2_l;
+    s32 * h0 = h1;
+    s32 h2 = arg1;
+    s32 result = sub_main_00402734_body(h3, h2, h0, arg3_l, 1, 255, 3);
     return result;
 }

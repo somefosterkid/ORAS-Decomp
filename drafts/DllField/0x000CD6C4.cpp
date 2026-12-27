@@ -107,13 +107,13 @@ extern s32 data_DllField_000FAB48;
 extern "C" s32 sub_DllField_000CD6C4(u8 *arg0) {
     u32 temp_r0;
     u32 var_r4;
-
     sub_DllField_0006CF10(M2C_FIELD(arg0, s32 *, 0x48), 1);
     temp_r0 = sub_DllField_0006B910(M2C_FIELD(arg0, s32 *, 0x48) + 0xE0) - 0x20;
     switch (temp_r0) {
     case 0:
         sub_DllField_000B231C(M2C_FIELD(arg0, s32 *, 0x48) + 0xE0, 0);
-        return 0x12;
+        s32 h0 = 0x12;
+        return h0;
     case 1:
         sub_DllField_000B34A8(M2C_FIELD(arg0, s32 *, 0x48) + 0xE0);
         return 0x13;

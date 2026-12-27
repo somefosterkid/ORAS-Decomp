@@ -24,41 +24,49 @@ extern "C" void sub_main_00489524(Unk_Obj_00489524 *obj, const Unk_Param_0048952
                 sub_main_004CD274(obj, i, entry, &view);
             }
             s32 type = sub_main_004C9988(&view, 0);
-            if (type == 0) {
+            s32 h2 = type;
+            if (h2 == 0) {
                 continue;
             }
             Unk_Color_00489524 src;
+            f32 h1 = 0.0f;
             src.Set(0.0f, 0.0f, 0.0f, 1.0f);
             s32 kind = j - 0xD;
             obj->v21(i, kind, &src);
             Unk_Color_00489524 dst;
-            dst.Set(0.0f, 0.0f, 0.0f, 1.0f);
+            dst.Set(h1, h1, h1, 1.0f);
             switch (param->m_0) {
             case 2:
                 {
+                    f32 h3 = 3.0f;
+                    f32 h0_1 = 1.0f;
                     if (type == 3) {
                         continue;
                     }
-                    f32 lum = Blend((src.r + src.g + src.b) * (1.0f / 3.0f), 1.0f, 1.0f - param->m_18);
+                    f32 lum = Blend((src.r + src.g + src.b) * (1.0f / h3), h0_1, 1.0f - param->m_18);
                     dst.r = param->m_8 * param->m_4 * lum;
                     dst.g = param->m_C * param->m_4 * lum;
                     dst.b = param->m_10 * param->m_4 * lum;
-                    src.r *= 1.0f - param->m_4;
-                    src.g *= 1.0f - param->m_4;
-                    src.b *= 1.0f - param->m_4;
+                    const Unk_Param_00489524 * h0 = param;
+                    src.r *= 1.0f - h0->m_4;
+                    f32 h5 = h0->m_4;
+                    src.g *= 1.0f - h5;
+                    src.b *= 1.0f - h0->m_4;
+                    f32 h0_0 = src.b;
                     dst.r += src.r;
                     dst.g += src.g;
-                    dst.b += src.b;
+                    dst.b += h0_0;
                     dst.a = src.a;
                     break;
                 }
             case 3:
+                const Unk_Param_00489524 * h4 = param;
                 if (kind == 5) {
                     if (type == 1) {
                         continue;
                     }
-                    dst.r = src.r * param->m_8;
-                    dst.g = src.g * param->m_C;
+                    dst.r = src.r * h4->m_8;
+                    dst.g = param->m_C * src.g;
                     dst.b = src.b * param->m_10;
                     dst.a = src.a;
                     break;

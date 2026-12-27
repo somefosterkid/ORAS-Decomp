@@ -1,6 +1,7 @@
 //@flags: fpreg
 //! DllNuts:0x000027B4 sub_DllNuts_000027B4
 #include "types.h"
+#include "Unk_main_vtable_005DD6F8.h"
 //m2c-draft: tools/g6/m2c_draft.py, m2c's draft as it compiled; tidy later
 typedef long long s64;
 typedef unsigned long long u64;
@@ -84,7 +85,7 @@ template <class T, class U> static inline T M2C_bitcast(U x) { return sizeof(T) 
 
 extern "C" u8 *sub_DllNuts_00000190(s32);
 extern "C" s32 sub_DllNuts_000001A0(s32 *, s32, int, int);
-extern "C" s32 sub_DllNuts_000001A8(s32, s32, s32 *, int, int, int);
+extern "C" s32 sub_DllNuts_000001A8(s32, s32, Unk_main_vtable_005DD6F8 *, int, int, int);
 extern "C" s32 sub_DllNuts_000001B0(s32, s32, int);
 extern "C" s32 sub_DllNuts_000001B8(...);
 extern "C" s32 sub_DllNuts_000001C0(s32, int);
@@ -115,7 +116,6 @@ extern s32 data_DllNuts_00010F28;
 extern s32 sub_DllNuts_00000708;
 
 extern "C" u8 *sub_DllNuts_000027B4(s32 arg0, s32 arg1) {
-    s32 sp18[31];
     s32 temp_r0_4;
     s32 temp_r0_5;
     s32 temp_r4;
@@ -138,8 +138,8 @@ extern "C" u8 *sub_DllNuts_000027B4(s32 arg0, s32 arg1) {
     temp_r0_3 = M2C_FIELD(self, u8 **, 0x14);
     temp_r4 = M2C_FIELD(temp_r0_3, s32 *, 0xC);
     temp_r6 = M2C_FIELD((temp_r0_3 + 0xC), s32 *, 0xC);
-    sub_DllNuts_000001A0(sp18, M2C_FIELD(temp_r0_3, s32 *, 0), 0x10, 1);
-    temp_r0_4 = sub_DllNuts_000001A8(temp_r6, temp_r4, sp18, 1, 1, 0);
+    { Unk_main_vtable_005DD6F8 sp18(M2C_FIELD(temp_r0_3, Unk_main_Heap **, 0), 0x10, 1);
+    temp_r0_4 = sub_DllNuts_000001A8(temp_r6, temp_r4, &sp18, 1, 1, 0);
     M2C_FIELD(self, s32 *, 0x10) = temp_r0_4;
     sub_DllNuts_000001B0(temp_r6, temp_r0_4, 0x10000);
     {
@@ -149,7 +149,7 @@ extern "C" u8 *sub_DllNuts_000027B4(s32 arg0, s32 arg1) {
     M2C_FIELD(self, s32 *, 0xC) = temp_r0_5;
     sub_DllNuts_000001C0(temp_r0_5, 0);
     sub_DllNuts_000001C8(M2C_FIELD(self, s32 *, 0xC), 2.0f);
-    sub_DllNuts_000001D0(sp18);
+    }
     sub_DllNuts_000001E0(M2C_FIELD(self, s32 *, 0xC), sub_DllNuts_000001D8(M2C_FIELD(M2C_FIELD(self, u8 **, 0x14), s32 *, 0x18), 1), M2C_FIELD(M2C_FIELD(self, u8 **, 0x14), s32 *, 0x1C));
     var_r4 = 0;
     do {

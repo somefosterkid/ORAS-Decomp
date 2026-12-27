@@ -86,23 +86,28 @@ extern "C" s32 sub_DllBattle_000003B8(u32 a, u32 b, u32 c);
 
 extern u32 data_DllBattle_000073D4;
 
+//! DllBattle:0x000718D0 sub_DllBattle_000718D0
 extern "C" void sub_DllBattle_000718D0(void) {
     u32 var_r1;
-    if ((var_r1 = data_DllBattle_000073D4) < 0x60U) {
+    u32* p_data_DllBattle_000073D447 ;
+    u32* p_data_DllBattle_000073D498 = &data_DllBattle_000073D4;
+    u32 * p_data_DllBattle_000073D498_t76 = p_data_DllBattle_000073D498;
+    p_data_DllBattle_000073D447 = &(*p_data_DllBattle_000073D498_t76);
+    if ((var_r1 = (*p_data_DllBattle_000073D447)) < 0x60U) {
         for (;;) {
-            if (M2C_FIELD(((u8 *)&data_DllBattle_000073D4 + (var_r1 * 2)), u16 *, 4) == 0) {
+            if (M2C_FIELD(((u8 *)&(*p_data_DllBattle_000073D447) + (var_r1 * 2)), u16 *, 4) == 0) {
                 break;
             }
             var_r1 += 1;
-            data_DllBattle_000073D4 = var_r1;
+            (*p_data_DllBattle_000073D447) = var_r1;
             if (var_r1 >= 0x60U) {
                 break;
             }
         }
     }
     if (var_r1 < 0x5FU) {
-        data_DllBattle_000073D4 = var_r1 + 1;
-        M2C_FIELD(((u8 *)&data_DllBattle_000073D4 + (var_r1 * 2)), s16 *, 4) = 1;
+        (*p_data_DllBattle_000073D447) = var_r1 + 1;
+        M2C_FIELD(((u8 *)&(*p_data_DllBattle_000073D447) + (var_r1 * 2)), s16 *, 4) = 1;
         return;
     }
     sub_DllBattle_000003B8(0, 0, 0);

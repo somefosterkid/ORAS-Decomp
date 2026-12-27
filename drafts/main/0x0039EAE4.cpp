@@ -15,15 +15,18 @@ static __forceinline void Release(Unk_0039E260_Item *item) {
         item->m_30 = -1;
     }
 }
+//! 0x0039EAE4 _ZN33Unk_main_vtable_005DE178_0039E260D1Ev
 Unk_main_vtable_005DE178_0039E260::~Unk_main_vtable_005DE178_0039E260() {
     for (u32 i = 0; i < m_10; i++) {
         for (u32 j = 0; j < m_14[i].m_8; j++) {
             Release(m_14[i].m_c[j].m_0);
         }
     }
-    Unk_0039E260_Vector<Unk_main_vtable_005DE178_0039E260> *list = m_8->m_14;
-    Unk_main_vtable_005DE178_0039E260 **end = list->m_end;
-    list->m_end = std::remove(list->m_begin, end, this);
+    Unk_0039E260_Vector<Unk_main_vtable_005DE178_0039E260> *list ;
+    Unk_0039E260_Vector <Unk_main_vtable_005DE178_0039E260>* v_1423 = m_8->m_14;
+    list = v_1423;
+    
+    list->m_end = std::remove(list->m_begin, (list->m_end), this);
     for (u32 i = 0; i < m_c; i++) {
         if (m_14[i].m_c != 0) {
             operator delete(m_14[i].m_c);

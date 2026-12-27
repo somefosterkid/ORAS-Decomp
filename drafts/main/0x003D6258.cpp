@@ -33,10 +33,12 @@ extern "C" undefined4 * sub_main_003D6258(u8 *param_1,undefined4 param_2,undefin
     undefined4 uVar5;
     undefined4 *puVar6;
     int mem;
+    s8 param_9_l = param_9;
     uVar1 = ((undefined4)data_005DF38C);
     uVar5 = *(undefined4 *)(param_1 + 0x18);
     if (!(param_8 == 0)) {
-        uVar3 = sub_main_0012BB54(uVar5);
+        const s32 &k = 0;
+        uVar3 = sub_main_0012BB54(uVar5, 1, k);
         mem = sub_main_001235A8(0x7c,uVar3);
         if (mem == 0) {
             puVar6 = (undefined4 *)0x0;
@@ -51,16 +53,20 @@ extern "C" undefined4 * sub_main_003D6258(u8 *param_1,undefined4 param_2,undefin
         }
         sub_main_00108D40(uVar5,puVar6);
     } else {
-        uVar3 = sub_main_0012BB54(uVar5);
+        uVar3 = sub_main_0012BB54(uVar5, uVar1);
         mem = sub_main_001235A8(0x7c,uVar3);
         puVar6 = (undefined4 *)mem;
         if (mem != 0) {
-            uVar3 = sub_main_0012BB54(uVar5);
+            const s32 &k_2 = 0;
+            uVar3 = sub_main_0012BB54(uVar5, k_2);
             puVar6 = (undefined4 *)_ZN24Unk_main_vtable_005D47C0C1EPv(mem,uVar3);
             *puVar6 = uVar1;
+            s32 h0 = (int)puVar6 + 0x1d;
             puVar6[6] = 0;
-            *(undefined1 *)(puVar6 + 7) = 0;
-            *(undefined1 *)((int)puVar6 + 0x1d) = 0;
+            undefined1 * h2 = (undefined1 *)(h0);
+            undefined4 * h1 = puVar6 + 7;
+            *(undefined1 *)(h1) = 0;
+            *h2 = 0;
         }
     }
     undefined4 * puVar6_in = puVar6;
@@ -75,6 +81,6 @@ extern "C" undefined4 * sub_main_003D6258(u8 *param_1,undefined4 param_2,undefin
     TwinHeld(param_7, uVar2, q, 0);
     u8 *q_s = q;
     sub_main_00404254((undefined4 *)(q_s + 4),param_2,param_4,param_3);
-    q_s[0x59] = param_9;
+    q_s[0x59] = param_9_l;
     return puVar6_in;
 }

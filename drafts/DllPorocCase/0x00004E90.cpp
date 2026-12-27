@@ -108,13 +108,45 @@ static inline void TwinHeld(s32 kHeld)
 static __forceinline void Piece1(Vec3 *twinVec) { twinVec[4].Set(90.0f, 0.0f, 0.0f); }
 static __forceinline void Piece2(Vec3 *twinVec) { twinVec[3].Set(44.0f, -68.0f, 0.0f); }
 static __forceinline void Part1(Vec3 *twinvec_1, Vec3 &sp54_1) { twinvec_1 [ 2 ] . Set ( 44.0f , - 68.0f , 0.0f ) ; twinvec_1 [ 3 ] . Set ( 136.0f , - 68.0f , 0.0f ) ; sp54_1 . Set ( 160.0f , 22.0f , 0.0f ) ; }
+static __forceinline void Step1(Vec3 *twinVec, Vec3 &sp30, Vec3 &sp54, u8 *temp_r4) {
+    twinVec[2].Set(136.0f, -68.0f, 0.0f);
+    {
+        float k0 = 22.0f;
+        sp30.Set(160.0f, k0, 0.0f);
+    }
+    Vec3 * h6 = &twinVec[4];
+    s32 * val_2 = (s32 *)h6;
+    twinVec[0].Set(90.0f, 74.0f, 0.0f);
+    Vec3 * h10 = &twinVec[2];
+    f32 h2 = 0.0f;
+    Vec3 * h5 = &twinVec[3];
+    u8 * h11 = temp_r4 + 0x24;
+    Vec3 * h7 = h5;
+    s32 * val_4 = (s32 *)h7;
+    s32 * h1 = (s32 *)h10;
+    s32 * h8 = (s32 *)&twinVec[1];
+    f32 h3 = 90.0f;
+    Vec3 *sp54_at = &sp54;
+    sub_DllPorocCase_0000079C(((u8 *) (h11 + 0x50)), h8, &sp30, h1, val_4, sp54_at, val_2);
+    twinVec[0].Set(90.0f, 0.0f, 0.0f);
+    sp30.Set(20.0f, 22.0f, h2);
+    Part1(twinVec, sp54);
+    twinVec[4].Set(h3, 74.0f, 0.0f);
+    // the 13-word call is not yet mapped; the stack words are the ones the listing stores at [sp] .. [sp+0x18]
+    s32 * val_3 = (s32 *)h5;
+    s32 * h9 = (s32 *)&twinVec[1];
+    sub_DllPorocCase_000007A4(temp_r4 + 0x37C, (s32 *)h6, sp54_at, val_3, (s32 *)&twinVec[2], &sp30, h9, 0, 0, 0, 0, 0, 0);
+}
+static inline void Part_ub_DllPorocCase_00004E90() {
+    Vec3 sp54;
+    f32 h0 = 20.0f;
+    sp54.Set(h0, 22.0f, 0.0f);
+}
 extern "C" u8 *sub_DllPorocCase_00004E90(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
 {
     Vec3 twinVec[5];
     Vec3 sp30;
     Vec3 sp54;
-    // post-indexed store: the vptr goes to the object's first word, then r0 += 0x74
-    // TODO: a hand-stored vtable is refused by honest.py; needs a class with virtual functions
     s32 **obj = sub_DllPorocCase_0000019C(arg0, arg1, 0, 0);
     *obj = (s32 *)&data_DllPorocCase_00010AA4;
     u8 *temp_r0_2 = sub_DllPorocCase_00000794(((u8 *) ((u8 *)obj + 0x74)));
@@ -124,8 +156,11 @@ extern "C" u8 *sub_DllPorocCase_00004E90(s32 arg0, s32 arg1, s32 arg2, s32 arg3,
     M2C_FIELD(temp_r2, s32 *, 4) = arg2;
     M2C_FIELD(temp_r2, s32 *, 8) = 0;
     u8 *temp_r4 = temp_r0_2 - 0x37C;
-    M2C_FIELD(temp_r0_2, s32 *, 0x31C) = 0;
-    M2C_FIELD(temp_r0_2, s32 *, 0x320) = 0;
+    {
+        s32 *rt_2 = &M2C_FIELD(temp_r0_2, s32 *, 0x31c);
+        rt_2[0] = 0;
+        rt_2[1] = 0;
+    }
     M2C_FIELD(temp_r0_2, s32 *, 0x324) = 0;
     M2C_FIELD(temp_r0_2, s32 *, 0x328) = 0;
     M2C_FIELD(temp_r0_2, s32 *, 0x32C) = 0;
@@ -135,26 +170,12 @@ extern "C" u8 *sub_DllPorocCase_00004E90(s32 arg0, s32 arg1, s32 arg2, s32 arg3,
     M2C_FIELD(temp_r0_2, s8 *, 0x315) = 0;
     M2C_FIELD(temp_r0_2, s8 *, 0x314) = 0;
     TwinHeld(0);
-    sub_DllPorocCase_000001F4(temp_r4, arg1, arg3, 1, &data_DllPorocCase_00015048, 2, &data_DllPorocCase_00010200, 1, 0x4B, 1, 0, 0);
+    sub_DllPorocCase_000001F4(temp_r4, arg1, arg3, 1, &data_DllPorocCase_00015048, 8, &data_DllPorocCase_00010200, 1, 0x4B, 1, 0, 0);
     sub_DllPorocCase_00000784((u8 *)(sub_DllPorocCase_000004DC(temp_r4)), 0, 5, 1, 1);
     sub_DllPorocCase_00000714((u8 *)(sub_DllPorocCase_000004DC(temp_r4)), 0, &data_DllPorocCase_00010218, 3);
     Piece1(twinVec);
-    sp54.Set(20.0f, 22.0f, 0.0f);
+    Part_ub_DllPorocCase_00004E90();
     Piece2(twinVec);
-    twinVec[2].Set(136.0f, -68.0f, 0.0f);
-    sp30.Set(160.0f, 22.0f, 0.0f);
-    s32 * val_2 = (s32 *)&twinVec[4];
-    twinVec[0].Set(90.0f, 74.0f, 0.0f);
-    s32 * val_4 = (s32 *)&twinVec[3];
-    u8 * val = temp_r4 + 0x24 + 0x50;
-    Vec3 *sp54_at = &sp54;
-    sub_DllPorocCase_0000079C(val, (s32 *)&twinVec[1], &sp30, (s32 *)&twinVec[2], val_4, sp54_at, val_2);
-    twinVec[0].Set(90.0f, 0.0f, 0.0f);
-    sp30.Set(20.0f, 22.0f, 0.0f);
-    Part1(twinVec, sp54);
-    twinVec[4].Set(90.0f, 74.0f, 0.0f);
-    // the 13-word call is not yet mapped; the stack words are the ones the listing stores at [sp] .. [sp+0x18]
-    s32 * val_3 = (s32 *)&twinVec[3];
-    sub_DllPorocCase_000007A4(temp_r4 + 0x37C, (s32 *)&twinVec[4], sp54_at, val_3, (s32 *)&twinVec[2], &sp30, (s32 *)&twinVec[1], 0, 0, 0, 0, 0, 0);
+    Step1(twinVec, sp30, sp54, temp_r4);
     return temp_r4;
 }

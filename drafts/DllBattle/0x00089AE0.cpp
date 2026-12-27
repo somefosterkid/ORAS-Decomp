@@ -103,30 +103,40 @@ extern "C" void *sub_DllBattle_00061554(void *, BattleCtorArg, s32, s32);
 extern s32 sub_DllBattle_00086970;
 
 extern "C" void sub_DllBattle_00089AE0(s32 arg0, u8 *arg1, u8 *arg2) {
+    s32 *at_0;
     BattleHeapArg heapArg;
     BattleCtorArg ctorArg;
+    u8 **temp_r0;
     Vec3 spC;
     s32 temp_r7;
     s32 temp_r8;
     void *var_r0;
     s32 var_r4;
-    u8 **temp_r0;
     u8 *temp_r0_2;
     u8 *temp_r2;
     u8 *temp_r5;
     u8 *temp_r6;
     u8 *temp_sb;
-    temp_r2 = arg2 + 4;
+    u8 * h1 = arg2;
+    temp_r2 = h1 + 4;
     var_r4 = 0;
     temp_r7 = M2C_FIELD(temp_r2, s32 *, 4) - M2C_FIELD(arg2, s32 *, 4);
     temp_sb = arg1 + (M2C_FIELD(temp_r2, s32 *, 8) * 4);
-    { { s32 *g_328 = &M2C_FIELD(temp_sb, s32 *, 0x328); s32 rc = (*g_328); temp_r8 = rc; }
-}
+    u8 * h2 = temp_sb;
+    {
+        {
+            s32 *g_328 = &M2C_FIELD(h2, s32 *, 0x328);
+            s32 h0 = *g_328;
+            s32 rc = (h0);
+            temp_r8 = rc;
+        }
+    }
     if (temp_r8 <= 0) {
         return;
     }
 loop_3:
-    temp_r0 = *(u8 ** *)(M2C_FIELD(temp_sb, s32 *, 0x350) + (var_r4 * 4));
+    temp_r0 = *(u8 ** *)(M2C_FIELD(h2, s32 *, 0x350) + (var_r4 * 4));
+    temp_r7 = temp_r7;
     if (temp_r7 == 0) {
         goto block_6;
     }
@@ -140,21 +150,31 @@ loop_3:
     ctorArg.b = &spC;
     const s32 &k = 0xC;
     const s32 &k_2 = 0xA;
-    { u8 * rc = sub_DllBattle_00000CB0(temp_r6 + 4, &sub_DllBattle_00086970, k, k_2); temp_r0_2 = rc; }
+    u8 * h6 = temp_r6;
+    {
+        u8 * rc = sub_DllBattle_00000CB0(h6 + 4, &sub_DllBattle_00086970, k, k_2);
+        temp_r0_2 = rc;
+    }
     if (temp_r0_2 != 0) {
         goto block_8;
 block_6:
-        M2C_FIELD(*temp_r0, void (**)(u8 **, f32, f32, f32), 0x1C)(temp_r0, 0.0f, 0.0f, 0.0f);
+        f32 h4 = 0.0f;
+        u8 ** h7 = temp_r0;
+        u8 ** h3 = h7;
+        f32 h5 = 0.0f;
+        M2C_FIELD(*h3, void (**)(u8 **, f32, f32, f32), 0x1C)(h3, h5, h4, 0.0f);
     } else {
         sub_DllBattle_000003B8(0, 0, 0);
 block_8:
         {
-            s32 *at_0 = &M2C_FIELD(temp_r6, s32 *, 0x3C);
-            *at_0 = (s32) (M2C_FIELD(temp_r6_s, s32 *, 0x3C) + 1);
+            s32 h9 = (s32) (M2C_FIELD(temp_r6_s, s32 *, 0x3C) + 1);
+            at_0 = &M2C_FIELD(temp_r6, s32 *, 0x3C);
+            *at_0 = h9;
         }
         temp_r5 = M2C_FIELD(temp_r0_2, u8 **, 0x10);
         heapArg.heap = M2C_FIELD(M2C_FIELD(temp_r6_s, u8 **, 0), void * *, 0x1C);
-        M2C_FIELD(temp_r5, u8 **, 0) = temp_r6_s;
+        u8 * h8 = temp_r5;
+        M2C_FIELD(h8, u8 **, 0) = temp_r6_s;
         var_r0 = sub_DllBattle_000001E8(0x40, heapArg);
         if (var_r0 != 0) {
             var_r0 = sub_DllBattle_00061554(var_r0, ctorArg, temp_r7, temp_r7);

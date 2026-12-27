@@ -85,7 +85,7 @@ extern "C" void sub_DllKawaigariArrange_00000490(s32 a0, s32 a1, s32 a2, s32 a3,
 
 // Scans the 14 slot flags at +0x116 from slot 0: returns the first slot that pushes the
 // nonzero count above thr, or slot 0 when none does.
-static __forceinline u32 FindSlot(u8 *self, u32 thr) {
+static __forceinline u32 FindSlot(u8 *self, const u32 &thr) {
     u32 cnt = 0;
     s32 i = 0;
     for (; i < 0xE; i++) {
@@ -99,26 +99,31 @@ static __forceinline u32 FindSlot(u8 *self, u32 thr) {
     return 0;
 }
 
+static __forceinline u32 Step1(s32 arg1, u32 arg2, u32 k, u8 *arg0_in, u32 &idx, u8 *temp, u32 r_, u8 byte) {
+    s32 val = sub_DllKawaigariArrange_000003C0(arg1, byte, r_);
+        u8 * temp_in = temp;
+        sub_DllKawaigariArrange_00000490(M2C_FIELD(arg0_in, s32 *, 4), 0, val, 2, 1, 1);
+        sub_DllKawaigariArrange_00000340(M2C_FIELD(arg0_in, s32 *, 4), 0, M2C_FIELD(temp_in + k * 8, s32 *, 4), 4);
+        k++;
+        {
+            u32 rc = FindSlot(arg0_in, arg2);
+            idx = rc;
+        }
+    return k;
+}
 extern "C" void sub_DllKawaigariArrange_00003CB4(u8 *arg0, s32 arg1, u32 arg2, s32 arg3) {
-    u8 byte;
     u32 k = 0;
     u8 * arg0_in = arg0;
     u32 idx = FindSlot(arg0, arg2);
-    if (M2C_FIELD(arg0_in + idx, u8 *, 0x116) > k) {
-        do {
-            u8 *temp = sub_DllKawaigariArrange_000049A4(static_cast<s32 *>(M2C_FIELD(arg0_in, void **, 0x2C)), arg3);
-            u32 r_ = FindSlot(arg0_in, arg2);
-            idx = r_;
-            byte = M2C_FIELD(arg0_in + idx * 0xF + k, u8 *, 0x44);
-            s32 val = sub_DllKawaigariArrange_000003C0(arg1, byte, r_);
-            u8 * temp_in = temp;
-            sub_DllKawaigariArrange_00000490(M2C_FIELD(arg0_in, s32 *, 4), 0, val, 2, 1, 1);
-            sub_DllKawaigariArrange_00000340(M2C_FIELD(arg0_in, s32 *, 4), 0, M2C_FIELD(temp_in + k * 8, s32 *, 4), 4);
-            k++;
-            {
-                u32 rc = FindSlot(arg0_in, arg2);
-                idx = rc;
-            }
-        } while (M2C_FIELD(arg0_in + idx, u8 *, 0x116) > k);
+    if (!(M2C_FIELD(arg0_in + idx, u8 *, 0x116) > k)) {
+        return;
     }
+    do {
+        u8 * arg4_0 = arg0_in;
+        u8 *temp = sub_DllKawaigariArrange_000049A4(static_cast<s32 *>(M2C_FIELD(arg0_in, void **, 0x2C)), arg3);
+        u32 r_ = FindSlot(arg4_0, arg2);
+        idx = r_;
+        u8 byte = M2C_FIELD(arg0_in + idx * 0xF + k, u8 *, 0x44);
+        k = Step1(arg1, arg2, k, arg0_in, idx, temp, r_, byte);
+    } while (M2C_FIELD(arg0_in + idx, u8 *, 0x116) > k);
 }

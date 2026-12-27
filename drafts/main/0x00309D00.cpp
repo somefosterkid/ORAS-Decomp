@@ -54,8 +54,7 @@ static __forceinline void SendDepthRange() {
         }
         offset -= scale * unit;
     }
-    f32 offset_in = offset;
-    s_Command[4] = FloatToF24(offset_in);
+    s_Command[4] = FloatToF24(offset);
     static u32 *s_Command_at = s_Command;
     PutCommandWords6(s_Command_at);
 }
@@ -160,23 +159,20 @@ static __forceinline s32 Step1(ResMaterial &handle, MaterialHash &hash) {
 }
 extern "C" void sub_main_00309D00(void *self, RenderContext *context, Material *material) {
     bool colorChanged;
-    MaterialHash hash;
-    ShaderUniformState *program;
-    s32 coordinators;
     const SceneContext &scene = context->m_SceneContext;
     if (context->m_Material != 0 && context->m_Material->m_Res == material->m_Res) {
         return;
     }
     ResMaterial handle = { material->m_Res };
-    program = context->m_ShaderProgram;
-    hash = context->m_MaterialHash;
+    ShaderUniformState *program = context->m_ShaderProgram;
+    MaterialHash hash = context->m_MaterialHash;
     u32 fogMode = 0;
     if (CheckFlag(handle.m_Data->m_Flags, 0x10) && scene.m_ActiveFog != 0) {
         fogMode = 5;
     }
     PutCommand(fogMode, CommandHeader(0xE0, 1, 1, false));
-    coordinators = Step1(handle, hash);
-    if (hash.m_TextureCoordinators != coordinators) {
+    s32 coordinators = Step1(handle, hash);
+    if (hash.m_TextureCoordinators != (u8)coordinators) {
         sub_main_0031AA10(context, program, handle.m_Data);
         hash.m_TextureCoordinators = coordinators;
     }
@@ -189,8 +185,9 @@ extern "C" void sub_main_00309D00(void *self, RenderContext *context, Material *
         PutCommand(data_005E21F8, 0x50080);
         hash.m_TextureMappers = mappers;
     }
+    bool h0 = handle.m_Data->m_2B4 == 0;
     MaterialColorData &color = handle.m_Data->m_Color;
-    colorChanged = handle.m_Data->m_2B4 == 0 || hash.m_MaterialColor != handle.m_Data->m_2B4;
+    colorChanged = h0 || hash.m_MaterialColor != handle.m_Data->m_2B4;
     ResFragmentShaderData *shader = handle.m_Data->m_FragmentShader.Ref().m_Data;
     s32 shaderHash = handle.m_Data->m_2C8;
     bool shaderChanged = shaderHash == 0 || hash.m_FragmentShader != shaderHash;
@@ -233,7 +230,6 @@ extern "C" void sub_main_00309D00(void *self, RenderContext *context, Material *
             case 0:
             default:
                 constant = color.m_ConstantWords[0];
-                break;
             }
             stage.m_ConstantColor = constant;
             PutCommandWords6(&stage.m_Sources);

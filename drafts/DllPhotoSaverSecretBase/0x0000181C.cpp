@@ -94,9 +94,10 @@ extern s32 data_DllPhotoSaverSecretBase_000034E8;
 extern "C" void sub_DllPhotoSaverSecretBase_0000181C(u8 *arg0) {
     void *temp_r0;
     u8 *temp_r4;
+    s32 *p = &data_DllPhotoSaverSecretBase_000032D0;
 
-    M2C_FIELD(arg0, s32 **, 0) = &data_DllPhotoSaverSecretBase_000032D0;
-    { u8 **at_1 = &M2C_FIELD(arg0, u8 **, 0x20); *at_1 = (u8 *) ((s32 *)((u8 *)(&data_DllPhotoSaverSecretBase_000032D0) + 0x3C)); }
+    M2C_FIELD(arg0, s32 **, 0) = p;
+    M2C_FIELD(arg0, s32 **, 0x20) = (s32 *)((u8 *)p + 0x3c);
     temp_r4 = (u8 *) (sub_DllPhotoSaverSecretBase_000001F8(arg0 + 0x20 + 8) - 0x28);
     M2C_FIELD(temp_r4, s32 **, 0) = &data_DllPhotoSaverSecretBase_000034E8;
     temp_r0 = M2C_FIELD(temp_r4, void **, 0x14);

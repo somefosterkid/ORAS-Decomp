@@ -110,7 +110,9 @@ extern "C" void sub_DllBattle_00036710(u8 *arg0) {
         }
         {
             s32 *at_0 = &M2C_FIELD(arg0, s32 *, 0x90);
-            *at_0 = (s32) (M2C_FIELD(arg0, s32 *, 0x90) + 1);
+            u32 h0 = M2C_FIELD(arg0, s32 *, 0x90);
+            u32 h1 = h0;
+            *at_0 = (s32) (h1 + 1);
         }
         if (M2C_FIELD(arg0, u8 *, 0x48) == 7 && M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x68), u8 *, 0xE0) == 0) {
             return;
