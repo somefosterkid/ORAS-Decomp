@@ -26,7 +26,7 @@ extern "C" void sub_main_003FAA38(Unk_003FAA38_Obj *self, Unk_003FAA38_Arg *arg,
             return;
         }
         u16 id = arg->m_2;
-        u8 *table = (*self->m_8b4->m_4)->m_13140;
+        EventWorkBlock *table = &(*self->m_8b4->m_4)->m_13140;
         if ((u32)(id - 0x7A) <= 0xF) {
             id = *sub_main_0011FBB8(table, (u16)(id + 0x3FA6));
         }

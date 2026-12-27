@@ -33,7 +33,7 @@ extern "C" void sub_main_003F6800(Unk_MoveModel_Owner8B4 *self, s32 arg) {
             break;
         }
         u16 id = model->key_10;
-        u8 *work = self->m_4->m_gameData->m_13140;
+        EventWorkBlock *work = &self->m_4->m_gameData->m_13140Work;
         // model ids 0x7A..0x89 stand for the event work values 0x4020..0x402F
         if (id >= 0x7A && id <= 0x89) {
             id = *sub_main_0011FBB8(work, (u16)(id + (0x4020 - 0x7A)));
