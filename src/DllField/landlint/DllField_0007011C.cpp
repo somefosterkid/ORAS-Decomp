@@ -26,7 +26,7 @@ extern "C" void sub_DllField_0007011C(Unk_DllField_vtable_0010ACCC *self)
     FieldLinkJob *job = sub_DllField_00003C78(self->m_1c, d);
     self->m_20 = job;
     job->vf2(self->m_1c);
-    if (self->unk_54[0] != 0) {
+    if (self->m_54 != 0) {
         sub_DllField_00003AF0(self->m_24win, 1);
         return;
     }
