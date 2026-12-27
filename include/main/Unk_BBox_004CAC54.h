@@ -1,6 +1,7 @@
 #ifndef INCLUDE_MAIN_UNK_BBOX_004CAC54_H
 #define INCLUDE_MAIN_UNK_BBOX_004CAC54_H
 #include "types.h"
+#include "MathTypes.h"
 
 // runtime type record: a chain of parents, compared by address
 struct Unk_TypeInfo_004CAC54 {
@@ -105,4 +106,35 @@ struct Unk_Vec4_004CAC54 {
     Unk_Vec4_004CAC54(f32 a, f32 b, f32 c, f32 d) : x(a), y(b), z(c), w(d) {}
 };
 
+// name lookup in a resource dictionary: -1 when absent
+extern "C" Unk_DicNode_004CAC54 *sub_main_004B2C04(Unk_Dic_004CAC54 **dic, const char *name, s32 length);
+extern "C" s32 sub_main_002FF220(const char *name);
+
+struct Unk_DicRef_004CAC54 {
+    Unk_Dic_004CAC54 *m_dic;
+    Unk_DicRef_004CAC54(Unk_Dic_004CAC54 *dic) : m_dic(dic) {}
+    s32 GetIndex(const char *name) {
+        s32 index = -1;
+        if (m_dic != 0 && name != 0) {
+            Unk_DicNode_004CAC54 *found = sub_main_004B2C04(&m_dic, name, sub_main_002FF220(name));
+            if (found != 0) {
+                index = found - m_dic->m_nodes;
+            }
+        }
+        return index;
+    }
+};
+
+// a UserData filled from a resource, and the min/max pair sub_main_004CAC54 writes
+struct Unk_BBoxUserData : gfl::grp::g3d::UserData {
+    explicit Unk_BBoxUserData(const Unk_UserDataRes_004CAC54 *const &res = 0) { m_8 = res; }
+};
+struct Unk_Box_004CAC54 {
+    Vec4 m_min;
+    Vec4 m_max;
+    void Set(const Vec4 &min, const Vec4 &max) {
+        m_min = min;
+        m_max = max;
+    }
+};
 #endif
