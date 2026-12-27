@@ -167,6 +167,7 @@ struct Btl_WaitStep : public Btl_SeSkip {
     Btl_WaitOwner *m_190;
 };
 
+struct Unk_DllBattle_ObjC;
 struct Btl_MsgStep {
     virtual void v00();
     virtual void v01();
@@ -184,7 +185,7 @@ struct Btl_MsgStep {
     virtual void v13();
     virtual void v14();
     virtual void v15();
-    virtual void v16();
+    virtual Unk_DllBattle_ObjC *v16(s8 arg);
     virtual void v17();
     virtual void v18();
     virtual void v19();
