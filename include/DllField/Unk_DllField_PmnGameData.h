@@ -15,7 +15,7 @@ struct Unk_DllField_PssEntry {
     virtual void vf2();
     virtual void vf3();
     virtual void vf4();
-    virtual void vf5();
+    virtual s32 vf5();  // slot 5 (+0x14): 0x003E0FE0 picks the scene variant 3 when set
     virtual s32 vf6();  // slot 6 (+0x18): the value DllField:0x000CE5CC and 0x000CEEC4 hand to the menu
     u8 m_4;
 };
@@ -50,7 +50,9 @@ struct Unk_DllField_SaveData_000B06B4 {
 
 struct Unk_DllField_GameData_000B06B4 {
     Unk_DllField_SaveData_000B06B4 *m_0;
-    u8 unk_4[0x188];
+    u8 unk_4[0x10];
+    u32 m_14;
+    u8 unk_18[0x174];
     void *m_18c;  // to 0x004E493C
     u8 unk_190[4];
     Unk_DllField_PssEntry *m_194;

@@ -31,6 +31,36 @@ class Unk_main_vtable_005D66D0;
 class Unk_main_vtable_005E015C;
 class Unk_main_vtable_005E1930;
 
+// The 0x34-byte description of the scene parts; 0x003E0FE0 builds it on the stack and copies it into the event.
+struct Unk_main_vtable_005DF144_Setup {
+    union Word {
+        u32 raw;
+        u16 h[2];
+        u8 b[4];
+    };
+    Word m_0;  // byte 0: the step 0x003E1D48 switches on
+    u32 m_4;
+    Word m_8;  // bytes 0..2: of the record read from the player entry (0x004E78B4)
+    Word m_c;  // +0xc: the record's halfword
+    u32 m_10;
+    const u8 *m_14;  // into the save data
+    Unk_main_vtable_005DF144_Owned *m_18[4];
+    void *m_28;
+    Word m_2c;  // byte 0: the variant 1..3, byte 1: whether the event's m_ac4 is set
+    void *m_30;  // the event's m_58
+    Unk_main_vtable_005DF144_Setup() : m_4(0) {
+        m_0.raw = 0;
+        m_8.raw = 0;
+        m_c.raw = 0;
+        m_18[0] = 0;
+        m_18[1] = 0;
+        m_18[2] = 0;
+        m_18[3] = 0;
+        m_2c.raw = 0;
+        m_30 = 0;
+    }
+};
+
 // module code.bin; vtable of 9 slots
 // RTTI: field::EventPssProclink
 //   base gamesystem::GameEvent at +0x0 (Unk_main_vtable_005D47C0)
@@ -60,19 +90,13 @@ public:
     u8 unk_34[0x4];
     Unk_main_Sub003B68C0 *m_38[4];
     Unk_main_Sub003B68C0 *m_48[4];
-    void * m_58;  // +0x58, 1 fn
+    void *m_58;  // +0x58: the block 0x001E83BC returns, freed by the destructor
     u8 m_5c;  // +0x5c, 1 fn
     u8 m_5d;  // +0x5d, 1 fn
     u8 m_5e;  // +0x5e, 4 fn
     u8 unk_5F[0x1];
-    u8 m_60;  // +0x60, 1 fn
-    u8 m_61;  // +0x61, 1 fn
-    u8 m_62;  // +0x62, 1 fn
-    u8 unk_63[0x5];
-    u8 m_68;  // fieldinfer: +0x68, 4 fn (asm)
-    u8 unk_69[0x1];
-    u8 m_6a;  // fieldinfer: +0x6a, 1 fn (asm)
-    u8 unk_6B[0xb5];
+    Unk_main_vtable_005DF144_Setup m_60;  // +0x60..0x93
+    u8 unk_94[0x8c];
     Unk_main_vtable_005D66D0 *m_120;  // +0x120, 1 fn  // fieldinfer: was u32, 2 fn (asm)
     void *m_124;  // +0x124, 2 fn  // fieldinfer: was u32, 5 fn (asm)
     u8 unk_128[0xc];
@@ -112,6 +136,7 @@ public:
     u16 m_ac0;  // fieldinfer: +0xac0, 1 fn (asm)
     u8 unk_AC2[0x2];
     void * m_ac4;  // +0xac4, 1 fn
+    Unk_main_vtable_005DF144_Owned *Item(u8 i) const { return m_a3c[i]; }
     Unk_main_vtable_005DF144_Validation m_ac8;  // +0xac8: netapp::validation::PokemonValidation (deleted through slot 4)
     u32 m_acc;  // fieldinfer: +0xacc, 1 fn (asm)
 };
