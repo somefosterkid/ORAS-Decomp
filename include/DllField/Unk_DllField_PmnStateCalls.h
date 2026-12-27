@@ -5,6 +5,7 @@
 #include "types.h"
 #include "main/Unk_main_00407A74.h"
 
+extern "C" u32 sub_DllField_00004FE0(Unk_main_00407A74 *state);                   // encounter state getter
 extern "C" u8 sub_DllField_00003A40(Unk_main_00407A74 *state);                     // 0x00407C38: area kind
 extern "C" s32 sub_DllField_00003A48(Unk_main_00407A74 *state, const Unk_main_00407A74_Rec *rec, u32 level, u32 kind,
                                      s32 a4);                                      // 0x00407A74: set, 0 = refused
