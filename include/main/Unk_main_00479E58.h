@@ -20,7 +20,7 @@ struct Unk_main_00479E58 {
     Unk_main_00479E58_Obj *m_0;
     Unk_main_00479E58_Obj *m_4;
     u8 m_8[4];
-    void *m_c;
+    u32 m_c;  // handle passed to sub_main_00391EB0
     Unk_main_0012F9EC *m_10;
     Unk_main_00479E58_Obj *m_14;
     u8 m_18;
