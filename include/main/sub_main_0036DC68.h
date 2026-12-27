@@ -1,7 +1,7 @@
 #ifndef INCLUDE_MAIN_SUB_MAIN_0036DC68_H
 #define INCLUDE_MAIN_SUB_MAIN_0036DC68_H
 #include "types.h"
-#include "Unk_Rec28_0036DC68.h"
-// the loader call: a handle word and the 0x28-byte request record (its parameters from the callers in landlint and g6t4978)
-extern "C" s32 sub_main_0036DC68(s32 handle, Unk_Rec28_0036DC68 *req);
+struct Unk_main_0012F9EC;
+struct Unk_DllBattle_4614_EffectReq;
+extern "C" s32 sub_main_0036DC68(Unk_main_0012F9EC *sys, Unk_DllBattle_4614_EffectReq *req);
 #endif
