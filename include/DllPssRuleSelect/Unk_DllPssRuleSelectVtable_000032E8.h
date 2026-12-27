@@ -23,6 +23,17 @@ struct Unk_DllPssRuleSelectVtable_000032E8_Poly {
     u8 unk_4[0x48];  // the object is 0x4C bytes (DllPssRuleSelect:0x00000994 gives its size back)
 };
 
+// 0x1C-byte entry filled for each id of a kind (DllPssRuleSelect:0x00001654); the object holds 18 (+0x84..+0x27c)
+struct Unk_DllPssRuleSelectVtable_000032E8_Entry84 {
+    s32 m_0;
+    s32 m_4;
+    s32 m_8;
+    s32 m_C;
+    s32 m_10;
+    s32 m_14;
+    s32 m_18;
+};
+
 class Unk_DllPssRuleSelectVtable_000032E8 : public Unk_main_vtable_005DCCE8, public Unk_iface_app_ui_UIInputListener {
 public:
     Unk_DllPssRuleSelectVtable_000032E8();  // constructor, DllPssRuleSelect:00001FEC
@@ -44,11 +55,7 @@ public:
     Unk_DllPssRuleSelectVtable_000032E8_78 *m_78;  // +0x78, 2 fn
     Unk_DllPssRuleSelect_7C *m_7c;  // +0x7c, classgrow: game access sites
     Unk_DllPssRuleSelectVtable_000032E8_Poly *m_80;  // +0x80, 4 fn, slots called: 0x4
-    u8 unk_84[0x31];
-    u8 m_b5;  // typeinfer: +0xb5, 1 fn
-    u8 unk_B6[0x32];
-    void *m_e8;  // fieldinfer: +0xe8, 1 fn (asm)
-    u8 unk_EC[0x190];
+    Unk_DllPssRuleSelectVtable_000032E8_Entry84 m_84[18];  // +0x84, DllPssRuleSelect:0x00001654
     Unk_DllPssRuleSelectVtable_000032A0 *m_27c;  // +0x27c, 3 fn, slots called: 0x4,0x10
     u8 m_280;  // +0x280, 2 fn
     u8 unk_281[0x3];
