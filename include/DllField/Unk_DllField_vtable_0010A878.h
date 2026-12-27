@@ -7,6 +7,7 @@
 #include "iface/Unk_iface_print_MsgCallback.h"
 
 class Unk_main_vtable_005DE3BC;
+struct Unk_DllField_Rand_00002B00;
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllField_vtable_0010A878_Poly {
@@ -56,7 +57,7 @@ public:
     Unk_main_vtable_005DE3BC *m_5c;  // +0x5c, text buffer
     u8 m_60;  // +0x60, 1 fn
     void *m_64;  // +0x64, 2 fn
-    void *m_68;  // +0x68, takes a number (0x00002B08) and gives a value back (0x00002B10), both in 0x000AA880
+    Unk_DllField_Rand_00002B00 *m_68;  // +0x68, takes a number (0x00002B08) and gives a value back (0x00002B10), both in 0x000AA880
     s32 m_6c[32];  // +0x6c, message numbers to print, -1 = none (reset in 0x000A7E7C, filled by 0x000A97A8, 0x000AA880)
     u16 m_ec;  // +0xec, position in m_6c
     u16 m_ee;  // +0xee, 1 fn
