@@ -6,6 +6,6 @@
 
 struct Unk_StreamBuf;
 
-extern u32 sub_001797F0(Unk_StreamBuf *b, u32 data, u32 len, u32 flag);
+extern u32 sub_001797F0(Unk_StreamBuf *b, const void *data, u32 len, u32 flag);
 
 #endif

@@ -29,7 +29,7 @@ struct Unk_main_Member17328C {
 // A blob view: data at m_0c + m_18, m_10 bytes long.
 struct Unk_main_Blob {
     u32 m_00[3];
-    u32 m_0c;
+    u8 *m_0c;
     u32 m_10;
     u32 m_14;
     u32 m_18;
