@@ -82,7 +82,8 @@ struct FieldPoolState
     u8 unk_25[3];
     f32 m_28;
     FieldPoolOwner* m_2c;
-    u8 unk_30[8];
+    s32 m_30;                      // passed to every entry lookup (DllField:0x000420BC)
+    u8 unk_34[4];
     s32 m_38;
     s32 m_3c;
     FieldPoolA m_a[33];             // 0x40
