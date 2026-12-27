@@ -3,6 +3,8 @@
 #define INCLUDE_UNK_DLLPOROCCASE_VTABLE_00010B74_H
 
 #include "types.h"
+#include "Vec3.h"
+#include "DllPorocCase/PorocCaseView.h"
 #include "Unk_main_vtable_005DCCE8.h"
 #include "Unk_main_vtable_005DD490.h"
 #include "iface/Unk_iface_app_poroc_case_ScrollPaneManager_Listener.h"
@@ -102,16 +104,18 @@ public:
     Unk_DllPorocCase_vtable_00010B74_Owned *m_ac;  // +0xac, 2 fn, slots called 0x4
     Unk_DllPorocCase_vtable_00010B74_List *m_b0;  // +0xb0, 4 fn, slots called 0x18
     void * m_b4;  // +0xb4, 2 fn
-    u8 unk_B8[0x8];
-    u32 m_c0;  // fieldinfer: +0xc0, 1 fn (asm)
-    u8 unk_C4[0x18];
+    Vec3 m_b8;  // +0xb8, pane positions (DllPorocCase:0x0000BF9C)
+    Vec3 m_c4;
+    Vec3 m_d0;
     s32 m_dc;  // +0xdc, 1 fn
     s32 m_e0;  // +0xe0, 1 fn
     s16 m_e4;  // +0xe4
     u8 unk_E6[0x2];
     struct Unk_BoxSearchList *m_e8;  // +0xe8, 2 fn
     u32 m_ec;  // +0xec, 2 fn
-    u8 unk_F0[0x28];
+    Vec3 m_f0;
+    Vec3 m_fc;
+    PorocCaseRect m_108;  // +0x108
     Unk_DllPorocCase_vtable_00010B74_Owned *m_118;  // +0x118, 2 fn, slots called 0x4
     u8 unk_11C[0x1];
     u8 m_11d;  // +0x11d, 3 fn

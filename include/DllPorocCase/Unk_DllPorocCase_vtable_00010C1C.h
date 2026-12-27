@@ -5,14 +5,24 @@
 #include "types.h"
 #include "Unk_main_vtable_005DCCE8.h"
 
-class Unk_DllField_vtable_00107604;
+struct PorocCaseApp;
 // second base (print::MsgCallback) whose vptr sits at +0x74
 class Unk_PorocCaseMsgCallback {
 public:
     virtual s32 vfCb0(s32 step);  // DllPorocCase:0x0000E3EC
 };
+// the object the parts of the buffer are released through (slot 1)
+struct Unk_PorocCaseBuf_Owned {
+    virtual void vf0();
+    virtual void vf1();
+};
+// built by code.bin:0x00453394, torn down by code.bin:0x00453470 (the members it releases)
 struct Unk_PorocCaseBuf {
-    u8 unk_0[4];
+    Unk_PorocCaseBuf_Owned *m_0;
+    u32 *m_4;  // an array
+    u8 pad_8[4];
+    u8 *m_c;
+    u8 *m_10;
 };
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllPorocCase_vtable_00010C1C_Poly {
@@ -31,7 +41,7 @@ struct Unk_DllPorocCase_vtable_00010C1C_Poly {
 // secondary vptr at +0x74 (vtable DllPorocCase:00010C58, 1 slots)
 class Unk_DllPorocCase_vtable_00010C1C : public Unk_main_vtable_005DCCE8, public Unk_PorocCaseMsgCallback {
 public:
-    Unk_DllPorocCase_vtable_00010C1C(Unk_DllField_vtable_00107604 *a1, u32 a2);  // ctor DllPorocCase:0000D4D4
+    Unk_DllPorocCase_vtable_00010C1C(PorocCaseApp *env, u32 a2, u32 a3);  // ctor DllPorocCase:0000D4D4
     virtual ~Unk_DllPorocCase_vtable_00010C1C();  // slots 5,6
     virtual bool vf7();  // slot 7
     virtual void vf8();  // slot 8
@@ -39,7 +49,8 @@ public:
     virtual void vf10();  // slot 10
     virtual void vf11(u32 a1, u32 a2);  // slot 11 (parameters: lower bound from code)
     virtual s32 vfCb0(s32 step);  // slot 12: the MsgCallback override (DllPorocCase:0x0000E3EC)
-    u8 unk_78[0x8];
+    u32 m_78;  // the constructor's second argument
+    u32 m_7c;  // its third
     Unk_PorocCaseBuf *m_80;  // +0x80, 2 fn
     u8 unk_84[0x8];
     void *m_8c;  // fieldinfer: +0x8c, 1 fn (asm)
@@ -58,9 +69,21 @@ public:
     u8 unk_DE[0xa];
     u32 m_e8;  // fieldinfer: +0xe8, 1 fn (asm)
     u32 m_ec;  // fieldinfer: +0xec, 1 fn (asm)
-    u8 unk_F0[0x2a9];
+    u8 unk_F0[0x294];
+    u8 m_384;
+    u8 unk_385;
+    s16 m_386;
+    s16 m_388;
+    u8 unk_38A[0x2];
+    u8 m_38c;
+    u8 unk_38D[0x3];
+    s32 m_390;
+    s32 m_394;
+    u8 m_398;
     u8 m_399;  // +0x399, 1 fn
-    u8 unk_39A[0xa];
+    u8 unk_39A[0x2];
+    f32 m_39c;
+    u8 unk_3A0[0x4];
 };
 
 // allocated with size 0x3a4 at 1 constructor call site(s) (32-bit layout)
