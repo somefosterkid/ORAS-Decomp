@@ -6,7 +6,7 @@
 #include "types.h"
 #include "Unk_SlotTable4E34F8.h"
 #include "Unk_main_vtable_005DD974.h"
-#include "main/Unk_main_OwnerC.h"
+#include "Unk_main_small_00353EDC.h"
 #include "DllField/FieldPoolState.h"
 
 // an object the owner deletes through its virtual destructor; name unknown
