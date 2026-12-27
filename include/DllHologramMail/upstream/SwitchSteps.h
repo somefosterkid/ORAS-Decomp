@@ -7,9 +7,11 @@
 struct Unk_DllHologramMail_Mail {
     u8 pad_0[0x5c];
     void* unk_5C;
-    u8 pad_60[0x2c];
+    u8 pad_60[0x28];
+    void* unk_88;
     void* unk_8C;
-    u8 pad_90[0x19];
+    void* unk_90;
+    u8 pad_94[0x15];
     u8 unk_A9;
     u8 pad_AA[0x2];
     void* unk_AC;
