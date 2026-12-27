@@ -61,8 +61,13 @@ struct FieldEventJumpStep {
     FieldMoveAttr m_attr;
 };
 
+namespace field { namespace mmodel { class MoveModelBase; } }
+
 struct FieldEventState {
-    void *m_0;
+    union {
+        void *m_0;
+        field::mmodel::MoveModelBase *m_model;   // +0x00: the same pointer, typed (DllField:0x00045304)
+    };
     u8 m_pad04[6];
     u8 m_a;
     u8 m_pad0b;
