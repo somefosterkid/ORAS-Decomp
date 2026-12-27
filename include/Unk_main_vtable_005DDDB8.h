@@ -64,9 +64,10 @@ struct Unk_main_vtable_005DDDB8 : Unk_main_vtable_005DE1FC {
     f32 m_88;          // the far depth while disabled
     u8 m_8c;           // Type
     void* m_owned90;   // the Unk_FogTable of TYPE_TABLE
-    u32 m_94;
-    u32 m_98;
-    u32 m_9c;
+    // the three values of TYPE_PARAMETERS; the other types clear them as words
+    union { u32 m_94; f32 m_Param0; };
+    union { u32 m_98; f32 m_Param1; };
+    union { u32 m_9c; f32 m_Param2; };
     f32 m_a0;
 };
 

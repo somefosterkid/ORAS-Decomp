@@ -29,7 +29,7 @@ struct CharStrmReader {
 struct Font {
     virtual ~Font();                          // slots 0, 1
     virtual int GetWidth() const;             // +0x8
-    virtual void vf3();
+    virtual int GetHeight() const;            // +0xc
     virtual void vf4();
     virtual void vf5();
     virtual void vf6();

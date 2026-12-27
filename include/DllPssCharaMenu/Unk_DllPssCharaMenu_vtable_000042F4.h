@@ -6,7 +6,7 @@
 #include "HeapNew.h"
 #include "Unk_main_vtable_005DCCE8.h"
 #include "iface/Unk_iface_app_ui_UIInputListener.h"
-#include "Unk_Obj361208.h"
+#include "Unk_main_vtable_005DD490.h"
 #include "NwRect.h"
 #include "Unk_main_vtable_005DE3BC.h"
 #include "Unk_main_vtable_005DD024.h"
@@ -42,7 +42,7 @@ extern "C" void *sub_DllPssCharaMenu_000003B0(u32 size, Unk_main_Heap *heap);
 class Unk_DllPssCharaMenu_vtable_000042F4 : public Unk_main_vtable_005DCCE8, public Unk_iface_app_ui_UIInputListener {
 public:
     // ctor DllPssCharaMenu:00002EF4, allocated by DllPssCharaMenu:00002448
-    Unk_DllPssCharaMenu_vtable_000042F4(Unk_Obj361208 *ctx, void *a2, void *a3, void *a4, void *a5, void *a6, void *a7, void *a8);
+    Unk_DllPssCharaMenu_vtable_000042F4(Unk_main_vtable_005DD490 *ctx, void *a2, void *a3, void *a4, void *a5, void *a6, void *a7, void *a8);
     static void *operator new(size_t size, Unk_main_Heap *heap) throw() { return sub_DllPssCharaMenu_000003B0(size, heap); }
     virtual void vf0();  // slot 0
     virtual void vf1();  // slot 1
@@ -59,7 +59,7 @@ public:
     virtual void vf13(u32 a1);  // slot 13 (parameters: lower bound from code)
     virtual void vf14();  // slot 14
     virtual void vf15();  // slot 15
-    Unk_Obj361208 *m_78;  // +0x78, the heaps and layouts the view was made with
+    Unk_main_vtable_005DD490 *m_78;  // +0x78, the heaps and layouts the view was made with
     Unk_main_vtable_005DE3BC *m_7c;  // +0x7c, a string of 0x100 characters
     Unk_main_vtable_005DE3BC *m_80;  // +0x80, a string of 0x100 characters
     Unk_DllPssCharaMenu_vtable_000042F4_Poly *m_84;  // +0x84, 1 fn, slots called 0x0,0x4,0x8,0xc,0x10,0x14,0x18,0x20

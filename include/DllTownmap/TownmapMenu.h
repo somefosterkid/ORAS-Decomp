@@ -60,7 +60,7 @@ struct TownmapTextPair {
     u32 m_4;
 };
 
-extern "C" void *sub_DllTownmap_00000500(void *a0);
+extern "C" struct Unk_sub_00120D50 *sub_DllTownmap_00000500(void *a0);  // the window's text filler
 extern "C" int sub_DllTownmap_00000978(void *a0, s32 a1, u32 a2);
 extern "C" int sub_DllTownmap_00000498(void *a0, s32 a1, u32 a2, u32 a3);
 extern "C" int sub_DllTownmap_00000570(void *a0, s32 a1, u32 a2);

@@ -20,5 +20,5 @@ void Unk_DllBattle_00017D68::f_DllBattle_00073DB0(Unk_DllBattle_00017D68Setup *s
         }
     }
     m_816 = index;
-    sub_00073DE8(this, setup);
+    sub_DllBattle_00073DE8(this, setup);
 }

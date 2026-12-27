@@ -11,7 +11,8 @@ struct Unk_DllTownmap_view_00005394_Entry {
     u8 unk_0[4];
     u16 m_4;
     u16 m_6;
-    u8 unk_8[0x98];
+    s32 m_8;  // 1 = shown (DllTownmap:0x00005A80)
+    u8 unk_C[0x94];
 };
 
 struct Unk_DllTownmap_view_00005394_Param {
@@ -45,7 +46,9 @@ public:
     void *m_5C;
     u8 unk_60[0x18];
     u32 m_78;
-    u8 unk_7C[0xc];
+    u8 unk_7C[0x4];
+    void *m_80;  // the spot table (DllTownmap:0x00007E0C)
+    u8 unk_84[0x4];
     Unk_DllTownmap_view_00005394_HeapOwner *m_88;
     u8 unk_8C[0x4];
     u32 m_90;
@@ -64,6 +67,6 @@ public:
     u16 m_32CA;
     u16 m_32CC;
     u16 m_32CE;
-    u16 m_32D0;
+    s16 m_32D0;  // number of the entry the cursor is on
 };
 #endif

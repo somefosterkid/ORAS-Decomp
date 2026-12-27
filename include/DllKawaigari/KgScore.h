@@ -10,8 +10,10 @@ struct Unk_KgScoreImage {
 };
 
 struct Unk_KgScorePoint {
-    u16 m_0;
-    u16 m_2;
+    s16 m_0;
+    s16 m_2;
+    Unk_KgScorePoint() : m_0(0), m_2(0) {}
+    Unk_KgScorePoint(s32 x, s32 y) : m_0(x), m_2(y) {}
 };
 
 struct Unk_KgScoreObj {
@@ -29,7 +31,7 @@ struct Unk_KgScoreObj {
     s32 m_13bc;
 };
 
-typedef s32 (*Unk_KgScoreFilter)(u8 *);
+typedef s32 (*Unk_KgScoreFilter)(const u8 *);
 
 struct Unk_KgScoreTap {
     s32 m_0;
@@ -37,9 +39,14 @@ struct Unk_KgScoreTap {
     s32 m_8;
 };
 
+// one gradient filter per tap kind; a function copies the whole set to its stack
+struct Unk_KgScoreFilters {
+    Unk_KgScoreFilter m_0[24];
+};
+
 struct Unk_KgScoreTable {
-    Unk_KgScoreTap m_0[50];
-    Unk_KgScoreFilter m_258[24];
+    Unk_KgScoreTap m_0[50];  // x, y, filter kind
+    Unk_KgScoreFilters m_258;
 };
 
 #endif

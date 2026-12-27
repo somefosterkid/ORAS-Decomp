@@ -16,11 +16,11 @@ struct Unk_DllField_EffectSlot {
 struct Unk_DllField_EffectReq {
     u8 m_type0;
     u8 unk_1[3];
-    void *m_res4;
+    s32 m_res4;
     s32 m_id8;
     u8 m_flagC;
     u8 unk_d[3];
-    s32 m_handle10;
+    Unk_main_Heap *m_handle10;
     s32 m_14;
     Unk_DllField_Heap *m_heap18;
     s32 m_size1C;

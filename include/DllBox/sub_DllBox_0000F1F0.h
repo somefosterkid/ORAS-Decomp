@@ -3,5 +3,6 @@
 #include "types.h"
 #include "Unk_main_vtable_005DF560.h"
 struct Unk_DllBoxUiCtx;
-extern "C" void sub_DllBox_0000F1F0(Unk_DllBoxUiCtx *ctx, Unk_main_vtable_005DF560 *box, f32 height);
+struct Unk_DllBoxHeld;
+extern "C" void sub_DllBox_0000F1F0(Unk_DllBoxUiCtx *ctx, Unk_DllBoxHeld *held, f32 height);
 #endif

@@ -4,8 +4,12 @@
 struct Unk_DllBattle_PokeParam;
 // one 8-byte history entry, decoded by sub_DllBattle_0007ACEC
 struct Unk_DllBattle_0001011C_Packed {
-    u8 m_0[8];
+    u8 m_0[4];  // the byte-aligned form of the record below
+    u8 m_4;
+    u8 m_5[3];
 };
+// copies one entry (the linker folded it with other 8-byte assignments)
+extern "C" void sub_DllBattle_0007ACEC(Unk_DllBattle_0001011C_Packed *dst, const Unk_DllBattle_0001011C_Packed *src);
 struct Unk_DllBattle_0001011C_Record {
     u32 m_0;
     u8 m_4;

@@ -1,6 +1,7 @@
 //@flags: fpreg
 //! DllBox:0x0000E914 sub_DllBox_0000E914
 #include "types.h"
+#include "DllBox/sub_DllBox_0000E914.h"
 #include "DllBox/Unk_DllBox_this_0000CF28.h"
 #include "DllBox/Unk_DllBoxDispatch.h"
 #include "Unk_main_vtable_005DE89C.h"

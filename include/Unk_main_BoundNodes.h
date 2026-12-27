@@ -46,6 +46,7 @@ struct Unk_main_vtable_005DDF40_Item {
     u32 m_c;
     nw::gfx::SceneNode *m_10;
     void *m_14;                                 // what its nodes are drawn with
+    u8 m_18;                                    // set for every item after a camera is drawn
 };
 
 extern "C" bool sub_main_0031C5B4(nw::gfx::SceneNode *self, nw::gfx::SceneNode *child);

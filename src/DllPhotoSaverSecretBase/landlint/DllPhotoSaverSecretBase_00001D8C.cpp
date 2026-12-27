@@ -1,0 +1,7 @@
+//! DllPhotoSaverSecretBase:0x00001D8C _ZN43Unk_DllPhotoSaverSecretBase_vtable_0000342CD0Ev
+#include "DllPhotoSaverSecretBase/Unk_DllPhotoSaverSecretBase_vtable_0000342C.h"
+#include "DllPhotoSaverSecretBase/Unk_DllPhotoSaverSecretBase_vtable_00003320_dtor.h"
+
+Unk_DllPhotoSaverSecretBase_vtable_0000342C::~Unk_DllPhotoSaverSecretBase_vtable_0000342C()
+{
+}

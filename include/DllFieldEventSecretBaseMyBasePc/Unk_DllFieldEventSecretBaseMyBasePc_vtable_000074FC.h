@@ -18,6 +18,7 @@ struct Unk_DllFieldEventSecretBaseMyBasePc_vtable_000074FC_Poly {
 // module DllFieldEventSecretBaseMyBasePc; vtable of 6 slots
 // RTTI: (long name, see classgraph.json)
 //   base gamesystem::GameEvent at +0x0 (Unk_main_vtable_005D47C0)
+struct Unk_main_Heap;
 class Unk_DllFieldEventSecretBaseMyBasePc_vtable_000074FC : public Unk_main_vtable_005D47C0 {
 public:
     virtual ~Unk_DllFieldEventSecretBaseMyBasePc_vtable_000074FC();  // slots 0,1
@@ -46,7 +47,7 @@ public:
     Unk_DllFieldEventSecretBaseMyBasePc_vtable_000074FC_6C *m_6c;  // +0x6c, 1 fn
     u32 m_70;  // +0x70, 1 fn
     u8 unk_74[0x4];
-    void * m_78;  // +0x78, 2 fn
+    Unk_main_Heap *m_78;  // +0x78, 2 fn
     void * m_7c;  // +0x7c, 2 fn
     Unk_DllFieldEventSecretBaseMyBasePc_vtable_000074FC_Poly *m_80;  // +0x80, 2 fn, slots called 0x4
     Unk_DllFieldEventSecretBaseMyBasePc_vtable_000074FC_Poly *m_84;  // +0x84, 2 fn, slots called 0x4

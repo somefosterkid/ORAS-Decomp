@@ -1,0 +1,21 @@
+//! DllSequence:0x0000E3EC Unk_DllSequence_vtable_00018B0C::vf8
+#include "types.h"
+#include "DllSequence/Unk_DllSequence_vtable_00018B0C.h"
+#include "DllSequence/Unk_SeqActor.h"
+void Unk_DllSequence_vtable_00018B0C::vf8() {
+    Unk_SeqActor *const *o = &m_10[m_18].m_4;
+    (*o)->vf23(&m_44);
+    f32 *p = &m_2c.x;
+    const f32 *q = &m_44.x;
+    p[0] += q[0];
+    p[1] += q[1];
+    p[2] += q[2];
+    if (m_1c != m_20) {
+        Unk_SeqStepVec3 a(m_2c);
+        Unk_SeqStepVec3 v = a - m_44;
+        Unk_SeqStepVec3 d = v / (f32)(s32)(m_20 - m_1c);
+        m_38.x = d.x;
+        m_38.y = d.y;
+        m_38.z = d.z;
+    }
+}

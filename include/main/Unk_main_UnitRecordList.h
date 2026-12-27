@@ -20,9 +20,16 @@ struct Unk_main_UnitRecordBody {
     Unk_Key16_0016BD7C GetKey() const { Unk_Key16_0016BD7C key; key.Set(m_3C, m_40); return key; }
 };
 
+// the first eight bytes of a record; sub_0043EF70 and sub_0043EFFC clear them as a unit
+struct Unk_main_UnitRecordHead {
+    u32 m_id : 24;    // 0xC70539 in a cleared record
+    u32 m_kind : 7;
+    u32 m_flag : 1;
+    u32 m_4;
+};
+
 struct Unk_main_UnitRecord {
-    u32 m_00;
-    u32 m_04;
+    Unk_main_UnitRecordHead m_00;
     Unk_main_UnitRecordBody m_08;
     u8 m_70[0x58];
 };
@@ -57,12 +64,16 @@ public:
 
 // the player's own data at +0x129A0 of the world block: its key is made of the words at 0x28 and 0x18
 struct Unk_main_UnitOwnData {
-    u8 m_00[0x18];
+    u8 m_00[0xd];
+    u8 m_0d;
+    u8 m_0e[0xa];
     u64 m_18;
     u8 m_20[8];
     u32 m_28;
     u8 m_2c[8];
     u8 m_34;    // selector read by sub_main_00443340
+    u8 m_35[0x50 - 0x35];
+    u16 m_50[13];   // a name
 
     u8 GetKind() const { return m_34; }
     void GetKey(Unk_Key16_0016BD7C& key) const { key.m_0 = m_28; key.m_8 = m_18; }

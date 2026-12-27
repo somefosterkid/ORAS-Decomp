@@ -23,6 +23,7 @@ void sub_DllField_000052D0(Unk_DllField_000B80AC_List* list);
 bool sub_DllField_00005258(Unk_DllField_000B80AC_List* list, u32 index);
 void sub_DllField_000052D8(Unk_DllField_000B80AC_List* list, const Unk_Key16_0016BD7C& key);
 void sub_DllField_000052E0(Unk_DllField_000B80AC_List* list);
+void sub_DllField_00005268(Unk_DllField_000B80AC_List* list, const Unk_Key16_0016BD7C& key);
 bool sub_DllField_000006D8(const Unk_Key16_0016BD7C* a, const Unk_Key16_0016BD7C* b);
 }
 

@@ -6,10 +6,10 @@
 // Ghidra's names for its types (an autoport draft: the types and offsets are its guesses)
 typedef int code(...);   // a function Ghidra could not type: called with whatever the call passes
 
-extern int data_002FFA59;
-extern "C" u32 * sub_main_002FFA88(u32 *param_1)
+extern "C" void data_002FFA59(void *);
+extern "C" void ** sub_main_002FFA88(void **param_1)
 {
-  sub_main_00300BDC(*param_1,&data_002FFA59);
+  sub_main_00300BDC(*param_1,data_002FFA59);
   return param_1;
 }
 

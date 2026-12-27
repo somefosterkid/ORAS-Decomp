@@ -15,11 +15,11 @@
 #include "DllKawaigari/sub_DllKawaigari_00000D40.h"
 extern "C" void sub_DllKawaigari_00042F30(KgHost *host) {
     s32 i;
-    Unk_main_Sheet0034CE9C *sheet = new (host->m_10) Unk_main_Sheet0034CE9C(host->m_10, host->m_8, 0xD, -1);
+    Unk_main_Sheet0034CE9C *sheet = new (host->m_setup.m_heap) Unk_main_Sheet0034CE9C(host->m_setup.m_heap, host->m_8, 0xD, -1);
     i = 0;
     host->m_48 = sheet;
     do {
-        sub_DllKawaigari_00000D30(host->m_48, host->m_10, i, host->m_slots[1].m_handle, data_DllKawaigari_000E0D38[i].m_0[0], data_DllKawaigari_000E0D38[i].m_0[1], data_DllKawaigari_000E0D38[i].m_0[2], data_DllKawaigari_000E0D38[i].m_0[3], data_DllKawaigari_000E0D38[i].m_0[4], data_DllKawaigari_000E0D38[i].m_0[5], data_DllKawaigari_000E0D38[i].m_0[6], 0);
+        sub_DllKawaigari_00000D30(host->m_48, host->m_setup.m_heap, i, host->m_slots[1].m_handle, data_DllKawaigari_000E0D38[i].m_0[0], data_DllKawaigari_000E0D38[i].m_0[1], data_DllKawaigari_000E0D38[i].m_0[2], data_DllKawaigari_000E0D38[i].m_0[3], data_DllKawaigari_000E0D38[i].m_0[4], data_DllKawaigari_000E0D38[i].m_0[5], data_DllKawaigari_000E0D38[i].m_0[6], 0);
         sub_DllKawaigari_00000CA0(host->m_48, i, data_DllKawaigari_000E0D38[i].m_20[1]);
         i += 1;
     } while (i < 0xD);

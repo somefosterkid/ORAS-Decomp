@@ -3,6 +3,7 @@ _ZN24Unk_main_vtable_005DE3BCC1EjP13Unk_main_Heap = 0x0012B740
 _ZN24Unk_main_vtable_005DE3BCC1EPKwP13Unk_main_Heap = 0x003A5F30
 _ZN24Unk_main_vtable_005DE3BCC1ERKS_P13Unk_main_Heap = 0x003A5FBC
 _ZN24Unk_main_vtable_005DD6F8C1EP13Unk_main_Heapjj = 0x0011CA2C
+_ZN24Unk_main_vtable_005DD6F8D1Ev = 0x0036F060
 # the same functions as a module calls them: its import stub (v1.4 offset, from importmap.by_main)
 _ZN24Unk_main_vtable_005DE3BCC1EjP13Unk_main_Heap = DllBattle:0x00000300
 _ZN24Unk_main_vtable_005DD6F8C1EP13Unk_main_Heapjj = DllBattle:0x00000958
@@ -141,3 +142,8 @@ _ZN24Unk_main_vtable_005DE3BCD1Ev = DllUSSecretBase:0x00000570
 _ZN24Unk_main_vtable_005DD6F8C1EP13Unk_main_Heapjj = DllUSSecretBase:0x00000830
 _ZN24Unk_main_vtable_005DD6F8C1EP13Unk_main_Heapjj = DllWazaOboe:0x00000318
 _ZN24Unk_main_vtable_005DD6F8D1Ev = DllWazaOboe:0x00000338
+# g6t8124: pml::pokepara::CoreParam on the stack (0x10 bytes, so armcc puts it at an 8-byte place)
+_ZN24Unk_main_vtable_005DE8D4C1EPv = 0x003B59E4
+_ZN24Unk_main_vtable_005DE8D4D1Ev = 0x003B5B38
+_ZN24Unk_main_vtable_005DE8D4C1EPv = DllStatus:0x000005A0
+_ZN24Unk_main_vtable_005DE8D4D1Ev = DllStatus:0x000005B0

@@ -10,7 +10,7 @@
 extern "C" void sub_DllBox_000118B4(Unk_DllBoxMenu *, u32, s32);
 extern "C" u32 sub_DllBox_00012334(Unk_DllBoxSlot *, u32);
 extern "C" void sub_DllBox_000132B4(Unk_DllBoxDispatch *, Unk_DllBoxSink *, s32, u32);
-extern "C" void sub_DllBox_00010FFC(Unk_DllBoxUiCtx *, u8 *, u32, u32);
+#include "DllBox/sub_DllBox_00010FFC.h"
 
 //! DllBox:0x00010390 sub_DllBox_00010390
 extern "C" void sub_DllBox_00010390(Unk_DllBoxMenu *a0, s32 delta)
@@ -28,7 +28,7 @@ extern "C" void sub_DllBox_00010390(Unk_DllBoxMenu *a0, s32 delta)
     sub_DllBox_000122D0(a0, 1, 0, r);
     s32 pos = c->m_20;
     sub_DllBox_000132B4(&a0->m_50->m_504, a0->m_50->m_520, pos, c->m_1e);
-    sub_DllBox_00010FFC(view->m_00, view->m_08, c->m_1e, 1);
+    sub_DllBox_00010FFC(view->m_00, reinterpret_cast<Unk_main_vtable_005DF560 *>(view->m_08), c->m_1e, 1);
     sub_DllBox_00011A14(view->m_00, 0, &a0->m_54, view->m_520, 0);
 }
 
@@ -50,6 +50,6 @@ extern "C" void sub_DllBox_0001046C(Unk_DllBoxMenu *a0, s32 delta)
     sub_DllBox_000122D0(a0, 1, 0, r);
     s32 pos = c->m_20;
     sub_DllBox_000132B4(&a0->m_50->m_504, a0->m_50->m_520, pos, c->m_1e);
-    sub_DllBox_00010FFC(view->m_00, view->m_08, c->m_1e, 1);
+    sub_DllBox_00010FFC(view->m_00, reinterpret_cast<Unk_main_vtable_005DF560 *>(view->m_08), c->m_1e, 1);
     sub_DllBox_00011A14(view->m_00, 0, &a0->m_54, view->m_520, 0);
 }

@@ -9,7 +9,7 @@ struct Unk_DllBattle_Slot28 {
     u32 m_w[7];
 };
 
-struct Unk_DllBattle_SlotTable {
+struct Unk_DllBattle_Unit517D0_SlotTable {
     u32 m_00;
     Unk_DllBattle_Slot28 m_slots[4];
 };

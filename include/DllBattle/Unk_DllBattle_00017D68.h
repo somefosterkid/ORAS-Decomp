@@ -50,7 +50,7 @@ public:
     u8 unk_20[0x2A - 0x20];
     u16 m_2a;                      // +0x2A
     u8 unk_2c[0x54 - 0x2C];
-    void *m_54;   // +0x54: passed on as the second argument of the 0x73110 import
+    Unk_DllBattle_Obj_000754B8 *m_54;   // +0x54: passed on as the second argument of the 0x73110 import
     u8 unk_58[0x91 - 0x58];
     u8 m_91;
     u8 unk_92[0x9F - 0x92];
@@ -102,7 +102,7 @@ class Unk_DllBattle_00017D68View {
 public:
     static void *operator new(size_t size, Unk_main_Heap *heap) throw() { return sub_001235A8(size, heap); }
     Unk_DllBattle_00017D68View(Unk_DllBattle_00017D68 *owner, void *work, void *group, Unk_main_Heap *heap);  // 0x0007377C
-    void f_DllBattle_00073110(void *item, u32 a, u32 b);
+    void f_DllBattle_00073110(Unk_DllBattle_Obj_000754B8 *item, u32 index, u8 type);
     void f_DllBattle_000739EC();
     void f_DllBattle_00072A44(u32 a, u32 flag, u32 c);
     void SetButton(u32 i, u32 type) {
@@ -170,10 +170,13 @@ struct Unk_DllBattle_00017D68Setup {
     u8 m_49;
     u8 m_4a;
     u8 m_4b;
-    u8 unk_4c[0x120 - 0x4C];
+    const Unk_main_struct_001D6CD8_A2 *m_4c[4];  // +0x4C (0x00073DE8)
+    u8 unk_5c[0x120 - 0x5C];
     const u8 *m_120;
     u32 m_124;
 };
+
+extern "C" void sub_DllBattle_00073038(Unk_DllBattle_00017D68 *self, int index, const Unk_main_struct_001D6CD8_A2 *source);
 
 class Unk_DllBattle_00017D68 {
 public:

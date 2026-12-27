@@ -13,6 +13,7 @@ struct Unk_main_ExtArc {
     u8 unk_04[0xA];
     u8 m_0E;
     u8 unk_0F;
-    char m_10[1];
+    char m_10[0x41C];
+    u8 m_42C;
 };
 #endif

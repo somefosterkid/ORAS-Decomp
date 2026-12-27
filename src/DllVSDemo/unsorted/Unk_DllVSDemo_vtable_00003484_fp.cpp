@@ -52,7 +52,7 @@ void Unk_DllVSDemo_vtable_00003484::vf14() {
 
 void f_DllVSDemo_00001654(Unk_DllVSDemo_vtable_00003484* o, void* a, void* b);
 void sub_00370A48(u32 a);
-void sub_00371928(void* a, u32 b);
+void sub_00371928(void* a, Unk_main_vtable_005DE60C* b);
 void sub_00371734(void* a, u32 b);
 void* sub_004C4DE0(void* a, u32 b);
 u32 sub_004D3620(u32 a);
@@ -112,7 +112,7 @@ void Unk_DllVSDemo_vtable_00003484::vf13() {
             if (j < n) sub_00361A10(c2, 3, row->m_04[j], 1);
     }
     sub_00370A48(2);
-    u32 w = m_14->m_10;
+    Unk_main_vtable_005DE60C* w = m_14->field_10;
     void* b = sub_004C4E08(m_04);
     sub_00371928(b, w);
     sub_00371734(b, 1);

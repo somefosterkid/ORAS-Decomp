@@ -1,5 +1,5 @@
 //@flags: fpreg
-//! main:0x0014A51C sub_main_0014A51C
+//! 0x0014A51C sub_main_0014A51C
 #include "types.h"
 #include "proto/sub_main_0015E464.h"
 #include "main/sub_main_0015E4A0.h"

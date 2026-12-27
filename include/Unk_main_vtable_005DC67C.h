@@ -9,10 +9,11 @@
 // RTTI: ...::DisposeCallback
 class Unk_main_vtable_005DC67C {
 public:
-    virtual void vf0();  // slot 0
-    virtual void vf1();  // slot 1
+    Unk_main_vtable_005DC67C() : m_prev(0), m_next(0) {}
+    virtual ~Unk_main_vtable_005DC67C() {}  // slots 0,1
     virtual void vf2(u32 a1, u32 a2);  // slot 2
-    u8 unk_4[0x8];  // pad: the next base of a derived class starts at +0xc
+    Unk_main_vtable_005DC67C *m_prev;  // +0x4, list links; the next base of a derived class starts at +0xc
+    Unk_main_vtable_005DC67C *m_next;  // +0x8
 };
 
 // 32-bit layout: at least 0xc bytes (highest member seen); allocation sites disagree or are absent

@@ -21,7 +21,12 @@ struct Unk_DllSkyTrip_FlyerTarget {
 // the flying object of the sky trip scene: two model slots that take turns, each with its animations and
 // the node matrices of the pose it is blending from. Names are guesses, only offsets and widths are the game's.
 struct Unk_DllSkyTrip_Flyer {
-    u8 m_0[0xc];
+    // whether the flight is of kind 1, the given variant, and not past level 1
+    bool IsFlight(int variant) const { return m_0 == 1 && m_1 == variant && m_2 <= 1; }
+    u8 m_0;                    // kind
+    u8 m_1;                    // variant
+    u8 m_2;                    // level
+    u8 m_3[0x9];
     Vec3 m_c;                  // camera offset
     u8 m_18[0xc];
     f32 m_24;                  // pitch in radians
@@ -54,10 +59,12 @@ struct Unk_DllSkyTrip_Flyer {
 
 // the camera work that follows the flyer
 struct Unk_DllSkyTrip_FlyerCamera {
+    void SetMode(u8 mode) { m_5 = mode; m_6 = 0; }
     u8 m_0[0x4];
     u8 m_4;                    // running
     u8 m_5;                    // mode
-    u8 m_6[0xe];
+    u8 m_6;                    // step of the mode, cleared when the mode changes
+    u8 m_7[0xd];
     Unk_DllField_vtable_00107604 *m_14;  // drawn camera
     Unk_DllField_vtable_00107604 *m_18;  // source camera
     u8 m_1c[0x10];

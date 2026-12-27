@@ -4,6 +4,7 @@
 #define INCLUDE_DLLFIELD_FIELDTRAINEREYE_H
 
 #include "types.h"
+#include "DllField/PositionRequest.h"
 #include "DllField/sub_DllField_00000BE8.h"
 #include "Vec3.h"
 #include "Unk_Table174.h"
@@ -55,7 +56,7 @@ u32 sub_DllField_000217D8(void *self, FieldMoveActor *actor, FieldMoveQuery *tar
 // walks steps cells from the actor; 0 = the way is free
 u32 sub_DllField_0008A620(void *self, FieldMoveMapData *map, FieldMoveActor *actor, FieldMoveQuery *target, u32 steps,
                           s32 dir, const Vec3 &way);
-void sub_DllField_0008A710(FieldMoveQuery *from, FieldMoveQuery *out);
+extern "C" s32 sub_DllField_0008A710(PositionRequest *from, PositionRequest *to);
 void sub_DllField_0008A7D8(FieldMoveQuery *query, s32 *x, s32 *z);
 void sub_DllField_0008F0B4(FieldMoveQuery *query, Vec3 *pos);
 bool sub_DllField_00000E80(void *model, u32 mask);

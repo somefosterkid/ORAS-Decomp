@@ -8,8 +8,13 @@ struct Unk_345E4_Vec3 {
     f32 z;
 };
 
+// 0x004EDE50 fills it; 40 bytes (float members), so armcc gives a stack copy an 8-byte place (g6t8124)
 struct Unk_345E4_CamKey {
-    u16 m_0[18];
+    u8 m_0;
+    f32 m_4[3];
+    f32 m_10[3];
+    f32 m_1c;
+    f32 m_20;
     u8 m_24;
     u8 m_25;
 };
@@ -25,7 +30,6 @@ struct Unk_345E4_CamBlend {
 
 struct Unk_345E4_CamCtl {
     Unk_345E4_CamKey m_0;
-    u8 pad_26[2];
     Unk_345E4_CamKey m_28;
 };
 

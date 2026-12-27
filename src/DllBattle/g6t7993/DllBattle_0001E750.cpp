@@ -1,7 +1,7 @@
 //@flags: fpreg
 //! DllBattle:0x0001E750 sub_DllBattle_0001E750
 #include "types.h"
-#include "DllBattle/Unk_DllBattle_struct_00005E64_A1.h"
+#include "DllBattle/Unk_DllBattle_PokeParam.h"
 #include "proto/sub_DllBattle_000004A0.h"
 #include "DllBattle/sub_DllBattle_00000830.h"
 #include "proto/sub_DllBattle_000718D0.h"
@@ -13,7 +13,7 @@
 #include "proto/sub_DllBattle_000715CC.h"
 #include "DllBattle/sub_DllBattle_0007A934.h"
 
-extern "C" s32 sub_DllBattle_0001E750(void *ctx, Unk_DllBattle_struct_00005E64_A1 *object, s32 value, s32 value2, s8 *ptr) {
+extern "C" s32 sub_DllBattle_0001E750(void *ctx, Unk_DllBattle_PokeParam *object, s32 value, s32 value2, s8 *ptr) {
     s32 value3;
     s32 value4;
     s32 count;

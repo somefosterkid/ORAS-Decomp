@@ -49,7 +49,9 @@ struct Unk_DllBattle_flow_000A87A0_A0 {
     u8 m_c4;            // move slot
     u8 unk_c5;
     u16 m_c6;           // move id
-    u8 unk_c8[8];
+    u8 unk_c8[4];
+    u8 m_cc;            // the state of the move choice (sub_DllBattle_000A9430)
+    u8 unk_cd[3];
     s32 m_d0[10][4];    // score of a move against a target
     u8 m_170[10][4];    // 0: has a score, 2: is not possible
     u8 m_198[4];        // the move can be used

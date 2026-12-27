@@ -15,7 +15,7 @@ extern "C" void sub_DllSparring_000102A0(SparringEffectQueue *self, s32, const U
     } else {
         kind = 4;
     }
-    if (self->m_actors->m_capacity[kind] > self->m_actors->m_used[kind]) {
+    if (self->m_actors->m_capacity[kind] > self->m_actors->m_counts[kind]) {
         SparringEnemy *enemy;
         if (!(cmd->m_flag4C == 0)) {
             if (!sub_DllSparring_0000AEC4(self->m_actors, 1, cmd->m_index44)) {

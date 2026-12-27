@@ -6,6 +6,8 @@
 #include "iface/Unk_iface_nw_gfx_IMaterialActivator.h"
 
 
+namespace nw { namespace os { class IAllocator; } }
+
 // module code.bin; vtable of 4 slots
 // RTTI: ...::SimpleMaterialActivator
 //   base ...::IMaterialActivator at +0x0
@@ -15,6 +17,7 @@ public:
     virtual void vf1();  // slot 1
     virtual void vf2();  // slot 2
     virtual void vf3(u32 a1, u32 a2);  // slot 3 (parameters: lower bound from code)
+    nw::os::IAllocator *m_4;  // +0x4, the allocator stored by sub_main_00308788 before the vptr
 };
 
 // 32-bit layout: at least 0x4 bytes (highest member seen); allocation sites disagree or are absent

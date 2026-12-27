@@ -59,6 +59,10 @@ struct KgMark {
     s16 m_y;
 };
 
+// the points of a face of the loaded picture (0000DC08); info receives, among others, the tilt at [0x29]
+extern "C" void sub_DllKawaigari_0000DC08(KgSourceImage *image, s16 *info, u8 *detector, KgMark *points);
+
+
 // The big work area the module allocates. The names are guesses.
 struct KgWork {
     u8 m_unk00[0x8bf8c];

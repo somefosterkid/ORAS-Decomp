@@ -27,17 +27,17 @@ extern "C" Unk_main_00460D14_Record *sub_main_00460D14(Unk_main_00460D14 *self, 
         }
         i += 2;
     } while (i < 0x1EU);
-    if (self->m_6018.m_2B == number) {
-        return &self->m_6018;
+    if (self->m_6018[0].m_2B == number) {
+        return &self->m_6018[0];
     }
-    if (self->m_6090.m_2B == number) {
-        return &self->m_6090;
+    if (self->m_6018[1].m_2B == number) {
+        return &self->m_6018[1];
     }
-    if (self->m_6108.m_2B == number) {
-        return &self->m_6108;
+    if (self->m_6018[2].m_2B == number) {
+        return &self->m_6018[2];
     }
-    if (self->m_6180.m_2B == number) {
-        return &self->m_6180;
+    if (self->m_6018[3].m_2B == number) {
+        return &self->m_6018[3];
     }
     return &data_00630E68;
 }

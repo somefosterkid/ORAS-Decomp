@@ -1,4 +1,4 @@
-//! main:0x003AFE94 sub_main_003AFE94
+//! 0x003AFE94 sub_main_003AFE94
 #include "types.h"
 #include "Unk_main_vtable_005DE7C4.h"
 #include "main/Unk_main_Triple_001709C4.h"

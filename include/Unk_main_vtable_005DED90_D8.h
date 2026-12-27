@@ -4,6 +4,7 @@
 
 #include "types.h"
 #include "HeapNew.h"
+#include "main/Unk_003C31B0.h"
 
 // array form of the heap new (code.bin 0x00123574)
 void *operator new[](size_t size, Unk_main_Heap *heap);
@@ -16,7 +17,7 @@ struct Unk_main_vtable_005DED90_Node {
 
 // an element of the D8 object's table
 struct Unk_main_vtable_005DED90_D8_Item {
-    u8 pad_0[0xC];
+    Unk_InterestPos003C31B0 m_pos;
     Unk_main_vtable_005DED90_Node *m_c;  // +0xc: the node it drives
     u8 *m_10;  // +0x10
     ~Unk_main_vtable_005DED90_D8_Item() { delete m_10; }
@@ -26,11 +27,11 @@ struct Unk_main_vtable_005DED90_D8 {
     s32 m_0;
     s32 m_4;
     s32 m_8;
-    u32 m_c;
+    Unk_main_vtable_005DED90_D8 *m_c;  // +0xc: non-null while it follows
     Unk_main_vtable_005DED90_D8_Item **m_10;  // +0x10: m_20 entries
-    u8 pad_14[0x4];
+    f32 m_14;  // +0x14: duration
     f32 m_18;
-    u8 pad_1C[0x4];
+    f32 m_1c;  // +0x1c: 1 / duration
     u8 m_20;
     u8 m_21;
     s8 m_22;

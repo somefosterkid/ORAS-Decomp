@@ -30,12 +30,16 @@ struct Unk_main_SceneApply {
 
 // an object whose value can be stored into the model's table
 struct Unk_main_SceneApplyValue {
-    virtual void vf0(); virtual void vf1(); virtual void vf2(); virtual void vf3(); virtual void vf4();
+    virtual ~Unk_main_SceneApplyValue();  // slots 0, 1
+    virtual void vf2(); virtual void vf3(); virtual void vf4();
     virtual void vf5(); virtual void vf6(); virtual void vf7(); virtual void vf8(); virtual void vf9();
     virtual void vf10(); virtual void vf11(); virtual void vf12(); virtual void vf13(); virtual void vf14();
     virtual void vf15(); virtual void vf16(); virtual void vf17(); virtual void vf18(); virtual void vf19();
     virtual void vf20();
     virtual u32 vf21();
 };
+
+// code.bin 0x00392BA4: stores value's word (0 without a value) at index
+extern "C" void sub_main_00392BA4(Unk_main_SceneApply *self, s32 index, Unk_main_SceneApplyValue *value);
 
 #endif

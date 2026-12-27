@@ -11,6 +11,9 @@
 //   base gfl::base::Thread at +0x0 (Unk_main_vtable_005DE48C)
 class Unk_main_vtable_005D4820 : public Unk_main_vtable_005DE48C {
 public:
+    // inlined into code.bin:001EA530
+    Unk_main_vtable_005D4820(Unk_main_Heap *heap, void *owner, void *context, u32 stackSize = 0x1000, int a3 = 0)
+        : Unk_main_vtable_005DE48C(heap, stackSize, a3), m_28(owner), m_2c(context), m_30(heap) {}
     virtual ~Unk_main_vtable_005D4820();  // slots 0,1
     virtual void vf2();  // slot 2
     virtual void vf3(u32 a1, u32 a2);  // slot 3 (parameters: the widest lower bound of the family, g6t794)
@@ -18,7 +21,7 @@ public:
     virtual void vf5();  // slot 5
     u8 unk_4[0x24];
     void * m_28;  // +0x28, 1 fn
-    u8 unk_2C[0x4];
+    void * m_2c;  // +0x2c: a local of the starting function (0x001EA530)
     void * m_30;  // +0x30, argument of sub_main_001EA22C (0x0014E3A0)
 };
 

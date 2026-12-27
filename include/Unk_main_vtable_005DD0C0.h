@@ -11,9 +11,7 @@
 // unk_ pads are bytes no method of this class touches (inherited or unused). Pointer fields are typed
 // from what the code does with them (loaded and dereferenced; the class of the function called with it).
 
-struct Unk_main_0046CB34_Out {
-    u32 unk_0[3];
-};
+#include "Unk_004713FC.h"
 struct Unk_main_vtable_005DD0C0 {
     // 0x0034AA0C: deviceHeap and a3 go to m_8/m_c, gfx to the drawer m_10
     Unk_main_vtable_005DD0C0(Unk_main_Heap *heap, Unk_main_vtable_005DE60C *a2, Unk_main_vtable_005DE60C *a3, void *gfx, bool a5);
@@ -29,11 +27,11 @@ struct Unk_main_vtable_005DD0C0 {
     Unk_main_vtable_005DE60C *m_8;
     Unk_main_vtable_005DE60C *m_c;
     Unk_ZukanHelper68 *m_10;   // +0x10 [ldr,str]
-    u32 m_14;
+    class Unk_main_vtable_005E0EF0 *m_14;
     s8 m_18;  // +0x18, classgrow: game access sites
     u8 m_19;  // +0x19, classgrow: game access sites
     u8 unk_1A[2];
-    Unk_main_0046CB34_Out m_1c;  // +0x1c
+    Unk_004713FC_Request m_1c;  // +0x1c
     u32 m_28;
     s32 m_2c;
     u8 m_30;  // +0x30, classgrow: game access sites

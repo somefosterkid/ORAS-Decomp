@@ -1,0 +1,6 @@
+__aeabi_vec_ctor_nocookie_nodtor = DllHeading:0x00000238  # import veneer: code.bin:0x0010018C
+_ZN3app4util7LytUtilC1Ev = DllNuts:0x00000190  # import veneer: code.bin:0x00365CD0
+_ZN3app4util7LytUtilC2Ev = DllNuts:0x00000190
+_ZN3app4util7LytUtilC1Ev = DllHeading:0x00000180  # import veneer: code.bin:0x00365CD0
+_ZN3app4util7LytUtilC2Ev = DllHeading:0x00000180
+_ZN23Unk_DllHeading_BallSlotC1Ev = DllHeading:0x0000137C  # the empty constructor of the 20 slots

@@ -3,6 +3,7 @@
 #include "types.h"
 #include "DllField/Unk_DllField_vtable_00107218.h"
 #include "Unk_Rec80_DllField_00016BA0.h"
+#include "main/Unk_main_struct_003564A8.h"
 // g6t991: the owner of six field::MsgWinUnit (stride 0xF4 at +0x13C) that DllField 0x0007FC1C opens a window in.
 // Offsets are the game's; names are guesses.
 struct Unk_DllField_MsgSaveArea {
@@ -27,7 +28,11 @@ struct Unk_DllField_MsgEnv {
     Unk_DllField_MsgEnv164 *m_164;
 };
 struct Unk_DllField_MsgWinSet {
-    u8 unk_0[0x13c];
+    u8 unk_0[0x34];
+    Unk_main_struct_003564A8 *m_layout34;   // moved to the speaker's window and shown (DllField:0x00037E64, 0x000381F0)
+    u8 unk_38[0x12c - 0x38];
+    Unk_main_struct_003564A8 *m_layout12C;  // the same for DllField:0x00037D28
+    u8 unk_130[0x13c - 0x130];
     Unk_DllField_vtable_00107218 m_units[6];
     u8 unk_6F4[0x704 - 0x6F4];
     Unk_DllField_MsgEnv *m_env704;

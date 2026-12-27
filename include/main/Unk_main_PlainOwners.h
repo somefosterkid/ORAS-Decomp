@@ -24,7 +24,7 @@ struct Unk_main_sub_0035E5D8 {
 
     // two heaps, the arc, then what the inner window takes (order of the words from the constructor's code);
     // x and y are kept as 16-bit values
-    Unk_main_sub_0035E5D8(Unk_main_Heap *heap, u32 workHeap, void *arc, u32 lower, u32 camera, u32 res, s32 a7,
+    Unk_main_sub_0035E5D8(Unk_main_Heap *heap, Unk_main_Heap *workHeap, void *arc, u32 lower, u32 camera, u32 res, s32 a7,
                           s32 a8, s32 x, s32 y, s32 a11, s32 a12, s32 a13);
     ~Unk_main_sub_0035E5D8();
 };

@@ -14,8 +14,9 @@ struct BtlBallTaskWork {
 // work record of the task step at 0x000822BC
 struct BtlDelayTaskWork : public BtlTaskWork {
     Unk_DllBattle_ActorBase *m_model;
-    s32 m_c;
-    s32 m_10;
+    // 0x00088480 stores two floats here; 0x000822BC hands the same words to vf60 as integers
+    union { s32 m_c; f32 m_cf; };
+    union { s32 m_10; f32 m_10f; };
     s8 m_14;
     s8 m_15;
     s32 m_step;

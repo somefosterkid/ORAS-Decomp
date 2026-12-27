@@ -16,7 +16,11 @@ struct Unk_DllField_vtable_0010AE18_Poly {
     virtual u32 vf4();
 };
 
-class Unk_DllField_flow_000BD510_A0;
+class Unk_FieldUnitSet_00441A7C;
+class Unk_FieldUnit_0016BD7C;
+class Unk_DllField_vtable_0010AE18;
+extern "C" void sub_DllField_000BD5B8(Unk_DllField_vtable_0010AE18 *self);
+extern "C" u8 sub_DllField_000BD6E0(Unk_DllField_vtable_0010AE18 *self);
 
 // module DllField; vtable of 5 slots
 // RTTI: (long name, see classgraph.json)
@@ -43,8 +47,8 @@ public:
     u32 m_54;
     u32 m_58;  // +0x58, classgrow: game access sites
     u32 m_5c;  // +0x5c, classgrow: game access sites
-    u32 m_60;  // +0x60, 1 fn
-    Unk_DllField_flow_000BD510_A0 *m_64;  // +0x64, 1 fn  // fieldinfer: was u32, 3 fn (asm)
+    Unk_FieldUnitSet_00441A7C *m_60;  // +0x60, the set the unit comes from
+    Unk_FieldUnit_0016BD7C *m_64;  // +0x64
     u32 m_68;
     u8 unk_6c[0x4];  // the allocation site asks for 0x70 bytes
 };

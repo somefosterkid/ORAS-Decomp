@@ -90,6 +90,7 @@ struct SparringMarkerBoard {
     bool m_6e0[4];                   // +0x6E0, per set
 };
 
+extern "C" Vec3Ret sub_DllSparring_00000468(void *layout, s32 group, s32 pane);  // position of a pane
 extern "C" bool sub_DllSparring_00000470(void *layout, s32 group, s32 pane, const Vec3 *position);
 extern "C" void sub_DllSparring_000004D8(void *plane, s32 *x, s32 *y, const Vec3 *position, void *camera);
 extern "C" bool sub_DllSparring_00000698(void *layout, s32 group, s32 pane);
@@ -100,8 +101,11 @@ extern "C" SparringEnemy *sub_DllSparring_0000A828(void *actors, s32 kind, s32 i
 extern "C" bool sub_DllSparring_0000AEC4(void *actors, s32 kind, s32 index);
 
 extern const s32 data_DllSparring_0001855C[8];  // marker panes
+extern const s32 data_DllSparring_0001857C[8];  // panes that are moved onto the marker panes
 extern const s32 data_DllSparring_000185B8[1];  // pane of the circling marker
 extern const s32 data_DllSparring_000185F0[8];  // damage number panes
 extern const s32 data_DllSparring_0001859C[];  // icon panes
+
+extern "C" void sub_DllSparring_00008E78(SparringMarkerBoard *board, s32 set, s32 index, s32 alt, s32 frames);
 
 #endif

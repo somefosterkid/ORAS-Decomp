@@ -37,7 +37,11 @@ struct Unk_Tiny65_E;
 // DllBattle:00099244
 class Unk_DllBattle_App99244 : public Unk_DllBattle_vtable_000E5E8C {
 public:
-    u8 unk_CC[0x28];
+    u8 unk_CC[0xe];
+    u8 m_da;  // +0xda, the party member shown (DllBattle:0005674C)
+    u8 unk_db[0xb];
+    u8 m_e6;  // +0xe6, button 0x100 was held
+    u8 unk_e7[0xd];
     gfl::grp::RenderTargetController *m_f4;
     u8 unk_F8[4];
     Unk_DllBattle_vtable_000E5BC8_Poly *m_fc;

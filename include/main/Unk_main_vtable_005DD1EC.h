@@ -19,9 +19,10 @@ extern "C" Unk_InputStick *sub_main_004C810C(void *p, s32 i);
 
 void sub_00126174(s32 a, s32 b, s32 c);   // return-only (inlined by the linker)
 
+class Unk_main_Heap;
 class Unk_main_vtable_005DD1EC {
 public:
-    Unk_main_vtable_005DD1EC(s32 heap, void *source, u32 capacity, s32 arg4);
+    Unk_main_vtable_005DD1EC(Unk_main_Heap *heap, void *source, u32 capacity, s32 arg4);
     virtual ~Unk_main_vtable_005DD1EC();
 
     void *m_4;  // fieldinfer: +0x4, 1 fn (asm)

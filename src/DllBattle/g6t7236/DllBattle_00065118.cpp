@@ -1,6 +1,6 @@
 //! DllBattle:0x00065118 sub_DllBattle_00065118
 #include "types.h"
-#include "DllBattle/Unk_DllBattle_struct_00005E64_A1.h"
+#include "DllBattle/Unk_DllBattle_PokeParam.h"
 #include "proto/sub_DllBattle_000718D0.h"
 #include "proto/sub_DllBattle_0007180C.h"
 #include "proto/sub_DllBattle_000715CC.h"
@@ -11,7 +11,7 @@
 #include "DllBattle/sub_DllBattle_000654BC.h"
 #include "DllBattle/sub_DllBattle_0009022C.h"
 
-extern "C" u8 sub_DllBattle_00065118(void *flow, Unk_DllBattle_struct_00005E64_A1 *object, Unk_DllBattle_struct_00005E64_A1 *object2, u8 value, s32 value2)
+extern "C" u8 sub_DllBattle_00065118(void *flow, Unk_DllBattle_PokeParam *object, Unk_DllBattle_PokeParam *object2, u8 value, s32 value2)
 {
     s32 value3;
     s8 value4;

@@ -5,7 +5,7 @@
 #include "main/Unk_main_IdTable_003D4284.h"
 #include "DllContest/Unk_DllContestUi.h"
 
-extern "C" void sub_main_00406E94(Unk_00407034 *self, u32 id)
+extern "C" void sub_main_00406E94(EventWorkBlock *self, u32 id)
 {
     u32 id_s = id;  // needed for the match
     u8 *flags;

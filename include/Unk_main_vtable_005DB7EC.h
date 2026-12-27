@@ -8,6 +8,11 @@
 // nw::gfx::AnimInterpolator (RTTI; base nw::gfx::AnimBlender at +0x0); vtable of 9 slots
 class Unk_main_vtable_005DB7EC : public Unk_main_vtable_005DB46C {
 public:
+    Unk_main_vtable_005DB7EC() {}
+    explicit Unk_main_vtable_005DB7EC(nw::os::IAllocator *allocator)
+        : Unk_main_vtable_005DB46C(allocator, 2), m_20(nw::ut::ARRAY_WRAPPER), m_30(nw::ut::ARRAY_WRAPPER),
+          m_40(0), m_41(0), m_42(1) {}
+    static void *operator new(size_t, void *mem) throw() { return mem; }
     virtual ~Unk_main_vtable_005DB7EC();  // slots 0,1
     virtual const nw::ut::RuntimeTypeInfo *GetRuntimeTypeInfo() const;  // slot 2
     virtual const void *GetResult(void *target, s32 member);  // slot 6

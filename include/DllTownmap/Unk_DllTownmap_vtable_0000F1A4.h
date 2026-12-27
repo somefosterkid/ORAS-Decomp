@@ -52,8 +52,10 @@ struct Unk_DllTownmap_Listeners88 {
     Unk_DllTownmap_Listener88* m_4;
 };
 
-struct Unk_DllTownmap_Table {
-    u8 pad_0[0x98];
+struct Unk_DllTownmap_Table : public Unk_main_vtable_005DCCE8 {
+    u8 pad_74[0x84 - 0x74];
+    Unk_DllTownmap_vtable_0000F2E0_Poly* m_84;  // the view's button bar (DllTownmap:0x00002340)
+    u8 pad_88[0x98 - 0x88];
     void* m_98;              // +0x98 scroll cursor (main:004C64A4 gives the line in view)
     u8 pad_9c[0xa4 - 0x9c];
     s32 m_a4;
@@ -79,8 +81,10 @@ struct Unk_DllTownmap_RowB {
     u8 pad_c[0xa0 - 0xc];
 };
 
-struct Unk_DllTownmap_TableB {
-    u8 pad_0[0x98];
+struct Unk_DllTownmap_TableB : public Unk_main_vtable_005DCCE8 {
+    u8 pad_74[0x84 - 0x74];
+    Unk_DllTownmap_vtable_0000F2E0_Poly* m_84;  // the view's button bar
+    u8 pad_88[0x98 - 0x88];
     void* m_98;              // +0x98 scroll cursor
     u8 pad_9c[0xa4 - 0x9c];
     s32 m_a4;
@@ -101,10 +105,12 @@ struct Unk_DllTownmap_TableB {
 };
 
 // the view made by DllTownmap:0000BFC0
-struct Unk_DllTownmap_Part0000BFC0 {
-    u8 pad_0[0x7c];
+struct Unk_DllTownmap_Part0000BFC0 : public Unk_main_vtable_005DCCE8 {
+    u8 pad_74[0x7c - 0x74];
     s8 m_7c;                 // selected flag (read with ldrsb)
-    u8 pad_7d[0xb4 - 0x7d];
+    u8 pad_7d[0x88 - 0x7d];
+    Unk_DllTownmap_vtable_0000F2E0_Poly* m_88;  // the view's button bar
+    u8 pad_8c[0xb4 - 0x8c];
     u16 m_b4;                // id of the place shown
     u8 pad_b6[2];
     Unk_DllTownmap_Listener84* m_b8;
@@ -124,8 +130,10 @@ struct Unk_DllTownmap_RowC {
 };
 
 // the view made by DllTownmap:0000B484
-struct Unk_DllTownmap_Part0000B484 {
-    u8 pad_0[0x98];
+struct Unk_DllTownmap_Part0000B484 : public Unk_main_vtable_005DCCE8 {
+    u8 pad_74[0x84 - 0x74];
+    Unk_DllTownmap_vtable_0000F2E0_Poly* m_84;  // the view's button bar
+    u8 pad_88[0x98 - 0x88];
     void* m_98;              // +0x98 scroll cursor
     u8 pad_9c[0xa4 - 0x9c];
     s32 m_a4;
@@ -181,7 +189,7 @@ struct Unk_DllTownmap_vtable_0000F1A4 : public Unk_main_vtable_005DCCE8,
     virtual void vf18();
     virtual void l80_0(s32 cmd);  // slot 19: overrides Unk_DllTownmap_Listener80
     virtual void vf20();
-    virtual void vf21();
+    virtual void f_00002E70(u32 n);  // slot 21: overrides Unk_DllTownmap_Listener88, shows a play time
     virtual void vf22();
     virtual void vf23();
     void finish(Unk_DllTownmap_Context* a1, u8 a3);  // inlined: the end of both arms of the constructor
@@ -214,7 +222,7 @@ struct Unk_DllTownmap_vtable_0000F1A4 : public Unk_main_vtable_005DCCE8,
     u8 unk_E6[2];
     u8 m_e8;  // +0xe8, classgrow: game access sites
     bool m_e9;               // +0xE9
-    virtual void f_00002E70(u32 n);   // Listener88: show a play time
+    void CreateButtonBar(Unk_DllTownmap_Context* ctx);  // DllTownmap:0x00002340
     void f_000033C4(u32 a, u32 b);
     void f_00003434();
 };

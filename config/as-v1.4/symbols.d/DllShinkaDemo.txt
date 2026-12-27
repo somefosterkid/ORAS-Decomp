@@ -1,0 +1,2 @@
+# DllShinkaDemo: names for match.py (tools/g6/symbols.py add)
+_ZTV24Unk_DllShinkaDemo_Viewer = DllShinkaDemo:0x000042D0

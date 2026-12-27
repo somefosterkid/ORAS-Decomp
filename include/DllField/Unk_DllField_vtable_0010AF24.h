@@ -21,6 +21,9 @@ struct Unk_DllField_vtable_0010AF24_Poly {
     u32 m_10;  // +0x10, the request given back after the object (DllField:0x0006F9F8)
 };
 
+struct Unk_main_Heap;
+extern "C" void *sub_DllField_000001F8(u32 size, Unk_main_Heap *heap);  // import stub of the allocating new
+
 // module DllField; vtable of 10 slots
 // RTTI: (long name, see classgraph.json)
 //   base ...::PssSubProcBase at +0x0 (Unk_DllField_vtable_0010AA50)
@@ -32,6 +35,11 @@ struct Unk_DllField_vtable_0010AF24_Poly {
 class Unk_DllField_vtable_0010AF24 : public Unk_DllField_vtable_0010AA50, public Unk_DllField_vtable_0010ABCC,
     public Unk_iface_netapp_ir_IrConnectListener, public Unk_iface_app_pss_pss_ir_menu_PssIrMenuUIListener {
 public:
+    static void *operator new(__typeof__(sizeof(0)) size, Unk_main_Heap *heap) throw() { return sub_DllField_000001F8(size, heap); }
+    Unk_DllField_vtable_0010AF24() {
+        m_123 = 0;
+        m_d4word = 0;
+    }
     virtual ~Unk_DllField_vtable_0010AF24();  // slots 0,1
     virtual void vf2();  // slot 2 (overrides the base)
     virtual void vf3();  // slot 3 (overrides the base)
@@ -57,18 +65,22 @@ public:
     u32 m_c8;  // +0xc8, 1 fn
     Unk_DllField_vtable_0010AF24_Poly *m_cc;  // +0xcc, 2 fn, slots called 0x4
     u32 m_d0;  // +0xd0, 1 fn
-    f32 m_d4;  // +0xd4, classgrow: game access sites
+    union {
+        f32 m_d4;  // +0xd4, classgrow: game access sites
+        u32 m_d4word;  // the constructor stores an integer zero
+    };
     Unk_DllField_vtable_0010AF24_Poly *m_d8;  // +0xd8, 3 fn, slots called 0x4,0xc,0x14
     u8 unk_DC[0x3c];
     u32 m_118;  // +0x118, classgrow: game access sites
-    u8 m_11c;  // +0x11c, classgrow: game access sites
+    s8 m_11c;  // +0x11c, classgrow: game access sites
     u8 m_11d;  // +0x11d, classgrow: game access sites
     u8 m_11e;  // +0x11e, 1 fn
-    u8 m_11f;  // +0x11f, 2 fn
+    s8 m_11f;  // +0x11f, 2 fn
     u8 m_120;  // +0x120, 2 fn
     u8 m_121;  // +0x121, classgrow: game access sites
     u8 m_122;  // +0x122, classgrow: game access sites
     u8 m_123;  // +0x123, 1 fn
+    u8 unk_124[0x4];  // the allocation site asks for 0x128 bytes
 };
 
 // 32-bit layout: at least 0x124 bytes (highest member seen); allocation sites disagree or are absent

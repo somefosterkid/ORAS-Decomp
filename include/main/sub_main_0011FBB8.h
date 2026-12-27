@@ -4,6 +4,7 @@
 
 #include "types.h"
 
-extern "C" u16 * sub_main_0011FBB8(s32 a0, u32 a1);
+struct EventWorkBlock;
+extern "C" u16 * sub_main_0011FBB8(EventWorkBlock *table, u32 id);
 
 #endif

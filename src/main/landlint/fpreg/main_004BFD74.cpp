@@ -4,9 +4,9 @@
 #include "main/Unk_main_OffsetList_004BFD74.h"
 #include "Unk_ResDic004CE69C.h"
 
-extern "C" s32 sub_main_00177E80(s32, u8 *, s32);
+extern "C" s32 sub_main_00177E80(const char *, u8 *, s32);
 
-extern "C" s32 sub_main_004BFD74(Unk_main_OffsetList_004BFD74 *list, s32 key, s32 *out) {
+extern "C" s32 sub_main_004BFD74(Unk_main_OffsetList_004BFD74 *list, const char *key, s32 *out) {
     s32 len = sub_main_002FF220(key);
     for (s32 i = 0; i < list->m_count; i++) {
         const Unk_main_OffsetList_004BFD74::Item *const item = list->At(i);

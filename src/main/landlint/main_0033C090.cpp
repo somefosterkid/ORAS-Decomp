@@ -6,7 +6,7 @@
 #include "Unk_main_0047CF00.h"
 
 extern "C" u32 sub_main_0033C090(Unk_main_vtable_005DCC68 *object, u32 value, void *ptr) {
-    f32 value2;
+    void *work;
     int value3;
     if ((object->m_30 & 0x80000000) == 0) {
         if (object->m_2c != -1) {
@@ -18,9 +18,9 @@ extern "C" u32 sub_main_0033C090(Unk_main_vtable_005DCC68 *object, u32 value, vo
             *at_1 = 0;
         }
         object->m_30 = object->m_30 & 0xbfffffff;
-        value2 = object->m_8->v34();
+        work = object->m_8->v34();
         value3 = sub_main_0047D044(object->m_14, object->m_8,
-                                  object->m_c, ptr, value & 0xff, value2);
+                                  object->m_c, ptr, value & 0xff, work);
         object->m_2c = value3;
         if (value3 != -1) {
             return 1;

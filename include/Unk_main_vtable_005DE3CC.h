@@ -35,6 +35,14 @@ struct Unk_main_vtable_005DE3CC_Text {
     u8 m_alpha;  // +0xb4
     u8 pad_b5[2];
     u8 m_flags;  // +0xb7
+    u8 pad_b8[0x20];
+    u32 m_d8;  // +0xd8
+    u32 m_dc;  // +0xdc
+    static void SetColors(u32 top, Unk_main_vtable_005DE3CC_Text *text, u32 bottom) {
+        u32 *first = &text->m_d8;
+        *first = top;
+        text->m_dc = bottom;
+    }
 };
 // linear change of a value over m_total frames
 struct Unk_main_vtable_005DE3CC_Fade {
@@ -115,7 +123,7 @@ public:
     virtual void vf5();  // slot 5
     virtual int vf6();  // slot 6
     virtual int vf7();  // slot 7
-    virtual void vf8();  // slot 8
+    virtual bool vf8(u32 *top, u32 *bottom);  // slot 8
     virtual void vf9();  // slot 9
     virtual u8 vf10(Unk_main_vtable_005DE3CC_Cursor *cursor);  // slot 10
     Unk_main_vtable_005DE3CC_Slot* m_4;  // +0x4, 4 fn

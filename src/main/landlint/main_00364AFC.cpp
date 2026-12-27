@@ -17,8 +17,8 @@ typedef unsigned long long u64;
 
 
 
-extern s32 sub_main_00395FB8;
-extern s32 sub_main_0039E1B8;
+extern "C" void sub_main_00395FB8(void *);
+extern "C" void sub_main_0039E1B8(void *);
 
 extern "C" void sub_main_00364AFC(Unk_main_struct_00364AFC *arg0) {
     Unk_main_struct_00364AFC_C *temp_r0;
@@ -26,8 +26,8 @@ extern "C" void sub_main_00364AFC(Unk_main_struct_00364AFC *arg0) {
 
     if (arg0->m_1c == 1) {
         operator delete[](arg0->m_18);
-        sub_main_00300BDC(arg0->m_14, &sub_main_00395FB8);
-        sub_main_00300BDC(arg0->m_10, &sub_main_0039E1B8);
+        sub_main_00300BDC(arg0->m_14, sub_main_00395FB8);
+        sub_main_00300BDC(arg0->m_10, sub_main_0039E1B8);
     }
     if (arg0->m_c != 0) {
         sub_main_00391EB0(arg0->m_38, arg0->m_c);

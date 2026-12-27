@@ -36,10 +36,16 @@ struct Unk_DllBattle_SlotIds {
     }
 };
 
+// Also the first argument of 0x00088F64.
 struct Unk_DllBattle_7FE2C {
-    Unk_DllBattle_SlotIds* m_0;
-    u32 unk_4;
+    Unk_DllBattle_Ctx* m_0;
+    void* m_4;  // the system sub_DllBattle_000593F8 reads
     Unk_DllBattle_PartyTable* m_8;
+    u8 pad_c[0x10];
+    Unk_DllBattle_PokeParam* m_1c;
+    Unk_DllBattle_PokeParam* m_20;
+    u8 pad_24[0x9e];
+    u8 m_c2;
 };
 
 #endif
