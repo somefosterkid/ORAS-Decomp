@@ -62,7 +62,13 @@ struct Unk_DllBoxBrowseRec {
 
 // pane table of the icons, with the picked place at its end
 struct Unk_DllBoxBrowsePanes {
-    u8 m_00[0x4F4];
+    u8 m_00[0x3F0];
+    Unk_DllBoxBrowseRec *m_3f0;  // 30 icons (0x1C3EC fills the five tables)
+    Unk_DllBoxBrowseRec *m_3f4;  // 30
+    Unk_DllBoxBrowseRec *m_3f8;  // 30
+    Unk_DllBoxBrowseRec *m_3fc;  // 6
+    Unk_DllBoxBrowseRec *m_400;  // 30
+    u8 pad_404[0xF0];
     u8 m_4f4;       // picked slot
     u8 m_4f5;       // picked tray
     u8 m_4f6;

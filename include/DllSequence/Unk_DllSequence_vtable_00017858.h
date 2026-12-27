@@ -23,9 +23,9 @@ public:
     virtual void vf10();  // slot 10
     virtual void vf11();  // slot 11 (parameters: lower bound of the slot family)
     u32 m_2c;  // +0x2c, 1 fn
-    u32 m_30;  // +0x30, 1 fn
+    s32 m_30;  // +0x30: player id, -1: not replaced
     u8 unk_34[0x8];
-    f32 m_3c;  // +0x3c, 1 fn
+    s32 m_3c;  // +0x3c: volume, 0..127 (DllSequence:0x000013C4)
 };
 
 // 32-bit layout: 0x40 bytes (operator new in the command factory, DllSequence:0x00001B70, id 0x7D)
