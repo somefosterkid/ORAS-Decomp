@@ -15,7 +15,7 @@ extern "C" void sub_DllPssRuleSelect_000016DC(Unk_DllPssRuleSelectVtable_000032E
     s32 value;
     s32 flags2;
     s32 id;
-    s32 value2;
+    Unk_DllPssRuleSelectVtable_000032E8_Entry84 *value2;
     u32 index;
 
     object2->m_280 = kind;
