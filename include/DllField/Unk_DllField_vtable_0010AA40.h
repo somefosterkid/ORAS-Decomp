@@ -6,6 +6,7 @@
 #include "DllField/Unk_DllField_vtable_0010AA50.h"
 
 class Unk_DllField_vtable_0010A9EC;
+struct Unk_main_Heap;
 
 // four words the process keeps for its next sub-process (a key or a range; the parts are not known)
 struct Unk_DllField_ProcWords {
@@ -25,7 +26,7 @@ class Unk_DllField_vtable_0010AA40 {
 public:
     virtual ~Unk_DllField_vtable_0010AA40();
 
-    void* m_04;  // the heap
+    Unk_main_Heap *m_04;  // the heap
     u32 m_08;
     union {
         u32 m_0c;
