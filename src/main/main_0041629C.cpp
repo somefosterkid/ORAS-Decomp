@@ -1,9 +1,11 @@
-//~ 0x0041629C sub_main_0041629C
+//! 0x0041629C sub_main_0041629C
 #include "types.h"
 
+//! 0x0041629C sub_main_0041629C
 extern "C" s32 sub_main_0041629C(s32 *ptr, u16 *ptr2, s32 count) {
-    s32 *ptr3 = ptr;
     u16 c;
+    s32 *ptr3 = ptr;
+    
     if (count <= 0) {
         return 0;
     }
@@ -14,7 +16,9 @@ extern "C" s32 sub_main_0041629C(s32 *ptr, u16 *ptr2, s32 count) {
         }
         ptr2++;
         s32 v = *ptr3 * 0xA - 0x30;
-        *ptr3 = v + c;
+        u16 value = c;
+        u16 value2 = value;
+        *ptr3 = v + value2;
     }
     return 1;
 }
