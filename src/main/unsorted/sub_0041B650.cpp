@@ -6,4 +6,4 @@
 
 // the u32 at +0x24, read
 //! code.bin:0x0041B650 sub_0041B650
-u32 Unk_0041B650::sub_0041B650() { return m_24; }
+Unk_Flag57* Unk_0041B650::sub_0041B650() { return m_24; }

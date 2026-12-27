@@ -10,6 +10,7 @@
 #include "main/Unk_004CEF2C.h"
 #include "main/Unk_main_UnitRecordList.h"
 #include "proto/sub_0014E380.h"
+#include "main/Unk_0041B650.h"
 #include "main/Unk_sub_main_004E81CC_Arg0_Arr.h"
 
 // what sub_main_0016A720 is called on
@@ -36,7 +37,7 @@ struct Unk_main_FieldWorld {
     Unk_main_UnitRecordList m_8d40;
     Unk_main_UnitRecordList m_db70;
     Unk_main_UnitOwnData m_129a0;
-    u8 m_pad129d8[0x13140 - 0x129d8];
+    u8 m_pad129d8[0x13140 - 0x129a0 - sizeof(Unk_main_UnitOwnData)];
     u8 m_13140[0x13588 - 0x13140];   // flag bits read by sub_0012FE90
     u8 m_13588;   // bit 0: sub_main_0045E480 records nothing while set
     u8 m_pad13589[0x13648 - 0x13589];
@@ -57,16 +58,11 @@ struct Unk_main_FieldWorld {
     Unk_sub_main_00460F28_Obj m_27ed8;   // the object handed to sub_main_00460F28
 };
 
-struct Unk_Flag57;
-struct Unk_main_FieldRef08 {
-    u8 m_pad00[0x24];
-    Unk_Flag57 *m_24;
-};
 
 struct Unk_main_FieldRefs {
     Unk_main_FieldWorld **m_00;
     u8 m_pad04[0x4];
-    Unk_main_FieldRef08 *m_08;
+    Unk_0041B650 *m_08;
     u8 m_pad0c[0x10];
     Unk_FieldUnitSet_00441A7C *m_1c;   // the live units of the field
 };
