@@ -35,6 +35,14 @@ struct BtlHandEx09 : public BtlHandExHeader {
     Unk_BattleActEffect m_effect;
 };
 
+struct BtlHandEx0B : public BtlHandExHeader {
+    u16 m_4;
+    s32 m_8;
+    u8 m_c;
+    u8 m_d[2];
+    u8 m_f;
+};
+
 struct BtlHandEx0F : public BtlHandExHeader {
     u8 m_count;
     u8 m_mons[1];
