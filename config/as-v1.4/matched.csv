@@ -8983,6 +8983,7 @@ where,symbol,source,key
 0x0045F118,sub_0045F118,src/main/generated/tiny_004.cpp,64a7f8f34919d02e
 0x0045F11C,sub_0045F11C,src/main/generated/tiny_004.cpp,a0a2a9f7b449095e
 0x0045F1F8,sub_0045F1F8,src/main/unsorted/sub_0045F1F8.cpp,259d3085f98a3f17
+0x0045F5DC,sub_main_0045F5DC,src/main/Unk_main_Entry0045F5DCAlloc.cpp,46c32a65f62b2b3b
 0x0045F6C8,sub_0045F6C8,src/main/unsorted/sub_0045F6C8.cpp,a9fa89c075e0ccc9
 0x0045F6F0,sub_0045F6F0,src/main/unsorted/sub_0045F6F0.cpp,9c3597e87c3a3492
 0x0045F6F8,sub_0045F6F8,src/main/generated/tiny_004.cpp,bcf61dde6e0562b0
