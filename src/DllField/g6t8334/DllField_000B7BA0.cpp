@@ -13,7 +13,7 @@ extern "C" void sub_DllField_000B7BA0(Unk_DllField_000B80AC *self, Unk_FieldUnit
     Unk_Key16_0016BD7C key = self->m_4->v0();
     Unk_FieldUnit_0016BD7C *unit0 = sub_DllField_00000878(set, key);
     Unk_Key16_0016BD7C own;
-    Unk_DllField_UnitKinds kinds = data_DllField_000FC760;
+    Unk_DllField_UnitKinds kinds = data_DllField_000FC760;  // needed for the match
     for (u32 i = 0; i < 2; i++) {
         Unk_CountedList *list = sub_DllField_000007D0(set, kinds.m[i]);
         for (nw::ut::LinkIter<Unk_IntrusiveNode> it(list->m_list.m_head.m_next); it != nw::ut::LinkIter<Unk_IntrusiveNode>(&list->m_list.m_head);
