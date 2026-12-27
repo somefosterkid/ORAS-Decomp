@@ -170,10 +170,13 @@ struct Unk_DllBattle_00017D68Setup {
     u8 m_49;
     u8 m_4a;
     u8 m_4b;
-    u8 unk_4c[0x120 - 0x4C];
+    const Unk_main_struct_001D6CD8_A2 *m_4c[4];  // +0x4C (0x00073DE8)
+    u8 unk_5c[0x120 - 0x5C];
     const u8 *m_120;
     u32 m_124;
 };
+
+extern "C" void sub_DllBattle_00073038(Unk_DllBattle_00017D68 *self, int index, const Unk_main_struct_001D6CD8_A2 *source);
 
 class Unk_DllBattle_00017D68 {
 public:
