@@ -1,12 +1,13 @@
 #ifndef INCLUDE_DLLSTATUS_UNK_DLLSTATUS_MARKROWS_H
 #define INCLUDE_DLLSTATUS_UNK_DLLSTATUS_MARKROWS_H
 #include "types.h"
+#include "Unk_main_vtable_005DD480.h"
 // The object of DllStatus:0x00002930 and the two id lists it reads. Only the offsets are the game's;
 // the names are guesses.
 struct Unk_DllStatus_MarkOwner {
     u8 m_pad0[8];
-    u8 m_8[0x14];    // +0x8: the layout object (address passed on)
-    void *m_1C;      // +0x1c: the record table
+    Unk_main_vtable_005DD480 m_layout;  // +0x8
+    class Unk_DllStatus_RecordTable *m_1C;  // +0x1c
 };
 struct Unk_DllStatus_MarkIds {
     s32 m_id[8];

@@ -10,9 +10,9 @@
 class Unk_main_Sheet0034CE9C;
 
 struct Unk_DllStatus_PageItem {
-    s32 m_0;
-    s32 m_4;
-    s32 m_8;
+    f32 m_0;                          // x
+    f32 m_4;                          // y
+    f32 m_8;                          // z
 };
 
 // The page's work data (this->m_1C).
@@ -20,16 +20,16 @@ struct Unk_DllStatus_PageWork {
     Unk_main_vtable_005DD480 m_layout;  // +0x0, the layout holder
     u8 unk_14[4];
     Unk_main_Sheet0034CE9C* m_18;      // passed to sub_004C5278 / sub_0034B2E8
-    void* m_1C;
-    u8 m_20[0x30];
+    class Unk_DllStatus_PageList* m_1C;  // order of the items
+    Unk_DllStatus_PageItem m_20[4];  // +0x20
     Unk_DllStatus_PageItem m_50[4];
     u16 m_80[4];     // one entry per selectable item
     s32 m_88;        // current item
     s32 m_8C;
     s32 m_90;
-    s32 m_94;       // the m_4 of the item chosen
-    u8 m_98[4];
-    u8 m_9C;
+    f32 m_94;       // the m_4 of the item chosen
+    class Unk_DllStatus_PageCursor* m_98;
+    s8 m_9C;
 };
 
 // The page's menu object (this->m_28); slot 7 (0x1C) is queried on every input.
