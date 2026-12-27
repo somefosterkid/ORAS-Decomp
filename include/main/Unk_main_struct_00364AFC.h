@@ -11,8 +11,8 @@ struct Unk_main_struct_00364AFC {
     u8 pad_0[0x8];
     Unk_main_struct_00364AFC_8 *m_8;
     Unk_main_struct_00364AFC_C *m_c;
-    u32 m_10;
-    u32 m_14;
+    void *m_10;
+    void *m_14;
     void *m_18;
     u8 m_1c;
     u8 pad_1D[0x1b];

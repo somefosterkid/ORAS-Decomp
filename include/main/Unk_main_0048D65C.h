@@ -6,7 +6,7 @@
 
 // 0xC-byte object made by sub_main_00112090 (DllField imports it as sub_DllField_00000280).
 struct Unk_DllField_4614_List {
-    u32 m_0;
+    virtual ~Unk_DllField_4614_List();
     Unk_main_Heap13 *m_4;
     u32 m_8;
 };
