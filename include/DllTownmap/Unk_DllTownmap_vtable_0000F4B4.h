@@ -5,6 +5,7 @@
 #include "Vec3.h"
 #include "Unk_main_vtable_005DCCE8.h"
 #include "DllTownmap/Unk_DllTownmap_vtable_0000F12C.h"
+#include "DllTownmap/Unk_DllTownmap_MapLayout.h"
 
 // Unk_DllTownmap_vtable_0000F4B4 (module DllTownmap, as-rev2 vtable): generated from the code of its 14 vtable slots and its constructor/destructor.
 // Offsets are the game's; names and types are guesses from access widths, pointer use and vtable calls.
@@ -21,12 +22,6 @@ struct Unk_DllTownmap_MapOptions {
     u8 m_2;  // zoom speed, 0 or 1
 };
 
-// what UIView's layout setup (code.bin 0x0033E014) takes
-struct Unk_DllTownmap_MapLayout {
-    u32 m_0;
-    u8 m_4;
-    u8 m_5;
-};
 
 struct Unk_Table3C;
 struct Unk_DllTownmap_vtable_0000F4B4_Poly {

@@ -19,6 +19,8 @@ struct Unk_DllTownmap_vtable_0000F2E0_Poly {
     virtual void vf5();
     virtual void vf6();
     virtual s32 vf7();
+    // the button bar as DllTownmap:0x00002340 makes it (0x84 bytes, code.bin 0x0033D5FC)
+    u8 pad_4[0x80];
 };
 
 class Unk_Tiny65_E;
