@@ -25,7 +25,7 @@ extern "C" void sub_DllBattle_000587A4(Unk_DllBattle_EffHost *host, Unk_DllBattl
             obj->SetPos(pos);
             return;
         }
-        u32 k = obj->GetKind();
-        sub_DllBattle_0005D04C(static_cast<BtlTaskMgr *>(host->m_194), reinterpret_cast<Unk_DllBattle_ActorBase *>(obj), reinterpret_cast<Vec3 *>(k), reinterpret_cast<Vec3 *>(pos), arg);
+        Vec3 *k = obj->GetKind();
+        sub_DllBattle_0005D04C(host->m_194, reinterpret_cast<Unk_DllBattle_ActorBase *>(obj), k, reinterpret_cast<Vec3 *>(pos), arg);
     }
 }

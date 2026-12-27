@@ -4,11 +4,6 @@
 
 #include "types.h"
 
-#include "Vec3.h"
-struct BtlTaskMgr;
-class Unk_DllBattle_ActorBase;
-
-// adds a task that turns actor from "from" to "to" in "frames" frames
-extern "C" void sub_DllBattle_0005907C(BtlTaskMgr *mgr, Unk_DllBattle_ActorBase *actor, Vec3 *from, Vec3 *to, s32 frames);
+extern "C" void sub_DllBattle_0005907C(void *a0, void *a1, u32 a2, void *a3, s32 a4);
 
 #endif
