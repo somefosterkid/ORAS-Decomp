@@ -29,7 +29,8 @@ public:
 };
 
 struct SparringParticleManager {
-    u8 unk_0[0x38];
+    virtual ~SparringParticleManager();  // deleted through the second vtable slot
+    u8 unk_4[0x34];
     void *m_38;  // passed to sub_DllSparring_00000808
 };
 
