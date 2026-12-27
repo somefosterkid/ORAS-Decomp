@@ -47,7 +47,7 @@ struct Unk_main_vtable_005DF144_Setup {
     Unk_main_vtable_005DF144_Owned *m_18[4];
     void *m_28;
     Word m_2c;  // byte 0: the variant 1..3, byte 1: whether the event's m_ac4 is set
-    s32 m_30;
+    void *m_30;  // the event's m_58
     Unk_main_vtable_005DF144_Setup() : m_4(0) {
         m_0.raw = 0;
         m_8.raw = 0;
@@ -90,7 +90,7 @@ public:
     u8 unk_34[0x4];
     Unk_main_Sub003B68C0 *m_38[4];
     Unk_main_Sub003B68C0 *m_48[4];
-    s32 m_58;  // +0x58: what 0x001E83BC returned
+    void *m_58;  // +0x58: the block 0x001E83BC returns, freed by the destructor
     u8 m_5c;  // +0x5c, 1 fn
     u8 m_5d;  // +0x5d, 1 fn
     u8 m_5e;  // +0x5e, 4 fn
