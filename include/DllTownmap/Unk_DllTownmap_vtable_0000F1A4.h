@@ -53,7 +53,9 @@ struct Unk_DllTownmap_Listeners88 {
 };
 
 struct Unk_DllTownmap_Table : public Unk_main_vtable_005DCCE8 {
-    u8 pad_74[0x98 - 0x74];
+    u8 pad_74[0x84 - 0x74];
+    Unk_DllTownmap_vtable_0000F2E0_Poly* m_84;  // the view's button bar (DllTownmap:0x00002340)
+    u8 pad_88[0x98 - 0x88];
     void* m_98;              // +0x98 scroll cursor (main:004C64A4 gives the line in view)
     u8 pad_9c[0xa4 - 0x9c];
     s32 m_a4;
@@ -80,7 +82,9 @@ struct Unk_DllTownmap_RowB {
 };
 
 struct Unk_DllTownmap_TableB : public Unk_main_vtable_005DCCE8 {
-    u8 pad_74[0x98 - 0x74];
+    u8 pad_74[0x84 - 0x74];
+    Unk_DllTownmap_vtable_0000F2E0_Poly* m_84;  // the view's button bar
+    u8 pad_88[0x98 - 0x88];
     void* m_98;              // +0x98 scroll cursor
     u8 pad_9c[0xa4 - 0x9c];
     s32 m_a4;
@@ -104,7 +108,9 @@ struct Unk_DllTownmap_TableB : public Unk_main_vtable_005DCCE8 {
 struct Unk_DllTownmap_Part0000BFC0 : public Unk_main_vtable_005DCCE8 {
     u8 pad_74[0x7c - 0x74];
     s8 m_7c;                 // selected flag (read with ldrsb)
-    u8 pad_7d[0xb4 - 0x7d];
+    u8 pad_7d[0x88 - 0x7d];
+    Unk_DllTownmap_vtable_0000F2E0_Poly* m_88;  // the view's button bar
+    u8 pad_8c[0xb4 - 0x8c];
     u16 m_b4;                // id of the place shown
     u8 pad_b6[2];
     Unk_DllTownmap_Listener84* m_b8;
@@ -125,7 +131,9 @@ struct Unk_DllTownmap_RowC {
 
 // the view made by DllTownmap:0000B484
 struct Unk_DllTownmap_Part0000B484 : public Unk_main_vtable_005DCCE8 {
-    u8 pad_74[0x98 - 0x74];
+    u8 pad_74[0x84 - 0x74];
+    Unk_DllTownmap_vtable_0000F2E0_Poly* m_84;  // the view's button bar
+    u8 pad_88[0x98 - 0x88];
     void* m_98;              // +0x98 scroll cursor
     u8 pad_9c[0xa4 - 0x9c];
     s32 m_a4;
@@ -214,6 +222,7 @@ struct Unk_DllTownmap_vtable_0000F1A4 : public Unk_main_vtable_005DCCE8,
     u8 unk_E6[2];
     u8 m_e8;  // +0xe8, classgrow: game access sites
     bool m_e9;               // +0xE9
+    void CreateButtonBar(Unk_DllTownmap_Context* ctx);  // DllTownmap:0x00002340
     void f_000033C4(u32 a, u32 b);
     void f_00003434();
 };

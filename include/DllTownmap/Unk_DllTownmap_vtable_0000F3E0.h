@@ -9,6 +9,7 @@
 #include "DllTownmap/Unk_DllTownmap_vtable_0000F518.h"
 #include "main/Unk_main_PlainOwners.h"
 #include "DllTownmap/Unk_DllTownmap_View94.h"
+#include "DllTownmap/Unk_DllTownmap_MapLayout.h"
 
 // helper type of members only known by the vtable slots called through them (offsets only)
 struct Unk_DllTownmap_vtable_0000F3E0_Poly {
@@ -116,6 +117,7 @@ public:
     u8 m_6305;  // +0x6305, classgrow: game access sites
     u8 unk_6306[0x6];
     void *m_630c;  // +0x630c, classgrow: game access sites
+    Unk_DllTownmap_MapLayout m_6310[2];  // the render targets of the two screens (DllTownmap:0x00008354)
 };
 
 // 32-bit layout: at least 0x32d2 bytes (highest member seen); allocation sites disagree or are absent
