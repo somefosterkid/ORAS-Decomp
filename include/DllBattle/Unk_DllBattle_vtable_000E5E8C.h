@@ -14,9 +14,11 @@ struct Unk_DllBattle_vtable_000E5E8C_Part {
     virtual ~Unk_DllBattle_vtable_000E5E8C_Part();  // slots 0,1
 };
 
+struct Unk_00061A04_0007C71C;
+
 // The object at +0x20: only the slots called are known.
 struct Unk_DllBattle_vtable_000E5E8C_Poly {
-    virtual void vf0();
+    virtual Unk_00061A04_0007C71C *vf0();  // the party (DllBattle:0005674C)
     virtual void vf1();
     virtual void vf2();
     virtual void vf3();
