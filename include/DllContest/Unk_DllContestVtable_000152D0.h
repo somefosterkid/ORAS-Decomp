@@ -42,9 +42,10 @@ struct Unk_DllContest_152D0_TextPane {
 
 // One 100-byte record per contestant: gauge steps, value and the queue of effect ids.
 struct Unk_DllContest_152D0_Gauge {
-    u32 m_0;
-    s32 m_step;      // +0x4 (screen +0x40)
-    u8 unk_8[0x4C - 0x8];
+    u8 m_0;          // the queued effects were reset (DllContest:0000FD0C)
+    u8 unk_1[3];
+    s32 m_step;      // +0x4 (screen +0x40), the sign gives the direction it is stepped back to zero
+    u32 m_effects[17]; // +0x8 (screen +0x44), effect ids by step
     f32 m_value;     // +0x4c (screen +0x88)
     s32 m_id50;      // +0x50 (screen +0x8c), an effect id
     u32 m_queued;    // +0x54 (screen +0x90)
