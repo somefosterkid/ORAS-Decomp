@@ -15,7 +15,7 @@ extern "C" void sub_DllBox_000122D0(Unk_DllBoxMenu *self, u32 value, u32 value2,
     Unk_DllBoxMenuCursor *cur = &self->m_04;  // needed for the match
     if (view->m_550 == 1) {
         if (cur->m_00->m_24 != 3) {
-            sub_DllBox_0000F1F0(view->m_00, reinterpret_cast<Unk_main_vtable_005DF560 *>(view->m_08), view->m_54c);
+            sub_DllBox_0000F1F0(view->m_00, &view->m_held, view->m_54c);
             return;
         }
         sub_DllBox_0000F140(view->m_54c, view->m_00);

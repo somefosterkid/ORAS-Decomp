@@ -1,5 +1,6 @@
 #pragma once
 #include "types.h"
+#include "DllBox/Unk_DllBox_this_0000CF28.h"
 
 class Unk_Tiny65_E;
 #include "DllBox/Unk_DllBoxDispatch.h"
@@ -84,7 +85,11 @@ struct Unk_DllBoxTouchPick {
     }
 };
 struct Unk_DllBoxMenuView {
-    Unk_DllBoxUiCtx *m_00;
+    union {
+        Unk_DllBoxUiCtx *m_00;
+        Unk_DllBox_this_0000CF28 *m_00grid;  // the same object as the pane writers see it
+        struct Unk_000193B0 *m_00slide;      // and as DllBox:0x000193B0 sees it
+    };
     Unk_DllBoxSlot *m_04;
     union {
         struct {
@@ -100,7 +105,10 @@ struct Unk_DllBoxMenuView {
         Unk_DllBoxHeld m_held;  // +0x8
     };
     Unk_DllBoxDispatch m_504;
-    Unk_DllBoxSink *m_520;
+    union {
+        Unk_DllBoxSink *m_520;
+        class Unk_main_vtable_005DE89C *m_520poke;
+    };
     u8 pad_524[2];
     u16 m_526;
     u16 m_528;
@@ -131,7 +139,8 @@ struct Unk_DllBoxMenuView {
 // sub-object at Unk_DllBoxMenu+4
 struct Unk_DllBoxMenuCursor {
     Unk_DllBoxMenuOwner *m_00;
-    u8 pad_04[0x18];
+    Unk_DllBoxSlotFilter m_04;
+    u8 pad_0c[0x10];
     u8 m_1c;
     u8 m_1d;
     u8 m_1e;
@@ -139,7 +148,7 @@ struct Unk_DllBoxMenuCursor {
     s16 m_20;
     u8 pad_22[2];
     u32 m_24;
-    u8 pad_28[0xc];
+    Unk_DllBoxSearch m_28;
     s32 m_34;
     u8 pad_38[4];
     u32 m_3c;
@@ -152,4 +161,5 @@ struct Unk_DllBoxMenu {
     Unk_DllBoxMenuHolder *m_4c;
     Unk_DllBoxMenuView *m_50;
     u32 m_54;
+    s32 m_58;
 };
