@@ -4,6 +4,7 @@
 #include "types.h"
 #include "HeapNew.h"
 #include "DllSangoZukan/Unk_ZukanSearchOption.h"
+#include "DllSangoZukan/Unk_DllSangoZukan_Sub1C.h"
 
 class Unk_main_vtable_005DE89C;
 struct Unk_DllSangoZukan_GameRef;  // DllSangoZukan/Unk_DllSangoZukan_SceneParams.h
@@ -99,7 +100,7 @@ struct Unk_ZukanIconRect {
 struct Unk_ZukanLinkIcons {
     u8 unk_0[0x18];
     void *m_file;  // +0x18: the resource file the fonts below come from
-    u8 unk_1c[0x4];
+    Unk_DllSangoZukan_Sub1C *m_1c;  // +0x1c: its +0x30 is the resource of the marks that are the same in every language
     u32 m_res[7];  // +0x20: one resource per language, 0xffff: not loaded
     u8 unk_3c[0x8];
     Unk_ZukanIconRect m_44[2];  // +0x44

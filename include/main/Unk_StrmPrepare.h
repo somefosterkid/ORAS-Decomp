@@ -156,12 +156,18 @@ struct Unk_WaveSoundInfo {
 
 // overrides of the caller, one struct per kind of sound (in Unk_SoundStartInfo)
 struct Unk_SeqStartInfo {
+    Unk_SeqStartInfo() : m_0(0), m_4(0) {
+        for (s32 i = 0; i < 4; i++) {
+            m_8[i] = 0xFFFFFFFF;
+        }
+    }
     const void *m_0;  // sequence data
     const char *m_4;  // start label
     u32 m_8[4];  // banks, -1: not replaced
 };
 
 struct Unk_WaveStartInfo {
+    Unk_WaveStartInfo() : m_0(0), m_4(0), m_8(0), m_9(-1) {}
     const void *m_0;  // wave data
     s32 m_4;
     u8 m_8;
@@ -169,6 +175,7 @@ struct Unk_WaveStartInfo {
 };
 
 struct Unk_SoundStartInfo {
+    Unk_SoundStartInfo() : m_0(0), m_30(0), m_84(0) {}
     u32 m_0;  // which of the fields are set
     u8 m_4;  // unit of the start offset
     s32 m_8;  // start offset (bit 0)

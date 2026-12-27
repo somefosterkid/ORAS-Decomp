@@ -42,7 +42,10 @@ public:
     virtual void vf13(u32 a1, u32 a2, u32 a3);  // slot 13 (parameters: lower bound from code)
     virtual void vf14();  // slot 14
     virtual ~Unk_DllReportVtable_000041EC();  // slots 15,16 (vtables.csv: D1 0x253C, D0 0x251C)
-    void * m_4;  // +0x4, 1 fn
+    s32 StepSend();  // DllReport:00001E14
+    s32 SetState(s32 state, bool off, bool on) { m_50 = state; m_a4 = 0x1e; m_44 = off; m_a0 = on; return 5; }
+    s32 NextState(s32 state, u8 on) { m_50 = state; m_44 = 0; m_a0 = on; m_a4 = 0x1e; return 5; }
+    struct Unk_DllBattleMatch_Ctx *m_4;  // +0x4, 1 fn
     void * m_8;  // +0x8, 1 fn
     u32 m_c;  // +0xc, classgrow: game access sites
     u32 m_10;  // +0x10, 1 fn

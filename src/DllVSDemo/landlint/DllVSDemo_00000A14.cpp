@@ -3,14 +3,14 @@
 #include "DllVSDemo/Unk_DllVSDemo_vtable_000033E0.h"
 static inline void SetFlag(Unk_DllVSDemo_vtable_000033E0_Obj4* p)
 {
-    if (p != 0) p->SetEnable(false);
+    if (p != 0) p->ShowView(false, 0);
 }
-static inline void Release(Unk_DllVSDemo_vtable_000033E0_Obj8*& p)
+static inline void Release(Unk_DllVSDemo_vtable_00003484*& p)
 {
     if (p != 0) {
         p->vf10();
         if (p != 0) {
-            p->vf8();
+            delete p;
             p = 0;
         }
     }
