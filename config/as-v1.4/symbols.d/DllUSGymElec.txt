@@ -1,4 +1,7 @@
 # DllUSGymElec: names for match.py (tools/g6/symbols.py add)
 __aeabi_vec_dtor = DllUSGymElec:0x00000284
 _ZTV32Unk_DllUSGymElec_vtable_00005138 = DllUSGymElec:0x00005130
+_ZTVN5field17EventGymElecSetupE = DllUSGymElec:0x00005130
 _ZTV32Unk_DllUSGymElec_vtable_00005158 = DllUSGymElec:0x00005150
+_ZTVN5field22EventGymElecGimmickRedE = DllUSGymElec:0x00005150
+_ZTVN5field23EventGymElecGimmickBlueE = DllUSGymElec:0x00005170

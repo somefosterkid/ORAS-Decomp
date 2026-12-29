@@ -1,0 +1,6 @@
+# DllPuzzle: names for match.py (tools/g6/symbols.py add)
+_ZTVN3app6puzzle13PokemonObjectE = DllPuzzle:0x0000F450
+_ZTVN3app6puzzle14ParticleObjectE = DllPuzzle:0x0000F478
+_ZTVN3app6puzzle17ContingencyObjectE = DllPuzzle:0x0000F4A0
+_ZTVN3app6puzzle24ContingencyObjectManagerE = DllPuzzle:0x0000F4C8
+_ZTVN3app6puzzle4BgUpE = DllPuzzle:0x0000F4E8

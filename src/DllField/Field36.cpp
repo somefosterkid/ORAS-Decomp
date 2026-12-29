@@ -22,15 +22,6 @@ f32 f_DllField_00090548(Unk_F36Has1D8* a)
 
 // 00082510: no match yet (compare/CSE shape)
 
-//! DllField:0x00086AD4 f_DllField_00086AD4
-void f_DllField_00086AD4(Unk_F36Blk0C* a, Unk_F36Block* out)
-{
-    out->m_m = a->m_blk.m_m;
-    out->m_a = a->m_blk.m_a;
-    out->m_b = a->m_blk.m_b;
-    out->m_c = a->m_blk.m_c;
-}
-
 void f_DllField_000935C8(void* p, u32 v);
 void f_DllField_000869B0(Unk_F36Sub* p);
 
@@ -65,15 +56,6 @@ bool f_DllField_000A25C4(int x)
     return x == 4 || x == 0x1C || x == 0x23;
 }
 
-
-//! DllField:0x0009018C f_DllField_0009018C
-void f_DllField_0009018C(Unk_F36State23C* a, u16 v)
-{
-    if (a->m_state != 7) {
-        a->m_val = v;
-        a->m_flag = 1;
-    }
-}
 
 //! DllField:0x0009651C f_DllField_0009651C
 u32 f_DllField_0009651C(void* self, u32* args)
@@ -230,64 +212,6 @@ s32 f_DllField_00097560(void* self, u32* args)
         return e->m_s1E;
     sub_0014EA9C(0, 0, 0);
     return 0;
-}
-
-// NOTE: the seven pickers below differ from the game only in r5/r6 (table vs count) register choice.
-// Weighted random pick over a u8 percentage table; returns the chosen index.
-u32 sub_0048AF80(u32 range);
-static u32 f36_pick(s32 n, const u8* tbl)
-{
-    u32 r = sub_0048AF80(100);
-    u32 sum = 0;
-    for (s32 i = 0; i < n; i++) {
-        sum += tbl[i];
-        if (r < sum)
-            return i;
-    }
-    sub_0014EA9C(0, 0, 0);
-    return 0;
-}
-
-//! DllField:0x0009AA80 f_DllField_0009AA80
-u32 f_DllField_0009AA80()
-{
-    return f36_pick(3, data_DllField_00141690);
-}
-
-//! DllField:0x0009AAD8 f_DllField_0009AAD8
-u32 f_DllField_0009AAD8()
-{
-    return f36_pick(12, data_DllField_00141F4D);
-}
-
-//! DllField:0x0009B0DC f_DllField_0009B0DC
-u32 f_DllField_0009B0DC()
-{
-    return f36_pick(15, data_DllField_00141F59);
-}
-
-//! DllField:0x0009B134 f_DllField_0009B134
-u32 f_DllField_0009B134()
-{
-    return f36_pick(5, data_DllField_001416B1);
-}
-
-//! DllField:0x0009B18C f_DllField_0009B18C
-u32 f_DllField_0009B18C()
-{
-    return f36_pick(5, data_DllField_001416AC);
-}
-
-//! DllField:0x0009B1E4 f_DllField_0009B1E4
-u32 f_DllField_0009B1E4()
-{
-    return f36_pick(12, data_DllField_00141F41);
-}
-
-//! DllField:0x0009B23C f_DllField_0009B23C
-u32 f_DllField_0009B23C()
-{
-    return f36_pick(3, data_DllField_00141693);
 }
 
 //! DllField:0x00097AA4 f_DllField_00097AA4

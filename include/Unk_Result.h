@@ -7,6 +7,10 @@
 struct Unk_Result {
     u32 m_value;
     bool IsFailure() const { return (m_value & 0x80000000) != 0; }
+    u32 GetTop() const { return m_value >> 31; }
+    s32 Bits(u32 mask, s32 shift) const { return (m_value & mask) >> shift; }
+    s32 Module() const { return Bits(0x3FC00, 10); }
+    s32 Description() const { return Bits(0x3FF, 0); }
 };
 
 // The panic report of a failed result (code.bin 0x00125140): the result and the address of the

@@ -4,6 +4,7 @@
 
 #include "types.h"
 #include "DllBattle/Unk_BtlMonCtx.h"
+#include "DllBattle/BtlCondition.h"
 
 // What the battle's event handlers work with. A handler is called with the factor it belongs to, the server
 // flow, the pokemon the factor is on and the factor's work words. Every class, field and function name is a
@@ -62,19 +63,98 @@ struct Btl_RequestItem : Btl_RequestValue {
     Btl_Text text;
 };
 
-// how long a condition lasts, packed in a word. A struct: the functions that make one return it by value, and
-// a request's is stored before the fields after it.
-struct Btl_Condition {
-    union {
-        u32 raw;
-        f32 m_f;  // the same word as a float (sub_DllBattle_0004FBEC stores a float here)
-        struct {
-            u32 type : 3;    // 2: ends after some turns (0x000A8754 reads types 2 and 4 so)
-            u32 turns : 6;
-            u32 value : 16;  // 0x00077808 reads it
-            u32 rest : 7;
-        };
-    };
+
+// type 0xD, changes the stages of some pokemon's values
+struct Btl_RequestStat : Btl_Request {
+    u8 unk_4;  // which value
+    u8 unk_5[3];
+    u32 unk_8;
+    u8 unk_C;  // the pokemon, the first of up to ten
+    u8 unk_D[9];
+    u8 unk_16;  // how many pokemon
+    u8 unk_17;  // by how much, signed
+    u8 unk_18_0 : 1;
+    u8 unk_18_1 : 1;
+    u8 unk_18_2 : 1;
+    u8 unk_18_3 : 1;
+    u8 unk_18_4 : 1;
+    u8 unk_18_5 : 1;
+    u8 unk_18_6 : 2;
+    Btl_Text text;
+};
+
+// the same request, written with several pokemon
+struct Btl_RequestStatMany : Btl_Request {
+    u8 unk_4;
+    u8 unk_5[7];
+    u8 unk_C[10];
+    u8 unk_16;
+    u8 unk_17;
+    u8 unk_18_0 : 1;
+    u8 unk_18_1 : 1;
+    u8 unk_18_2 : 6;
+};
+
+struct Btl_RequestFields : Btl_RequestBytes {
+    Btl_Condition unk_8;  // how long it lasts
+    Btl_Text text;
+};
+
+struct Btl_RequestWait : Btl_RequestBytes {
+    Btl_Condition unk_8;
+    u8 unk_C;
+    u8 unk_D[3];
+    Btl_Text text;
+};
+
+struct Btl_RequestTypes3 : Btl_Request {
+    u16 unk_4;
+    u8 unk_6;
+    u8 unk_7;
+    u8 unk_8;
+};
+
+struct Btl_RequestSwapStat : Btl_Request {
+    u16 unk_4;
+    u16 unk_6;
+    u16 unk_8;
+    u8 unk_A[4];
+    u8 unk_E;  // the pokemon
+    u8 unk_F_0 : 1;
+    u8 unk_F_1 : 1;
+    u8 unk_F_2 : 1;
+    u8 unk_F_3 : 5;
+    Btl_Text text;
+};
+
+struct Btl_RequestShare : Btl_Request {
+    u8 unk_4;
+    u8 unk_5;
+    u8 unk_6;
+    u8 unk_7;  // the pokemon
+    u8 unk_8;  // the other one
+    u8 unk_9[11];
+    s32 unk_14;  // how much, and how much for the other one
+    s32 unk_18;
+};
+
+struct Btl_Pair {
+    u16 unk_0;
+    u16 unk_2;
+};
+
+struct Btl_BytePair {
+    u8 unk_0;
+    u8 unk_1;
+};
+
+// one entry of what a pokemon was hit by (guess)
+struct Btl_Hit {
+    u16 unk_0;
+    u16 unk_2;
+    u8 unk_4;
+    u8 unk_5;
+    u16 unk_6;
 };
 
 struct Btl_RequestCondition : Btl_Request {
@@ -402,7 +482,11 @@ u32 f_DllBattle_0004F7EC(Btl_MonCtx* flow);
 bool BtlDefaultFlag();
 bool f_DllBattle_0004F9DC(u32 value);
 void f_DllBattle_0004FBEC(Btl_Rec38* factor, Btl_MonCtx* flow, u8 pokemon, s32* work, u32, u32, u32, u32);
-u32 f_DllBattle_0004F328(Btl_MonCtx* flow, u8 pokemon, u32 value);
+u32 f_DllBattle_0001D92C(Btl_MonCtx* flow, u8 pokemon, u8 target, Btl_Text* text, u8* result);
+u32 f_DllBattle_000D0E24();
+u32 f_DllBattle_000D226C(Unk_DllBattle_PokeParam* pokemon, u8 index);
+void f_DllBattle_0004F328(Btl_MonCtx* flow, u8 pokemon, u8 other);
+u32 f_DllBattle_0004FA00(Unk_DllBattle_PokeParam* pokemon, u32 a, u8 index, Btl_Hit* hit);
 u32 f_DllBattle_0004F6B4(Btl_MonCtx* flow, u8 pokemon, u32* out);
 u32 f_DllBattle_0001D8D8(Btl_MonCtx* flow, u8 pokemon);
 u32 f_DllBattle_000004A0(u32 move, u32 value);

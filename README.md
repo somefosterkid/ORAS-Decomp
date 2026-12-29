@@ -21,14 +21,14 @@ Everything is in whatever state it is in: some functions match the game exactly,
 partial drafts (they compile but differ), and the rest is not yet written (the matching
 tools disassemble those from your own dump; no assembly is committed here).
 
-Matching the game exactly as of 2026-12-26 (Rev 2):
+Matching the game exactly as of 2026-12-29 (Rev 2):
 
-- Alpha Sapphire: 29,487 functions, 2,226,836 bytes of code
-- Omega Ruby: 29,481 functions, 2,226,788 bytes of code
+- Alpha Sapphire: 30,482 functions, 2,519,128 bytes of code
+- Omega Ruby: 30,476 functions, 2,519,080 bytes of code
 
-That is about 37% of the game's own code, and 24% of all code in the game when the system
+That is about 42% of the game's own code, and 27% of all code in the game when the system
 libraries, middleware and online parts are counted too.
-tools/progress.py prints that 24% figure.
+tools/progress.py prints that 27% figure.
 
 Want to help? [drafts/](drafts/README.md) holds our best attempt at every function not yet in src/.
 
@@ -72,5 +72,12 @@ lovinitvernon/oras-decomp were dedicated to the public domain under CC0 1.0.
 
 The starting point of this work (the first ~295 commits of the history, 2026-12-07 to
 2026-12-14) is the CC0 project lovinitvernon/oras-decomp on GitHub. Everything after that
-was written on top of it. The Pawn runtime in include/Pawn/ is CompuPhase's (see NOTICE
+was written on top of it.
+
+1,274 of the matched functions use source copied from lovinitvernon/oras-decomp after that, adapted to our headers and
+names: 350 taken on 2026-12-28 (its commit d95d24979) and 725 on 2026-12-29 (its commit fe073e960), 84 of these in place
+of a less readable version of ours. They are the sources in src/*/upstream/, each marked with the file it came from.
+Thank you to its author and contributors.
+
+The Pawn runtime in include/Pawn/ is CompuPhase's (see NOTICE
 and LICENSE.Pawn). The build tooling is matching-decomp-tools (MIT, tools/LICENSE).

@@ -27,8 +27,10 @@ template <int N> inline SceneNodeArray &ArrayAt(SceneNodeLists *context) {
 
 class SceneTraverser {
 public:
+    explicit SceneTraverser(os::IAllocator *allocator) : m_Allocator(allocator), m_Lists(0) {}
+    static void *operator new(size_t size, os::IAllocator *allocator) throw() { return allocator->Alloc(size, 4); }
     virtual ~SceneTraverser();
-    u8 m_Pad04[0x08 - 0x04];
+    os::IAllocator *m_Allocator;  // +0x04
     SceneNodeLists *m_Lists;   // +0x08
 };
 

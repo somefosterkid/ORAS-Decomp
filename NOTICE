@@ -19,6 +19,8 @@ Pawn core/float natives)
 lovinitvernon/oras-decomp
   The first commits of this history come from lovinitvernon/oras-decomp, dedicated to
   the public domain under CC0 1.0 Universal.
+  Later copies: the sources in src/*/upstream/ (1,274 matched functions as of 2026-12-29),
+  each marked with the file it came from; also CC0 1.0.
 
 wibo (lines quoted in tools/g6/wibo_server.patch and tools/g6/wibo_exactdirs.patch)
   Upstream: https://github.com/decompals/wibo

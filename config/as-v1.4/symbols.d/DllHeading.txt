@@ -15,4 +15,7 @@ _ZN30Unk_DllHeading_vtable_000152A0C1EP20Unk_main_LytUtil_Res = DllHeading:0x000
 _ZN30Unk_DllHeading_vtable_000152DCC1EP20Unk_main_LytUtil_Res = DllHeading:0x00008B24
 _ZN30Unk_DllHeading_vtable_000152ECC1EP20Unk_main_LytUtil_Res = DllHeading:0x00008D2C
 _ZN24Unk_DllHeading_EffectVecC1Ev = DllHeading:0x0000A550
+_ZTVN3app7heading10BackgroundE = DllHeading:0x00015238
 _ZTV30Unk_DllHeading_vtable_00015290 = DllHeading:0x00015288
+_ZTVN3app7heading6RewardE = DllHeading:0x00015298
+_ZTVN3app7heading8PriorObjE = DllHeading:0x000152E4

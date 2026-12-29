@@ -7,6 +7,7 @@
 #define INCLUDE_DLLBATTLE_UNK_DLLBATTLE_POKEPARAM_H
 
 #include "types.h"
+#include "DllBattle/BtlCondition.h"
 
 struct Unk_main_vtable_005DE89C;    // pml::pokepara::PokemonParam
 typedef Unk_main_vtable_005DE89C Unk_DllBattle_PokeCore;
@@ -69,9 +70,12 @@ struct Unk_DllBattle_PokeParam {
     u8 unk_1A;
     union {
         u8 m_1b;
-        struct { u8 m_0 : 5; u8 m_5 : 1; u8 m_6 : 1; } m_1b_bits;  // m_6: m_4 stands in for m_0 (00063F7C)
+        struct { u8 m_0 : 5; u8 m_5 : 1; u8 m_6 : 1; u8 m_7 : 1; } m_1b_bits;  // m_6: m_4 stands in for m_0 (00063F7C)
     };
-    u32 m_1c[0x26]; // per-condition words, low 3 bits = active (0x00006F18)
+    union {
+        u32 m_1c[0x26]; // per-condition words, low 3 bits = active (0x00006F18)
+        Btl_Condition m_conditions[0x26];
+    };
     u8 unk_B4[2];
     u8 m_b6;
     u8 unk_B7[2];
@@ -86,11 +90,16 @@ struct Unk_DllBattle_PokeParam {
     u8 m_db[24];    // ids (m_19) of the pokemon this one has met; 24 slots like the owner's table
     u8 unk_f3;
     s16 m_f4;
-    s16 m_f6;
-    s16 m_f8;
-    s16 m_fa;
-    s16 m_fc;
-    s16 m_fe;
+    union {
+        struct {
+            s16 m_f6;
+            s16 m_f8;
+            s16 m_fa;
+            s16 m_fc;
+            s16 m_fe;
+        };
+        u16 m_values[5];  // attack, defense, special attack, special defense, speed (guess)
+    };
     u8 m_100[4];
     s8 m_rank[7];   // +0x104: stat stages, 6 = neutral (00024290)
     u8 unk_10b;
@@ -122,6 +131,10 @@ struct Unk_DllBattle_PokeParam {
     u8 m_20c;
     u8 unk_20d[3];
     u32 m_210;
+
+    u8 Id() const {
+        return m_19;
+    }
 
     // whether this pokemon has met the one with that id (0x00031998)
     __forceinline bool HasMet(u8 id) const {

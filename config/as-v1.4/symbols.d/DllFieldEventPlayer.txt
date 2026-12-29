@@ -1,0 +1,12 @@
+# DllFieldEventPlayer: names for match.py (tools/g6/symbols.py add)
+_ZN5field27EventPlayerStealthyStepsOffC1EP8Unk_Heap = DllFieldEventPlayer:0x00003814
+_ZTVN5field18EventPlayerCycleOnE = DllFieldEventPlayer:0x00004298
+_ZTVN5field19EventPlayerCycleOffE = DllFieldEventPlayer:0x000042B8
+_ZTVN5field20EventPlayerDowsingOnE = DllFieldEventPlayer:0x000042D8
+_ZTVN5field20EventPlayerRollerOffE = DllFieldEventPlayer:0x000042F8
+_ZTVN5field20EventPlayerSitDownOnE = DllFieldEventPlayer:0x00004318
+_ZTVN5field21EventPlayerDowsingOffE = DllFieldEventPlayer:0x00004338
+_ZTVN5field22EventPlayerSitWaitFormE = DllFieldEventPlayer:0x00004378
+_ZTVN5field24EventPlayerC02PokeRideOnE = DllFieldEventPlayer:0x000043B8
+_ZTVN5field24EventPlayerPokeRide00OffE = DllFieldEventPlayer:0x000043D8
+_ZTVN5field25EventPlayerC02PokeRideOffE = DllFieldEventPlayer:0x000043F8

@@ -20,6 +20,7 @@ struct Vec3 {
 // so the game shows "mov r0, sp; vstmia r0, {s0, s1, s2}; ldm r0" with no call (docs/g6/IDIOMS.md g6t319).
 // Write "m_pos = Vec3Init(x, y, z);" for that shape; a header-inline constructor stores directly.
 struct Vec3Init : public Vec3 {
+    Vec3Init() {}
     Vec3Init(f32 x_, f32 y_, f32 z_);
 };
 

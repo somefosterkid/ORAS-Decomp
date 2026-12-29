@@ -106,6 +106,8 @@ struct Btl_Client {
     virtual void v2C();
     virtual void v30();
     virtual u32 v34();
+    u8 unk_4[0xB8];
+    u8 unk_BC;
 };
 
 struct Unk_main_Sheet0034CE9C;

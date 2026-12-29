@@ -1,2 +1,4 @@
 # DllNuts: names for match.py (tools/g6/symbols.py add)
 _ZN17Unk_main_003947B8C1Ev = DllNuts:0x00000460
+_ZTVN3app5nuts214BackgroundRearE = DllNuts:0x0000E67C
+_ZTVN3app5nuts26RewardE = DllNuts:0x0000E6DC

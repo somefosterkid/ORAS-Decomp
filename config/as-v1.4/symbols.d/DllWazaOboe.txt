@@ -1,0 +1,5 @@
+# DllWazaOboe: names for match.py (tools/g6/symbols.py add)
+_ZTVN3app8wazaoboe12LowerContestE = DllWazaOboe:0x00007974
+_ZTVN3app8wazaoboe12UpperContestE = DllWazaOboe:0x0000798C
+_ZTVN3app8wazaoboe13PokemonDrawerE = DllWazaOboe:0x000079A4
+_ZTVN3app8wazaoboe5LowerE = DllWazaOboe:0x00007A00

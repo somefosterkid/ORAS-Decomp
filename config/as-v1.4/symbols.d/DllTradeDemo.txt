@@ -1,0 +1,3 @@
+# DllTradeDemo: names for match.py (tools/g6/symbols.py add)
+_ZTVN3app10trade_demo4ProcE = DllTradeDemo:0x000020E4
+_ZTVN3gfl4proc11BaseProcessE = DllTradeDemo:0x00002110

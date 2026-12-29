@@ -10,3 +10,4 @@ _ZN24Unk_main_vtable_005DFA2CC1EP13Unk_main_HeapS1_jPvj = DllPokeList:0x00000364
 _ZN24Unk_main_vtable_005DFA1CC1EP13Unk_main_HeapS1_jP24Unk_main_vtable_005DD5D4 = DllPokeList:0x00000374
 _ZN24Unk_main_vtable_005DD054C1EPv = DllPokeList:0x00000384
 _ZN19Unk_DllPokeList_PosC1Ev = DllPokeList:0x000109BC
+_ZTVN3app8pokelist6DrawerE = DllPokeList:0x00012B2C

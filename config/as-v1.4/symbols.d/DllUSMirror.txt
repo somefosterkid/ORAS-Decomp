@@ -1,0 +1,2 @@
+# DllUSMirror: names for match.py (tools/g6/symbols.py add)
+_ZTVN5field25FieldUniqueSequenceMirrorE = DllUSMirror:0x00001058

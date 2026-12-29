@@ -6,6 +6,9 @@
 
 // MoLive::Stream is an RTTI name; the other names here are guesses.
 namespace MoLive {
+class Allocator;
+}
+namespace MoLive {
 
 // one row of the stream list of the file header
 struct StreamInfo {
@@ -75,6 +78,7 @@ public:
 
 class Stream {
 public:
+    __forceinline Stream() : m_index(-1) {}
     virtual ~Stream();
     virtual int Write(u8 *to);
     virtual int Read(const u8 *from, u32 size);
@@ -122,6 +126,21 @@ public:
 
     u32 m_rate;
     u32 m_channels;
+};
+
+// RTTI: MoLive::StreamTimeline; the member names are guesses
+class StreamTimeline : public Stream {
+public:
+    __forceinline StreamTimeline(Allocator *alloc, StreamBuffer *buffer)
+    {
+        m_4 = 4;
+        m_size = 2;
+        m_alloc = alloc;
+        m_buffer = buffer;
+    }
+    virtual ~StreamTimeline();
+
+    u32 m_18;
 };
 
 __forceinline void WriteBe16(u8 *to, u16 v)
@@ -213,5 +232,7 @@ extern "C" MoLive::StreamTree::Node *sub_DllTitle_0001B7C0(MoLive::StreamTree::N
 extern "C" MoLive::StreamTree::Node *sub_DllTitle_0001B844(MoLive::StreamTree::Node *node);
 extern "C" int sub_DllTitle_0000E65C(const MoLive::Stream *self, u8 *to);  // Stream::Write
 extern "C" void sub_DllTitle_0000EF74(MoLive::StreamTree::Node **link);
+
+inline void *operator new(__typeof__(sizeof(0)) size, MoLive::Allocator *alloc) throw() { return alloc->Alloc(size); }
 
 #endif

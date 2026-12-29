@@ -1,3 +1,4 @@
 # DllUSGymEsper: names for match.py (tools/g6/symbols.py add)
 __aeabi_vec_dtor = DllUSGymEsper:0x000002F8
 _ZTV12GymEsperStep = DllUSGymEsper:0x00002150
+_ZTVN5field13EventGymEsperE = DllUSGymEsper:0x00002150

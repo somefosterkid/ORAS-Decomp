@@ -1,0 +1,2 @@
+# DllFieldEventTakinobori: names for match.py (tools/g6/symbols.py add)
+_ZTVN5field15EventTakinoboriE = DllFieldEventTakinobori:0x000030CC

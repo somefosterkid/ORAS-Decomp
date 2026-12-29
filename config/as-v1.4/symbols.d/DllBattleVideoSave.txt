@@ -1,0 +1,2 @@
+# DllBattleVideoSave: names for match.py (tools/g6/symbols.py add)
+_ZTVN3app17battle_video_save10ParentViewE = DllBattleVideoSave:0x000032E0

@@ -1,2 +1,4 @@
 # DllWazaOmoidashi: names for match.py (tools/g6/symbols.py add)
+_ZTVN3app13wazaomoidashi10ParentViewE = DllWazaOmoidashi:0x000069F0
 _ZTV27Unk_DllWazaOmoidashi_Window = DllWazaOmoidashi:0x00006BF8
+_ZTVN3app13wazaomoidashi9UpperViewE = DllWazaOmoidashi:0x00006BF8

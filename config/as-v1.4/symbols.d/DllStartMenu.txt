@@ -1,2 +1,3 @@
 # DllStartMenu: names for match.py (tools/g6/symbols.py add)
 _ZN24Unk_main_vtable_005DCCE8D2Ev = DllStartMenu:0x00000418
+_ZTVN3app10title_menu10MainSystemE = DllStartMenu:0x000021EC

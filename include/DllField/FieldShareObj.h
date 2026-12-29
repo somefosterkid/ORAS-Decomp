@@ -13,7 +13,7 @@ public:
     virtual void vf4();
     virtual void vf5();
     virtual void vf6();
-    virtual void vf7();
+    virtual void vf7(s32 a);
     virtual void vf8();
     virtual void vf9();
     virtual void vf10();

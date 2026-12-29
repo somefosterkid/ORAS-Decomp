@@ -1,0 +1,2 @@
+# DllUSContestMuseum: names for match.py (tools/g6/symbols.py add)
+_ZTVN5field32FieldUniqueSequenceContestMuseumE = DllUSContestMuseum:0x0000109C

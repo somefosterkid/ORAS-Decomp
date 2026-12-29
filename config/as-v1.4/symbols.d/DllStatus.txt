@@ -1,3 +1,5 @@
 # DllStatus: names for match.py (tools/g6/symbols.py add)
 _ZN24Unk_main_vtable_005DD480D2Ev = DllStatus:0x00000420
 _ZN33Unk_DllStatus_vtable_000112CC_RowC1Ev = DllStatus:0x0000F0AC
+_ZTVN3app6status6ParamsE = DllStatus:0x00011358
+_ZTVN3app6status7IDrawerE = DllStatus:0x000113A0

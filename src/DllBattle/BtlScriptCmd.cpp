@@ -98,18 +98,6 @@ bool BtlScriptCmd::f_DllBattle_0000B4A8(u32 a, const u32* args) {
     return true;
 }
 
-//! DllBattle:0x00007AC0 f_DllBattle_00007AC0
-bool BtlScriptCmd::f_DllBattle_00007AC0(u32 a, const u32* args) {
-    u8 idx = args[0];
-    Unk_DllBattle_PokeParam* s = m_ctx->slot(idx);
-    u16 d = args[1];
-    s->m_10 = s->m_10 + d;
-    if (s->m_10 > s->m_e) {
-        s->m_10 = s->m_e;
-    }
-    return true;
-}
-
 //! DllBattle:0x0000C9D4 f_DllBattle_0000C9D4
 bool BtlScriptCmd::f_DllBattle_0000C9D4(u32 a, const u32* args) {
     u8 idx = args[0];

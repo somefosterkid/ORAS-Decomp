@@ -264,6 +264,8 @@ struct FieldClamp
     u8 m_01[3];
     f32 m_04;
     f32 m_08;
+    u8 m_0c[4];
+    u8 m_10;                    // cleared by DllField 0005F054
 };
 
 struct FieldRec2C

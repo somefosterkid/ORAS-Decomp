@@ -9,7 +9,6 @@ template <class T> static inline void SafeDelete(T*& p)
 }
 
 //! DllBattleVideoSave:0x00000AF0 Unk_DllBattleVideoSave_vtable_000032E8D2Ev
-//! DllBattleVideoSave:0x00000A60 Unk_DllBattleVideoSave_vtable_000032E8D0Ev
 Unk_DllBattleVideoSave_vtable_000032E8::~Unk_DllBattleVideoSave_vtable_000032E8()
 {
     SafeDelete(m_subA0);

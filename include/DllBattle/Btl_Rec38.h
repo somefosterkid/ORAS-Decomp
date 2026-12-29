@@ -34,6 +34,18 @@ struct Btl_Rec38 {
             u16 m_flagsLow;         // the event depth it was made in; cleared alone when the outermost event ends
             u8 m_handlerCount;      // +0x1a: argument 7 of f_DllBattle_00050EFC
         };
+        struct {                    // the same word as bits
+            u32 m_depth : 16;
+            u32 m_count : 8;        // of handlers
+            u32 m_running : 1;      // acts at this moment (guess)
+            u32 m_hidden : 1;
+            u32 m_always : 1;
+            u32 m_gone : 1;
+            u32 m_again : 1;        // may act while it acts (guess)
+            u32 m_used : 1;
+            u32 m_mute : 1;
+            u32 m_mark : 1;
+        };
     };
     s32 m_work[7];                  // +0x1c: f_DllBattle_0004FF0C asserts i < 7
     u16 m_38;                       // the number of the ability, item, move or effect

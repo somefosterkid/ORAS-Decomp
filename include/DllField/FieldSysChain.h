@@ -16,6 +16,7 @@ struct Unk_main_EventManager;
 
 struct FieldMoveActor;
 struct FieldMoveMapData;
+#include "main/Unk_Rows_00463F68.h"
 
 // The chain code.bin:003FE92C() -> m_0c -> m_1c -> m_0 reaches the big field work area
 // (names and sizes are guesses; only the used offsets are the game's).
@@ -44,8 +45,11 @@ public:
     u8 m_unk1C8D8[0x1FDE0 - 0x1C8D8];
     Unk_sub_main_004EA798_Arg0 m_1fde0;  // DllField 0004F960
     u8 m_unk1FF7C[0x1FFF8 - 0x1FDE0 - sizeof(Unk_sub_main_004EA798_Arg0)];
-    u32 m_1fff8;
-    u8 m_unk1FFFC[0x20400 - 0x1FFFC];
+    union {
+        u32 m_1fff8;
+        Unk_Rows_00463F68 m_1fff8rows;  // DllField 0005C498
+    };
+    u8 m_unk201D0[0x20400 - 0x1FFF8 - sizeof(Unk_Rows_00463F68)];
     union {
         u8 m_20400;             // first byte of the block the DllField script commands hand on
         Unk_sub_main_0045AA78_Arg0_Arr m_20400block;
@@ -250,7 +254,9 @@ struct FieldMgr178 {
 
 class FieldMgr48 {
 public:
-    u8 m_unk00[0x60];
+    u8 m_unk00[0x24];
+    void* m_24;                 // handed to the field table slots (DllField 0005E388)
+    u8 m_unk28[0x60 - 0x28];
     FieldMgr60* m_60;
     u8 m_unk64[0xf0 - 0x64];
     u16 m_f0;                   // read by DllField 00062684 as the work id

@@ -1,0 +1,2 @@
+# DllBattlePartySelect: names for match.py (tools/g6/symbols.py add)
+_ZTVN3app19battle_party_select8ViewWorkE = DllBattlePartySelect:0x000023B8

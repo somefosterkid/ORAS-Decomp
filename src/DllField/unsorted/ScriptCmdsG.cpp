@@ -47,11 +47,3 @@ u32 f_DllField_00052398(void* vm, const FieldScriptArgs* a) {
     return sub_004E41CC(r);
 }
 
-//! DllField:0x00052610 f_DllField_00052610
-u32 f_DllField_00052610(void* vm, const FieldScriptArgs* a) {
-    u32 x = a->m_word[1];
-    u32 y = a->m_word[2];
-    FieldMgr100* m = sub_003FE92C()->m_0c->m_48->m_100;
-    sub_004792D0(m->m_bc0, x & 0xFF, y & 0xFF, 0, 1);
-    return 0;
-}

@@ -4,6 +4,6 @@
 
 #include "types.h"
 
-void f_DllBattle_000003A8(u32 a, u32 b, u32 c);
+extern "C" void f_DllBattle_000003A8(u32 a, u32 b, u32 c);
 
 #endif

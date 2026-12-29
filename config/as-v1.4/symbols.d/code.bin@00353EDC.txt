@@ -4,6 +4,7 @@ _ZN24Unk_main_vtable_005DD3D4C1EP13Unk_main_HeapS1_jjP24Unk_main_vtable_005DD5D4
 _ZN24Unk_main_vtable_005DD3F4C2EPK20Unk_main_CursorSetUpiiPKcii = code.bin:0x00356514
 _ZN24Unk_main_vtable_005DD470D1Ev = code.bin:0x00360B64
 _ZN24Unk_main_vtable_005DD480D1Ev = code.bin:0x00360FE4
+_ZN3app4util18G2dLayoutContainerD1Ev = code.bin:0x00360FE4
 _ZN24Unk_main_vtable_005DD49012sub_00361208Ev = code.bin:0x00361208
 _ZN24Unk_main_vtable_005DD490C1Ev = code.bin:0x0036129C
 _ZN24Unk_main_vtable_005DD490D1Ev = code.bin:0x003612E8

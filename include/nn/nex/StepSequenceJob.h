@@ -4,9 +4,12 @@
 #include "types.h"
 #include "Unk_main_RootObject.h"
 #include "Unk_main_vtable_005D6B90.h"
+#include "main/Unk_sub_0010F3C4.h"  // Unk_Tick_00178848
 
 // nn::nex job classes (names from RTTI). A StepSequenceJob runs one member function at a time; the next one is set
 // with SetStep(Step(&Class::Method, "")).  Offsets from SetStep (code.bin:00178FC0) and the Step constructions.
+extern "C" Unk_Tick_00178848 sub_00178848();
+
 namespace nn {
 namespace nex {
 
@@ -63,8 +66,9 @@ public:
     virtual void vf12();
 
     void SetStep(const Step &step);
+    void SetTime() { m_40 = sub_00178848(); }
 
-    u64 m_40;  // time the step was set
+    Unk_Tick_00178848 m_40;  // time the step was set
     u32 m_48;
     Step m_step;
 };

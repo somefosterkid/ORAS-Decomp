@@ -6,3 +6,4 @@ g_PorocIdClass = DllPorocCase:0x0000FA24
 g_PorocIdScore = DllPorocCase:0x0000FA67
 g_PorocBonusTable = DllPorocCase:0x0000FAAA
 g_PorocIdTable = DllPorocCase:0x0000FC50
+_ZTVN3app10poroc_case7blender10View_UpperE = DllPorocCase:0x00010C14

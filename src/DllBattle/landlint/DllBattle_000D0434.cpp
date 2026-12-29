@@ -5,7 +5,7 @@
 extern "C" s32 sub_DllBattle_000A0AF8(Unk_sub_DllBattle_000A0AF8_Arg0 *value);
 extern "C" void sub_DllBattle_0004E680(Unk_DllBattle_Obj0D0434 *self, s32 a, s32 b);
 
-static __forceinline s32 SetState(Unk_DllBattle_Obj0D0434 *const &self, u8 state) {
+static __forceinline void SetState(Unk_DllBattle_Obj0D0434 *const &self, u8 state) {
     self->m_15 = self->m_14;
     self->m_14 = state;
 }

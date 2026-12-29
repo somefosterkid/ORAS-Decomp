@@ -1,0 +1,4 @@
+# DllTrainerCase: names for match.py (tools/g6/symbols.py add)
+_ZTVN3app11trainercase6SystemE = DllTrainerCase:0x000046C8
+_ZTVN3gfl4math10TransLinerIfEE = DllTrainerCase:0x00004750
+_ZTVN3gfl4math9TransBaseIfEE = DllTrainerCase:0x000047A0

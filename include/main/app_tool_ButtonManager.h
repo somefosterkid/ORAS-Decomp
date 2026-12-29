@@ -12,9 +12,24 @@ namespace tool {
 
 class ButtonManager {
 public:
+    // from lovinitvernon/oras-decomp (CC0); the method names are guesses
+    class IButtonCallback {
+    public:
+        virtual void IButtonCallback_vf0(u32 a1);
+        virtual void IButtonCallback_vf1();
+        virtual void IButtonCallback_vf2();
+        virtual void IButtonCallback_vf3(u32 a1);
+        virtual void IButtonCallback_vf4();
+    };
+
     struct Button {
-        u8 m_00[0x46];
+        u8 m_00[0x45];
+        u8 m_kind;          // +0x45
         u8 m_46;
+        bool m_keep;        // +0x47
+        u8 m_flags[4];      // +0x48
+        u8 m_4C[0x10];
+        bool m_toggle;      // +0x5C
     };
 
     struct ButtonList {
@@ -35,6 +50,7 @@ public:
     public:
         SingleProcessManager(Button **buttons, u32 *num) : IProcessManager(buttons, num), m_0C(0), m_10(*m_08) {}
         virtual ~SingleProcessManager();
+        virtual void vf2(void *touch, void *keys, bool enabled);  // m_0C: a button is held, m_10: which
 
         u8 m_0C;
         u32 m_10;

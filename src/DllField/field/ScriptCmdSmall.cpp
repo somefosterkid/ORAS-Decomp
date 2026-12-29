@@ -107,15 +107,6 @@ u32 f_DllField_0005179C(void* self, u32* args)
     return sub_00176540(&sub_003FE92C()->m_sys0C->m_ref1C->m_world->m_part1C8D4, args[1]);
 }
 
-//! DllField:0x000505B8 f_DllField_000505B8
-u32 f_DllField_000505B8(void* self, u32* args)
-{
-    s16 v = args[1];
-    Unk_FSDev100* o = sub_003FE92C()->m_sys0C->m_dev48->m_obj100;
-    f_DllField_0009FBCC(o, v);
-    return 0;
-}
-
 //! DllField:0x000554D8 f_DllField_000554D8
 u32 f_DllField_000554D8(void* self, u32* args)
 {

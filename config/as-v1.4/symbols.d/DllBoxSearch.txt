@@ -1,0 +1,2 @@
+# DllBoxSearch: names for match.py (tools/g6/symbols.py add)
+_ZTVN3app10box_search8TouchBarE = DllBoxSearch:0x00006900

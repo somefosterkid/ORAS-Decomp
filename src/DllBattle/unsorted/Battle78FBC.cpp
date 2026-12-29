@@ -88,9 +88,6 @@ bool Unk_DllBattle_Lookup::not_85C_12(const u32* p) const { return f_DllBattle_0
 bool Unk_DllBattle_Lookup::not_chk_d(const u32* p) const { bool b = f_DllBattle_0007A934(find(*p), 0xD) == 0; return !b; }
 //! DllBattle:0x0007E9AC Lookup7chk_val
 s32 Unk_DllBattle_Lookup::chk_val(const Unk_DllBattle_KeyVal* p) const { const Unk_DllBattle_KeyVal* q = p; return f_DllBattle_0007A934(find(q->m_key), q->m_val & 0xFF); }
-//! DllBattle:0x0007EB5C Lookup5eq_12
-bool Unk_DllBattle_Lookup::eq_12(const Unk_DllBattle_KeyVal* p) const { const Unk_DllBattle_KeyVal* q = p; u16 a = find(q->m_key)->m_12; return a == q->m_val; }
-
 //! DllBattle:0x00087E1C Lookup4a_gt
 bool Unk_DllBattle_Lookup::a_gt(const u32* p) const {
     Unk_DllBattle_PokeParam* r = find(*p);

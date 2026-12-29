@@ -85,17 +85,6 @@ bool PartySelectUi::HandleEvent(int id) {
 }
 
 // DIFFERS at 0x1120: the game reloads the table address in each branch, we hold it in a register
-//! DllBattlePartySelect:0x00001120 _ZN13PartySelectUi12SelectButtonEi
-void PartySelectUi::SelectButton(int id) {
-    if (id == 0x12) {
-        Select(0);
-    } else if (id == 0x15) {
-        Select(1);
-    } else if (id == 0x18) {
-        Select(2);
-    }
-}
-
 void PartySelectUi::Select(int index) {
     void* v = f_DllBattlePartySelect_000001E8(this, 1);
     f_DllBattlePartySelect_000001F0(m_view, v, data_DllBattlePartySelect_00002064[index].m_4);

@@ -1,1 +1,3 @@
 _ZN33Unk_DllConfig_vtable_00004608_RowC1Ev = DllConfig:0x00003D6C
+_ZTVN3app6config17SettingListLayoutE = DllConfig:0x00004600
+_ZTVN3app6config7ProcessE = DllConfig:0x00004648

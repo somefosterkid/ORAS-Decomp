@@ -226,41 +226,6 @@ bool SlopeSlipEventB::Update()
     return true;
 }
 
-//! DllFieldEventSlopeSlip:0x00000924
-bool SlopeSlipEventC::Update()
-{
-    if (f_DllFieldEventSlopeSlip_000001C8(m_20) && f_DllFieldEventSlopeSlip_000001D0(m_20)) {
-        u16 s = m_18;
-        if (s == 0) m_18 = 1;
-        if (s == 0 || s == 1) {
-            FieldActorState* t = f_DllFieldEventSlopeSlip_00000188(m_20);
-            if (!f_DllFieldEventSlopeSlip_000001D8() && f_DllFieldEventSlopeSlip_00000248(t) == 9) {
-                f_DllFieldEventSlopeSlip_00000198(kName, 0, -1);
-                m_24.id = 0x99;
-                m_24.dir = m_28;
-                m_24.flag = 1;
-                f_DllFieldEventSlopeSlip_000001F0(m_20, &m_24, 1);
-                m_18++;
-            } else if (m_30 > 0x28) {
-                f_DllFieldEventSlopeSlip_00000200(0, 0, 0);
-                m_18++;
-            } else {
-                if (m_30 <= 0) f_DllFieldEventSlopeSlip_000001E8(kName, 0, -1, 0);
-                m_24.id = 0x9e;
-                m_24.flag = 1;
-                m_24.dir = m_28;
-                f_DllFieldEventSlopeSlip_000001F0(m_20, &m_24, 1);
-                m_30++;
-                if (m_34) f_DllFieldEventSlopeSlip_000001F8(m_20, 0xe, 4);
-            }
-        } else {
-            if (s == 2) m_18 = 3;
-            if (s == 2 || s == 3) return true;
-        }
-    }
-    return false;
-}
-
 //! DllFieldEventSlopeSlip:0x00000448 _ZN15SlopeSlipEventBD0Ev
 SlopeSlipEventB::~SlopeSlipEventB() {}
 

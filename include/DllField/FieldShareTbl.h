@@ -35,14 +35,15 @@ struct FieldShareMoveTbl {
     FieldShareSlot* m_64[2];
     FieldShareSlot* m_6c[6];
     FieldShareObj* m_84[6];
-    u32 m_9c;
-    u8 unk_a0[0xb4 - 0xa0];
+    u32 m_9c[6];
 };
 
 struct FieldShareGlob {
     FieldShareMoveTbl* m_0;
     FieldShareTbl* m_4;
 };
+
+extern FieldShareGlob data_DllField_00142288;
 
 // request record: two u16 ids stored as words
 struct FieldShareReq {
